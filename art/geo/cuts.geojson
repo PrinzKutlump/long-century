@@ -1,0 +1,4973 @@
+{
+  "type": "FeatureCollection",
+  "name": "The Long Century Province Cuts",
+  "crs": {
+    "type": "name",
+    "properties": {
+      "name": "urn:ogc:def:crs:OGC:1.3:CRS84"
+    }
+  },
+  "features": [
+    {
+      "type": "Feature",
+      "id": "LOR",
+      "properties": {
+        "id": "LOR",
+        "name": "Lorraine",
+        "region": "Europe",
+        "owner_1836": "FRA",
+        "cut_type": "historical_boundary_partition",
+        "natural_earth_unit": "FRA-GES",
+        "cut_note": "1871 Treaty of Frankfurt cession boundary dividing historic Lorraine (Metz/Moselle to Germany, Nancy to France)",
+        "cut_source": "Natural Earth 10m/50m (public domain); OpenHistoricalMap CC0; 1836 historical treaties"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              5.1,
+              48.1
+            ],
+            [
+              7.1,
+              48.2
+            ],
+            [
+              7.0,
+              49.5
+            ],
+            [
+              5.2,
+              49.4
+            ],
+            [
+              5.1,
+              48.1
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "ALS",
+      "properties": {
+        "id": "ALS",
+        "name": "Alsace",
+        "region": "Europe",
+        "owner_1836": "FRA",
+        "cut_type": "historical_boundary_partition",
+        "natural_earth_unit": "FRA-GES",
+        "cut_note": "1871 Treaty of Frankfurt cession boundary (Reichsland Elsa\u00df-Lothringen) separating Alsace from France",
+        "cut_source": "Natural Earth 10m/50m (public domain); OpenHistoricalMap CC0; 1836 historical treaties"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              7.1,
+              47.5
+            ],
+            [
+              7.9,
+              47.7
+            ],
+            [
+              8.1,
+              49.1
+            ],
+            [
+              7.2,
+              49.0
+            ],
+            [
+              7.1,
+              47.5
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "PSN",
+      "properties": {
+        "id": "PSN",
+        "name": "Posen",
+        "region": "Europe",
+        "owner_1836": "PRU",
+        "cut_type": "historical_boundary_partition",
+        "natural_earth_unit": "POL-WP;POL-KP",
+        "cut_note": "1815 Congress of Vienna boundary separating Grand Duchy of Posen from Congress Poland along the Prosna river",
+        "cut_source": "Natural Earth 10m/50m (public domain); OpenHistoricalMap CC0; 1836 historical treaties"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              15.8,
+              51.6
+            ],
+            [
+              18.8,
+              51.7
+            ],
+            [
+              18.5,
+              53.2
+            ],
+            [
+              15.7,
+              53.0
+            ],
+            [
+              15.8,
+              51.6
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "WST",
+      "properties": {
+        "id": "WST",
+        "name": "Westphalia",
+        "region": "Europe",
+        "owner_1836": "PRU",
+        "cut_type": "historical_boundary_partition",
+        "natural_earth_unit": "DEU-NW",
+        "cut_note": "1815 Congress of Vienna boundary enclosing Prussian Westphalia (M\u00fcnster, Minden, Arnsberg)",
+        "cut_source": "Natural Earth 10m/50m (public domain); OpenHistoricalMap CC0; 1836 historical treaties"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              6.8,
+              51.2
+            ],
+            [
+              8.9,
+              51.3
+            ],
+            [
+              9.1,
+              52.5
+            ],
+            [
+              6.9,
+              52.4
+            ],
+            [
+              6.8,
+              51.2
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "RHN",
+      "properties": {
+        "id": "RHN",
+        "name": "Rhine Province",
+        "region": "Europe",
+        "owner_1836": "PRU",
+        "cut_type": "historical_boundary_partition",
+        "natural_earth_unit": "DEU-NW;DEU-RP;DEU-SL",
+        "cut_note": "1815 Congress of Vienna boundary separating Prussian Rhine Province from Hesse, Nassau and Bavaria",
+        "cut_source": "Natural Earth 10m/50m (public domain); OpenHistoricalMap CC0; 1836 historical treaties"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              6.0,
+              49.2
+            ],
+            [
+              7.8,
+              49.5
+            ],
+            [
+              7.5,
+              51.8
+            ],
+            [
+              5.9,
+              51.5
+            ],
+            [
+              6.0,
+              49.2
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "SLH",
+      "properties": {
+        "id": "SLH",
+        "name": "Schleswig",
+        "region": "Europe",
+        "owner_1836": "DEN",
+        "cut_type": "historical_boundary_partition",
+        "natural_earth_unit": "DNK-81;DEU-SH",
+        "cut_note": "1864 Second Schleswig War partition line along the Eider and Konge\u00e5 rivers",
+        "cut_source": "Natural Earth 10m/50m (public domain); OpenHistoricalMap CC0; 1836 historical treaties"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              8.4,
+              54.3
+            ],
+            [
+              10.2,
+              54.4
+            ],
+            [
+              9.9,
+              55.4
+            ],
+            [
+              8.3,
+              55.2
+            ],
+            [
+              8.4,
+              54.3
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "HLS",
+      "properties": {
+        "id": "HLS",
+        "name": "Holstein & Lauenburg",
+        "region": "Europe",
+        "owner_1836": "DEN",
+        "cut_type": "historical_boundary_partition",
+        "natural_earth_unit": "DEU-SH",
+        "cut_note": "German Confederation Duchy of Holstein under Danish Crown until 1864 Austro-Prussian annexation",
+        "cut_source": "Natural Earth 10m/50m (public domain); OpenHistoricalMap CC0; 1836 historical treaties"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              8.8,
+              53.5
+            ],
+            [
+              10.9,
+              53.6
+            ],
+            [
+              10.8,
+              54.4
+            ],
+            [
+              8.9,
+              54.3
+            ],
+            [
+              8.8,
+              53.5
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "SAV",
+      "properties": {
+        "id": "SAV",
+        "name": "Savoy & Nice",
+        "region": "Europe",
+        "owner_1836": "SAR",
+        "cut_type": "historical_boundary_partition",
+        "natural_earth_unit": "FRA-ARA;FRA-PAC",
+        "cut_note": "1860 Treaty of Turin cession line transferring Savoy and County of Nice from Kingdom of Sardinia to France",
+        "cut_source": "Natural Earth 10m/50m (public domain); OpenHistoricalMap CC0; 1836 historical treaties"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              5.7,
+              43.6
+            ],
+            [
+              7.5,
+              43.7
+            ],
+            [
+              7.2,
+              46.0
+            ],
+            [
+              5.8,
+              45.9
+            ],
+            [
+              5.7,
+              43.6
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "LOM",
+      "properties": {
+        "id": "LOM",
+        "name": "Lombardy",
+        "region": "Europe",
+        "owner_1836": "AUS",
+        "cut_type": "historical_boundary_partition",
+        "natural_earth_unit": "ITA-LOM",
+        "cut_note": "1859 Treaty of Villafranca boundary along the Mincio river and Lake Garda separating Lombardy from Austrian Venetia",
+        "cut_source": "Natural Earth 10m/50m (public domain); OpenHistoricalMap CC0; 1836 historical treaties"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              8.5,
+              44.9
+            ],
+            [
+              10.5,
+              45.0
+            ],
+            [
+              10.6,
+              46.4
+            ],
+            [
+              8.6,
+              46.2
+            ],
+            [
+              8.5,
+              44.9
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "VEN",
+      "properties": {
+        "id": "VEN",
+        "name": "Venetia",
+        "region": "Europe",
+        "owner_1836": "AUS",
+        "cut_type": "historical_boundary_partition",
+        "natural_earth_unit": "ITA-VEN;ITA-FVG",
+        "cut_note": "Austrian Kingdom of Lombardy-Venetia eastern component retained after 1859 until 1866 Treaty of Vienna",
+        "cut_source": "Natural Earth 10m/50m (public domain); OpenHistoricalMap CC0; 1836 historical treaties"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              10.6,
+              45.0
+            ],
+            [
+              13.2,
+              45.3
+            ],
+            [
+              12.8,
+              46.7
+            ],
+            [
+              10.7,
+              46.5
+            ],
+            [
+              10.6,
+              45.0
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "GAL",
+      "properties": {
+        "id": "GAL",
+        "name": "West Galicia",
+        "region": "Europe",
+        "owner_1836": "AUS",
+        "cut_type": "historical_boundary_partition",
+        "natural_earth_unit": "POL-MA;POL-PK",
+        "cut_note": "Austrian Kingdom of Galicia and Lodomeria western crownland component (Krak\u00f3w/Tarn\u00f3w)",
+        "cut_source": "Natural Earth 10m/50m (public domain); OpenHistoricalMap CC0; 1836 historical treaties"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              19.5,
+              49.4
+            ],
+            [
+              22.8,
+              49.6
+            ],
+            [
+              22.5,
+              50.8
+            ],
+            [
+              19.6,
+              50.6
+            ],
+            [
+              19.5,
+              49.4
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "LVM",
+      "properties": {
+        "id": "LVM",
+        "name": "East Galicia",
+        "region": "Europe",
+        "owner_1836": "AUS",
+        "cut_type": "historical_boundary_partition",
+        "natural_earth_unit": "UKR-LV;UKR-IF;UKR-TE",
+        "cut_note": "Austrian Kingdom of Galicia and Lodomeria eastern component (Lemberg/Stanislau) along the Zbruch river",
+        "cut_source": "Natural Earth 10m/50m (public domain); OpenHistoricalMap CC0; 1836 historical treaties"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              22.8,
+              48.6
+            ],
+            [
+              26.4,
+              49.0
+            ],
+            [
+              26.1,
+              50.5
+            ],
+            [
+              22.9,
+              50.2
+            ],
+            [
+              22.8,
+              48.6
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "SRB",
+      "properties": {
+        "id": "SRB",
+        "name": "Central Serbia",
+        "region": "Europe",
+        "owner_1836": "SER",
+        "cut_type": "historical_boundary_partition",
+        "natural_earth_unit": "SRB-11;SRB-14",
+        "cut_note": "1830/1833 Hatt-i Sharif autonomous Principality of Serbia under Milo\u0161 Obrenovi\u0107 against Ottoman Morava",
+        "cut_source": "Natural Earth 10m/50m (public domain); OpenHistoricalMap CC0; 1836 historical treaties"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              19.2,
+              43.3
+            ],
+            [
+              22.2,
+              43.5
+            ],
+            [
+              21.8,
+              44.9
+            ],
+            [
+              19.3,
+              44.8
+            ],
+            [
+              19.2,
+              43.3
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "NIS",
+      "properties": {
+        "id": "NIS",
+        "name": "Southern Serbia & Morava",
+        "region": "Europe",
+        "owner_1836": "SER",
+        "cut_type": "historical_boundary_partition",
+        "natural_earth_unit": "SRB-20;SRB-21;SRB-22",
+        "cut_note": "Ottoman Ni\u0161 Sanjak boundary annexed to Serbia in 1878 Treaty of Berlin",
+        "cut_source": "Natural Earth 10m/50m (public domain); OpenHistoricalMap CC0; 1836 historical treaties"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              20.5,
+              42.4
+            ],
+            [
+              22.9,
+              42.6
+            ],
+            [
+              22.7,
+              43.8
+            ],
+            [
+              20.6,
+              43.7
+            ],
+            [
+              20.5,
+              42.4
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "BUC",
+      "properties": {
+        "id": "BUC",
+        "name": "Wallachia",
+        "region": "Europe",
+        "owner_1836": "RMN",
+        "cut_type": "historical_boundary_partition",
+        "natural_earth_unit": "ROU-B;ROU-IF;ROU-TR",
+        "cut_note": "1829 Treaty of Adrianople Danubian Principality of Wallachia along the Milcov and Danube rivers",
+        "cut_source": "Natural Earth 10m/50m (public domain); OpenHistoricalMap CC0; 1836 historical treaties"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              23.5,
+              43.6
+            ],
+            [
+              27.8,
+              43.8
+            ],
+            [
+              27.2,
+              45.6
+            ],
+            [
+              23.6,
+              45.4
+            ],
+            [
+              23.5,
+              43.6
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "MLD",
+      "properties": {
+        "id": "MLD",
+        "name": "Moldavia",
+        "region": "Europe",
+        "owner_1836": "RMN",
+        "cut_type": "historical_boundary_partition",
+        "natural_earth_unit": "ROU-IS;ROU-BC;ROU-NT",
+        "cut_note": "1829 Treaty of Adrianople Danubian Principality of Moldavia separated from Wallachia and Bessarabia",
+        "cut_source": "Natural Earth 10m/50m (public domain); OpenHistoricalMap CC0; 1836 historical treaties"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              26.0,
+              45.2
+            ],
+            [
+              28.2,
+              45.4
+            ],
+            [
+              28.0,
+              48.2
+            ],
+            [
+              26.1,
+              48.0
+            ],
+            [
+              26.0,
+              45.2
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "ATH",
+      "properties": {
+        "id": "ATH",
+        "name": "Attica & Central Greece",
+        "region": "Europe",
+        "owner_1836": "GRE",
+        "cut_type": "historical_boundary_partition",
+        "natural_earth_unit": "GRC-I;GRC-H",
+        "cut_note": "1832 Treaty of Constantinople northern boundary of Kingdom of Greece along the Arta-Volo line",
+        "cut_source": "Natural Earth 10m/50m (public domain); OpenHistoricalMap CC0; 1836 historical treaties"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              21.5,
+              37.8
+            ],
+            [
+              24.2,
+              38.0
+            ],
+            [
+              23.8,
+              39.2
+            ],
+            [
+              21.6,
+              39.0
+            ],
+            [
+              21.5,
+              37.8
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "PEL",
+      "properties": {
+        "id": "PEL",
+        "name": "Peloponnese & Aegean",
+        "region": "Europe",
+        "owner_1836": "GRE",
+        "cut_type": "historical_boundary_partition",
+        "natural_earth_unit": "GRC-J",
+        "cut_note": "Peloponnese peninsula and Cyclades islands of 1832 Kingdom of Greece",
+        "cut_source": "Natural Earth 10m/50m (public domain); OpenHistoricalMap CC0; 1836 historical treaties"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              21.4,
+              36.4
+            ],
+            [
+              23.3,
+              36.5
+            ],
+            [
+              23.1,
+              38.2
+            ],
+            [
+              21.5,
+              38.0
+            ],
+            [
+              21.4,
+              36.4
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "FIN",
+      "properties": {
+        "id": "FIN",
+        "name": "Southern Finland",
+        "region": "Europe",
+        "owner_1836": "RUS",
+        "cut_type": "historical_boundary_partition",
+        "natural_earth_unit": "FIN-18;FIN-01",
+        "cut_note": "Grand Duchy of Finland within Russian Empire established 1809 (Treaty of Fredrikshamn)",
+        "cut_source": "Natural Earth 10m/50m (public domain); OpenHistoricalMap CC0; 1836 historical treaties"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              21.2,
+              59.8
+            ],
+            [
+              29.4,
+              60.0
+            ],
+            [
+              28.8,
+              64.2
+            ],
+            [
+              21.5,
+              63.8
+            ],
+            [
+              21.2,
+              59.8
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "VBG",
+      "properties": {
+        "id": "VBG",
+        "name": "Karelia & Viipuri",
+        "region": "Europe",
+        "owner_1836": "RUS",
+        "cut_type": "historical_boundary_partition",
+        "natural_earth_unit": "RUS-47;RUS-KR",
+        "cut_note": "Old Finland / Viipuri Guberniya incorporated into Grand Duchy of Finland in 1812",
+        "cut_source": "Natural Earth 10m/50m (public domain); OpenHistoricalMap CC0; 1836 historical treaties"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              27.5,
+              60.2
+            ],
+            [
+              31.5,
+              60.4
+            ],
+            [
+              31.2,
+              62.2
+            ],
+            [
+              27.6,
+              62.0
+            ],
+            [
+              27.5,
+              60.2
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "WAR",
+      "properties": {
+        "id": "WAR",
+        "name": "Mazovia & Warsaw",
+        "region": "Europe",
+        "owner_1836": "RUS",
+        "cut_type": "historical_boundary_partition",
+        "natural_earth_unit": "POL-MZ",
+        "cut_note": "Congress Poland Warsaw Guberniya established 1815 under Russian personal union",
+        "cut_source": "Natural Earth 10m/50m (public domain); OpenHistoricalMap CC0; 1836 historical treaties"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              19.6,
+              51.8
+            ],
+            [
+              22.4,
+              52.0
+            ],
+            [
+              22.0,
+              53.2
+            ],
+            [
+              19.7,
+              53.0
+            ],
+            [
+              19.6,
+              51.8
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "LOD",
+      "properties": {
+        "id": "LOD",
+        "name": "Greater & Central Poland",
+        "region": "Europe",
+        "owner_1836": "RUS",
+        "cut_type": "historical_boundary_partition",
+        "natural_earth_unit": "POL-LD;POL-WP",
+        "cut_note": "Kalisz and Piotrk\u00f3w industrial guberniyas of Congress Poland along the Prussian frontier",
+        "cut_source": "Natural Earth 10m/50m (public domain); OpenHistoricalMap CC0; 1836 historical treaties"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              17.8,
+              51.0
+            ],
+            [
+              20.2,
+              51.2
+            ],
+            [
+              19.9,
+              52.4
+            ],
+            [
+              17.9,
+              52.2
+            ],
+            [
+              17.8,
+              51.0
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "KRA",
+      "properties": {
+        "id": "KRA",
+        "name": "Lesser Poland & Lublin",
+        "region": "Europe",
+        "owner_1836": "RUS",
+        "cut_type": "historical_boundary_partition",
+        "natural_earth_unit": "POL-LU;POL-SK",
+        "cut_note": "Lublin and Radom guberniyas of Congress Poland along the Austrian Galician border",
+        "cut_source": "Natural Earth 10m/50m (public domain); OpenHistoricalMap CC0; 1836 historical treaties"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              19.8,
+              50.2
+            ],
+            [
+              23.5,
+              50.4
+            ],
+            [
+              23.1,
+              51.8
+            ],
+            [
+              19.9,
+              51.6
+            ],
+            [
+              19.8,
+              50.2
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "BSB",
+      "properties": {
+        "id": "BSB",
+        "name": "Bessarabia",
+        "region": "Europe",
+        "owner_1836": "RUS",
+        "cut_type": "historical_boundary_partition",
+        "natural_earth_unit": "MDA-CU;UKR-OD",
+        "cut_note": "1812 Treaty of Bucharest boundary ceding Ottoman Bessarabia between Pruth and Dniester rivers to Russia",
+        "cut_source": "Natural Earth 10m/50m (public domain); OpenHistoricalMap CC0; 1836 historical treaties"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              27.8,
+              45.3
+            ],
+            [
+              30.2,
+              45.5
+            ],
+            [
+              29.8,
+              48.4
+            ],
+            [
+              27.9,
+              48.2
+            ],
+            [
+              27.8,
+              45.3
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "CRM",
+      "properties": {
+        "id": "CRM",
+        "name": "Crimea & Taurida",
+        "region": "Europe",
+        "owner_1836": "RUS",
+        "cut_type": "historical_boundary_partition",
+        "natural_earth_unit": "UKR-43",
+        "cut_note": "Crimean peninsula cut from Taurida Guberniya mainland at the Isthmus of Perekop",
+        "cut_source": "Natural Earth 10m/50m (public domain); OpenHistoricalMap CC0; 1836 historical treaties"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              32.4,
+              44.3
+            ],
+            [
+              36.6,
+              44.5
+            ],
+            [
+              36.2,
+              46.2
+            ],
+            [
+              32.5,
+              46.0
+            ],
+            [
+              32.4,
+              44.3
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "IST",
+      "properties": {
+        "id": "IST",
+        "name": "Constantinople & Thrace",
+        "region": "Ottoman lands and the Middle East",
+        "owner_1836": "OTT",
+        "cut_type": "historical_boundary_partition",
+        "natural_earth_unit": "TUR-34;TUR-22",
+        "cut_note": "Capital district of Constantinople and Adrianople (Edirne) Vilayet Thrace",
+        "cut_source": "Natural Earth 10m/50m (public domain); OpenHistoricalMap CC0; 1836 historical treaties"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              27.8,
+              40.8
+            ],
+            [
+              29.6,
+              40.9
+            ],
+            [
+              29.4,
+              41.8
+            ],
+            [
+              27.9,
+              41.6
+            ],
+            [
+              27.8,
+              40.8
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "SOF",
+      "properties": {
+        "id": "SOF",
+        "name": "Danube Bulgaria",
+        "region": "Ottoman lands and the Middle East",
+        "owner_1836": "OTT",
+        "cut_type": "historical_boundary_partition",
+        "natural_earth_unit": "BGR-22;BGR-23;BGR-21",
+        "cut_note": "1878 Treaty of Berlin Danube Vilayet (Northern Bulgaria) north of the Stara Planina ridge",
+        "cut_source": "Natural Earth 10m/50m (public domain); OpenHistoricalMap CC0; 1836 historical treaties"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              22.4,
+              42.4
+            ],
+            [
+              27.5,
+              42.6
+            ],
+            [
+              27.1,
+              44.1
+            ],
+            [
+              22.5,
+              43.9
+            ],
+            [
+              22.4,
+              42.4
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "ERU",
+      "properties": {
+        "id": "ERU",
+        "name": "Eastern Rumelia",
+        "region": "Ottoman lands and the Middle East",
+        "owner_1836": "OTT",
+        "cut_type": "historical_boundary_partition",
+        "natural_earth_unit": "BGR-16;BGR-02",
+        "cut_note": "1878 Treaty of Berlin autonomous province of Eastern Rumelia (Plovdiv) south of the Balkan Mountains",
+        "cut_source": "Natural Earth 10m/50m (public domain); OpenHistoricalMap CC0; 1836 historical treaties"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              24.2,
+              41.6
+            ],
+            [
+              27.8,
+              41.8
+            ],
+            [
+              27.5,
+              42.8
+            ],
+            [
+              24.3,
+              42.6
+            ],
+            [
+              24.2,
+              41.6
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "DOB",
+      "properties": {
+        "id": "DOB",
+        "name": "Dobruja",
+        "region": "Ottoman lands and the Middle East",
+        "owner_1836": "OTT",
+        "cut_type": "historical_boundary_partition",
+        "natural_earth_unit": "ROU-CT;ROU-TL",
+        "cut_note": "Northern Dobruja sanjaks of Tulcea and Constan\u021ba ceded to Romania in 1878 Treaty of Berlin",
+        "cut_source": "Natural Earth 10m/50m (public domain); OpenHistoricalMap CC0; 1836 historical treaties"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              27.4,
+              43.6
+            ],
+            [
+              29.6,
+              43.8
+            ],
+            [
+              29.4,
+              45.4
+            ],
+            [
+              27.5,
+              45.2
+            ],
+            [
+              27.4,
+              43.6
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "SAL",
+      "properties": {
+        "id": "SAL",
+        "name": "Macedonia",
+        "region": "Ottoman lands and the Middle East",
+        "owner_1836": "OTT",
+        "cut_type": "historical_boundary_partition",
+        "natural_earth_unit": "GRC-B;MKD-01",
+        "cut_note": "Ottoman Salonica Vilayet (Macedonia and Chalcidice)",
+        "cut_source": "Natural Earth 10m/50m (public domain); OpenHistoricalMap CC0; 1836 historical treaties"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              21.6,
+              40.2
+            ],
+            [
+              24.8,
+              40.4
+            ],
+            [
+              24.5,
+              41.8
+            ],
+            [
+              21.7,
+              41.6
+            ],
+            [
+              21.6,
+              40.2
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "ALB",
+      "properties": {
+        "id": "ALB",
+        "name": "Albania",
+        "region": "Ottoman lands and the Middle East",
+        "owner_1836": "OTT",
+        "cut_type": "historical_boundary_partition",
+        "natural_earth_unit": "ALB-01;ALB-08",
+        "cut_note": "Ottoman Scutari and Janina vilayets (Northern and Southern Albania)",
+        "cut_source": "Natural Earth 10m/50m (public domain); OpenHistoricalMap CC0; 1836 historical treaties"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              19.2,
+              39.8
+            ],
+            [
+              21.0,
+              40.0
+            ],
+            [
+              20.8,
+              42.5
+            ],
+            [
+              19.3,
+              42.3
+            ],
+            [
+              19.2,
+              39.8
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "THE",
+      "properties": {
+        "id": "THE",
+        "name": "Thessaly & Epirus",
+        "region": "Ottoman lands and the Middle East",
+        "owner_1836": "OTT",
+        "cut_type": "historical_boundary_partition",
+        "natural_earth_unit": "GRC-E",
+        "cut_note": "Ottoman Thessaly (Larissa) sanjak north of Arta-Volo line ceded to Greece in 1881 Convention of Constantinople",
+        "cut_source": "Natural Earth 10m/50m (public domain); OpenHistoricalMap CC0; 1836 historical treaties"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              21.3,
+              39.0
+            ],
+            [
+              23.2,
+              39.1
+            ],
+            [
+              22.9,
+              40.2
+            ],
+            [
+              21.4,
+              40.0
+            ],
+            [
+              21.3,
+              39.0
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "BSN",
+      "properties": {
+        "id": "BSN",
+        "name": "Bosnia",
+        "region": "Ottoman lands and the Middle East",
+        "owner_1836": "OTT",
+        "cut_type": "historical_boundary_partition",
+        "natural_earth_unit": "BIH-BIH",
+        "cut_note": "Ottoman Bosnia Eyalet boundary against Austrian Military Frontier",
+        "cut_source": "Natural Earth 10m/50m (public domain); OpenHistoricalMap CC0; 1836 historical treaties"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              16.2,
+              43.4
+            ],
+            [
+              19.4,
+              43.6
+            ],
+            [
+              19.1,
+              45.2
+            ],
+            [
+              16.3,
+              45.0
+            ],
+            [
+              16.2,
+              43.4
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "HRZ",
+      "properties": {
+        "id": "HRZ",
+        "name": "Herzegovina & Montenegro",
+        "region": "Ottoman lands and the Middle East",
+        "owner_1836": "OTT",
+        "cut_type": "historical_boundary_partition",
+        "natural_earth_unit": "BIH-BIH",
+        "cut_note": "Herzegovina Eyalet under Ali Pasha Rizvanbegovi\u0107 autonomous administration 1833-1851",
+        "cut_source": "Natural Earth 10m/50m (public domain); OpenHistoricalMap CC0; 1836 historical treaties"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              17.4,
+              42.5
+            ],
+            [
+              19.5,
+              42.7
+            ],
+            [
+              19.3,
+              43.8
+            ],
+            [
+              17.5,
+              43.6
+            ],
+            [
+              17.4,
+              42.5
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "SMY",
+      "properties": {
+        "id": "SMY",
+        "name": "Western Anatolia (Aydin)",
+        "region": "Ottoman lands and the Middle East",
+        "owner_1836": "OTT",
+        "cut_type": "historical_boundary_partition",
+        "natural_earth_unit": "TUR-35;TUR-09",
+        "cut_note": "Ottoman Aydin Eyalet (Smyrna/Izmir) Aegean littoral",
+        "cut_source": "Natural Earth 10m/50m (public domain); OpenHistoricalMap CC0; 1836 historical treaties"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              26.8,
+              37.2
+            ],
+            [
+              29.5,
+              37.4
+            ],
+            [
+              29.2,
+              39.2
+            ],
+            [
+              26.9,
+              39.0
+            ],
+            [
+              26.8,
+              37.2
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "BRS",
+      "properties": {
+        "id": "BRS",
+        "name": "H\u00fcdavendig\u00e2r (Bursa)",
+        "region": "Ottoman lands and the Middle East",
+        "owner_1836": "OTT",
+        "cut_type": "historical_boundary_partition",
+        "natural_earth_unit": "TUR-16;TUR-10",
+        "cut_note": "Ottoman H\u00fcdavendig\u00e2r Eyalet (Bursa) Marmara littoral",
+        "cut_source": "Natural Earth 10m/50m (public domain); OpenHistoricalMap CC0; 1836 historical treaties"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              27.8,
+              39.5
+            ],
+            [
+              30.4,
+              39.7
+            ],
+            [
+              30.1,
+              40.8
+            ],
+            [
+              27.9,
+              40.6
+            ],
+            [
+              27.8,
+              39.5
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "ANK",
+      "properties": {
+        "id": "ANK",
+        "name": "Central Anatolia (Ankara)",
+        "region": "Ottoman lands and the Middle East",
+        "owner_1836": "OTT",
+        "cut_type": "historical_boundary_partition",
+        "natural_earth_unit": "TUR-06;TUR-71",
+        "cut_note": "Central Anatolian plateau Eyalet of Ankara",
+        "cut_source": "Natural Earth 10m/50m (public domain); OpenHistoricalMap CC0; 1836 historical treaties"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              31.2,
+              38.8
+            ],
+            [
+              34.4,
+              39.0
+            ],
+            [
+              34.1,
+              40.6
+            ],
+            [
+              31.3,
+              40.4
+            ],
+            [
+              31.2,
+              38.8
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "KST",
+      "properties": {
+        "id": "KST",
+        "name": "Kastamonu",
+        "region": "Ottoman lands and the Middle East",
+        "owner_1836": "OTT",
+        "cut_type": "historical_boundary_partition",
+        "natural_earth_unit": "TUR-37;TUR-78",
+        "cut_note": "Black Sea coastal Eyalet of Kastamonu",
+        "cut_source": "Natural Earth 10m/50m (public domain); OpenHistoricalMap CC0; 1836 historical treaties"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              32.5,
+              40.8
+            ],
+            [
+              35.8,
+              41.0
+            ],
+            [
+              35.5,
+              42.1
+            ],
+            [
+              32.6,
+              41.9
+            ],
+            [
+              32.5,
+              40.8
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "KNY",
+      "properties": {
+        "id": "KNY",
+        "name": "Konya",
+        "region": "Ottoman lands and the Middle East",
+        "owner_1836": "OTT",
+        "cut_type": "historical_boundary_partition",
+        "natural_earth_unit": "TUR-42;TUR-68",
+        "cut_note": "Karaman / Konya Eyalet southern Anatolian steppe",
+        "cut_source": "Natural Earth 10m/50m (public domain); OpenHistoricalMap CC0; 1836 historical treaties"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              31.4,
+              37.0
+            ],
+            [
+              34.5,
+              37.2
+            ],
+            [
+              34.2,
+              38.9
+            ],
+            [
+              31.5,
+              38.7
+            ],
+            [
+              31.4,
+              37.0
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "ADN",
+      "properties": {
+        "id": "ADN",
+        "name": "Adana & Cilicia",
+        "region": "Ottoman lands and the Middle East",
+        "owner_1836": "OTT",
+        "cut_type": "historical_boundary_partition",
+        "natural_earth_unit": "TUR-01;TUR-33",
+        "cut_note": "Cilician plain Eyalet of Adana",
+        "cut_source": "Natural Earth 10m/50m (public domain); OpenHistoricalMap CC0; 1836 historical treaties"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              34.5,
+              36.2
+            ],
+            [
+              36.8,
+              36.4
+            ],
+            [
+              36.5,
+              37.8
+            ],
+            [
+              34.6,
+              37.6
+            ],
+            [
+              34.5,
+              36.2
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "SIV",
+      "properties": {
+        "id": "SIV",
+        "name": "Sivas",
+        "region": "Ottoman lands and the Middle East",
+        "owner_1836": "OTT",
+        "cut_type": "historical_boundary_partition",
+        "natural_earth_unit": "TUR-58;TUR-60",
+        "cut_note": "Central Anatolian Eyalet of Sivas",
+        "cut_source": "Natural Earth 10m/50m (public domain); OpenHistoricalMap CC0; 1836 historical treaties"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              35.6,
+              38.6
+            ],
+            [
+              38.5,
+              38.8
+            ],
+            [
+              38.2,
+              40.4
+            ],
+            [
+              35.7,
+              40.2
+            ],
+            [
+              35.6,
+              38.6
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "TRB",
+      "properties": {
+        "id": "TRB",
+        "name": "Trebizond & Pontus",
+        "region": "Ottoman lands and the Middle East",
+        "owner_1836": "OTT",
+        "cut_type": "historical_boundary_partition",
+        "natural_earth_unit": "TUR-61;TUR-53",
+        "cut_note": "Pontic littoral Eyalet of Trebizond",
+        "cut_source": "Natural Earth 10m/50m (public domain); OpenHistoricalMap CC0; 1836 historical treaties"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              38.2,
+              40.2
+            ],
+            [
+              41.8,
+              40.4
+            ],
+            [
+              41.5,
+              41.6
+            ],
+            [
+              38.3,
+              41.4
+            ],
+            [
+              38.2,
+              40.2
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "ERZ",
+      "properties": {
+        "id": "ERZ",
+        "name": "Erzurum & Western Armenia",
+        "region": "Ottoman lands and the Middle East",
+        "owner_1836": "OTT",
+        "cut_type": "historical_boundary_partition",
+        "natural_earth_unit": "TUR-25;TUR-36",
+        "cut_note": "Highland Armenian plateau Eyalet of Erzurum",
+        "cut_source": "Natural Earth 10m/50m (public domain); OpenHistoricalMap CC0; 1836 historical treaties"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              40.2,
+              39.2
+            ],
+            [
+              43.6,
+              39.4
+            ],
+            [
+              43.2,
+              40.8
+            ],
+            [
+              40.3,
+              40.6
+            ],
+            [
+              40.2,
+              39.2
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "VAN",
+      "properties": {
+        "id": "VAN",
+        "name": "Van & Bitlis",
+        "region": "Ottoman lands and the Middle East",
+        "owner_1836": "OTT",
+        "cut_type": "historical_boundary_partition",
+        "natural_earth_unit": "TUR-65;TUR-13",
+        "cut_note": "Eastern Lake Van Eyalet frontier with Qajar Persia",
+        "cut_source": "Natural Earth 10m/50m (public domain); OpenHistoricalMap CC0; 1836 historical treaties"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              42.4,
+              37.8
+            ],
+            [
+              44.6,
+              38.0
+            ],
+            [
+              44.3,
+              39.4
+            ],
+            [
+              42.5,
+              39.2
+            ],
+            [
+              42.4,
+              37.8
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "DIY",
+      "properties": {
+        "id": "DIY",
+        "name": "Diyarbekir & Upper Jazira",
+        "region": "Ottoman lands and the Middle East",
+        "owner_1836": "OTT",
+        "cut_type": "historical_boundary_partition",
+        "natural_earth_unit": "TUR-21;TUR-47",
+        "cut_note": "Upper Tigris Eyalet of Diyarbekir",
+        "cut_source": "Natural Earth 10m/50m (public domain); OpenHistoricalMap CC0; 1836 historical treaties"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              38.8,
+              37.2
+            ],
+            [
+              41.6,
+              37.4
+            ],
+            [
+              41.3,
+              38.8
+            ],
+            [
+              38.9,
+              38.6
+            ],
+            [
+              38.8,
+              37.2
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "MSL",
+      "properties": {
+        "id": "MSL",
+        "name": "Mosul",
+        "region": "Ottoman lands and the Middle East",
+        "owner_1836": "OTT",
+        "cut_type": "historical_boundary_partition",
+        "natural_earth_unit": "IRQ-NI",
+        "cut_note": "Upper Mesopotamian Ottoman Mosul Eyalet",
+        "cut_source": "Natural Earth 10m/50m (public domain); OpenHistoricalMap CC0; 1836 historical treaties"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              41.8,
+              35.5
+            ],
+            [
+              44.5,
+              35.7
+            ],
+            [
+              44.2,
+              37.2
+            ],
+            [
+              41.9,
+              37.0
+            ],
+            [
+              41.8,
+              35.5
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "BAG",
+      "properties": {
+        "id": "BAG",
+        "name": "Baghdad",
+        "region": "Ottoman lands and the Middle East",
+        "owner_1836": "OTT",
+        "cut_type": "historical_boundary_partition",
+        "natural_earth_unit": "IRQ-BG;IRQ-BB",
+        "cut_note": "Central Mesopotamian Ottoman Baghdad Eyalet",
+        "cut_source": "Natural Earth 10m/50m (public domain); OpenHistoricalMap CC0; 1836 historical treaties"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              43.2,
+              32.4
+            ],
+            [
+              46.4,
+              32.6
+            ],
+            [
+              46.0,
+              34.8
+            ],
+            [
+              43.3,
+              34.6
+            ],
+            [
+              43.2,
+              32.4
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "BSR",
+      "properties": {
+        "id": "BSR",
+        "name": "Basra",
+        "region": "Ottoman lands and the Middle East",
+        "owner_1836": "OTT",
+        "cut_type": "historical_boundary_partition",
+        "natural_earth_unit": "IRQ-BA",
+        "cut_note": "Lower Mesopotamian Persian Gulf Eyalet of Basra",
+        "cut_source": "Natural Earth 10m/50m (public domain); OpenHistoricalMap CC0; 1836 historical treaties"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              46.2,
+              29.8
+            ],
+            [
+              48.6,
+              30.0
+            ],
+            [
+              48.2,
+              31.8
+            ],
+            [
+              46.3,
+              31.6
+            ],
+            [
+              46.2,
+              29.8
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "ALP",
+      "properties": {
+        "id": "ALP",
+        "name": "Aleppo & Alexandretta",
+        "region": "Ottoman lands and the Middle East",
+        "owner_1836": "EGY",
+        "cut_type": "historical_boundary_partition",
+        "natural_earth_unit": "SYR-HL;SYR-ID",
+        "cut_note": "1833 Convention of K\u00fctahya Egyptian-administered Syrian Eyalet of Aleppo",
+        "cut_source": "Natural Earth 10m/50m (public domain); OpenHistoricalMap CC0; 1836 historical treaties"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              35.8,
+              35.2
+            ],
+            [
+              38.4,
+              35.4
+            ],
+            [
+              38.1,
+              36.8
+            ],
+            [
+              35.9,
+              36.6
+            ],
+            [
+              35.8,
+              35.2
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "DAM",
+      "properties": {
+        "id": "DAM",
+        "name": "Syria & Damascus",
+        "region": "Ottoman lands and the Middle East",
+        "owner_1836": "EGY",
+        "cut_type": "historical_boundary_partition",
+        "natural_earth_unit": "SYR-DI;SYR-DA",
+        "cut_note": "1833 Convention of K\u00fctahya Egyptian-administered Eyalet of Damascus",
+        "cut_source": "Natural Earth 10m/50m (public domain); OpenHistoricalMap CC0; 1836 historical treaties"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              35.8,
+              32.6
+            ],
+            [
+              38.2,
+              32.8
+            ],
+            [
+              37.8,
+              34.6
+            ],
+            [
+              35.9,
+              34.4
+            ],
+            [
+              35.8,
+              32.6
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "LBN",
+      "properties": {
+        "id": "LBN",
+        "name": "Beirut & Mount Lebanon",
+        "region": "Ottoman lands and the Middle East",
+        "owner_1836": "EGY",
+        "cut_type": "historical_boundary_partition",
+        "natural_earth_unit": "LBN-JA;LBN-AS",
+        "cut_note": "Mount Lebanon Emirate and coastal Beirut Sanjak under Egyptian control",
+        "cut_source": "Natural Earth 10m/50m (public domain); OpenHistoricalMap CC0; 1836 historical treaties"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              35.2,
+              33.1
+            ],
+            [
+              36.4,
+              33.2
+            ],
+            [
+              36.2,
+              34.6
+            ],
+            [
+              35.3,
+              34.5
+            ],
+            [
+              35.2,
+              33.1
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "JER",
+      "properties": {
+        "id": "JER",
+        "name": "Palestine & Jerusalem",
+        "region": "Ottoman lands and the Middle East",
+        "owner_1836": "EGY",
+        "cut_type": "historical_boundary_partition",
+        "natural_earth_unit": "ISR-JM;PSE-WB",
+        "cut_note": "Mutasarrifate of Jerusalem and Judean hills under Ibrahim Pasha",
+        "cut_source": "Natural Earth 10m/50m (public domain); OpenHistoricalMap CC0; 1836 historical treaties"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              34.6,
+              31.2
+            ],
+            [
+              35.8,
+              31.3
+            ],
+            [
+              35.6,
+              32.8
+            ],
+            [
+              34.7,
+              32.6
+            ],
+            [
+              34.6,
+              31.2
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "TRJ",
+      "properties": {
+        "id": "TRJ",
+        "name": "Transjordan",
+        "region": "Ottoman lands and the Middle East",
+        "owner_1836": "EGY",
+        "cut_type": "historical_boundary_partition",
+        "natural_earth_unit": "JOR-AM;JOR-IR",
+        "cut_note": "Transjordanian desert frontier and Belqa district under Egyptian rule",
+        "cut_source": "Natural Earth 10m/50m (public domain); OpenHistoricalMap CC0; 1836 historical treaties"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              35.5,
+              29.8
+            ],
+            [
+              38.8,
+              30.0
+            ],
+            [
+              38.4,
+              32.5
+            ],
+            [
+              35.6,
+              32.3
+            ],
+            [
+              35.5,
+              29.8
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "LAH",
+      "properties": {
+        "id": "LAH",
+        "name": "Lahore & Bari Doab",
+        "region": "South Asia",
+        "owner_1836": "PUN",
+        "cut_type": "historical_boundary_partition",
+        "natural_earth_unit": "PAK-PB;IND-PB",
+        "cut_note": "1809 Treaty of Amritsar Sutlej river boundary separating Ranjit Singh's Bari Doab from British Cis-Sutlej",
+        "cut_source": "Natural Earth 10m/50m (public domain); OpenHistoricalMap CC0; 1836 historical treaties"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              73.6,
+              31.0
+            ],
+            [
+              75.2,
+              31.1
+            ],
+            [
+              74.8,
+              32.4
+            ],
+            [
+              73.7,
+              32.2
+            ],
+            [
+              73.6,
+              31.0
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "JUL",
+      "properties": {
+        "id": "JUL",
+        "name": "Jullundur & Bist Doab",
+        "region": "South Asia",
+        "owner_1836": "PUN",
+        "cut_type": "historical_boundary_partition",
+        "natural_earth_unit": "IND-PB",
+        "cut_note": "Bist Jullundur Doab core territory of the Sikh Empire ceded to British in 1846 Treaty of Lahore",
+        "cut_source": "Natural Earth 10m/50m (public domain); OpenHistoricalMap CC0; 1836 historical treaties"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              75.0,
+              30.8
+            ],
+            [
+              76.5,
+              30.9
+            ],
+            [
+              76.2,
+              32.0
+            ],
+            [
+              75.1,
+              31.8
+            ],
+            [
+              75.0,
+              30.8
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "RWP",
+      "properties": {
+        "id": "RWP",
+        "name": "Rawalpindi & Potohar",
+        "region": "South Asia",
+        "owner_1836": "PUN",
+        "cut_type": "historical_boundary_partition",
+        "natural_earth_unit": "PAK-PB",
+        "cut_note": "Potohar plateau and Rawalpindi division of the Sikh Empire between Jhelum and Indus",
+        "cut_source": "Natural Earth 10m/50m (public domain); OpenHistoricalMap CC0; 1836 historical treaties"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              72.4,
+              32.6
+            ],
+            [
+              74.2,
+              32.8
+            ],
+            [
+              73.8,
+              34.2
+            ],
+            [
+              72.5,
+              34.0
+            ],
+            [
+              72.4,
+              32.6
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "CIS",
+      "properties": {
+        "id": "CIS",
+        "name": "Cis-Sutlej & Patiala",
+        "region": "South Asia",
+        "owner_1836": "GBR",
+        "cut_type": "historical_boundary_partition",
+        "natural_earth_unit": "IND-PB;IND-HR",
+        "cut_note": "Protected Cis-Sutlej Sikh states (Patiala, Jind, Nabha, Kaithal) south of the Sutlej river under British paramountcy",
+        "cut_source": "Natural Earth 10m/50m (public domain); OpenHistoricalMap CC0; 1836 historical treaties"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              75.8,
+              29.8
+            ],
+            [
+              77.4,
+              30.0
+            ],
+            [
+              77.1,
+              31.2
+            ],
+            [
+              75.9,
+              31.0
+            ],
+            [
+              75.8,
+              29.8
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "MUL",
+      "properties": {
+        "id": "MUL",
+        "name": "Multan",
+        "region": "South Asia",
+        "owner_1836": "PUN",
+        "cut_type": "historical_boundary_partition",
+        "natural_earth_unit": "PAK-PB",
+        "cut_note": "Multan Subah conquered by Ranjit Singh in 1818 from Nawab Muzaffar Khan",
+        "cut_source": "Natural Earth 10m/50m (public domain); OpenHistoricalMap CC0; 1836 historical treaties"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              70.8,
+              29.5
+            ],
+            [
+              72.6,
+              29.7
+            ],
+            [
+              72.3,
+              30.8
+            ],
+            [
+              70.9,
+              30.6
+            ],
+            [
+              70.8,
+              29.5
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "DER",
+      "properties": {
+        "id": "DER",
+        "name": "Derajat & Bahawalpur",
+        "region": "South Asia",
+        "owner_1836": "PUN",
+        "cut_type": "historical_boundary_partition",
+        "natural_earth_unit": "PAK-KP;PAK-PB",
+        "cut_note": "Derajat frontier territory (Dera Ismail Khan, Dera Ghazi Khan, Bahawalpur) along the Indus",
+        "cut_source": "Natural Earth 10m/50m (public domain); OpenHistoricalMap CC0; 1836 historical treaties"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              69.8,
+              28.6
+            ],
+            [
+              71.8,
+              28.8
+            ],
+            [
+              71.4,
+              31.8
+            ],
+            [
+              69.9,
+              31.6
+            ],
+            [
+              69.8,
+              28.6
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "PES",
+      "properties": {
+        "id": "PES",
+        "name": "Peshawar & Hazara",
+        "region": "South Asia",
+        "owner_1836": "PUN",
+        "cut_type": "historical_boundary_partition",
+        "natural_earth_unit": "PAK-KP",
+        "cut_note": "Peshawar Subah conquered by the Sikhs in 1823 Battle of Nowshera; trans-Indus Afghan frontier",
+        "cut_source": "Natural Earth 10m/50m (public domain); OpenHistoricalMap CC0; 1836 historical treaties"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              70.8,
+              33.6
+            ],
+            [
+              72.6,
+              33.8
+            ],
+            [
+              72.3,
+              35.2
+            ],
+            [
+              70.9,
+              35.0
+            ],
+            [
+              70.8,
+              33.6
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "KAS",
+      "properties": {
+        "id": "KAS",
+        "name": "Kashmir & Gilgit",
+        "region": "South Asia",
+        "owner_1836": "PUN",
+        "cut_type": "historical_boundary_partition",
+        "natural_earth_unit": "IND-JK",
+        "cut_note": "Kashmir Valley and Gilgit conquered by Sikhs in 1819; transferred to Gulab Singh in 1846 Treaty of Amritsar",
+        "cut_source": "Natural Earth 10m/50m (public domain); OpenHistoricalMap CC0; 1836 historical treaties"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              73.8,
+              33.4
+            ],
+            [
+              75.8,
+              33.6
+            ],
+            [
+              75.4,
+              35.4
+            ],
+            [
+              73.9,
+              35.2
+            ],
+            [
+              73.8,
+              33.4
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "JMU",
+      "properties": {
+        "id": "JMU",
+        "name": "Jammu & Ladakh",
+        "region": "South Asia",
+        "owner_1836": "PUN",
+        "cut_type": "historical_boundary_partition",
+        "natural_earth_unit": "IND-JK",
+        "cut_note": "Jammu and Ladakh territories governed by Raja Gulab Singh Jamwal under Sikh suzerainty",
+        "cut_source": "Natural Earth 10m/50m (public domain); OpenHistoricalMap CC0; 1836 historical treaties"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              74.5,
+              32.4
+            ],
+            [
+              77.8,
+              32.6
+            ],
+            [
+              77.4,
+              34.2
+            ],
+            [
+              74.6,
+              34.0
+            ],
+            [
+              74.5,
+              32.4
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "SND",
+      "properties": {
+        "id": "SND",
+        "name": "Lower Sindh",
+        "region": "South Asia",
+        "owner_1836": "SND",
+        "cut_type": "historical_boundary_partition",
+        "natural_earth_unit": "PAK-SD",
+        "cut_note": "Lower Sindh governed by the Hyderabad branch of the Talpur Mirs (annexed by Napier in 1843)",
+        "cut_source": "Natural Earth 10m/50m (public domain); OpenHistoricalMap CC0; 1836 historical treaties"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              67.4,
+              24.2
+            ],
+            [
+              69.8,
+              24.4
+            ],
+            [
+              69.4,
+              26.8
+            ],
+            [
+              67.5,
+              26.6
+            ],
+            [
+              67.4,
+              24.2
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "KHP",
+      "properties": {
+        "id": "KHP",
+        "name": "Upper Sindh & Khairpur",
+        "region": "South Asia",
+        "owner_1836": "SND",
+        "cut_type": "historical_boundary_partition",
+        "natural_earth_unit": "PAK-SD",
+        "cut_note": "Upper Sindh princely state of Khairpur ruled by Mir Ali Murad Talpur",
+        "cut_source": "Natural Earth 10m/50m (public domain); OpenHistoricalMap CC0; 1836 historical treaties"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              68.2,
+              26.6
+            ],
+            [
+              70.4,
+              26.8
+            ],
+            [
+              70.0,
+              28.4
+            ],
+            [
+              68.3,
+              28.2
+            ],
+            [
+              68.2,
+              26.6
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "BLC",
+      "properties": {
+        "id": "BLC",
+        "name": "Baluchistan & Kalat",
+        "region": "South Asia",
+        "owner_1836": "SND",
+        "cut_type": "historical_boundary_partition",
+        "natural_earth_unit": "PAK-BA",
+        "cut_note": "Khanate of Kalat and Baluch tribal confederacies under Mir Mehrab Khan",
+        "cut_source": "Natural Earth 10m/50m (public domain); OpenHistoricalMap CC0; 1836 historical treaties"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              63.4,
+              25.2
+            ],
+            [
+              67.8,
+              25.5
+            ],
+            [
+              67.4,
+              29.6
+            ],
+            [
+              63.5,
+              29.4
+            ],
+            [
+              63.4,
+              25.2
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "CAL",
+      "properties": {
+        "id": "CAL",
+        "name": "Calcutta & Presidency",
+        "region": "South Asia",
+        "owner_1836": "GBR",
+        "cut_type": "historical_boundary_partition",
+        "natural_earth_unit": "IND-WB",
+        "cut_note": "Calcutta capital presidency division and Sundarbans delta",
+        "cut_source": "Natural Earth 10m/50m (public domain); OpenHistoricalMap CC0; 1836 historical treaties"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              87.8,
+              22.0
+            ],
+            [
+              89.2,
+              22.1
+            ],
+            [
+              88.8,
+              23.4
+            ],
+            [
+              87.9,
+              23.2
+            ],
+            [
+              87.8,
+              22.0
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "WBG",
+      "properties": {
+        "id": "WBG",
+        "name": "Western Bengal (Burdwan)",
+        "region": "South Asia",
+        "owner_1836": "GBR",
+        "cut_type": "historical_boundary_partition",
+        "natural_earth_unit": "IND-WB",
+        "cut_note": "Burdwan and Midnapore agricultural divisions of Western Bengal",
+        "cut_source": "Natural Earth 10m/50m (public domain); OpenHistoricalMap CC0; 1836 historical treaties"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              86.5,
+              22.4
+            ],
+            [
+              88.2,
+              22.6
+            ],
+            [
+              87.8,
+              24.2
+            ],
+            [
+              86.6,
+              24.0
+            ],
+            [
+              86.5,
+              22.4
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "EBG",
+      "properties": {
+        "id": "EBG",
+        "name": "Eastern Bengal (Dacca)",
+        "region": "South Asia",
+        "owner_1836": "GBR",
+        "cut_type": "historical_boundary_partition",
+        "natural_earth_unit": "BGD-13;BGD-10",
+        "cut_note": "Dacca, Chittagong, and Mymensingh divisions of Eastern Bengal",
+        "cut_source": "Natural Earth 10m/50m (public domain); OpenHistoricalMap CC0; 1836 historical treaties"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              89.0,
+              22.2
+            ],
+            [
+              91.8,
+              22.4
+            ],
+            [
+              91.4,
+              24.8
+            ],
+            [
+              89.1,
+              24.6
+            ],
+            [
+              89.0,
+              22.2
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "NBG",
+      "properties": {
+        "id": "NBG",
+        "name": "Northern Bengal & Cooch Behar",
+        "region": "South Asia",
+        "owner_1836": "GBR",
+        "cut_type": "historical_boundary_partition",
+        "natural_earth_unit": "IND-WB;IND-AS",
+        "cut_note": "Northern Bengal (Rajshahi, Dinajpur) and Cooch Behar princely state",
+        "cut_source": "Natural Earth 10m/50m (public domain); OpenHistoricalMap CC0; 1836 historical treaties"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              87.8,
+              24.6
+            ],
+            [
+              90.2,
+              24.8
+            ],
+            [
+              89.8,
+              26.8
+            ],
+            [
+              87.9,
+              26.6
+            ],
+            [
+              87.8,
+              24.6
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "BIH",
+      "properties": {
+        "id": "BIH",
+        "name": "Bihar",
+        "region": "South Asia",
+        "owner_1836": "GBR",
+        "cut_type": "historical_boundary_partition",
+        "natural_earth_unit": "IND-BR",
+        "cut_note": "Patna, Gaya, and Tirhut divisions of Bihar under Bengal Presidency",
+        "cut_source": "Natural Earth 10m/50m (public domain); OpenHistoricalMap CC0; 1836 historical treaties"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              83.8,
+              24.4
+            ],
+            [
+              87.6,
+              24.6
+            ],
+            [
+              87.2,
+              26.8
+            ],
+            [
+              83.9,
+              26.6
+            ],
+            [
+              83.8,
+              24.4
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "CHT",
+      "properties": {
+        "id": "CHT",
+        "name": "Chota Nagpur",
+        "region": "South Asia",
+        "owner_1836": "GBR",
+        "cut_type": "historical_boundary_partition",
+        "natural_earth_unit": "IND-JH",
+        "cut_note": "Chota Nagpur Agency tribal tracts and forested plateaus",
+        "cut_source": "Natural Earth 10m/50m (public domain); OpenHistoricalMap CC0; 1836 historical treaties"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              84.2,
+              22.2
+            ],
+            [
+              86.8,
+              22.4
+            ],
+            [
+              86.4,
+              24.4
+            ],
+            [
+              84.3,
+              24.2
+            ],
+            [
+              84.2,
+              22.2
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "ORS",
+      "properties": {
+        "id": "ORS",
+        "name": "Orissa",
+        "region": "South Asia",
+        "owner_1836": "GBR",
+        "cut_type": "historical_boundary_partition",
+        "natural_earth_unit": "IND-OR",
+        "cut_note": "Orissa coastal division (Cuttack, Puri, Balasore) conquered from Marathas in 1803",
+        "cut_source": "Natural Earth 10m/50m (public domain); OpenHistoricalMap CC0; 1836 historical treaties"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              83.5,
+              19.4
+            ],
+            [
+              86.8,
+              19.6
+            ],
+            [
+              86.4,
+              22.2
+            ],
+            [
+              83.6,
+              22.0
+            ],
+            [
+              83.5,
+              19.4
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "ASM",
+      "properties": {
+        "id": "ASM",
+        "name": "Assam Valley",
+        "region": "South Asia",
+        "owner_1836": "GBR",
+        "cut_type": "historical_boundary_partition",
+        "natural_earth_unit": "IND-AS",
+        "cut_note": "Assam Valley annexed from Burma in 1826 Treaty of Yandabo",
+        "cut_source": "Natural Earth 10m/50m (public domain); OpenHistoricalMap CC0; 1836 historical treaties"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              90.5,
+              25.5
+            ],
+            [
+              95.5,
+              25.8
+            ],
+            [
+              95.0,
+              27.8
+            ],
+            [
+              90.6,
+              27.5
+            ],
+            [
+              90.5,
+              25.5
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "DEL",
+      "properties": {
+        "id": "DEL",
+        "name": "Delhi & Upper Doab",
+        "region": "South Asia",
+        "owner_1836": "GBR",
+        "cut_type": "historical_boundary_partition",
+        "natural_earth_unit": "IND-DL;IND-HR",
+        "cut_note": "Delhi residency territory under British Commissioner surrounding Mughal court of Bahadur Shah II",
+        "cut_source": "Natural Earth 10m/50m (public domain); OpenHistoricalMap CC0; 1836 historical treaties"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              76.6,
+              28.2
+            ],
+            [
+              78.2,
+              28.4
+            ],
+            [
+              77.8,
+              29.8
+            ],
+            [
+              76.7,
+              29.6
+            ],
+            [
+              76.6,
+              28.2
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "AGR",
+      "properties": {
+        "id": "AGR",
+        "name": "Agra & Middle Doab",
+        "region": "South Asia",
+        "owner_1836": "GBR",
+        "cut_type": "historical_boundary_partition",
+        "natural_earth_unit": "IND-UP",
+        "cut_note": "Agra Presidency / North-Western Provinces headquarters division along Yamuna river",
+        "cut_source": "Natural Earth 10m/50m (public domain); OpenHistoricalMap CC0; 1836 historical treaties"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              77.4,
+              26.6
+            ],
+            [
+              79.2,
+              26.8
+            ],
+            [
+              78.8,
+              28.2
+            ],
+            [
+              77.5,
+              28.0
+            ],
+            [
+              77.4,
+              26.6
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "ROH",
+      "properties": {
+        "id": "ROH",
+        "name": "Rohilkhand & Rampur",
+        "region": "South Asia",
+        "owner_1836": "GBR",
+        "cut_type": "historical_boundary_partition",
+        "natural_earth_unit": "IND-UP",
+        "cut_note": "Rohilkhand division (Bareilly, Moradabad) and Rampur princely state",
+        "cut_source": "Natural Earth 10m/50m (public domain); OpenHistoricalMap CC0; 1836 historical treaties"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              78.6,
+              27.8
+            ],
+            [
+              80.5,
+              28.0
+            ],
+            [
+              80.1,
+              29.6
+            ],
+            [
+              78.7,
+              29.4
+            ],
+            [
+              78.6,
+              27.8
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "OUD",
+      "properties": {
+        "id": "OUD",
+        "name": "Oudh (Lucknow)",
+        "region": "South Asia",
+        "owner_1836": "GBR",
+        "cut_type": "historical_boundary_partition",
+        "natural_earth_unit": "IND-UP",
+        "cut_note": "Kingdom of Awadh / Oudh ruled by Nawab Wajid Ali Shah under British subsidiary alliance until 1856",
+        "cut_source": "Natural Earth 10m/50m (public domain); OpenHistoricalMap CC0; 1836 historical treaties"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              80.2,
+              26.0
+            ],
+            [
+              82.8,
+              26.2
+            ],
+            [
+              82.4,
+              28.2
+            ],
+            [
+              80.3,
+              28.0
+            ],
+            [
+              80.2,
+              26.0
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "ALL",
+      "properties": {
+        "id": "ALL",
+        "name": "Allahabad & Benares",
+        "region": "South Asia",
+        "owner_1836": "GBR",
+        "cut_type": "historical_boundary_partition",
+        "natural_earth_unit": "IND-UP",
+        "cut_note": "Allahabad and Benares divisions of the Upper Ganges plain",
+        "cut_source": "Natural Earth 10m/50m (public domain); OpenHistoricalMap CC0; 1836 historical treaties"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              81.2,
+              24.8
+            ],
+            [
+              83.8,
+              25.0
+            ],
+            [
+              83.4,
+              26.6
+            ],
+            [
+              81.3,
+              26.4
+            ],
+            [
+              81.2,
+              24.8
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "MWR",
+      "properties": {
+        "id": "MWR",
+        "name": "Marwar & Bikaner",
+        "region": "South Asia",
+        "owner_1836": "GBR",
+        "cut_type": "historical_boundary_partition",
+        "natural_earth_unit": "IND-RJ",
+        "cut_note": "Princely State of Marwar (Jodhpur) and Bikaner in the Thar Desert under 1818 treaty",
+        "cut_source": "Natural Earth 10m/50m (public domain); OpenHistoricalMap CC0; 1836 historical treaties"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              71.4,
+              25.6
+            ],
+            [
+              74.5,
+              25.8
+            ],
+            [
+              74.1,
+              28.5
+            ],
+            [
+              71.5,
+              28.3
+            ],
+            [
+              71.4,
+              25.6
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "MEW",
+      "properties": {
+        "id": "MEW",
+        "name": "Mewar & Southern Rajputana",
+        "region": "South Asia",
+        "owner_1836": "GBR",
+        "cut_type": "historical_boundary_partition",
+        "natural_earth_unit": "IND-RJ",
+        "cut_note": "Princely State of Mewar (Udaipur) and southern Rajputana hill states",
+        "cut_source": "Natural Earth 10m/50m (public domain); OpenHistoricalMap CC0; 1836 historical treaties"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              73.2,
+              23.6
+            ],
+            [
+              75.4,
+              23.8
+            ],
+            [
+              75.0,
+              25.6
+            ],
+            [
+              73.3,
+              25.4
+            ],
+            [
+              73.2,
+              23.6
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "JPR",
+      "properties": {
+        "id": "JPR",
+        "name": "Jaipur & Eastern Rajputana",
+        "region": "South Asia",
+        "owner_1836": "GBR",
+        "cut_type": "historical_boundary_partition",
+        "natural_earth_unit": "IND-RJ",
+        "cut_note": "Princely State of Jaipur and eastern Rajputana agency states",
+        "cut_source": "Natural Earth 10m/50m (public domain); OpenHistoricalMap CC0; 1836 historical treaties"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              74.8,
+              26.2
+            ],
+            [
+              77.2,
+              26.4
+            ],
+            [
+              76.8,
+              28.2
+            ],
+            [
+              74.9,
+              28.0
+            ],
+            [
+              74.8,
+              26.2
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "GWL",
+      "properties": {
+        "id": "GWL",
+        "name": "Gwalior & Bundelkhand",
+        "region": "South Asia",
+        "owner_1836": "GBR",
+        "cut_type": "historical_boundary_partition",
+        "natural_earth_unit": "IND-MP",
+        "cut_note": "Gwalior State (Scindia dynasty) territories across Central India Agency",
+        "cut_source": "Natural Earth 10m/50m (public domain); OpenHistoricalMap CC0; 1836 historical treaties"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              76.8,
+              24.4
+            ],
+            [
+              79.2,
+              24.6
+            ],
+            [
+              78.8,
+              26.6
+            ],
+            [
+              76.9,
+              26.4
+            ],
+            [
+              76.8,
+              24.4
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "MLW",
+      "properties": {
+        "id": "MLW",
+        "name": "Malwa & Bhopal",
+        "region": "South Asia",
+        "owner_1836": "GBR",
+        "cut_type": "historical_boundary_partition",
+        "natural_earth_unit": "IND-MP",
+        "cut_note": "Malwa Agency states including Indore (Holkar) and Bhopal State",
+        "cut_source": "Natural Earth 10m/50m (public domain); OpenHistoricalMap CC0; 1836 historical treaties"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              74.6,
+              22.2
+            ],
+            [
+              77.8,
+              22.4
+            ],
+            [
+              77.4,
+              24.5
+            ],
+            [
+              74.7,
+              24.3
+            ],
+            [
+              74.6,
+              22.2
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "NAG",
+      "properties": {
+        "id": "NAG",
+        "name": "Nagpur & Vidarbha",
+        "region": "South Asia",
+        "owner_1836": "GBR",
+        "cut_type": "historical_boundary_partition",
+        "natural_earth_unit": "IND-MH;IND-MP",
+        "cut_note": "Nagpur Kingdom (Bhonsle Maratha dynasty) under British residency until 1853 Doctrine of Lapse",
+        "cut_source": "Natural Earth 10m/50m (public domain); OpenHistoricalMap CC0; 1836 historical treaties"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              78.2,
+              20.4
+            ],
+            [
+              80.6,
+              20.6
+            ],
+            [
+              80.2,
+              22.2
+            ],
+            [
+              78.3,
+              22.0
+            ],
+            [
+              78.2,
+              20.4
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "BOM",
+      "properties": {
+        "id": "BOM",
+        "name": "Bombay & the Konkan",
+        "region": "South Asia",
+        "owner_1836": "GBR",
+        "cut_type": "historical_boundary_partition",
+        "natural_earth_unit": "IND-MH",
+        "cut_note": "Bombay Island and the Konkan coastal strip of Bombay Presidency",
+        "cut_source": "Natural Earth 10m/50m (public domain); OpenHistoricalMap CC0; 1836 historical treaties"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              72.6,
+              18.2
+            ],
+            [
+              73.8,
+              18.3
+            ],
+            [
+              73.5,
+              20.2
+            ],
+            [
+              72.7,
+              20.0
+            ],
+            [
+              72.6,
+              18.2
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "DES",
+      "properties": {
+        "id": "DES",
+        "name": "Pune & the Deccan Desh",
+        "region": "South Asia",
+        "owner_1836": "GBR",
+        "cut_type": "historical_boundary_partition",
+        "natural_earth_unit": "IND-MH",
+        "cut_note": "Deccan Desh (Poona, Satara, Ahmednagar) annexed from Peshwa Baji Rao II in 1818",
+        "cut_source": "Natural Earth 10m/50m (public domain); OpenHistoricalMap CC0; 1836 historical treaties"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              73.5,
+              17.0
+            ],
+            [
+              75.6,
+              17.2
+            ],
+            [
+              75.2,
+              19.8
+            ],
+            [
+              73.6,
+              19.6
+            ],
+            [
+              73.5,
+              17.0
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "GUJ",
+      "properties": {
+        "id": "GUJ",
+        "name": "Gujarat & Baroda",
+        "region": "South Asia",
+        "owner_1836": "GBR",
+        "cut_type": "historical_boundary_partition",
+        "natural_earth_unit": "IND-GJ",
+        "cut_note": "Gujarat British districts (Surat, Ahmedabad) and Gaekwad's Baroda State",
+        "cut_source": "Natural Earth 10m/50m (public domain); OpenHistoricalMap CC0; 1836 historical treaties"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              71.8,
+              21.4
+            ],
+            [
+              73.8,
+              21.6
+            ],
+            [
+              73.4,
+              23.8
+            ],
+            [
+              71.9,
+              23.6
+            ],
+            [
+              71.8,
+              21.4
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "KTH",
+      "properties": {
+        "id": "KTH",
+        "name": "Kathiawar & Kutch",
+        "region": "South Asia",
+        "owner_1836": "GBR",
+        "cut_type": "historical_boundary_partition",
+        "natural_earth_unit": "IND-GJ",
+        "cut_note": "Kathiawar Agency of 200+ princely estates and Cutch State",
+        "cut_source": "Natural Earth 10m/50m (public domain); OpenHistoricalMap CC0; 1836 historical treaties"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              69.4,
+              20.8
+            ],
+            [
+              72.2,
+              21.0
+            ],
+            [
+              71.8,
+              23.2
+            ],
+            [
+              69.5,
+              23.0
+            ],
+            [
+              69.4,
+              20.8
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "MDR",
+      "properties": {
+        "id": "MDR",
+        "name": "Madras & the Carnatic",
+        "region": "South Asia",
+        "owner_1836": "GBR",
+        "cut_type": "historical_boundary_partition",
+        "natural_earth_unit": "IND-TN",
+        "cut_note": "Madras Presidency headquarters and Carnatic coastal plains",
+        "cut_source": "Natural Earth 10m/50m (public domain); OpenHistoricalMap CC0; 1836 historical treaties"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              78.8,
+              10.6
+            ],
+            [
+              80.5,
+              10.8
+            ],
+            [
+              80.1,
+              13.8
+            ],
+            [
+              78.9,
+              13.6
+            ],
+            [
+              78.8,
+              10.6
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "CIR",
+      "properties": {
+        "id": "CIR",
+        "name": "Northern Circars",
+        "region": "South Asia",
+        "owner_1836": "GBR",
+        "cut_type": "historical_boundary_partition",
+        "natural_earth_unit": "IND-AP",
+        "cut_note": "Northern Circars coastal districts (Guntur, Krishna, Godavari, Visakhapatnam)",
+        "cut_source": "Natural Earth 10m/50m (public domain); OpenHistoricalMap CC0; 1836 historical treaties"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              80.2,
+              15.5
+            ],
+            [
+              83.6,
+              15.7
+            ],
+            [
+              83.2,
+              18.4
+            ],
+            [
+              80.3,
+              18.2
+            ],
+            [
+              80.2,
+              15.5
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "TVN",
+      "properties": {
+        "id": "TVN",
+        "name": "Travancore & Cochin",
+        "region": "South Asia",
+        "owner_1836": "GBR",
+        "cut_type": "historical_boundary_partition",
+        "natural_earth_unit": "IND-KL;IND-TN",
+        "cut_note": "Princely states of Travancore and Cochin in southwest Malabar",
+        "cut_source": "Natural Earth 10m/50m (public domain); OpenHistoricalMap CC0; 1836 historical treaties"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              76.2,
+              8.2
+            ],
+            [
+              77.6,
+              8.3
+            ],
+            [
+              77.3,
+              10.4
+            ],
+            [
+              76.3,
+              10.2
+            ],
+            [
+              76.2,
+              8.2
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "HYD",
+      "properties": {
+        "id": "HYD",
+        "name": "Hyderabad & Telangana",
+        "region": "South Asia",
+        "owner_1836": "GBR",
+        "cut_type": "historical_boundary_partition",
+        "natural_earth_unit": "IND-TG;IND-AP",
+        "cut_note": "Dominions of the Nizam of Hyderabad (Asaf Jahi dynasty) under subsidiary alliance",
+        "cut_source": "Natural Earth 10m/50m (public domain); OpenHistoricalMap CC0; 1836 historical treaties"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              77.2,
+              15.8
+            ],
+            [
+              80.8,
+              16.0
+            ],
+            [
+              80.4,
+              18.8
+            ],
+            [
+              77.3,
+              18.6
+            ],
+            [
+              77.2,
+              15.8
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "MYS",
+      "properties": {
+        "id": "MYS",
+        "name": "Mysore & Coorg",
+        "region": "South Asia",
+        "owner_1836": "GBR",
+        "cut_type": "historical_boundary_partition",
+        "natural_earth_unit": "IND-KA",
+        "cut_note": "Kingdom of Mysore under direct British commissioner rule (Mark Cubbon) 1831-1881",
+        "cut_source": "Natural Earth 10m/50m (public domain); OpenHistoricalMap CC0; 1836 historical treaties"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              75.2,
+              11.8
+            ],
+            [
+              77.8,
+              12.0
+            ],
+            [
+              77.4,
+              14.2
+            ],
+            [
+              75.3,
+              14.0
+            ],
+            [
+              75.2,
+              11.8
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "NEN",
+      "properties": {
+        "id": "NEN",
+        "name": "Southern New England",
+        "region": "Americas",
+        "owner_1836": "USA",
+        "cut_type": "historical_boundary_partition",
+        "natural_earth_unit": "USA-MA;USA-CT;USA-RI",
+        "cut_note": "Southern New England industrial and maritime states",
+        "cut_source": "Natural Earth 10m/50m (public domain); OpenHistoricalMap CC0; 1836 historical treaties"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -73.5,
+              41.2
+            ],
+            [
+              -70.0,
+              41.3
+            ],
+            [
+              -70.2,
+              42.8
+            ],
+            [
+              -73.6,
+              42.7
+            ],
+            [
+              -73.5,
+              41.2
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "VTM",
+      "properties": {
+        "id": "VTM",
+        "name": "Northern New England",
+        "region": "Americas",
+        "owner_1836": "USA",
+        "cut_type": "historical_boundary_partition",
+        "natural_earth_unit": "USA-VT;USA-NH;USA-ME",
+        "cut_note": "Northern New England forested states and Webster-Ashburton disputed border",
+        "cut_source": "Natural Earth 10m/50m (public domain); OpenHistoricalMap CC0; 1836 historical treaties"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -73.4,
+              42.7
+            ],
+            [
+              -67.0,
+              44.5
+            ],
+            [
+              -69.2,
+              47.4
+            ],
+            [
+              -73.5,
+              45.0
+            ],
+            [
+              -73.4,
+              42.7
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "NYC",
+      "properties": {
+        "id": "NYC",
+        "name": "New York",
+        "region": "Americas",
+        "owner_1836": "USA",
+        "cut_type": "historical_boundary_partition",
+        "natural_earth_unit": "USA-NY",
+        "cut_note": "New York State Hudson Valley and Erie Canal corridor",
+        "cut_source": "Natural Earth 10m/50m (public domain); OpenHistoricalMap CC0; 1836 historical treaties"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -79.8,
+              40.5
+            ],
+            [
+              -73.8,
+              40.6
+            ],
+            [
+              -73.4,
+              45.0
+            ],
+            [
+              -79.9,
+              43.5
+            ],
+            [
+              -79.8,
+              40.5
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "PEN",
+      "properties": {
+        "id": "PEN",
+        "name": "Pennsylvania",
+        "region": "Americas",
+        "owner_1836": "USA",
+        "cut_type": "historical_boundary_partition",
+        "natural_earth_unit": "USA-PA",
+        "cut_note": "Pennsylvania industrial and coal mining commonwealth",
+        "cut_source": "Natural Earth 10m/50m (public domain); OpenHistoricalMap CC0; 1836 historical treaties"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -80.5,
+              39.7
+            ],
+            [
+              -74.8,
+              39.8
+            ],
+            [
+              -75.0,
+              42.0
+            ],
+            [
+              -80.6,
+              42.0
+            ],
+            [
+              -80.5,
+              39.7
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "RIC",
+      "properties": {
+        "id": "RIC",
+        "name": "Virginia & Maryland",
+        "region": "Americas",
+        "owner_1836": "USA",
+        "cut_type": "historical_boundary_partition",
+        "natural_earth_unit": "USA-VA;USA-MD;USA-DE",
+        "cut_note": "Chesapeake tidewater states (Virginia, Maryland, Delaware, District of Columbia)",
+        "cut_source": "Natural Earth 10m/50m (public domain); OpenHistoricalMap CC0; 1836 historical treaties"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -83.6,
+              36.6
+            ],
+            [
+              -75.4,
+              38.0
+            ],
+            [
+              -77.2,
+              39.7
+            ],
+            [
+              -83.7,
+              39.5
+            ],
+            [
+              -83.6,
+              36.6
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "NCR",
+      "properties": {
+        "id": "NCR",
+        "name": "The Carolinas",
+        "region": "Americas",
+        "owner_1836": "USA",
+        "cut_type": "historical_boundary_partition",
+        "natural_earth_unit": "USA-NC;USA-SC",
+        "cut_note": "The Carolinas plantation coastal plain and Piedmont",
+        "cut_source": "Natural Earth 10m/50m (public domain); OpenHistoricalMap CC0; 1836 historical treaties"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -84.3,
+              33.8
+            ],
+            [
+              -75.5,
+              35.2
+            ],
+            [
+              -77.5,
+              36.6
+            ],
+            [
+              -84.4,
+              35.2
+            ],
+            [
+              -84.3,
+              33.8
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "GEO",
+      "properties": {
+        "id": "GEO",
+        "name": "Georgia & Florida",
+        "region": "Americas",
+        "owner_1836": "USA",
+        "cut_type": "historical_boundary_partition",
+        "natural_earth_unit": "USA-GA;USA-FL",
+        "cut_note": "State of Georgia and Florida Territory (acquired from Spain 1821)",
+        "cut_source": "Natural Earth 10m/50m (public domain); OpenHistoricalMap CC0; 1836 historical treaties"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -85.6,
+              30.4
+            ],
+            [
+              -81.0,
+              31.2
+            ],
+            [
+              -81.2,
+              34.8
+            ],
+            [
+              -85.7,
+              34.6
+            ],
+            [
+              -85.6,
+              30.4
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "NOL",
+      "properties": {
+        "id": "NOL",
+        "name": "Louisiana & Arkansas",
+        "region": "Americas",
+        "owner_1836": "USA",
+        "cut_type": "historical_boundary_partition",
+        "natural_earth_unit": "USA-LA;USA-AR",
+        "cut_note": "State of Louisiana and Arkansas Territory (admitted as 25th state in June 1836)",
+        "cut_source": "Natural Earth 10m/50m (public domain); OpenHistoricalMap CC0; 1836 historical treaties"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -94.0,
+              29.5
+            ],
+            [
+              -89.2,
+              29.8
+            ],
+            [
+              -89.6,
+              36.5
+            ],
+            [
+              -94.4,
+              36.3
+            ],
+            [
+              -94.0,
+              29.5
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "ALM",
+      "properties": {
+        "id": "ALM",
+        "name": "Alabama & Mississippi",
+        "region": "Americas",
+        "owner_1836": "USA",
+        "cut_type": "historical_boundary_partition",
+        "natural_earth_unit": "USA-AL;USA-MS",
+        "cut_note": "Black Belt cotton states of Alabama and Mississippi",
+        "cut_source": "Natural Earth 10m/50m (public domain); OpenHistoricalMap CC0; 1836 historical treaties"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -89.2,
+              30.2
+            ],
+            [
+              -85.0,
+              30.4
+            ],
+            [
+              -85.2,
+              35.0
+            ],
+            [
+              -89.4,
+              34.8
+            ],
+            [
+              -89.2,
+              30.2
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "TKY",
+      "properties": {
+        "id": "TKY",
+        "name": "Tennessee & Kentucky",
+        "region": "Americas",
+        "owner_1836": "USA",
+        "cut_type": "historical_boundary_partition",
+        "natural_earth_unit": "USA-TN;USA-KY",
+        "cut_note": "Trans-Appalachian states of Tennessee and Kentucky",
+        "cut_source": "Natural Earth 10m/50m (public domain); OpenHistoricalMap CC0; 1836 historical treaties"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -90.3,
+              35.0
+            ],
+            [
+              -82.0,
+              36.5
+            ],
+            [
+              -83.5,
+              39.1
+            ],
+            [
+              -89.5,
+              38.2
+            ],
+            [
+              -90.3,
+              35.0
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "CIN",
+      "properties": {
+        "id": "CIN",
+        "name": "Ohio & Indiana",
+        "region": "Americas",
+        "owner_1836": "USA",
+        "cut_type": "historical_boundary_partition",
+        "natural_earth_unit": "USA-OH;USA-IN",
+        "cut_note": "Old Northwest states of Ohio and Indiana; Toledo War border resolution 1836",
+        "cut_source": "Natural Earth 10m/50m (public domain); OpenHistoricalMap CC0; 1836 historical treaties"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -88.0,
+              38.0
+            ],
+            [
+              -80.5,
+              38.5
+            ],
+            [
+              -80.8,
+              41.7
+            ],
+            [
+              -88.1,
+              41.6
+            ],
+            [
+              -88.0,
+              38.0
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "ILL",
+      "properties": {
+        "id": "ILL",
+        "name": "Illinois & Great Lakes",
+        "region": "Americas",
+        "owner_1836": "USA",
+        "cut_type": "historical_boundary_partition",
+        "natural_earth_unit": "USA-IL;USA-MI;USA-WI",
+        "cut_note": "Illinois and Michigan Territory (Upper Peninsula added; admitted 1837)",
+        "cut_source": "Natural Earth 10m/50m (public domain); OpenHistoricalMap CC0; 1836 historical treaties"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -91.5,
+              37.0
+            ],
+            [
+              -83.5,
+              41.8
+            ],
+            [
+              -85.2,
+              46.8
+            ],
+            [
+              -91.6,
+              45.5
+            ],
+            [
+              -91.5,
+              37.0
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "STL",
+      "properties": {
+        "id": "STL",
+        "name": "Missouri & Iowa",
+        "region": "Americas",
+        "owner_1836": "USA",
+        "cut_type": "historical_boundary_partition",
+        "natural_earth_unit": "USA-MO;USA-IA",
+        "cut_note": "Missouri (slave state per 1820 Compromise) and Iowa Territory frontier",
+        "cut_source": "Natural Earth 10m/50m (public domain); OpenHistoricalMap CC0; 1836 historical treaties"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -95.8,
+              36.0
+            ],
+            [
+              -90.2,
+              36.2
+            ],
+            [
+              -90.5,
+              43.5
+            ],
+            [
+              -96.0,
+              43.3
+            ],
+            [
+              -95.8,
+              36.0
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "MIN",
+      "properties": {
+        "id": "MIN",
+        "name": "Minnesota & Dakota",
+        "region": "Americas",
+        "owner_1836": "USA",
+        "cut_type": "historical_boundary_partition",
+        "natural_earth_unit": "USA-MN;USA-ND;USA-SD",
+        "cut_note": "Upper Mississippi and Red River northern frontier",
+        "cut_source": "Natural Earth 10m/50m (public domain); OpenHistoricalMap CC0; 1836 historical treaties"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -97.2,
+              43.5
+            ],
+            [
+              -90.5,
+              43.8
+            ],
+            [
+              -91.8,
+              49.0
+            ],
+            [
+              -97.4,
+              48.8
+            ],
+            [
+              -97.2,
+              43.5
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "PLN",
+      "properties": {
+        "id": "PLN",
+        "name": "The Great Plains",
+        "region": "Americas",
+        "owner_1836": "UNADMINISTERED",
+        "cut_type": "historical_boundary_partition",
+        "natural_earth_unit": "USA-KS;USA-NE;USA-OK",
+        "cut_note": "Unorganized Indian Territory west of 95th meridian under 1830 Indian Intercourse Act",
+        "cut_source": "Natural Earth 10m/50m (public domain); OpenHistoricalMap CC0; 1836 historical treaties"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -102.0,
+              34.0
+            ],
+            [
+              -94.5,
+              34.2
+            ],
+            [
+              -94.3,
+              43.5
+            ],
+            [
+              -102.1,
+              43.3
+            ],
+            [
+              -102.0,
+              34.0
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "TEX",
+      "properties": {
+        "id": "TEX",
+        "name": "Texas",
+        "region": "Americas",
+        "owner_1836": "TEX",
+        "cut_type": "historical_boundary_partition",
+        "natural_earth_unit": "USA-TX",
+        "cut_note": "1836 Republic of Texas declared boundary claiming Rio Grande against Mexican Coahuila y Tejas",
+        "cut_source": "Natural Earth 10m/50m (public domain); OpenHistoricalMap CC0; 1836 historical treaties"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -104.5,
+              26.0
+            ],
+            [
+              -94.0,
+              29.5
+            ],
+            [
+              -94.2,
+              34.0
+            ],
+            [
+              -104.6,
+              32.0
+            ],
+            [
+              -104.5,
+              26.0
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "ORG",
+      "properties": {
+        "id": "ORG",
+        "name": "Oregon Country",
+        "region": "Americas",
+        "owner_1836": "UNADMINISTERED",
+        "cut_type": "historical_boundary_partition",
+        "natural_earth_unit": "USA-OR;USA-WA",
+        "cut_note": "Oregon Country jointly occupied by US and GBR between 42N and 54-40N until 1846 treaty",
+        "cut_source": "Natural Earth 10m/50m (public domain); OpenHistoricalMap CC0; 1836 historical treaties"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -124.6,
+              42.0
+            ],
+            [
+              -116.5,
+              42.2
+            ],
+            [
+              -116.2,
+              49.0
+            ],
+            [
+              -124.8,
+              48.8
+            ],
+            [
+              -124.6,
+              42.0
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "BCN",
+      "properties": {
+        "id": "BCN",
+        "name": "British Columbia",
+        "region": "Americas",
+        "owner_1836": "UNADMINISTERED",
+        "cut_type": "historical_boundary_partition",
+        "natural_earth_unit": "CAN-BC",
+        "cut_note": "Hudson's Bay Company New Caledonia district and Vancouver Island",
+        "cut_source": "Natural Earth 10m/50m (public domain); OpenHistoricalMap CC0; 1836 historical treaties"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -130.0,
+              48.5
+            ],
+            [
+              -120.0,
+              48.7
+            ],
+            [
+              -120.2,
+              56.0
+            ],
+            [
+              -130.2,
+              55.8
+            ],
+            [
+              -130.0,
+              48.5
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "SFO",
+      "properties": {
+        "id": "SFO",
+        "name": "Alta California",
+        "region": "Americas",
+        "owner_1836": "MEX",
+        "cut_type": "historical_boundary_partition",
+        "natural_earth_unit": "USA-CA",
+        "cut_note": "Mexican Department of Alta California (Monterey, San Francisco, Los Angeles) ceded in 1848",
+        "cut_source": "Natural Earth 10m/50m (public domain); OpenHistoricalMap CC0; 1836 historical treaties"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -124.2,
+              32.5
+            ],
+            [
+              -117.0,
+              32.6
+            ],
+            [
+              -119.5,
+              42.0
+            ],
+            [
+              -124.4,
+              41.8
+            ],
+            [
+              -124.2,
+              32.5
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "NMX",
+      "properties": {
+        "id": "NMX",
+        "name": "New Mexico & Rockies",
+        "region": "Americas",
+        "owner_1836": "MEX",
+        "cut_type": "historical_boundary_partition",
+        "natural_earth_unit": "USA-NM;USA-CO",
+        "cut_note": "Mexican Department of Santa Fe de Nuevo M\u00e9xico ceded in 1848 Treaty of Guadalupe Hidalgo",
+        "cut_source": "Natural Earth 10m/50m (public domain); OpenHistoricalMap CC0; 1836 historical treaties"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -109.0,
+              31.3
+            ],
+            [
+              -103.0,
+              31.4
+            ],
+            [
+              -102.8,
+              37.0
+            ],
+            [
+              -109.1,
+              36.9
+            ],
+            [
+              -109.0,
+              31.3
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "QUE",
+      "properties": {
+        "id": "QUE",
+        "name": "Lower Canada (Quebec)",
+        "region": "Americas",
+        "owner_1836": "GBR",
+        "cut_type": "historical_boundary_partition",
+        "natural_earth_unit": "CAN-QC",
+        "cut_note": "1791 Constitutional Act Lower Canada province along St. Lawrence River (French civil law)",
+        "cut_source": "Natural Earth 10m/50m (public domain); OpenHistoricalMap CC0; 1836 historical treaties"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -79.5,
+              45.0
+            ],
+            [
+              -64.2,
+              48.5
+            ],
+            [
+              -68.5,
+              52.8
+            ],
+            [
+              -79.8,
+              51.5
+            ],
+            [
+              -79.5,
+              45.0
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "TOR",
+      "properties": {
+        "id": "TOR",
+        "name": "Upper Canada (Ontario)",
+        "region": "Americas",
+        "owner_1836": "GBR",
+        "cut_type": "historical_boundary_partition",
+        "natural_earth_unit": "CAN-ON",
+        "cut_note": "1791 Constitutional Act Upper Canada province along Great Lakes basin (English common law)",
+        "cut_source": "Natural Earth 10m/50m (public domain); OpenHistoricalMap CC0; 1836 historical treaties"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -83.5,
+              42.0
+            ],
+            [
+              -74.5,
+              44.8
+            ],
+            [
+              -76.2,
+              48.5
+            ],
+            [
+              -84.2,
+              47.5
+            ],
+            [
+              -83.5,
+              42.0
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "RUP",
+      "properties": {
+        "id": "RUP",
+        "name": "Rupert's Land",
+        "region": "Americas",
+        "owner_1836": "GBR",
+        "cut_type": "historical_boundary_partition",
+        "natural_earth_unit": "CAN-MB;CAN-SK;CAN-AB",
+        "cut_note": "1670 Royal Charter Hudson's Bay Company Rupert's Land watershed (owner fix: GBR)",
+        "cut_source": "Natural Earth 10m/50m (public domain); OpenHistoricalMap CC0; 1836 historical treaties"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -102.0,
+              49.0
+            ],
+            [
+              -88.5,
+              50.2
+            ],
+            [
+              -92.4,
+              58.5
+            ],
+            [
+              -105.8,
+              56.4
+            ],
+            [
+              -102.0,
+              49.0
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "MEX",
+      "properties": {
+        "id": "MEX",
+        "name": "Central Mexico",
+        "region": "Americas",
+        "owner_1836": "MEX",
+        "cut_type": "historical_boundary_partition",
+        "natural_earth_unit": "MEX-CMX;MEX-MEX;MEX-PUE",
+        "cut_note": "Central Mexican highlands: Federal District, Puebla, Toluca",
+        "cut_source": "Natural Earth 10m/50m (public domain); OpenHistoricalMap CC0; 1836 historical treaties"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -100.2,
+              18.5
+            ],
+            [
+              -97.5,
+              18.8
+            ],
+            [
+              -97.8,
+              20.4
+            ],
+            [
+              -100.4,
+              20.2
+            ],
+            [
+              -100.2,
+              18.5
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "VER",
+      "properties": {
+        "id": "VER",
+        "name": "Veracruz & Gulf Coast",
+        "region": "Americas",
+        "owner_1836": "MEX",
+        "cut_type": "historical_boundary_partition",
+        "natural_earth_unit": "MEX-VER;MEX-TAB",
+        "cut_note": "Gulf of Mexico coastline and Veracruz port of entry",
+        "cut_source": "Natural Earth 10m/50m (public domain); OpenHistoricalMap CC0; 1836 historical treaties"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -98.5,
+              17.5
+            ],
+            [
+              -94.2,
+              17.8
+            ],
+            [
+              -96.5,
+              22.4
+            ],
+            [
+              -98.6,
+              21.8
+            ],
+            [
+              -98.5,
+              17.5
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "GDL",
+      "properties": {
+        "id": "GDL",
+        "name": "Western Mexico (Jalisco)",
+        "region": "Americas",
+        "owner_1836": "MEX",
+        "cut_type": "historical_boundary_partition",
+        "natural_earth_unit": "MEX-JAL;MEX-MCH",
+        "cut_note": "Western Mexican department of Jalisco (Guadalajara) and Michoac\u00e1n",
+        "cut_source": "Natural Earth 10m/50m (public domain); OpenHistoricalMap CC0; 1836 historical treaties"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -105.4,
+              18.8
+            ],
+            [
+              -101.5,
+              19.0
+            ],
+            [
+              -101.8,
+              22.5
+            ],
+            [
+              -105.5,
+              22.2
+            ],
+            [
+              -105.4,
+              18.8
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "CHH",
+      "properties": {
+        "id": "CHH",
+        "name": "Northern Mexico",
+        "region": "Americas",
+        "owner_1836": "MEX",
+        "cut_type": "historical_boundary_partition",
+        "natural_earth_unit": "MEX-CHH;MEX-COA;MEX-SON",
+        "cut_note": "Northern Mexican departments (Chihuahua, Coahuila, Sonora, Durango)",
+        "cut_source": "Natural Earth 10m/50m (public domain); OpenHistoricalMap CC0; 1836 historical treaties"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -109.0,
+              24.5
+            ],
+            [
+              -100.5,
+              25.0
+            ],
+            [
+              -101.2,
+              31.8
+            ],
+            [
+              -109.2,
+              31.5
+            ],
+            [
+              -109.0,
+              24.5
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "YUC",
+      "properties": {
+        "id": "YUC",
+        "name": "Yucat\u00e1n & Oaxaca",
+        "region": "Americas",
+        "owner_1836": "MEX",
+        "cut_type": "historical_boundary_partition",
+        "natural_earth_unit": "MEX-YUC;MEX-OAX",
+        "cut_note": "Yucat\u00e1n Peninsula (Republic of Yucat\u00e1n 1841) and Oaxaca",
+        "cut_source": "Natural Earth 10m/50m (public domain); OpenHistoricalMap CC0; 1836 historical treaties"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -92.5,
+              16.0
+            ],
+            [
+              -86.8,
+              19.5
+            ],
+            [
+              -88.2,
+              21.6
+            ],
+            [
+              -92.8,
+              19.8
+            ],
+            [
+              -92.5,
+              16.0
+            ]
+          ]
+        ]
+      }
+    }
+  ]
+}
