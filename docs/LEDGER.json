@@ -627,6 +627,12 @@
    "ask": "Owner downloads of free resources the agents cannot fetch (list in Claude doc 'Free Resources to Download'); first batch: Natural Earth 10m physical vectors and 50m relief rasters",
    "status": "unverified",
    "note": "from owner, Claude chat 28 Nov"
+  },
+  {
+   "id": "B67",
+   "ask": "Landscape only: the game is played with the phone held sideways; revise the plans, layout rules and tickets for landscape",
+   "status": "unverified",
+   "note": "from owner, Claude chat 28 Nov ('Go for landscape only and revise plans accordingly')"
   }
  ]
 }

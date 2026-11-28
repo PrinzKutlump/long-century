@@ -90,13 +90,13 @@ Sources, licence-free only:
 First five minutes:
 1. 0:00 engraved 1836 map on a desk, a quill writes the title, strings start.
 2. 0:20 pick a nation: flag, ruler portrait, one-line pitch, four bars of its theme.
-3. 0:45 zoom to the capital; engraving turns to colour diorama under your finger.
+3. 0:45 the game asks once to turn the phone sideways; zoom to the capital; engraving turns to colour diorama under your finger.
 4. 1:00 the chief minister's first choice, with the rival's likely reply shown.
 5. 1:30 End Day at speed 3: money ticks, a caravan moves, the first building rises.
 6. 3:00 the first event with a picture and a historical note.
 7. 5:00 the first newspaper, your name in the headline.
 
-Touch: haptic ticks (End Day, war, building done) with an off switch; numbers roll; new map items grow in over 300 ms; nothing blocks input over 500 ms; End Day and speed within thumb reach. Rewards: nation milestones and a century score against history; no ads during decisions.
+Touch: haptic ticks (End Day, war, building done) with an off switch; numbers roll; new map items grow in over 300 ms; nothing blocks input over 500 ms; End Day and speed under the right thumb at the top right, tabs on the left rail (landscape only, B67, docs/LANDSCAPE.md). Rewards: nation milestones and a century score against history; no ads during decisions.
 
 ## 8. Delivery
 
