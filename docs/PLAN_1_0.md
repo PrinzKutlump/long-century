@@ -51,7 +51,20 @@ Work limits: at most 3 tickets in progress at once (Codex 2, AI Studio 1); Ready
 
 ### M0 Phone proof (30 Nov to 13 Dec 2026)
 
-**Gate:** The APK from the nightly Release installs on the Galaxy A56; the owner gives the PixiJS map a go or no-go; one in-game year on the phone without a crash; the morning report arrives every day.
+**Landscape only (owner, 28 Nov 2026, B67).** The game is played sideways; layout rules in `docs/LANDSCAPE.md`. Visible fixes run alongside the night shift (B66). Claude builds the landscape shell first, Codex moves the tests and pages:
+
+| Ticket | Work | Agent | Note |
+|---|---|---|---|
+| #215 | LAND1: lock landscape, turn-your-phone card | Claude | first |
+| #216 | LAND2: left rail and top strip | Claude | replaces the bottom bar |
+| #217 | LAND3: side panel replaces the bottom sheet | Claude | build, army, province, review |
+| #219 | LAND5: test tools at 915x412 and 640x360 | Codex | before LAND3 merges |
+| #218 | LAND4: pages and pop-ups fit sideways | Codex | after LAND2 |
+| #206 | UX1: new PixiJS map on by default | Claude | tuned sideways |
+| #210 | UX5: build in three taps | Claude | from the side panel |
+
+
+**Gate:** The APK from the nightly Release installs on the Galaxy A56 and plays sideways; the owner gives the PixiJS map a go or no-go; one in-game year on the phone without a crash; the morning report arrives every day.
 
 | Ticket | Work | Agent | Note |
 |---|---|---|---|

@@ -139,7 +139,7 @@ export default defineConfig({
         theme_color: "#141b26",
         background_color: "#141b26",
         display: "standalone",
-        orientation: "any",
+        orientation: "landscape",
         scope: "/",
         start_url: "/",
         icons: [
