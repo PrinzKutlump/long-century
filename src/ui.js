@@ -343,11 +343,12 @@ function drawTop(){const c=me(),st=c.stat,war=c.war.length,rank=G.rank.indexOf(c
  const sc=$("#stats"),sl=sc.scrollLeft;sc.innerHTML=tiles.map(([t,k,v,s,bad,sneg])=>`${exTile(k,t,bad)}<span>${k}</span><b>${esc(v)}</b>${s?`<small class="${sneg?"neg":""}">${esc(s)}</small>`:""}</button>`).join("");sc.scrollLeft=sl;if(atlas)sc.insertAdjacentHTML("beforeend",`<button class="rc" data-a="settings"><span>Game</span><b>Settings and saves</b></button>`+(UI.tk?`<p class="tkl">${esc(UI.tk)}</p>`:""));
  {const sm=$("#hdr .hsum"),w=sm&&sm.querySelector(".wr");if(w&&sm.scrollWidth>sm.clientWidth+1)w.remove();}
  const bd=dispUnread();
- const current=["over","map","eco","pol","works"].includes(UI.tab)?UI.tab:UI.tab==="news"?"over":"pol";
+ const current=["over","map","eco","tech","pol","works"].includes(UI.tab)?UI.tab:UI.tab==="news"?"over":"pol";
  const month=$("#hdr .month");
  if(month&&month.scrollWidth>month.clientWidth+1)month.textContent=MONTHS[monthOf(G.t)].slice(0,3)+" "+yearOf(G.t);
- $(".bnav").innerHTML=[["over","Cabinet"],["map","Atlas"],["eco","Economy"],["works","Works"],["pol","Government"]].map(([key,label])=>
-  `<button class="bn" ${current===key?'aria-current="page"':""} data-a="tab" data-t="${key}">${ic(key)}<span class="l">${label}</span>${key==="over"&&bd?`<span class="badge">${bd}</span>`:""}</button>`
+ const idle=!c.res;
+ $(".bnav").innerHTML=[["over","Cabinet"],["map","Atlas"],["eco","Economy"],["tech","Research"],["works","Works"],["pol","Government"]].map(([key,label])=>
+  `<button class="bn" ${current===key?'aria-current="page"':""} data-a="tab" data-t="${key}"${key==="tech"&&idle?' aria-label="Research: no study under way"':""}>${ic(key)}<span class="l">${label}</span>${key==="over"&&bd?`<span class="badge">${bd}</span>`:""}${key==="tech"&&idle?'<span class="badge">!</span>':""}</button>`
  ).join("");}
 
 /* ---------- alerts: each one plain sentence, tap to go where it is fixed ---------- */
