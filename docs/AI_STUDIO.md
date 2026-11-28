@@ -13,3 +13,19 @@ You are one of several AI contributors to The Long Century (repository PrinzKutl
 Tickets suggested for you carry the label `for:aistudio` (plan: `docs/AI_FEATURES.md`). Never put a Gemini call inside the simulation; the game must work fully offline, and online extras are welcome on top; nothing generated ships unchecked.
 
 Builds: `python3 build.py` (single file, used by tests) and `npx vite build` (Android and installable web app). Check the Android build with `python3 tools/vite_smoke.py`.
+
+## Delivering your work (read before you say "done")
+
+You cannot reach GitHub from your sandbox, so the owner hands your files to Claude or Codex. Make that easy and safe:
+
+1. **Say what is in scope.** The ticket's `Files:` line lists the files you may change. Put exactly those in the zip, and list them in your last message. Do not zip the whole project: a full snapshot carries old copies of files and hides what you changed.
+2. **Start from the current `main`.** Ask the owner for a fresh zip or the repository state before you begin. Work from an old snapshot makes files that look changed but are only stale.
+3. **No engine edits unless the ticket says so.** Files in `engine-files.json` and `src/ui*.js` change how the game plays. If you think one needs a change, write it in the ticket or an inbox file and stop. (28 Nov: a zip carried an `infraAcc` output multiplier in `src/econ.js`, trade-route edits in `src/diplo.js` and changes in `src/build.js` with no ticket; they were left out of the PR.)
+4. **Do not write a status for yourself.** Never write "Approved" in a plan. Plans are Draft until the owner approves them.
+5. **Meet the acceptance checks or say which are missing.** Copy the ticket's checklist into your last message and mark each line done or not done. A shorter outline is not a finished plan.
+6. **Data you did not find in a source is an estimate.** Mark estimates as estimates. Do not round to a neat number and cite a census that does not give that number. Give the specific page, not a general one, as `source_url`.
+7. **Tell the truth about checks.** Say which commands you ran and what they printed. If you did not run a test, say so. If a push or sync failed, say so; do not say "synced".
+8. **Name the branch the owner should use:** `t/<ticket id>-<slug>`. The ticket id must be a real ticket.
+9. **Landscape only** (B67): any interface or art must be checked at 915x412 and 640x360 ([LANDSCAPE.md](LANDSCAPE.md)).
+
+Open work for you right now: #171, #172 (province data, both p1; #173 is done in PR #247) and the unfinished parts of #157, #158, #159 (see [MUSIC_PLAN.md](MUSIC_PLAN.md), [ART_STYLE_GUIDE.md](ART_STYLE_GUIDE.md), [HISTORY_PLAN.md](HISTORY_PLAN.md), each with a "Still open" list).
