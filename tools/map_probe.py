@@ -1,7 +1,7 @@
 """Baseline probe for the Atlas (map) screen: pan smoothness under CPU throttling,
 label overlap, tap-target sizes and how much of the screen the controls take.
 
-    python3 tools/map_probe.py [--width 390] [--height 800] [--months 30] [--out probe.json]
+    python3 tools/map_probe.py [--width 915] [--height 412] [--months 30] [--out probe.json]
     python3 tools/map_probe.py --fixture all --assert [--strict] --out validation/results/ui-baseline.json
 
 --fixture PATH|all  load a saved game from testdata/ instead of playing a new GBR game ("all" = the three
@@ -77,7 +77,8 @@ FIXTURES = {"1840": "testdata/seed7_1840.txt", "1866": "testdata/seed7_1866.txt"
 def boot_ms(browser, cpu, width, height):
     pg = browser.new_page(viewport={"width": width, "height": height})
     if cpu > 1: pg.context.new_cdp_session(pg).send("Emulation.setCPUThrottlingRate", {"rate": cpu})
-    t0 = __import__("time").perf_counter(); pg.goto(GAME); pg.locator("#start h1").wait_for()
+    t0 = __import__("time").perf_counter(); pg.add_init_script("localStorage.setItem('vic.tz', '1.25')")
+ pg.goto(GAME); pg.locator("#start h1").wait_for()
     ms = (__import__("time").perf_counter() - t0) * 1000; pg.close(); return round(ms)
 
 def settle(pg):
@@ -88,6 +89,7 @@ def settle(pg):
 def run_one(b, a, loader):
     pg = b.new_page(viewport={"width": a.width, "height": a.height}, has_touch=True, color_scheme="light")
     errors = []; pg.on("pageerror", lambda e: errors.append(str(e)))
+    pg.add_init_script("localStorage.setItem('vic.tz', '1.25')")
     pg.goto(GAME); pg.locator("#start h1").wait_for(); loader(pg); settle(pg)
     r = {"measure": {}, "pan": {}}
     for w in (150, 260, 380, 900): r["measure"][f"w{w}"] = pg.evaluate(MEASURE, [w])
@@ -118,7 +120,7 @@ def budgets(out):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--width", type=int, default=390); ap.add_argument("--height", type=int, default=800)
+    ap.add_argument("--width", type=int, default=915); ap.add_argument("--height", type=int, default=412)
     ap.add_argument("--months", type=int, default=30); ap.add_argument("--out")
     ap.add_argument("--fixture"); ap.add_argument("--assert", dest="check", action="store_true"); ap.add_argument("--strict", action="store_true")
     a = ap.parse_args()
@@ -146,6 +148,7 @@ def main():
         b = p.chromium.launch(executable_path="/usr/bin/google-chrome", args=["--no-sandbox"])
         pg = b.new_page(viewport={"width": a.width, "height": a.height}, has_touch=True, color_scheme="light")
         errors = []; pg.on("pageerror", lambda e: errors.append(str(e)))
+        pg.add_init_script("localStorage.setItem('vic.tz', '1.25')")
         pg.goto(GAME); pg.locator("#start h1").wait_for()
         pg.locator('[data-a="pick"][data-t="GBR"]').first.click(timeout=4000)
         for _ in range(a.months): pg.evaluate("if (G.card) cardDefault(); endMonth()")
