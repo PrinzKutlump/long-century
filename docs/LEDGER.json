@@ -627,6 +627,12 @@
    "ask": "Owner downloads of free resources the agents cannot fetch (list in Claude doc 'Free Resources to Download'); first batch: Natural Earth 10m physical vectors and 50m relief rasters",
    "status": "unverified",
    "note": "from owner, Claude chat 28 Nov"
+  },
+  {
+   "id": "B66",
+   "ask": "Visible fixes now, alongside the night shift: new map switched on, Research on the bottom bar, build menu without hidden buttons, sheets that leave the map visible, simpler building",
+   "status": "unverified",
+   "note": "from owner request #205, Claude chat 28 Nov (chose: both at once)"
   }
  ]
 }
