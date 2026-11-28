@@ -61,3 +61,27 @@ jobs:
             adb install -t long-century-debug.apk
             adb shell am start -W -n com.longcentury.strategy/.MainActivity
             adb shell dumpsys activity activities | grep -E '(mResumedActivity|topResumedActivity).*com\.longcentury\.strategy/\.MainActivity'
+
+  publish:
+    if: github.ref == 'refs/heads/main'
+    needs: apk
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          name: long-century-debug-apk
+      - name: Publish the verified Android APK
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          test -s long-century-debug.apk
+          tag="android-debug-${GITHUB_SHA}"
+          if gh release view "$tag" >/dev/null 2>&1; then
+            gh release upload "$tag" --clobber long-century-debug.apk
+          else
+            gh release create "$tag" --target "$GITHUB_SHA" --prerelease --latest=false \
+              --title "Android debug build ${GITHUB_SHA:0:7}" long-century-debug.apk
+          fi
