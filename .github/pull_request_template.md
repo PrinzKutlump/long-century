@@ -2,6 +2,7 @@
 <!-- One or two sentences. Link the ticket: Closes #<issue> -->
 
 Closes #
+Agent: <!-- codex | claude | aistudio | owner -->
 
 ## Numbers
 <!-- Fill in every line. Write "n/a" only if the ticket cannot touch it, and say why. -->
