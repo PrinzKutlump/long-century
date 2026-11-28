@@ -240,7 +240,7 @@ export function createPixiMapController() {
         railGfx.moveTo(p.x, p.y).lineTo(q.x, q.y);
       }
     }
-    railGfx.stroke({ width: 1.5, color: dark ? 0x92b4d8 : 0x24476b, alpha: 0.65 });
+    railGfx.stroke({ width: 1.1, color: dark ? 0xc9b48a : 0x3a2a18, alpha: 0.4 }); // WOW1: railways drawn as fine dark lines, not bold blue
 
     // Little building/factory indicators on provinces with industry/forts
     for (const p of G.plist) {

@@ -24,6 +24,7 @@ const jsFiles = [
   "ui9.js",
   "ui_audio.js",
   "ui_day.js",
+  "ui_moments.js",
   "ui_music.js",
 ];
 
