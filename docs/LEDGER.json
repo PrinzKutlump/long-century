@@ -494,8 +494,10 @@
   {
    "id": "B42",
    "ask": "AI-made art can be added (replaces the earlier no-AI-images rule)",
-   "status": "unverified",
-   "note": "from owner, Claude chat 27 Nov 2026 (\"ai made art can be added\")"
+   "status": "done",
+   "note": "from owner, Claude chat 27 Nov 2026 (\"ai made art can be added\"); done: docs/ASSETS.md AI kind (owner 27 Nov)",
+   "done": "2026-11-27",
+   "nosrc": true
   },
   {
    "id": "B43",
@@ -518,8 +520,10 @@
   {
    "id": "B44",
    "ask": "Director's review and plan v3: status, assignments, pending and why, technical path to a commercial game, market research, ratings, recommendations and options; modify the plan",
-   "status": "unverified",
-   "note": "from owner, Claude chat 27 Nov"
+   "status": "done",
+   "note": "from owner, Claude chat 27 Nov; done: PR #154 (review doc and plan v3), 28 Nov",
+   "done": "2026-11-28",
+   "nosrc": true
   },
   {
    "id": "B45",
@@ -588,8 +592,10 @@
   {
    "id": "B58",
    "ask": "Approve plan v3; daily clock option B; hero nations Britain, Ottoman Empire, Sikh Empire, Prussia and the United States",
-   "status": "unverified",
-   "note": "from owner, Claude chat 27 Nov"
+   "status": "done",
+   "note": "from owner, Claude chat 27 Nov; done: PR #161, docs/PLAN_V3.md adopted, 28 Nov",
+   "done": "2026-11-28",
+   "nosrc": true
   },
   {
    "id": "B59",
@@ -619,14 +625,24 @@
   {
    "id": "B63",
    "ask": "Allow the SIL Open Font License for font files only (period fonts such as IM Fell, Playfair, Cormorant, Libre Caslon); OFL.txt ships beside each font",
-   "status": "unverified",
-   "note": "from owner, Claude chat 28 Nov"
+   "status": "done",
+   "note": "from owner, Claude chat 28 Nov; done: PR #200, docs/ASSETS.md and tools/assets_check.py, 28 Nov",
+   "done": "2026-11-28",
+   "nosrc": true
   },
   {
    "id": "B64",
    "ask": "Owner downloads of free resources the agents cannot fetch (list in Claude doc 'Free Resources to Download'); first batch: Natural Earth 10m physical vectors and 50m relief rasters",
+   "status": "done",
+   "note": "from owner, Claude chat 28 Nov; done: PR #202, data/raw/geo/natural_earth/; later download batches get new rows",
+   "done": "2026-11-28",
+   "nosrc": true
+  },
+  {
+   "id": "B65",
+   "ask": "Codex setup: GitHub access, one-time environment setup (Node packages, Playwright, Chrome), internet limited to package sites, automatic PR review if the plan offers it",
    "status": "unverified",
-   "note": "from owner, Claude chat 28 Nov"
+   "note": "from owner request issue #153"
   }
  ]
 }

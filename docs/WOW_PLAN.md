@@ -1,6 +1,6 @@
 # The Long Century: Wow Factor Plan (ledger B62)
 
-Owner ask, 28 Nov 2026: flesh out the wow factor under the creative, music, history and graphics directors, learning from competitor games. Tickets #187 to #196. None of this changes the rules of play; the seed-7 state hash stays dda070bb.
+Owner ask, 28 Nov 2026: flesh out the wow factor under the creative, music, history and graphics directors, learning from competitor games. Tickets #187 to #196. None of this changes the rules of play, so the seed-7 state hash (b9f98256 since PR #32) must not change.
 
 ## 1. The big idea
 
