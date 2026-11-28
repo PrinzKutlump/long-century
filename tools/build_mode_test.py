@@ -2,7 +2,7 @@
 
     python3 tools/build_mode_test.py [--shots DIR] [--only NAME[,NAME]] [--json OUT.json]
 
-Real pointer taps in the system Chrome, 360x740 at 125% text, from a fresh start and from the 1866 fixture
+Real pointer taps in the system Chrome, 640x360 at 125% text, from a fresh start and from the 1866 fixture
 (the fixture's own player, Switzerland, holds one province, so the test takes over France, exactly as the
 nation picker would). Scenarios:
 
@@ -21,7 +21,7 @@ nation picker would). Scenarios:
                               foreign province; a route across the sea is refused. No rail queue is invented.
   honest_words                the review never calls an estimate a price.
 
---shots DIR also saves picker, selection, review and result at 360@125 and 390@100, light and dark.
+--shots DIR also saves picker, selection, review and result at 640x360 and 915x412 at 125% text, light and dark.
 """
 import argparse, json, re, sys, time
 from pathlib import Path
@@ -110,7 +110,7 @@ def eligible(pg, key): return pg.evaluate("(k) => [...bmEligible(me(), k)]", key
 
 # ---------------------------------------------------------------- the school flow (V2.8 proper)
 def school_flow(b, kind, tag, label):
-    pg = open_page(b, 360, 740, 1.25)
+    pg = open_page(b, 640, 360, 1.25)
     start(pg, kind, tag)
     ok = True
     check(f"{label}: starts on the Atlas", pg.evaluate("UI.tab") == "map" and pg.evaluate("document.querySelector('#app').classList.contains('atlas')"))
@@ -243,7 +243,7 @@ def P_name(pg, pid): return pg.evaluate("(id) => P(id).n", pid)
 # ---------------------------------------------------------------- materials and ledger over 12 months
 def materials_and_reconcile(b):
     label = "materials+reconcile"
-    pg = open_page(b, 360, 740, 1.25); start(pg, "fresh", "FRA")
+    pg = open_page(b, 640, 360, 1.25); start(pg, "fresh", "FRA")
     open_picker_and_pick(pg, "school")
     chosen = eligible(pg, "school")[:5]
     for pid in chosen: tap(pg, pid)
@@ -291,7 +291,7 @@ def materials_and_reconcile(b):
 # ---------------------------------------------------------------- crane badges, queue sheet, undo, select-all, long-press
 def crane_undo(b):
     label = "crane+undo"
-    pg = open_page(b, 360, 740, 1.25); start(pg, "fresh", "FRA")
+    pg = open_page(b, 640, 360, 1.25); start(pg, "fresh", "FRA")
     # long-press from the ordinary map: the picker opens, the choice enters Build mode with that province selected
     target = eligible_after_pick = pg.evaluate("provsOf(me().tag).map(p => p.id)")[1]
     x, y = pg.evaluate(CENTER, [target, 240])
@@ -353,7 +353,7 @@ def crane_undo(b):
 # ---------------------------------------------------------------- railway routes
 def rail_flow(b, kind):
     label = f"rail_{kind}"
-    pg = open_page(b, 360, 740, 1.25); start(pg, kind, "GBR")
+    pg = open_page(b, 640, 360, 1.25); start(pg, kind, "GBR")
     route = pg.evaluate("""() => { const c = me(); const H = provsOf(c.tag).filter(p => heldBy(c, p)); let best = null;
       for (const a of H) for (const z of H) { if (a === z) continue; const r = bmRoute(c, a.id, z.id);
         if (!r.ok) continue; const zero = r.path.filter(id => P(id).rail === 0 && !P(id).build.some(x => x.k === 'rail')).length;
@@ -419,7 +419,7 @@ def honest_words(b, review_text):
 # ---------------------------------------------------------------- screenshots
 def shots(b, out):
     out.mkdir(parents=True, exist_ok=True)
-    for (w, h, tz) in [(360, 740, 1.25), (390, 844, 1.0)]:
+    for (w, h, tz) in [(640, 360, 1.25), (915, 412, 1.25)]:
         for theme in ("light", "dark"):
             tag = f"{w}x{h}@{round(tz * 100)}_{theme}"
             pg = open_page(b, w, h, tz, theme); start(pg, "fresh", "FRA")
@@ -459,7 +459,7 @@ def main():
         if "rail_fresh" in only: rail_flow(b, "fresh")
         if "rail_1866" in only: rail_flow(b, "1866")
         # honest words: look at a real review sheet
-        pg = open_page(b, 360, 740, 1.25); start(pg, "fresh", "FRA"); open_picker_and_pick(pg, "school")
+        pg = open_page(b, 640, 360, 1.25); start(pg, "fresh", "FRA"); open_picker_and_pick(pg, "school")
         for pid in eligible(pg, "school")[:3]: tap(pg, pid)
         pg.locator('[data-a="bmreview"]').click(); pg.locator("#sheet.open .bmr").first.wait_for()
         honest_words(b, pg.locator("#sheet .shbody").inner_text()); pg.context.close()
