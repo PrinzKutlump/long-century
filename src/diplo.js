@@ -41,7 +41,8 @@ function peaceMonth(){for(const w of G.wars.slice()){const A=G.c[w.att[0]],D=G.c
    }
    if(w.stalemate>=6){endWar(w,"white");continue;}
   }else w.stalemate=0;
-  if(pl)continue;if(w.ws>=need)aiPeace(w,1,w.ws-need);else if(w.ws<=-Math.max(25,need*.6)||(age>36&&w.ws<-10))aiPeace(w,2,-w.ws-Math.max(25,need*.6));else if(age>60&&Math.abs(w.ws)<20)endWar(w,"white");}}
+  if(pl)continue;if(w.ws>=need)aiPeace(w,1,w.ws-need);else if(w.ws<=-Math.max(25,need*.6)||(age>36&&w.ws<-10))aiPeace(w,2,-w.ws-Math.max(25,need*.6));else if(age>(w.july?48:36)){if(Math.abs(w.ws)<20)endWar(w,"white");else if(w.ws>=20)settleLong(w,1);}}} /* FX2: a long AI war ends near even in the old borders, or the side ahead takes what its score buys */
+function settleLong(w,side){const keys=[];for(const i of dealMenu(w,side))if(i.k!=="goal"&&dealVerdict(w,side,keys.concat(i.key)).ok)keys.push(i.key);return keys.length?applyDeal(w,side,keys):endWar(w,"white");}
 function peaceOffer(w,kind){const need=WARGOALS[w.goal.k].ws,me=G.player,side=w.att.includes(me)?1:2;
  if(kind==="enforce"&&side===1){if(w.ws>=need){endWar(w,"att");return{ok:true,txt:"They accept our terms."};}return{ok:false,txt:"They refuse: we need war score "+need+", we have "+Math.round(w.ws)+"."};}
  if(kind==="deal"){const keys=arguments[2]||[],v=dealVerdict(w,side,keys);if(!v.ok)return{ok:false,txt:v.why};const did=applyDeal(w,side,keys);return{ok:true,txt:"Peace is signed"+(did.length?": "+did.join(", "):"")+"."};}
