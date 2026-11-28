@@ -109,7 +109,8 @@ function peekHTML(p){const c=p.o&&G.c[p.o],pl=me();let mil=0,lit=0,tot=0;for(con
  else if(p.o&&p.o!==G.player&&provsOf(G.player).some(m=>ADJ[m.id].includes(p.id)))act=`<button class="btn sm" data-a="fabask" data-p="${p.id}" aria-label="Fabricate a claim">Claim</button>`;
  else act=`<button class="btn sm" data-a="shsize" data-k="half">Details</button>`;
  return`<div class="pkr"><button class="shb" data-a="shclose" aria-label="Back: close the sheet">${SH_BACK}</button><span class="phf${p.o?"":" none"}">${p.o?flagOf(p.o):""}</span><b class="pkn">${esc(p.n)}</b>${act}</div><div class="pkn3" aria-label="${esc(MODES[UI.mode])} lens">${(T[UI.mode]||T.pol).join("")}</div>`;}
-function shPx(k){const s=$("#sheet"),M=$("main").clientHeight;if(k==="full")return Math.round(M*.9);if(k==="half")return Math.round(M*.5);const pk=s.querySelector(".shpeek");return Math.max(96,pk?pk.offsetHeight+10:96);}
+function shNav(){const n=$(".bnav"),m=$("main");if(!n||!m||!n.getClientRects().length||innerWidth>=900)return 0;const g=m.getBoundingClientRect().bottom-n.getBoundingClientRect().top;return g>0?Math.ceil(g)+6:0;}
+function shPx(k){const s=$("#sheet"),nv=shNav(),M=$("main").clientHeight-nv;s.style.bottom=nv?nv+"px":"";if(k==="full")return Math.round(M*.92);if(k==="half")return Math.round(M*.5);const pk=s.querySelector(".shpeek");return Math.max(96,pk?pk.offsetHeight+10:96);}
 function shSet(k,keep){const s=$("#sheet");if(!s)return;s._k=k;s.dataset.k=k;s._px=shPx(k);s.style.height=s._px+"px";if(!keep&&(s._peekable||k!=="peek")){UI.shH=k;OPTS("shh",k);}shReveal();}
 function openSheet(h,o){const s=$("#sheet"),was=s.classList.contains("open"),m=/^<div class="ph" data-pid="([^"]+)"/.exec(h),pk=m&&P(m[1])?peekHTML(P(m[1])):(o&&o.peek)||null,old=was&&s.querySelector(".shbody"),st=old?old.scrollTop:0;
  s._peekable=!!pk;let k=was?s._k:UI.shH;if(k==="peek"&&!pk)k="half";
