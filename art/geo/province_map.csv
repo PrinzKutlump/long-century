@@ -1,0 +1,401 @@
+province_id,province_name,region,ne_admin1_codes,ne_admin0_a3,cut_required,cut_notes
+LON,London & Home Counties,Europe,GBR-LON,GBR,false,Aggregated from Natural Earth Admin-1 / Admin-0 public domain geometry
+WEX,Wessex & West Country,Europe,GBR-WEX,GBR,false,Aggregated from Natural Earth Admin-1 / Admin-0 public domain geometry
+EAN,East Anglia,Europe,GBR-EAN,GBR,false,Aggregated from Natural Earth Admin-1 / Admin-0 public domain geometry
+MID,The Midlands,Europe,GBR-MID,GBR,false,Aggregated from Natural Earth Admin-1 / Admin-0 public domain geometry
+WAL,Wales,Europe,GBR-WAL,GBR,false,Aggregated from Natural Earth Admin-1 / Admin-0 public domain geometry
+LNC,Lancashire & Cheshire,Europe,GBR-LNC,GBR,false,Aggregated from Natural Earth Admin-1 / Admin-0 public domain geometry
+YOR,Yorkshire,Europe,GBR-YOR,GBR,false,Aggregated from Natural Earth Admin-1 / Admin-0 public domain geometry
+NTH,Northumbria & Cumbria,Europe,GBR-NTH,GBR,false,Aggregated from Natural Earth Admin-1 / Admin-0 public domain geometry
+SCO,Lowland Scotland,Europe,GBR-SCO,GBR,false,Aggregated from Natural Earth Admin-1 / Admin-0 public domain geometry
+HIG,Highlands & Islands,Europe,GBR-HIG,GBR,false,Aggregated from Natural Earth Admin-1 / Admin-0 public domain geometry
+IRE,Leinster & Dublin,Europe,GBR-IRE,GBR,false,Aggregated from Natural Earth Admin-1 / Admin-0 public domain geometry
+MNS,Munster & Connacht,Europe,GBR-MNS,GBR,false,Aggregated from Natural Earth Admin-1 / Admin-0 public domain geometry
+ULS,Ulster,Europe,GBR-ULS,GBR,false,Aggregated from Natural Earth Admin-1 / Admin-0 public domain geometry
+PAR,Île-de-France,Europe,FRA-PAR,FRA,false,Aggregated from Natural Earth Admin-1 / Admin-0 public domain geometry
+NMD,Normandy,Europe,FRA-NMD,FRA,false,Aggregated from Natural Earth Admin-1 / Admin-0 public domain geometry
+PIC,Picardy & Artois,Europe,FRA-PIC,FRA,false,Aggregated from Natural Earth Admin-1 / Admin-0 public domain geometry
+CHM,Champagne,Europe,FRA-CHM,FRA,false,Aggregated from Natural Earth Admin-1 / Admin-0 public domain geometry
+BRT,Brittany,Europe,FRA-BRT,FRA,false,Aggregated from Natural Earth Admin-1 / Admin-0 public domain geometry
+LRE,Loire & Poitou,Europe,FRA-LRE,FRA,false,Aggregated from Natural Earth Admin-1 / Admin-0 public domain geometry
+BDX,Guyenne & Gascony,Europe,FRA-BDX,FRA,false,Aggregated from Natural Earth Admin-1 / Admin-0 public domain geometry
+AUV,Auvergne & Limousin,Europe,FRA-AUV,FRA,false,Aggregated from Natural Earth Admin-1 / Admin-0 public domain geometry
+BRG,Burgundy & Franche-Comté,Europe,FRA-BRG,FRA,false,Aggregated from Natural Earth Admin-1 / Admin-0 public domain geometry
+LYO,Lyonnais & Dauphiné,Europe,FRA-LYO,FRA,false,Aggregated from Natural Earth Admin-1 / Admin-0 public domain geometry
+LNG,Languedoc & Roussillon,Europe,FRA-LNG,FRA,false,Aggregated from Natural Earth Admin-1 / Admin-0 public domain geometry
+MRS,Provence,Europe,FRA-MRS,FRA,false,Aggregated from Natural Earth Admin-1 / Admin-0 public domain geometry
+CRS,Corsica,Europe,FRA-CRS,FRA,false,Aggregated from Natural Earth Admin-1 / Admin-0 public domain geometry
+LOR,Lorraine,Europe,FRA-GES,FRA,true,"1871 Treaty of Frankfurt cession boundary dividing historic Lorraine (Metz/Moselle to Germany, Nancy to France)"
+ALS,Alsace,Europe,FRA-GES,FRA,true,1871 Treaty of Frankfurt cession boundary (Reichsland Elsaß-Lothringen) separating Alsace from France
+MAD,New Castile,Europe,SPA-MAD,SPA,false,Aggregated from Natural Earth Admin-1 / Admin-0 public domain geometry
+OCL,Old Castile & León,Europe,SPA-OCL,SPA,false,Aggregated from Natural Earth Admin-1 / Admin-0 public domain geometry
+EXT,Extremadura,Europe,SPA-EXT,SPA,false,Aggregated from Natural Earth Admin-1 / Admin-0 public domain geometry
+CAT,Catalonia,Europe,SPA-CAT,SPA,false,Aggregated from Natural Earth Admin-1 / Admin-0 public domain geometry
+ARA,Aragon,Europe,SPA-ARA,SPA,false,Aggregated from Natural Earth Admin-1 / Admin-0 public domain geometry
+VAL,Valencia & Murcia,Europe,SPA-VAL,SPA,false,Aggregated from Natural Earth Admin-1 / Admin-0 public domain geometry
+AND,Andalusia,Europe,SPA-AND,SPA,false,Aggregated from Natural Earth Admin-1 / Admin-0 public domain geometry
+GLC,Galicia & Asturias,Europe,SPA-GLC,SPA,false,Aggregated from Natural Earth Admin-1 / Admin-0 public domain geometry
+BSQ,Basque Country & Navarre,Europe,SPA-BSQ,SPA,false,Aggregated from Natural Earth Admin-1 / Admin-0 public domain geometry
+LIS,Lisbon & Southern Portugal,Europe,POR-LIS,POR,false,Aggregated from Natural Earth Admin-1 / Admin-0 public domain geometry
+OPO,Northern Portugal,Europe,POR-OPO,POR,false,Aggregated from Natural Earth Admin-1 / Admin-0 public domain geometry
+HOL,Holland & Utrecht,Europe,NED-HOL,NED,false,Aggregated from Natural Earth Admin-1 / Admin-0 public domain geometry
+FRI,Northern Netherlands,Europe,NED-FRI,NED,false,Aggregated from Natural Earth Admin-1 / Admin-0 public domain geometry
+BRB,Southern Netherlands,Europe,NED-BRB,NED,false,Aggregated from Natural Earth Admin-1 / Admin-0 public domain geometry
+BRU,Brabant & Wallonia,Europe,BEL-BRU,BEL,false,Aggregated from Natural Earth Admin-1 / Admin-0 public domain geometry
+FLA,Flanders,Europe,BEL-FLA,BEL,false,Aggregated from Natural Earth Admin-1 / Admin-0 public domain geometry
+LUX,Luxembourg,Europe,NED-LUX,NED,false,Aggregated from Natural Earth Admin-1 / Admin-0 public domain geometry
+ZUR,Northern Switzerland,Europe,SWI-ZUR,SWI,false,Aggregated from Natural Earth Admin-1 / Admin-0 public domain geometry
+GVA,Western & Alpine Switzerland,Europe,SWI-GVA,SWI,false,Aggregated from Natural Earth Admin-1 / Admin-0 public domain geometry
+BER,Brandenburg,Europe,PRU-BER,PRU,false,Aggregated from Natural Earth Admin-1 / Admin-0 public domain geometry
+MAG,Prussian Saxony,Europe,PRU-MAG,PRU,false,Aggregated from Natural Earth Admin-1 / Admin-0 public domain geometry
+POM,Pomerania,Europe,PRU-POM,PRU,false,Aggregated from Natural Earth Admin-1 / Admin-0 public domain geometry
+PSN,Posen,Europe,POL-WP;POL-KP,POL,true,1815 Congress of Vienna boundary separating Grand Duchy of Posen from Congress Poland along the Prosna river
+KON,East Prussia,Europe,PRU-KON,PRU,false,Aggregated from Natural Earth Admin-1 / Admin-0 public domain geometry
+DAN,West Prussia,Europe,PRU-DAN,PRU,false,Aggregated from Natural Earth Admin-1 / Admin-0 public domain geometry
+SIL,Lower Silesia,Europe,PRU-SIL,PRU,false,Aggregated from Natural Earth Admin-1 / Admin-0 public domain geometry
+OSL,Upper Silesia,Europe,PRU-OSL,PRU,false,Aggregated from Natural Earth Admin-1 / Admin-0 public domain geometry
+WST,Westphalia,Europe,DEU-NW,DEU,true,"1815 Congress of Vienna boundary enclosing Prussian Westphalia (Münster, Minden, Arnsberg)"
+RHN,Rhine Province,Europe,DEU-NW;DEU-RP;DEU-SL,DEU,true,"1815 Congress of Vienna boundary separating Prussian Rhine Province from Hesse, Nassau and Bavaria"
+HNV,Hanover,Europe,HAN-HNV,HAN,false,Aggregated from Natural Earth Admin-1 / Admin-0 public domain geometry
+OLD,Oldenburg & Bremen,Europe,HAN-OLD,HAN,false,Aggregated from Natural Earth Admin-1 / Admin-0 public domain geometry
+HAM,Hamburg & Lübeck,Europe,HAN-HAM,HAN,false,Aggregated from Natural Earth Admin-1 / Admin-0 public domain geometry
+MCK,Mecklenburg,Europe,HAN-MCK,HAN,false,Aggregated from Natural Earth Admin-1 / Admin-0 public domain geometry
+DRE,Kingdom of Saxony,Europe,SAX-DRE,SAX,false,Aggregated from Natural Earth Admin-1 / Admin-0 public domain geometry
+THU,Thuringia,Europe,SAX-THU,SAX,false,Aggregated from Natural Earth Admin-1 / Admin-0 public domain geometry
+ANH,Anhalt & Brunswick,Europe,SAX-ANH,SAX,false,Aggregated from Natural Earth Admin-1 / Admin-0 public domain geometry
+KSL,Hesse-Kassel,Europe,SAX-KSL,SAX,false,Aggregated from Natural Earth Admin-1 / Admin-0 public domain geometry
+MUN,Old Bavaria,Europe,BAV-MUN,BAV,false,Aggregated from Natural Earth Admin-1 / Admin-0 public domain geometry
+FRN,Franconia,Europe,BAV-FRN,BAV,false,Aggregated from Natural Earth Admin-1 / Admin-0 public domain geometry
+SWB,Bavarian Swabia & Oberpfalz,Europe,BAV-SWB,BAV,false,Aggregated from Natural Earth Admin-1 / Admin-0 public domain geometry
+PFZ,Bavarian Palatinate,Europe,BAV-PFZ,BAV,false,Aggregated from Natural Earth Admin-1 / Admin-0 public domain geometry
+STU,Württemberg,Europe,WUR-STU,WUR,false,Aggregated from Natural Earth Admin-1 / Admin-0 public domain geometry
+BAD,Baden,Europe,WUR-BAD,WUR,false,Aggregated from Natural Earth Admin-1 / Admin-0 public domain geometry
+HES,Hesse-Darmstadt & Nassau,Europe,WUR-HES,WUR,false,Aggregated from Natural Earth Admin-1 / Admin-0 public domain geometry
+COP,Denmark Proper,Europe,DEN-COP,DEN,false,Aggregated from Natural Earth Admin-1 / Admin-0 public domain geometry
+ICE,Iceland & Faroes,Europe,DEN-ICE,DEN,false,Aggregated from Natural Earth Admin-1 / Admin-0 public domain geometry
+SLH,Schleswig,Europe,DNK-81;DEU-SH,DNK,true,1864 Second Schleswig War partition line along the Eider and Kongeå rivers
+HLS,Holstein & Lauenburg,Europe,DEU-SH,DEU,true,German Confederation Duchy of Holstein under Danish Crown until 1864 Austro-Prussian annexation
+STO,Svealand & Stockholm,Europe,SWE-STO,SWE,false,Aggregated from Natural Earth Admin-1 / Admin-0 public domain geometry
+GOT,Götaland & Scania,Europe,SWE-GOT,SWE,false,Aggregated from Natural Earth Admin-1 / Admin-0 public domain geometry
+NRR,Norrland,Europe,SWE-NRR,SWE,false,Aggregated from Natural Earth Admin-1 / Admin-0 public domain geometry
+NOR,Southern Norway,Europe,SWE-NOR,SWE,false,Aggregated from Natural Earth Admin-1 / Admin-0 public domain geometry
+TRD,Trøndelag & Northern Norway,Europe,SWE-TRD,SWE,false,Aggregated from Natural Earth Admin-1 / Admin-0 public domain geometry
+PIE,Piedmont,Europe,SAR-PIE,SAR,false,Aggregated from Natural Earth Admin-1 / Admin-0 public domain geometry
+GEN,Liguria & Genoa,Europe,SAR-GEN,SAR,false,Aggregated from Natural Earth Admin-1 / Admin-0 public domain geometry
+SAV,Savoy & Nice,Europe,FRA-ARA;FRA-PAC,FRA,true,1860 Treaty of Turin cession line transferring Savoy and County of Nice from Kingdom of Sardinia to France
+SRD,Sardinia,Europe,SAR-SRD,SAR,false,Aggregated from Natural Earth Admin-1 / Admin-0 public domain geometry
+LOM,Lombardy,Europe,ITA-LOM,ITA,true,1859 Treaty of Villafranca boundary along the Mincio river and Lake Garda separating Lombardy from Austrian Venetia
+VEN,Venetia,Europe,ITA-VEN;ITA-FVG,ITA,true,Austrian Kingdom of Lombardy-Venetia eastern component retained after 1859 until 1866 Treaty of Vienna
+TUS,Tuscany,Europe,TUS-TUS,TUS,false,Aggregated from Natural Earth Admin-1 / Admin-0 public domain geometry
+PRM,Parma,Europe,TUS-PRM,TUS,false,Aggregated from Natural Earth Admin-1 / Admin-0 public domain geometry
+MOD,Modena,Europe,TUS-MOD,TUS,false,Aggregated from Natural Earth Admin-1 / Admin-0 public domain geometry
+ROM,Lazio & Rome,Europe,PAP-ROM,PAP,false,Aggregated from Natural Earth Admin-1 / Admin-0 public domain geometry
+UMB,Umbria & the Marches,Europe,PAP-UMB,PAP,false,Aggregated from Natural Earth Admin-1 / Admin-0 public domain geometry
+RMG,Romagna,Europe,PAP-RMG,PAP,false,Aggregated from Natural Earth Admin-1 / Admin-0 public domain geometry
+NAP,Naples & Abruzzo,Europe,SIC-NAP,SIC,false,Aggregated from Natural Earth Admin-1 / Admin-0 public domain geometry
+APU,Apulia & Basilicata,Europe,SIC-APU,SIC,false,Aggregated from Natural Earth Admin-1 / Admin-0 public domain geometry
+CLB,Calabria,Europe,SIC-CLB,SIC,false,Aggregated from Natural Earth Admin-1 / Admin-0 public domain geometry
+PAL,Sicily,Europe,SIC-PAL,SIC,false,Aggregated from Natural Earth Admin-1 / Admin-0 public domain geometry
+VIE,Austria Proper,Europe,AUS-VIE,AUS,false,Aggregated from Natural Earth Admin-1 / Admin-0 public domain geometry
+STY,Styria & Carinthia,Europe,AUS-STY,AUS,false,Aggregated from Natural Earth Admin-1 / Admin-0 public domain geometry
+TYR,Tyrol & Vorarlberg,Europe,AUS-TYR,AUS,false,Aggregated from Natural Earth Admin-1 / Admin-0 public domain geometry
+CRN,Carniola & the Littoral,Europe,AUS-CRN,AUS,false,Aggregated from Natural Earth Admin-1 / Admin-0 public domain geometry
+BOH,Bohemia,Europe,AUS-BOH,AUS,false,Aggregated from Natural Earth Admin-1 / Admin-0 public domain geometry
+MRV,Moravia & Austrian Silesia,Europe,AUS-MRV,AUS,false,Aggregated from Natural Earth Admin-1 / Admin-0 public domain geometry
+GAL,West Galicia,Europe,POL-MA;POL-PK,POL,true,Austrian Kingdom of Galicia and Lodomeria western crownland component (Kraków/Tarnów)
+LVM,East Galicia,Europe,UKR-LV;UKR-IF;UKR-TE,UKR,true,Austrian Kingdom of Galicia and Lodomeria eastern component (Lemberg/Stanislau) along the Zbruch river
+BKV,Bukovina,Europe,UKR-CV;ROU-SV,UKR,true,Austrian Duchy of Bukovina separated from Moldavia in 1775 Treaty of Constantinople
+HUN,Central Hungary,Europe,AUS-HUN,AUS,false,Aggregated from Natural Earth Admin-1 / Admin-0 public domain geometry
+DUN,Western Hungary (Dunántúl),Europe,AUS-DUN,AUS,false,Aggregated from Natural Earth Admin-1 / Admin-0 public domain geometry
+SLO,Upper Hungary (Slovakia),Europe,AUS-SLO,AUS,false,Aggregated from Natural Earth Admin-1 / Admin-0 public domain geometry
+CRK,Carpathian Ruthenia & Bihar,Europe,AUS-CRK,AUS,false,Aggregated from Natural Earth Admin-1 / Admin-0 public domain geometry
+BNT,Banat & Vojvodina,Europe,AUS-BNT,AUS,false,Aggregated from Natural Earth Admin-1 / Admin-0 public domain geometry
+TRS,Transylvania,Europe,AUS-TRS,AUS,false,Aggregated from Natural Earth Admin-1 / Admin-0 public domain geometry
+CRO,Croatia & Slavonia,Europe,AUS-CRO,AUS,false,Aggregated from Natural Earth Admin-1 / Admin-0 public domain geometry
+DAL,Dalmatia,Europe,AUS-DAL,AUS,false,Aggregated from Natural Earth Admin-1 / Admin-0 public domain geometry
+SRB,Central Serbia,Europe,SRB-11;SRB-14,SRB,true,1830/1833 Hatt-i Sharif autonomous Principality of Serbia under Miloš Obrenović against Ottoman Morava
+NIS,Southern Serbia & Morava,Europe,SRB-20;SRB-21;SRB-22,SRB,true,Ottoman Niš Sanjak boundary annexed to Serbia in 1878 Treaty of Berlin
+BUC,Wallachia,Europe,ROU-B;ROU-IF;ROU-TR,ROU,true,1829 Treaty of Adrianople Danubian Principality of Wallachia along the Milcov and Danube rivers
+MLD,Moldavia,Europe,ROU-IS;ROU-BC;ROU-NT,ROU,true,1829 Treaty of Adrianople Danubian Principality of Moldavia separated from Wallachia and Bessarabia
+ATH,Attica & Central Greece,Europe,GRC-I;GRC-H,GRC,true,1832 Treaty of Constantinople northern boundary of Kingdom of Greece along the Arta-Volo line
+PEL,Peloponnese & Aegean,Europe,GRC-J,GRC,true,Peloponnese peninsula and Cyclades islands of 1832 Kingdom of Greece
+FIN,Southern Finland,Europe,FIN-18;FIN-01,FIN,true,Grand Duchy of Finland within Russian Empire established 1809 (Treaty of Fredrikshamn)
+VBG,Karelia & Viipuri,Europe,RUS-47;RUS-KR,RUS,true,Old Finland / Viipuri Guberniya incorporated into Grand Duchy of Finland in 1812
+OUL,Ostrobothnia & Lapland,Europe,RUS-OUL,RUS,false,Aggregated from Natural Earth Admin-1 / Admin-0 public domain geometry
+SPB,St Petersburg & Ingria,Europe,RUS-SPB,RUS,false,Aggregated from Natural Earth Admin-1 / Admin-0 public domain geometry
+EST,Estonia,Europe,RUS-EST,RUS,false,Aggregated from Natural Earth Admin-1 / Admin-0 public domain geometry
+LVA,Livonia & Courland,Europe,RUS-LVA,RUS,false,Aggregated from Natural Earth Admin-1 / Admin-0 public domain geometry
+NOV,Novgorod & Pskov,Europe,RUS-NOV,RUS,false,Aggregated from Natural Earth Admin-1 / Admin-0 public domain geometry
+WAR,Mazovia & Warsaw,Europe,POL-MZ,POL,true,Congress Poland Warsaw Guberniya established 1815 under Russian personal union
+LOD,Greater & Central Poland,Europe,POL-LD;POL-WP,POL,true,Kalisz and Piotrków industrial guberniyas of Congress Poland along the Prussian frontier
+KRA,Lesser Poland & Lublin,Europe,POL-LU;POL-SK,POL,true,Lublin and Radom guberniyas of Congress Poland along the Austrian Galician border
+LTU,Lithuania,Europe,RUS-LTU,RUS,false,Aggregated from Natural Earth Admin-1 / Admin-0 public domain geometry
+GRO,Grodno & Brest,Europe,RUS-GRO,RUS,false,Aggregated from Natural Earth Admin-1 / Admin-0 public domain geometry
+MSK,Minsk & Central Belarus,Europe,RUS-MSK,RUS,false,Aggregated from Natural Earth Admin-1 / Admin-0 public domain geometry
+SMO,Smolensk & Mogilev,Europe,RUS-SMO,RUS,false,Aggregated from Natural Earth Admin-1 / Admin-0 public domain geometry
+UKR,Kiev & Right-Bank Ukraine,Europe,RUS-UKR,RUS,false,Aggregated from Natural Earth Admin-1 / Admin-0 public domain geometry
+VOL,Volhynia & Podolia,Europe,RUS-VOL,RUS,false,Aggregated from Natural Earth Admin-1 / Admin-0 public domain geometry
+CHR,Chernigov & Poltava,Europe,RUS-CHR,RUS,false,Aggregated from Natural Earth Admin-1 / Admin-0 public domain geometry
+KHK,Kharkov & Sloboda Ukraine,Europe,RUS-KHK,RUS,false,Aggregated from Natural Earth Admin-1 / Admin-0 public domain geometry
+BSB,Bessarabia,Europe,MDA-CU;UKR-OD,MDA,true,1812 Treaty of Bucharest boundary ceding Ottoman Bessarabia between Pruth and Dniester rivers to Russia
+ODE,New Russia (Odessa),Europe,RUS-ODE,RUS,false,Aggregated from Natural Earth Admin-1 / Admin-0 public domain geometry
+CRM,Crimea & Taurida,Europe,UKR-43,UKR,true,Crimean peninsula cut from Taurida Guberniya mainland at the Isthmus of Perekop
+DON,Don & Kuban,Europe,RUS-DON,RUS,false,Aggregated from Natural Earth Admin-1 / Admin-0 public domain geometry
+MOS,Moscow & Vladimir,Europe,RUS-MOS,RUS,false,Aggregated from Natural Earth Admin-1 / Admin-0 public domain geometry
+YAR,Upper Volga & Yaroslavl,Europe,RUS-YAR,RUS,false,Aggregated from Natural Earth Admin-1 / Admin-0 public domain geometry
+ARK,Russian North,Europe,RUS-ARK,RUS,false,Aggregated from Natural Earth Admin-1 / Admin-0 public domain geometry
+KAZ,Kazan & Middle Volga,Europe,RUS-KAZ,RUS,false,Aggregated from Natural Earth Admin-1 / Admin-0 public domain geometry
+SAM,Lower Volga & Astrakhan,Europe,RUS-SAM,RUS,false,Aggregated from Natural Earth Admin-1 / Admin-0 public domain geometry
+TIF,Georgia & Ciscaucasia,Europe,RUS-TIF,RUS,false,Aggregated from Natural Earth Admin-1 / Admin-0 public domain geometry
+AZB,Azerbaijan & Dagestan,Europe,RUS-AZB,RUS,false,Aggregated from Natural Earth Admin-1 / Admin-0 public domain geometry
+ARM,Eastern Armenia & Kars,Europe,RUS-ARM,RUS,false,Aggregated from Natural Earth Admin-1 / Admin-0 public domain geometry
+IST,Constantinople & Thrace,Ottoman lands and the Middle East,TUR-34;TUR-22,TUR,true,Capital district of Constantinople and Adrianople (Edirne) Vilayet Thrace
+SOF,Danube Bulgaria,Ottoman lands and the Middle East,BGR-22;BGR-23;BGR-21,BGR,true,1878 Treaty of Berlin Danube Vilayet (Northern Bulgaria) north of the Stara Planina ridge
+ERU,Eastern Rumelia,Ottoman lands and the Middle East,BGR-16;BGR-02,BGR,true,1878 Treaty of Berlin autonomous province of Eastern Rumelia (Plovdiv) south of the Balkan Mountains
+DOB,Dobruja,Ottoman lands and the Middle East,ROU-CT;ROU-TL,ROU,true,Northern Dobruja sanjaks of Tulcea and Constanța ceded to Romania in 1878 Treaty of Berlin
+SAL,Macedonia,Ottoman lands and the Middle East,GRC-B;MKD-01,GRC,true,Ottoman Salonica Vilayet (Macedonia and Chalcidice)
+ALB,Albania,Ottoman lands and the Middle East,ALB-01;ALB-08,ALB,true,Ottoman Scutari and Janina vilayets (Northern and Southern Albania)
+THE,Thessaly & Epirus,Ottoman lands and the Middle East,GRC-E,GRC,true,Ottoman Thessaly (Larissa) sanjak north of Arta-Volo line ceded to Greece in 1881 Convention of Constantinople
+CRT,Crete,Ottoman lands and the Middle East,OTT-CRT,OTT,false,Aggregated from Natural Earth Admin-1 / Admin-0 public domain geometry
+BSN,Bosnia,Ottoman lands and the Middle East,BIH-BIH,BIH,true,Ottoman Bosnia Eyalet boundary against Austrian Military Frontier
+HRZ,Herzegovina & Montenegro,Ottoman lands and the Middle East,BIH-BIH,BIH,true,Herzegovina Eyalet under Ali Pasha Rizvanbegović autonomous administration 1833-1851
+SMY,Western Anatolia (Aydin),Ottoman lands and the Middle East,TUR-35;TUR-09,TUR,true,Ottoman Aydin Eyalet (Smyrna/Izmir) Aegean littoral
+BRS,Hüdavendigâr (Bursa),Ottoman lands and the Middle East,TUR-16;TUR-10,TUR,true,Ottoman Hüdavendigâr Eyalet (Bursa) Marmara littoral
+CYP,Cyprus,Ottoman lands and the Middle East,OTT-CYP,OTT,false,Aggregated from Natural Earth Admin-1 / Admin-0 public domain geometry
+ANK,Central Anatolia (Ankara),Ottoman lands and the Middle East,TUR-06;TUR-71,TUR,true,Central Anatolian plateau Eyalet of Ankara
+KST,Kastamonu,Ottoman lands and the Middle East,TUR-37;TUR-78,TUR,true,Black Sea coastal Eyalet of Kastamonu
+KNY,Konya,Ottoman lands and the Middle East,TUR-42;TUR-68,TUR,true,Karaman / Konya Eyalet southern Anatolian steppe
+ADN,Adana & Cilicia,Ottoman lands and the Middle East,TUR-01;TUR-33,TUR,true,Cilician plain Eyalet of Adana
+SIV,Sivas,Ottoman lands and the Middle East,TUR-58;TUR-60,TUR,true,Central Anatolian Eyalet of Sivas
+TRB,Trebizond & Pontus,Ottoman lands and the Middle East,TUR-61;TUR-53,TUR,true,Pontic littoral Eyalet of Trebizond
+ERZ,Erzurum & Western Armenia,Ottoman lands and the Middle East,TUR-25;TUR-36,TUR,true,Highland Armenian plateau Eyalet of Erzurum
+VAN,Van & Bitlis,Ottoman lands and the Middle East,TUR-65;TUR-13,TUR,true,Eastern Lake Van Eyalet frontier with Qajar Persia
+DIY,Diyarbekir & Upper Jazira,Ottoman lands and the Middle East,TUR-21;TUR-47,TUR,true,Upper Tigris Eyalet of Diyarbekir
+MSL,Mosul,Ottoman lands and the Middle East,IRQ-NI,IRQ,true,Upper Mesopotamian Ottoman Mosul Eyalet
+BAG,Baghdad,Ottoman lands and the Middle East,IRQ-BG;IRQ-BB,IRQ,true,Central Mesopotamian Ottoman Baghdad Eyalet
+BSR,Basra,Ottoman lands and the Middle East,IRQ-BA,IRQ,true,Lower Mesopotamian Persian Gulf Eyalet of Basra
+ALP,Aleppo & Alexandretta,Ottoman lands and the Middle East,SYR-HL;SYR-ID,SYR,true,1833 Convention of Kütahya Egyptian-administered Syrian Eyalet of Aleppo
+DAM,Syria & Damascus,Ottoman lands and the Middle East,SYR-DI;SYR-DA,SYR,true,1833 Convention of Kütahya Egyptian-administered Eyalet of Damascus
+LBN,Beirut & Mount Lebanon,Ottoman lands and the Middle East,LBN-JA;LBN-AS,LBN,true,Mount Lebanon Emirate and coastal Beirut Sanjak under Egyptian control
+JER,Palestine & Jerusalem,Ottoman lands and the Middle East,ISR-JM;PSE-WB,ISR,true,Mutasarrifate of Jerusalem and Judean hills under Ibrahim Pasha
+TRJ,Transjordan,Ottoman lands and the Middle East,JOR-AM;JOR-IR,JOR,true,Transjordanian desert frontier and Belqa district under Egyptian rule
+MEC,The Hejaz,Ottoman lands and the Middle East,EGY-MEC,EGY,false,Aggregated from Natural Earth Admin-1 / Admin-0 public domain geometry
+YEM,Yemen & Asir,Ottoman lands and the Middle East,YEM-YEM,YEM,false,Aggregated from Natural Earth Admin-1 / Admin-0 public domain geometry
+ADE,Aden & Hadhramaut,Ottoman lands and the Middle East,YEM-ADE,YEM,false,Aggregated from Natural Earth Admin-1 / Admin-0 public domain geometry
+RIY,Nejd & Shammar,Ottoman lands and the Middle East,NEJ-RIY,NEJ,false,Aggregated from Natural Earth Admin-1 / Admin-0 public domain geometry
+HSA,Al-Hasa & Gulf Coast,Ottoman lands and the Middle East,NEJ-HSA,NEJ,false,Aggregated from Natural Earth Admin-1 / Admin-0 public domain geometry
+MUS,Oman & Muscat,Ottoman lands and the Middle East,OMA-MUS,OMA,false,Aggregated from Natural Earth Admin-1 / Admin-0 public domain geometry
+RUB,The Empty Quarter,Ottoman lands and the Middle East,UNADMINISTERED-RUB,UNADMINISTERED,false,Aggregated from Natural Earth Admin-1 / Admin-0 public domain geometry
+AZR,Iranian Azerbaijan,Ottoman lands and the Middle East,PER-AZR,PER,false,Aggregated from Natural Earth Admin-1 / Admin-0 public domain geometry
+GIL,Gilan & Mazandaran,Ottoman lands and the Middle East,PER-GIL,PER,false,Aggregated from Natural Earth Admin-1 / Admin-0 public domain geometry
+TEH,Tehran & Persian Iraq,Ottoman lands and the Middle East,PER-TEH,PER,false,Aggregated from Natural Earth Admin-1 / Admin-0 public domain geometry
+KHS,Khorasan,Ottoman lands and the Middle East,PER-KHS,PER,false,Aggregated from Natural Earth Admin-1 / Admin-0 public domain geometry
+SHI,Fars & Persian Gulf Coast,Ottoman lands and the Middle East,PER-SHI,PER,false,Aggregated from Natural Earth Admin-1 / Admin-0 public domain geometry
+KHZ,Khuzestan & Luristan,Ottoman lands and the Middle East,PER-KHZ,PER,false,Aggregated from Natural Earth Admin-1 / Admin-0 public domain geometry
+KRM,Kerman & Persian Baluchistan,Ottoman lands and the Middle East,PER-KRM,PER,false,Aggregated from Natural Earth Admin-1 / Admin-0 public domain geometry
+KAB,Afghanistan,Ottoman lands and the Middle East,AFG-KAB,AFG,false,Aggregated from Natural Earth Admin-1 / Admin-0 public domain geometry
+LAH,Lahore & Bari Doab,South Asia,PAK-PB;IND-PB,PAK,true,1809 Treaty of Amritsar Sutlej river boundary separating Ranjit Singh's Bari Doab from British Cis-Sutlej
+JUL,Jullundur & Bist Doab,South Asia,IND-PB,IND,true,Bist Jullundur Doab core territory of the Sikh Empire ceded to British in 1846 Treaty of Lahore
+RWP,Rawalpindi & Potohar,South Asia,PAK-PB,PAK,true,Potohar plateau and Rawalpindi division of the Sikh Empire between Jhelum and Indus
+CIS,Cis-Sutlej & Patiala,South Asia,IND-PB;IND-HR,IND,true,"Protected Cis-Sutlej Sikh states (Patiala, Jind, Nabha, Kaithal) south of the Sutlej river under British paramountcy"
+MUL,Multan,South Asia,PAK-PB,PAK,true,Multan Subah conquered by Ranjit Singh in 1818 from Nawab Muzaffar Khan
+DER,Derajat & Bahawalpur,South Asia,PAK-KP;PAK-PB,PAK,true,"Derajat frontier territory (Dera Ismail Khan, Dera Ghazi Khan, Bahawalpur) along the Indus"
+PES,Peshawar & Hazara,South Asia,PAK-KP,PAK,true,Peshawar Subah conquered by the Sikhs in 1823 Battle of Nowshera; trans-Indus Afghan frontier
+KAS,Kashmir & Gilgit,South Asia,IND-JK,IND,true,Kashmir Valley and Gilgit conquered by Sikhs in 1819; transferred to Gulab Singh in 1846 Treaty of Amritsar
+JMU,Jammu & Ladakh,South Asia,IND-JK,IND,true,Jammu and Ladakh territories governed by Raja Gulab Singh Jamwal under Sikh suzerainty
+SND,Lower Sindh,South Asia,PAK-SD,PAK,true,Lower Sindh governed by the Hyderabad branch of the Talpur Mirs (annexed by Napier in 1843)
+KHP,Upper Sindh & Khairpur,South Asia,PAK-SD,PAK,true,Upper Sindh princely state of Khairpur ruled by Mir Ali Murad Talpur
+BLC,Baluchistan & Kalat,South Asia,PAK-BA,PAK,true,Khanate of Kalat and Baluch tribal confederacies under Mir Mehrab Khan
+NEP,Nepal,South Asia,NEP-NEP,NEP,false,Aggregated from Natural Earth Admin-1 / Admin-0 public domain geometry
+CEY,Maritime Ceylon,South Asia,GBR-CEY,GBR,false,Aggregated from Natural Earth Admin-1 / Admin-0 public domain geometry
+KND,Highland Ceylon (Kandy),South Asia,GBR-KND,GBR,false,Aggregated from Natural Earth Admin-1 / Admin-0 public domain geometry
+CAL,Calcutta & Presidency,South Asia,IND-WB,IND,true,Calcutta capital presidency division and Sundarbans delta
+WBG,Western Bengal (Burdwan),South Asia,IND-WB,IND,true,Burdwan and Midnapore agricultural divisions of Western Bengal
+EBG,Eastern Bengal (Dacca),South Asia,BGD-13;BGD-10,BGD,true,"Dacca, Chittagong, and Mymensingh divisions of Eastern Bengal"
+NBG,Northern Bengal & Cooch Behar,South Asia,IND-WB;IND-AS,IND,true,"Northern Bengal (Rajshahi, Dinajpur) and Cooch Behar princely state"
+BIH,Bihar,South Asia,IND-BR,IND,true,"Patna, Gaya, and Tirhut divisions of Bihar under Bengal Presidency"
+CHT,Chota Nagpur,South Asia,IND-JH,IND,true,Chota Nagpur Agency tribal tracts and forested plateaus
+ORS,Orissa,South Asia,IND-OR,IND,true,"Orissa coastal division (Cuttack, Puri, Balasore) conquered from Marathas in 1803"
+ASM,Assam Valley,South Asia,IND-AS,IND,true,Assam Valley annexed from Burma in 1826 Treaty of Yandabo
+SYL,Surma Valley & Sylhet,South Asia,GBR-SYL,GBR,false,Aggregated from Natural Earth Admin-1 / Admin-0 public domain geometry
+MNP,Manipur & Lushai Hills,South Asia,GBR-MNP,GBR,false,Aggregated from Natural Earth Admin-1 / Admin-0 public domain geometry
+DEL,Delhi & Upper Doab,South Asia,IND-DL;IND-HR,IND,true,Delhi residency territory under British Commissioner surrounding Mughal court of Bahadur Shah II
+AGR,Agra & Middle Doab,South Asia,IND-UP,IND,true,Agra Presidency / North-Western Provinces headquarters division along Yamuna river
+ROH,Rohilkhand & Rampur,South Asia,IND-UP,IND,true,"Rohilkhand division (Bareilly, Moradabad) and Rampur princely state"
+OUD,Oudh (Lucknow),South Asia,IND-UP,IND,true,Kingdom of Awadh / Oudh ruled by Nawab Wajid Ali Shah under British subsidiary alliance until 1856
+ALL,Allahabad & Benares,South Asia,IND-UP,IND,true,Allahabad and Benares divisions of the Upper Ganges plain
+KUM,Kumaon & Tehri Garhwal,South Asia,GBR-KUM,GBR,false,Aggregated from Natural Earth Admin-1 / Admin-0 public domain geometry
+MWR,Marwar & Bikaner,South Asia,IND-RJ,IND,true,Princely State of Marwar (Jodhpur) and Bikaner in the Thar Desert under 1818 treaty
+MEW,Mewar & Southern Rajputana,South Asia,IND-RJ,IND,true,Princely State of Mewar (Udaipur) and southern Rajputana hill states
+JPR,Jaipur & Eastern Rajputana,South Asia,IND-RJ,IND,true,Princely State of Jaipur and eastern Rajputana agency states
+GWL,Gwalior & Bundelkhand,South Asia,IND-MP,IND,true,Gwalior State (Scindia dynasty) territories across Central India Agency
+MLW,Malwa & Bhopal,South Asia,IND-MP,IND,true,Malwa Agency states including Indore (Holkar) and Bhopal State
+NAG,Nagpur & Vidarbha,South Asia,IND-MH;IND-MP,IND,true,Nagpur Kingdom (Bhonsle Maratha dynasty) under British residency until 1853 Doctrine of Lapse
+CGR,Chhattisgarh,South Asia,GBR-CGR,GBR,false,Aggregated from Natural Earth Admin-1 / Admin-0 public domain geometry
+BOM,Bombay & the Konkan,South Asia,IND-MH,IND,true,Bombay Island and the Konkan coastal strip of Bombay Presidency
+DES,Pune & the Deccan Desh,South Asia,IND-MH,IND,true,"Deccan Desh (Poona, Satara, Ahmednagar) annexed from Peshwa Baji Rao II in 1818"
+GUJ,Gujarat & Baroda,South Asia,IND-GJ,IND,true,"Gujarat British districts (Surat, Ahmedabad) and Gaekwad's Baroda State"
+KTH,Kathiawar & Kutch,South Asia,IND-GJ,IND,true,Kathiawar Agency of 200+ princely estates and Cutch State
+BRR,Khandesh & Berar,South Asia,GBR-BRR,GBR,false,Aggregated from Natural Earth Admin-1 / Admin-0 public domain geometry
+MDR,Madras & the Carnatic,South Asia,IND-TN,IND,true,Madras Presidency headquarters and Carnatic coastal plains
+CIR,Northern Circars,South Asia,IND-AP,IND,true,"Northern Circars coastal districts (Guntur, Krishna, Godavari, Visakhapatnam)"
+RAY,Rayalaseema (Ceded Districts),South Asia,GBR-RAY,GBR,false,Aggregated from Natural Earth Admin-1 / Admin-0 public domain geometry
+MLB,Malabar & South Kanara,South Asia,GBR-MLB,GBR,false,Aggregated from Natural Earth Admin-1 / Admin-0 public domain geometry
+TVN,Travancore & Cochin,South Asia,IND-KL;IND-TN,IND,true,Princely states of Travancore and Cochin in southwest Malabar
+HYD,Hyderabad & Telangana,South Asia,IND-TG;IND-AP,IND,true,Dominions of the Nizam of Hyderabad (Asaf Jahi dynasty) under subsidiary alliance
+MYS,Mysore & Coorg,South Asia,IND-KA,IND,true,Kingdom of Mysore under direct British commissioner rule (Mark Cubbon) 1831-1881
+PEK,Zhili & Beijing,East and South-East Asia,CHI-PEK,CHI,false,Aggregated from Natural Earth Admin-1 / Admin-0 public domain geometry
+SHX,Shanxi,East and South-East Asia,CHI-SHX,CHI,false,Aggregated from Natural Earth Admin-1 / Admin-0 public domain geometry
+JIN,Shandong,East and South-East Asia,CHI-JIN,CHI,false,Aggregated from Natural Earth Admin-1 / Admin-0 public domain geometry
+HNN,Henan,East and South-East Asia,CHI-HNN,CHI,false,Aggregated from Natural Earth Admin-1 / Admin-0 public domain geometry
+NAN,Jiangsu,East and South-East Asia,CHI-NAN,CHI,false,Aggregated from Natural Earth Admin-1 / Admin-0 public domain geometry
+ANP,Anhui,East and South-East Asia,CHI-ANP,CHI,false,Aggregated from Natural Earth Admin-1 / Admin-0 public domain geometry
+JXI,Jiangxi,East and South-East Asia,CHI-JXI,CHI,false,Aggregated from Natural Earth Admin-1 / Admin-0 public domain geometry
+FUZ,Fujian,East and South-East Asia,CHI-FUZ,CHI,false,Aggregated from Natural Earth Admin-1 / Admin-0 public domain geometry
+TAI,Taiwan,East and South-East Asia,CHI-TAI,CHI,false,Aggregated from Natural Earth Admin-1 / Admin-0 public domain geometry
+ZHE,Zhejiang,East and South-East Asia,CHI-ZHE,CHI,false,Aggregated from Natural Earth Admin-1 / Admin-0 public domain geometry
+WUH,Hubei,East and South-East Asia,CHI-WUH,CHI,false,Aggregated from Natural Earth Admin-1 / Admin-0 public domain geometry
+HNA,Hunan,East and South-East Asia,CHI-HNA,CHI,false,Aggregated from Natural Earth Admin-1 / Admin-0 public domain geometry
+CAN,Guangdong,East and South-East Asia,CHI-CAN,CHI,false,Aggregated from Natural Earth Admin-1 / Admin-0 public domain geometry
+GXI,Guangxi,East and South-East Asia,CHI-GXI,CHI,false,Aggregated from Natural Earth Admin-1 / Admin-0 public domain geometry
+CHG,Sichuan,East and South-East Asia,CHI-CHG,CHI,false,Aggregated from Natural Earth Admin-1 / Admin-0 public domain geometry
+KUN,Yunnan,East and South-East Asia,CHI-KUN,CHI,false,Aggregated from Natural Earth Admin-1 / Admin-0 public domain geometry
+GZH,Guizhou,East and South-East Asia,CHI-GZH,CHI,false,Aggregated from Natural Earth Admin-1 / Admin-0 public domain geometry
+XIA,Shaanxi,East and South-East Asia,CHI-XIA,CHI,false,Aggregated from Natural Earth Admin-1 / Admin-0 public domain geometry
+GNS,Gansu,East and South-East Asia,CHI-GNS,CHI,false,Aggregated from Natural Earth Admin-1 / Admin-0 public domain geometry
+MUK,Fengtian (Liaoning),East and South-East Asia,CHI-MUK,CHI,false,Aggregated from Natural Earth Admin-1 / Admin-0 public domain geometry
+JIL,Jilin & Heilongjiang,East and South-East Asia,CHI-JIL,CHI,false,Aggregated from Natural Earth Admin-1 / Admin-0 public domain geometry
+URU,Xinjiang,East and South-East Asia,CHI-URU,CHI,false,Aggregated from Natural Earth Admin-1 / Admin-0 public domain geometry
+LHA,Tibet,East and South-East Asia,CHI-LHA,CHI,false,Aggregated from Natural Earth Admin-1 / Admin-0 public domain geometry
+ULA,Mongolia,East and South-East Asia,CHI-ULA,CHI,false,Aggregated from Natural Earth Admin-1 / Admin-0 public domain geometry
+SEO,Central Korea (Hanseong),East and South-East Asia,KOR-SEO,KOR,false,Aggregated from Natural Earth Admin-1 / Admin-0 public domain geometry
+NKJ,Northern Korea,East and South-East Asia,KOR-NKJ,KOR,false,Aggregated from Natural Earth Admin-1 / Admin-0 public domain geometry
+SKJ,Southern Korea (Samnam),East and South-East Asia,KOR-SKJ,KOR,false,Aggregated from Natural Earth Admin-1 / Admin-0 public domain geometry
+TOH,Tohoku,East and South-East Asia,JAP-TOH,JAP,false,Aggregated from Natural Earth Admin-1 / Admin-0 public domain geometry
+EZO,Ezo (Hokkaido),East and South-East Asia,JAP-EZO,JAP,false,Aggregated from Natural Earth Admin-1 / Admin-0 public domain geometry
+EDO,Kanto,East and South-East Asia,JAP-EDO,JAP,false,Aggregated from Natural Earth Admin-1 / Admin-0 public domain geometry
+CHB,Chubu,East and South-East Asia,JAP-CHB,JAP,false,Aggregated from Natural Earth Admin-1 / Admin-0 public domain geometry
+OSA,Kansai (Kinai),East and South-East Asia,JAP-OSA,JAP,false,Aggregated from Natural Earth Admin-1 / Admin-0 public domain geometry
+SHK,Shikoku,East and South-East Asia,JAP-SHK,JAP,false,Aggregated from Natural Earth Admin-1 / Admin-0 public domain geometry
+CHU,Chugoku,East and South-East Asia,JAP-CHU,JAP,false,Aggregated from Natural Earth Admin-1 / Admin-0 public domain geometry
+KYU,Kyushu & Ryukyu,East and South-East Asia,JAP-KYU,JAP,false,Aggregated from Natural Earth Admin-1 / Admin-0 public domain geometry
+AVA,Upper Burma (Ava),East and South-East Asia,BUR-AVA,BUR,false,Aggregated from Natural Earth Admin-1 / Admin-0 public domain geometry
+PGO,Lower Burma (Pegu & Arakan),East and South-East Asia,BUR-PGO,BUR,false,Aggregated from Natural Earth Admin-1 / Admin-0 public domain geometry
+SHN,Shan & Kachin States,East and South-East Asia,BUR-SHN,BUR,false,Aggregated from Natural Earth Admin-1 / Admin-0 public domain geometry
+TNK,Tonkin,East and South-East Asia,DAI-TNK,DAI,false,Aggregated from Natural Earth Admin-1 / Admin-0 public domain geometry
+HUE,Annam (Hue),East and South-East Asia,DAI-HUE,DAI,false,Aggregated from Natural Earth Admin-1 / Admin-0 public domain geometry
+SGN,Cochinchina (Saigon),East and South-East Asia,DAI-SGN,DAI,false,Aggregated from Natural Earth Admin-1 / Admin-0 public domain geometry
+BKK,Central & Southern Siam,East and South-East Asia,SIA-BKK,SIA,false,Aggregated from Natural Earth Admin-1 / Admin-0 public domain geometry
+LNA,Northern Siam & Isan,East and South-East Asia,SIA-LNA,SIA,false,Aggregated from Natural Earth Admin-1 / Admin-0 public domain geometry
+CMB,Cambodia & Laos,East and South-East Asia,SIA-CMB,SIA,false,Aggregated from Natural Earth Admin-1 / Admin-0 public domain geometry
+MLY,Malaya & Singapore,East and South-East Asia,GBR-MLY,GBR,false,Aggregated from Natural Earth Admin-1 / Admin-0 public domain geometry
+JAV,Java,East and South-East Asia,NED-JAV,NED,false,Aggregated from Natural Earth Admin-1 / Admin-0 public domain geometry
+SUM,Sumatra,East and South-East Asia,NED-SUM,NED,false,Aggregated from Natural Earth Admin-1 / Admin-0 public domain geometry
+BOR,Borneo,East and South-East Asia,UNADMINISTERED-BOR,UNADMINISTERED,false,Aggregated from Natural Earth Admin-1 / Admin-0 public domain geometry
+SUL,Sulawesi & the Moluccas,East and South-East Asia,NED-SUL,NED,false,Aggregated from Natural Earth Admin-1 / Admin-0 public domain geometry
+MNL,Luzon,East and South-East Asia,SPA-MNL,SPA,false,Aggregated from Natural Earth Admin-1 / Admin-0 public domain geometry
+VIS,Visayas & Mindanao,East and South-East Asia,SPA-VIS,SPA,false,Aggregated from Natural Earth Admin-1 / Admin-0 public domain geometry
+SYD,Eastern Australia,East and South-East Asia,GBR-SYD,GBR,false,Aggregated from Natural Earth Admin-1 / Admin-0 public domain geometry
+WAU,Western Australia,East and South-East Asia,GBR-WAU,GBR,false,Aggregated from Natural Earth Admin-1 / Admin-0 public domain geometry
+AUI,Central Australia & Outback,East and South-East Asia,UNADMINISTERED-AUI,UNADMINISTERED,false,Aggregated from Natural Earth Admin-1 / Admin-0 public domain geometry
+NZL,New Zealand,East and South-East Asia,UNADMINISTERED-NZL,UNADMINISTERED,false,Aggregated from Natural Earth Admin-1 / Admin-0 public domain geometry
+NEN,Southern New England,Americas,USA-MA;USA-CT;USA-RI,USA,true,Southern New England industrial and maritime states
+VTM,Northern New England,Americas,USA-VT;USA-NH;USA-ME,USA,true,Northern New England forested states and Webster-Ashburton disputed border
+NYC,New York,Americas,USA-NY,USA,true,New York State Hudson Valley and Erie Canal corridor
+PEN,Pennsylvania,Americas,USA-PA,USA,true,Pennsylvania industrial and coal mining commonwealth
+RIC,Virginia & Maryland,Americas,USA-VA;USA-MD;USA-DE,USA,true,"Chesapeake tidewater states (Virginia, Maryland, Delaware, District of Columbia)"
+NCR,The Carolinas,Americas,USA-NC;USA-SC,USA,true,The Carolinas plantation coastal plain and Piedmont
+GEO,Georgia & Florida,Americas,USA-GA;USA-FL,USA,true,State of Georgia and Florida Territory (acquired from Spain 1821)
+NOL,Louisiana & Arkansas,Americas,USA-LA;USA-AR,USA,true,State of Louisiana and Arkansas Territory (admitted as 25th state in June 1836)
+ALM,Alabama & Mississippi,Americas,USA-AL;USA-MS,USA,true,Black Belt cotton states of Alabama and Mississippi
+TKY,Tennessee & Kentucky,Americas,USA-TN;USA-KY,USA,true,Trans-Appalachian states of Tennessee and Kentucky
+CIN,Ohio & Indiana,Americas,USA-OH;USA-IN,USA,true,Old Northwest states of Ohio and Indiana; Toledo War border resolution 1836
+ILL,Illinois & Great Lakes,Americas,USA-IL;USA-MI;USA-WI,USA,true,Illinois and Michigan Territory (Upper Peninsula added; admitted 1837)
+STL,Missouri & Iowa,Americas,USA-MO;USA-IA,USA,true,Missouri (slave state per 1820 Compromise) and Iowa Territory frontier
+MIN,Minnesota & Dakota,Americas,USA-MN;USA-ND;USA-SD,USA,true,Upper Mississippi and Red River northern frontier
+PLN,The Great Plains,Americas,USA-KS;USA-NE;USA-OK,USA,true,Unorganized Indian Territory west of 95th meridian under 1830 Indian Intercourse Act
+TEX,Texas,Americas,USA-TX,USA,true,1836 Republic of Texas declared boundary claiming Rio Grande against Mexican Coahuila y Tejas
+ORG,Oregon Country,Americas,USA-OR;USA-WA,USA,true,Oregon Country jointly occupied by US and GBR between 42N and 54-40N until 1846 treaty
+BCN,British Columbia,Americas,CAN-BC,CAN,true,Hudson's Bay Company New Caledonia district and Vancouver Island
+SFO,Alta California,Americas,USA-CA,USA,true,"Mexican Department of Alta California (Monterey, San Francisco, Los Angeles) ceded in 1848"
+NMX,New Mexico & Rockies,Americas,USA-NM;USA-CO,USA,true,Mexican Department of Santa Fe de Nuevo México ceded in 1848 Treaty of Guadalupe Hidalgo
+QUE,Lower Canada (Quebec),Americas,CAN-QC,CAN,true,1791 Constitutional Act Lower Canada province along St. Lawrence River (French civil law)
+MRM,Maritimes & Newfoundland,Americas,GBR-MRM,GBR,false,Aggregated from Natural Earth Admin-1 / Admin-0 public domain geometry
+TOR,Upper Canada (Ontario),Americas,CAN-ON,CAN,true,1791 Constitutional Act Upper Canada province along Great Lakes basin (English common law)
+RUP,Rupert's Land,Americas,CAN-MB;CAN-SK;CAN-AB,CAN,true,1670 Royal Charter Hudson's Bay Company Rupert's Land watershed (owner fix: GBR)
+GRL,Greenland,Americas,UNADMINISTERED-GRL,UNADMINISTERED,false,Aggregated from Natural Earth Admin-1 / Admin-0 public domain geometry
+ARC,Canadian Arctic & Alaska,Americas,UNADMINISTERED-ARC,UNADMINISTERED,false,Aggregated from Natural Earth Admin-1 / Admin-0 public domain geometry
+MEX,Central Mexico,Americas,MEX-CMX;MEX-MEX;MEX-PUE,MEX,true,"Central Mexican highlands: Federal District, Puebla, Toluca"
+VER,Veracruz & Gulf Coast,Americas,MEX-VER;MEX-TAB,MEX,true,Gulf of Mexico coastline and Veracruz port of entry
+GDL,Western Mexico (Jalisco),Americas,MEX-JAL;MEX-MCH,MEX,true,Western Mexican department of Jalisco (Guadalajara) and Michoacán
+CHH,Northern Mexico,Americas,MEX-CHH;MEX-COA;MEX-SON,MEX,true,"Northern Mexican departments (Chihuahua, Coahuila, Sonora, Durango)"
+YUC,Yucatán & Oaxaca,Americas,MEX-YUC;MEX-OAX,MEX,true,Yucatán Peninsula (Republic of Yucatán 1841) and Oaxaca
+GUA,Guatemala & El Salvador,Americas,UCA-GUA,UCA,false,Aggregated from Natural Earth Admin-1 / Admin-0 public domain geometry
+NIC,"Honduras, Nicaragua & Costa Rica",Americas,UCA-NIC,UCA,false,Aggregated from Natural Earth Admin-1 / Admin-0 public domain geometry
+HAV,Cuba,Americas,SPA-HAV,SPA,false,Aggregated from Natural Earth Admin-1 / Admin-0 public domain geometry
+HAI,Haiti,Americas,HAI-HAI,HAI,false,Aggregated from Natural Earth Admin-1 / Admin-0 public domain geometry
+DOM,Santo Domingo,Americas,HAI-DOM,HAI,false,Aggregated from Natural Earth Admin-1 / Admin-0 public domain geometry
+JAM,West Indies & Puerto Rico,Americas,GBR-JAM,GBR,false,Aggregated from Natural Earth Admin-1 / Admin-0 public domain geometry
+BOG,New Granada (Bogotá),Americas,CLM-BOG,CLM,false,Aggregated from Natural Earth Admin-1 / Admin-0 public domain geometry
+PAN,Panama & Antioquia,Americas,CLM-PAN,CLM,false,Aggregated from Natural Earth Admin-1 / Admin-0 public domain geometry
+CCS,Venezuela (Caracas),Americas,VNZ-CCS,VNZ,false,Aggregated from Natural Earth Admin-1 / Admin-0 public domain geometry
+GUY,Guayana & the Guianas,Americas,VNZ-GUY,VNZ,false,Aggregated from Natural Earth Admin-1 / Admin-0 public domain geometry
+QUI,Ecuador (Quito),Americas,ECU-QUI,ECU,false,Aggregated from Natural Earth Admin-1 / Admin-0 public domain geometry
+LIM,Northern & Central Peru,Americas,PEU-LIM,PEU,false,Aggregated from Natural Earth Admin-1 / Admin-0 public domain geometry
+CUZ,Southern Peru (Cuzco),Americas,PEU-CUZ,PEU,false,Aggregated from Natural Earth Admin-1 / Admin-0 public domain geometry
+LPZ,Upper Bolivia (Altiplano),Americas,BOL-LPZ,BOL,false,Aggregated from Natural Earth Admin-1 / Admin-0 public domain geometry
+SUC,Eastern Bolivia (Chaco-Beni),Americas,BOL-SUC,BOL,false,Aggregated from Natural Earth Admin-1 / Admin-0 public domain geometry
+SCL,Central & Northern Chile,Americas,CHL-SCL,CHL,false,Aggregated from Natural Earth Admin-1 / Admin-0 public domain geometry
+CHP,Southern Chile (Araucanía),Americas,CHL-CHP,CHL,false,Aggregated from Natural Earth Admin-1 / Admin-0 public domain geometry
+BUE,Buenos Aires & the Pampas,Americas,ARG-BUE,ARG,false,Aggregated from Natural Earth Admin-1 / Admin-0 public domain geometry
+COR,Córdoba & the Interior,Americas,ARG-COR,ARG,false,Aggregated from Natural Earth Admin-1 / Admin-0 public domain geometry
+PAT,Patagonia,Americas,UNADMINISTERED-PAT,UNADMINISTERED,false,Aggregated from Natural Earth Admin-1 / Admin-0 public domain geometry
+ASU,Paraguay,Americas,PRG-ASU,PRG,false,Aggregated from Natural Earth Admin-1 / Admin-0 public domain geometry
+MVD,Uruguay,Americas,URU-MVD,URU,false,Aggregated from Natural Earth Admin-1 / Admin-0 public domain geometry
+RIO,Rio de Janeiro & Minas Gerais,Americas,BRA-RIO,BRA,false,Aggregated from Natural Earth Admin-1 / Admin-0 public domain geometry
+SAP,São Paulo & Paraná,Americas,BRA-SAP,BRA,false,Aggregated from Natural Earth Admin-1 / Admin-0 public domain geometry
+BAH,Bahia & Pernambuco,Americas,BRA-BAH,BRA,false,Aggregated from Natural Earth Admin-1 / Admin-0 public domain geometry
+CEJ,Maranhão & Ceará,Americas,BRA-CEJ,BRA,false,Aggregated from Natural Earth Admin-1 / Admin-0 public domain geometry
+POA,Southern Brazil,Americas,BRA-POA,BRA,false,Aggregated from Natural Earth Admin-1 / Admin-0 public domain geometry
+BLM,Grão-Pará,Americas,BRA-BLM,BRA,false,Aggregated from Natural Earth Admin-1 / Admin-0 public domain geometry
+AMI,Amazonia,Americas,UNADMINISTERED-AMI,UNADMINISTERED,false,Aggregated from Natural Earth Admin-1 / Admin-0 public domain geometry
+MOR,Morocco,Africa,MOR-MOR,MOR,false,Aggregated from Natural Earth Admin-1 / Admin-0 public domain geometry
+ALG,Algeria,Africa,FRA-ALG,FRA,false,Aggregated from Natural Earth Admin-1 / Admin-0 public domain geometry
+TUN,Tunis,Africa,TUN-TUN,TUN,false,Aggregated from Natural Earth Admin-1 / Admin-0 public domain geometry
+TRP,Tripolitania & Cyrenaica,Africa,OTT-TRP,OTT,false,Aggregated from Natural Earth Admin-1 / Admin-0 public domain geometry
+CAI,Lower Egypt,Africa,EGY-CAI,EGY,false,Aggregated from Natural Earth Admin-1 / Admin-0 public domain geometry
+ASW,Upper Egypt,Africa,EGY-ASW,EGY,false,Aggregated from Natural Earth Admin-1 / Admin-0 public domain geometry
+KHA,The Sudan,Africa,EGY-KHA,EGY,false,Aggregated from Natural Earth Admin-1 / Admin-0 public domain geometry
+SAH,The Western Sahara,Africa,UNADMINISTERED-SAH,UNADMINISTERED,false,Aggregated from Natural Earth Admin-1 / Admin-0 public domain geometry
+SAE,The Libyan Desert,Africa,UNADMINISTERED-SAE,UNADMINISTERED,false,Aggregated from Natural Earth Admin-1 / Admin-0 public domain geometry
+SEN,Senegambia & Western Sudan,Africa,UNADMINISTERED-SEN,UNADMINISTERED,false,Aggregated from Natural Earth Admin-1 / Admin-0 public domain geometry
+GLD,Gold Coast & Ashanti,Africa,UNADMINISTERED-GLD,UNADMINISTERED,false,Aggregated from Natural Earth Admin-1 / Admin-0 public domain geometry
+LAG,Yoruba & Niger Delta,Africa,UNADMINISTERED-LAG,UNADMINISTERED,false,Aggregated from Natural Earth Admin-1 / Admin-0 public domain geometry
+SOK,Sokoto Caliphate,Africa,SOK-SOK,SOK,false,Aggregated from Natural Earth Admin-1 / Admin-0 public domain geometry
+CGO,The Congo Basin,Africa,UNADMINISTERED-CGO,UNADMINISTERED,false,Aggregated from Natural Earth Admin-1 / Admin-0 public domain geometry
+LUA,Angola,Africa,POR-LUA,POR,false,Aggregated from Natural Earth Admin-1 / Admin-0 public domain geometry
+MOZ,Mozambique,Africa,POR-MOZ,POR,false,Aggregated from Natural Earth Admin-1 / Admin-0 public domain geometry
+CPT,Cape Colony,Africa,GBR-CPT,GBR,false,Aggregated from Natural Earth Admin-1 / Admin-0 public domain geometry
+NAT,Zululand & Natal,Africa,ZUL-NAT,ZUL,false,Aggregated from Natural Earth Admin-1 / Admin-0 public domain geometry
+TRV,The Highveld,Africa,TRN-TRV,TRN,false,Aggregated from Natural Earth Admin-1 / Admin-0 public domain geometry
+KAL,The Kalahari & SWA,Africa,UNADMINISTERED-KAL,UNADMINISTERED,false,Aggregated from Natural Earth Admin-1 / Admin-0 public domain geometry
+ZAN,Zanzibar & Swahili Coast,Africa,OMA-ZAN,OMA,false,Aggregated from Natural Earth Admin-1 / Admin-0 public domain geometry
+KEN,East African Great Lakes,Africa,UNADMINISTERED-KEN,UNADMINISTERED,false,Aggregated from Natural Earth Admin-1 / Admin-0 public domain geometry
+ADD,Abyssinia (Ethiopia),Africa,ETH-ADD,ETH,false,Aggregated from Natural Earth Admin-1 / Admin-0 public domain geometry
+MOG,The Horn of Africa,Africa,UNADMINISTERED-MOG,UNADMINISTERED,false,Aggregated from Natural Earth Admin-1 / Admin-0 public domain geometry
+TAN,Madagascar,Africa,MDG-TAN,MDG,false,Aggregated from Natural Earth Admin-1 / Admin-0 public domain geometry
+URA,The Urals (Perm & Ufa),Russia in Asia and Central Asia,RUS-URA,RUS,false,Aggregated from Natural Earth Admin-1 / Admin-0 public domain geometry
+ORE,Western Kazakh Steppe (Turgai),Russia in Asia and Central Asia,RUS-ORE,RUS,false,Aggregated from Natural Earth Admin-1 / Admin-0 public domain geometry
+AKM,Central Kazakh Steppe (Akmolinsk),Russia in Asia and Central Asia,RUS-AKM,RUS,false,Aggregated from Natural Earth Admin-1 / Admin-0 public domain geometry
+BKH,Bukhara,Russia in Asia and Central Asia,BUK-BKH,BUK,false,Aggregated from Natural Earth Admin-1 / Admin-0 public domain geometry
+KHV,Khiva & Transcaspia,Russia in Asia and Central Asia,BUK-KHV,BUK,false,Aggregated from Natural Earth Admin-1 / Admin-0 public domain geometry
+KOK,Kokand (Fergana),Russia in Asia and Central Asia,BUK-KOK,BUK,false,Aggregated from Natural Earth Admin-1 / Admin-0 public domain geometry
+SEM,Semirechye,Russia in Asia and Central Asia,RUS-SEM,RUS,false,Aggregated from Natural Earth Admin-1 / Admin-0 public domain geometry
+OMS,Western Siberia (Tobolsk),Russia in Asia and Central Asia,RUS-OMS,RUS,false,Aggregated from Natural Earth Admin-1 / Admin-0 public domain geometry
+TOM,Tomsk & Altai,Russia in Asia and Central Asia,RUS-TOM,RUS,false,Aggregated from Natural Earth Admin-1 / Admin-0 public domain geometry
+YEN,Yeniseysk (Central Siberia),Russia in Asia and Central Asia,RUS-YEN,RUS,false,Aggregated from Natural Earth Admin-1 / Admin-0 public domain geometry
+IRK,Irkutsk & Lake Baikal,Russia in Asia and Central Asia,RUS-IRK,RUS,false,Aggregated from Natural Earth Admin-1 / Admin-0 public domain geometry
+YAK,Yakutsk,Russia in Asia and Central Asia,RUS-YAK,RUS,false,Aggregated from Natural Earth Admin-1 / Admin-0 public domain geometry
+TRZ,Transbaikalia & Amur,Russia in Asia and Central Asia,RUS-TRZ,RUS,false,Aggregated from Natural Earth Admin-1 / Admin-0 public domain geometry
+VLD,Primorye & Vladivostok,Russia in Asia and Central Asia,RUS-VLD,RUS,false,Aggregated from Natural Earth Admin-1 / Admin-0 public domain geometry
+SIN,Kamchatka & Siberian North,Russia in Asia and Central Asia,RUS-SIN,RUS,false,Aggregated from Natural Earth Admin-1 / Admin-0 public domain geometry
