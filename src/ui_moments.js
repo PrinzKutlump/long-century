@@ -138,7 +138,7 @@ function chronDraw() {
   g.fillStyle = "#6b4a1e"; g.font = "italic 26px Georgia, serif"; g.textAlign = "center"; g.fillText("The Long Century, a game of 1836 to 1936", 600, 575);
   return new Promise(res => {
     try {
-      let svg = flagSVG(c.tag); if (!/xmlns=/.test(svg)) svg = svg.replace("<svg", '<svg xmlns="http://www.w3.org/2000/svg"');
+      const fd = document.createElement("div"); fd.innerHTML = flagSVG(c.tag); let svg = new XMLSerializer().serializeToString(fd.firstElementChild); /* serializer adds the SVG namespace; no URL in our code */
       const im = new Image(); im.onload = () => { g.drawImage(im, 1030, 60, 100, 66); res(cv); }; im.onerror = () => res(cv);
       im.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
     } catch (e) { res(cv); }
