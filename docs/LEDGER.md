@@ -3,7 +3,7 @@
 Generated from docs/LEDGER.json by tools/ledger.py. Do not edit by hand.
 Rules: docs/DEV_WORKFLOW.md section 'Feature ledger'. Done rows stay forever for later audits.
 
-Totals: done 23, partial 15, missing 10, unverified 49, closed 2  (audited 2026-11-25)
+Totals: done 23, partial 15, missing 10, unverified 50, closed 2  (audited 2026-11-25)
 
 ## A. Devlet-i Aliyye asks (Ottoman 1911+ game) as carried into the Long Century
 
@@ -113,3 +113,4 @@ Totals: done 23, partial 15, missing 10, unverified 49, closed 2  (audited 2026-
 | B66 | Visible mobile usability fixes alongside the nightly work: default PixiJS map, reachable Research, usable build menu, sheets that leave the map visible, and simpler building orders | unverified | M0 in docs/PLAN_1_0.md. Map, Research, sheets and simpler building landed via #225, #213, #212 and #226. Build-menu acceptance remains open on #208. |  |
 | B67 | Landscape only: the game is played with the phone held sideways; revise the plans, layout rules and tickets for landscape | unverified | from owner, Claude chat 28 Nov ('Go for landscape only and revise plans accordingly') |  |
 | B68 | Resolution target 1440p for future-proofing: tablets, high-end phones, iPhones and foldables | unverified | from owner, Claude chat 28 Nov ('resolution should be 1440p for future proofing for tablets and higher end phones and iphones and foldables') |  |
+| B69 | Evaluate the latest Godot, Summer Engine and Unity as fallback or alternative engines to the current JavaScript, Capacitor and PixiJS stack; written comparison and recommendation | unverified | from owner, Claude chat 29 Nov ('yes add it to ledger to evaluate latest godot, summer engine and unity'); ticket #253; starts after AND4 / #81 result (M0 closes 13 Dec) |  |
