@@ -96,7 +96,7 @@ ACT.punjabchallenge=d=>{
 
 /* ================= V1.4 the sheet: peek, half and full ================= */
 const SHK=["peek","half","full"],SH_BACK='<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
-UI.shH=SHK.includes(OPT("shh","peek"))?OPT("shh","peek"):"peek";UI.shSx=UI.shSx||{};
+UI.shH=SHK.includes(OPT("shh","peek"))&&OPT("shh","peek")!=="full"?OPT("shh","peek"):"peek";UI.shSx=UI.shSx||{};
 /* the three numbers that matter for the current lens, and one main action */
 function peekHTML(p){const c=p.o&&G.c[p.o],pl=me();let mil=0,lit=0,tot=0;for(const q of p.pops){mil+=q.mil*q.n;lit+=q.lit*q.n;tot+=q.n;}
  const N=(l,v,bad)=>`<span${bad?' class="bad"':""}><i>${l}</i><b>${v}</b></span>`,mi=tot?mil/tot:0,fac=p.factories.reduce((a,f)=>a+f.lv,0),ppn=N("People",ppl(p.pop)),
@@ -109,19 +109,20 @@ function peekHTML(p){const c=p.o&&G.c[p.o],pl=me();let mil=0,lit=0,tot=0;for(con
  else if(p.o&&p.o!==G.player&&provsOf(G.player).some(m=>ADJ[m.id].includes(p.id)))act=`<button class="btn sm" data-a="fabask" data-p="${p.id}" aria-label="Fabricate a claim">Claim</button>`;
  else act=`<button class="btn sm" data-a="shsize" data-k="half">Details</button>`;
  return`<div class="pkr"><button class="shb" data-a="shclose" aria-label="Back: close the sheet">${SH_BACK}</button><span class="phf${p.o?"":" none"}">${p.o?flagOf(p.o):""}</span><b class="pkn">${esc(p.n)}</b>${act}</div><div class="pkn3" aria-label="${esc(MODES[UI.mode])} lens">${(T[UI.mode]||T.pol).join("")}</div>`;}
-function shPx(k){const s=$("#sheet"),M=$("main").clientHeight;if(k==="full")return Math.round(M*.9);if(k==="half")return Math.round(M*.5);const pk=s.querySelector(".shpeek");return Math.max(96,pk?pk.offsetHeight+10:96);}
-function shSet(k,keep){const s=$("#sheet");if(!s)return;s._k=k;s.dataset.k=k;s._px=shPx(k);s.style.height=s._px+"px";if(!keep&&(s._peekable||k!=="peek")){UI.shH=k;OPTS("shh",k);}shReveal();}
+function shLand(){return typeof matchMedia==="function"&&matchMedia("(orientation:landscape) and (max-height:540px)").matches;}
+function shPx(k){const s=$("#sheet"),M=$("main").clientHeight;if(shLand()&&k!=="peek")return M-12;if(k==="full")return Math.round(M*.9);if(k==="half")return Math.round(M*.5);const pk=s.querySelector(".shpeek");return Math.max(96,pk?pk.offsetHeight+10:96);}
+function shSet(k,keep){const s=$("#sheet");if(!s)return;s._k=k;s.dataset.k=k;s._px=shPx(k);s.style.height=s._px+"px";if(!keep&&k!=="full"&&(s._peekable||k!=="peek")){UI.shH=k;OPTS("shh",k);}shReveal();}
 function openSheet(h,o){const s=$("#sheet"),was=s.classList.contains("open"),m=/^<div class="ph" data-pid="([^"]+)"/.exec(h),pk=m&&P(m[1])?peekHTML(P(m[1])):(o&&o.peek)||null,old=was&&s.querySelector(".shbody"),st=old?old.scrollTop:0;
- s._peekable=!!pk;let k=was?s._k:UI.shH;if(k==="peek"&&!pk)k="half";
+ s._peekable=!!pk;let k=was?s._k:UI.shH;if(!was&&k==="full")k="half";if(k==="peek"&&!pk)k="half";
  s.innerHTML=`<div class="shbar"><button class="shb" data-a="shclose" aria-label="Back: close the sheet">${SH_BACK}</button><div class="grab" aria-hidden="true"></div><button class="shb tog" data-a="shsize" aria-label="Make the sheet taller or shorter">${CHEV}</button></div>`+(pk?`<div class="shpeek">${pk}</div>`:"")+`<div class="shbody">${h}</div>`;
  s.querySelectorAll("details.sx").forEach(d=>{const t=d.querySelector("summary span"),v=t&&UI.shSx[t.textContent];if(v!=null)d.open=v;});
  s.classList.add("open");if(!was)s.classList.add("drag");shSet(k,1);if(!was){void s.offsetHeight;s.classList.remove("drag");}
  const b=s.querySelector(".shbody");if(b&&st)b.scrollTop=st;}
 function closeSheet(){const s=$("#sheet");s.classList.remove("open");UI.sel=null;UI.crane=null;if(UI.bm)UI.bm.rev=null;UI.rtp=null;UI.thsheet=null;UI.nsheet=null;closeChooser();if(UI.tab==="map"&&$("#svg"))drawMap();}
 /* when a province is selected the map moves so that it sits in the part of the map the sheet leaves free */
-function shReveal(){if(UI.tab!=="map"||!UI.sel||!UI.view||!P(UI.sel))return;const s=$("#sheet");if(!s.classList.contains("open"))return;const p=P(UI.sel),M=$("main").getBoundingClientRect(),r=mapRect(),top=r.top,bot=Math.min(r.bottom,M.bottom-(s._px||0));
+function shReveal(){if(UI.tab!=="map"||!UI.sel||!UI.view||!P(UI.sel))return;const s=$("#sheet");if(!s.classList.contains("open"))return;const p=P(UI.sel),M=$("main").getBoundingClientRect(),r0=mapRect(),land=shLand(),r=land?{left:r0.left,top:r0.top,bottom:r0.bottom,width:r0.width,right:Math.min(r0.right,s.getBoundingClientRect().left)}:r0,top=r.top,bot=land?r.bottom:Math.min(r.bottom,M.bottom-(s._px||0));
  if(bot-top<90)return;const v=UI.view,sc=r.width/v.w,sx=r.left+(p.x-v.x)*sc,sy=top+(p.y-v.y)*sc,mg=30;
- if(sx>r.left+mg&&sx<r.right-mg&&sy>top+mg&&sy<bot-mg)return;v.x=p.x-r.width/2/sc;v.y=p.y-((top+bot)/2-r.top)/sc;applyView();}
+ if(sx>r.left+mg&&sx<r.right-mg&&sy>top+mg&&sy<bot-mg)return;v.x=p.x-(land?(r.right-r.left)/2+(r.left-r0.left):r.width/2)/sc;v.y=p.y-((top+bot)/2-r.top)/sc;applyView();}
 Object.assign(ACT,{shsize:d=>{const s=$("#sheet");if(!s.classList.contains("open"))return;const k=d.k||(s._k==="full"?"half":"full");shSet(k);},shclose:()=>closeSheet()});
 /* swipe on the bar or the peek: follow the finger, then snap; down from the smallest height closes */
 {let g=null;const s=()=>$("#sheet");

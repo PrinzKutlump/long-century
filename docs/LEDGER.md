@@ -3,7 +3,7 @@
 Generated from docs/LEDGER.json by tools/ledger.py. Do not edit by hand.
 Rules: docs/DEV_WORKFLOW.md section 'Feature ledger'. Done rows stay forever for later audits.
 
-Totals: done 23, partial 14, missing 9, unverified 44, closed 2  (audited 2026-11-25)
+Totals: done 26, partial 17, missing 9, unverified 45, closed 2  (audited 2026-11-25)
 
 ## A. Devlet-i Aliyye asks (Ottoman 1911+ game) as carried into the Long Century
 
@@ -14,7 +14,7 @@ Totals: done 23, partial 14, missing 9, unverified 44, closed 2  (audited 2026-1
 | A3 | Refine gameplay, more historical events, refined military and naval system | unverified | audit vs Ottoman artifact |  |
 | A4 | Build railways | done |  | 2026-11-25 |
 | A5 | Build oil wells | partial | oil good exists, no well building found; needs ticket |  |
-| A6 | Trade, resource extraction, industry that produces | done | AUD4: industrial output rose from 1.36M to 1.40M across the first 24 months; see test_aud4.js and #82. | 2026-11-28 |
+| A6 | Trade, resource extraction, industry that produces | done | AUD4 (#73) on 26b4e11: GBR/FRA/RUS industrial output rose from 1.36M to 1.40M across the first 24 months; mine output was 294,327. | 2026-11-28 |
 | A7 | Refit ships in bulk, not one by one | missing | ticket #47 |  |
 | A8 | Buttons must not jump the page scroll | done | Settings sheet keeps scroll, merged PR #50; Economy page ok | 2026-11-25 |
 | A9 | More unique events, policies and systems, interlinked | unverified | audit |  |
@@ -23,8 +23,8 @@ Totals: done 23, partial 14, missing 9, unverified 44, closed 2  (audited 2026-1
 | A12 | Repay all loans option | done | merged PR #37 | 2026-11-25 |
 | A13 | Improve naval training and quality | missing | ticket #39 |  |
 | A14 | Modernise administration, army, navy, education, constitution with historical projects | partial | modern.js and prog_tanzimat.js exist; navy, education, constitution unverified |  |
-| A15 | Red Sea fleet can return to the Mediterranean | done | AUD4: ASW to CAI sea-only route exists at start. The Suez project adds the canal lane; see test_aud4.js and #82. | 2026-11-28 |
-| A16 | Mobile-friendly | done | AUD5: 74 of 74 phone layouts passed at 360 and 390 px on 2026-11-25; see docs/AUD5.md and #82. | 2026-11-28 |
+| A15 | Red Sea fleet can return to the Mediterranean | done | AUD4 (#73) on 26b4e11: ASW to CAI sea-only route exists at start. The Suez project adds the canal lane. | 2026-11-28 |
+| A16 | Mobile-friendly | partial | AUD5: 74 of 74 portrait checks at 360 and 390 px passed on the earlier UI. Landscape tooling and fit must be verified under #219 and #218. |  |
 | A17 | Second scenario: Bolsheviks publish Sykes-Picot, Arab revolt turns loyal, play through WWII with interwar events, tech, industry, finance | missing | ticket #40 |  |
 | A18 | Liquid-glass old-book look with borders and images | missing | ticket #41; owner 27 Nov: liquid glass is optional, the target is a modern UI (B20) |  |
 | A19 | Small randomness in events and combat; decisions that feel purposeful | unverified | audit |  |
@@ -34,7 +34,7 @@ Totals: done 23, partial 14, missing 9, unverified 44, closed 2  (audited 2026-1
 | A23 | Taxes by category with sector effects | partial | tax change moves income (PR #35 probe); categories per sector unverified |  |
 | A24 | Great works by history, renovation of old works, historic buildings | partial | 34 great works, no renovation path |  |
 | A25 | Great work and city pictures in background | missing | ticket #43 |  |
-| A26 | Sounds and music of the era | partial | Era sound cues shipped in PR #55. Era music is still tracked by #94 and #157. |  |
+| A26 | Sounds and music of the era | partial | Era sound cues shipped in PR #55. Sound system and era music follow in #143, #94 and #157. |  |
 | A27 | Game theory in turns: deterrence, coalitions, payoffs, score vs real outcome | partial | some in diplo.js; scripted decisions unverified |  |
 | A28 | Trade page with treaties, boycotts, tariffs | missing | ticket #45 |  |
 | A29 | Resource deposits (coal, copper, chrome, lead, oil) in three levels | missing | ticket #46 |  |
@@ -47,12 +47,12 @@ Totals: done 23, partial 14, missing 9, unverified 44, closed 2  (audited 2026-1
 | ID | Ask | Status | Ticket or evidence | Done on |
 |---|---|---|---|---|
 | B1 | Rebuild like Victoria 2; every country same rules; any country 1836 start | unverified | SWI, FRA, GBR accept the same fort order alike (PR #53); wider check open |  |
-| B2 | Theatre command with infantry, cavalry, artillery; no army selection | done | AUD4: cavalry and artillery changed combat outcomes. Theatre commands remain the player interface; living map and control upgrades are in B56/B57. | 2026-11-28 |
+| B2 | Theatre command with infantry, cavalry, artillery; no army selection | done | AUD4 (#73) on 26b4e11: cavalry and artillery changed combat outcomes. Theatre commands remain the interface; map and control upgrades are in B56/B57. | 2026-11-28 |
 | B3 | Flags for every nation | done |  | 2026-11-25 |
 | B4 | Punjab 1836 flag | done | every nation has a flag (PR #53) | 2026-11-25 |
-| B5 | Buildings, great works, decisions the player can use | partial | Build mode and Works board exist |  |
+| B5 | Buildings, great works, decisions the player can use | partial | Build mode and Works board exist; #31 adds quick orders and fixes completion; additional historical great works are tracked by #150. |  |
 | B6 | UI at least as good as Devlet-i Aliyye | unverified | layout audit fails 7 pages |  |
-| B7 | Miller true-Earth map, art, easy navigation | unverified | MP and AR tickets |  |
+| B7 | Miller true-Earth map, art, easy navigation | partial | MP and AR tickets; experimental Atlas switch wired in #81; phone comparison pending on #81 |  |
 | B8 | About 20 more buildings and 12 more great works | unverified | 25 building kinds, 34 great works (22 non-fair); MASTER_PLAN has no great-works target (PR #53) |  |
 | B9 | About 90 events plus chronicle | done | 104 events, 79 dispatches (PR #53); more events: ticket #56 | 2026-11-25 |
 | B10 | DeepSeek 12 European events fixed | closed | owner set DeepSeek files aside 2026-11-25; events built from scratch: ticket #56 (B18) |  |
@@ -65,7 +65,7 @@ Totals: done 23, partial 14, missing 9, unverified 44, closed 2  (audited 2026-1
 | B17 | Branch protection and CI that does not starve (admin bypass, light stress on push) | done | PR #51; owner set bypass | 2026-11-25 |
 | B18 | Missing historical events (Europe, Americas, Asia) built from scratch, not from DeepSeek files | missing | ticket #56 |  |
 | B19 | Free-licence assets only (CC0, public domain, or our own); manifest and CI check | done | docs/ASSETS.md, docs/assets.json, tools/assets_check.py; asset files for #41, #43, #44 still to add; owner 27 Nov (B42): AI-made art now allowed, recorded in the manifest with tool, prompt and date | 2026-11-25 |
-| B20 | Android game first; finished game has a dynamic map and modern UI; new features easy to add. Chosen path (option 1): keep the JavaScript engine, Vite multi-file build, Capacitor Android app, PixiJS map; switch to Godot only if the PixiJS map fails a phone test on the Galaxy A56 | unverified | from owner, Claude chat 27 Nov 2026 |  |
+| B20 | Android game first; finished game has a dynamic map and modern UI; new features easy to add. Chosen path (option 1): keep the JavaScript engine, Vite multi-file build, Capacitor Android app, PixiJS map; switch to Godot only if the PixiJS map fails a phone test on the Galaxy A56 | partial | from owner, Claude chat 27 Nov 2026; experimental Atlas switch wired in #81; Galaxy A56 acceptance pending on #81 |  |
 | B21 | Claude may implement game code as well as plan and audit (owner, 27 Nov 2026); AI Studio work goes through a branch and PR, never straight to main | done | from owner, Claude chat 27 Nov 2026; CLAUDE.md and AGENTS.md updated (PR #77); branch protection without bypass set by the owner 27 Nov | 2026-11-27 |
 | B22 | Review AI Studio's 27 Nov engine changes (runMonthlyTick in src/engine/simulation.ts, price clamps, market access, construction queue, tax calibration) that reached main without a PR | unverified | seed 7 SWI before (ad5aaa3) vs after (2fc1e64): Germany Aug 1866 vs Sep 1880; wars 68 vs 51; states destroyed 20 vs 16; save 977 KB vs 943 KB; worst month 96 vs 84 ms; hash dda070bb vs 0592088d (PR AND1); owner 27 Nov: revert. PR #77 restores the engine and interface files to ad5aaa3 (hash dda070bb, save/reload passes again) and keeps AI Studio's build, Android, PWA, map and worker files. Ideas to redo as reviewed tickets: market access, price limits, construction queue, askSheet instead of confirm() |  |
 | B23 | One GitHub-based coordination system for every AI and the owner: master plan and tickets on a claims board, agents take unclaimed tickets, no feature or planned feature goes missing, a new ask in any tool (AI Studio, Codex, Claude) is recorded in the repo before work, no independent streaks | done | from owner, Claude chat 27 Nov 2026; docs/COORDINATION.md, tools/coord.py, coord.yml (PR COORD1); merged PR #87; /claim and board refresh verified live on #88 | 2026-11-27 |
@@ -91,7 +91,7 @@ Totals: done 23, partial 14, missing 9, unverified 44, closed 2  (audited 2026-1
 | B43 | Revenue through ads and similar (in-app purchases etc.); encourage online use | unverified | from owner, Claude chat 27 Nov 2026 ("revenue generation will be through ads and etc") |  |
 | B56 | 2.5D map: a rich 2D map with depth (shaded terrain, shadows, slight tilt), with units visible on the map that feel good and raise engagement | unverified | from owner, Claude chat 27 Nov 2026 ("2.5d but having units on map feel good and get more engagement") |  |
 | B57 | Theatre orders stay, but commanding must be enjoyable with easy controls | unverified | from owner, Claude chat 27 Nov 2026 ("theater orders but make it enjoyable and easy controls") |  |
-| B44 | Director's review and plan v3: status, assignments, pending and why, technical path to a commercial game, market research, ratings, recommendations and options; modify the plan | unverified | from owner, Claude chat 27 Nov |  |
+| B44 | Director's review and plan v3: status, assignments, pending and why, technical path to a commercial game, market research, ratings, recommendations and options; modify the plan | done | from owner, Claude chat 27 Nov; done: PR #154 (review doc and plan v3), 28 Nov | 2026-11-28 |
 | B45 | Specialist leads under the main dev: music developer (era-accurate and licence-free music), creative and art developer (images, animation, map plans), history researcher (historical events for each country and region), quality-of-life developer | unverified | from owner, Claude chat 27 Nov |  |
 | B46 | Re-plan every earlier feature for the new scope (living 2.5D map, daily clock, Android app, online, AI art) and the move from the 1 MB single HTML file to a full game | unverified | from owner, Claude chat 27 Nov 2026 |  |
 | B47 | The number of provinces must match the historical number | unverified | from owner, Claude chat 27 Nov 2026 |  |
@@ -102,7 +102,14 @@ Totals: done 23, partial 14, missing 9, unverified 44, closed 2  (audited 2026-1
 | B52 | Daily events: short ticker items for each day's progression, reflecting the day-based turn logic | partial | from owner, Claude chat 27 Nov 2026; first slice in DAY1a (ui_day.js): End Day, weekday date in #hdr-date, month bar, daily ticker; engine still settles monthly until DAY2-DAY7 |  |
 | B53 | The date display (hdr-date) moves from a monthly display to a full day-by-day calendar | partial | from owner, Claude chat 27 Nov 2026; first slice in DAY1a (ui_day.js): End Day, weekday date in #hdr-date, month bar, daily ticker; engine still settles monthly until DAY2-DAY7 |  |
 | B54 | Assign every task to AI Studio, Codex or Claude; tell the owner when assignment is done so he can ask them to start; keep token use efficient for all | done | from owner, Claude chat 27 Nov 2026; every open ticket labelled for:claude (25), for:codex (64) or for:aistudio (12); #83 waits for the owner's file; COORDINATION.md §5 takes the first Ready ticket with your label | 2026-11-27 |
-| B58 | Approve plan v3; daily clock option B; hero nations Britain, Ottoman Empire, Sikh Empire, Prussia and the United States | unverified | from owner, Claude chat 27 Nov |  |
-| B59 | Final structured plan for 1.0 and a 1.1 plan; Claude used minimally after today, most work divided between GPT/Codex and AI Studio; use GitHub's free resources extensively, especially at night when the owner is not working | partial | from owner, Claude chat 27 Nov; nightly build artifact workflow in #179; publication, probes and morning report tracked in #162 |  |
+| B58 | Approve plan v3; daily clock option B; hero nations Britain, Ottoman Empire, Sikh Empire, Prussia and the United States | done | from owner, Claude chat 27 Nov; done: PR #161, docs/PLAN_V3.md adopted, 28 Nov | 2026-11-28 |
+| B59 | Final structured plan for 1.0 and a 1.1 plan; Claude used minimally after today, most work divided between GPT/Codex and AI Studio; use GitHub's free resources extensively, especially at night when the owner is not working | partial | from owner, Claude chat 27 Nov; artifact build verified in #179; publication, probes and morning report implemented in #162; main-branch deployment and report verification pending in #162 |  |
 | B60 | Province count must be historical in 1.0 (confirms B47 for the launch, not 1.1) | unverified | from owner, Claude chat 27 Nov |  |
 | B61 | Province count: raise from 184 to a level that stays mobile-friendly and fun, not the full historical ~1,000; replaces the full-count part of B47 and B60 | unverified | from owner, Claude chat 28 Nov |  |
+| B62 | Wow factor: creative, music, history and graphics direction for 1.0, learning from competitor games (living atlas that ages by era, signature moments, adaptive score, history against you, people who age, first five minutes) | unverified | from owner, Claude chat 28 Nov |  |
+| B63 | Allow the SIL Open Font License for font files only (period fonts such as IM Fell, Playfair, Cormorant, Libre Caslon); OFL.txt ships beside each font | done | from owner, Claude chat 28 Nov; done: PR #200, docs/ASSETS.md and tools/assets_check.py, 28 Nov | 2026-11-28 |
+| B64 | Owner downloads of free resources the agents cannot fetch (list in Claude doc 'Free Resources to Download'); first batch: Natural Earth 10m physical vectors and 50m relief rasters | done | from owner, Claude chat 28 Nov; done: PR #202, data/raw/geo/natural_earth/; later download batches get new rows | 2026-11-28 |
+| B65 | Codex setup: GitHub access, one-time environment setup (Node packages, Playwright, Chrome), internet limited to package sites, automatic PR review if the plan offers it | unverified | from owner request issue #153 |  |
+| B66 | Visible mobile usability fixes alongside the nightly work: default PixiJS map, reachable Research, usable build menu, sheets that leave the map visible, and simpler building orders | unverified | M0 in docs/PLAN_1_0.md. Map, Research, sheets and simpler building landed via #225, #213, #212 and #226. Build-menu acceptance remains open on #208. |  |
+| B67 | Landscape only: the game is played with the phone held sideways; revise the plans, layout rules and tickets for landscape | unverified | from owner, Claude chat 28 Nov ('Go for landscape only and revise plans accordingly') |  |
+| B68 | Resolution target 1440p for future-proofing: tablets, high-end phones, iPhones and foldables | unverified | from owner, Claude chat 28 Nov ('resolution should be 1440p for future proofing for tablets and higher end phones and iphones and foldables') |  |
