@@ -22,7 +22,7 @@ for (const [defender, province] of [["EGY", "CAI"], ["GRE", "ATH"]]) {
 
   const attacker = game.mkArmy("OTT", province, { inf: 4 }, false);
   const garrison = game.mkArmy(defender, province, { inf: 4 }, false);
-  game.fight(game.P(province), attacker, garrison, false);
+  game.fight(game.P(province), [attacker], [garrison], false);
   assert.ok(state.battles.some(battle => battle.p === province));
   for (let month = 0; month < 12; month++) game.monthTick();
   assert.equal(state.t, 12);
