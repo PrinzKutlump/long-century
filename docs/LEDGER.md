@@ -3,7 +3,7 @@
 Generated from docs/LEDGER.json by tools/ledger.py. Do not edit by hand.
 Rules: docs/DEV_WORKFLOW.md section 'Feature ledger'. Done rows stay forever for later audits.
 
-Totals: done 19, partial 13, missing 10, unverified 48, closed 2  (audited 2026-11-25)
+Totals: done 19, partial 13, missing 10, unverified 53, closed 2  (audited 2026-11-25)
 
 ## A. Devlet-i Aliyye asks (Ottoman 1911+ game) as carried into the Long Century
 
@@ -50,7 +50,7 @@ Totals: done 19, partial 13, missing 10, unverified 48, closed 2  (audited 2026-
 | B2 | Theatre command with infantry, cavalry, artillery; no army selection | unverified | theatre.js exists; owner 27 Nov (B57): theatre orders kept, armies visible and moving on the map, easy enjoyable controls |  |
 | B3 | Flags for every nation | done |  | 2026-11-25 |
 | B4 | Punjab 1836 flag | done | every nation has a flag (PR #53) | 2026-11-25 |
-| B5 | Buildings, great works, decisions the player can use | partial | Build mode and Works board exist |  |
+| B5 | Buildings, great works, decisions the player can use | partial | Build mode and Works board exist; #31 adds quick orders and fixes completion; additional historical great works are tracked by #150. |  |
 | B6 | UI at least as good as Devlet-i Aliyye | unverified | layout audit fails 7 pages |  |
 | B7 | Miller true-Earth map, art, easy navigation | unverified | MP and AR tickets |  |
 | B8 | About 20 more buildings and 12 more great works | unverified | 25 building kinds, 34 great works (22 non-fair); MASTER_PLAN has no great-works target (PR #53) |  |
@@ -106,3 +106,8 @@ Totals: done 19, partial 13, missing 10, unverified 48, closed 2  (audited 2026-
 | B59 | Final structured plan for 1.0 and a 1.1 plan; Claude used minimally after today, most work divided between GPT/Codex and AI Studio; use GitHub's free resources extensively, especially at night when the owner is not working | partial | from owner, Claude chat 27 Nov; artifact build verified in #179; publication, probes and morning report implemented in #162; main-branch deployment and report verification pending in #162 |  |
 | B60 | Province count must be historical in 1.0 (confirms B47 for the launch, not 1.1) | unverified | from owner, Claude chat 27 Nov |  |
 | B61 | Province count: raise from 184 to a level that stays mobile-friendly and fun, not the full historical ~1,000; replaces the full-count part of B47 and B60 | unverified | from owner, Claude chat 28 Nov |  |
+| B62 | Wow factor: creative, music, history and graphics direction for 1.0, learning from competitor games (living atlas that ages by era, signature moments, adaptive score, history against you, people who age, first five minutes) | unverified | from owner, Claude chat 28 Nov |  |
+| B63 | Allow the SIL Open Font License for font files only (period fonts such as IM Fell, Playfair, Cormorant, Libre Caslon); OFL.txt ships beside each font | unverified | from owner, Claude chat 28 Nov |  |
+| B64 | Owner downloads of free resources the agents cannot fetch (list in Claude doc 'Free Resources to Download'); first batch: Natural Earth 10m physical vectors and 50m relief rasters | unverified | from owner, Claude chat 28 Nov |  |
+| B67 | Landscape only: the game is played with the phone held sideways; revise the plans, layout rules and tickets for landscape | unverified | from owner, Claude chat 28 Nov ('Go for landscape only and revise plans accordingly') |  |
+| B68 | Resolution target 1440p for future-proofing: tablets, high-end phones, iPhones and foldables | unverified | from owner, Claude chat 28 Nov ('resolution should be 1440p for future proofing for tablets and higher end phones and iphones and foldables') |  |

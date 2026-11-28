@@ -68,7 +68,12 @@ function econMonth(warm){
   if(p.mine&&mineW>0){const q=RGO_OUT[p.mine]*rgoK(p.mine)*p.mineCap*Math.pow(mineW/p.mineCap,.7)*(1+.15*(p.minew||0))*(1+c.fx.rgo+rail)*om*un*mq*PE[p.mine];s[p.mine]+=q;p._out.mine=q;}
   let reqC=0,reqK=0;for(const f of p.factories){reqC+=f.lv*FAC_WORK*.9;reqK+=f.lv*FAC_WORK*.1;}
   const staff=reqC?Math.min(1,n.CRA/reqC)*(.7+.3*Math.min(1,n.CLK/Math.max(.01,reqK))):0;p._staff=staff;p._craUn=reqC?Math.max(0,n.CRA-reqC)/Math.max(.01,n.CRA):1;
-  for(const f of p.factories){if(f.lv<=0||!goodOK(c,f.g))continue;const r=RECIPE[f.g];let fi=1;f._limitingInput=null;
+  for(const f of p.factories){
+   if(f.lv<=0||!goodOK(c,f.g)){
+    f._out=0;f._e=0;f._im=1;f._pr=0;f._limitingInput=null;f._inputFill=0;
+    continue;
+   }
+   const r=RECIPE[f.g];let fi=1;f._limitingInput=null;
    for(const x in r.I){const fill=c.fill[x]??1;if(fill<fi){fi=fill;f._limitingInput=x;}}
    f._inputFill=fi;
    const e=staff*Math.max(.05,fi)*om*un,mult=1+c.fx.fac+rail*.5+(p.id===c.cap&&c.gwx&&c.gwx.capfac||0)+.08*bxl(p,"power");f._e=e;const method=f.activeMethod??f.m??0,mm=1+.2*method,im=mm*(1-.1*method);f._im=im;f._out=r.O*f.lv*e*mult*mm*methodOperation(f,c.fill);s[f.g]+=f._out;for(const x in r.I)D[p.o][x]+=r.I[x]*f.lv*e*im;}
@@ -113,7 +118,8 @@ function econMonth(warm){
    const va=rev-cost,minW=(c.reforms.wage||0)*.1*c.tc[0][0]*f.lv*FAC_WORK*.9*f._e;let wages=Math.max(va*.7,minW);const prof=va-wages;f.employerAccount={revenue:rev,inputs:cost,wages,profit:prof};f._pr=prof;f.cash+=prof*.3;const fcap=FAC_IN*f.lv*2;if(f.cash>fcap){const x=f.cash-fcap;f.cash=fcap;if(f.own==="state")c.tr+=x;else capTo(f,x);}f.loss=prof<0?f.loss+1:Math.max(0,f.loss-1);
    wC+=wages*.78;wK+=wages*.22;if(prof>0){if(f.own==="state")c.tr+=prof*.7;else capTo(f,prof*.7);}else if(f.own==="state"||f.sub)c.tr+=prof;c._gdp+=va;
    if(f.loss>=8&&f.cash<0&&!(f.own==="state"||f.sub)){f.lv=Math.max(0,f.lv-.5);f.loss=4;f.cash=FAC_IN*.5;}
-   f.low=(f._e<.4)?(f.low||0)+1:0;if(f.low>=24){f.lv=Math.max(0,f.lv-.5);f.low=12;}}
+   f.low=(f._e<.4)?(f.low||0)+1:0;if(f.low>=24){f.lv=Math.max(0,f.lv-.5);f.low=12;}
+   if(f.lv<=0)f._out=0;}
   give.CRA+=wC;give.CLK+=wK;
   if(n.ART>0&&p._art){let va=0;const W=p.artW||G.artW,mg={};for(const g in p._art){const r=RECIPE[g],k=p._art[g]/r.O;let cost=0;for(const x in r.I)cost+=r.I[x]*k*1.1*c.bp[x]*(c.fill[x]||1);const v=p._art[g]*G.price[g]*c.sold[g]-cost;va+=v;mg[g]=cost>0?v/cost:0;}give.ART+=Math.max(0,va);c._gdp+=Math.max(0,va);
    if(!warm&&G.t%3===p.id.charCodeAt(0)%3){const nw={};let tw=0;for(const g of ARTISAN_GOODS){if(!goodOK(c,g)){nw[g]=0;continue;}const w=(W[g]||.02)*Math.exp(clamp((mg[g]||0)*1.5,-.6,.6));nw[g]=Math.max(.02,w);tw+=nw[g];}for(const g in nw)nw[g]=Math.round(nw[g]/tw*1000)/1000;p.artW=nw;}}
@@ -264,9 +270,14 @@ function completeProject(c,p,b,payer){
  return rec;}
 function investMonth(){PIPE={};LVG={};for(const p of G.plist)if(p.o){for(const f of p.factories)LVG[f.g]=(LVG[f.g]||0)+f.lv;for(const b of p.build)if(b.k==="fac")PIPE[b.g]=(PIPE[b.g]||0)+1;}
  for(const tag in G.c){const c=G.c[tag];if(!c.alive)continue;
-  for(const p of provsOf(tag))for(const b of p.build){if(b.k!=="fac"&&b.k!=="rail"&&b.k!=="bld"&&b.k!=="upg")continue;const materials=Object.keys(costOf(b)).map(g=>{
-    const quantity=Math.min(b.left[g],monthlyConstructionOrder(b,g))*(c.fill[g]??1);
-    return {g,quantity,value:quantity*c.bp[g]};
+  for(const p of provsOf(tag))for(const b of p.build){if(b.k!=="fac"&&b.k!=="rail"&&b.k!=="bld"&&b.k!=="upg")continue;const recipe=costOf(b);
+   // Local workshops can make the final fittings once less than half a percent of the job remains.
+   const finish=sum(Object.values(b.left),x=>Math.max(0,x))<=sum(Object.values(recipe),x=>x)*.005;
+   const materials=Object.keys(recipe).map(g=>{
+    const order=Math.min(b.left[g],monthlyConstructionOrder(b,g));
+    const delivered=order*clamp(c.fill[g]??1,0,1);
+    const local=finish?order-delivered:0;
+    return {g,quantity:delivered+local,value:(delivered+2*local)*c.bp[g]};
    });
    const payer=projectPayer(c,b);
    const balance=b.state?"tr":"inv";
@@ -277,7 +288,8 @@ function investMonth(){PIPE={};LVG={};for(const p of G.plist)if(p.o){for(const f
    const cost=fraction<1?funds:bill;
    if(b.pid==null)b.pid=newPid();
    for(const m of materials)b.left[m.g]-=m.quantity*fraction;
-   const need=sum(Object.values(b.left),x=>x);
+   const need=sum(Object.values(b.left),x=>Math.max(0,x));
+   const complete=finish?need<1e-7:need<=1;
    payer[balance]-=cost;
    b.paid=(b.paid||0)+cost;
    const ledger=tag===G.player||payer.tag===G.player?constructionAccount(p,b):null;
@@ -285,10 +297,10 @@ function investMonth(){PIPE={};LVG={};for(const p of G.plist)if(p.o){for(const f
     b.lastProgress={month:G.t,paid:cost,payer:payer.tag,delayed:fraction<1};
     ledger.paid=b.paid;
     ledger.remaining=need;
-    ledger.status=need<=1?"Completed":fraction<1?"Funding delayed":cost===0?"Awaiting materials":"Under construction";
+    ledger.status=complete?"Completed":fraction<1?"Funding delayed":cost===0?"Awaiting materials":"Under construction";
     if(cost>0)recordConstructionPayment(ledger,payer.tag,balance,cost,materials,fraction);
    }
-   if(need<=1)completeProject(c,p,b,payer);}
+   if(complete)completeProject(c,p,b,payer);}
   for(const p of provsOf(tag))p.build=p.build.filter(b=>!b.done);if(!c.civ)continue;
   const lv=sum(provsOf(tag),p=>sum(p.factories,f=>f.lv)),busy=sum(provsOf(tag),p=>p.build.filter(b=>b.k==="fac"&&!b.fo).length),slots=Math.min(7,1+Math.floor(Math.sqrt(lv)/1.8)),FC=17000;
   let home=0;const upgd=tryUpgrade(c,lv);if(!upgd&&busy<slots&&(civRamp(c)>=1||rng()<civRamp(c))&&c.inv>FC*1.2*(1+clamp((.4-(c.stat.lit||0))*2.5,0,1))&&ECON[c.econ].cap>0){const g=bestGood(c);if(g&&(busy<slots||(UPSTREAM.has(g)&&((G.tight&&G.tight[g])||1)>1.06))){const pr=bestSite(c,g);if(pr){startFactory(c,pr,g,false);home=1;}}}
