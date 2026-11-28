@@ -25,7 +25,8 @@ const uiFiles = [
   "ui_day.js",
   "ui_moments.js",
   "ui_opening.js",
-  "ui_music.js"
+  "ui_music.js",
+  "ui_motion.js"
 ];
 
 function readSrc(file) {
