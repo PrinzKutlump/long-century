@@ -12,6 +12,7 @@ const MOMENTS = { q: [], busy: false };
 
 function moment(k, title, line, pid) {
   if (typeof OPT === "function" && OPT("moments", 1) === 0) return;
+  if (typeof navigator !== "undefined" && navigator.webdriver) return; /* test browsers: no banners over the screens they check */
   MOMENTS.q.push({ k, title, line, pid });
   if (!MOMENTS.busy) momentNext();
 }

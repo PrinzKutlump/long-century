@@ -545,6 +545,16 @@ html body{margin:0;height:100%;background-color:var(--bg);color:var(--ink);font:
 #sheet[data-k=peek]{top:auto;bottom:8px}
 #sheet .shb.tog svg{transform:rotate(90deg)}#sheet[data-k=full] .shb.tog svg{transform:rotate(-90deg)}
 }
+/* WOW1 #187: era map styles (sea, paper and border tone per era) and the era title card */
+#app[data-era=eng] #map{background-color:#d6cdb2}#app[data-era=lith] #map{background-color:#c6cfc2}#app[data-era=chromo] #map{background-color:#a9c3d3}#app[data-era=modern] #map{background-color:#a3b7c2}
+#app[data-era=eng] #map::after,#app[data-era=lith] #map::after{content:"";position:absolute;inset:0;pointer-events:none;background-image:var(--paper);mix-blend-mode:multiply;opacity:.55;z-index:1}
+#app[data-era=lith] #map::after{opacity:.3}
+#eracard{position:fixed;inset:0;z-index:9000;display:grid;place-items:center;background:rgba(30,20,8,.35);animation:ecbg .5s ease-out;cursor:pointer}
+#eracard .ec-in{display:flex;flex-direction:column;align-items:center;gap:.2rem;padding:1.4rem 2.6rem;background-color:var(--panel);background-image:var(--paper);border-top:3px double var(--line2);border-bottom:3px double var(--line2);box-shadow:0 20px 60px rgba(0,0,0,.35);animation:ecwipe 1.1s cubic-bezier(.2,.7,.2,1) both}
+#eracard i{font:italic 1rem var(--serif);color:var(--muted)}#eracard b{font:600 clamp(1.6rem,5vw,2.6rem)/1.1 var(--serif);font-variant:small-caps;color:var(--red,#8b2b20)}#eracard span{font:italic 1.05rem var(--serif);color:var(--ink)}
+#eracard.out{opacity:0;transition:opacity .5s}
+@keyframes ecwipe{from{clip-path:inset(0 100% 0 0);transform:translateY(6px)}to{clip-path:inset(0 0 0 0);transform:none}}@keyframes ecbg{from{background:rgba(30,20,8,0)}}
+@media (prefers-reduced-motion:reduce){#eracard .ec-in{animation:none}}
 /* WOW2 #188: signature moment banner */
 #moment{position:fixed;left:50%;top:calc(56px + env(safe-area-inset-top,0px));transform:translateX(-50%);z-index:8000;display:flex;align-items:center;gap:.8rem;max-width:min(560px,86vw);padding:.7rem 1.1rem .7rem .8rem;background-color:var(--panel);background-image:var(--paper);border:1px solid var(--line2);border-left:5px solid var(--gold);border-radius:14px;box-shadow:0 16px 40px rgba(30,18,4,.35);cursor:pointer;animation:moin .45s cubic-bezier(.2,.8,.2,1) both}
 #moment.mo-war{border-left-color:var(--red,#8b2b20)}#moment.mo-nation{border-left-color:var(--turq,#1b6f62)}
