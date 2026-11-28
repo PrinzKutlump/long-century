@@ -571,3 +571,17 @@ html body{margin:0;height:100%;background-color:var(--bg);color:var(--ink);font:
 .lcscroll{max-height:46vh;overflow-y:auto;padding:.6rem .8rem;background-color:var(--bg);background-image:var(--paper);border:1px solid var(--line2);box-shadow:inset 0 0 18px rgba(90,60,20,.25)}
 .lcl{display:flex;gap:.7rem;padding:.35rem 0;border-bottom:1px dotted var(--line2);font:1rem/1.3 var(--serif)}.lcl .lcy{flex:none;width:6.2rem;color:var(--muted);font-style:italic}
 .lcl-war .lcy,.lcl-battle .lcy{color:var(--red,#8b2b20)}
+
+/* WOW7 #193 */
+#opcard{position:fixed;left:84px;bottom:8px;width:min(600px,calc(100vw - 150px));padding:.4rem .7rem;z-index:8000;margin:0;box-shadow:0 16px 40px rgba(30,18,4,.35);background-color:var(--panel);background-image:var(--paper);animation:opin .4s ease-out both}
+#opcard .opch{display:grid;grid-template-columns:repeat(3,1fr);gap:.4rem;margin:.3rem 0}
+#opcard .opb{display:flex;flex-direction:column;align-items:flex-start;gap:.15rem;height:auto;min-height:44px;padding:.4rem .5rem;text-align:left;white-space:normal}
+#opcard .opb small{font:italic .72rem/1.2 var(--serif);color:var(--muted);font-weight:400}
+#opcard #oprep{margin:.2rem 0;min-height:1.2em}
+#opbub{position:fixed;z-index:8000;display:flex;align-items:center;gap:.5rem;max-width:min(300px,70vw);padding:.5rem .7rem;background:var(--panel);color:var(--ink);border:2px solid var(--gold);border-radius:12px;font:600 .92rem/1.2 var(--serif);box-shadow:0 10px 28px rgba(30,18,4,.4);animation:opin .4s ease-out both}
+#opbub::before{content:"";position:absolute;top:-8px;right:var(--ar,30px);border:8px solid transparent;border-top:0;border-bottom-color:var(--gold)}
+#opbub .btn{flex:none;color:var(--ink)}
+.ophead{margin:.1rem 0 .4rem;padding:.2rem .5rem;border-top:2px solid var(--ink);border-bottom:1px solid var(--ink);text-align:center}
+.ophead b{font:700 1.05rem/1.2 var(--serif);font-variant:small-caps}
+@keyframes opin{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){#opcard,#opbub{animation:none}}
