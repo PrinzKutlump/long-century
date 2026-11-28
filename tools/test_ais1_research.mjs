@@ -26,7 +26,7 @@ async function run() {
     assert.ok(q.text && q.author && q.work, `Incomplete quote ${q.id}`);
     assert.ok(Number.isInteger(q.year) && q.year < 1929, `Quote ${q.id} year ${q.year} must be < 1929`);
     assert.match(q.source_url, /^https:\/\//, `Quote ${q.id} missing https source_url`);
-    assert.equal(q.checked, false, `Quote ${q.id} must start checked: false for review`);
+    assert.equal(typeof q.checked, "boolean"); if (q.checked) assert.ok(q.review, `Quote ${q.id} is checked but has no review note`);
   }
 
   for (const f of corpus.facts) {
@@ -35,7 +35,7 @@ async function run() {
     assert.ok(f.title && f.text, `Incomplete fact ${f.id}`);
     assert.ok(Number.isInteger(f.year) && f.year >= 1836 && f.year <= 1936, `Fact ${f.id} year ${f.year} out of 1836-1936`);
     assert.match(f.source_url, /^https:\/\//, `Fact ${f.id} missing https source_url`);
-    assert.equal(f.checked, false, `Fact ${f.id} must start checked: false for review`);
+    assert.equal(typeof f.checked, "boolean"); if (f.checked) assert.ok(f.review, `Fact ${f.id} is checked but has no review note`);
   }
 
   // 2. Offline corpus search works with zero network

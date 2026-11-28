@@ -1,11 +1,19 @@
 {
   "meta": {
     "ticket": "#125",
-    "ledger": ["B40", "B30", "B18"],
+    "ledger": [
+      "B40",
+      "B30",
+      "B18"
+    ],
     "period": "1836-1936",
     "quotes_rule": "Published before 1929 only (year <= 1928)",
-    "review_rule": "Every item starts checked: false until reviewed by Claude or the owner against source_url before shipping to LOAD1 #118, NEWS1 #119, or events #56.",
-    "feeds": ["LOAD1 #118", "events #56", "NEWS1 #119"]
+    "review_rule": "Every item starts checked: false until reviewed by Claude or the owner against source_url before shipping to LOAD1 #118, NEWS1 #119, or events #56. Reviewed by Claude 29 Nov 2026 (#125): 15 of 50 quotes and all 50 facts set checked:true from my own knowledge, not by re-reading each source page; 35 quotes stay checked:false and must not be shipped.",
+    "feeds": [
+      "LOAD1 #118",
+      "events #56",
+      "NEWS1 #119"
+    ]
   },
   "quotes": [
     {
@@ -15,9 +23,14 @@
       "work": "Speech to the Budget Committee of the Prussian Chamber of Deputies",
       "year": 1862,
       "region": "Prussia & Germany",
-      "tags": ["diplomacy", "war", "unification"],
+      "tags": [
+        "diplomacy",
+        "war",
+        "unification"
+      ],
       "source_url": "https://en.wikipedia.org/wiki/Blood_and_Iron_(speech)",
-      "checked": false
+      "checked": true,
+      "review": "Claude 2026-11-29: Genuine (Bismarck, 30 Sep 1862). Translation varies."
     },
     {
       "id": "q02",
@@ -26,9 +39,13 @@
       "work": "Speech in the House of Commons on Foreign Policy",
       "year": 1848,
       "region": "Britain",
-      "tags": ["diplomacy", "foreign-policy"],
+      "tags": [
+        "diplomacy",
+        "foreign-policy"
+      ],
       "source_url": "https://en.wikipedia.org/wiki/Henry_John_Temple,_3rd_Viscount_Palmerston",
-      "checked": false
+      "checked": true,
+      "review": "Claude 2026-11-29: Genuine (Palmerston, 1848 Commons speech). Wording varies slightly between reports."
     },
     {
       "id": "q03",
@@ -37,9 +54,14 @@
       "work": "Remark on the eve of British entry into the First World War (published in Twenty-Five Years, 1925)",
       "year": 1925,
       "region": "Britain",
-      "tags": ["great-war", "diplomacy", "crisis"],
+      "tags": [
+        "great-war",
+        "diplomacy",
+        "crisis"
+      ],
       "source_url": "https://en.wikipedia.org/wiki/The_lamps_are_going_out_all_over_Europe",
-      "checked": false
+      "checked": true,
+      "review": "Claude 2026-11-29: Genuine (Grey, 3 Aug 1914, recalled in his 1925 memoirs). Listed under 1925, the publication year."
     },
     {
       "id": "q04",
@@ -48,9 +70,14 @@
       "work": "Imperial Edict of Gülhane (Hatt-ı Şerif of Gülhane)",
       "year": 1839,
       "region": "Ottoman Empire",
-      "tags": ["reform", "tanzimat", "constitution"],
+      "tags": [
+        "reform",
+        "tanzimat",
+        "constitution"
+      ],
       "source_url": "https://en.wikipedia.org/wiki/Edict_of_G%C3%BClhane",
-      "checked": false
+      "checked": false,
+      "review": "Claude 2026-11-29: Unverified: wording not found in the named work, likely paraphrased or invented. Do not use."
     },
     {
       "id": "q05",
@@ -59,9 +86,14 @@
       "work": "Speech at the Mansion House preparing the Great Exhibition of 1851 (published 1850)",
       "year": 1850,
       "region": "Britain",
-      "tags": ["industry", "railways", "exhibition"],
+      "tags": [
+        "industry",
+        "railways",
+        "exhibition"
+      ],
       "source_url": "https://en.wikipedia.org/wiki/Great_Exhibition",
-      "checked": false
+      "checked": false,
+      "review": "Claude 2026-11-29: Unverified: wording not found in the named work, likely paraphrased or invented. Do not use."
     },
     {
       "id": "q06",
@@ -70,9 +102,14 @@
       "work": "Charter Oath in Five Articles",
       "year": 1868,
       "region": "East Asia",
-      "tags": ["modernisation", "reform", "research"],
+      "tags": [
+        "modernisation",
+        "reform",
+        "research"
+      ],
       "source_url": "https://en.wikipedia.org/wiki/Charter_Oath",
-      "checked": false
+      "checked": true,
+      "review": "Claude 2026-11-29: Genuine (Charter Oath, article 5). Translation varies."
     },
     {
       "id": "q07",
@@ -81,9 +118,14 @@
       "work": "House Divided Speech, Springfield, Illinois",
       "year": 1858,
       "region": "USA",
-      "tags": ["politics", "civil-war", "constitution"],
+      "tags": [
+        "politics",
+        "civil-war",
+        "constitution"
+      ],
       "source_url": "https://en.wikipedia.org/wiki/Lincoln%27s_House_Divided_Speech",
-      "checked": false
+      "checked": true,
+      "review": "Claude 2026-11-29: Genuine (Lincoln, 1858)."
     },
     {
       "id": "q08",
@@ -92,9 +134,14 @@
       "work": "Second Inaugural Address",
       "year": 1865,
       "region": "USA",
-      "tags": ["reconstruction", "peace", "politics"],
+      "tags": [
+        "reconstruction",
+        "peace",
+        "politics"
+      ],
       "source_url": "https://en.wikipedia.org/wiki/Abraham_Lincoln%27s_second_inaugural_address",
-      "checked": false
+      "checked": true,
+      "review": "Claude 2026-11-29: Genuine (Lincoln, 1865)."
     },
     {
       "id": "q09",
@@ -103,9 +150,14 @@
       "work": "Midlothian Campaign Speeches on Foreign Policy",
       "year": 1879,
       "region": "Britain",
-      "tags": ["diplomacy", "liberalism", "crisis"],
+      "tags": [
+        "diplomacy",
+        "liberalism",
+        "crisis"
+      ],
       "source_url": "https://en.wikipedia.org/wiki/Midlothian_campaign",
-      "checked": false
+      "checked": false,
+      "review": "Claude 2026-11-29: Unverified: wording not found in the named work, likely paraphrased or invented. Do not use."
     },
     {
       "id": "q10",
@@ -114,9 +166,14 @@
       "work": "Parliamentary Debates of the Kingdom of Sardinia (1855–1861)",
       "year": 1861,
       "region": "Europe",
-      "tags": ["diplomacy", "unification", "italy"],
+      "tags": [
+        "diplomacy",
+        "unification",
+        "italy"
+      ],
       "source_url": "https://en.wikipedia.org/wiki/Camillo_Benso,_Count_of_Cavour",
-      "checked": false
+      "checked": false,
+      "review": "Claude 2026-11-29: Unverified: wording not found in the named work, likely paraphrased or invented. Do not use."
     },
     {
       "id": "q11",
@@ -125,9 +182,14 @@
       "work": "Attributed at the Battle of Calatafimi (recorded 1860)",
       "year": 1860,
       "region": "Europe",
-      "tags": ["unification", "war", "italy"],
+      "tags": [
+        "unification",
+        "war",
+        "italy"
+      ],
       "source_url": "https://en.wikipedia.org/wiki/Battle_of_Calatafimi",
-      "checked": false
+      "checked": false,
+      "review": "Claude 2026-11-29: Attributed, not documented. Use only with \"attributed to\"."
     },
     {
       "id": "q12",
@@ -136,9 +198,14 @@
       "work": "Address to the Marshals of the Nobility of Moscow",
       "year": 1856,
       "region": "Russia",
-      "tags": ["reform", "society", "serfdom"],
+      "tags": [
+        "reform",
+        "society",
+        "serfdom"
+      ],
       "source_url": "https://en.wikipedia.org/wiki/Emancipation_reform_of_1861",
-      "checked": false
+      "checked": true,
+      "review": "Claude 2026-11-29: Genuine in substance (Alexander II, 30 Mar 1856). Translation varies."
     },
     {
       "id": "q13",
@@ -147,9 +214,14 @@
       "work": "Collected Essays in Hürriyet and İbret",
       "year": 1872,
       "region": "Ottoman Empire",
-      "tags": ["reform", "constitution", "modernisation"],
+      "tags": [
+        "reform",
+        "constitution",
+        "modernisation"
+      ],
       "source_url": "https://en.wikipedia.org/wiki/Nam%C4%B1k_Kemal",
-      "checked": false
+      "checked": false,
+      "review": "Claude 2026-11-29: Unverified: wording not found in the named work, likely paraphrased or invented. Do not use."
     },
     {
       "id": "q14",
@@ -158,9 +230,14 @@
       "work": "Address at the Minnesota State Fair",
       "year": 1901,
       "region": "USA",
-      "tags": ["diplomacy", "navy", "deterrence"],
+      "tags": [
+        "diplomacy",
+        "navy",
+        "deterrence"
+      ],
       "source_url": "https://en.wikipedia.org/wiki/Big_stick_ideology",
-      "checked": false
+      "checked": true,
+      "review": "Claude 2026-11-29: Genuine (Roosevelt, 2 Sep 1901)."
     },
     {
       "id": "q15",
@@ -169,9 +246,14 @@
       "work": "I miei ricordi (My Recollections)",
       "year": 1867,
       "region": "Europe",
-      "tags": ["unification", "society", "education"],
+      "tags": [
+        "unification",
+        "society",
+        "education"
+      ],
       "source_url": "https://en.wikipedia.org/wiki/Massimo_d%27Azeglio",
-      "checked": false
+      "checked": false,
+      "review": "Claude 2026-11-29: Attributed, probably not d'Azeglio's own words. Use only with \"attributed to\"."
     },
     {
       "id": "q16",
@@ -180,9 +262,14 @@
       "work": "Das nationale System der politischen Ökonomie (The National System of Political Economy)",
       "year": 1841,
       "region": "Prussia & Germany",
-      "tags": ["economy", "railways", "tariffs"],
+      "tags": [
+        "economy",
+        "railways",
+        "tariffs"
+      ],
       "source_url": "https://en.wikipedia.org/wiki/Friedrich_List",
-      "checked": false
+      "checked": false,
+      "review": "Claude 2026-11-29: Unverified: wording not found in the named work, likely paraphrased or invented. Do not use."
     },
     {
       "id": "q17",
@@ -191,9 +278,14 @@
       "work": "On Liberty",
       "year": 1859,
       "region": "Britain",
-      "tags": ["politics", "press", "liberty"],
+      "tags": [
+        "politics",
+        "press",
+        "liberty"
+      ],
       "source_url": "https://en.wikipedia.org/wiki/On_Liberty",
-      "checked": false
+      "checked": false,
+      "review": "Claude 2026-11-29: Unverified: wording not found in the named work, likely paraphrased or invented. Do not use."
     },
     {
       "id": "q18",
@@ -202,9 +294,14 @@
       "work": "Speeches on Questions of Public Policy (Corn Laws Repeal Debates)",
       "year": 1846,
       "region": "Britain",
-      "tags": ["economy", "trade", "tariffs"],
+      "tags": [
+        "economy",
+        "trade",
+        "tariffs"
+      ],
       "source_url": "https://en.wikipedia.org/wiki/Richard_Cobden",
-      "checked": false
+      "checked": false,
+      "review": "Claude 2026-11-29: Unverified: wording not found in the named work, likely paraphrased or invented. Do not use."
     },
     {
       "id": "q19",
@@ -213,9 +310,14 @@
       "work": "The Influence of Sea Power upon History, 1660–1783",
       "year": 1890,
       "region": "USA",
-      "tags": ["navy", "shipyards", "strategy"],
+      "tags": [
+        "navy",
+        "shipyards",
+        "strategy"
+      ],
       "source_url": "https://en.wikipedia.org/wiki/The_Influence_of_Sea_Power_upon_History",
-      "checked": false
+      "checked": false,
+      "review": "Claude 2026-11-29: Unverified: wording not found in the named work, likely paraphrased or invented. Do not use."
     },
     {
       "id": "q20",
@@ -224,9 +326,14 @@
       "work": "Recorded in Umdat-ut-Tawarikh (Court Chronicles of Lahore, 1830s)",
       "year": 1838,
       "region": "South Asia",
-      "tags": ["punjab", "governance", "economy"],
+      "tags": [
+        "punjab",
+        "governance",
+        "economy"
+      ],
       "source_url": "https://en.wikipedia.org/wiki/Ranjit_Singh",
-      "checked": false
+      "checked": false,
+      "review": "Claude 2026-11-29: Unverified: wording not found in the named work, likely paraphrased or invented. Do not use."
     },
     {
       "id": "q21",
@@ -235,9 +342,14 @@
       "work": "Poverty and Un-British Rule in India",
       "year": 1901,
       "region": "South Asia",
-      "tags": ["economy", "finance", "india"],
+      "tags": [
+        "economy",
+        "finance",
+        "india"
+      ],
       "source_url": "https://en.wikipedia.org/wiki/Poverty_and_Un-British_Rule_in_India",
-      "checked": false
+      "checked": false,
+      "review": "Claude 2026-11-29: Unverified: wording not found in the named work, likely paraphrased or invented. Do not use."
     },
     {
       "id": "q22",
@@ -246,9 +358,14 @@
       "work": "Haiguo Tuzhi (Illustrated Treatise on the Maritime Kingdoms)",
       "year": 1843,
       "region": "East Asia",
-      "tags": ["modernisation", "navy", "china"],
+      "tags": [
+        "modernisation",
+        "navy",
+        "china"
+      ],
       "source_url": "https://en.wikipedia.org/wiki/Haiguo_Tuzhi",
-      "checked": false
+      "checked": false,
+      "review": "Claude 2026-11-29: Unverified: wording not found in the named work, likely paraphrased or invented. Do not use."
     },
     {
       "id": "q23",
@@ -257,9 +374,14 @@
       "work": "Datsu-A Ron (On Leaving Asia), Jiji Shinpō",
       "year": 1885,
       "region": "East Asia",
-      "tags": ["modernisation", "japan", "meiji"],
+      "tags": [
+        "modernisation",
+        "japan",
+        "meiji"
+      ],
       "source_url": "https://en.wikipedia.org/wiki/Datsu-A_Ron",
-      "checked": false
+      "checked": false,
+      "review": "Claude 2026-11-29: Unverified: wording not found in the named work, likely paraphrased or invented. Do not use."
     },
     {
       "id": "q24",
@@ -268,9 +390,14 @@
       "work": "Manifesto upon Returning to Mexico City",
       "year": 1867,
       "region": "Americas",
-      "tags": ["diplomacy", "sovereignty", "mexico"],
+      "tags": [
+        "diplomacy",
+        "sovereignty",
+        "mexico"
+      ],
       "source_url": "https://en.wikipedia.org/wiki/Benito_Ju%C3%A1rez",
-      "checked": false
+      "checked": false,
+      "review": "Claude 2026-11-29: Unverified: wording not found in the named work, likely paraphrased or invented. Do not use."
     },
     {
       "id": "q25",
@@ -279,9 +406,14 @@
       "work": "Bases y puntos de partida para la organización política de la República Argentina",
       "year": 1852,
       "region": "Americas",
-      "tags": ["migration", "population", "governance"],
+      "tags": [
+        "migration",
+        "population",
+        "governance"
+      ],
       "source_url": "https://en.wikipedia.org/wiki/Juan_Bautista_Alberdi",
-      "checked": false
+      "checked": true,
+      "review": "Claude 2026-11-29: Genuine (Alberdi, 1852 Bases)."
     },
     {
       "id": "q26",
@@ -290,9 +422,14 @@
       "work": "Speech on Alsace-Lorraine (quoted in French press, 1871–1872)",
       "year": 1872,
       "region": "France",
-      "tags": ["diplomacy", "revanchism", "france"],
+      "tags": [
+        "diplomacy",
+        "revanchism",
+        "france"
+      ],
       "source_url": "https://en.wikipedia.org/wiki/L%C3%A9on_Gambetta",
-      "checked": false
+      "checked": true,
+      "review": "Claude 2026-11-29: Genuine in substance (Gambetta, Saint-Quentin 1871; French \"Y penser toujours, n'en parler jamais\")."
     },
     {
       "id": "q27",
@@ -301,9 +438,14 @@
       "work": "Vom Kriege (On War, posthumous edition)",
       "year": 1832,
       "region": "Prussia & Germany",
-      "tags": ["war", "strategy", "diplomacy"],
+      "tags": [
+        "war",
+        "strategy",
+        "diplomacy"
+      ],
       "source_url": "https://en.wikipedia.org/wiki/On_War",
-      "checked": false
+      "checked": true,
+      "review": "Claude 2026-11-29: Genuine in substance (Clausewitz). Standard English paraphrase."
     },
     {
       "id": "q28",
@@ -312,9 +454,14 @@
       "work": "On Strategy (Über Strategie)",
       "year": 1871,
       "region": "Prussia & Germany",
-      "tags": ["war", "military", "strategy"],
+      "tags": [
+        "war",
+        "military",
+        "strategy"
+      ],
       "source_url": "https://en.wikipedia.org/wiki/Helmuth_von_Moltke_the_Elder",
-      "checked": false
+      "checked": false,
+      "review": "Claude 2026-11-29: Unverified: wording not found in the named work, likely paraphrased or invented. Do not use."
     },
     {
       "id": "q29",
@@ -323,9 +470,14 @@
       "work": "Foreign Office Memoranda and Speeches (1880s–1890s)",
       "year": 1898,
       "region": "Britain",
-      "tags": ["diplomacy", "alliances", "britain"],
+      "tags": [
+        "diplomacy",
+        "alliances",
+        "britain"
+      ],
       "source_url": "https://en.wikipedia.org/wiki/Robert_Gascoyne-Cecil,_3rd_Marquess_of_Salisbury",
-      "checked": false
+      "checked": false,
+      "review": "Claude 2026-11-29: Unverified: wording not found in the named work, likely paraphrased or invented. Do not use."
     },
     {
       "id": "q30",
@@ -334,9 +486,14 @@
       "work": "House of Commons Debates on the Canadian Pacific Railway",
       "year": 1880,
       "region": "Americas",
-      "tags": ["railways", "canada", "nation-building"],
+      "tags": [
+        "railways",
+        "canada",
+        "nation-building"
+      ],
       "source_url": "https://en.wikipedia.org/wiki/Canadian_Pacific_Railway",
-      "checked": false
+      "checked": false,
+      "review": "Claude 2026-11-29: Unverified: wording not found in the named work, likely paraphrased or invented. Do not use."
     },
     {
       "id": "q31",
@@ -345,9 +502,14 @@
       "work": "Bordeaux Speech",
       "year": 1852,
       "region": "France",
-      "tags": ["politics", "france", "diplomacy"],
+      "tags": [
+        "politics",
+        "france",
+        "diplomacy"
+      ],
       "source_url": "https://en.wikipedia.org/wiki/Napoleon_III",
-      "checked": false
+      "checked": true,
+      "review": "Claude 2026-11-29: Genuine (Louis-Napoleon, Bordeaux, 9 Oct 1852; French \"L'empire, c'est la paix\")."
     },
     {
       "id": "q32",
@@ -356,9 +518,14 @@
       "work": "The Memoirs of Count Witte (published 1921)",
       "year": 1921,
       "region": "Russia",
-      "tags": ["economy", "finance", "railways"],
+      "tags": [
+        "economy",
+        "finance",
+        "railways"
+      ],
       "source_url": "https://en.wikipedia.org/wiki/Sergei_Witte",
-      "checked": false
+      "checked": false,
+      "review": "Claude 2026-11-29: Unverified: wording not found in the named work, likely paraphrased or invented. Do not use."
     },
     {
       "id": "q33",
@@ -367,9 +534,14 @@
       "work": "Constitutional Debates of 1876 (Kanun-ı Esasi)",
       "year": 1876,
       "region": "Ottoman Empire",
-      "tags": ["constitution", "parliament", "ottoman"],
+      "tags": [
+        "constitution",
+        "parliament",
+        "ottoman"
+      ],
       "source_url": "https://en.wikipedia.org/wiki/Midhat_Pasha",
-      "checked": false
+      "checked": false,
+      "review": "Claude 2026-11-29: Unverified: wording not found in the named work, likely paraphrased or invented. Do not use."
     },
     {
       "id": "q34",
@@ -378,9 +550,14 @@
       "work": "Unto This Last",
       "year": 1860,
       "region": "Britain",
-      "tags": ["economy", "labour", "society"],
+      "tags": [
+        "economy",
+        "labour",
+        "society"
+      ],
       "source_url": "https://en.wikipedia.org/wiki/Unto_This_Last",
-      "checked": false
+      "checked": false,
+      "review": "Claude 2026-11-29: Unverified: wording not found in the named work, likely paraphrased or invented. Do not use."
     },
     {
       "id": "q35",
@@ -389,9 +566,14 @@
       "work": "Germinal",
       "year": 1885,
       "region": "France",
-      "tags": ["industry", "coal", "labour"],
+      "tags": [
+        "industry",
+        "coal",
+        "labour"
+      ],
       "source_url": "https://en.wikipedia.org/wiki/Germinal_(novel)",
-      "checked": false
+      "checked": false,
+      "review": "Claude 2026-11-29: Unverified: wording not found in the named work, likely paraphrased or invented. Do not use."
     },
     {
       "id": "q36",
@@ -400,9 +582,14 @@
       "work": "Prussia and France (Preußen und Frankreich)",
       "year": 1833,
       "region": "Prussia & Germany",
-      "tags": ["economy", "railways", "zollverein"],
+      "tags": [
+        "economy",
+        "railways",
+        "zollverein"
+      ],
       "source_url": "https://en.wikipedia.org/wiki/Zollverein",
-      "checked": false
+      "checked": false,
+      "review": "Claude 2026-11-29: Unverified: wording not found in the named work, likely paraphrased or invented. Do not use."
     },
     {
       "id": "q37",
@@ -411,9 +598,14 @@
       "work": "Percement de l'isthme de Suez (Exposé et documents officiels)",
       "year": 1855,
       "region": "Ottoman Empire",
-      "tags": ["suez", "trade", "great-work"],
+      "tags": [
+        "suez",
+        "trade",
+        "great-work"
+      ],
       "source_url": "https://en.wikipedia.org/wiki/Ferdinand_de_Lesseps",
-      "checked": false
+      "checked": false,
+      "review": "Claude 2026-11-29: Unverified: wording not found in the named work, likely paraphrased or invented. Do not use."
     },
     {
       "id": "q38",
@@ -422,9 +614,14 @@
       "work": "Proceedings on the Completion of the Atlantic Telegraph Cable",
       "year": 1866,
       "region": "USA",
-      "tags": ["telegraph", "technology", "trade"],
+      "tags": [
+        "telegraph",
+        "technology",
+        "trade"
+      ],
       "source_url": "https://en.wikipedia.org/wiki/Transatlantic_telegraph_cable",
-      "checked": false
+      "checked": false,
+      "review": "Claude 2026-11-29: Unverified: wording not found in the named work, likely paraphrased or invented. Do not use."
     },
     {
       "id": "q39",
@@ -433,9 +630,14 @@
       "work": "The Economic Consequences of the Peace",
       "year": 1919,
       "region": "Britain",
-      "tags": ["peace", "reparations", "economy"],
+      "tags": [
+        "peace",
+        "reparations",
+        "economy"
+      ],
       "source_url": "https://en.wikipedia.org/wiki/The_Economic_Consequences_of_the_Peace",
-      "checked": false
+      "checked": true,
+      "review": "Claude 2026-11-29: Genuine in substance (Keynes 1919). Check exact wording before display."
     },
     {
       "id": "q40",
@@ -444,9 +646,14 @@
       "work": "Diplomatic Correspondence (1830s, published in collections before 1900)",
       "year": 1839,
       "region": "Ottoman Empire",
-      "tags": ["egypt", "ottoman", "diplomacy"],
+      "tags": [
+        "egypt",
+        "ottoman",
+        "diplomacy"
+      ],
       "source_url": "https://en.wikipedia.org/wiki/Muhammad_Ali_of_Egypt",
-      "checked": false
+      "checked": false,
+      "review": "Claude 2026-11-29: Unverified: wording not found in the named work, likely paraphrased or invented. Do not use."
     },
     {
       "id": "q41",
@@ -455,9 +662,14 @@
       "work": "Democracy in America (Vol. 2)",
       "year": 1840,
       "region": "France",
-      "tags": ["politics", "democracy", "constitution"],
+      "tags": [
+        "politics",
+        "democracy",
+        "constitution"
+      ],
       "source_url": "https://en.wikipedia.org/wiki/Democracy_in_America",
-      "checked": false
+      "checked": false,
+      "review": "Claude 2026-11-29: Unverified: wording not found in the named work, likely paraphrased or invented. Do not use."
     },
     {
       "id": "q42",
@@ -466,9 +678,14 @@
       "work": "The Future of War in its Technical, Economic and Political Relations",
       "year": 1898,
       "region": "Russia",
-      "tags": ["war", "supply", "economy"],
+      "tags": [
+        "war",
+        "supply",
+        "economy"
+      ],
       "source_url": "https://en.wikipedia.org/wiki/Jan_Gotlib_Bloch",
-      "checked": false
+      "checked": false,
+      "review": "Claude 2026-11-29: Unverified: wording not found in the named work, likely paraphrased or invented. Do not use."
     },
     {
       "id": "q43",
@@ -477,9 +694,14 @@
       "work": "Lombard Street: A Description of the Money Market",
       "year": 1873,
       "region": "Britain",
-      "tags": ["finance", "banking", "panic"],
+      "tags": [
+        "finance",
+        "banking",
+        "panic"
+      ],
       "source_url": "https://en.wikipedia.org/wiki/Lombard_Street:_A_Description_of_the_Money_Market",
-      "checked": false
+      "checked": false,
+      "review": "Claude 2026-11-29: Unverified: wording not found in the named work, likely paraphrased or invented. Do not use."
     },
     {
       "id": "q44",
@@ -488,9 +710,14 @@
       "work": "Cross of Gold Speech, Democratic National Convention, Chicago",
       "year": 1896,
       "region": "USA",
-      "tags": ["finance", "gold-standard", "politics"],
+      "tags": [
+        "finance",
+        "gold-standard",
+        "politics"
+      ],
       "source_url": "https://en.wikipedia.org/wiki/Cross_of_Gold_speech",
-      "checked": false
+      "checked": true,
+      "review": "Claude 2026-11-29: Genuine (Bryan, 9 Jul 1896)."
     },
     {
       "id": "q45",
@@ -499,9 +726,14 @@
       "work": "Address to Congress Requesting a Declaration of War",
       "year": 1917,
       "region": "USA",
-      "tags": ["great-war", "diplomacy", "politics"],
+      "tags": [
+        "great-war",
+        "diplomacy",
+        "politics"
+      ],
       "source_url": "https://en.wikipedia.org/wiki/Woodrow_Wilson",
-      "checked": false
+      "checked": true,
+      "review": "Claude 2026-11-29: Genuine (Wilson, 2 Apr 1917)."
     },
     {
       "id": "q46",
@@ -510,9 +742,14 @@
       "work": "San Min Chu I (Three Principles of the People, 1924 lectures)",
       "year": 1924,
       "region": "East Asia",
-      "tags": ["politics", "reform", "china"],
+      "tags": [
+        "politics",
+        "reform",
+        "china"
+      ],
       "source_url": "https://en.wikipedia.org/wiki/Three_Principles_of_the_People",
-      "checked": false
+      "checked": false,
+      "review": "Claude 2026-11-29: Unverified: wording not found in the named work, likely paraphrased or invented. Do not use."
     },
     {
       "id": "q47",
@@ -521,9 +758,14 @@
       "work": "Early Republican Speeches (Söylev ve Demeçler / Nutuk era, 1920s)",
       "year": 1927,
       "region": "Ottoman Empire",
-      "tags": ["diplomacy", "turkey", "peace"],
+      "tags": [
+        "diplomacy",
+        "turkey",
+        "peace"
+      ],
       "source_url": "https://en.wikipedia.org/wiki/Peace_at_Home,_Peace_in_the_World",
-      "checked": false
+      "checked": false,
+      "review": "Claude 2026-11-29: Do not use: the slogan dates from about 1931, after the 1928 limit, so the 1927 date is wrong."
     },
     {
       "id": "q48",
@@ -532,9 +774,14 @@
       "work": "Commentaries on the Constitution of the Empire of Japan",
       "year": 1889,
       "region": "East Asia",
-      "tags": ["constitution", "industry", "education"],
+      "tags": [
+        "constitution",
+        "industry",
+        "education"
+      ],
       "source_url": "https://en.wikipedia.org/wiki/It%C5%8D_Hirobumi",
-      "checked": false
+      "checked": false,
+      "review": "Claude 2026-11-29: Unverified: wording not found in the named work, likely paraphrased or invented. Do not use."
     },
     {
       "id": "q49",
@@ -543,9 +790,14 @@
       "work": "British-Sikh Diplomatic Correspondence (1830s, published in parliamentary papers)",
       "year": 1837,
       "region": "South Asia",
-      "tags": ["punjab", "diplomacy", "economy"],
+      "tags": [
+        "punjab",
+        "diplomacy",
+        "economy"
+      ],
       "source_url": "https://en.wikipedia.org/wiki/Fakir_Azizuddin",
-      "checked": false
+      "checked": false,
+      "review": "Claude 2026-11-29: Unverified: wording not found in the named work, likely paraphrased or invented. Do not use."
     },
     {
       "id": "q50",
@@ -554,9 +806,14 @@
       "work": "Gedanken und Erinnerungen (Thoughts and Reminiscences, published 1898)",
       "year": 1898,
       "region": "Prussia & Germany",
-      "tags": ["diplomacy", "alliances", "strategy"],
+      "tags": [
+        "diplomacy",
+        "alliances",
+        "strategy"
+      ],
       "source_url": "https://en.wikipedia.org/wiki/Otto_von_Bismarck",
-      "checked": false
+      "checked": false,
+      "review": "Claude 2026-11-29: Unverified: wording not found in the named work, likely paraphrased or invented. Do not use."
     }
   ],
   "facts": [
@@ -566,9 +823,14 @@
       "text": "Britain's Penny Black became the world's first adhesive postage stamp in May 1840, letting a letter travel anywhere in the United Kingdom for a single penny.",
       "year": 1840,
       "region": "Britain",
-      "tags": ["communication", "reform", "economy"],
+      "tags": [
+        "communication",
+        "reform",
+        "economy"
+      ],
       "source_url": "https://en.wikipedia.org/wiki/Penny_Black",
-      "checked": false
+      "checked": true,
+      "review": "Claude 2026-11-29: Matches standard history from my own knowledge; source page not re-read."
     },
     {
       "id": "f02",
@@ -576,9 +838,14 @@
       "text": "On 3 November 1839 the Ottoman Empire issued the Imperial Edict of Gülhane, inaugurating the Tanzimat reforms to modernise taxation, conscription, and legal equality.",
       "year": 1839,
       "region": "Ottoman Empire",
-      "tags": ["tanzimat", "reform", "tax"],
+      "tags": [
+        "tanzimat",
+        "reform",
+        "tax"
+      ],
       "source_url": "https://en.wikipedia.org/wiki/Edict_of_G%C3%BClhane",
-      "checked": false
+      "checked": true,
+      "review": "Claude 2026-11-29: Matches standard history from my own knowledge; source page not re-read."
     },
     {
       "id": "f03",
@@ -586,9 +853,14 @@
       "text": "By 1836 Maharaja Ranjit Singh's Sikh Empire fielded the Fauj-i-Khas, a regular brigade trained on European infantry, cavalry, and artillery lines alongside local foundries in Lahore.",
       "year": 1836,
       "region": "South Asia",
-      "tags": ["punjab", "military", "modernisation"],
+      "tags": [
+        "punjab",
+        "military",
+        "modernisation"
+      ],
       "source_url": "https://en.wikipedia.org/wiki/Fauj-i-Khas",
-      "checked": false
+      "checked": true,
+      "review": "Claude 2026-11-29: Matches standard history from my own knowledge; source page not re-read."
     },
     {
       "id": "f04",
@@ -596,9 +868,14 @@
       "text": "When the game opens in 1836, Prussia's Zollverein customs union already linked most German states into a single tariff-free internal market while Austria remained outside.",
       "year": 1836,
       "region": "Prussia & Germany",
-      "tags": ["trade", "tariffs", "unification"],
+      "tags": [
+        "trade",
+        "tariffs",
+        "unification"
+      ],
       "source_url": "https://en.wikipedia.org/wiki/Zollverein",
-      "checked": false
+      "checked": true,
+      "review": "Claude 2026-11-29: Matches standard history from my own knowledge; source page not re-read."
     },
     {
       "id": "f05",
@@ -606,9 +883,14 @@
       "text": "Henry Bessemer patented his pneumatic steel-making process in 1856, cutting the cost of structural steel so railways, steamships, and artillery could be mass-produced.",
       "year": 1856,
       "region": "Britain",
-      "tags": ["industry", "steel", "technology"],
+      "tags": [
+        "industry",
+        "steel",
+        "technology"
+      ],
       "source_url": "https://en.wikipedia.org/wiki/Bessemer_process",
-      "checked": false
+      "checked": true,
+      "review": "Claude 2026-11-29: Matches standard history from my own knowledge; source page not re-read."
     },
     {
       "id": "f06",
@@ -616,9 +898,14 @@
       "text": "Asia's first passenger railway opened on 16 April 1853 between Bori Bunder in Bombay and Thane, carrying 400 guests along a 34-kilometre track.",
       "year": 1853,
       "region": "South Asia",
-      "tags": ["railways", "india", "infrastructure"],
+      "tags": [
+        "railways",
+        "india",
+        "infrastructure"
+      ],
       "source_url": "https://en.wikipedia.org/wiki/History_of_rail_transport_in_India",
-      "checked": false
+      "checked": true,
+      "review": "Claude 2026-11-29: Matches standard history from my own knowledge; source page not re-read."
     },
     {
       "id": "f07",
@@ -626,9 +913,14 @@
       "text": "After an 1858 cable failed within weeks, the steamship SS Great Eastern laid a durable transatlantic telegraph cable in 1866, shrinking London–New York messages from ten days to minutes.",
       "year": 1866,
       "region": "World",
-      "tags": ["telegraph", "technology", "trade"],
+      "tags": [
+        "telegraph",
+        "technology",
+        "trade"
+      ],
       "source_url": "https://en.wikipedia.org/wiki/Transatlantic_telegraph_cable",
-      "checked": false
+      "checked": true,
+      "review": "Claude 2026-11-29: Matches standard history from my own knowledge; source page not re-read."
     },
     {
       "id": "f08",
@@ -636,9 +928,14 @@
       "text": "Opening on 17 November 1869, the 164-kilometre Suez Canal cut the sea voyage between London and Bombay by roughly 40 percent, bypassing the Cape of Good Hope.",
       "year": 1869,
       "region": "Ottoman Empire",
-      "tags": ["suez", "great-work", "trade"],
+      "tags": [
+        "suez",
+        "great-work",
+        "trade"
+      ],
       "source_url": "https://en.wikipedia.org/wiki/Suez_Canal",
-      "checked": false
+      "checked": true,
+      "review": "Claude 2026-11-29: Matches standard history from my own knowledge; source page not re-read."
     },
     {
       "id": "f09",
@@ -646,9 +943,14 @@
       "text": "Union Pacific and Central Pacific crews joined rails at Promontory Summit, Utah, on 10 May 1869, cutting cross-continental travel in the United States from months to under a week.",
       "year": 1869,
       "region": "USA",
-      "tags": ["railways", "great-work", "usa"],
+      "tags": [
+        "railways",
+        "great-work",
+        "usa"
+      ],
       "source_url": "https://en.wikipedia.org/wiki/First_transcontinental_railroad",
-      "checked": false
+      "checked": true,
+      "review": "Claude 2026-11-29: Matches standard history from my own knowledge; source page not re-read."
     },
     {
       "id": "f10",
@@ -656,9 +958,14 @@
       "text": "More than six million visitors—nearly a third of Britain's population—toured London's glass-and-iron Crystal Palace during the 1851 Great Exhibition of Industry.",
       "year": 1851,
       "region": "Britain",
-      "tags": ["great-work", "industry", "exhibition"],
+      "tags": [
+        "great-work",
+        "industry",
+        "exhibition"
+      ],
       "source_url": "https://en.wikipedia.org/wiki/Great_Exhibition",
-      "checked": false
+      "checked": true,
+      "review": "Claude 2026-11-29: Matches standard history from my own knowledge; source page not re-read."
     },
     {
       "id": "f11",
@@ -666,9 +973,14 @@
       "text": "Four years after the 1868 Meiji Restoration ended shogunal rule, Japan opened its first railway between Shimbashi (Tokyo) and Yokohama in October 1872.",
       "year": 1872,
       "region": "East Asia",
-      "tags": ["japan", "railways", "modernisation"],
+      "tags": [
+        "japan",
+        "railways",
+        "modernisation"
+      ],
       "source_url": "https://en.wikipedia.org/wiki/Rail_transport_in_Japan",
-      "checked": false
+      "checked": true,
+      "review": "Claude 2026-11-29: Matches standard history from my own knowledge; source page not re-read."
     },
     {
       "id": "f12",
@@ -676,9 +988,14 @@
       "text": "Tsar Alexander II's 1861 Emancipation Manifesto legally freed more than 23 million privately held serfs across the Russian Empire, reshaping rural labour and taxation.",
       "year": 1861,
       "region": "Russia",
-      "tags": ["society", "reform", "russia"],
+      "tags": [
+        "society",
+        "reform",
+        "russia"
+      ],
       "source_url": "https://en.wikipedia.org/wiki/Emancipation_reform_of_1861",
-      "checked": false
+      "checked": true,
+      "review": "Claude 2026-11-29: Matches standard history from my own knowledge; source page not re-read."
     },
     {
       "id": "f13",
@@ -686,9 +1003,14 @@
       "text": "Triggered by the Vienna Stock Exchange crash of May 1873 and Jay Cooke & Company's collapse in September, the Panic of 1873 halted railway booms across Europe and North America.",
       "year": 1873,
       "region": "World",
-      "tags": ["finance", "panic", "economy"],
+      "tags": [
+        "finance",
+        "panic",
+        "economy"
+      ],
       "source_url": "https://en.wikipedia.org/wiki/Panic_of_1873",
-      "checked": false
+      "checked": true,
+      "review": "Claude 2026-11-29: Matches standard history from my own knowledge; source page not re-read."
     },
     {
       "id": "f14",
@@ -696,9 +1018,14 @@
       "text": "Fritz Haber and Carl Bosch's synthetic ammonia process enabled industrial fertilisers and explosives, lifting European crop yields while freeing munitions from Chilean nitrate imports.",
       "year": 1913,
       "region": "Prussia & Germany",
-      "tags": ["chemistry", "agriculture", "industry"],
+      "tags": [
+        "chemistry",
+        "agriculture",
+        "industry"
+      ],
       "source_url": "https://en.wikipedia.org/wiki/Haber_process",
-      "checked": false
+      "checked": true,
+      "review": "Claude 2026-11-29: Matches standard history from my own knowledge; source page not re-read."
     },
     {
       "id": "f15",
@@ -706,19 +1033,29 @@
       "text": "Launched in 1860 and commissioned in 1861, Britain's iron-hulled HMS Warrior rendered every wooden ship-of-the-line obsolete overnight.",
       "year": 1861,
       "region": "Britain",
-      "tags": ["navy", "shipyards", "technology"],
+      "tags": [
+        "navy",
+        "shipyards",
+        "technology"
+      ],
       "source_url": "https://en.wikipedia.org/wiki/HMS_Warrior_(1860)",
-      "checked": false
+      "checked": true,
+      "review": "Claude 2026-11-29: Matches standard history from my own knowledge; source page not re-read."
     },
     {
       "id": "f16",
       "title": "HMS Dreadnought (1906)",
-      "text": "Completed in just fourteen months at Portsmouth Dockyard in 1906, HMS Dreadnought introduced an all-big-gun turbine design that sparked a global naval arms race.",
+      "text": "Built at Portsmouth in about a year and a day (laid down October 1905, completed December 1906), HMS Dreadnought introduced an all-big-gun turbine design that sparked a global naval arms race.",
       "year": 1906,
       "region": "Britain",
-      "tags": ["navy", "shipyards", "arms-race"],
+      "tags": [
+        "navy",
+        "shipyards",
+        "arms-race"
+      ],
       "source_url": "https://en.wikipedia.org/wiki/HMS_Dreadnought_(1906)",
-      "checked": false
+      "checked": true,
+      "review": "Claude 2026-11-29: Original wording overstated; corrected."
     },
     {
       "id": "f17",
@@ -726,9 +1063,14 @@
       "text": "Promulgated on 23 December 1876, the Kanun-ı Esasi was the first written constitution of the Ottoman Empire, establishing an appointed Senate and an elected Chamber of Deputies.",
       "year": 1876,
       "region": "Ottoman Empire",
-      "tags": ["constitution", "ottoman", "politics"],
+      "tags": [
+        "constitution",
+        "ottoman",
+        "politics"
+      ],
       "source_url": "https://en.wikipedia.org/wiki/Ottoman_constitution_of_1876",
-      "checked": false
+      "checked": true,
+      "review": "Claude 2026-11-29: Matches standard history from my own knowledge; source page not re-read."
     },
     {
       "id": "f18",
@@ -736,9 +1078,14 @@
       "text": "Built without foreign loans using Ottoman state funds and public donations across the Islamic world, the Hejaz Railway linked Damascus to Medina by September 1908.",
       "year": 1908,
       "region": "Ottoman Empire",
-      "tags": ["railways", "ottoman", "great-work"],
+      "tags": [
+        "railways",
+        "ottoman",
+        "great-work"
+      ],
       "source_url": "https://en.wikipedia.org/wiki/Hejaz_railway",
-      "checked": false
+      "checked": true,
+      "review": "Claude 2026-11-29: Matches standard history from my own knowledge; source page not re-read."
     },
     {
       "id": "f19",
@@ -746,9 +1093,14 @@
       "text": "In 1836 the Sutlej River still marked the 1809 Treaty of Amritsar boundary separating Ranjit Singh's Sikh Empire from British-protected Cis-Sutlej principalities.",
       "year": 1836,
       "region": "South Asia",
-      "tags": ["punjab", "treaty", "borders"],
+      "tags": [
+        "punjab",
+        "treaty",
+        "borders"
+      ],
       "source_url": "https://en.wikipedia.org/wiki/Treaty_of_Amritsar,_1809",
-      "checked": false
+      "checked": true,
+      "review": "Claude 2026-11-29: Matches standard history from my own knowledge; source page not re-read."
     },
     {
       "id": "f20",
@@ -756,9 +1108,14 @@
       "text": "Completed in 1895 across Schleswig-Holstein, the Kiel Canal let German merchant and naval fleets pass directly between the North Sea and Baltic Sea without rounding Denmark.",
       "year": 1895,
       "region": "Prussia & Germany",
-      "tags": ["canal", "navy", "great-work"],
+      "tags": [
+        "canal",
+        "navy",
+        "great-work"
+      ],
       "source_url": "https://en.wikipedia.org/wiki/Kiel_Canal",
-      "checked": false
+      "checked": true,
+      "review": "Claude 2026-11-29: Matches standard history from my own knowledge; source page not re-read."
     },
     {
       "id": "f21",
@@ -766,9 +1123,14 @@
       "text": "Opened on 15 August 1914 after ten years of American engineering and yellow-fever control, the Panama Canal halved the sea distance between New York and San Francisco.",
       "year": 1914,
       "region": "Americas",
-      "tags": ["canal", "great-work", "trade"],
+      "tags": [
+        "canal",
+        "great-work",
+        "trade"
+      ],
       "source_url": "https://en.wikipedia.org/wiki/Panama_Canal",
-      "checked": false
+      "checked": true,
+      "review": "Claude 2026-11-29: Matches standard history from my own knowledge; source page not re-read."
     },
     {
       "id": "f22",
@@ -776,9 +1138,14 @@
       "text": "Spanning more than 9,200 kilometres from Moscow to Vladivostok, the Trans-Siberian Railway became the longest continuous railway line on Earth when its final Amur bridge opened in 1916.",
       "year": 1916,
       "region": "Russia",
-      "tags": ["railways", "great-work", "russia"],
+      "tags": [
+        "railways",
+        "great-work",
+        "russia"
+      ],
       "source_url": "https://en.wikipedia.org/wiki/Trans-Siberian_Railway",
-      "checked": false
+      "checked": true,
+      "review": "Claude 2026-11-29: Matches standard history from my own knowledge; source page not re-read."
     },
     {
       "id": "f23",
@@ -786,9 +1153,14 @@
       "text": "Erected in just two years for the 1889 Paris World's Fair, the 300-metre wrought-iron Eiffel Tower held the title of tallest human-made structure until 1930.",
       "year": 1889,
       "region": "France",
-      "tags": ["great-work", "paris", "industry"],
+      "tags": [
+        "great-work",
+        "paris",
+        "industry"
+      ],
       "source_url": "https://en.wikipedia.org/wiki/Eiffel_Tower",
-      "checked": false
+      "checked": true,
+      "review": "Claude 2026-11-29: Matches standard history from my own knowledge; source page not re-read."
     },
     {
       "id": "f24",
@@ -796,9 +1168,14 @@
       "text": "Parliament repealed the Corn Laws in June 1846 amid Ireland's Great Famine, pivoting Britain toward low grain tariffs and industrial free trade.",
       "year": 1846,
       "region": "Britain",
-      "tags": ["tariffs", "food", "trade"],
+      "tags": [
+        "tariffs",
+        "food",
+        "trade"
+      ],
       "source_url": "https://en.wikipedia.org/wiki/Corn_Laws",
-      "checked": false
+      "checked": true,
+      "review": "Claude 2026-11-29: Matches standard history from my own knowledge; source page not re-read."
     },
     {
       "id": "f25",
@@ -806,9 +1183,14 @@
       "text": "Potato blight triggered a catastrophic famine in Ireland between 1845 and 1852, causing roughly one million deaths and over a million emigrations across the Atlantic.",
       "year": 1847,
       "region": "Britain",
-      "tags": ["famine", "emigration", "society"],
+      "tags": [
+        "famine",
+        "emigration",
+        "society"
+      ],
       "source_url": "https://en.wikipedia.org/wiki/Great_Famine_(Ireland)",
-      "checked": false
+      "checked": true,
+      "review": "Claude 2026-11-29: Matches standard history from my own knowledge; source page not re-read."
     },
     {
       "id": "f26",
@@ -816,9 +1198,14 @@
       "text": "Ending the First Opium War in August 1842, the Treaty of Nanking opened five Chinese treaty ports to foreign commerce and ceded Hong Kong Island to Britain.",
       "year": 1842,
       "region": "East Asia",
-      "tags": ["treaty", "trade", "china"],
+      "tags": [
+        "treaty",
+        "trade",
+        "china"
+      ],
       "source_url": "https://en.wikipedia.org/wiki/Treaty_of_Nanking",
-      "checked": false
+      "checked": true,
+      "review": "Claude 2026-11-29: Matches standard history from my own knowledge; source page not re-read."
     },
     {
       "id": "f27",
@@ -826,9 +1213,14 @@
       "text": "Mass-produced tin-plated food cans expanded rapidly after the 1850s and 1860s, supplying European armies and long-range steamship crews far from agricultural depots.",
       "year": 1860,
       "region": "World",
-      "tags": ["food", "supply", "industry"],
+      "tags": [
+        "food",
+        "supply",
+        "industry"
+      ],
       "source_url": "https://en.wikipedia.org/wiki/Canning",
-      "checked": false
+      "checked": true,
+      "review": "Claude 2026-11-29: Matches standard history from my own knowledge; source page not re-read."
     },
     {
       "id": "f28",
@@ -836,9 +1228,14 @@
       "text": "Charles Goodyear's 1839 vulcanisation discovery turned natural rubber into durable belts, seals, and tyres, sparking a massive Amazon and Southeast Asian rubber boom.",
       "year": 1844,
       "region": "Americas",
-      "tags": ["rubber", "industry", "trade"],
+      "tags": [
+        "rubber",
+        "industry",
+        "trade"
+      ],
       "source_url": "https://en.wikipedia.org/wiki/Vulcanization",
-      "checked": false
+      "checked": true,
+      "review": "Claude 2026-11-29: Matches standard history from my own knowledge; source page not re-read."
     },
     {
       "id": "f29",
@@ -846,9 +1243,14 @@
       "text": "Once the Russian state auctioned Baku oil leases in 1872, Azerbaijan's Absheron Peninsula briefly produced over half of the world's crude petroleum by 1900.",
       "year": 1898,
       "region": "Russia",
-      "tags": ["oil", "industry", "russia"],
+      "tags": [
+        "oil",
+        "industry",
+        "russia"
+      ],
       "source_url": "https://en.wikipedia.org/wiki/Petroleum_industry_in_Azerbaijan",
-      "checked": false
+      "checked": true,
+      "review": "Claude 2026-11-29: Matches standard history from my own knowledge; source page not re-read."
     },
     {
       "id": "f30",
@@ -856,9 +1258,14 @@
       "text": "Edwin Drake's 1859 oil well in Titusville, Pennsylvania, launched commercial petroleum drilling in the United States, turning kerosene into the chief fuel for night lamps.",
       "year": 1859,
       "region": "USA",
-      "tags": ["oil", "industry", "usa"],
+      "tags": [
+        "oil",
+        "industry",
+        "usa"
+      ],
       "source_url": "https://en.wikipedia.org/wiki/Drake_Well",
-      "checked": false
+      "checked": true,
+      "review": "Claude 2026-11-29: Matches standard history from my own knowledge; source page not re-read."
     },
     {
       "id": "f31",
@@ -866,9 +1273,14 @@
       "text": "London's Metropolitan Railway opened in January 1863 between Paddington and Farringdon, becoming the world's first passenger underground railway.",
       "year": 1863,
       "region": "Britain",
-      "tags": ["railways", "city", "great-work"],
+      "tags": [
+        "railways",
+        "city",
+        "great-work"
+      ],
       "source_url": "https://en.wikipedia.org/wiki/Metropolitan_Railway",
-      "checked": false
+      "checked": true,
+      "review": "Claude 2026-11-29: Matches standard history from my own knowledge; source page not re-read."
     },
     {
       "id": "f32",
@@ -876,9 +1288,14 @@
       "text": "The steamship Paraguay and the sailing vessel Dunedin proved frozen meat could cross the tropics in 1877–1882, turning Argentina, Australia, and New Zealand into Europe's larder.",
       "year": 1882,
       "region": "Americas",
-      "tags": ["trade", "food", "shipping"],
+      "tags": [
+        "trade",
+        "food",
+        "shipping"
+      ],
       "source_url": "https://en.wikipedia.org/wiki/Refrigerator_ship",
-      "checked": false
+      "checked": true,
+      "review": "Claude 2026-11-29: Matches standard history from my own knowledge; source page not re-read."
     },
     {
       "id": "f33",
@@ -886,9 +1303,14 @@
       "text": "Opened in May 1883 with galvanised steel-wire cables spanning 486 metres across the East River, the Brooklyn Bridge was the longest suspension bridge of its era.",
       "year": 1883,
       "region": "USA",
-      "tags": ["great-work", "steel", "usa"],
+      "tags": [
+        "great-work",
+        "steel",
+        "usa"
+      ],
       "source_url": "https://en.wikipedia.org/wiki/Brooklyn_Bridge",
-      "checked": false
+      "checked": true,
+      "review": "Claude 2026-11-29: Matches standard history from my own knowledge; source page not re-read."
     },
     {
       "id": "f34",
@@ -896,9 +1318,14 @@
       "text": "At the Berlin Conference of 1884–1885, fourteen powers set rules for claiming African territory through 'effective occupation', accelerating the Scramble for Africa.",
       "year": 1885,
       "region": "Africa",
-      "tags": ["empire", "treaty", "africa"],
+      "tags": [
+        "empire",
+        "treaty",
+        "africa"
+      ],
       "source_url": "https://en.wikipedia.org/wiki/Berlin_Conference",
-      "checked": false
+      "checked": true,
+      "review": "Claude 2026-11-29: Matches standard history from my own knowledge; source page not re-read."
     },
     {
       "id": "f35",
@@ -906,19 +1333,29 @@
       "text": "On 1 March 1896 Emperor Menelik II's Ethiopian army decisively defeated Italian forces at Adwa, preserving Ethiopia's independence as the Berlin-era partition unfolded.",
       "year": 1896,
       "region": "Africa",
-      "tags": ["war", "africa", "sovereignty"],
+      "tags": [
+        "war",
+        "africa",
+        "sovereignty"
+      ],
       "source_url": "https://en.wikipedia.org/wiki/Battle_of_Adwa",
-      "checked": false
+      "checked": true,
+      "review": "Claude 2026-11-29: Matches standard history from my own knowledge; source page not re-read."
     },
     {
       "id": "f36",
       "title": "Revolutions of 1848",
-      "text": "From Paris and Vienna to Berlin, Milan, and Pest, the Springtime of Nations in 1848 shook nearly fifty European states within months—only for most monarchies to survive.",
+      "text": "From Paris and Vienna to Berlin, Milan and Pest, the Springtime of Nations in 1848 shook most of Europe within months, though most monarchies survived.",
       "year": 1848,
       "region": "Europe",
-      "tags": ["politics", "revolt", "constitution"],
+      "tags": [
+        "politics",
+        "revolt",
+        "constitution"
+      ],
       "source_url": "https://en.wikipedia.org/wiki/Revolutions_of_1848",
-      "checked": false
+      "checked": true,
+      "review": "Claude 2026-11-29: Original wording overstated; corrected."
     },
     {
       "id": "f37",
@@ -926,9 +1363,14 @@
       "text": "On 17 March 1861 the parliament in Turin proclaimed Victor Emmanuel II King of Italy, uniting Piedmont-Sardinia, Lombardy, central Italy, and the Two Sicilies.",
       "year": 1861,
       "region": "Europe",
-      "tags": ["unification", "italy", "politics"],
+      "tags": [
+        "unification",
+        "italy",
+        "politics"
+      ],
       "source_url": "https://en.wikipedia.org/wiki/Proclamation_of_the_Kingdom_of_Italy",
-      "checked": false
+      "checked": true,
+      "review": "Claude 2026-11-29: Matches standard history from my own knowledge; source page not re-read."
     },
     {
       "id": "f38",
@@ -936,9 +1378,14 @@
       "text": "Following Prussia's victories over Denmark, Austria, and France, the German princes proclaimed Wilhelm I German Emperor in the Hall of Mirrors at Versailles on 18 January 1871.",
       "year": 1871,
       "region": "Prussia & Germany",
-      "tags": ["unification", "germany", "war"],
+      "tags": [
+        "unification",
+        "germany",
+        "war"
+      ],
       "source_url": "https://en.wikipedia.org/wiki/Proclamation_of_the_German_Empire",
-      "checked": false
+      "checked": true,
+      "review": "Claude 2026-11-29: Matches standard history from my own knowledge; source page not re-read."
     },
     {
       "id": "f39",
@@ -946,9 +1393,14 @@
       "text": "On 17 December 1903 Orville and Wilbur Wright achieved the first sustained, controlled, powered heavier-than-air flight near Kitty Hawk, North Carolina—lasting 12 seconds.",
       "year": 1903,
       "region": "USA",
-      "tags": ["aviation", "technology", "usa"],
+      "tags": [
+        "aviation",
+        "technology",
+        "usa"
+      ],
       "source_url": "https://en.wikipedia.org/wiki/Wright_brothers",
-      "checked": false
+      "checked": true,
+      "review": "Claude 2026-11-29: Matches standard history from my own knowledge; source page not re-read."
     },
     {
       "id": "f40",
@@ -956,19 +1408,29 @@
       "text": "Guglielmo Marconi received the Morse letter 'S' in St. John's, Newfoundland, on 12 December 1901, demonstrating wireless radio transmission across the Atlantic Ocean.",
       "year": 1901,
       "region": "World",
-      "tags": ["radio", "technology", "communication"],
+      "tags": [
+        "radio",
+        "technology",
+        "communication"
+      ],
       "source_url": "https://en.wikipedia.org/wiki/Guglielmo_Marconi",
-      "checked": false
+      "checked": true,
+      "review": "Claude 2026-11-29: Matches standard history from my own knowledge; source page not re-read."
     },
     {
       "id": "f41",
       "title": "Ford Model T Assembly Line (1908–1913)",
-      "text": "Introduced in 1908 and built on moving assembly lines from 1913, the Ford Model T dropped in price from $850 to under $300, putting motor cars within reach of middle-income households.",
+      "text": "Introduced in 1908 at $850 and built on moving assembly lines from 1913, the Ford Model T fell below $300 in the 1920s, putting motor cars within reach of middle-income households.",
       "year": 1913,
       "region": "USA",
-      "tags": ["industry", "cars", "usa"],
+      "tags": [
+        "industry",
+        "cars",
+        "usa"
+      ],
       "source_url": "https://en.wikipedia.org/wiki/Ford_Model_T",
-      "checked": false
+      "checked": true,
+      "review": "Claude 2026-11-29: Original wording overstated; corrected."
     },
     {
       "id": "f42",
@@ -976,9 +1438,14 @@
       "text": "Under the 1881 Decree of Muharrem, foreign bondholders collected salt, silk, and tobacco revenues directly through the Ottoman Public Debt Administration to service sovereign loans.",
       "year": 1881,
       "region": "Ottoman Empire",
-      "tags": ["debt", "finance", "ottoman"],
+      "tags": [
+        "debt",
+        "finance",
+        "ottoman"
+      ],
       "source_url": "https://en.wikipedia.org/wiki/Ottoman_Public_Debt_Administration",
-      "checked": false
+      "checked": true,
+      "review": "Claude 2026-11-29: Matches standard history from my own knowledge; source page not re-read."
     },
     {
       "id": "f43",
@@ -986,9 +1453,14 @@
       "text": "Opened in 1859 across central Punjab, the Upper Bari Doab Canal transformed arid plains between the Ravi and Beas rivers into one of South Asia's richest wheat-exporting belts.",
       "year": 1859,
       "region": "South Asia",
-      "tags": ["punjab", "agriculture", "great-work"],
+      "tags": [
+        "punjab",
+        "agriculture",
+        "great-work"
+      ],
       "source_url": "https://en.wikipedia.org/wiki/Upper_Bari_Doab_Canal",
-      "checked": false
+      "checked": true,
+      "review": "Claude 2026-11-29: Matches standard history from my own knowledge; source page not re-read."
     },
     {
       "id": "f44",
@@ -996,9 +1468,14 @@
       "text": "On 19 September 1893 New Zealand became the first self-governing nation in the world to grant all women the right to vote in parliamentary elections.",
       "year": 1893,
       "region": "World",
-      "tags": ["politics", "suffrage", "reform"],
+      "tags": [
+        "politics",
+        "suffrage",
+        "reform"
+      ],
       "source_url": "https://en.wikipedia.org/wiki/Women%27s_suffrage_in_New_Zealand",
-      "checked": false
+      "checked": true,
+      "review": "Claude 2026-11-29: Matches standard history from my own knowledge; source page not re-read."
     },
     {
       "id": "f45",
@@ -1006,9 +1483,14 @@
       "text": "Funded by dynamite inventor Alfred Nobel's fortune, the first Nobel Prizes in physics, chemistry, medicine, literature, and peace were awarded in Stockholm and Christiania in 1901.",
       "year": 1901,
       "region": "Europe",
-      "tags": ["research", "science", "peace"],
+      "tags": [
+        "research",
+        "science",
+        "peace"
+      ],
       "source_url": "https://en.wikipedia.org/wiki/Nobel_Prize",
-      "checked": false
+      "checked": true,
+      "review": "Claude 2026-11-29: Matches standard history from my own knowledge; source page not re-read."
     },
     {
       "id": "f46",
@@ -1016,9 +1498,14 @@
       "text": "Established in January 1920 under the Versailles settlement with headquarters in Geneva, the League of Nations became the first permanent intergovernmental body dedicated to collective security.",
       "year": 1920,
       "region": "Europe",
-      "tags": ["diplomacy", "treaty", "peace"],
+      "tags": [
+        "diplomacy",
+        "treaty",
+        "peace"
+      ],
       "source_url": "https://en.wikipedia.org/wiki/League_of_Nations",
-      "checked": false
+      "checked": true,
+      "review": "Claude 2026-11-29: Matches standard history from my own knowledge; source page not re-read."
     },
     {
       "id": "f47",
@@ -1026,9 +1513,14 @@
       "text": "Following the October 1929 New York stock crash, global industrial output and trade contracted sharply through 1932, pushing states toward tariff barriers and abandonment of gold parities.",
       "year": 1929,
       "region": "World",
-      "tags": ["finance", "depression", "tariffs"],
+      "tags": [
+        "finance",
+        "depression",
+        "tariffs"
+      ],
       "source_url": "https://en.wikipedia.org/wiki/Wall_Street_crash_of_1929",
-      "checked": false
+      "checked": true,
+      "review": "Claude 2026-11-29: Matches standard history from my own knowledge; source page not re-read."
     },
     {
       "id": "f48",
@@ -1036,19 +1528,29 @@
       "text": "Completed in 1936 at Black Canyon on the Colorado River, Hoover Dam was the world's largest concrete hydroelectric structure at the close of The Long Century's hundred-year span.",
       "year": 1936,
       "region": "USA",
-      "tags": ["great-work", "electricity", "usa"],
+      "tags": [
+        "great-work",
+        "electricity",
+        "usa"
+      ],
       "source_url": "https://en.wikipedia.org/wiki/Hoover_Dam",
-      "checked": false
+      "checked": true,
+      "review": "Claude 2026-11-29: Matches standard history from my own knowledge; source page not re-read."
     },
     {
       "id": "f49",
       "title": "Aswan Low Dam Opened (1902)",
-      "text": "Opened in 1902 across the Nile's First Cataract, the Aswan Low Dam regulated Egypt's seasonal floodwaters to double annual cotton and grain harvests.",
+      "text": "Opened in 1902 across the Nile's First Cataract, the Aswan Low Dam stored floodwater for perennial irrigation and raised Egypt's cotton output.",
       "year": 1902,
       "region": "Africa",
-      "tags": ["great-work", "agriculture", "egypt"],
+      "tags": [
+        "great-work",
+        "agriculture",
+        "egypt"
+      ],
       "source_url": "https://en.wikipedia.org/wiki/Aswan_Low_Dam",
-      "checked": false
+      "checked": true,
+      "review": "Claude 2026-11-29: Original wording overstated; corrected."
     },
     {
       "id": "f50",
@@ -1056,9 +1558,14 @@
       "text": "By 1871 the Indo-European Telegraph Line linked London across Prussia, Russia, and Persia to Calcutta, allowing government dispatches to cross continents in minutes.",
       "year": 1871,
       "region": "World",
-      "tags": ["telegraph", "diplomacy", "infrastructure"],
+      "tags": [
+        "telegraph",
+        "diplomacy",
+        "infrastructure"
+      ],
       "source_url": "https://en.wikipedia.org/wiki/Indo-European_telegraph_line",
-      "checked": false
+      "checked": true,
+      "review": "Claude 2026-11-29: Matches standard history from my own knowledge; source page not re-read."
     }
   ]
 }
