@@ -109,16 +109,15 @@ function peekHTML(p){const c=p.o&&G.c[p.o],pl=me();let mil=0,lit=0,tot=0;for(con
  else if(p.o&&p.o!==G.player&&provsOf(G.player).some(m=>ADJ[m.id].includes(p.id)))act=`<button class="btn sm" data-a="fabask" data-p="${p.id}" aria-label="Fabricate a claim">Claim</button>`;
  else act=`<button class="btn sm" data-a="shsize" data-k="half">Details</button>`;
  return`<div class="pkr"><button class="shb" data-a="shclose" aria-label="Back: close the sheet">${SH_BACK}</button><span class="phf${p.o?"":" none"}">${p.o?flagOf(p.o):""}</span><b class="pkn">${esc(p.n)}</b>${act}</div><div class="pkn3" aria-label="${esc(MODES[UI.mode])} lens">${(T[UI.mode]||T.pol).join("")}</div>`;}
-function shNav(){const n=$(".bnav"),m=$("main");if(!n||!m||!n.getClientRects().length||innerWidth>=900)return 0;const g=m.getBoundingClientRect().bottom-n.getBoundingClientRect().top;return g>0?Math.ceil(g)+6:0;}
-function shPx(k){const s=$("#sheet"),nv=shNav(),M=$("main").clientHeight-nv;s.style.bottom=nv?nv+"px":"";if(k==="full")return Math.round(M*.92);if(k==="half")return Math.round(M*.5);const pk=s.querySelector(".shpeek");return Math.max(96,pk?pk.offsetHeight+10:96);}
+function shPx(k){const s=$("#sheet"),M=$("main").clientHeight;if(k==="full")return Math.round(M*.9);if(k==="half")return Math.round(M*.5);const pk=s.querySelector(".shpeek");return Math.max(96,pk?pk.offsetHeight+10:96);}
 function shSet(k,keep){const s=$("#sheet");if(!s)return;s._k=k;s.dataset.k=k;s._px=shPx(k);s.style.height=s._px+"px";if(!keep&&(s._peekable||k!=="peek")){UI.shH=k;OPTS("shh",k);}shReveal();}
 function openSheet(h,o){const s=$("#sheet"),was=s.classList.contains("open"),m=/^<div class="ph" data-pid="([^"]+)"/.exec(h),pk=m&&P(m[1])?peekHTML(P(m[1])):(o&&o.peek)||null,old=was&&s.querySelector(".shbody"),st=old?old.scrollTop:0;
  s._peekable=!!pk;let k=was?s._k:UI.shH;if(k==="peek"&&!pk)k="half";
  s.innerHTML=`<div class="shbar"><button class="shb" data-a="shclose" aria-label="Back: close the sheet">${SH_BACK}</button><div class="grab" aria-hidden="true"></div><button class="shb tog" data-a="shsize" aria-label="Make the sheet taller or shorter">${CHEV}</button></div>`+(pk?`<div class="shpeek">${pk}</div>`:"")+`<div class="shbody">${h}</div>`;
  s.querySelectorAll("details.sx").forEach(d=>{const t=d.querySelector("summary span"),v=t&&UI.shSx[t.textContent];if(v!=null)d.open=v;});
- s.classList.add("open");if(!was)s.classList.add("drag");shSet(k,1);if(!was){void s.offsetHeight;s.classList.remove("drag");}
+ s.classList.add("open");document.body.classList.add("shopen");if(!was)s.classList.add("drag");shSet(k,1);if(!was){void s.offsetHeight;s.classList.remove("drag");}
  const b=s.querySelector(".shbody");if(b&&st)b.scrollTop=st;}
-function closeSheet(){const s=$("#sheet");s.classList.remove("open");UI.sel=null;UI.crane=null;if(UI.bm)UI.bm.rev=null;UI.rtp=null;UI.thsheet=null;UI.nsheet=null;closeChooser();if(UI.tab==="map"&&$("#svg"))drawMap();}
+function closeSheet(){const s=$("#sheet");s.classList.remove("open");document.body.classList.remove("shopen");UI.sel=null;UI.crane=null;if(UI.bm)UI.bm.rev=null;UI.rtp=null;UI.thsheet=null;UI.nsheet=null;closeChooser();if(UI.tab==="map"&&$("#svg"))drawMap();}
 /* when a province is selected the map moves so that it sits in the part of the map the sheet leaves free */
 function shReveal(){if(UI.tab!=="map"||!UI.sel||!UI.view||!P(UI.sel))return;const s=$("#sheet");if(!s.classList.contains("open"))return;const p=P(UI.sel),M=$("main").getBoundingClientRect(),r=mapRect(),top=r.top,bot=Math.min(r.bottom,M.bottom-(s._px||0));
  if(bot-top<90)return;const v=UI.view,sc=r.width/v.w,sx=r.left+(p.x-v.x)*sc,sy=top+(p.y-v.y)*sc,mg=30;

@@ -151,7 +151,7 @@ def school_flow(b, kind, tag, label):
     rows = pg.evaluate("[...document.querySelectorAll('#sheet .bmr')].map(r => ({name: r.querySelector('b').textContent, st: r.querySelector('.bmst').textContent, text: r.innerText}))")
     plan = pg.evaluate("() => { const p = bmPlan(); return {started: p.started, queued: p.queued, skipped: p.skipped, est: p.est, mats: p.mats, first: p.first, after: p.after, rows: p.rows.map(r => ({id: r.p.id, state: r.state, C: r.C, cost: r.cost, lv: r.lv, next: r.next, val: r.val}))}; }")
     rev_text = pg.locator("#sheet .shbody").inner_text()
-    sheet_h = pg.evaluate("[document.querySelector('#sheet').offsetHeight, document.querySelector('main').clientHeight - shNav()]")  # half of the space above the bottom bar (UX3 #208)
+    sheet_h = pg.evaluate("[document.querySelector('#sheet').offsetHeight, document.querySelector('main').clientHeight]")
     check(f"{label}: review is one half sheet with a row per province", len(rows) == 5 and abs(sheet_h[0] / sheet_h[1] - .5) < .03, (len(rows), sheet_h))
     check(f"{label}: each row shows level now -> next, estimated cost, months, return, status", all(re.search(r"Level \d+ → \d+", r["text"]) and "Estimated £" in r["text"] and "months" in r["text"] and "return £" in r["text"] for r in rows), rows[0]["text"].replace("\n", " | "))
     slots = pg.evaluate("() => { const c = me(); return [buildSlots(c), bldActive(c)]; }")
