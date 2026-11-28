@@ -111,7 +111,7 @@ export function setupPWAAndCapacitor({ onAndroidBack } = {}) {
     if (Capacitor?.isNativePlatform?.() && CapacitorApp?.addListener) {
       CapacitorApp.addListener("backButton", () => {
         const handled = onAndroidBack ? onAndroidBack() : false;
-        if (!handled) {
+        if (!handled && window.confirm("Leave The Long Century?")) {
           CapacitorApp.minimizeApp?.().catch(() => {});
         }
       });
