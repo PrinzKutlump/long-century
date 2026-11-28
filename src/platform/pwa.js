@@ -109,6 +109,9 @@ export function setupPWAAndCapacitor({ onAndroidBack } = {}) {
   // Capacitor hardware back button on Android
   try {
     if (Capacitor?.isNativePlatform?.() && CapacitorApp?.addListener) {
+      CapacitorApp.addListener("appStateChange", state => {
+        window.dispatchEvent(new CustomEvent("lc:app-state", { detail: state }));
+      }).catch(() => {});
       CapacitorApp.addListener("backButton", () => {
         const handled = onAndroidBack ? onAndroidBack() : false;
         if (!handled && window.confirm("Leave The Long Century?")) {
