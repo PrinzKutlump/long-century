@@ -1,6 +1,6 @@
 # Quality-of-Life Lead Plan (B45d, #160)
 
-Status: **Draft**, not approved. Author: AI Studio (Gemini). Follows `docs/LANDSCAPE.md` (B67: landscape-only phone play at `915x412` reference and `640x360` small phone at 125% text) and `docs/PLAN_1_0.md` milestones M1–M2.
+Status: **Approved** by the owner on 29 Nov 2026 after Claude review. Author: AI Studio (Gemini). Follows `docs/LANDSCAPE.md` (B67: landscape-only phone play at `915x412` reference and `640x360` small phone at 125% text) and `docs/PLAN_1_0.md` milestones M1–M2.
 
 ## 1. Landscape Ergonomics Rules (`docs/LANDSCAPE.md`)
 
@@ -30,12 +30,12 @@ Status: **Draft**, not approved. Author: AI Studio (Gemini). Follows `docs/LANDS
 | 1 | `QOL-M1a` (link `DAY8 #112`) | S | Top-strip `End day`, pause, speed `1–5` (`>= 44 px`) at `915x412` & `640x360`. | `LAND2` |
 | 2 | `QOL-M1b` (link `AND7 #91`, `SV4 #98`) | S | 1-tap `Quick Save` + Worker IndexedDB autosave indicator; verify exact resume. | `FX1` |
 | 3 | `QOL-M1c` (link `A11 #85`) | M | Province search input + dense-cluster micro-chooser in right side panel (`<= 3` taps). | `LAND3`, `MAP1` |
-| 4 | `QOL-M1d` (link `B14`) | M | Staged-order buffer + 1-tap `Undo` before `End day` for construction and tax orders. | `DAY1`, `LAND3` |
+| 4 | `QOL-M1d` (#289, link `B14`) | M | Staged-order buffer + 1-tap `Undo` before `End day` for construction and tax orders. | `DAY1`, `LAND3` |
 
 ### Milestone M2 (Vertical Slice — Clarity, Safeguards, Alerts, Settings)
 | Order | Ticket | Size | Scope | Depends On |
 |---|---|---|---|---|
-| 5 | `QOL-M2a` | S | Confirmation pop-up for costly/irreversible orders (war, default, mobilisation, Great Works). | `LAND4` |
+| 5 | `QOL-M2a` (#290) | S | Confirmation pop-up for costly/irreversible orders (war, default, mobilisation, Great Works). | `LAND4` |
 | 6 | `QOL-M2b` (link `CAUSE1 #122`) | M | Tap-to-explain causal breakdowns on Treasury, Unrest, Prices, and Supply in side panel. | `LAND3` |
 | 7 | `QOL-M2c` (link `NEWS1 #119`) | M | 3-tier Alerts inbox in side panel + `Dismiss read` + opt-in `Auto-build`/`Auto-trade` switches. | `QOL-M2a` |
 | 8 | `QOL-M2d` (link `AUD3 #143`) | S | Settings pop-up: `100%–125%` text scale, default speed, separate Music/SFX volume & mute. | `LAND4` |
@@ -48,6 +48,6 @@ Status: **Draft**, not approved. Author: AI Studio (Gemini). Follows `docs/LANDS
 
 ## 5. Still open for #160
 
-- [ ] Claude review of this draft plan (`docs/QOL_PLAN.md`)
-- [ ] Open the M1 child tickets (`QOL-M1a`..`QOL-M1d`, or link to existing `#112`, `#91`, `#85`) under milestone `M1`
-- [ ] Owner approval of this plan
+- [x] Claude review (29 Nov 2026)
+- [x] Child tickets: existing #112, #91, #98, #85, #122, #119, #143; new #289 (M1d) and #290 (M2a)
+- [x] Owner approval (29 Nov 2026)
