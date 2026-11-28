@@ -538,4 +538,10 @@ html body{margin:0;height:100%;background-color:var(--bg);color:var(--ink);font:
 #mapfoot{bottom:calc(8px + env(safe-area-inset-bottom,0px))}
 #zoom{bottom:auto}
 #card.bar{bottom:calc(8px + env(safe-area-inset-bottom,0px))}
+/* LAND3 #217: the bottom sheet becomes a right-side panel */
+#sheet{left:auto;right:calc(6px + env(safe-area-inset-right,0px));top:6px;bottom:auto;width:clamp(300px,40%,420px);max-height:none;border-radius:14px;border-top:0;border-left:3px double var(--line2);transform:translateX(110%)}
+#sheet.open{transform:none}
+#sheet[data-k=full]{width:min(65%,640px)}
+#sheet[data-k=peek]{top:auto;bottom:8px}
+#sheet .shb.tog svg{transform:rotate(90deg)}#sheet[data-k=full] .shb.tog svg{transform:rotate(-90deg)}
 }
