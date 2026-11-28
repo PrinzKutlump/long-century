@@ -673,8 +673,10 @@
   {
    "id": "B70",
    "ask": "Save file size limit of 1 MB relaxed (lifted with the other constraints)",
-   "status": "unverified",
-   "note": "from owner request #261 (29 Nov 2026)"
+   "status": "done",
+   "note": "from owner request #261 (29 Nov 2026); done: PR #263 (CLAUDE.md budgets)",
+   "done": "2026-11-29",
+   "nosrc": true
   },
   {
    "id": "B71",
