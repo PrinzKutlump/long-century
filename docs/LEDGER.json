@@ -661,6 +661,18 @@
    "ask": "Resolution target 1440p for future-proofing: tablets, high-end phones, iPhones and foldables",
    "status": "unverified",
    "note": "from owner, Claude chat 28 Nov ('resolution should be 1440p for future proofing for tablets and higher end phones and iphones and foldables')"
+  },
+  {
+   "id": "B69",
+   "ask": "Audit 28 Nov recommendations approved: review rule (Claude reviews Codex, Codex reviews Claude), stability freeze, Claude pauses WOW for FX2 and FX3, Ready list about 12, AI Studio zip rules (BASE.txt, MANIFEST.txt), auto-merge for docs and data PRs, delete merged branches, finish Codex setup #203",
+   "status": "unverified",
+   "note": "from owner request #261 (29 Nov 2026)"
+  },
+  {
+   "id": "B70",
+   "ask": "Save file size limit of 1 MB relaxed (lifted with the other constraints)",
+   "status": "unverified",
+   "note": "from owner request #261 (29 Nov 2026)"
   }
  ]
 }

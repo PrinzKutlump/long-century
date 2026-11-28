@@ -25,7 +25,8 @@ You cannot reach GitHub from your sandbox, so the owner hands your files to Clau
 5. **Meet the acceptance checks or say which are missing.** Copy the ticket's checklist into your last message and mark each line done or not done. A shorter outline is not a finished plan.
 6. **Data you did not find in a source is an estimate.** Mark estimates as estimates. Do not round to a neat number and cite a census that does not give that number. Give the specific page, not a general one, as `source_url`.
 7. **Tell the truth about checks.** Say which commands you ran and what they printed. If you did not run a test, say so. If a push or sync failed, say so; do not say "synced".
-8. **Name the branch the owner should use:** `t/<ticket id>-<slug>`. The ticket id must be a real ticket.
-9. **Landscape only** (B67): any interface or art must be checked at 915x412 and 640x360 ([LANDSCAPE.md](LANDSCAPE.md)).
+8. **Two files in every zip:** `BASE.txt` with the `main` commit you started from, and `MANIFEST.txt` with the files you changed, the commands you ran and what they printed. A zip whose base is more than a day old, or that has files not in the manifest, is rejected.
+9. **Name the branch the owner should use:** `t/<ticket id>-<slug>`. The ticket id must be a real ticket.
+10. **Landscape only** (B67): any interface or art must be checked at 915x412 and 640x360 ([LANDSCAPE.md](LANDSCAPE.md)).
 
 Open work for you right now: #171, #172 (province data, both p1; #173 is done in PR #247) and the unfinished parts of #157, #158, #159 (see [MUSIC_PLAN.md](MUSIC_PLAN.md), [ART_STYLE_GUIDE.md](ART_STYLE_GUIDE.md), [HISTORY_PLAN.md](HISTORY_PLAN.md), each with a "Still open" list).
