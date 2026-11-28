@@ -23,6 +23,10 @@ Never allowed (OFL is allowed for font files only, nothing else): CC BY, CC BY-S
 
 AI art notes: AI-made pictures and music may not be protected by copyright, so others could reuse them; keep the prompt and the date so their origin is on record, and prefer AI output that a person has edited or composed into a larger piece. Google Play asks about AI-generated content in its policy forms (REL1 #95).
 
+## Resolution (owner, 28 Nov 2026, B68)
+
+Raster art is made for 1440p screens and tablets: backgrounds and map textures 3200 x 1440, event pictures 1600 x 900, portraits 768 x 1024, tokens and icons at 3x their on-screen size (or SVG). Ship WebP. Full rules in docs/LANDSCAPE.md.
+
 ## Order of preference
 1. **Make it ourselves** (kind `original`). Old-book borders, paper grain, seals, rules and flourishes are SVG and CSS. Cues and music are WebAudio. This costs no bytes of licence risk and almost no file size.
 2. **Public-domain tunes, our own playing.** A composition whose composer died more than 70 years ago is free; our synthesized performance is ours. Candidates (check the composer's death year and use a public-domain score, never a modern recording): La Marseillaise, Ode to Joy, Radetzky March, Rule, Britannia!, God Save the Tsar, Mazurek Dabrowskiego. Anthems with live political weight stay out unless the nation is playable and the tune is period-correct.

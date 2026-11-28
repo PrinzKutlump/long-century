@@ -16,7 +16,7 @@ A Victoria 2-style grand strategy game from January 1836 to 1936, one month per 
 | P2 | **Every big choice is a game** | One evaluator serves the player's adviser and the AI; the card shows options incl. waiting, payoffs by horizon, the rival's best reply, the pick, the runner-up and what would reverse it |
 | P3 | **One ledger** | Goods, money and people are conserved: every unit has a source and a sink; a stress check fails on phantom income (*now* broken: level-0 factories keep earning, see STATUS) |
 | P4 | **History as pressure, not script** | Conditions open windows; dates are only earliest windows; failure branches are live; outcomes land in historical bands on most seeds, not all |
-| P5 | **Map first, phone first** | 360/390 px, 125% text, 44 px targets, map ≥ 640 px, controls ≤ 8%, one style element, no network calls |
+| P5 | **Map first, phone held sideways** | landscape only (B67, docs/LANDSCAPE.md): 915x412 and 640x360, 125% text, 44 px targets, map ≥ 55% of width with a panel open, rail + top strip ≤ 15%, one style element, no network calls |
 | P6 | **Measured against history** | Each system has a calibration target from COW, Maddison or HYDE (MASTER_PLAN §T) checked by the seeds and stress tiers |
 | P7 | **Deterministic and resumable** | One seeded `rng()`; a save loaded in a fresh engine continues exactly (*now* 4% of resume checks diverge) |
 

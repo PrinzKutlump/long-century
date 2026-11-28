@@ -343,11 +343,12 @@ function drawTop(){const c=me(),st=c.stat,war=c.war.length,rank=G.rank.indexOf(c
  const sc=$("#stats"),sl=sc.scrollLeft;sc.innerHTML=tiles.map(([t,k,v,s,bad,sneg])=>`${exTile(k,t,bad)}<span>${k}</span><b>${esc(v)}</b>${s?`<small class="${sneg?"neg":""}">${esc(s)}</small>`:""}</button>`).join("");sc.scrollLeft=sl;if(atlas)sc.insertAdjacentHTML("beforeend",`<button class="rc" data-a="settings"><span>Game</span><b>Settings and saves</b></button>`+(UI.tk?`<p class="tkl">${esc(UI.tk)}</p>`:""));
  {const sm=$("#hdr .hsum"),w=sm&&sm.querySelector(".wr");if(w&&sm.scrollWidth>sm.clientWidth+1)w.remove();}
  const bd=dispUnread();
- const current=["over","map","eco","pol","works"].includes(UI.tab)?UI.tab:UI.tab==="news"?"over":"pol";
+ const current=["over","map","eco","tech","pol","works"].includes(UI.tab)?UI.tab:UI.tab==="news"?"over":"pol";
  const month=$("#hdr .month");
  if(month&&month.scrollWidth>month.clientWidth+1)month.textContent=MONTHS[monthOf(G.t)].slice(0,3)+" "+yearOf(G.t);
- $(".bnav").innerHTML=[["over","Cabinet"],["map","Atlas"],["eco","Economy"],["works","Works"],["pol","Government"]].map(([key,label])=>
-  `<button class="bn" ${current===key?'aria-current="page"':""} data-a="tab" data-t="${key}">${ic(key)}<span class="l">${label}</span>${key==="over"&&bd?`<span class="badge">${bd}</span>`:""}</button>`
+ const idle=!c.res;
+ $(".bnav").innerHTML=[["over","Cabinet"],["map","Atlas"],["eco","Economy"],["tech","Research"],["works","Works"],["pol","Government"]].map(([key,label])=>
+  `<button class="bn" ${current===key?'aria-current="page"':""} data-a="tab" data-t="${key}"${key==="tech"&&idle?' aria-label="Research: no study under way"':""}>${ic(key)}<span class="l">${label}</span>${key==="over"&&bd?`<span class="badge">${bd}</span>`:""}${key==="tech"&&idle?'<span class="badge">!</span>':""}</button>`
  ).join("");}
 
 /* ---------- alerts: each one plain sentence, tap to go where it is fixed ---------- */
@@ -475,3 +476,5 @@ document.addEventListener("keydown",event=>{
 function armCampaignBack(){}
 function boot(){try{const th=localStorage.getItem("vic.theme");if(th)document.documentElement.dataset.theme=th;const z=+localStorage.getItem("vic.tz");if(z>=.8&&z<=1.3){UI.tz=z;document.documentElement.style.setProperty("--tz",z);}}catch(e){}(function(h){const o=document.getElementById("app");if(o){let n=o;while(n){const x=n.nextSibling;if(n.nodeType!==1||!/^(STYLE|SCRIPT|META|TITLE|LINK)$/.test(n.tagName))n.remove();n=x;}}document.body.insertAdjacentHTML("beforeend",h);})(`<div id="app"><header class="top"><div class="band" aria-hidden="true"></div><div class="hdr" id="hdr"></div><div id="stats"></div></header><div id="ticker" role="status" aria-live="polite"><i></i><span>Welcome to The Long Century.</span></div><main><div id="map"></div><div id="page"></div><div id="sheet"></div></main><nav class="bnav" aria-label="Sections"></nav></div><div id="modal" hidden></div>`);showStart();}
 {const start=()=>SAVES.init().then(boot,boot);if(document.readyState==="complete")setTimeout(start,0);else window.addEventListener("load",start);} /* the Vite build loads this script after the page has loaded; wait until the later files have run */
+/* LAND1 #215: landscape only (B67). A phone browser held upright gets a card asking to turn the phone. */
+(()=>{if(typeof document==="undefined"||!document.body||typeof document.body.insertAdjacentHTML!=="function"||$("#turnph")||(typeof navigator!=="undefined"&&navigator.webdriver))return;/* test browsers run upright until LAND5 #219 */document.body.insertAdjacentHTML("beforeend",`<div id="turnph" role="alert"><div class="tp-card"><svg viewBox="0 0 48 48" width="64" height="64" aria-hidden="true"><rect x="8" y="14" width="32" height="20" rx="3" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M14 8a14 14 0 0 1 20 0M34 8l1-5M34 8l-5-1" fill="none" stroke="currentColor" stroke-width="2.5"/></svg><b>Turn your phone sideways</b><span>The Long Century is played in landscape.</span></div></div>`);})();
