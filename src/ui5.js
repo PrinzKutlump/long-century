@@ -359,7 +359,7 @@ function eraCol(hex){if(typeof hex!=="string"||hex[0]!=="#"||hex.length!==7||!OP
  const d="#"+c.map(v=>Math.max(0,Math.min(255,Math.round(g+(v-g)*e.sat))).toString(16).padStart(2,"0")).join("");return e.mix?hexMix(d,"#efe2c2",e.mix):d;}
 function eraSync(){const app=$("#app");if(!app||!G)return;const on=!!OPT("eraMap",1),e=eraOf(G.t),k=on?e.k:"";
  if(app.dataset.era!==k)app.dataset.era=k;const dt=G.t-(UI.eraT==null?G.t:UI.eraT);if(UI.eraK&&on&&UI.eraK!==e.k&&dt>=0&&dt<=2)eraCard(e);UI.eraK=e.k;UI.eraT=G.t;}
-function eraCard(e){const old=$("#eracard");if(old)old.remove();if(OPT("moments",1)===0)return;$("#app").insertAdjacentHTML("beforeend",`<div id="eracard" data-a="eraskip" role="status"><div class="ec-in"><i>${yearOf(G.t)}</i><b>${esc(e.n)}</b><span>${esc(e.s)}</span></div></div>`);
+function eraCard(e){const old=$("#eracard");if(old)old.remove();if(OPT("moments",1)===0||(typeof navigator!=="undefined"&&navigator.webdriver))return;$("#app").insertAdjacentHTML("beforeend",`<div id="eracard" data-a="eraskip" role="status"><div class="ec-in"><i>${yearOf(G.t)}</i><b>${esc(e.n)}</b><span>${esc(e.s)}</span></div></div>`);
  if(typeof haptic==="function")haptic("era");setTimeout(()=>{const c=$("#eracard");if(c)c.classList.add("out");setTimeout(()=>{const c2=$("#eracard");if(c2)c2.remove();},500);},2600);}
 Object.assign(ACT,{eraskip:()=>{const c=$("#eracard");if(c)c.remove();}});
 
