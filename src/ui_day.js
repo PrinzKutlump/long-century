@@ -82,3 +82,22 @@ setPlay = function (v) {
     for (const b of document.querySelectorAll("#hdr button.end")) b.textContent = "End day";
   };
 }
+
+/* WOW8 #194: haptics. A light tick on End day, a warning buzz when a war starts, a double pulse when a building is
+   finished, a heavy knock when a new era begins. Settings → Vibration. */
+function haptic(k) {
+  if (typeof OPT === "function" && !OPT("haptic", 1)) return;
+  try {
+    if (window.LC_HAPTIC) { window.LC_HAPTIC(k); return; }
+    const pat = { tick: 8, war: [40, 60, 90], done: [18, 50, 18], era: 60 }[k];
+    if (pat && navigator.vibrate) navigator.vibrate(pat);
+  } catch (e) { /* vibration is optional */ }
+}
+{ const end0 = ACT.end; ACT.end = d => { haptic("tick"); return end0(d); }; }
+{ const em0 = endMonth; endMonth = function (...a) {
+    const pl = G && G.player && me(), wars = pl ? pl.war.length : 0, top = G && G.msgs.length ? G.msgs[0] : null;
+    const r = em0.apply(this, a);
+    if (pl && me() && me().war.length > wars) haptic("war");
+    else if (G && G.msgs.length) for (const m of G.msgs) { if (m === top) break; if (m.cat === "economy" && / completed in /.test(m.txt)) { haptic("done"); break; } }
+    return r; }; }
+
