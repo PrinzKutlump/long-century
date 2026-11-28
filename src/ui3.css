@@ -564,3 +564,10 @@ html body{margin:0;height:100%;background-color:var(--bg);color:var(--ink);font:
 @keyframes moin{from{opacity:0;transform:translate(-50%,-14px) scale(.96)}to{opacity:1;transform:translateX(-50%)}}
 @media (prefers-reduced-motion:reduce){#moment{animation:none}}
 
+/* WOW2b #188 */
+#moment.mo-battle,#moment.mo-famine{border-left-color:var(--red,#8b2b20)}#moment.mo-flood{border-left-color:var(--turq,#1b6f62)}
+.lcchron .lchead{display:flex;align-items:center;gap:.8rem;margin:.2rem 0 .6rem}.lcchron .lchead b{display:block;font:600 1.3rem var(--serif);font-variant:small-caps}
+.lcchron .lchead span:last-child,.lcchron .lchead div span{font:italic .95rem var(--serif);color:var(--muted)}.lcflag{display:block;width:60px}.lcflag svg{width:100%;height:auto;display:block;border:1px solid var(--line2)}
+.lcscroll{max-height:46vh;overflow-y:auto;padding:.6rem .8rem;background-color:var(--bg);background-image:var(--paper);border:1px solid var(--line2);box-shadow:inset 0 0 18px rgba(90,60,20,.25)}
+.lcl{display:flex;gap:.7rem;padding:.35rem 0;border-bottom:1px dotted var(--line2);font:1rem/1.3 var(--serif)}.lcl .lcy{flex:none;width:6.2rem;color:var(--muted);font-style:italic}
+.lcl-war .lcy,.lcl-battle .lcy{color:var(--red,#8b2b20)}
