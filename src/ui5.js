@@ -113,7 +113,7 @@ function drawMap(){for(const p of G.plist){const e=document.getElementById("pv-"
  drawTheatres(1);
  const lg=$("#legend");if(lg){const h=legendHTML()+UI.lgmin;if(lg._h!==h){lg.innerHTML=legendHTML();lg._h=h;}lg.classList.toggle("min",!!UI.lgmin);}
  const ib=$("#idlen");if(ib){const n=G.player?thNeeds(me()).length:0;ib.textContent=n;ib.hidden=!n;}
- bmDraw();lensSync();applyView();UI._sc=0;applyView();syncPixiAtlas();}
+ bmDraw();lensSync();applyView();UI._sc=0;applyView();syncPixiAtlas();eraSync();}
 UI.lgmin=OPT("lgmin",1);
 /* after a new game or a load the header has its Atlas shape only once render has run, so the first view is set afterwards */
 function atlasHome(){UI.mr=null;mapRect();const c=me();centerOn(P(c.cap),UI.view.w,.4);}
@@ -257,7 +257,7 @@ function openSettings(){const dark=(document.documentElement.dataset.theme||(mat
  openModal(`<div class="msheet" tabindex="-1"><div class="sh-h"><h2>Settings</h2><button class="x" data-a="close" aria-label="Close">×</button></div>
  <h3>Saved games</h3>${autosaveStatus()}<p class="small muted">The game saves itself every month. Use a slot to keep a game you can come back to.</p>${[1,2,3].map(slotRow).join("")}<div class="setrow"><button class="btn sm pri" data-a="savefile">Save to file</button><button class="btn sm" data-a="copysave">Copy save</button><button class="btn sm" data-a="import">Load pasted save</button></div><textarea id="svtxt" class="svtxt" rows="3" spellcheck="false" aria-label="Save text" placeholder="Press Copy save and the text appears here. To load a save, paste its text here and press Load pasted save."></textarea><div class="setrow"><button class="btn sm" data-a="importfile">Import a file</button></div><p class="small muted">Some sites block downloads, so copying the text is the sure way. Keep it in a note on your phone.</p><input type="file" id="impf" accept=".txt,text/plain" hidden>
  <h3>Play</h3>${swHTML("sum","Show a summary after each month",OPT("sum",1)!==0)}<p class="small muted" style="margin:0 0 .3rem">Fast-forward stops by itself for a decree that needs an answer, a war declared on us, or a lost province.</p>${sndRow()}
- <h3>Look</h3>${window.LC_PIXIMAP?swHTML("pixiAtlas","New map (switch off for the classic map)",!!OPT("pixiAtlas",1)):""}
+ <h3>Look</h3>${swHTML("eraMap","Map ages with the era (engraving, lithograph, poster, modern)",!!OPT("eraMap",1))}${window.LC_PIXIMAP?swHTML("pixiAtlas","New map (switch off for the classic map)",!!OPT("pixiAtlas",1)):""}
 <div class="setrow"><div class="seg">${[["Light",0],["Dark",1]].map(([l,v])=>`<button class="btn sm ${dark===!!v?"on":""}" data-a="theme" data-v="${v?"dark":"light"}">${l}</button>`).join("")}</div></div><div class="setrow"><span class="small" style="align-self:center">Text size</span><div class="seg">${[["Small",.9],["Medium",1],["Large",1.12],["Largest",1.25]].map(([l,v])=>`<button class="btn sm ${tz===v?"on":""}" data-a="tz" data-v="${v}">${l}</button>`).join("")}</div></div>
  <h3>The game</h3><div class="setrow"><button class="btn sm" data-a="chronicle">The chronicle so far</button><button class="btn sm" data-a="cabinetreport">Cabinet reports</button><button class="btn sm" data-a="newgame">New game</button></div>
  <h3>Cheats</h3><div class="setrow"><button class="btn sm" data-a="cheat">Add £100 million to the treasury</button></div><p class="small muted">${G.cheat?"Used "+G.cheat+" time"+(G.cheat>1?"s":"")+": £"+G.cheat*100+" million added.":"Each press adds £100 million."}</p></div>`);}
@@ -270,6 +270,7 @@ Object.assign(ACT,{
  cont:()=>{let z=null;try{z=SAVES.get("vic.auto");}catch(e){}if(!z){toast("There is no autosave.");return;}if(loadText(z,"Continued")){UI.lastAutosave=G.t;drawTop();}},
  opt:d=>{
   if(d.k==="pixiAtlas"){OPTS(d.k,OPT(d.k,1)?0:1);syncPixiAtlas();}
+  else if(d.k==="eraMap"){OPTS(d.k,OPT(d.k,1)?0:1);UI.eraK=null;if(UI.tab==="map")drawMap();}
   else OPTS(d.k,OPT(d.k,1)===0?1:0);
   openSettings();
  },
@@ -349,3 +350,16 @@ function showChronicle(final){const c=me(),A=objList(c),sc=objScore(A),rk=G.rank
 /* record the yearly score and the key events as they come */
 {const f=mhPush;mhPush=function(){f();const c=me();if(c&&!c.ai&&G.t%12===0&&G.obj&&G.obj.tag===c.tag){const o=G.obj;o.sh=o.sh||[];if(!o.sh.length||o.sh[o.sh.length-1][0]!==yearOf(G.t))o.sh.push([yearOf(G.t),objScore(objList(c))]);}};}
 {const f=dispAdd;dispAdd=function(o){const d=f(o);if(d&&/^(war|peace|union|event|obj|cong)$/.test(d.k)){const L=G.chron=G.chron||[];L.push([d.t,d.k,d.ti+(d.k==="obj"?"":": "+d.x.slice(0,70))]);if(L.length>90)L.shift();}return d;};}
+/* WOW1 #187: the map ages with the century (B62, docs/WOW_PLAN.md s4). No art needed: each era recolours the nations,
+   the sea and the paper; a title card sweeps in when the era turns. Settings → "Map ages with the era". */
+const ERAS=[{y:1836,k:"eng",n:"The Age of Revolutions",s:"Copper-plate engraving, hand-tinted",mix:.5,sat:.4},{y:1848,k:"lith",n:"The Age of Steam",s:"The coloured lithograph",mix:.28,sat:.72},
+ {y:1871,k:"chromo",n:"The Age of Empire",s:"The chromolithograph",mix:.04,sat:1.08},{y:1914,k:"modern",n:"The Age of Crisis",s:"The modern chart",mix:.1,sat:.82}];
+function eraOf(t){const y=yearOf(t);let e=ERAS[0];for(const x of ERAS)if(y>=x.y)e=x;return e;}
+function eraCol(hex){if(typeof hex!=="string"||hex[0]!=="#"||hex.length!==7||!OPT("eraMap",1)||!G)return hex;const e=eraOf(G.t),c=[1,3,5].map(i=>parseInt(hex.slice(i,i+2),16)),g=.3*c[0]+.59*c[1]+.11*c[2];
+ const d="#"+c.map(v=>Math.max(0,Math.min(255,Math.round(g+(v-g)*e.sat))).toString(16).padStart(2,"0")).join("");return e.mix?hexMix(d,"#efe2c2",e.mix):d;}
+function eraSync(){const app=$("#app");if(!app||!G)return;const on=!!OPT("eraMap",1),e=eraOf(G.t),k=on?e.k:"";
+ if(app.dataset.era!==k)app.dataset.era=k;if(UI.eraK&&on&&UI.eraK!==e.k)eraCard(e);UI.eraK=e.k;}
+function eraCard(e){const old=$("#eracard");if(old)old.remove();if(OPT("moments",1)===0)return;$("#app").insertAdjacentHTML("beforeend",`<div id="eracard" data-a="eraskip" role="status"><div class="ec-in"><i>${yearOf(G.t)}</i><b>${esc(e.n)}</b><span>${esc(e.s)}</span></div></div>`);
+ if(typeof haptic==="function")haptic("era");setTimeout(()=>{const c=$("#eracard");if(c)c.classList.add("out");setTimeout(()=>{const c2=$("#eracard");if(c2)c2.remove();},500);},2600);}
+Object.assign(ACT,{eraskip:()=>{const c=$("#eracard");if(c)c.remove();}});
+
