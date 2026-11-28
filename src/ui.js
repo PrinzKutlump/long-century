@@ -15,7 +15,7 @@ function hexMix(a,b,t){const p=x=>[1,3,5].map(i=>parseInt(x.slice(i,i+2),16)),A=
 function heat(t){t=clamp(t,0,1);return t<.5?hexMix("#e8e3c8","#e0a54a",t*2):hexMix("#e0a54a","#a8322a",(t-.5)*2);}
 const TERC={p:"#c9d6a0",h:"#b7b07a",m:"#9a8f7e",f:"#6f9a64",j:"#4f8a55",d:"#e3d29a",s:"#d1c98d"};
 function provColor(p){const m=UI.mode;if(p.waste)return"#d9d2bf";if(m==="ter")return TERC[p.t];
- if(m==="pol"){if(!p.o)return p.colz?"#d8cdb0":"#ece4cf";const c=G.c[p.o];let col=c.col;if(p.col===0)col=hexMix(col,"#ffffff",.35);if(p.ctl&&p.ctl!==p.o)col=hexMix(col,p.ctl==="REB"?"#222222":G.c[p.ctl].col,.5);return col;}
+ if(m==="pol"){if(!p.o)return p.colz?"#d8cdb0":"#ece4cf";const c=G.c[p.o];let col=c.col;if(p.col===0)col=hexMix(col,"#ffffff",.35);if(p.ctl&&p.ctl!==p.o)col=hexMix(col,p.ctl==="REB"?"#222222":G.c[p.ctl].col,.5);return typeof eraCol==="function"?eraCol(col):col;}
  if(!p.o)return"#ece4cf";
  if(m==="dip"){const pl=me(),o=p.o;if(o===pl.tag)return"#5e9b5e";if(hostile(pl.tag,o))return"#c0413a";if(pl.ally.includes(o))return"#4f7fbf";if(G.c[o].sphere===pl.tag)return"#8fb8de";const r=pl.rel[o]||0;return r>40?"#b9d4b0":r<-40?"#e4b2a6":"#e8e1cf";}
  if(m==="pop")return heat(Math.log10(1+p.pop/Math.max(1,WP[p.id].a)*40)/2.2);
