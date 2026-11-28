@@ -173,3 +173,10 @@ Ledger: `B61`, `B47` · Source data: `data/provinces/census.csv` (2,164 historic
 ## Owner review, 28 Nov 2026
 
 Approved with three fixes (review on PR #181): Kamchatka & Siberian North owner RUS; Malaya & Singapore owner GBR (Straits Settlements from 1826); Rupert's Land owner GBR (Hudson's Bay Company rule). Unowned provinces at 1836: 20.
+
+## 5. How to read `population_1836` in `plan.csv` (HPD3 check, 28 Nov 2026)
+
+- The 400 rows match this plan: 7 region counts as in section 3, hero nations GBR 60, OTT 26, PUN 8, PRU 10, USA 14, and 83 rows flagged for search.
+- `population_1836` is a **planning estimate**, not a census count. Most rows are rounded to the nearest 10,000 and many (East Asia, Africa, Russia in Asia) cite a national census name that does not publish figures for our province split. The world total is about 956 million.
+- Use the figures for relative size and balance. Do not show them to the player as exact counts, and do not cite them as a source for a real-world number.
+- `source_url` is a general Wikipedia page for the area. A later pass (ticket to be opened) should replace it with the specific census or table where one exists.
