@@ -47,7 +47,7 @@ MEASURE = """([w]) => {
   return {labelNodes: labels.length, overlapPairs: overlaps, labelPx: px.length ? [+Math.min(...px).toFixed(1), +Math.max(...px).toFixed(1)] : null,
           provincesInView: provs.length, provincesUnder44px: provs.filter(b => Math.min(b.width, b.height) < 44).length,
           markers: marks.length, markersUnder44px: marks.filter(b => b.height < 44 || b.width < 44).length,
-          mapHeight: Math.round(r.height), svgNodes: document.querySelectorAll('#svg *').length};
+          mapWidth: Math.round(r.width), mapHeight: Math.round(r.height), svgNodes: document.querySelectorAll('#svg *').length};
 }"""
 
 COVER = """() => {
@@ -106,7 +106,8 @@ def budgets(out):
     runs = [v for k, v in out.items() if k.startswith("run:")] or [out]
     pan4 = [v for r in runs for k, v in r["pan"].items() if k.startswith("cpu4x")]
     nodes = max(m["svgNodes"] for r in runs for m in r["measure"].values())
-    mh = min(r["atlas"]["mapHeight"] if "mapHeight" in r["atlas"] else r["measure"]["w380"]["mapHeight"] for r in runs)
+    mw = min(r["measure"]["w380"]["mapWidth"] for r in runs)
+    map_target = round(out["viewport"][0] * .55)
     cover = max(r["atlas"]["coverPct"] for r in runs)
     size = (ROOT / "dist/long-century.html").stat().st_size
     med, p95 = max(x["median"] for x in pan4), max(x["p95"] for x in pan4)
@@ -115,7 +116,7 @@ def budgets(out):
             ("map pan median, CPU 4x (worst width)", f"{med} ms", "<= 17 ms", med <= 17),
             ("map pan p95, CPU 4x (worst width)", f"{p95} ms", "<= 25 ms", p95 <= 25),
             ("live SVG nodes (worst zoom)", str(nodes), "<= 1500", nodes <= 1500),
-            ("map height on Atlas", f"{mh} px", ">= 640 px", mh >= 640),
+            ("map width on Atlas", f"{mw} px", f">= {map_target} px", mw >= map_target),
             ("map covered by controls", f"{cover}%", "<= 8%", cover <= 8)]
 
 def main():
