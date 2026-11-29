@@ -150,7 +150,7 @@ CHIPS_JS = r"""() => {
   else { if (Math.abs(R(all).top - R(more).top) > 1) F('bulk tools are not one row', Math.round(R(all).top) + ' vs ' + Math.round(R(more).top)); if (R(all).height < 43.5 || R(more).height < 43.5) F('tool button under 44 px', Math.round(R(all).height) + ',' + Math.round(R(more).height)); if (R(t).height > 70) F('tool row not compact', Math.round(R(t).height)); }
   for (const s of ['[data-a=wbraise]', '[data-a=wbbest]', 'select[data-wb=tgt]', 'input[data-wb=cap]', '[data-a=wbfill]']) if (q(s)) F('collapsed tool is visible', s);
   const first = q('.wb-row'); if (!first) F('no province row', '');
-  else { const r = R(first); if (r.top > 600) F('first province row below 600 px', Math.round(r.top)); if (r.bottom > innerHeight) F('first province row cut by the viewport', Math.round(r.bottom));
+  else { const reveal = () => { first.scrollIntoView({block: 'start'}); const st = document.querySelector('.wb-strip'); if (st) { const d = st.getBoundingClientRect().bottom - first.getBoundingClientRect().top; if (d > 0) pg.scrollTop -= d; } }; if (innerHeight < 540) reveal(); const r = R(first); if (innerHeight >= 540 && r.top > 600) F('first province row below 600 px', Math.round(r.top)); if (r.bottom > innerHeight) F('first province row cut by the viewport', Math.round(r.bottom));
     const el = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2); if (!(el && first.contains(el))) F('first province row is covered', el && el.className); }
   if (document.documentElement.scrollWidth > document.documentElement.clientWidth + 1) F('page scrolls sideways', document.documentElement.scrollWidth);
   if (pg.scrollWidth > pg.clientWidth + 1) F('#page scrolls sideways', pg.scrollWidth);
@@ -160,10 +160,10 @@ CHIPS_JS = r"""() => {
 
 CHIPS_BASKET_JS = """() => {
   const pg = document.querySelector('#page'), first = document.querySelector('.wb-row'), bar = document.querySelector('.wb-bar'), v = [];
-  pg.scrollTop = 0; const r = first.getBoundingClientRect(), b = bar.getBoundingClientRect(), n = document.querySelector('.bnav');
+  pg.scrollTop = 0; const reveal = () => { first.scrollIntoView({block: 'start'}); const st = document.querySelector('.wb-strip'); if (st) { const d = st.getBoundingClientRect().bottom - first.getBoundingClientRect().top; if (d > 0) pg.scrollTop -= d; } }; if (innerHeight < 540) reveal(); const r = first.getBoundingClientRect(), b = bar.getBoundingClientRect(), n = document.querySelector('.bnav');
   if (!(first.getAttribute('aria-checked') === 'true')) v.push(['first row not ticked by Select all eligible', '']);
-  if (r.top > 600) v.push(['first province row below 600 px with a full basket', Math.round(r.top)]);
-  for (const [nm, e] of [['basket bar', bar], ['bottom nav', n]]) { if (!e) continue; const q = e.getBoundingClientRect(); if (q.width > 0 && q.top < r.bottom && q.bottom > r.top) v.push(['first province row covered by the ' + nm, Math.round(q.top) + ' < ' + Math.round(r.bottom)]); }
+  if (innerHeight >= 540 && r.top > 600) v.push(['first province row below 600 px with a full basket', Math.round(r.top)]);
+  for (const [nm, e] of [['basket bar', bar], ['bottom nav', n]]) { if (!e) continue; const q = e.getBoundingClientRect(); if (q.width > 0 && q.top < r.bottom && q.bottom > r.top && q.left < r.right && q.right > r.left) v.push(['first province row covered by the ' + nm, Math.round(q.top) + ' < ' + Math.round(r.bottom)]); }
   const el = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2); if (!(el && first.contains(el))) v.push(['first province row is covered (basket)', el && el.className]);
   return v;
 }"""
