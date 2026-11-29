@@ -1,6 +1,6 @@
 # The Long Century: Art and Earth-Map Plan (written for GPT/Codex to implement)
 
-> **Re-planned 27 Nov 2026 (B42, B56, B46):** the map moves to PixiJS (2.5D), media load on demand, and AI art is allowed. Inline-SVG rules, the 1.5 MB total art cap and "no AI art" below are retired; the geodata, projection and province-shape work (M0–M4) still applies, with output as a geometry asset (MAPDATA1 #144). See ROADMAP §3a.
+> **Re-planned 27–28 Nov 2026 (B42, B56, B46, B67, B68):** the map runs on PixiJS (`src/ui/pixiMap.js`, #81), media load on demand, AI art is allowed, and phones are landscape-only (`915x412`, `640x360`, `1440p` WebP assets per `docs/LANDSCAPE.md`). Inline-SVG rules, the 1.5 MB total art cap and "no AI art" below are retired; the geodata, projection and province-shape work (M0–M4) still applies as geometry data (`MAPDATA1 #144`). For visual style, palette, and how `Z1`/`Z2`/`Z3` zoom tiers map onto `src/ui/pixiMap.js`, see [ART_STYLE_GUIDE.md](ART_STYLE_GUIDE.md) (`#158`).
 
 > Current rules, ticket ids and order: `docs/MASTER_PLAN.md` (v2). Where this plan's rules or ticket names differ, the master plan wins; this file keeps the map and art detail.
 
@@ -15,7 +15,7 @@ Status: plan, 23 Nov 2026. Replaces the "how" of UI/Art plan orders V3–V5 and 
 5. **Licences:** ship only public-domain, CC0, OFL, MIT, ISC, Apache-2.0 or BSD material. GPL, CC BY-NC or CC BY-SA sources may be used **as a visual reference only**: never copied into the repo or the game. Every shipped asset gets a line in `docs/ASSETS.md` (file, source, licence, author).
 6. **Determinism:** generation scripts use fixed seeds, sorted iteration, no `Date`, no `Math.random`. Running a generator twice gives byte-identical output (checked in CI).
 7. **Gameplay must not change by accident.** Province ids, owners, populations and the `adj` list are game data. A ticket that changes `adj` must list every change in its PR and is labelled `balance`. Otherwise `node century.js 7 SWI --quiet` must print the same `stateHash` before and after.
-8. **Budgets (from the UI/Art plan):** map pan median ≤17 ms, p95 ≤25 ms at 4× CPU throttle; map ≥640 px tall on a 390 px phone; controls cover ≤8%; built HTML grows by at most 1.5 MB in total for all art; save size unchanged.
+8. **Budgets (from the UI/Art plan):** map pan median ≤17 ms, p95 ≤25 ms at 4× CPU throttle; map ≥ 55% of the width with a panel open at 915x412; rail plus top strip ≤ 15%; built HTML grows by at most 1.5 MB in total for all art; save size unchanged.
 9. **Report** (end of every PR description, 100–150 words): commit, numbers before/after (hash, ms/month, pan median/p95, HTML size), tests run, first remaining risk, and one contact-sheet image (CI artifact link).
 
 ## 1. What the map is today (measured)

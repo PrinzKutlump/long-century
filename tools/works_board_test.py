@@ -2,7 +2,7 @@
 
     python3 tools/works_board_test.py [--only NAME[,NAME]] [--json OUT.json] [--no-layout] [--no-hash]
 
-Real pointer taps in the system Chrome, 360x740 at 125% text, from a fresh start and from the 1866 fixture (France).
+Real pointer taps in the system Chrome, 640x360 at 125% text, from a fresh start and from the 1866 fixture (France).
 Taps are counted from the named screen: the Works board already open, except where "from the Atlas" is stated.
 
   schools     (V2c.9.1) School chip, Select all eligible, Review, Confirm: at most 5 taps counting the tab entry
@@ -51,7 +51,7 @@ def go_works(pg, view="bld"):
 
 
 def fresh(b, kind, tag="FRA"):
-    pg = open_page(b, 360, 740, 1.25)
+    pg = open_page(b, 640, 360, 1.25)
     (start_fresh if kind == "fresh" else start_1866)(pg, tag)
     pg.evaluate("OPTS('wbv', 'bld'); OPTS('wbc', null); OPTS('wbf', 0); OPTS('wbm', 0); UI.wb.more = false; UI.wb.cs = null")
     return pg
@@ -397,7 +397,7 @@ def views_flow(b):
 
 def map_fixes(b):
     """V2c.8 map overlaps: markers vs names, toast vs zoom controls, selection outline vs names"""
-    L = "map"; pg = open_page(b, 360, 740, 1.25); start_1866(pg, "FRA")
+    L = "map"; pg = open_page(b, 640, 360, 1.25); start_1866(pg, "FRA")
     pg.evaluate("() => { const c = me(); const en = Object.keys(G.c).find(t => t !== c.tag && G.c[t].alive); }")
     pg.evaluate("toast('A message that is long enough to run across the screen and wrap onto a second line for sure.')"); pg.wait_for_timeout(200)
     r = pg.evaluate("""() => { const t = document.querySelector('#tkf').getBoundingClientRect(), z = [...document.querySelectorAll('#mapbtns button')].map(b => b.getBoundingClientRect());

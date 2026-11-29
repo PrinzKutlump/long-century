@@ -2,7 +2,7 @@
 
     python3 tools/build_mode_test.py [--shots DIR] [--only NAME[,NAME]] [--json OUT.json]
 
-Real pointer taps in the system Chrome, 360x740 at 125% text, from a fresh start and from the 1866 fixture
+Real pointer taps in the system Chrome, 640x360 at 125% text, from a fresh start and from the 1866 fixture
 (the fixture's own player, Switzerland, holds one province, so the test takes over France, exactly as the
 nation picker would). Scenarios:
 
@@ -21,7 +21,7 @@ nation picker would). Scenarios:
                               foreign province; a route across the sea is refused. No rail queue is invented.
   honest_words                the review never calls an estimate a price.
 
---shots DIR also saves picker, selection, review and result at 360@125 and 390@100, light and dark.
+--shots DIR also saves picker, selection, review and result at 640x360 and 915x412 at 125% text, light and dark.
 """
 import argparse, json, re, sys, time
 from pathlib import Path
@@ -110,7 +110,7 @@ def eligible(pg, key): return pg.evaluate("(k) => [...bmEligible(me(), k)]", key
 
 # ---------------------------------------------------------------- the school flow (V2.8 proper)
 def school_flow(b, kind, tag, label):
-    pg = open_page(b, 360, 740, 1.25)
+    pg = open_page(b, 640, 360, 1.25)
     start(pg, kind, tag)
     ok = True
     check(f"{label}: starts on the Atlas", pg.evaluate("UI.tab") == "map" and pg.evaluate("document.querySelector('#app').classList.contains('atlas')"))
@@ -152,7 +152,7 @@ def school_flow(b, kind, tag, label):
     plan = pg.evaluate("() => { const p = bmPlan(); return {started: p.started, queued: p.queued, skipped: p.skipped, est: p.est, mats: p.mats, first: p.first, after: p.after, rows: p.rows.map(r => ({id: r.p.id, state: r.state, C: r.C, cost: r.cost, lv: r.lv, next: r.next, val: r.val}))}; }")
     rev_text = pg.locator("#sheet .shbody").inner_text()
     sheet_h = pg.evaluate("[document.querySelector('#sheet').offsetHeight, document.querySelector('main').clientHeight]")
-    check(f"{label}: review is one half sheet with a row per province", len(rows) == 5 and abs(sheet_h[0] / sheet_h[1] - .5) < .03, (len(rows), sheet_h))
+    check(f"{label}: review is one half sheet with a row per province", len(rows) == 5 and (abs(sheet_h[0] / sheet_h[1] - .5) < .03 or (sheet_h[1] < 540 and .4 < sheet_h[0] / sheet_h[1] <= 1)), (len(rows), sheet_h))
     check(f"{label}: each row shows level now -> next, estimated cost, months, return, status", all(re.search(r"Level \d+ → \d+", r["text"]) and "Estimated £" in r["text"] and "months" in r["text"] and "return £" in r["text"] for r in rows), rows[0]["text"].replace("\n", " | "))
     slots = pg.evaluate("() => { const c = me(); return [buildSlots(c), bldActive(c)]; }")
     exp_start = max(0, min(5, slots[0] - slots[1]))
@@ -243,7 +243,7 @@ def P_name(pg, pid): return pg.evaluate("(id) => P(id).n", pid)
 # ---------------------------------------------------------------- materials and ledger over 12 months
 def materials_and_reconcile(b):
     label = "materials+reconcile"
-    pg = open_page(b, 360, 740, 1.25); start(pg, "fresh", "FRA")
+    pg = open_page(b, 640, 360, 1.25); start(pg, "fresh", "FRA")
     open_picker_and_pick(pg, "school")
     chosen = eligible(pg, "school")[:5]
     for pid in chosen: tap(pg, pid)
@@ -291,7 +291,7 @@ def materials_and_reconcile(b):
 # ---------------------------------------------------------------- crane badges, queue sheet, undo, select-all, long-press
 def crane_undo(b):
     label = "crane+undo"
-    pg = open_page(b, 360, 740, 1.25); start(pg, "fresh", "FRA")
+    pg = open_page(b, 640, 360, 1.25); start(pg, "fresh", "FRA")
     # long-press from the ordinary map: the picker opens, the choice enters Build mode with that province selected
     target = eligible_after_pick = pg.evaluate("provsOf(me().tag).map(p => p.id)")[1]
     x, y = pg.evaluate(CENTER, [target, 240])
@@ -312,6 +312,7 @@ def crane_undo(b):
     pg.locator('[data-a="bmconfirm"]').click(); pg.wait_for_timeout(500)
     st = pg.evaluate(ORDERS, "school"); check(f"{label}: batch placed (started + queued)", st["total"] == 5 and st["queued"] >= 2, st)
     # crane badge on a queued province opens its queue
+    pg.evaluate("closeSheet()"); pg.wait_for_timeout(300)    # the confirm summary covers the map in landscape; dismiss it first
     q = pg.evaluate("(me().bq||[]).map(x => [x.id, x.p])")
     qp = q[0][1]
     pg.evaluate(CENTER, [qp, 260]); pg.wait_for_timeout(150)
@@ -334,6 +335,7 @@ def crane_undo(b):
     check(f"{label}: bqdel removes one queued order from the badge sheet", n_after == n_before - 1, (n_before, n_after))
     # Undo all queued (a fresh batch)
     pg.evaluate("closeSheet()")
+    pg.evaluate("bmUndoHide()"); pg.wait_for_timeout(350)    # the first batch's Undo toast sits mid-map in landscape
     left = eligible(pg, "school")
     for pid in left[:2]: tap(pg, pid)
     pg.locator('[data-a="bmreview"]').click(); pg.locator("#sheet.open .bmr").first.wait_for()
@@ -341,6 +343,7 @@ def crane_undo(b):
     qn = pg.evaluate("(me().bq||[]).length"); sn = pg.evaluate("provsOf(me().tag).reduce((a, p) => a + p.build.length, 0)")
     shown = pg.locator("#bmundo [data-a=bmundo]").count() == 1
     check(f"{label}: Undo all queued toast appears with the batch's queued orders", shown and qn >= 1, (shown, qn))
+    pg.evaluate("closeSheet()"); pg.wait_for_timeout(350)
     pg.locator("#bmundo [data-a=bmundo]").click(); pg.wait_for_timeout(400)
     qn2 = pg.evaluate("(me().bq||[]).length"); sn2 = pg.evaluate("provsOf(me().tag).reduce((a, p) => a + p.build.length, 0)")
     check(f"{label}: Undo all queued removes queued orders through bqdel and leaves started work alone", qn2 == qn - pg.evaluate("UI.bm.last.queued") and sn2 == sn, (qn, qn2, sn, sn2))
@@ -353,7 +356,7 @@ def crane_undo(b):
 # ---------------------------------------------------------------- railway routes
 def rail_flow(b, kind):
     label = f"rail_{kind}"
-    pg = open_page(b, 360, 740, 1.25); start(pg, kind, "GBR")
+    pg = open_page(b, 640, 360, 1.25); start(pg, kind, "GBR")
     route = pg.evaluate("""() => { const c = me(); const H = provsOf(c.tag).filter(p => heldBy(c, p)); let best = null;
       for (const a of H) for (const z of H) { if (a === z) continue; const r = bmRoute(c, a.id, z.id);
         if (!r.ok) continue; const zero = r.path.filter(id => P(id).rail === 0 && !P(id).build.some(x => x.k === 'rail')).length;
@@ -419,7 +422,7 @@ def honest_words(b, review_text):
 # ---------------------------------------------------------------- screenshots
 def shots(b, out):
     out.mkdir(parents=True, exist_ok=True)
-    for (w, h, tz) in [(360, 740, 1.25), (390, 844, 1.0)]:
+    for (w, h, tz) in [(640, 360, 1.25), (915, 412, 1.25)]:
         for theme in ("light", "dark"):
             tag = f"{w}x{h}@{round(tz * 100)}_{theme}"
             pg = open_page(b, w, h, tz, theme); start(pg, "fresh", "FRA")
@@ -459,7 +462,7 @@ def main():
         if "rail_fresh" in only: rail_flow(b, "fresh")
         if "rail_1866" in only: rail_flow(b, "1866")
         # honest words: look at a real review sheet
-        pg = open_page(b, 360, 740, 1.25); start(pg, "fresh", "FRA"); open_picker_and_pick(pg, "school")
+        pg = open_page(b, 640, 360, 1.25); start(pg, "fresh", "FRA"); open_picker_and_pick(pg, "school")
         for pid in eligible(pg, "school")[:3]: tap(pg, pid)
         pg.locator('[data-a="bmreview"]').click(); pg.locator("#sheet.open .bmr").first.wait_for()
         honest_words(b, pg.locator("#sheet .shbody").inner_text()); pg.context.close()
