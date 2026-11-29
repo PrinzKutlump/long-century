@@ -566,8 +566,10 @@
   {
    "id": "B51",
    "ask": "Remove the cheat option from the public release; keep it in test builds",
-   "status": "unverified",
-   "note": "from owner, Claude chat 27 Nov 2026"
+   "status": "done",
+   "probe": "ui5.js::LC_TEST_BUILD",
+   "done": "2026-11-29",
+   "note": "from owner, Claude chat 27 Nov 2026; CHEAT1 (#146), release and test modes verified by tools/vite_smoke.py"
   },
   {
    "id": "B52",

@@ -56,6 +56,7 @@ if (!/^[0-9]+$/.test(buildNumber)) {
 
 const js = [
   `const LC_BUILD_NUMBER = ${JSON.stringify(buildNumber)};`,
+  `const LC_TEST_BUILD = ${process.env.LC_TEST_BUILD === "1"};`,
   codec,
   ...jsFiles.map((f) => readEngineFile(rootDir, f)),
 ].join("\n;\n");

@@ -47,7 +47,7 @@ function buildEngineBundle() {
 }
 
 function buildFullClassicBundle() {
-  const parts = [buildEngineBundle()];
+  const parts = [`const LC_TEST_BUILD = ${process.env.LC_TEST_BUILD === "1"};`, buildEngineBundle()];
   for (const file of uiFiles) {
     parts.push(`\n/* === src/${file} === */\n` + readSrc(file));
   }
