@@ -713,6 +713,18 @@
    "note": "ticket #323, PR #324: docs/AGENT_OPS.md (agent split, token rules, daily loop); scheduled morning triage and auto-rerun of cancelled coord await owner yes",
    "nosrc": true,
    "done": "2026-11-29"
+  },
+  {
+   "id": "B74",
+   "ask": "M0 retrospective: what went wrong, what worked, changes for M1 to M4 (owner's audit prompt)",
+   "status": "unverified",
+   "note": "from from owner, Claude chat 29 Nov 2026, #344; ticket #345"
+  },
+  {
+   "id": "B75",
+   "ask": "Milestones end on progress, not dates (owner's words: 'Phases should not be bounded by dates but progress')",
+   "status": "unverified",
+   "note": "from from owner, Claude chat 29 Nov 2026, #344; ticket #346"
   }
  ]
 }
