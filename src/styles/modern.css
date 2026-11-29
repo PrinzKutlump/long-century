@@ -107,7 +107,7 @@
 #map {
   position: absolute;
   inset: 0;
-  bottom: calc(64px + env(safe-area-inset-bottom, 0px));
+  bottom: 0; /* landscape: the nav is the left rail, no bottom bar */
   background: var(--sea);
   overflow: hidden;
   touch-action: none;
