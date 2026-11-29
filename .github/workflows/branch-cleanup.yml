@@ -1,0 +1,50 @@
+name: branch cleanup
+# Manual only. Deletes branches whose pull requests are all merged and that have no open PR.
+# Run with dry_run=true first to see the list. Never touches the default branch.
+on:
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "true = only list, false = delete"
+        required: true
+        default: "true"
+permissions:
+  contents: write
+  pull-requests: read
+jobs:
+  clean:
+    name: clean
+    runs-on: ubuntu-latest
+    steps:
+      - name: list and delete merged branches
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          DRY: ${{ github.event.inputs.dry_run }}
+        run: |
+          set -e
+          gh api "repos/$REPO/pulls?state=all&per_page=100" --paginate --jq '.[]|select(.head.repo.full_name==env.REPO)|[.head.ref,.state,(.merged_at//"-")]|@tsv' > prs.tsv
+          gh api "repos/$REPO/branches?per_page=100" --paginate --jq '.[].name' > branches.txt
+          default=$(gh api "repos/$REPO" --jq .default_branch)
+          python3 - "$default" <<'PY' > delete.txt
+          import sys, collections
+          default = sys.argv[1]
+          st = collections.defaultdict(list)
+          for line in open("prs.tsv"):
+              head, state, merged = line.rstrip("\n").split("\t")
+              st[head].append((state, merged))
+          for b in (l.strip() for l in open("branches.txt")):
+              prs = st.get(b)
+              if b == default or not prs: continue
+              if any(s == "open" for s, _ in prs): continue
+              if all(m != "-" for _, m in prs): print(b)
+          PY
+          echo "Branches whose PRs are all merged: $(wc -l < delete.txt)"
+          cat delete.txt
+          if [ "$DRY" = "false" ]; then
+            while read -r b; do
+              gh api -X DELETE "repos/$REPO/git/refs/heads/$b" && echo "deleted $b"
+            done < delete.txt
+          else
+            echo "Dry run: nothing deleted. Run again with dry_run=false to delete."
+          fi
