@@ -90,37 +90,86 @@ Work limits: at most 3 tickets in progress at once (Codex 2, AI Studio 1). Ready
 | #166 | REVIEW: weekly plan review | Claude |  |
 | #147 | HP1: province plan of about 400 historical regions | AI Studio | p1: the list and count first; owner approves |
 
-### M1 Living map (14 Dec 2026 to 17 Jan 2027)
+### M1 Living map (estimate: 14 Dec 2026 to 17 Jan 2027)
 
-**Gate:** Days pass with End Day and speeds 1 to 5; armies, fleets and railways visibly move or grow; pan at 30 fps or more on the A56 during play; 0 resume drift in the night stress run.
+Refined on 29 Nov 2026 (ticket #366, ledger B77), after the M0 retro (`docs/retro/M0_RETRO.md`) and the project review (`docs/retro/PROJECT_REVIEW_2026-11-29.md`). M1 ends when its gate is met, not on a date (B75); the dates above are an estimate.
+
+**Gate:** Days pass with End Day and speeds 1 to 5; armies, fleets and railways visibly move or grow; pan at 30 fps or more on the A56 during play; 0 resume drift in the night stress run. Each line is proven by a Phone check (#365) or a night-report link.
+
+**Done before M1 started:** FX2 #99, FX3 #100, B45a-c #157-#159, HPD1 #171, HPD2 #172. DAY1 #105 and DAY8 #112 are part done: End Day, the day-by-day date and the month progress bar shipped in #152; the systems still settle monthly.
+
+**Work limits:** Codex at most 2 open PRs, AI Studio 1, Claude 1. A new ticket joins M1 only if it blocks a step's check; otherwise it goes to Parking.
+
+#### Step 1: Measure first
+
+Why first: the 30 fps gate can't be judged without a number from the phone, and the review found the PixiJS map rebuilds every army marker each frame.
+
+| Ticket | Work | Agent |
+|---|---|---|
+| #364 | FPS1: performance overlay (fps, worst frame, month time) in test builds | Codex |
+| #365 | PHONE1: Phone check issue form | Claude |
+| #349 | MAPPERF1: the map reuses army badges and labels | Codex |
+| #141 | PL9: tests and probes run on the full app, including the PixiJS map (with #351's checks) | Codex |
+| #102 | PF1: profile slow months; ms per day and save time in the night run (with #352's checks) | Codex (Claude proposed) |
+| #354 | ANDCI2: emulator test checks the game loaded | Codex |
+| #356 | ERR1: keep swallowed errors; copy them into the Phone check | Codex |
+
+**Check 1:** a Phone check with fps for an idle map and for a pan on the A56; the PixiJS probe runs in CI; the PF1 profile report is posted.
+
+#### Step 2: Daily clock
+
+| Ticket | Work | Agent |
+|---|---|---|
+| #105 | DAY1: finish the day clock (`G.day`, save epoch, tests count days) | Codex |
+| #106 | DAY2: scheduler for daily, staggered and smoothed systems | Codex |
+| #108 | DAY4: construction on the daily clock | Codex |
+| #112 | DAY8: finish the date controller (speeds 1 to 5, pause) | Codex |
+| #91 | AND7: run the tick in a background worker | Codex |
+| #289 | QOL-M1d: staged orders and 1-tap Undo before End Day | Codex |
+| #148 | HP2: scale test at 450 provinces (decides 400 or fewer before M2's data work) | Codex (Claude proposed) |
+| #350 | MAPPERF2: antialias and resolution settings tested on the A56 | Codex |
+
+**Check 2:** speeds 1 to 5 work; night stress shows 0 resume drift; desktop at or under 4 ms per day; A56 month time recorded in a Phone check; HP2 result posted.
+
+#### Step 3: Moving map (closes the M1 gate)
+
+| Ticket | Work | Agent |
+|---|---|---|
+| #114 | MAP1: PixiJS renderer layers and level of detail | Codex |
+| #144 | MAPDATA1: province shapes as a geometry asset (only the part MAP1 needs) | Codex |
+| #107 | DAY3: movement and war on the daily clock | Codex |
+| #115 | MAP2: armies and fleets move on the map | Codex |
+| #116 | MAP3: buildings and railways appear on the map | Codex |
+| #136 | MAP5: easy theatre controls on the map | Codex |
+| #85 | A11: first tap selects the province | Codex |
+
+**Check 3 = M1 gate.**
+
+#### Alongside (any time; none blocks a step)
 
 | Ticket | Work | Agent | Note |
 |---|---|---|---|
-| #14 | PB4: re-run the geodata workflow in the public repo | Codex | geodata rerun for MAPDATA1 |
-| #85 | A11: first tap selects the province at 380 px | Codex | first tap |
-| #91 | AND7: run the month in a background worker | Codex | tick in the worker |
-| #99 | FX2: endless wars end through exhaustion and talks | Codex | wars end |
-| #100 | FX3: no nation stays in the red for years | Codex | no endless deficits |
-| #102 | PF1: find what makes late-game months slow | Codex | profile slow months |
-| #105 | DAY1: day clock and End Day button replacing End Month | Codex | day clock, End Day |
-| #106 | DAY2: scheduler for daily, staggered and smoothed systems | Codex | light scheduler for option B only |
-| #107 | DAY3: movement and war on the daily clock | Codex | movement and war daily |
-| #108 | DAY4: construction on the daily clock | Codex | construction daily |
-| #112 | DAY8: date controller and month progress bar | Codex | date controller |
-| #114 | MAP1: PixiJS map renderer with layers and level of detail | Codex | PixiJS renderer |
-| #115 | MAP2: armies and fleets move on the map | Codex | armies and fleets move |
-| #116 | MAP3: buildings and infrastructure appear on the map | Codex | buildings appear |
-| #136 | MAP5: easy, enjoyable theatre controls on the map | Codex | theatre controls |
-| #141 | PL9: tests and tools run on the full app, not only the single HTML file | Codex | tests on the full app |
-| #144 | MAPDATA1: province shapes as a geometry asset, not SVG paths in world.js | Codex | geometry asset |
-| #149 | SEA1: sea areas (sea zones) for fleets, trade and blockades | Codex | sea zones for fleets |
-| #157 | B45a: music lead plan, era-accurate and licence-free music | AI Studio | start early: research and sourcing; tracks due in M2 |
-| #158 | B45b: creative and art lead plan, images, animation and map art | AI Studio | start early: style guide due before MAP1 art; pictures in M2 |
-| #159 | B45c: history lead plan, events for every country and region | AI Studio | start early: research; 60 events due in M2 |
-| #170 | PL4: province ids as data | Codex | p1: required before any province batch |
-| #148 | HP2: scale test at 450 provinces (target about 400) | Codex | p1: a 450-province test world holds the A56 budgets |
-| #171 | HPD1: province data, Europe and the Ottoman Empire | AI Studio | p1 |
-| #172 | HPD2: province data, South Asia and North America | AI Studio | p1 |
+| #353 | SAVEMIG1: old saves survive 184 to about 400 provinces | Codex | must land before HPW1 #174 in M2 |
+| #170 | PL4: province ids as data | Codex | before any province batch |
+| #355 | CIUI1: browser tier runs when UI files change | Codex (Claude proposed) | small CI change |
+| #357 | REL0: versionCode follows the build number | Codex (Claude proposed) | small build change |
+| #358 | SEC1: check text in loaded saves | Codex | |
+| #359 | DOC2: one plan index; project docs refreshed (project part done 29 Nov) | Claude | |
+| #360 | CAL2: seed-7 oddities across stress seeds (analysis only) | Claude | |
+| #346 | MS1: milestones end on progress (B75) | Claude | |
+| #149 | SEA1: sea zones for fleets, trade and blockades | Codex | owner decision: M1 or M2 |
+| #227, #228 | LAND6 tablets, ART1440 art sizes | Codex, AI Studio | owner decision: M1 or M2 |
+| #300 | AQ3: asset quality gate | Codex | owner decision: M1 or M2 |
+| #316 | LAND6: Works board header on short screens | Codex | |
+| #319 | A20: Ottoman land path from Jerusalem to Egypt | Codex | |
+| #14 | PB4: re-run the geodata workflow | Codex | |
+
+#### Owner decisions for M1
+
+- [ ] Agree to the three steps and their checks.
+- [ ] SEA1 #149, LAND6 #227, ART1440 #228 and AQ3 #300: keep them in M1 "alongside", or move them to M2.
+- [ ] Claude takes #102, #148, #355 and #357 so Codex is not the only builder (Codex would still have 24 M1 tickets).
+- [ ] Retro recommendations R2 to R9 (`docs/retro/M0_RETRO.md` section 7) are still open; R1 and R10 are now #365 and #364.
 
 ### M2 Vertical slice (18 Jan to 14 Feb 2027)
 
@@ -194,7 +243,7 @@ Tickets per milestone and agent:
 | Milestone | Codex | AI Studio | Owner | Claude |
 |---|---|---|---|---|
 | M0 | 12 | 3 | 1 | 1 |
-| M1 | 20 | 5 | 0 | 0 |
+| M1 | 28 (24 if Claude takes 4) | 1 | 0 | 4 (8) |
 | M2 | 13 | 10 | 0 | 0 |
 | M3 | 19 | 3 | 0 | 0 |
 | M4 | 0 | 1 | 0 | 0 |
