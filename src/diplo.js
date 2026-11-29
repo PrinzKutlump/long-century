@@ -12,7 +12,17 @@ function nextWarId(){
 }
 function warScore(win,lose,amt){if(win==="REB"||lose==="REB")return;for(const w of G.wars){const sw=w.att.includes(win)?1:w.def.includes(win)?2:0,sl=w.att.includes(lose)?1:w.def.includes(lose)?2:0;if(!sw||!sl||sw===sl)continue;w.ws=clamp(w.ws+(sw===1?amt:-amt),-100,100);}}
 function joinWar(w,tag,side){const c=G.c[tag];if(!c||!c.alive||c.war.includes(w.id))return;(side===1?w.att:w.def).push(tag);c.war.push(w.id);}
-function declareWar(att,def,goal){const A=G.c[att],D=G.c[def];if(!A||!D||A.war.some(x=>D.war.includes(x)))return null;if((A.truce[def]||0)>G.t)return null;
+function declareWar(att,def,goal){
+ const A=G.c[att],D=G.c[def];
+ if(!A||!D||A.war.some(x=>D.war.includes(x))||(A.truce[def]||0)>G.t)return null;
+ if(typeof goal==="string")goal={k:goal};
+ const kind=goal?.k==="conquest"?"conquer":goal?.k;
+ const province=goal?.prov??goal?.p;
+ if(!Object.hasOwn(WARGOALS,kind)||((province||kind==="conquer"||kind==="colony")&&!P(province))){
+  msg("diplomacy","War declaration refused: invalid war goal or target province.");
+  return null;
+ }
+ if(kind!==goal.k||province!==goal.prov||!goal.tag)goal={...goal,k:kind,tag:goal.tag||def,prov:province};
  if(!goal.hist&&!goal.cong&&goal.k!=="contain"&&crisisWorthy(A,D)&&rng()<CONG_P){const h=crisisOpen(A,D,goal);if(h)return h.w||null;}
  const w={id:nextWarId(),att:[],def:[],goal,ws:0,start:G.t};G.wars.push(w);joinWar(w,att,1);joinWar(w,def,2);
  if(!goal.managed){for(const t of D.ally)if(G.c[t]&&G.c[t].alive&&!(G.c[t].truce[att]>G.t)&&rng()<.85&&t!==att)joinWar(w,t,2);if(D.sphere&&G.c[D.sphere]&&D.sphere!==att)joinWar(w,D.sphere,2);

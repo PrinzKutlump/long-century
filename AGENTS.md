@@ -9,3 +9,15 @@ Follow the shared repository instructions in [CLAUDE.md](CLAUDE.md). Feature led
 Roles and direction: see the top of [CLAUDE.md](CLAUDE.md) (owner decisions of 27 Nov 2026, ledger B20 and B21). Any agent may implement; every agent, Google AI Studio included, works on a `t/` branch and opens a PR, never pushing to `main`. Take tickets from issues labelled `ticket`; claim on the public claims board first.
 
 No credentials or personal details in code, issues or PRs. Raw Correlates of War files never go into the public repository (docs/MASTER_PLAN.md §1 rule 11).
+
+## Review guidelines
+For automatic code review. Flag only real problems, each tied to a rule below; skip style opinions.
+- Same rules for every nation, player and AI. Flag any code path that gives one nation special treatment.
+- Engine changes (`src/*.js`, `src/engine/*.ts`) must state the seed-7 state hash before and after with the reason, and must keep `tools/state_hash.txt` in step. Flag an engine change with no hash line.
+- Interface is landscape only (docs/LANDSCAPE.md): 915x412 and 640x360, 44 px targets, no overflow at 125% text. Flag portrait-only layouts.
+- No network calls in the game; the game must work offline.
+- A PR may not make a done ledger feature stop working. Flag removed or weakened tests.
+- New lines under 300 characters, files under 600 lines. A new `ui*.js` file must be added to `vite.config.js`, `build.mjs` and `build.py`.
+- Disabled buttons must say why, in plain English. Costly or irreversible orders ask for confirmation.
+- No credentials, personal details or raw Correlates of War files. Art must be original, CC0, public domain or logged AI in docs/ASSETS.md.
+- A PR needs `Closes #<ticket>`, `Ledger: <id>` and `Agent: <name>` lines.
