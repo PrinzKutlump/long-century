@@ -106,6 +106,7 @@ Why first: the 30 fps gate can't be judged without a number from the phone, and 
 
 | Ticket | Work | Agent |
 |---|---|---|
+| #368 | KEY1: every test APK signed with the same key, so updates keep saves | Codex |
 | #364 | FPS1: performance overlay (fps, worst frame, month time) in test builds | Codex |
 | #365 | PHONE1: Phone check issue form | Claude |
 | #349 | MAPPERF1: the map reuses army badges and labels | Codex |
