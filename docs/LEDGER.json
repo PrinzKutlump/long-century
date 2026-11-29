@@ -746,6 +746,20 @@
    "ask": "Owner test routine on the A56, added to the M1 plan (owner's words: 'How you want me to test the game. Yes add to m1 plan')",
    "status": "unverified",
    "note": "from from owner, Claude chat 29 Nov 2026, #369; ticket #370"
+  },
+  {
+   "id": "B79",
+   "ask": "First A56 test of build-110 (owner words: 'Opened in 5 sec. Provinces selected. Map zooms and drags. But doesn't feel natural or smooth ... Autosaving and self save not worked ng ... Railways through caspian.'). Tickets #372-#380, owner request #371",
+   "status": "partial",
+   "nosrc": true,
+   "note": "from owner, Claude chat 29 Nov 2026, #371; tickets #372-#380 (SAVEBUG1, MAPFEEL1, MAPLOOK1, UIDENSITY1, BUILD2, SPEED1, DETAIL1, NAVBUG1, RAILBUG1)"
+  },
+  {
+   "id": "B80",
+   "ask": "Claude builds nothing in M1; Codex builds with Claude's instructions and supervision (owner words: 'Dont take anything. Let codex built with your instructions and supervision')",
+   "status": "partial",
+   "nosrc": true,
+   "note": "from owner, Claude chat 29 Nov 2026, #382; ticket #382; M1 plan agent columns changed"
   }
  ]
 }
