@@ -78,8 +78,9 @@ This keeps the map and the playable game ahead of the art, matching your instruc
 
 ## 7. Owner decisions
 - [ ] Approve the new role for AI Studio (research, data, plans; not the asset factory).
+- [x] Trial approved, no budget (owner, 30 Nov 2026): free route only, see section 11.
 - [ ] Approve a trial of Option B in M2 (needs you to create a Gemini API key with billing and store it as a repository secret, never in chat; I will give the steps).
-- [ ] Budget: none, a small monthly amount (say how much), or decide later.
+- [x] Budget: none (owner, 30 Nov 2026). Option B (script on the paid API) is parked; see section 11.
 - [ ] Ask Google about commercial use of Lyria and Veo output, or leave music on public-domain tunes.
 
 ## 8. Tickets this changes (after approval)
@@ -143,3 +144,14 @@ Maps follow MAP_STANDARD.md. 3D models: none until a ticket says a 3D feature is
 - **Wrong size:** state size and format in the batch card; `assets_check.py` fails the PR otherwise.
 - **Licence doubt:** if a source's licence is unclear, do not use it.
 - **Courier delay:** use the picture Action (Option B) so no zip is carried by hand.
+
+## 11. Gemini and the free route (owner, 30 Nov 2026: "Consider gemini instead of ai studio. I dont have budget, trial approved, check license")
+AI Studio and the Gemini app run the same Google image models; the difference is the tool. Checked 30 Nov 2026 (sources in the PR comment):
+1. **Ownership.** Google's Gemini API terms say Google does not claim ownership of generated content, and that it may generate the same or similar content for others. Commercial use is allowed on paper; Google gives no indemnity and copyright in AI output is unsettled. Keep prompt, model, date and reviewer in `docs/assets.json` (kind `AI`).
+2. **Free tier of the API has no image models** (as of 30 Sep 2026), so a script on the API needs billing. With no budget, Option B is parked.
+3. **Free route that works:** make pictures by hand in the AI Studio image tool or the Gemini app, one batch at a time. Free app output is 1K, and 2K and the Pro model need a paid plan; daily limits apply and change.
+4. **Visible mark.** Reported: the visible mark stays on free and AI Pro app images and is removed in AI Studio. Rule: no picture with a visible mark ships. Check the first batch.
+5. **Data.** Free use lets Google use prompts for training and review. Prompts hold no secrets or personal details.
+6. **Preview models.** Google forbids production use of anything marked Preview. Use only models not marked Preview. Music (Lyria) and video (Veo) are Preview: no AI music or video ships.
+7. **Size.** 1K pictures are upscaled to 1600x900 with an open-source upscaler by Codex (licence to be checked first). Map textures at 3200x1440 are made by code from geodata, not by AI.
+8. **Trial:** 12 event pictures, 12 of 12 must pass review; Claude checks the first 5.
