@@ -167,9 +167,9 @@ jobs:
           npm ci && npm run build
       - run: python3 tools/layout_check.py
       - if: '!cancelled()'
-        run: python3 tools/tap_probe.py --width 640 --height 360
+        run: python3 tools/tap_probe.py --width 360 --height 740
       - if: '!cancelled()'
-        run: python3 tools/tap_probe.py --width 915 --height 412
+        run: python3 tools/tap_probe.py --width 390 --height 844
       - if: '!cancelled()'
         run: python3 tools/shots.py
       - uses: actions/upload-artifact@v7

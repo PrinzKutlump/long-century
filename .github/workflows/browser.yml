@@ -65,7 +65,7 @@ jobs:
               if zoom.startswith("cpu4x"):
                   print(f"- PixiJS {label} {zoom}: median {sample['median']} ms, p95 {sample['p95']} ms")
           PY
-            python3 tools/tap_probe.py --vite --width "$width" --height "$height" | tee -a "$GITHUB_STEP_SUMMARY"
+            python3 tools/tap_probe.py --vite --width "$width" --height "$height" --widths 380 | tee -a "$GITHUB_STEP_SUMMARY"
           done
       - name: Collect screenshots
         if: always()
