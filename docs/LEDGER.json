@@ -725,6 +725,12 @@
    "ask": "Milestones end on progress, not dates (owner's words: 'Phases should not be bounded by dates but progress')",
    "status": "unverified",
    "note": "from from owner, Claude chat 29 Nov 2026, #344; ticket #346"
+  },
+  {
+   "id": "B76",
+   "ask": "Complete project review with recommended fixes (owner's words: 'Do a complete review and recommend fixes')",
+   "status": "unverified",
+   "note": "from from owner, Claude chat 29 Nov 2026, #348; tickets #361, #349-#360"
   }
  ]
 }
