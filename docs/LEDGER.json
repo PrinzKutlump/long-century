@@ -698,13 +698,13 @@
    "id": "B71",
    "ask": "Evaluate the latest Godot, Summer Engine, Unity and Rust/WASM for hot loops as fallback or alternative engines to the current JavaScript, Capacitor and PixiJS stack; written comparison and recommendation",
    "status": "unverified",
-   "note": "from from owner, Claude chat 29 Nov ('yes add it to ledger to evaluate latest godot, summer engine and unity'; Rust/WASM added 'yes add'); ticket #253; starts after AND4 / #81 result (M0 closes 13 Dec)"
+   "note": "from owner, Claude chat 29 Nov ('yes add it to ledger to evaluate latest godot, summer engine and unity'; Rust/WASM added 'yes add'); ticket #253; starts after AND4 / #81 result (M0 closes 13 Dec)"
   },
   {
    "id": "B72",
    "ask": "Asset quality rules: music in stereo with high bitrate and layers; pictures high resolution and 3D-looking with depth",
    "status": "unverified",
-   "note": "from from owner, 29 Nov 2026: \"from now on add a rule for music to be stereo and have high bitrate and layers to make it better. picture must be high resolution and look 3d with depth.\" (ticket #294)"
+   "note": "from owner, 29 Nov 2026: \"from now on add a rule for music to be stereo and have high bitrate and layers to make it better. picture must be high resolution and look 3d with depth.\" (ticket #294)"
   },
   {
    "id": "B73",
@@ -717,20 +717,35 @@
   {
    "id": "B74",
    "ask": "M0 retrospective: what went wrong, what worked, changes for M1 to M4 (owner's audit prompt)",
-   "status": "unverified",
-   "note": "from from owner, Claude chat 29 Nov 2026, #344; ticket #345"
+   "status": "done",
+   "note": "from owner, Claude chat 29 Nov 2026, #344; ticket #345, PR #347: docs/retro/M0_RETRO.md",
+   "nosrc": true,
+   "done": "2026-11-29"
   },
   {
    "id": "B75",
    "ask": "Milestones end on progress, not dates (owner's words: 'Phases should not be bounded by dates but progress')",
    "status": "unverified",
-   "note": "from from owner, Claude chat 29 Nov 2026, #344; ticket #346"
+   "note": "from owner, Claude chat 29 Nov 2026, #344; ticket #346"
   },
   {
    "id": "B76",
    "ask": "Complete project review with recommended fixes (owner's words: 'Do a complete review and recommend fixes')",
+   "status": "partial",
+   "note": "from owner, Claude chat 29 Nov 2026, #348; review in PR #362 (docs/retro/PROJECT_REVIEW_2026-11-29.md); fixes in tickets #349, #350, #353-#360 (#351 folded into #141, #352 into #102)",
+   "nosrc": true
+  },
+  {
+   "id": "B77",
+   "ask": "Merge the retro and review PRs; recheck and refine the M1 plan (owner's words: 'Merge. And recheck m1 plan and refine it')",
    "status": "unverified",
-   "note": "from from owner, Claude chat 29 Nov 2026, #348; tickets #361, #349-#360"
+   "note": "from owner, Claude chat 29 Nov 2026, #363; tickets #364, #365, #366; 29 Nov: playtest tickets #372-#380 added to the steps, 15 tickets moved to M2, #316 folded (owner: \"Yes do it\")"
+  },
+  {
+   "id": "B78",
+   "ask": "Owner test routine on the A56, added to the M1 plan (owner's words: 'How you want me to test the game. Yes add to m1 plan')",
+   "status": "unverified",
+   "note": "from from owner, Claude chat 29 Nov 2026, #369; ticket #370"
   }
  ]
 }
