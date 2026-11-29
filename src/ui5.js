@@ -157,7 +157,7 @@ ACT.goprov=d=>{const p=P(d.p);closeModal();UI.tab="map";closeSheet();render();ce
 /* saves: the autosave, three slots, a file out and a file in */
 const dnm=()=>{const c=me();return{n:c.n,d:dateStr(G.t),t:G.t,tag:c.tag};};
 /* SV1: saves live in IndexedDB. A copy in memory keeps reads synchronous; writes report failure. */
-const SAVES=(()=>{const m={};let db=null;
+const SAVES=(typeof window!=="undefined"&&window.SAVES_V2?.stats().native?window.SAVES_V2:null)||(()=>{const m={};let db=null;
  const open=()=>new Promise(res=>{try{const r=indexedDB.open("vic",1);r.onupgradeneeded=()=>r.result.createObjectStore("s");r.onsuccess=()=>{db=r.result;res(db);};r.onerror=r.onblocked=()=>res(null);}catch(e){res(null);}});
  const tx=(mode,f)=>new Promise((ok,no)=>{if(!db)return no(new Error("no store"));try{const t=db.transaction("s",mode);f(t.objectStore("s"));t.oncomplete=()=>ok();t.onerror=t.onabort=()=>no(t.error||new Error("write failed"));}catch(e){no(e);}});
  const legacy=()=>{try{const o={};for(const k of["vic.auto","vic.autoM","vic.slot","vic.s1","vic.s2","vic.s3","vic.s1m","vic.s2m","vic.s3m"]){const v=localStorage.getItem(k);if(v!=null)o[k]=v;}

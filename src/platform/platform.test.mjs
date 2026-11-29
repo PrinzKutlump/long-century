@@ -181,3 +181,85 @@ test("Sim worker handler runs ping, newGame, advance, pack, and unpack identical
   assert.equal(unpacked.t, 1);
   assert.equal(unpacked.player, "PRU");
 });
+
+test("Android copies browser saves once and keeps native saves across restart", async t => {
+  const files = new Map([
+    ["saves/vic.s1.json", JSON.stringify({ key: "vic.s1", val: "native slot" })]
+  ]);
+  const browser = new Map([["vic.s1", "stale slot"], ["vic.s2", "legacy slot"]]);
+  const oldLocalStorage = Object.getOwnPropertyDescriptor(globalThis, "localStorage");
+  Object.defineProperty(globalThis, "localStorage", {
+    configurable: true, value: { getItem: key => browser.get(key) ?? null }
+  });
+  t.after(() => {
+    if (oldLocalStorage) Object.defineProperty(globalThis, "localStorage", oldLocalStorage);
+    else delete globalThis.localStorage;
+  });
+
+  const oldIndexedDB = Object.getOwnPropertyDescriptor(globalThis, "indexedDB");
+  const indexedSaves = [["vic.s1", "stale IndexedDB slot"], ["vic.auto", "IndexedDB autosave"]];
+  Object.defineProperty(globalThis, "indexedDB", {
+    configurable: true,
+    value: { open() {
+      const request = { result: { transaction() {
+        const transaction = { objectStore: () => ({ openCursor() {
+          const cursorRequest = {};
+          let index = 0;
+          function next() {
+            const entry = indexedSaves[index++];
+            cursorRequest.result = entry ? { key: entry[0], value: entry[1], continue: () => queueMicrotask(next) } : null;
+            cursorRequest.onsuccess();
+            if (!entry) transaction.oncomplete();
+          }
+          queueMicrotask(next);
+          return cursorRequest;
+        } }) };
+        return transaction;
+      } } };
+      queueMicrotask(() => request.onsuccess());
+      return request;
+    } }
+  });
+  t.after(() => {
+    if (oldIndexedDB) Object.defineProperty(globalThis, "indexedDB", oldIndexedDB);
+    else delete globalThis.indexedDB;
+  });
+
+  let failRename = true;
+  const filesystem = {
+    async mkdir() {},
+    async readdir() { return { files: [...files.keys()].map(path => ({ name: path.slice(6) })) }; },
+    async readFile({ path }) { return { data: files.get(path) }; },
+    async writeFile({ path, data }) { files.set(path, data); },
+    async rename({ path, to }) {
+      if (failRename) throw new Error("disk unavailable");
+      files.set(to, files.get(path));
+      files.delete(path);
+    },
+  };
+  const open = () => createStorageAdapter({ filesystem, isNative: () => true });
+
+  await assert.rejects(open().init(), /disk unavailable/);
+  assert.equal(browser.get("vic.s2"), "legacy slot");
+  failRename = false;
+  const adapter = open();
+  await adapter.init();
+  assert.equal(adapter.get("vic.s1"), "native slot");
+  assert.equal(adapter.get("vic.s2"), "legacy slot");
+  assert.equal(adapter.get("vic.auto"), "IndexedDB autosave");
+
+  failRename = true;
+  await assert.rejects(adapter.set("vic.s1", "failed update"), /disk unavailable/);
+  assert.equal(adapter.get("vic.s1"), "native slot");
+  failRename = false;
+  await Promise.all([adapter.set("vic.s1", "first update"), adapter.set("vic.s1", "latest update")]);
+  await adapter.del("vic.s2");
+  browser.clear();
+  indexedSaves.length = 0;
+
+  const restarted = open();
+  await restarted.init();
+  assert.equal(restarted.get("vic.s1"), "latest update");
+  assert.equal(restarted.get("vic.s2"), null);
+  assert.equal(restarted.get("vic.auto"), "IndexedDB autosave");
+});

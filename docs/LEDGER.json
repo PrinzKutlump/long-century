@@ -707,8 +707,10 @@
   {
    "id": "B73",
    "ask": "Automate the four agents and cut token waste: one ops guide, tool-use rules, daily jobs",
-   "status": "unverified",
-   "note": "from "
+   "status": "done",
+   "note": "ticket #323, PR #324: docs/AGENT_OPS.md (agent split, token rules, daily loop); scheduled morning triage and auto-rerun of cancelled coord await owner yes",
+   "nosrc": true,
+   "done": "2026-11-29"
   }
  ]
 }
