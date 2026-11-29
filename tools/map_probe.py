@@ -78,7 +78,7 @@ def boot_ms(browser, cpu, width, height):
     pg = browser.new_page(viewport={"width": width, "height": height})
     if cpu > 1: pg.context.new_cdp_session(pg).send("Emulation.setCPUThrottlingRate", {"rate": cpu})
     t0 = __import__("time").perf_counter(); pg.add_init_script("localStorage.setItem('vic.tz', '1.25')")
- pg.goto(GAME); pg.locator("#start h1").wait_for()
+    pg.goto(GAME); pg.locator("#start h1").wait_for()
     ms = (__import__("time").perf_counter() - t0) * 1000; pg.close(); return round(ms)
 
 def settle(pg):
