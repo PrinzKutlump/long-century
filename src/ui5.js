@@ -253,6 +253,86 @@ function slotLoad(i){let z=null;try{z=SAVES.get("vic.s"+i)||(i===1?SAVES.get("vi
 function slotRow(i){let hasSave=false;try{hasSave=!!(SAVES.get("vic.s"+i)||(i===1&&SAVES.get("vic.slot")));}catch{}let m=saveMeta("vic.s"+i+"m");if(!m){try{if(i===1&&SAVES.get("vic.slot"))m={n:"An older save",d:"saved with an earlier version"};}catch(e){}}
  return`<div class="slot"><div class="lm"><b>Slot ${i}${m?": "+esc(m.n):""}</b><small>${hasSave?(m?esc(m.d):"Saved campaign"):"Empty"}</small></div><button class="btn sm" data-a="slotsave" data-s="${i}">Save</button><button class="btn sm" data-a="slotload" data-s="${i}"${hasSave?"":" disabled"}>Load</button></div>`;}
 const swHTML=(k,l,on)=>`<button class="switch" role="switch" aria-checked="${on}" data-a="opt" data-k="${k}"><span class="tr"></span><span>${l}</span></button>`;
+// Test-only frame telemetry measures delivered frames, including the PixiJS map.
+let performanceOverlay=null,lastMonthMs=null;
+function performanceSample(overlay,now){
+ if(overlay.previous!==null)overlay.frames.push([now,now-overlay.previous]);
+ overlay.previous=now;
+ while(overlay.frames[0]?.[0]<=now-5000)overlay.frames.shift();
+ if(now-overlay.updated>=250){
+  const recent=overlay.frames.filter(([time])=>time>now-1000);
+  overlay.fps=recent.length?1000*recent.length/recent.reduce((total,[,ms])=>total+ms,0):null;
+  overlay.worst=overlay.frames.reduce((worst,[,ms])=>Math.max(worst,ms),0)||null;
+  overlay.node.textContent=performanceNumbers(overlay);
+  overlay.updated=now;
+ }
+ overlay.request=requestAnimationFrame(next=>performanceSample(overlay,next));
+}
+function performanceNumbers(overlay){
+ const reading=(value,unit)=>value==null?"—":value.toFixed(1)+unit;
+ return "FPS "+reading(overlay?.fps,"")+" · Worst frame "+reading(overlay?.worst," ms")
+  +" · Last month "+reading(lastMonthMs," ms");
+}
+function performanceVisibility(){
+ const overlay=performanceOverlay;
+ if(!overlay)return;
+ cancelAnimationFrame(overlay.request);
+ overlay.previous=null;
+ overlay.frames.length=0;
+ overlay.fps=overlay.worst=null;
+ overlay.updated=-Infinity;
+ if(!document.hidden)overlay.request=requestAnimationFrame(now=>performanceSample(overlay,now));
+}
+function togglePerformance(){
+ if(!LC_TEST_BUILD)return;
+ if(performanceOverlay){
+  cancelAnimationFrame(performanceOverlay.request);
+  performanceOverlay.node.remove();
+  performanceOverlay=null;
+  document.removeEventListener("visibilitychange",performanceVisibility);
+ }else{
+  const node=document.createElement("output");
+  node.id="performance-overlay";
+  node.setAttribute("aria-label","Performance");
+  node.setAttribute("aria-live","off");
+  node.style.cssText="position:fixed;right:6px;bottom:6px;z-index:100;pointer-events:none;"
+   +"background:#161a20f2;color:#fff;padding:4px 7px;border-radius:4px;font:12px system-ui";
+  node.textContent=performanceNumbers(null);
+  document.body.append(node);
+  performanceOverlay={node,frames:[]};
+  document.addEventListener("visibilitychange",performanceVisibility);
+  performanceVisibility();
+ }
+ openSettings();
+}
+async function copyPerformanceReport(){
+ if(!LC_TEST_BUILD)return;
+ const errors=window.LC_ERRORS?.count;
+ const report=[
+  "The Long Century · Build "+(typeof LC_BUILD_NUMBER!=="undefined"&&LC_BUILD_NUMBER||"local"),
+  navigator.userAgent,
+  "Screen "+screen.width+" × "+screen.height+" · Viewport "+innerWidth+" × "+innerHeight,
+  performanceNumbers(performanceOverlay),
+  ...(Number.isFinite(errors)?["Errors "+errors]:[])
+ ].join("\n");
+ try{
+  await navigator.clipboard.writeText(report);
+  toast("Performance report copied.");
+ }catch{
+  $(".performance-report").hidden=false;
+  const field=$("#performance-report");
+  field.value=report;
+  field.focus();
+  field.select();
+  toast("Select and copy the performance report.");
+ }
+}
+function performanceSettings(){
+ return `<h3>Performance</h3><div class="setrow">
+  <button class="btn sm" data-a="performance" aria-pressed="${!!performanceOverlay}">Show performance</button>
+  <button class="btn sm" data-a="copyperformance">Copy report</button></div>
+  <label class="performance-report" hidden>Performance report <textarea id="performance-report" readonly></textarea></label>`;
+}
 function openSettings(){const dark=(document.documentElement.dataset.theme||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"))==="dark",tz=UI.tz||1;
  openModal(`<div class="msheet" tabindex="-1"><div class="sh-h"><h2>Settings</h2><button class="x" data-a="close" aria-label="Close">×</button></div>
  <h3>Saved games</h3>${autosaveStatus()}<p class="small muted">The game saves itself every month. Use a slot to keep a game you can come back to.</p>${[1,2,3].map(slotRow).join("")}<div class="setrow"><button class="btn sm pri" data-a="savefile">Save to file</button><button class="btn sm" data-a="copysave">Copy save</button><button class="btn sm" data-a="import">Load pasted save</button></div><textarea id="svtxt" class="svtxt" rows="3" spellcheck="false" aria-label="Save text" placeholder="Press Copy save and the text appears here. To load a save, paste its text here and press Load pasted save."></textarea><div class="setrow"><button class="btn sm" data-a="importfile">Import a file</button></div><p class="small muted">Some sites block downloads, so copying the text is the sure way. Keep it in a note on your phone.</p><input type="file" id="impf" accept=".txt,text/plain" hidden>
@@ -260,10 +340,11 @@ function openSettings(){const dark=(document.documentElement.dataset.theme||(mat
  <h3>Look</h3>${swHTML("moments","Signature moments (first railway, war, new nations, great works)",!!OPT("moments",1))}${swHTML("opening","Opening guide for new games",OPT("opening",1)!==0)}${swHTML("eraMap","Map ages with the era (engraving, lithograph, poster, modern)",!!OPT("eraMap",1))}${swHTML("haptic","Vibration (End day, war, buildings finished)",!!OPT("haptic",1))}${swHTML("anim","Animations (rolling numbers, grow-in, slides)",!!OPT("anim",1))}${window.LC_PIXIMAP?swHTML("pixiAtlas","New map (switch off for the classic map)",!!OPT("pixiAtlas",1)):""}
 <div class="setrow"><div class="seg">${[["Light",0],["Dark",1]].map(([l,v])=>`<button class="btn sm ${dark===!!v?"on":""}" data-a="theme" data-v="${v?"dark":"light"}">${l}</button>`).join("")}</div></div><div class="setrow"><span class="small" style="align-self:center">Text size</span><div class="seg">${[["Small",.9],["Medium",1],["Large",1.12],["Largest",1.25]].map(([l,v])=>`<button class="btn sm ${tz===v?"on":""}" data-a="tz" data-v="${v}">${l}</button>`).join("")}</div></div>
  <h3>The game</h3><div class="setrow"><button class="btn sm" data-a="chronicle">The chronicle so far</button><button class="btn sm" data-a="cabinetreport">Cabinet reports</button><button class="btn sm" data-a="newgame">New game</button></div>
-${LC_TEST_BUILD ? `
+${LC_TEST_BUILD ? `${performanceSettings()}
  <h3>Cheats</h3><div class="setrow"><button class="btn sm" data-a="cheat">Add £100 million to the treasury</button></div><p class="small muted">${G.cheat?"Used "+G.cheat+" time"+(G.cheat>1?"s":"")+": £"+G.cheat*100+" million added.":"Each press adds £100 million."}</p>` : ""}
 </div>`);}
 Object.assign(ACT,{
+ performance:togglePerformance,copyperformance:copyPerformanceReport,
  slotsave:d=>slotSave(+d.s),savefile:()=>{packAsync().then(z=>{saveFile("long-century-"+dateStr(G.t).replace(/\W+/g,"-")+".txt",z);toast("Saved to a file.");});},slotload:d=>slotLoad(+d.s),save:()=>slotSave(1),load:()=>slotLoad(1),
 
  copysave:()=>{const z=pack(),ta=$("#svtxt"),n=Math.round(z.length/1024)+" KB";if(ta){ta.value=z;ta.scrollTop=0;}const fb=()=>{try{if(ta){ta.focus();ta.select();ta.setSelectionRange(0,z.length);}const ok=document.execCommand&&document.execCommand("copy");toast(ok?"Copied the save ("+n+").":"The save is selected: press and hold, then Copy.");}catch(e){toast("The save is in the box: select it all and copy.");}};try{if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(z).then(()=>toast("Copied the save ("+n+")."),fb);else fb();}catch(e){fb();}},
@@ -319,7 +400,9 @@ ACT.cfgo=d=>{closeModal();ACT.tab({t:d.t});};
 function endMonth(expectedMonth=G.t){if(G.card){setPlay(0);UI.cardHide=0;drawCard();toast("A decree awaits your seal.");return;}
  if(expectedMonth!==G.t||!G.player||!me()?.alive)return;
  dispSweep();const sn=snap(),before=G.msgs.length?G.msgs[0]:null,was=UI.play,until=UI.advanceTo,defaultAt=me().dflt?.t;
+ const started=LC_TEST_BUILD?performance.now():null;
  const {challengeEnded,reportDone}=advanceCampaign(expectedMonth);
+ if(started!==null)lastMonthMs=performance.now()-started;
  {const f0=[];for(const m of G.msgs){if(m===before||m.t<G.t-1)break;f0.push(m);}dispMonth(f0,true);}UI._br=null;
  if(G.card){setPlay(0);UI.cardHide=0;UI.cardSel=null;if(UI.tab!=="news"){UI.tab="news";UI.dipT=null;closeSheet();}}
  mhPush();autosaveSoon();render();if(UI.tab==="map"&&UI.sel&&$("#sheet").classList.contains("open")){const p=P(UI.sel);if(p)openSheet(provHTML(p)+thProvLink(UI.sel));}if(UI.tab==="map"&&UI.thsheet&&$("#sheet").classList.contains("open"))openSheet(thSheetHTML(UI.thsheet));if(UI.tab==="map"&&UI.nsheet&&$("#sheet").classList.contains("open"))openSheet(navSheetHTML(UI.nsheet));

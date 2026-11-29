@@ -39,7 +39,8 @@ function buildPakoSnippet() {
 }
 
 function buildEngineBundle() {
-  const parts = [`const LC_BUILD_NUMBER = "";`, buildPakoSnippet()];
+  const buildNumber = process.env.LC_BUILD_NUMBER || process.env.GITHUB_RUN_NUMBER || "";
+  const parts = [`const LC_BUILD_NUMBER = ${JSON.stringify(buildNumber)};`, buildPakoSnippet()];
   for (const file of engineFiles) {
     parts.push(`\n/* === src/${file} === */\n` + readSrc(file));
   }
