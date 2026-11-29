@@ -17,3 +17,17 @@ Check the PR's Actions panel for “approval required” with no runner started.
 Confirm the settings on claims board #1 with the fork PR link and renewal date.
 
 Geodata generation runs read-only. Its main-branch release job publishes the original ZIP, SOURCES.md and SHA256SUMS. For a tracked manifest update, copy the release's SOURCES.md to data/raw/geo/SOURCES.md on a topic branch and open a PR.
+
+## Status, 29 Nov 2026 (checked by Claude through the API)
+
+| Item | State |
+|---|---|
+| Every workflow sets `permissions:`; no `pull_request_target` | Done |
+| `CODEOWNERS`, `dependabot.yml` (Actions, weekly) | Done |
+| Branch protection on `main`: PR required, checks `quick`, `full`, `coord`, no force push, applies to admins | Done |
+| Secret scanning and push protection | Done |
+| Allow auto-merge; delete head branches after merge (#273) | Done |
+| Workflow permissions default read-only | Owner to confirm (the API refuses Claude) |
+| Fork PR approval for all outside collaborators | Owner to do |
+| Wikis off | Owner to do (wiki is still on) |
+| Interaction limit, six months | Owner to do, after the fork test |
