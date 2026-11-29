@@ -223,7 +223,7 @@ Tickets per milestone and agent:
 Target **about 400 provinces** (range 350 to 450), up from 184. Not the full historical count (over 1,000), which would make provinces too small to tap and the phone too slow. Rules for the province plan (HP1 #147):
 - A province is a historical region or a group of first-level units (for example Brittany or the Rhine Province), never a modern border.
 - Denser where the history happens and where the hero nations play: Europe, the Ottoman lands, India, China and Japan, the eastern United States. Sparse in Siberia, the Sahara, the Amazon and the Canadian north.
-- Every province at least about 44 px across at the zoom where it is chosen on a 390 px screen, or reachable by search.
+- Every province at least about 44 px across at the zoom where it is chosen on a 915x412 screen, or reachable by search.
 - The scale test (HP2 #148) runs a 450-province world first; if it fails the A56 budgets, the count settles lower before the data work starts.
 
 Rough split of the 400: Europe 150, Ottoman lands and the Middle East 45, South Asia 50, East and South-East Asia 55, the Americas 60, Africa 25, Russia in Asia and Central Asia 15.

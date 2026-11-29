@@ -204,7 +204,10 @@ const CREDIT_MONTHS=60;
 function creditLimit(c){return Math.max(500,(c.stat.inc||0)*CREDIT_MONTHS);}
 function interestRate(c){const inc=Math.max(1,c.stat.inc||0),d=(c.debt||0)/(inc*12),rk=G.rank?G.rank.indexOf(c.tag):-1,base=rk>=0&&rk<8?.03:rk>=0&&rk<20?.045:.06;return base+.012*d+.004*d*d;}
 /* default clears the debt, costs prestige, shuts the credit market for ten years and gives the Great Powers that held the paper a reason for war */
-function defaultDebt(c,voluntary){const old=c.debt||0;c.insol=0;if(old<=0){c.tr=Math.max(0,c.tr);c.pres=Math.max(0,c.pres-.5);return;}
+/* FX3 (#100): no debt left to wipe, so the empty treasury is not a free reset: unpaid soldiers desert (a fifth of every unit), prestige falls, credit stays shut two years. Same rule for every nation. */
+function bankrupt(c){c.tr=Math.max(0,c.tr);c.pres=Math.max(0,c.pres-4);c.noBorrow=Math.max(c.noBorrow||0,G.t+24);let n=0;for(const a of G.armies)if(a.o===c.tag)for(const u of a.u){u.str*=.8;n++;}
+ c.bankN=(c.bankN||0)+1;if(n){const txt=c.n+" cannot pay its soldiers: they desert.";msg("diplomacy",txt);G.log.unshift({t:G.t,txt});}}
+function defaultDebt(c,voluntary){const old=c.debt||0;c.insol=0;if(old<=0){bankrupt(c);return;}
  c.debt=0;c.tr=Math.max(0,c.tr);c.noBorrow=G.t+120;c.pres=Math.max(0,c.pres-(voluntary?10:15));const cr=(G.gp||[]).filter(t=>t!==c.tag&&G.c[t]&&G.c[t].alive);c.dflt={t:G.t,cr,amt:old};
  for(const t of cr){c.rel[t]=(c.rel[t]||0)-30;G.c[t].rel[c.tag]=(G.c[t].rel[c.tag]||0)-30;}G.bankr=(G.bankr||0)+1;(G.defaults=G.defaults||[]).push({t:G.t,tag:c.tag,amt:old});if(G.defaults.length>60)G.defaults.shift();
  const txt=c.n+" defaults on its debts"+(cr.length?"; "+cr.map(t=>G.c[t].n).slice(0,3).join(", ")+" are furious":"")+".";msg("diplomacy",txt);G.log.unshift({t:G.t,txt});}
