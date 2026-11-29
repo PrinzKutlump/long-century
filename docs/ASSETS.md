@@ -40,8 +40,18 @@ Raster art is made for 1440p screens and tablets: backgrounds and map textures 3
 
 The build workspace cannot reach these sites (network is limited to package registries and GitHub), so the owner or a networked agent downloads, resizes and commits the files; the checker below decides whether they may stay.
 
+## Quality rules for music and pictures (owner, 29 Nov 2026, B72)
+
+Owner words: "from now on add a rule for music to be stereo and have high bitrate and layers to make it better. picture must be high resolution and look 3d with depth." The numbers below are proposed by Claude; the owner may change them.
+
+**Music.** Stereo only (no mono). Shipped as Opus or OGG at 48 kHz and at least 160 kbps (target 192 kbps VBR); masters kept at 48 kHz 24-bit WAV or FLAC outside git (release asset). Every launch track is layered: separate stems of equal length and tempo, at least three (base, melody, tension or war), looped without a gap and mixed live in WebAudio by mood and era (see docs/MUSIC_PLAN.md section 5). The game still plays with sound off.
+
+**Pictures.** High resolution: at least the sizes in "Resolution" above, and full-screen art and map frames at 2560 x 1440 or more; WebP quality 90 or higher (lossless for tokens and icons). A 3D look with depth: lit and shaded like a rendered scene, with a clear foreground, middle ground and background and atmospheric perspective. Where the screen needs it, deliver the scene as separate transparent layers so the game can add parallax. Flat or low-resolution art is not accepted.
+
+**Existing items.** The three Era 1 samples (854 x 480 and 512 x 512, flat engraving look) stay as style samples, approved by the owner 29 Nov; the final Era 1 art is made to these rules. The six launch tracks in the list below are score editions only; the recordings are made to these rules.
+
 ## Size budget
-`dist/long-century.html` is capped at 1.8 MB by `test_art_budget.js`. Images: WebP, at most 60 KB each, at most 400 KB in total. Audio: prefer synthesis; any recorded file at most 80 KB (mono Opus or OGG). Larger items load on demand, never inline.
+`dist/long-century.html` is capped at 1.8 MB by `test_art_budget.js`. Pictures and music are never inline: they ship as separate files in the app (Capacitor assets) and load on demand. The old limits (images 60 KB each and 400 KB in total, audio 80 KB mono) are replaced by the quality rules above. Open for the owner: the APK size and the phone load time with this art and audio; Claude proposes a total media budget once the first real set exists (M2) and will update tools/assets_check.py then.
 
 ## How an asset gets in
 1. Put the file under `assets/` (for example `assets/img/great-works/pantheon.webp`).

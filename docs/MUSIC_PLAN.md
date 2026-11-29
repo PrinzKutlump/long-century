@@ -84,3 +84,6 @@ In the Settings drawer/panel (saved in `localStorage` with user preferences):
 - [x] Choose the 6 launch tracks (`menu`, `peace` × 2 eras, `war`, `crisis`, `victory`) from verified IMSLP Public Domain score editions (3 from existing `F` rows `#4`, `#7`, `#27`, plus 3 non-march `S` rows `#3`, `#19`, `#30` fetched and verified from IMSLP on 2026-11-28)
 - [x] Record each chosen score edition and Public Domain licence line in `docs/ASSETS.md`
 - [ ] Owner approval of this plan
+
+## 9. Quality rule (owner, 29 Nov 2026, B72)
+All music is stereo, high bitrate (Opus or OGG, 48 kHz, at least 160 kbps) and layered: each track has at least three stems (base, melody, tension or war) mixed live by the rules in section 5. Full rule and masters policy: docs/ASSETS.md "Quality rules for music and pictures". Section 6 sizes and any mono or 80 KB limit are replaced by it.

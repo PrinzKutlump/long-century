@@ -135,3 +135,6 @@ Eight scenes per hero nation (`8 × 5 = 40`: **Britain `GBR`**, **Ottoman Empire
 - [x] Map art at three zoom levels (`Z1`, `Z2`, `Z3`), checked line-by-line against `src/ui/pixiMap.js` (`#81`)
 - [x] List of 40 event pictures for the five hero nations (`8 × 5`), each with an AI prompt or PD museum source
 - [ ] Owner approval of this guide
+
+## 8. Quality rule (owner, 29 Nov 2026, B72)
+Pictures are high resolution (full-screen art 2560 x 1440 or more, WebP quality 90 or higher) and look 3D with depth: lit and shaded, clear foreground, middle ground and background, delivered as separate transparent layers where parallax helps. The Era 1 samples in section 3 stay as approved style samples; final art follows this rule. The "under 60 KB" limit in section 3 no longer applies. Full rule: docs/ASSETS.md "Quality rules for music and pictures".
