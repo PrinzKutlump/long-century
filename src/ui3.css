@@ -596,3 +596,10 @@ html.anim-on #page.pgin{animation:lcpgin .22s ease-out}
 html.anim-on #modal:not([hidden]){animation:lcfade .18s ease-out}
 html.anim-on #modal:not([hidden]) .msheet{animation:lcrise .22s ease-out}
 @media (prefers-reduced-motion:reduce){html.anim-on #units .grow,html.anim-on #bmcr .grow,html.anim-on #page.pgin,html.anim-on #modal:not([hidden]),html.anim-on #modal:not([hidden]) .msheet{animation:none}}
+
+/* LAND4b: value cells may wrap in short landscape screens instead of clipping (640x360 at 125% text). */
+@media (orientation:landscape) and (max-height:540px){
+  .rv{max-width:58%;white-space:normal;overflow-wrap:anywhere}
+  .rv small{white-space:normal}
+  .mini b{font-size:.98rem}
+}
