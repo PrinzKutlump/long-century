@@ -533,7 +533,23 @@ html body{margin:0;height:100%;background-color:var(--bg);color:var(--ink);font:
 .bnav .l{font-size:.66rem;line-height:1.1}
 #app:not(.atlas) #stats{display:none}
 #app.hx:not(.atlas) #stats{display:flex}
-#page{padding-bottom:1.2rem}
+#page{
+  left:calc(76px + env(safe-area-inset-left,0px));
+  right:env(safe-area-inset-right,0px);
+  width:auto;
+  padding-bottom:1.2rem;
+}
+#modal{
+  align-items:center;
+  padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px)
+    env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px);
+}
+#modal .msheet{
+  width:min(94%,560px);
+  max-height:92%;
+  margin:0;
+  overflow:auto;
+}
 #map{bottom:0}
 #mapfoot{bottom:calc(8px + env(safe-area-inset-bottom,0px))}
 #zoom{bottom:auto}
@@ -596,3 +612,10 @@ html.anim-on #page.pgin{animation:lcpgin .22s ease-out}
 html.anim-on #modal:not([hidden]){animation:lcfade .18s ease-out}
 html.anim-on #modal:not([hidden]) .msheet{animation:lcrise .22s ease-out}
 @media (prefers-reduced-motion:reduce){html.anim-on #units .grow,html.anim-on #bmcr .grow,html.anim-on #page.pgin,html.anim-on #modal:not([hidden]),html.anim-on #modal:not([hidden]) .msheet{animation:none}}
+
+/* LAND4b: value cells may wrap in short landscape screens instead of clipping (640x360 at 125% text). */
+@media (orientation:landscape) and (max-height:540px){
+  .rv{max-width:58%;white-space:normal;overflow-wrap:anywhere}
+  .rv small{white-space:normal}
+  .mini b{font-size:.98rem}
+}

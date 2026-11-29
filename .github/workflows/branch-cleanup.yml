@@ -1,5 +1,8 @@
 name: branch cleanup
-# Manual only. Deletes branches whose pull requests are all merged and that have no open PR.
+# Manual only. Deletes branches that have no open PR and are one of:
+#   1. every PR from the branch is merged,
+#   2. the branch has no commits beyond the default branch (already contained),
+#   3. named in the "extra" box (squash-merged or superseded branches you checked yourself).
 # Run with dry_run=true first to see the list. Never touches the default branch.
 on:
   workflow_dispatch:
@@ -8,6 +11,14 @@ on:
         description: "true = only list, false = delete"
         required: true
         default: "true"
+      contained:
+        description: "true = also delete branches with no commits beyond main"
+        required: true
+        default: "true"
+      extra:
+        description: "optional: branch names to delete too, separated by spaces"
+        required: false
+        default: ""
 permissions:
   contents: write
   pull-requests: read
@@ -16,17 +27,19 @@ jobs:
     name: clean
     runs-on: ubuntu-latest
     steps:
-      - name: list and delete merged branches
+      - name: list and delete branches
         env:
           GH_TOKEN: ${{ github.token }}
           REPO: ${{ github.repository }}
           DRY: ${{ github.event.inputs.dry_run }}
+          CONTAINED: ${{ github.event.inputs.contained }}
+          EXTRA: ${{ github.event.inputs.extra }}
         run: |
           set -e
+          default=$(gh api "repos/$REPO" --jq .default_branch)
           gh api "repos/$REPO/pulls?state=all&per_page=100" --paginate --jq '.[]|select(.head.repo.full_name==env.REPO)|[.head.ref,.state,(.merged_at//"-")]|@tsv' > prs.tsv
           gh api "repos/$REPO/branches?per_page=100" --paginate --jq '.[].name' > branches.txt
-          default=$(gh api "repos/$REPO" --jq .default_branch)
-          python3 - "$default" <<'PY' > delete.txt
+          python3 - "$default" <<'PY' > merged.txt
           import sys, collections
           default = sys.argv[1]
           st = collections.defaultdict(list)
@@ -39,10 +52,30 @@ jobs:
               if any(s == "open" for s, _ in prs): continue
               if all(m != "-" for _, m in prs): print(b)
           PY
-          echo "Branches whose PRs are all merged: $(wc -l < delete.txt)"
-          cat delete.txt
+          : > contained.txt
+          if [ "$CONTAINED" = "true" ]; then
+            while read -r b; do
+              [ "$b" = "$default" ] && continue
+              grep -q -x -F "$b" merged.txt && continue
+              ahead=$(gh api "repos/$REPO/compare/$default...$(printf '%s' "$b" | sed 's#/#%2F#g')" --jq .ahead_by 2>/dev/null || echo x)
+              [ "$ahead" = "0" ] && echo "$b" >> contained.txt
+            done < branches.txt
+          fi
+          : > extra.txt
+          for b in $EXTRA; do
+            [ "$b" = "$default" ] && continue
+            grep -q -x -F "$b" branches.txt && echo "$b" >> extra.txt || echo "not a branch, skipped: $b"
+          done
+          # never delete a branch with an open PR
+          gh api "repos/$REPO/pulls?state=open&per_page=100" --paginate --jq '.[].head.ref' > open.txt
+          cat merged.txt contained.txt extra.txt | sort -u | grep -v -x -F -f open.txt > delete.txt || true
+          echo "== all PRs merged: $(wc -l < merged.txt)"; cat merged.txt
+          echo "== no commits beyond $default: $(wc -l < contained.txt)"; cat contained.txt
+          echo "== typed list: $(wc -l < extra.txt)"; cat extra.txt
+          echo "== will delete (open-PR branches removed): $(wc -l < delete.txt)"; cat delete.txt
           if [ "$DRY" = "false" ]; then
             while read -r b; do
+              [ -z "$b" ] && continue
               gh api -X DELETE "repos/$REPO/git/refs/heads/$b" && echo "deleted $b"
             done < delete.txt
           else
