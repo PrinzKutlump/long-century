@@ -86,3 +86,60 @@ This keeps the map and the playable game ahead of the art, matching your instruc
 - Add: ASSETACT1 (the picture-generation Action, Codex, M2), ASSETCARD1 (style card and batch cards, Claude, M2), MUSICLIC1 (licence answer, owner).
 - Re-label from `for:aistudio` to `for:codex` or `for:claude`: #130 (AIS6), #192 (WOW6) after the trial, #131 (AIS7), #132 (AIS8) stay parked.
 - Keep with AI Studio: #126, #150, #195 (data), #127 (design), #165 (test kit text).
+
+## 9. Free sources (public domain or CC0 only)
+Everything needs a row in `docs/assets.json` (source URL, author, licence, retrieved date) and a pass of `tools/assets_check.py`. Never use CC BY, non-commercial, no-derivatives or "free for personal use".
+
+| Kind | Sources | Check before use |
+|---|---|---|
+| Pictures | The Met Open Access, Library of Congress "free to use" sets, Smithsonian Open Access, Rijksmuseum, NYPL digital collections, Wikimedia Commons | Open Access or CC0 mark on that item; each Wikimedia file page names its own licence |
+| Portraits | Wikimedia Commons and the museums above, for people who died long ago | Photo rights of the photographer, not only the sitter; no living people |
+| Maps | Natural Earth (public domain, our base), Library of Congress maps, Wikimedia old maps | David Rumsey is mostly non-commercial, so it is out; OpenHistoricalMap has mixed licences, so keep only features with a CC0 tag |
+| Music | Public-domain compositions (composer died over 70 years ago) played by our synth; IMSLP for scores; Musopen and Internet Archive for recordings | A recording has its own rights even if the tune is free; use only CC0 or PD recordings. "Free with credit" libraries are out |
+| Sound effects | Freesound filtered to CC0, Kenney audio packs | Skip items that ask for credit anyway |
+| 3D models, textures | Kenney, Quaternius, Poly Haven, ambientCG (all CC0) | Not needed now; the map is 2D. Park |
+| Fonts | Google Fonts under OFL (IM Fell, Playfair, Cormorant, Libre Caslon) | Ship the OFL.txt |
+
+## 10. Who makes what, and how to get the best result
+Quality targets are the owner's: pictures high resolution with depth and a 3D look, music stereo, high bitrate and layered (B72), the style mix B near and A far (MAP_STANDARD.md), 1440p sizes, landscape only.
+
+### 10.1 Claude or Codex (code-made, licence-free)
+Best for: borders, seals, rules, icons, tokens, flags, paper texture, sound effects, music played from notes, the map.
+1. **Draw in SVG with depth.** Use layered shapes: base fill, inner shadow, rim light from the top left, soft drop shadow. One light direction everywhere. Keep strokes 1.5 to 2 px at 1x and scale.
+2. **Palette.** Use the ART_STYLE_GUIDE colours only (ink, parchment, brass, oxblood, sea blue). No pure black or pure white.
+3. **Icons.** 3x the on-screen size, or SVG; transparent background; check at 44 px and at 24 px.
+4. **Music from notes.** Write each track as notes for 3 to 5 layers (melody, harmony, bass, pad, light percussion) so the game can fade layers in with the mood. Render in stereo (pan each layer), 48 kHz, 24-bit master, ship OGG or Opus at 192 kbps VBR. Keep masters outside git.
+5. **Map.** Real geodata, shaded relief under flat political colours, curved wide-spaced nation names, thin dark coast outline, light borders (MAP_STANDARD.md). Textures 3200x1440.
+6. **Review.** Look at it on the A56 at 915x412 before calling it done.
+
+### 10.2 An image generator (Gemini, ChatGPT images, or a style-trained tool)
+Best for: event pictures (1600x900), loading art, portraits (768x1024), map textures (3200x1440 at least 2560x1440).
+1. **Style card first.** One page: palette, line weight, light direction, paper grain, what never to draw (logos, copyright characters, living people, modern objects, text inside the picture). Paste it at the start of every prompt.
+2. **Prompt template.** Subject and date, place, composition (foreground, middle, background for depth), light (low side light, atmospheric haze), medium (engraved ink with soft watercolour wash), mood, aspect ratio, "no text, no letters, no watermark".
+3. **Depth.** Ask for foreground framing, a clear middle subject and a hazy background; request soft shadows and a gentle vignette. This gives the 3D look without 3D.
+4. **Test five, then batch.** Make five pictures, Claude checks them against the card, then make the rest. Fix the prompt, not each picture.
+5. **Same seed or reference image** for a series, so the style does not drift.
+6. **Export.** WebP quality 90 or higher at the sizes above; transparent PNG or WebP for tokens; keep the original PNG outside git.
+7. **Record.** Tool, model, exact prompt, date, reviewer in `docs/assets.json`; AI kind per ASSETS.md.
+8. **Reject on sight:** garbled text, extra fingers or limbs, modern clothes or buildings, real people's faces, anything that looks like a known character or logo.
+
+### 10.3 Portraits
+1. Hero nations only in 1.0 (#192). Historical figures long dead: base on public-domain portraits (Wikimedia) for likeness, then repaint in our style; or generate a "typical statesman of the era" without a real face.
+2. Same pose, crop and light for every portrait: bust, three-quarter view, soft top-left light, plain parchment background.
+3. 768x1024, WebP q90, a cut-out version with transparent background.
+
+### 10.4 Music, step by step
+1. Pick a public-domain tune and check the composer's death year.
+2. Arrange in 3 to 5 layers as in 10.1.
+3. Render stereo, 48 kHz; check loops are seamless (end matches start) and levels sit around -14 LUFS.
+4. Ship Opus or OGG at 192 kbps; log it in `docs/assets.json`.
+5. Test on the A56 speaker and on headphones; the phone check form (#365) records the result.
+
+### 10.5 Maps and models
+Maps follow MAP_STANDARD.md. 3D models: none until a ticket says a 3D feature is wanted; then Kenney, Quaternius or Poly Haven CC0 first.
+
+### 10.6 What goes wrong most and how to avoid it
+- **Style drift:** lock the style card and use references.
+- **Wrong size:** state size and format in the batch card; `assets_check.py` fails the PR otherwise.
+- **Licence doubt:** if a source's licence is unclear, do not use it.
+- **Courier delay:** use the picture Action (Option B) so no zip is carried by hand.
