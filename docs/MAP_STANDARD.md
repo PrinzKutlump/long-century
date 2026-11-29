@@ -47,6 +47,16 @@ Ticket MAPSTD1 #389, ledger B81, owner request #388. The owner said (29 Nov 2026
 - **PixiJS on mid-range Android:** keep draw calls low, reuse sprites and text objects, cache static layers as textures, use a lower resolution on weak phones (PixiJS performance tips; M0 retro research). These are MAPPERF1 and MAPPERF2.
 - **Still to check in detail before MAP1 is reviewed:** how Victoria 3 and Humankind label nations on curves, and one phone strategy game's map at middle zoom.
 
+## 3b. Owner's reference pictures (29 Nov 2026)
+The owner sent 18 pictures: Victoria 2 screens (panels, regional maps of Europe, Asia, Americas, Oceania, Africa and Arabia, the 1836 world map) and two antique maps (a double-hemisphere world map and the 1539 Carta Marina). They are references only. They are not copied into the repository (Victoria 2 art belongs to Paradox; the antique maps need their licence checked first), and nothing is traced from them. What they show, turned into checks for MAPLOOK1 and MAP1:
+- **Nation names** are large, widely spaced capitals that follow the shape of the land (curved), with small names for provinces and small states. Standard line 5.
+- **Terrain** is soft shaded relief under flat political colours; sea is a darker blue with a faint grid and depth near coasts. Lines 2 and 3.
+- **Coast** is a thin dark outline, with every island and lake drawn; **borders** are thin and light, with country borders a little heavier. Line 1.
+- **Paper feel:** fold creases and a parchment minimap. This is the A direction and fits the UI.
+- **Map modes** (political, terrain and others) switch from a small icon bar by the minimap; sea and ocean names show on the water. This matches the Lens idea in BUILD2.
+- **Antique maps** give the far-zoom look of A: ink lines, hatched mountains, sea-lanes and cartouches. Used for the style samples only.
+- **One thing not to copy:** Victoria 2 shows the 1836 world on a flat 2D map with about 2,000 provinces. We aim at about 400, so labels and detail must stay light for a phone.
+
 ## 4. Three style samples (owner picks one before the full change)
 All three use the same real shapes and terrain data; only the look differs. AI Studio makes one far-zoom and one close-zoom picture of each, with the prompt logged in docs/ASSETS.md. The owner picks in #374.
 
@@ -66,6 +76,6 @@ Recommendation: **B at middle and close zoom, with A's paper edge and sea at far
 5. Build menu (BUILD2), details (DETAIL1), anything else.
 
 ## 6. Owner decisions
-- [ ] Approve the standard (or change any number).
+- [x] Standard approved, all 16 checks and numbers (owner, 29 Nov 2026: "Approve 1").
 - [x] Style direction: my mix, B near and A far (owner, 29 Nov 2026: "your recommend"). AI Studio makes the samples in #374.
 - [x] Province count: go towards about 400 now (owner, 29 Nov 2026). The map must meet lines 9 to 12 at that count.
