@@ -8,6 +8,20 @@ export function createAudioEngine() {
   let muted = false;
   let ambientOn = false;
   let ambientNodes = null;
+  let appActive = true;
+  const isPaused = () => !appActive || document.hidden;
+
+  function syncPlayback() {
+    if (!ctx || ctx.state === "closed") return;
+    const transition = isPaused() ? ctx.suspend() : muted ? null : ctx.resume();
+    transition?.catch(() => {});
+  }
+
+  document.addEventListener("visibilitychange", syncPlayback);
+  window.addEventListener("lc:app-state", event => {
+    appActive = event.detail.isActive;
+    syncPlayback();
+  });
 
   try {
     muted = localStorage.getItem("vic.muted") === "1";
@@ -17,7 +31,7 @@ export function createAudioEngine() {
   }
 
   function ensureCtx() {
-    if (muted || typeof window === "undefined") return null;
+    if (muted || typeof window === "undefined" || isPaused()) return null;
     const AudioCtx = window.AudioContext || window.webkitAudioContext;
     if (!AudioCtx) return null;
     if (!ctx) {
