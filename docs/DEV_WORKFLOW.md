@@ -52,7 +52,7 @@ Extra for changes that touch money, saves, random outcomes or several systems:
 - Save tickets: an old save (from the latest release) loads, plays a year and saves again.
 - Balance tickets: 3 seeds compared with `main` by decade.
 
-UI tickets: one screenshot at 390 px width, checked for fit, 44 px targets and no horizontal scroll.
+UI tickets: one screenshot at 915x412 (and one at 640x360 for layout changes), checked for fit, 44 px targets and no overflow; rules in docs/LANDSCAPE.md.
 
 Verdict wording: APPROVE, or CHANGES followed by numbered items. Claude does not push fixes; Codex does.
 
