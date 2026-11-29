@@ -3,7 +3,7 @@
 Generated from docs/LEDGER.json by tools/ledger.py. Do not edit by hand.
 Rules: docs/DEV_WORKFLOW.md section 'Feature ledger'. Done rows stay forever for later audits.
 
-Totals: done 27, partial 16, missing 10, unverified 49, closed 2  (audited 2026-11-25)
+Totals: done 28, partial 16, missing 10, unverified 48, closed 2  (audited 2026-11-25)
 
 ## A. Devlet-i Aliyye asks (Ottoman 1911+ game) as carried into the Long Century
 
@@ -117,4 +117,4 @@ Totals: done 27, partial 16, missing 10, unverified 49, closed 2  (audited 2026-
 | B70 | Save file size limit of 1 MB relaxed (lifted with the other constraints) | done | from owner request #261 (29 Nov 2026); done: PR #263 (CLAUDE.md budgets) | 2026-11-29 |
 | B71 | Evaluate the latest Godot, Summer Engine, Unity and Rust/WASM for hot loops as fallback or alternative engines to the current JavaScript, Capacitor and PixiJS stack; written comparison and recommendation | unverified | from from owner, Claude chat 29 Nov ('yes add it to ledger to evaluate latest godot, summer engine and unity'; Rust/WASM added 'yes add'); ticket #253; starts after AND4 / #81 result (M0 closes 13 Dec) |  |
 | B72 | Asset quality rules: music in stereo with high bitrate and layers; pictures high resolution and 3D-looking with depth | unverified | from from owner, 29 Nov 2026: "from now on add a rule for music to be stereo and have high bitrate and layers to make it better. picture must be high resolution and look 3d with depth." (ticket #294) |  |
-| B73 | Automate the four agents and cut token waste: one ops guide, tool-use rules, daily jobs | unverified | from  |  |
+| B73 | Automate the four agents and cut token waste: one ops guide, tool-use rules, daily jobs | done | ticket #323, PR #324: docs/AGENT_OPS.md (agent split, token rules, daily loop); scheduled morning triage and auto-rerun of cancelled coord await owner yes | 2026-11-29 |
