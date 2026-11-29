@@ -3,7 +3,7 @@
 Generated from docs/LEDGER.json by tools/ledger.py. Do not edit by hand.
 Rules: docs/DEV_WORKFLOW.md section 'Feature ledger'. Done rows stay forever for later audits.
 
-Totals: done 25, partial 15, missing 10, unverified 51, closed 2  (audited 2026-11-25)
+Totals: done 26, partial 16, missing 10, unverified 49, closed 2  (audited 2026-11-25)
 
 ## A. Devlet-i Aliyye asks (Ottoman 1911+ game) as carried into the Long Century
 
@@ -28,7 +28,7 @@ Totals: done 25, partial 15, missing 10, unverified 51, closed 2  (audited 2026-
 | A17 | Second scenario: Bolsheviks publish Sykes-Picot, Arab revolt turns loyal, play through WWII with interwar events, tech, industry, finance | missing | ticket #40 |  |
 | A18 | Liquid-glass old-book look with borders and images | missing | ticket #41; owner 27 Nov: liquid glass is optional, the target is a modern UI (B20) |  |
 | A19 | Small randomness in events and combat; decisions that feel purposeful | unverified | audit |  |
-| A20 | Conquer Egypt and Libya from Jerusalem; invade Greece by land | unverified | regions exist (PR #48); invasion path from Jerusalem not tested |  |
+| A20 | Conquer Egypt and Libya from Jerusalem; invade Greece by land | partial | war declaration crash fixed (#74, #283); test_aud4.js declares war on EGY and GRE and fights at CAI and ATH; land invasion path from Jerusalem still untested (ticket #319) |  |
 | A21 | Order ships from shipyards; US shipyards and unique ships | missing | ticket #42 |  |
 | A22 | Forts: no queue or build past max level | done | Ticket #36: queue admission counts active and waiting levels; AUD1 checks rejection and notices. | 2026-11-25 |
 | A23 | Taxes by category with sector effects | partial | tax change moves income (PR #35 probe); categories per sector unverified |  |
@@ -109,8 +109,8 @@ Totals: done 25, partial 15, missing 10, unverified 51, closed 2  (audited 2026-
 | B62 | Wow factor: creative, music, history and graphics direction for 1.0, learning from competitor games (living atlas that ages by era, signature moments, adaptive score, history against you, people who age, first five minutes) | unverified | from owner, Claude chat 28 Nov |  |
 | B63 | Allow the SIL Open Font License for font files only (period fonts such as IM Fell, Playfair, Cormorant, Libre Caslon); OFL.txt ships beside each font | done | from owner, Claude chat 28 Nov; done: PR #200, docs/ASSETS.md and tools/assets_check.py, 28 Nov | 2026-11-28 |
 | B64 | Owner downloads of free resources the agents cannot fetch (list in Claude doc 'Free Resources to Download'); first batch: Natural Earth 10m physical vectors and 50m relief rasters | done | from owner, Claude chat 28 Nov; done: PR #202, data/raw/geo/natural_earth/; later download batches get new rows | 2026-11-28 |
-| B65 | Codex setup: GitHub access, one-time environment setup (Node packages, Playwright, Chrome), internet limited to package sites, automatic PR review if the plan offers it | unverified | from owner request issue #153 |  |
-| B66 | Visible mobile usability fixes alongside the nightly work: default PixiJS map, reachable Research, usable build menu, sheets that leave the map visible, and simpler building orders | unverified | M0 in docs/PLAN_1_0.md. Map, Research, sheets and simpler building landed via #225, #213, #212 and #226. Build-menu acceptance remains open on #208. |  |
+| B65 | Codex setup: GitHub access, one-time environment setup (Node packages, Playwright, Chrome), internet limited to package sites, automatic PR review if the plan offers it | done | done 29 Nov 2026 (#203 closed): Codex pushes t/ branches and opens PRs through the GitHub connector (gh pr create is blocked by GraphQL), Node 24 environment with the tools, internet limited to package domains plus github.com, automatic review on | 2026-11-29 |
+| B66 | Visible mobile usability fixes alongside the nightly work: default PixiJS map, reachable Research, usable build menu, sheets that leave the map visible, and simpler building orders | unverified | M0 in docs/PLAN_1_0.md. Map, Research, sheets and simpler building landed via #225, #213, #212 and #226. Build menu landed in #288; owner check on the A56 is ticket #320. |  |
 | B67 | Landscape only: the game is played with the phone held sideways; revise the plans, layout rules and tickets for landscape | unverified | from owner, Claude chat 28 Nov ('Go for landscape only and revise plans accordingly') |  |
 | B68 | Resolution target 1440p for future-proofing: tablets, high-end phones, iPhones and foldables | unverified | from owner, Claude chat 28 Nov ('resolution should be 1440p for future proofing for tablets and higher end phones and iphones and foldables') |  |
 | B69 | Audit 28 Nov recommendations approved: review rule (Claude reviews Codex, Codex reviews Claude), stability freeze, Claude pauses WOW for FX2 and FX3, Ready list about 12, AI Studio zip rules (BASE.txt, MANIFEST.txt), auto-merge for docs and data PRs, delete merged branches, finish Codex setup #203 | unverified | from owner request #261 (29 Nov 2026) |  |

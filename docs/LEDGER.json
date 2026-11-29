@@ -139,8 +139,9 @@
   {
    "id": "A20",
    "ask": "Conquer Egypt and Libya from Jerusalem; invade Greece by land",
-   "status": "unverified",
-   "note": "regions exist (PR #48); invasion path from Jerusalem not tested"
+   "status": "partial",
+   "note": "war declaration crash fixed (#74, #283); test_aud4.js declares war on EGY and GRE and fights at CAI and ATH; land invasion path from Jerusalem still untested (ticket #319)",
+   "probe": "diplo.js::War declaration refused"
   },
   {
    "id": "A21",
@@ -643,14 +644,16 @@
   {
    "id": "B65",
    "ask": "Codex setup: GitHub access, one-time environment setup (Node packages, Playwright, Chrome), internet limited to package sites, automatic PR review if the plan offers it",
-   "status": "unverified",
-   "note": "from owner request issue #153"
+   "status": "done",
+   "note": "done 29 Nov 2026 (#203 closed): Codex pushes t/ branches and opens PRs through the GitHub connector (gh pr create is blocked by GraphQL), Node 24 environment with the tools, internet limited to package domains plus github.com, automatic review on",
+   "nosrc": true,
+   "done": "2026-11-29"
   },
   {
    "id": "B66",
    "ask": "Visible mobile usability fixes alongside the nightly work: default PixiJS map, reachable Research, usable build menu, sheets that leave the map visible, and simpler building orders",
    "status": "unverified",
-   "note": "M0 in docs/PLAN_1_0.md. Map, Research, sheets and simpler building landed via #225, #213, #212 and #226. Build-menu acceptance remains open on #208."
+   "note": "M0 in docs/PLAN_1_0.md. Map, Research, sheets and simpler building landed via #225, #213, #212 and #226. Build menu landed in #288; owner check on the A56 is ticket #320."
   },
   {
    "id": "B67",
