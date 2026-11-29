@@ -3,7 +3,7 @@
 Generated from docs/LEDGER.json by tools/ledger.py. Do not edit by hand.
 Rules: docs/DEV_WORKFLOW.md section 'Feature ledger'. Done rows stay forever for later audits.
 
-Totals: done 32, partial 18, missing 9, unverified 43, closed 2  (audited 2026-11-25)
+Totals: done 32, partial 18, missing 9, unverified 45, closed 2  (audited 2026-11-25)
 
 ## A. Devlet-i Aliyye asks (Ottoman 1911+ game) as carried into the Long Century
 
@@ -118,3 +118,5 @@ Totals: done 32, partial 18, missing 9, unverified 43, closed 2  (audited 2026-1
 | B71 | Evaluate the latest Godot, Summer Engine, Unity and Rust/WASM for hot loops as fallback or alternative engines to the current JavaScript, Capacitor and PixiJS stack; written comparison and recommendation | unverified | from from owner, Claude chat 29 Nov ('yes add it to ledger to evaluate latest godot, summer engine and unity'; Rust/WASM added 'yes add'); ticket #253; starts after AND4 / #81 result (M0 closes 13 Dec) |  |
 | B72 | Asset quality rules: music in stereo with high bitrate and layers; pictures high resolution and 3D-looking with depth | unverified | from from owner, 29 Nov 2026: "from now on add a rule for music to be stereo and have high bitrate and layers to make it better. picture must be high resolution and look 3d with depth." (ticket #294) |  |
 | B73 | Automate the four agents and cut token waste: one ops guide, tool-use rules, daily jobs | done | ticket #323, PR #324: docs/AGENT_OPS.md (agent split, token rules, daily loop); scheduled morning triage and auto-rerun of cancelled coord await owner yes | 2026-11-29 |
+| B74 | M0 retrospective: what went wrong, what worked, changes for M1 to M4 (owner's audit prompt) | unverified | from from owner, Claude chat 29 Nov 2026, #344; ticket #345 |  |
+| B75 | Milestones end on progress, not dates (owner's words: 'Phases should not be bounded by dates but progress') | unverified | from from owner, Claude chat 29 Nov 2026, #344; ticket #346 |  |
