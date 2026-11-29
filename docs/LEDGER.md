@@ -3,7 +3,7 @@
 Generated from docs/LEDGER.json by tools/ledger.py. Do not edit by hand.
 Rules: docs/DEV_WORKFLOW.md section 'Feature ledger'. Done rows stay forever for later audits.
 
-Totals: done 31, partial 18, missing 9, unverified 44, closed 2  (audited 2026-11-25)
+Totals: done 32, partial 18, missing 9, unverified 43, closed 2  (audited 2026-11-25)
 
 ## A. Devlet-i Aliyye asks (Ottoman 1911+ game) as carried into the Long Century
 
@@ -113,7 +113,7 @@ Totals: done 31, partial 18, missing 9, unverified 44, closed 2  (audited 2026-1
 | B66 | Visible mobile usability fixes alongside the nightly work: default PixiJS map, reachable Research, usable build menu, sheets that leave the map visible, and simpler building orders | unverified | M0 in docs/PLAN_1_0.md. Map, Research, sheets and simpler building landed via #225, #213, #212 and #226. Build menu landed in #288; owner check on the A56 is ticket #320. |  |
 | B67 | Landscape only: the game is played with the phone held sideways; revise the plans, layout rules and tickets for landscape | unverified | from owner, Claude chat 28 Nov ('Go for landscape only and revise plans accordingly') |  |
 | B68 | Resolution target 1440p for future-proofing: tablets, high-end phones, iPhones and foldables | unverified | from owner, Claude chat 28 Nov ('resolution should be 1440p for future proofing for tablets and higher end phones and iphones and foldables') |  |
-| B69 | Audit 28 Nov recommendations approved: review rule (Claude reviews Codex, Codex reviews Claude), stability freeze, Claude pauses WOW for FX2 and FX3, Ready list about 12, AI Studio zip rules (BASE.txt, MANIFEST.txt), auto-merge for docs and data PRs, delete merged branches, finish Codex setup #203 | unverified | from owner request #261 (29 Nov 2026) |  |
+| B69 | Audit 28 Nov recommendations approved: review rule (Claude reviews Codex, Codex reviews Claude), stability freeze, Claude pauses WOW for FX2 and FX3, Ready list about 12, AI Studio zip rules (BASE.txt, MANIFEST.txt), auto-merge for docs and data PRs, delete merged branches, finish Codex setup #203 | done | from owner request #261 (29 Nov 2026). Done: review rule and zip rules in docs/COORDINATION.md and AI_STUDIO.md; FX2 and FX3 merged; auto-merge and delete head branches on (#273, verified by API); Codex setup #203 closed. | 2026-11-29 |
 | B70 | Save file size limit of 1 MB relaxed (lifted with the other constraints) | done | from owner request #261 (29 Nov 2026); done: PR #263 (CLAUDE.md budgets) | 2026-11-29 |
 | B71 | Evaluate the latest Godot, Summer Engine, Unity and Rust/WASM for hot loops as fallback or alternative engines to the current JavaScript, Capacitor and PixiJS stack; written comparison and recommendation | unverified | from from owner, Claude chat 29 Nov ('yes add it to ledger to evaluate latest godot, summer engine and unity'; Rust/WASM added 'yes add'); ticket #253; starts after AND4 / #81 result (M0 closes 13 Dec) |  |
 | B72 | Asset quality rules: music in stereo with high bitrate and layers; pictures high resolution and 3D-looking with depth | unverified | from from owner, 29 Nov 2026: "from now on add a rule for music to be stereo and have high bitrate and layers to make it better. picture must be high resolution and look 3d with depth." (ticket #294) |  |
