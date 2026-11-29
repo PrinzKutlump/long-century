@@ -102,7 +102,9 @@ Refined on 29 Nov 2026 (ticket #366, ledger B77), after the M0 retro (`docs/retr
 
 **Owner testing:** one round of about 15 minutes per step, on the newest `build-N` release, using `docs/OWNER_TEST.md` and the Phone check form (#365). Ticket #370, ledger B78.
 
-**Work limits:** Codex at most 2 open PRs, AI Studio 1, Claude 1. A new ticket joins M1 only if it blocks a step's check; otherwise it goes to M2 or Parking.
+**Who builds (owner, 29 Nov 2026, B80):** Codex builds all M1 code. Claude plans, writes tickets and design docs (BUILD2), keeps PHONE1 #365 and MS1 #346, and reviews every PR against its acceptance checks before the owner merges. AI Studio keeps MAPLOOK1 #374.
+
+**Work limits:** Codex at most 2 open PRs, AI Studio 1, Claude 1 (docs only). A new ticket joins M1 only if it blocks a step's check; otherwise it goes to M2 or Parking.
 
 #### Step 1: Measure first, and make saving work
 
@@ -146,7 +148,7 @@ Why first: the 30 fps gate can't be judged without a number from the phone, the 
 | #115 | MAP2: armies and fleets move on the map | Codex |
 | #379 | NAVBUG1: fleets drawn at sea or in port, never on land | Codex |
 | #116 | MAP3: buildings and railways appear on the map | Codex |
-| #375 | UIDENSITY1: smaller, calmer UI; map at least 55% of width (absorbs LAND6 #316) | Claude |
+| #375 | UIDENSITY1: smaller, calmer UI; map at least 55% of width (absorbs LAND6 #316) | Codex |
 
 **Check 3 = M1 gate** (owner round: `docs/OWNER_TEST.md`, all tests plus the moving-armies test).
 
@@ -154,7 +156,7 @@ Why first: the 30 fps gate can't be judged without a number from the phone, the 
 
 | Ticket | Work | Agent | Note |
 |---|---|---|---|
-| #376 | BUILD2: new build menu, option D (owner, 29 Nov) | Claude | design doc first, owner approves before code |
+| #376 | BUILD2: new build menu, option D (owner, 29 Nov) | Codex | Claude writes the design doc first; owner approves before code |
 | #378 | DETAIL1: three facts per Lens, refined (owner, 29 Nov) | Codex | |
 | #374 | MAPLOOK1: drawn borders and terrain shading | AI Studio | style sample to the owner first |
 | #380 | RAILBUG1: no railway across water | Codex | |
@@ -172,8 +174,8 @@ None of these blocks the M1 gate. #148 HP2, #170 PL4 and #353 SAVEMIG1 open M2, 
 
 - [x] Add the playtest tickets and trim M1 (29 Nov 2026, owner: "Yes do it").
 - [x] BUILD2 option D; DETAIL1 option A, refined (29 Nov 2026).
-- [ ] Agree to the three steps and their checks (merge this PR).
-- [ ] Claude takes #102, #355 and #357 so Codex is not the only builder (Codex would go from 26 to 23 M1 tickets).
+- [x] Agree to the three steps and their checks (PR #367 merged, 29 Nov 2026).
+- [x] Claude takes no build tickets: Codex builds with Claude's instructions and supervision (owner, 29 Nov 2026, B80, #382).
 - [ ] Retro recommendations R2 to R9 (`docs/retro/M0_RETRO.md` section 7) are still open; R1 and R10 are now #365 and #364.
 
 ### M2 Vertical slice (18 Jan to 14 Feb 2027)
@@ -248,7 +250,7 @@ Tickets per milestone and agent:
 | Milestone | Codex | AI Studio | Owner | Claude |
 |---|---|---|---|---|
 | M0 | 12 | 3 | 1 | 1 |
-| M1 | 26 (23 if Claude takes 3) | 1 | 0 | 4 (7) |
+| M1 | 28 | 1 | 0 | 2 (plus BUILD2 design and all reviews) |
 | M2 | 25 | 11 | 0 | 2 |
 | M3 | 19 | 3 | 0 | 0 |
 | M4 | 0 | 1 | 0 | 0 |
