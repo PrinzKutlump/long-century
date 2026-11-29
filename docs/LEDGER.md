@@ -3,7 +3,7 @@
 Generated from docs/LEDGER.json by tools/ledger.py. Do not edit by hand.
 Rules: docs/DEV_WORKFLOW.md section 'Feature ledger'. Done rows stay forever for later audits.
 
-Totals: done 32, partial 18, missing 9, unverified 47, closed 2  (audited 2026-11-25)
+Totals: done 33, partial 19, missing 9, unverified 45, closed 2  (audited 2026-11-25)
 
 ## A. Devlet-i Aliyye asks (Ottoman 1911+ game) as carried into the Long Century
 
@@ -115,10 +115,10 @@ Totals: done 32, partial 18, missing 9, unverified 47, closed 2  (audited 2026-1
 | B68 | Resolution target 1440p for future-proofing: tablets, high-end phones, iPhones and foldables | unverified | from owner, Claude chat 28 Nov ('resolution should be 1440p for future proofing for tablets and higher end phones and iphones and foldables') |  |
 | B69 | Audit 28 Nov recommendations approved: review rule (Claude reviews Codex, Codex reviews Claude), stability freeze, Claude pauses WOW for FX2 and FX3, Ready list about 12, AI Studio zip rules (BASE.txt, MANIFEST.txt), auto-merge for docs and data PRs, delete merged branches, finish Codex setup #203 | done | from owner request #261 (29 Nov 2026). Done: review rule and zip rules in docs/COORDINATION.md and AI_STUDIO.md; FX2 and FX3 merged; auto-merge and delete head branches on (#273, verified by API); Codex setup #203 closed. | 2026-11-29 |
 | B70 | Save file size limit of 1 MB relaxed (lifted with the other constraints) | done | from owner request #261 (29 Nov 2026); done: PR #263 (CLAUDE.md budgets) | 2026-11-29 |
-| B71 | Evaluate the latest Godot, Summer Engine, Unity and Rust/WASM for hot loops as fallback or alternative engines to the current JavaScript, Capacitor and PixiJS stack; written comparison and recommendation | unverified | from from owner, Claude chat 29 Nov ('yes add it to ledger to evaluate latest godot, summer engine and unity'; Rust/WASM added 'yes add'); ticket #253; starts after AND4 / #81 result (M0 closes 13 Dec) |  |
-| B72 | Asset quality rules: music in stereo with high bitrate and layers; pictures high resolution and 3D-looking with depth | unverified | from from owner, 29 Nov 2026: "from now on add a rule for music to be stereo and have high bitrate and layers to make it better. picture must be high resolution and look 3d with depth." (ticket #294) |  |
+| B71 | Evaluate the latest Godot, Summer Engine, Unity and Rust/WASM for hot loops as fallback or alternative engines to the current JavaScript, Capacitor and PixiJS stack; written comparison and recommendation | unverified | from owner, Claude chat 29 Nov ('yes add it to ledger to evaluate latest godot, summer engine and unity'; Rust/WASM added 'yes add'); ticket #253; starts after AND4 / #81 result (M0 closes 13 Dec) |  |
+| B72 | Asset quality rules: music in stereo with high bitrate and layers; pictures high resolution and 3D-looking with depth | unverified | from owner, 29 Nov 2026: "from now on add a rule for music to be stereo and have high bitrate and layers to make it better. picture must be high resolution and look 3d with depth." (ticket #294) |  |
 | B73 | Automate the four agents and cut token waste: one ops guide, tool-use rules, daily jobs | done | ticket #323, PR #324: docs/AGENT_OPS.md (agent split, token rules, daily loop); scheduled morning triage and auto-rerun of cancelled coord await owner yes | 2026-11-29 |
-| B74 | M0 retrospective: what went wrong, what worked, changes for M1 to M4 (owner's audit prompt) | unverified | from from owner, Claude chat 29 Nov 2026, #344; ticket #345 |  |
-| B75 | Milestones end on progress, not dates (owner's words: 'Phases should not be bounded by dates but progress') | unverified | from from owner, Claude chat 29 Nov 2026, #344; ticket #346 |  |
-| B76 | Complete project review with recommended fixes (owner's words: 'Do a complete review and recommend fixes') | unverified | from from owner, Claude chat 29 Nov 2026, #348; tickets #361, #349-#360 |  |
-| B77 | Merge the retro and review PRs; recheck and refine the M1 plan (owner's words: 'Merge. And recheck m1 plan and refine it') | unverified | from from owner, Claude chat 29 Nov 2026, #363; tickets #364, #365, #366 |  |
+| B74 | M0 retrospective: what went wrong, what worked, changes for M1 to M4 (owner's audit prompt) | done | from owner, Claude chat 29 Nov 2026, #344; ticket #345, PR #347: docs/retro/M0_RETRO.md | 2026-11-29 |
+| B75 | Milestones end on progress, not dates (owner's words: 'Phases should not be bounded by dates but progress') | unverified | from owner, Claude chat 29 Nov 2026, #344; ticket #346 |  |
+| B76 | Complete project review with recommended fixes (owner's words: 'Do a complete review and recommend fixes') | partial | from owner, Claude chat 29 Nov 2026, #348; review in PR #362 (docs/retro/PROJECT_REVIEW_2026-11-29.md); fixes in tickets #349, #350, #353-#360 (#351 folded into #141, #352 into #102) |  |
+| B77 | Merge the retro and review PRs; recheck and refine the M1 plan (owner's words: 'Merge. And recheck m1 plan and refine it') | unverified | from owner, Claude chat 29 Nov 2026, #363; tickets #364, #365, #366 |  |
