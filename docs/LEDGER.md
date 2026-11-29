@@ -3,7 +3,7 @@
 Generated from docs/LEDGER.json by tools/ledger.py. Do not edit by hand.
 Rules: docs/DEV_WORKFLOW.md section 'Feature ledger'. Done rows stay forever for later audits.
 
-Totals: done 34, partial 22, missing 9, unverified 45, closed 2  (audited 2026-11-25)
+Totals: done 35, partial 21, missing 9, unverified 45, closed 2  (audited 2026-11-25)
 
 ## A. Devlet-i Aliyye asks (Ottoman 1911+ game) as carried into the Long Century
 
@@ -124,5 +124,5 @@ Totals: done 34, partial 22, missing 9, unverified 45, closed 2  (audited 2026-1
 | B77 | Merge the retro and review PRs; recheck and refine the M1 plan (owner's words: 'Merge. And recheck m1 plan and refine it') | unverified | from owner, Claude chat 29 Nov 2026, #363; tickets #364, #365, #366; 29 Nov: playtest tickets #372-#380 added to the steps, 15 tickets moved to M2, #316 folded (owner: "Yes do it") |  |
 | B78 | Owner test routine on the A56, added to the M1 plan (owner's words: 'How you want me to test the game. Yes add to m1 plan') | done | from from owner, Claude chat 29 Nov 2026, #369; ticket #370; docs/OWNER_TEST.md merged in PR #367 | 2026-11-29 |
 | B79 | First A56 test of build-110 (owner words: 'Opened in 5 sec. Provinces selected. Map zooms and drags. But doesn't feel natural or smooth ... Autosaving and self save not worked ng ... Railways through caspian.'). Tickets #372-#380, owner request #371 | partial | from owner, Claude chat 29 Nov 2026, #371; tickets #372-#380 (SAVEBUG1, MAPFEEL1, MAPLOOK1, UIDENSITY1, BUILD2, SPEED1, DETAIL1, NAVBUG1, RAILBUG1) |  |
-| B80 | Claude builds nothing in M1; Codex builds with Claude's instructions and supervision (owner words: 'Dont take anything. Let codex built with your instructions and supervision') | partial | from owner, Claude chat 29 Nov 2026, #382; ticket #382; M1 plan agent columns changed |  |
+| B80 | Claude builds nothing in M1; Codex builds with Claude's instructions and supervision (owner words: 'Dont take anything. Let codex built with your instructions and supervision') | done | from owner, Claude chat 29 Nov 2026, #382; ticket #382; M1 plan agent columns changed | 2026-11-29 |
 | B81 | The game is played on the map, every other thing comes later; the current map is bare bone and not up to standards (owner words, 29 Nov 2026) | partial | from owner, Claude chat 29 Nov 2026, #388; ticket #389 MAPSTD1; docs/MAP_STANDARD.md; M1 plan: real map is Step 2, before the daily clock |  |
