@@ -50,8 +50,10 @@
   {
    "id": "A6",
    "ask": "Trade, resource extraction, industry that produces",
-   "status": "unverified",
-   "note": "audit"
+   "status": "done",
+   "note": "AUD4 (#73) on 26b4e11: GBR/FRA/RUS industrial output rose from 1.36M to 1.40M across the first 24 months; mine output was 294,327.",
+   "probe": "econ.js::function econMonth",
+   "done": "2026-11-28"
   },
   {
    "id": "A7",
@@ -109,14 +111,18 @@
   {
    "id": "A15",
    "ask": "Red Sea fleet can return to the Mediterranean",
-   "status": "unverified",
-   "note": "audit"
+   "status": "done",
+   "note": "AUD4 (#73) on 26b4e11: ASW to CAI sea-only route exists at start. The Suez project adds the canal lane.",
+   "probe": "build.js::G.canal.suez",
+   "done": "2026-11-28"
   },
   {
    "id": "A16",
    "ask": "Mobile-friendly",
-   "status": "unverified",
-   "note": "layout_check 74 of 74 clean (2026-11-25)"
+   "status": "partial",
+   "note": "AUD5: 74 of 74 portrait checks at 360 and 390 px passed on the earlier UI. LAND4 (#286), LAND5 (#285) and LAND5b (#325) added landscape fit fixes and checks at 640x360 and 915x412 with 125% text.",
+   "probe": "ui.js::function render",
+   "waits": "Galaxy A56 device verification remains open."
   },
   {
    "id": "A17",
@@ -180,8 +186,9 @@
   {
    "id": "A26",
    "ask": "Sounds and music of the era",
-   "status": "missing",
-   "note": "ticket #44"
+   "status": "partial",
+   "note": "Era sound cues shipped in PR #55. Sound system and era music follow in #143, #94 and #157.",
+   "probe": "ui_audio.js::const SND"
   },
   {
    "id": "A27",
@@ -232,8 +239,10 @@
   {
    "id": "B2",
    "ask": "Theatre command with infantry, cavalry, artillery; no army selection",
-   "status": "unverified",
-   "note": "theatre.js exists; owner 27 Nov (B57): theatre orders kept, armies visible and moving on the map, easy enjoyable controls"
+   "status": "done",
+   "note": "AUD4 (#73) on 26b4e11: cavalry and artillery changed combat outcomes. Theatre commands remain the interface; map and control upgrades are in B56/B57.",
+   "probe": "ui6.js::function drawTheatres",
+   "done": "2026-11-28"
   },
   {
    "id": "B3",
