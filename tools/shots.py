@@ -1,10 +1,10 @@
 """Screenshot set for visual review (V0.3).
 
-    python3 tools/shots.py [--fixture testdata/seed7_1866.txt] [--out shots] [--only 360x740@125]
+    python3 tools/shots.py [--fixture testdata/seed7_1866.txt] [--out shots] [--only 640x360@125]
 
 For every combination of phone size x text size x theme it saves one PNG per screen into
 shots/<run>/ and writes one contact sheet (contact-<run>.png) with every shot labelled.
-Sizes: 360x740 at 125% text and 390x844 at 100% text. Text size is localStorage 'vic.tz';
+Sizes: 640x360 at 125% text and 915x412 at 100% text. Text size is localStorage 'vic.tz';
 the theme is the data-theme attribute on <html>. Uses the system Chrome through Playwright.
 """
 import argparse, time
@@ -14,7 +14,7 @@ from PIL import Image, ImageDraw
 
 ROOT = Path(__file__).resolve().parents[1]
 GAME = (ROOT / "dist/long-century.html").as_uri()
-SIZES = [(360, 740, 1.25), (390, 844, 1.0)]
+SIZES = [(640, 360, 1.25), (915, 412, 1.25)]
 THEMES = ["light", "dark"]
 
 CLEAN = """() => { document.querySelectorAll('#modal [data-a=close]').forEach(e => e.click()); if (typeof closeLens === 'function') closeLens(); if (typeof hdrX === 'function') hdrX(false);
@@ -37,7 +37,7 @@ SCREENS = [
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--fixture", default="testdata/seed7_1866.txt")
-    ap.add_argument("--out", default="shots"); ap.add_argument("--only", help="e.g. 360x740@125")
+    ap.add_argument("--out", default="shots"); ap.add_argument("--only", help="e.g. 640x360@125")
     a = ap.parse_args()
     save = (ROOT / a.fixture).read_text().strip()
     # Switzerland gets its first decision card ~95 months after the 1840 save ("After the Sonderbund"), so that
