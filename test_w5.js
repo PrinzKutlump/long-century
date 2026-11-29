@@ -1,6 +1,6 @@
 // W5: ships are posted to seas with a mission. Blockade by station: Britain shuts at least 30% of the French coast; patrol covers; transfers sail.
-const fs=require('fs'),vm=require('vm');
-const source=fs.readFileSync('dist/long-century.html','utf8').split('<script>')[1].split('</script>')[0];
+const vm=require('vm');
+const source=require("./tools/build_source").readBuiltSource();
 const src=source+'\n;globalThis.A={newGame,monthTick,G:()=>G,declareWar,nsGet,nsTransfer,navFleets,SEAR_OF,SEAREG,P,navalPower};';
 let bad=0;const ok=(c,m)=>{if(!c){bad++;console.log("FAIL",m);}else console.log("pass",m);};
 function run(seed){const ctx={window:{addEventListener(){}},document:{addEventListener(){}},console,Math,JSON,Object,Array,Number,String,Date,Set,Map,isFinite};vm.createContext(ctx);vm.runInContext(src,ctx);const A=ctx.A;A.newGame("GBR",seed);let G=A.G();

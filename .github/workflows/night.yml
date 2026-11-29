@@ -96,9 +96,10 @@ jobs:
           name: nightly-builds
       - name: Stage complete Pages deployment
         run: |
-          python3 build.py
+          npm ci
+          LC_SITE_BASE=/${{ github.event.repository.name }}/ npm run build
           mkdir -p _site/nightly
-          cp dist/long-century.html _site/index.html
+          cp -r dist/. _site/
           tar -xzf long-century-nightly-web.tar.gz -C _site/nightly
       - uses: actions/upload-pages-artifact@v3
         with:
@@ -139,7 +140,7 @@ jobs:
       - uses: actions/setup-node@v7
         with:
           node-version: 22
-      - run: python3 build.py
+      - run: npm ci && npm run build
       - name: Save and resume checkpoints
         run: node tools/stress/run.js --seed ${{ matrix.seed }} --player SWI --resume 240,720,1080 --out stress.json
       - name: Calibration
@@ -163,12 +164,12 @@ jobs:
           node-version: 22
       - run: |
           python3 -m pip install --quiet playwright pillow
-          python3 build.py
+          npm ci && npm run build
       - run: python3 tools/layout_check.py
       - if: '!cancelled()'
-        run: python3 tools/tap_probe.py --width 360 --height 740
+        run: python3 tools/tap_probe.py --width 640 --height 360
       - if: '!cancelled()'
-        run: python3 tools/tap_probe.py --width 390 --height 844
+        run: python3 tools/tap_probe.py --width 915 --height 412
       - if: '!cancelled()'
         run: python3 tools/shots.py
       - uses: actions/upload-artifact@v7
@@ -187,7 +188,7 @@ jobs:
           node-version: 22
       - run: |
           python3 -m pip install --quiet playwright
-          python3 build.py
+          npm ci && npm run build
           python3 tools/night_report.py bench > bench.json
       - uses: actions/upload-artifact@v7
         if: '!cancelled()'

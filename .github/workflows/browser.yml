@@ -30,7 +30,7 @@ jobs:
           python3 -m playwright install --with-deps chromium
           test -x /usr/bin/google-chrome && echo "google-chrome present"
       - name: Build
-        run: python3 build.py
+        run: npm ci && npm run build
       - name: Browser checks (one line each)
         run: |
           fail=0
@@ -48,6 +48,23 @@ jobs:
             fi
           done
           exit $fail
+      - name: PixiJS pan and tap probes (both landscape sizes)
+        run: |
+          for dims in "915 412" "640 360"; do
+            read -r width height <<< "$dims"
+            label="${width}x${height}"
+            python3 tools/map_probe.py --vite --width "$width" --height "$height" --fixture 1934 --out "/tmp/pan-$label.json"
+            python3 - "$label" <<'PY' >> "$GITHUB_STEP_SUMMARY"
+          import json
+          import sys
+          label = sys.argv[1]
+          data = json.load(open(f"/tmp/pan-{label}.json"))["run:1934"]["pan"]
+          for zoom, sample in data.items():
+              if zoom.startswith("cpu4x"):
+                  print(f"- PixiJS {label} {zoom}: median {sample['median']} ms, p95 {sample['p95']} ms")
+          PY
+            python3 tools/tap_probe.py --vite --width "$width" --height "$height" | tee -a "$GITHUB_STEP_SUMMARY"
+          done
       - name: Collect screenshots
         if: always()
         run: |

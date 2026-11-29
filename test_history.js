@@ -4,8 +4,8 @@ const assert = require("node:assert/strict");
 const fs = require("node:fs");
 const vm = require("node:vm");
 
-const html = fs.readFileSync("dist/long-century.html", "utf8");
-const source = html.match(/<script>([\s\S]*)<\/script>/)[1];
+const { readBuiltSource } = require("./tools/build_source");
+const source = readBuiltSource();
 const nodes = new Map();
 const context = vm.createContext({
  console, assert, performance, setInterval:()=>1, clearInterval:()=>{}, oldSave:fs.readFileSync("testdata/prev_build_save.txt","utf8").trim(),

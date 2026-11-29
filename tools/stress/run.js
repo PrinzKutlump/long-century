@@ -2,9 +2,10 @@
 /* Stress run: one full century on the built game with invariant checks, outcome records,
  * optional command fuzzing for the played nation and optional save/resume checks.
  * Usage: node tools/stress/run.js --seed 7 --player SWI [--fuzz N] [--resume 120,480] [--span 24] [--out f.json]
- * --player AI runs with no human seat. Reads dist/long-century.html (python3 build.py first).
+ * --player AI runs with no human seat. Reads dist/lc-app-bundle.js (npm run build first).
  * Test tooling only: it reads game state and issues orders through execCommand; it changes no game code. */
 const fs = require("node:fs");
+const { readBuiltSource } = require("../build_source");
 const vm = require("node:vm");
 const crypto = require("node:crypto");
 const { performance } = require("node:perf_hooks");
@@ -15,8 +16,7 @@ const SEED = +opt("seed", 7), PLAYER = opt("player", "SWI") === "AI" ? null : op
 const FUZZ = +opt("fuzz", 0), SPAN = +opt("span", 24), END = +opt("months", 1200);
 const RESUME = (opt("resume", "") || "").split(",").filter(Boolean).map(Number);
 const OUT = opt("out", null);
-const BUILD = opt("build", __dirname + "/../../dist/long-century.html");
-const SRC = fs.readFileSync(BUILD, "utf8").match(/<script>([\s\S]*)<\/script>/)[1];
+const SRC = readBuiltSource(opt("build", process.env.LC_BUILD));
 
 /* Keys that are not material state (same list as tools/a0_lib.js EXCLUDE) plus "_" scratch keys. */
 const { EXCLUDE } = require("../a0_lib");

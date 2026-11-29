@@ -127,11 +127,11 @@ for (const kind of ["rail", "factory", "building", "queue"]) {
 
 /* 4. replay after save/load (the built game, real pack/unpack) */
 {
- const html = fs.readFileSync("dist/long-century.html", "utf8");
+ const { readBuiltSource } = require("./tools/build_source");
  const nodes = new Map();
  const context = vm.createContext({ console, performance, setInterval: () => 1, clearInterval: () => {}, window: { addEventListener() {} },
   document: { addEventListener() {}, querySelector: s => nodes.get(s), createElement: () => ({}), body: { appendChild(n) { nodes.set("#" + n.id, n); } } } });
- vm.runInContext(html.match(/<script>([\s\S]*)<\/script>/)[1], context);
+ vm.runInContext(readBuiltSource(), context);
  vm.runInContext(L.API_SOURCE + API_EXTRA, context);
  const run = s => vm.runInContext(s, context);
  run(`newGame("GBR",7);G.c.GBR.ai=false;`);

@@ -26,9 +26,9 @@ nation picker would). Scenarios:
 import argparse, json, re, sys, time
 from pathlib import Path
 from playwright.sync_api import sync_playwright
+from game_preview import chrome_path, game_url
 
 ROOT = Path(__file__).resolve().parents[1]
-GAME = (ROOT / "dist/long-century.html").as_uri()
 FIX1866 = (ROOT / "testdata/seed7_1866.txt").read_text().strip()
 RESULTS = []; NUMBERS = {}
 
@@ -62,7 +62,7 @@ def open_page(browser, w, h, tz, theme="light"):
     ctx = browser.new_context(viewport={"width": w, "height": h}, device_scale_factor=1, has_touch=True, color_scheme=theme)
     pg = ctx.new_page(); pg.errs = []
     pg.on("pageerror", lambda e: pg.errs.append(str(e)))
-    pg.goto(GAME); pg.locator("#start h1").wait_for()
+    pg.goto(game_url()); pg.locator("#start h1").wait_for()
     pg.evaluate("(tz) => { localStorage.clear(); localStorage.setItem('vic.tz', tz); }", str(tz))
     pg.reload(); pg.locator("#start h1").wait_for()
     pg.evaluate("(t) => { document.documentElement.dataset.theme = t; }", theme)
@@ -451,8 +451,8 @@ def main():
     ap.add_argument("--shots"); ap.add_argument("--only"); ap.add_argument("--json")
     a = ap.parse_args(); only = set(a.only.split(",")) if a.only else set(SCENARIOS)
     with sync_playwright() as p:
-        b = p.chromium.launch(executable_path="/usr/bin/google-chrome", args=["--no-sandbox"])
-        pg0 = b.new_page(); pg0.goto(GAME); pg0.locator("#start h1").wait_for()
+        b = p.chromium.launch(executable_path=chrome_path(), args=["--no-sandbox"])
+        pg0 = b.new_page(); pg0.goto(game_url()); pg0.locator("#start h1").wait_for()
         GOODN.update(pg0.evaluate("Object.fromEntries(Object.keys(GOODS).map(g => [g, GOODS[g].n.toLowerCase()]))")); pg0.close()
         review_text = ""
         if "school_fresh" in only: plan, last = school_flow(b, "fresh", "FRA", "school_fresh")
