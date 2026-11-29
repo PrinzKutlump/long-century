@@ -67,5 +67,5 @@ Recommendation: **B at middle and close zoom, with A's paper edge and sea at far
 
 ## 6. Owner decisions
 - [ ] Approve the standard (or change any number).
-- [ ] Pick a style direction: A, B, C, or my mix (B near, A far).
-- [ ] Province count: keep moving towards about 400 now, or first make the 184-province map right and grow later.
+- [x] Style direction: my mix, B near and A far (owner, 29 Nov 2026: "your recommend"). AI Studio makes the samples in #374.
+- [x] Province count: go towards about 400 now (owner, 29 Nov 2026). The map must meet lines 9 to 12 at that count.
