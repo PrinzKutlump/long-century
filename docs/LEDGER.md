@@ -3,7 +3,7 @@
 Generated from docs/LEDGER.json by tools/ledger.py. Do not edit by hand.
 Rules: docs/DEV_WORKFLOW.md section 'Feature ledger'. Done rows stay forever for later audits.
 
-Totals: done 33, partial 19, missing 9, unverified 45, closed 2  (audited 2026-11-25)
+Totals: done 33, partial 19, missing 9, unverified 46, closed 2  (audited 2026-11-25)
 
 ## A. Devlet-i Aliyye asks (Ottoman 1911+ game) as carried into the Long Century
 
@@ -122,3 +122,4 @@ Totals: done 33, partial 19, missing 9, unverified 45, closed 2  (audited 2026-1
 | B75 | Milestones end on progress, not dates (owner's words: 'Phases should not be bounded by dates but progress') | unverified | from owner, Claude chat 29 Nov 2026, #344; ticket #346 |  |
 | B76 | Complete project review with recommended fixes (owner's words: 'Do a complete review and recommend fixes') | partial | from owner, Claude chat 29 Nov 2026, #348; review in PR #362 (docs/retro/PROJECT_REVIEW_2026-11-29.md); fixes in tickets #349, #350, #353-#360 (#351 folded into #141, #352 into #102) |  |
 | B77 | Merge the retro and review PRs; recheck and refine the M1 plan (owner's words: 'Merge. And recheck m1 plan and refine it') | unverified | from owner, Claude chat 29 Nov 2026, #363; tickets #364, #365, #366 |  |
+| B78 | Owner test routine on the A56, added to the M1 plan (owner's words: 'How you want me to test the game. Yes add to m1 plan') | unverified | from from owner, Claude chat 29 Nov 2026, #369; ticket #370 |  |

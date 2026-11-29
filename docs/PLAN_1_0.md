@@ -98,6 +98,8 @@ Refined on 29 Nov 2026 (ticket #366, ledger B77), after the M0 retro (`docs/retr
 
 **Done before M1 started:** FX2 #99, FX3 #100, B45a-c #157-#159, HPD1 #171, HPD2 #172. DAY1 #105 and DAY8 #112 are part done: End Day, the day-by-day date and the month progress bar shipped in #152; the systems still settle monthly.
 
+**Owner testing:** one round of about 15 minutes per step, on the newest `build-N` release, using `docs/OWNER_TEST.md` and the Phone check form (#365). Ticket #370, ledger B78.
+
 **Work limits:** Codex at most 2 open PRs, AI Studio 1, Claude 1. A new ticket joins M1 only if it blocks a step's check; otherwise it goes to Parking.
 
 #### Step 1: Measure first
@@ -115,7 +117,7 @@ Why first: the 30 fps gate can't be judged without a number from the phone, and 
 | #354 | ANDCI2: emulator test checks the game loaded | Codex |
 | #356 | ERR1: keep swallowed errors; copy them into the Phone check | Codex |
 
-**Check 1:** a Phone check with fps for an idle map and for a pan on the A56; the PixiJS probe runs in CI; the PF1 profile report is posted.
+**Check 1** (owner round: `docs/OWNER_TEST.md`, tests 1 to 3): a Phone check with fps for an idle map and for a pan on the A56; the PixiJS probe runs in CI; the PF1 profile report is posted.
 
 #### Step 2: Daily clock
 
@@ -130,7 +132,7 @@ Why first: the 30 fps gate can't be judged without a number from the phone, and 
 | #148 | HP2: scale test at 450 provinces (decides 400 or fewer before M2's data work) | Codex (Claude proposed) |
 | #350 | MAPPERF2: antialias and resolution settings tested on the A56 | Codex |
 
-**Check 2:** speeds 1 to 5 work; night stress shows 0 resume drift; desktop at or under 4 ms per day; A56 month time recorded in a Phone check; HP2 result posted.
+**Check 2** (owner round: `docs/OWNER_TEST.md`, tests 1 to 5 at every speed): speeds 1 to 5 work; night stress shows 0 resume drift; desktop at or under 4 ms per day; A56 month time recorded in a Phone check; HP2 result posted.
 
 #### Step 3: Moving map (closes the M1 gate)
 
@@ -144,7 +146,7 @@ Why first: the 30 fps gate can't be judged without a number from the phone, and 
 | #136 | MAP5: easy theatre controls on the map | Codex |
 | #85 | A11: first tap selects the province | Codex |
 
-**Check 3 = M1 gate.**
+**Check 3 = M1 gate** (owner round: `docs/OWNER_TEST.md`, all tests plus the moving-armies test).
 
 #### Alongside (any time; none blocks a step)
 
