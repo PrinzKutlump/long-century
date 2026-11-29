@@ -302,7 +302,7 @@ const ACT={
 improve:d=>{const r=improveDo(me(),d.t);toast(r.txt||r.why);render();},
 ally:d=>{const r=allyDo(me(),d.t);toast(r.txt||r.why);render();},
 influence:d=>{const r=influenceDo(me(),d.t);toast(r.txt||r.why);render();},
- cheat:()=>{me().tr+=1e8;G.cheat=(G.cheat||0)+1;toast("£100 million added to the treasury.");render();},
+ cheat:()=>{if(!LC_TEST_BUILD)return;me().tr+=1e8;G.cheat=(G.cheat||0)+1;toast("£100 million added to the treasury.");render();openSettings();},
  bld:d=>{const p=P(d.p),r=d.b==="rail"?(railCan(me(),p).ok?(startRail(me(),p),{ok:true,txt:"Railway works begin in "+p.n+"."}):{ok:false,txt:railCan(me(),p).why}):startBld(me(),p,d.b);toast(r.txt||r.why);openSheet(provHTML(p));},
  gw:d=>{const r=startGW(me(),d.id);toast(r.txt);render();},dec:d=>{const r=takeDecision(me(),d.id);toast(r.txt);if(r.ok&&window.AUD)AUD.sfx&&AUD.sfx("seal");render();},
  save:()=>{SAVES.set("vic.slot",pack()).then(()=>toast("Saved."),()=>toast("This browser will not let us save."));},load:()=>{let z=null;try{z=SAVES.get("vic.slot");}catch(e){}if(!z){toast("No save.");return;}try{unpack(z);buildMap();render();toast("Loaded.");}catch(e){toast("That save could not be read.");}},
@@ -434,7 +434,6 @@ Object.assign(ACT,{more:()=>openMore(),settings:()=>openSettings(),guide:()=>ope
  goprov:d=>{const p=P(d.p);closeModal();UI.tab="map";closeSheet();render();UI.view.x=p.x-UI.view.w/2;UI.view.y=p.y-UI.view.h/2;applyView();pickProv(d.p);},
  tz:d=>{UI.tz=+d.v;document.documentElement.style.setProperty("--tz",UI.tz);UI._llk="";UI._lf=null;if(typeof placeLabels==="function"&&UI._sc)setTimeout(()=>{mapRect();UI._sc=0;applyView();},0);try{localStorage.setItem("vic.tz",String(UI.tz));}catch(e){}openSettings();}});
 for(const k of["tab","load","import"]){const f=ACT[k];ACT[k]=(d,el)=>{closeModal();f(d,el);if(k==="tab"){const pg=$("#page");if(pg)pg.scrollTop=0;}else UI.readM=G.msgs[0];};}
-{const f=ACT.cheat;ACT.cheat=(d,el)=>{f(d,el);openSettings();};}
 {const f=ACT.cont;ACT.cont=(d,el)=>{f(d,el);if(!$("#start")){UI.tab="map";UI.readM=G.msgs[0];bmRestore();render();atlasHome();}};}
 ACT.theme=d=>{const r=document.documentElement,cur=r.dataset.theme||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"),nx=d.v||(cur==="dark"?"light":"dark");r.dataset.theme=nx;try{localStorage.setItem("vic.theme",nx);}catch(e){}openSettings();};
 PAGES.over=pgOver;PAGES.news=pgDisp;
