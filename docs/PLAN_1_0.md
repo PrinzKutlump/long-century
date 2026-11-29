@@ -124,7 +124,23 @@ Why first: the 30 fps gate can't be judged without a number from the phone, the 
 
 **Check 1** (owner round: `docs/OWNER_TEST.md`, tests 1 to 4): the game saves and loads on the A56; a Phone check with fps for an idle map and for a pan; the PixiJS probe runs in CI; the PF1 profile report is posted.
 
-#### Step 2: Daily clock and speed
+#### Step 2: The real map (owner, 29 Nov 2026, B81: the game is played on the map, so it comes before everything else)
+
+Standard: `docs/MAP_STANDARD.md` (MAPSTD1 #389). Every ticket below must quote its numbers, and every map PR must quote an A56 Atlas fps reading with days running (gate: 30 fps or more).
+
+| Ticket | Work | Agent |
+|---|---|---|
+| #14 | PB4: real geodata run in the public repo (coasts, borders, rivers) | Codex |
+| #144 | MAPDATA1: real province shapes as a geometry asset | Codex |
+| #114 | MAP1: PixiJS renderer layers, level of detail, labels | Codex |
+| #374 | MAPLOOK1: terrain and style, after the owner picks one of three samples | AI Studio |
+| #373 | MAPFEEL1: natural pinch, drag inertia and easing | Codex |
+| #349, #350 | MAPPERF1 and MAPPERF2: reuse badges and labels; antialias and resolution tested on the A56 | Codex |
+| #379, #380 | NAVBUG1 fleets never on land; RAILBUG1 no rail across water | Codex |
+
+**Check 2** (owner round: `docs/OWNER_TEST.md`, map test): real coasts and borders, terrain visible, drag and pinch feel natural, Atlas at 30 fps or more with days running, no ship on land, no rail across the Caspian.
+
+#### Step 3: Daily clock and speed
 
 | Ticket | Work | Agent |
 |---|---|---|
@@ -133,24 +149,19 @@ Why first: the 30 fps gate can't be judged without a number from the phone, the 
 | #108 | DAY4: construction on the daily clock | Codex |
 | #112, #377 | DAY8 + SPEED1: pause and speeds 1 to 5 (one PR; #377 holds the owner's checks) | Codex |
 | #289 | QOL-M1d: staged orders and 1-tap Undo before End Day (BUILD2 relies on it) | Codex |
-| #350 | MAPPERF2: antialias and resolution settings tested on the A56 | Codex |
 
-**Check 2** (owner round: `docs/OWNER_TEST.md`, tests 1 to 5 at every speed): pause and speeds 1 to 5 work; night stress shows 0 resume drift; desktop at or under 4 ms per day; A56 month time recorded in a Phone check.
+**Check 3** (owner round: `docs/OWNER_TEST.md`, tests 1 to 5 at every speed): pause and speeds 1 to 5 work; night stress shows 0 resume drift; desktop at or under 4 ms per day; A56 month time recorded in a Phone check.
 
-#### Step 3: Moving map and calmer screen (closes the M1 gate)
+#### Step 4: Moving armies and calmer screen (closes the M1 gate)
 
 | Ticket | Work | Agent |
 |---|---|---|
-| #114 | MAP1: PixiJS renderer layers and level of detail | Codex |
-| #144 | MAPDATA1: province shapes as a geometry asset (only the part MAP1 needs) | Codex |
-| #373 | MAPFEEL1: natural pinch, drag inertia and easing | Codex |
 | #107 | DAY3: movement and war on the daily clock | Codex |
 | #115 | MAP2: armies and fleets move on the map | Codex |
-| #379 | NAVBUG1: fleets drawn at sea or in port, never on land | Codex |
 | #116 | MAP3: buildings and railways appear on the map | Codex |
 | #375 | UIDENSITY1: smaller, calmer UI; map at least 55% of width (absorbs LAND6 #316) | Codex |
 
-**Check 3 = M1 gate** (owner round: `docs/OWNER_TEST.md`, all tests plus the moving-armies test).
+**Check 4 = M1 gate** (owner round: `docs/OWNER_TEST.md`, all tests plus the moving-armies test).
 
 #### Alongside (any time; none blocks a step)
 
