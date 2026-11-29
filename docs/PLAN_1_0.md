@@ -92,59 +92,61 @@ Work limits: at most 3 tickets in progress at once (Codex 2, AI Studio 1). Ready
 
 ### M1 Living map (estimate: 14 Dec 2026 to 17 Jan 2027)
 
-Refined on 29 Nov 2026 (ticket #366, ledger B77), after the M0 retro (`docs/retro/M0_RETRO.md`) and the project review (`docs/retro/PROJECT_REVIEW_2026-11-29.md`). M1 ends when its gate is met, not on a date (B75); the dates above are an estimate.
+Refined on 29 Nov 2026 (ticket #366, ledger B77), after the M0 retro (`docs/retro/M0_RETRO.md`) and the project review (`docs/retro/PROJECT_REVIEW_2026-11-29.md`). Trimmed the same day after the owner's first A56 test (#371, ledger B79): the nine playtest tickets #372-#380 joined the steps, and 15 tickets that do not serve the gate moved to M2. M1 ends when its gate is met, not on a date (B75); the dates above are an estimate.
 
-**Gate:** Days pass with End Day and speeds 1 to 5; armies, fleets and railways visibly move or grow; pan at 30 fps or more on the A56 during play; 0 resume drift in the night stress run. Each line is proven by a Phone check (#365) or a night-report link.
+**What M1 is about, in one line:** the game runs day by day at a speed you choose, the map moves (armies, fleets, railways, buildings) smoothly on the A56, it saves reliably, and the screen is calmer.
+
+**Gate:** Saves and autosave work on the A56 (save, close the app, load); days pass with pause and speeds 1 to 5; armies, fleets and railways visibly move or grow, fleets only at sea and rails only over land; pan at 30 fps or more on the A56 during play and it feels smooth to the owner; the map keeps at least 55% of the width with a panel open; 0 resume drift in the night stress run. Each line is proven by a Phone check (#365) or a night-report link.
 
 **Done before M1 started:** FX2 #99, FX3 #100, B45a-c #157-#159, HPD1 #171, HPD2 #172. DAY1 #105 and DAY8 #112 are part done: End Day, the day-by-day date and the month progress bar shipped in #152; the systems still settle monthly.
 
 **Owner testing:** one round of about 15 minutes per step, on the newest `build-N` release, using `docs/OWNER_TEST.md` and the Phone check form (#365). Ticket #370, ledger B78.
 
-**Work limits:** Codex at most 2 open PRs, AI Studio 1, Claude 1. A new ticket joins M1 only if it blocks a step's check; otherwise it goes to Parking.
+**Work limits:** Codex at most 2 open PRs, AI Studio 1, Claude 1. A new ticket joins M1 only if it blocks a step's check; otherwise it goes to M2 or Parking.
 
-#### Step 1: Measure first
+#### Step 1: Measure first, and make saving work
 
-Why first: the 30 fps gate can't be judged without a number from the phone, and the review found the PixiJS map rebuilds every army marker each frame.
+Why first: the 30 fps gate can't be judged without a number from the phone, the review found the PixiJS map rebuilds every army marker each frame, and the owner's test showed saving fails on the phone.
 
 | Ticket | Work | Agent |
 |---|---|---|
+| #372 | SAVEBUG1: autosave and slot saves work on the A56 (first task of M1) | Codex |
 | #368 | KEY1: every test APK signed with the same key, so updates keep saves | Codex |
 | #364 | FPS1: performance overlay (fps, worst frame, month time) in test builds | Codex |
 | #365 | PHONE1: Phone check issue form | Claude |
 | #349 | MAPPERF1: the map reuses army badges and labels | Codex |
 | #141 | PL9: tests and probes run on the full app, including the PixiJS map (with #351's checks) | Codex |
 | #102 | PF1: profile slow months; ms per day and save time in the night run (with #352's checks) | Codex (Claude proposed) |
-| #354 | ANDCI2: emulator test checks the game loaded | Codex |
+| #354 | ANDCI2: emulator test checks the game loaded, and saves then loads after a restart | Codex |
 | #356 | ERR1: keep swallowed errors; copy them into the Phone check | Codex |
 
-**Check 1** (owner round: `docs/OWNER_TEST.md`, tests 1 to 3): a Phone check with fps for an idle map and for a pan on the A56; the PixiJS probe runs in CI; the PF1 profile report is posted.
+**Check 1** (owner round: `docs/OWNER_TEST.md`, tests 1 to 4): the game saves and loads on the A56; a Phone check with fps for an idle map and for a pan; the PixiJS probe runs in CI; the PF1 profile report is posted.
 
-#### Step 2: Daily clock
+#### Step 2: Daily clock and speed
 
 | Ticket | Work | Agent |
 |---|---|---|
 | #105 | DAY1: finish the day clock (`G.day`, save epoch, tests count days) | Codex |
 | #106 | DAY2: scheduler for daily, staggered and smoothed systems | Codex |
 | #108 | DAY4: construction on the daily clock | Codex |
-| #112 | DAY8: finish the date controller (speeds 1 to 5, pause) | Codex |
-| #91 | AND7: run the tick in a background worker | Codex |
-| #289 | QOL-M1d: staged orders and 1-tap Undo before End Day | Codex |
-| #148 | HP2: scale test at 450 provinces (decides 400 or fewer before M2's data work) | Codex (Claude proposed) |
+| #112, #377 | DAY8 + SPEED1: pause and speeds 1 to 5 (one PR; #377 holds the owner's checks) | Codex |
+| #289 | QOL-M1d: staged orders and 1-tap Undo before End Day (BUILD2 relies on it) | Codex |
 | #350 | MAPPERF2: antialias and resolution settings tested on the A56 | Codex |
 
-**Check 2** (owner round: `docs/OWNER_TEST.md`, tests 1 to 5 at every speed): speeds 1 to 5 work; night stress shows 0 resume drift; desktop at or under 4 ms per day; A56 month time recorded in a Phone check; HP2 result posted.
+**Check 2** (owner round: `docs/OWNER_TEST.md`, tests 1 to 5 at every speed): pause and speeds 1 to 5 work; night stress shows 0 resume drift; desktop at or under 4 ms per day; A56 month time recorded in a Phone check.
 
-#### Step 3: Moving map (closes the M1 gate)
+#### Step 3: Moving map and calmer screen (closes the M1 gate)
 
 | Ticket | Work | Agent |
 |---|---|---|
 | #114 | MAP1: PixiJS renderer layers and level of detail | Codex |
 | #144 | MAPDATA1: province shapes as a geometry asset (only the part MAP1 needs) | Codex |
+| #373 | MAPFEEL1: natural pinch, drag inertia and easing | Codex |
 | #107 | DAY3: movement and war on the daily clock | Codex |
 | #115 | MAP2: armies and fleets move on the map | Codex |
+| #379 | NAVBUG1: fleets drawn at sea or in port, never on land | Codex |
 | #116 | MAP3: buildings and railways appear on the map | Codex |
-| #136 | MAP5: easy theatre controls on the map | Codex |
-| #85 | A11: first tap selects the province | Codex |
+| #375 | UIDENSITY1: smaller, calmer UI; map at least 55% of width (absorbs LAND6 #316) | Claude |
 
 **Check 3 = M1 gate** (owner round: `docs/OWNER_TEST.md`, all tests plus the moving-armies test).
 
@@ -152,26 +154,26 @@ Why first: the 30 fps gate can't be judged without a number from the phone, and 
 
 | Ticket | Work | Agent | Note |
 |---|---|---|---|
-| #353 | SAVEMIG1: old saves survive 184 to about 400 provinces | Codex | must land before HPW1 #174 in M2 |
-| #170 | PL4: province ids as data | Codex | before any province batch |
+| #376 | BUILD2: new build menu, option D (owner, 29 Nov) | Claude | design doc first, owner approves before code |
+| #378 | DETAIL1: three facts per Lens, refined (owner, 29 Nov) | Codex | |
+| #374 | MAPLOOK1: drawn borders and terrain shading | AI Studio | style sample to the owner first |
+| #380 | RAILBUG1: no railway across water | Codex | |
 | #355 | CIUI1: browser tier runs when UI files change | Codex (Claude proposed) | small CI change |
-| #357 | REL0: versionCode follows the build number | Codex (Claude proposed) | small build change |
-| #358 | SEC1: check text in loaded saves | Codex | |
-| #359 | DOC2: one plan index; project docs refreshed (project part done 29 Nov) | Claude | |
-| #360 | CAL2: seed-7 oddities across stress seeds (analysis only) | Claude | |
+| #357 | REL0: versionCode follows the build number | Codex (Claude proposed) | pairs with KEY1 |
 | #346 | MS1: milestones end on progress (B75) | Claude | |
-| #149 | SEA1: sea zones for fleets, trade and blockades | Codex | owner decision: M1 or M2 |
-| #227, #228 | LAND6 tablets, ART1440 art sizes | Codex, AI Studio | owner decision: M1 or M2 |
-| #300 | AQ3: asset quality gate | Codex | owner decision: M1 or M2 |
-| #316 | LAND6: Works board header on short screens | Codex | |
-| #319 | A20: Ottoman land path from Jerusalem to Egypt | Codex | |
-| #14 | PB4: re-run the geodata workflow | Codex | |
+
+#### Moved to M2 on 29 Nov 2026 (owner: "Yes do it")
+
+None of these blocks the M1 gate. #148 HP2, #170 PL4 and #353 SAVEMIG1 open M2, because they must land before any new provinces (HPW1 #174).
+
+#148 HP2, #170 PL4, #353 SAVEMIG1, #358 SEC1, #360 CAL2, #359 DOC2, #149 SEA1, #227 LAND6 tablets, #228 ART1440, #300 AQ3, #319 A20, #14 PB4, #136 MAP5, #91 AND7 (back to M1 only if PF1 shows the month is too slow on the A56), #85 A11 (tap_probe already passes; the owner test watches it). #316 LAND6 Works header is folded into #375 and #376.
 
 #### Owner decisions for M1
 
-- [ ] Agree to the three steps and their checks.
-- [ ] SEA1 #149, LAND6 #227, ART1440 #228 and AQ3 #300: keep them in M1 "alongside", or move them to M2.
-- [ ] Claude takes #102, #148, #355 and #357 so Codex is not the only builder (Codex would still have 24 M1 tickets).
+- [x] Add the playtest tickets and trim M1 (29 Nov 2026, owner: "Yes do it").
+- [x] BUILD2 option D; DETAIL1 option A, refined (29 Nov 2026).
+- [ ] Agree to the three steps and their checks (merge this PR).
+- [ ] Claude takes #102, #355 and #357 so Codex is not the only builder (Codex would go from 26 to 23 M1 tickets).
 - [ ] Retro recommendations R2 to R9 (`docs/retro/M0_RETRO.md` section 7) are still open; R1 and R10 are now #365 and #364.
 
 ### M2 Vertical slice (18 Jan to 14 Feb 2027)
@@ -246,8 +248,8 @@ Tickets per milestone and agent:
 | Milestone | Codex | AI Studio | Owner | Claude |
 |---|---|---|---|---|
 | M0 | 12 | 3 | 1 | 1 |
-| M1 | 28 (24 if Claude takes 4) | 1 | 0 | 4 (8) |
-| M2 | 13 | 10 | 0 | 0 |
+| M1 | 26 (23 if Claude takes 3) | 1 | 0 | 4 (7) |
+| M2 | 25 | 11 | 0 | 2 |
 | M3 | 19 | 3 | 0 | 0 |
 | M4 | 0 | 1 | 0 | 0 |
 

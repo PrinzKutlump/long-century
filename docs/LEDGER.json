@@ -739,7 +739,7 @@
    "id": "B77",
    "ask": "Merge the retro and review PRs; recheck and refine the M1 plan (owner's words: 'Merge. And recheck m1 plan and refine it')",
    "status": "unverified",
-   "note": "from owner, Claude chat 29 Nov 2026, #363; tickets #364, #365, #366"
+   "note": "from owner, Claude chat 29 Nov 2026, #363; tickets #364, #365, #366; 29 Nov: playtest tickets #372-#380 added to the steps, 15 tickets moved to M2, #316 folded (owner: \"Yes do it\")"
   },
   {
    "id": "B78",
