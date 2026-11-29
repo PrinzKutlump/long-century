@@ -92,8 +92,8 @@ Checked on the web on 29 Nov 2026. Sources at the end. Each finding has a change
 
 | Game | What it does | What players say | Change in this design |
 |---|---|---|---|
-| Europa Universalis IV | Macrobuilder: build by tapping provinces on the map; one tab colours provinces by how well an investment pays | Players still ask for "build in all"; popular mods build as many as the treasury allows, in batches of 5 or 10, with a reserve | Build lens (3.1), batch buttons and a money reserve in rules (3.3) |
-| Victoria 3 | One queue you can reorder; every lens has a map mode and a sortable list; auto-expand keeps a building growing | Anger when the queue moved one click further away; auto-expand cuts work but over-builds | Queue one tap away (3.4); list twin of the lens (3.1); standing rules stop at a payback limit (3.3) |
+| Europa Universalis IV | Macrobuilder: build by tapping provinces on the map; one tab colours provinces by how well an investment pays | Players still ask for "build in all"; popular mods build as many as the treasury allows, in batches of 5 or 10, with a reserve | Build lens; batches and reserve in rules |
+| Victoria 3 | One queue you can reorder; every lens has a map mode and a sortable list; auto-expand keeps a building growing | Anger when the queue moved one click further away; auto-expand cuts work but over-builds | Queue one tap away; lens list twin; rules stop at a payback limit |
 | Stellaris | Planet automation builds for you by a goal | Players find it hard to see what it is doing, and complain when it stops working on large empires | Every rule order is logged in the dispatches; rules can be paused (3.3) |
 | Civilization VI | A placement lens shows good and blocked tiles once you choose a district | Players ask for that lens before choosing, to plan ahead | Build lens with building chips works before any choice (3.1) |
 | Anno 1800 | Blueprint mode: plan buildings as ghosts with no cost, then build each with one click when you have the goods | Players wanted to copy and reuse plans | Waiting orders shown faintly on the map and started by themselves (3.4); saved rules can be reused (later) |
