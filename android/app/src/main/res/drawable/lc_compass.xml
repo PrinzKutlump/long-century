@@ -1,0 +1,15 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp" android:height="108dp" android:viewportWidth="512" android:viewportHeight="512">
+    <!-- Compass artwork from public/icon.svg. -->
+    <path android:fillColor="#141B26" android:pathData="M0,0H512V512H0Z" />
+    <group android:pivotX="256" android:pivotY="256" android:scaleX="0.72" android:scaleY="0.72">
+        <path android:fillColor="#7E1928" android:strokeColor="#D4AF5C" android:strokeWidth="12"
+            android:pathData="M50,256a206,206 0,1 1,412 0a206,206 0,1 1,-412 0" />
+        <path android:fillColor="#D4AF5C" android:pathData="M256,58L292,220L256,256L454,256L292,292L256,256L256,454L220,292L256,256L58,256L220,220Z" />
+        <path android:fillColor="#947230" android:pathData="M256,58L220,220L256,256ZM454,256L292,220L256,256ZM256,454L292,292L256,256ZM58,256L220,292L256,256Z" />
+        <path android:fillColor="#141B26" android:strokeColor="#D4AF5C" android:strokeWidth="10"
+            android:pathData="M174,256a82,82 0,1 1,164 0a82,82 0,1 1,-164 0" />
+        <path android:fillColor="#F6EEDC" android:pathData="M206,286h100l10,-56l-34,24l-26,-44l-26,44l-34,-24Z" />
+        <path android:fillColor="#D4AF5C" android:pathData="M206,294h100v14h-100Z" />
+    </group>
+</vector>

@@ -15,7 +15,7 @@ function hexMix(a,b,t){const p=x=>[1,3,5].map(i=>parseInt(x.slice(i,i+2),16)),A=
 function heat(t){t=clamp(t,0,1);return t<.5?hexMix("#e8e3c8","#e0a54a",t*2):hexMix("#e0a54a","#a8322a",(t-.5)*2);}
 const TERC={p:"#c9d6a0",h:"#b7b07a",m:"#9a8f7e",f:"#6f9a64",j:"#4f8a55",d:"#e3d29a",s:"#d1c98d"};
 function provColor(p){const m=UI.mode;if(p.waste)return"#d9d2bf";if(m==="ter")return TERC[p.t];
- if(m==="pol"){if(!p.o)return p.colz?"#d8cdb0":"#ece4cf";const c=G.c[p.o];let col=c.col;if(p.col===0)col=hexMix(col,"#ffffff",.35);if(p.ctl&&p.ctl!==p.o)col=hexMix(col,p.ctl==="REB"?"#222222":G.c[p.ctl].col,.5);return col;}
+ if(m==="pol"){if(!p.o)return p.colz?"#d8cdb0":"#ece4cf";const c=G.c[p.o];let col=c.col;if(p.col===0)col=hexMix(col,"#ffffff",.35);if(p.ctl&&p.ctl!==p.o)col=hexMix(col,p.ctl==="REB"?"#222222":G.c[p.ctl].col,.5);return typeof eraCol==="function"?eraCol(col):col;}
  if(!p.o)return"#ece4cf";
  if(m==="dip"){const pl=me(),o=p.o;if(o===pl.tag)return"#5e9b5e";if(hostile(pl.tag,o))return"#c0413a";if(pl.ally.includes(o))return"#4f7fbf";if(G.c[o].sphere===pl.tag)return"#8fb8de";const r=pl.rel[o]||0;return r>40?"#b9d4b0":r<-40?"#e4b2a6":"#e8e1cf";}
  if(m==="pop")return heat(Math.log10(1+p.pop/Math.max(1,WP[p.id].a)*40)/2.2);
@@ -302,7 +302,7 @@ const ACT={
 improve:d=>{const r=improveDo(me(),d.t);toast(r.txt||r.why);render();},
 ally:d=>{const r=allyDo(me(),d.t);toast(r.txt||r.why);render();},
 influence:d=>{const r=influenceDo(me(),d.t);toast(r.txt||r.why);render();},
- cheat:()=>{me().tr+=1e8;G.cheat=(G.cheat||0)+1;toast("£100 million added to the treasury.");render();},
+ cheat:()=>{if(!LC_TEST_BUILD)return;me().tr+=1e8;G.cheat=(G.cheat||0)+1;toast("£100 million added to the treasury.");render();openSettings();},
  bld:d=>{const p=P(d.p),r=d.b==="rail"?(railCan(me(),p).ok?(startRail(me(),p),{ok:true,txt:"Railway works begin in "+p.n+"."}):{ok:false,txt:railCan(me(),p).why}):startBld(me(),p,d.b);toast(r.txt||r.why);openSheet(provHTML(p));},
  gw:d=>{const r=startGW(me(),d.id);toast(r.txt);render();},dec:d=>{const r=takeDecision(me(),d.id);toast(r.txt);if(r.ok&&window.AUD)AUD.sfx&&AUD.sfx("seal");render();},
  save:()=>{SAVES.set("vic.slot",pack()).then(()=>toast("Saved."),()=>toast("This browser will not let us save."));},load:()=>{let z=null;try{z=SAVES.get("vic.slot");}catch(e){}if(!z){toast("No save.");return;}try{unpack(z);buildMap();render();toast("Loaded.");}catch(e){toast("That save could not be read.");}},
@@ -414,7 +414,7 @@ function pgOver(){const c=me(),st=c.stat||{},nf=natFig(c),rank=G.rank.indexOf(c.
  const secs=[["The minister's brief","Brief",briefFrame()],["The state of the nation","State",s0],["Rivals compared with us","Rivals",s1],["Wars and fronts","Wars",s2],["Budget this month","Budget",s3],["Unrest hotspots","Unrest",s4],["Cabinet agenda","Agenda",agendaHTML(c)],["Objectives","Goals",objHTML()]];
  const resume=UI.resumedAt===G.t?`<section class="card"><h2>Campaign resumed</h2><p>${esc(c.n)} · ${dateStr(G.t)}</p>${G.card?'<button class="btn" data-a="cardshow">Review pending decision</button>':""}<button class="btn" data-a="tab" data-t="works">Review construction queue</button></section>`:"";
  const outcome=c.historicalOutcome;
- return nationalOrders()+resume+quick+(outcome?`<section class="card"><h2>Punjab campaign outcome</h2><p>${esc(outcome.status)} · ${dateStr(outcome.month)}</p><p>Basic needs ${outcome.welfare}% · Schools ${outcome.schools}</p></section>`:"")+punjabChallengeHTML(c)+`<header class="headpiece">${VIG}<h1>The State of the Nation</h1><div class="sub">A summary for ${headTitle(c)}</div>${HEADORN}</header>${coachHTML("over")}<nav class="jumpbar" aria-label="Sections on this page">${secs.map((s,i)=>`<button data-a="jumpsec" data-i="${i}">${s[1]}</button>`).join("")}</nav>${alertsHTML()}${secs.map((s,i)=>frame(i,s[0],s[2])).join("")}${TAILORN}`;}
+ return nationalOrders()+resume+quick+(outcome?`<section class="card"><h2>Punjab campaign outcome</h2><p>${esc(outcome.status)} · ${dateStr(outcome.month)}</p><p>Basic needs ${outcome.welfare}% · Schools ${outcome.schools}</p></section>`:"")+punjabChallengeHTML(c)+(typeof chronCard==="function"?chronCard():"")+`<header class="headpiece">${VIG}<h1>The State of the Nation</h1><div class="sub">A summary for ${headTitle(c)}</div>${HEADORN}</header>${coachHTML("over")}<nav class="jumpbar" aria-label="Sections on this page">${secs.map((s,i)=>`<button data-a="jumpsec" data-i="${i}">${s[1]}</button>`).join("")}</nav>${alertsHTML()}${secs.map((s,i)=>frame(i,s[0],s[2])).join("")}${TAILORN}`;}
 /* ---------- Dispatches: the existing news and decision content, for now ---------- */
 function pgDisp(){UI.readM=G.msgs[0];const k=G.card;return pgNews().replace("<h1>News</h1>","<h1>Dispatches</h1>"+(k?`<div class="card warn"><h2>A decision awaits</h2><p><b>${esc(k.title)}</b></p><p class="small muted">${esc(k.txt)}</p><div class="row"><button class="btn pri" data-a="cardshow">Decide now</button></div></div>`:"")).replace('<div class="card news">','<div class="card news"><h2>Recent news</h2>');}
 /* ---------- framed sections: collapse state is remembered ---------- */
@@ -434,7 +434,6 @@ Object.assign(ACT,{more:()=>openMore(),settings:()=>openSettings(),guide:()=>ope
  goprov:d=>{const p=P(d.p);closeModal();UI.tab="map";closeSheet();render();UI.view.x=p.x-UI.view.w/2;UI.view.y=p.y-UI.view.h/2;applyView();pickProv(d.p);},
  tz:d=>{UI.tz=+d.v;document.documentElement.style.setProperty("--tz",UI.tz);UI._llk="";UI._lf=null;if(typeof placeLabels==="function"&&UI._sc)setTimeout(()=>{mapRect();UI._sc=0;applyView();},0);try{localStorage.setItem("vic.tz",String(UI.tz));}catch(e){}openSettings();}});
 for(const k of["tab","load","import"]){const f=ACT[k];ACT[k]=(d,el)=>{closeModal();f(d,el);if(k==="tab"){const pg=$("#page");if(pg)pg.scrollTop=0;}else UI.readM=G.msgs[0];};}
-{const f=ACT.cheat;ACT.cheat=(d,el)=>{f(d,el);openSettings();};}
 {const f=ACT.cont;ACT.cont=(d,el)=>{f(d,el);if(!$("#start")){UI.tab="map";UI.readM=G.msgs[0];bmRestore();render();atlasHome();}};}
 ACT.theme=d=>{const r=document.documentElement,cur=r.dataset.theme||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"),nx=d.v||(cur==="dark"?"light":"dark");r.dataset.theme=nx;try{localStorage.setItem("vic.theme",nx);}catch(e){}openSettings();};
 PAGES.over=pgOver;PAGES.news=pgDisp;

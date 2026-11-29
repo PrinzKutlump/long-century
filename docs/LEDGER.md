@@ -3,7 +3,7 @@
 Generated from docs/LEDGER.json by tools/ledger.py. Do not edit by hand.
 Rules: docs/DEV_WORKFLOW.md section 'Feature ledger'. Done rows stay forever for later audits.
 
-Totals: done 26, partial 17, missing 9, unverified 45, closed 2  (audited 2026-11-25)
+Totals: done 30, partial 18, missing 9, unverified 45, closed 2  (audited 2026-11-25)
 
 ## A. Devlet-i Aliyye asks (Ottoman 1911+ game) as carried into the Long Century
 
@@ -24,11 +24,11 @@ Totals: done 26, partial 17, missing 9, unverified 45, closed 2  (audited 2026-1
 | A13 | Improve naval training and quality | missing | ticket #39 |  |
 | A14 | Modernise administration, army, navy, education, constitution with historical projects | partial | modern.js and prog_tanzimat.js exist; navy, education, constitution unverified |  |
 | A15 | Red Sea fleet can return to the Mediterranean | done | AUD4 (#73) on 26b4e11: ASW to CAI sea-only route exists at start. The Suez project adds the canal lane. | 2026-11-28 |
-| A16 | Mobile-friendly | partial | AUD5: 74 of 74 portrait checks at 360 and 390 px passed on the earlier UI. Landscape tooling and fit must be verified under #219 and #218. |  |
+| A16 | Mobile-friendly | partial | AUD5: 74 of 74 portrait checks at 360 and 390 px passed on the earlier UI. LAND4 (#286), LAND5 (#285) and LAND5b (#325) added landscape fit fixes and checks at 640x360 and 915x412 with 125% text. |  |
 | A17 | Second scenario: Bolsheviks publish Sykes-Picot, Arab revolt turns loyal, play through WWII with interwar events, tech, industry, finance | missing | ticket #40 |  |
 | A18 | Liquid-glass old-book look with borders and images | missing | ticket #41; owner 27 Nov: liquid glass is optional, the target is a modern UI (B20) |  |
 | A19 | Small randomness in events and combat; decisions that feel purposeful | unverified | audit |  |
-| A20 | Conquer Egypt and Libya from Jerusalem; invade Greece by land | unverified | regions exist (PR #48); invasion path from Jerusalem not tested |  |
+| A20 | Conquer Egypt and Libya from Jerusalem; invade Greece by land | partial | war declaration crash fixed (#74, #283); test_aud4.js declares war on EGY and GRE and fights at CAI and ATH; land invasion path from Jerusalem still untested (ticket #319) |  |
 | A21 | Order ships from shipyards; US shipyards and unique ships | missing | ticket #42 |  |
 | A22 | Forts: no queue or build past max level | done | Ticket #36: queue admission counts active and waiting levels; AUD1 checks rejection and notices. | 2026-11-25 |
 | A23 | Taxes by category with sector effects | partial | tax change moves income (PR #35 probe); categories per sector unverified |  |
@@ -87,7 +87,7 @@ Totals: done 26, partial 17, missing 9, unverified 45, closed 2  (audited 2026-1
 | B39 | A small progress bar or indicator beside the date (the #hdr-when header) showing how far the current month has run as days pass | partial | from owner, Claude chat 27 Nov 2026; first slice in DAY1a (ui_day.js): End Day, weekday date in #hdr-date, month bar, daily ticker; engine still settles monthly until DAY2-DAY7 |  |
 | B40 | Use Google AI Studio's AI features where the game needs them (images, video, voice, Search data, Maps, chatbot, Three.js 3D, music generation, database and sign-in, transcription), planned and put on the claims board for AI Studio to implement | unverified | from owner, Claude chat 27 Nov 2026 (screenshots of AI Studio's Add AI features); owner 27 Nov: offline rule relaxed (B41), AI art allowed (B42), revenue by ads (B43) |  |
 | B41 | Online features are welcome and encouraged, but the game must still work fully offline | unverified | from owner, Claude chat 27 Nov 2026 ("relax rules about offline, but it should work offline") |  |
-| B42 | AI-made art can be added (replaces the earlier no-AI-images rule) | unverified | from owner, Claude chat 27 Nov 2026 ("ai made art can be added") |  |
+| B42 | AI-made art can be added (replaces the earlier no-AI-images rule) | done | from owner, Claude chat 27 Nov 2026 ("ai made art can be added"); done: docs/ASSETS.md AI kind (owner 27 Nov) | 2026-11-27 |
 | B43 | Revenue through ads and similar (in-app purchases etc.); encourage online use | unverified | from owner, Claude chat 27 Nov 2026 ("revenue generation will be through ads and etc") |  |
 | B56 | 2.5D map: a rich 2D map with depth (shaded terrain, shadows, slight tilt), with units visible on the map that feel good and raise engagement | unverified | from owner, Claude chat 27 Nov 2026 ("2.5d but having units on map feel good and get more engagement") |  |
 | B57 | Theatre orders stay, but commanding must be enjoyable with easy controls | unverified | from owner, Claude chat 27 Nov 2026 ("theater orders but make it enjoyable and easy controls") |  |
@@ -98,7 +98,7 @@ Totals: done 26, partial 17, missing 9, unverified 45, closed 2  (audited 2026-1
 | B48 | Sea areas are needed (sea zones for fleets, trade and blockades) | unverified | from owner, Claude chat 27 Nov 2026 |  |
 | B49 | Historical great projects added for each region and nation | unverified | from owner, Claude chat 27 Nov 2026 |  |
 | B50 | No 3 MB size limit for the Play Store app; size only within Play's own limits | unverified | from owner, Claude chat 27 Nov 2026 |  |
-| B51 | Remove the cheat option from the public release; keep it in test builds | unverified | from owner, Claude chat 27 Nov 2026 |  |
+| B51 | Remove the cheat option from the public release; keep it in test builds | done | from owner, Claude chat 27 Nov 2026; CHEAT1 (#146), release and test modes verified by tools/vite_smoke.py | 2026-11-29 |
 | B52 | Daily events: short ticker items for each day's progression, reflecting the day-based turn logic | partial | from owner, Claude chat 27 Nov 2026; first slice in DAY1a (ui_day.js): End Day, weekday date in #hdr-date, month bar, daily ticker; engine still settles monthly until DAY2-DAY7 |  |
 | B53 | The date display (hdr-date) moves from a monthly display to a full day-by-day calendar | partial | from owner, Claude chat 27 Nov 2026; first slice in DAY1a (ui_day.js): End Day, weekday date in #hdr-date, month bar, daily ticker; engine still settles monthly until DAY2-DAY7 |  |
 | B54 | Assign every task to AI Studio, Codex or Claude; tell the owner when assignment is done so he can ask them to start; keep token use efficient for all | done | from owner, Claude chat 27 Nov 2026; every open ticket labelled for:claude (25), for:codex (64) or for:aistudio (12); #83 waits for the owner's file; COORDINATION.md §5 takes the first Ready ticket with your label | 2026-11-27 |
@@ -109,7 +109,12 @@ Totals: done 26, partial 17, missing 9, unverified 45, closed 2  (audited 2026-1
 | B62 | Wow factor: creative, music, history and graphics direction for 1.0, learning from competitor games (living atlas that ages by era, signature moments, adaptive score, history against you, people who age, first five minutes) | unverified | from owner, Claude chat 28 Nov |  |
 | B63 | Allow the SIL Open Font License for font files only (period fonts such as IM Fell, Playfair, Cormorant, Libre Caslon); OFL.txt ships beside each font | done | from owner, Claude chat 28 Nov; done: PR #200, docs/ASSETS.md and tools/assets_check.py, 28 Nov | 2026-11-28 |
 | B64 | Owner downloads of free resources the agents cannot fetch (list in Claude doc 'Free Resources to Download'); first batch: Natural Earth 10m physical vectors and 50m relief rasters | done | from owner, Claude chat 28 Nov; done: PR #202, data/raw/geo/natural_earth/; later download batches get new rows | 2026-11-28 |
-| B65 | Codex setup: GitHub access, one-time environment setup (Node packages, Playwright, Chrome), internet limited to package sites, automatic PR review if the plan offers it | unverified | from owner request issue #153 |  |
-| B66 | Visible mobile usability fixes alongside the nightly work: default PixiJS map, reachable Research, usable build menu, sheets that leave the map visible, and simpler building orders | unverified | M0 in docs/PLAN_1_0.md. Map, Research, sheets and simpler building landed via #225, #213, #212 and #226. Build-menu acceptance remains open on #208. |  |
+| B65 | Codex setup: GitHub access, one-time environment setup (Node packages, Playwright, Chrome), internet limited to package sites, automatic PR review if the plan offers it | done | done 29 Nov 2026 (#203 closed): Codex pushes t/ branches and opens PRs through the GitHub connector (gh pr create is blocked by GraphQL), Node 24 environment with the tools, internet limited to package domains plus github.com, automatic review on | 2026-11-29 |
+| B66 | Visible mobile usability fixes alongside the nightly work: default PixiJS map, reachable Research, usable build menu, sheets that leave the map visible, and simpler building orders | unverified | M0 in docs/PLAN_1_0.md. Map, Research, sheets and simpler building landed via #225, #213, #212 and #226. Build menu landed in #288; owner check on the A56 is ticket #320. |  |
 | B67 | Landscape only: the game is played with the phone held sideways; revise the plans, layout rules and tickets for landscape | unverified | from owner, Claude chat 28 Nov ('Go for landscape only and revise plans accordingly') |  |
 | B68 | Resolution target 1440p for future-proofing: tablets, high-end phones, iPhones and foldables | unverified | from owner, Claude chat 28 Nov ('resolution should be 1440p for future proofing for tablets and higher end phones and iphones and foldables') |  |
+| B69 | Audit 28 Nov recommendations approved: review rule (Claude reviews Codex, Codex reviews Claude), stability freeze, Claude pauses WOW for FX2 and FX3, Ready list about 12, AI Studio zip rules (BASE.txt, MANIFEST.txt), auto-merge for docs and data PRs, delete merged branches, finish Codex setup #203 | unverified | from owner request #261 (29 Nov 2026) |  |
+| B70 | Save file size limit of 1 MB relaxed (lifted with the other constraints) | done | from owner request #261 (29 Nov 2026); done: PR #263 (CLAUDE.md budgets) | 2026-11-29 |
+| B71 | Evaluate the latest Godot, Summer Engine, Unity and Rust/WASM for hot loops as fallback or alternative engines to the current JavaScript, Capacitor and PixiJS stack; written comparison and recommendation | unverified | from from owner, Claude chat 29 Nov ('yes add it to ledger to evaluate latest godot, summer engine and unity'; Rust/WASM added 'yes add'); ticket #253; starts after AND4 / #81 result (M0 closes 13 Dec) |  |
+| B72 | Asset quality rules: music in stereo with high bitrate and layers; pictures high resolution and 3D-looking with depth | unverified | from from owner, 29 Nov 2026: "from now on add a rule for music to be stereo and have high bitrate and layers to make it better. picture must be high resolution and look 3d with depth." (ticket #294) |  |
+| B73 | Automate the four agents and cut token waste: one ops guide, tool-use rules, daily jobs | unverified | from  |  |

@@ -80,7 +80,7 @@ Then the flags and interface files (build.py appends these after the engine list
 
 ## Budgets
 - At most 130 ms per month at 1936 (century.js msPerMonth); becomes 4 ms per day with the daily clock (DAY9).
-- Save file at most 1 MB (century.js saveBytes) until SV3; then save time ≤ 300 ms and load ≤ 3 s.
+- Save file: no fixed size cap (owner, 29 Nov 2026, #261, ledger B70). Watch save time ≤ 300 ms and load ≤ 3 s; report size in every PR.
 - Landscape only (owner, 28 Nov 2026, B67): layout rules in docs/LANDSCAPE.md. Test at 915x412 and 640x360.
 - Map at least 55% of the screen width when a panel is open.
 - Rail plus top strip at most 15% of the screen.
@@ -89,6 +89,7 @@ Then the flags and interface files (build.py appends these after the engine list
 100–150 words: commit, observed result with numbers, tests run, first remaining risk. Full logs stay in GitHub artifacts; quote only the first failing test, seed, month and state difference.
 
 ## Token rules
+- Full rules and the agent split: docs/AGENT_OPS.md (section 3). Always filter `gh api` output with `--jq`; one batched command beats five calls; regenerate generated files instead of merging them by hand.
 - Briefs about 300 words; point at the issue for acceptance checks.
 - Read plans by section only, never the whole plan file.
 - Screenshots: at most one per review, and only for UI tickets.

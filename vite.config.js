@@ -22,7 +22,11 @@ const uiFiles = [
   "ui8.js",
   "ui9.js",
   "ui_audio.js",
-  "ui_day.js"
+  "ui_day.js",
+  "ui_moments.js",
+  "ui_opening.js",
+  "ui_music.js",
+  "ui_motion.js"
 ];
 
 function readSrc(file) {
@@ -43,7 +47,7 @@ function buildEngineBundle() {
 }
 
 function buildFullClassicBundle() {
-  const parts = [buildEngineBundle()];
+  const parts = [`const LC_TEST_BUILD = ${process.env.LC_TEST_BUILD === "1"};`, buildEngineBundle()];
   for (const file of uiFiles) {
     parts.push(`\n/* === src/${file} === */\n` + readSrc(file));
   }

@@ -3,7 +3,7 @@ import os
 import subprocess
 with open("engine-files.json", encoding="utf8") as manifest:
     JS = json.load(manifest)
-JS += ["flags.js", "ui.js", "ui2.js", "ui3.js", "ui4.js", "ui5.js", "ui6.js", "ui7.js", "ui8.js", "ui9.js", "ui_audio.js", "ui_day.js"]
+JS += ["flags.js", "ui.js", "ui2.js", "ui3.js", "ui4.js", "ui5.js", "ui6.js", "ui7.js", "ui8.js", "ui9.js", "ui_audio.js", "ui_day.js", "ui_moments.js", "ui_opening.js", "ui_music.js", "ui_motion.js"]
 def read_src(f):
     """Plain JS is read as is; TypeScript engine files (src/engine/*.ts) are stripped to JS by Node, the same way build.mjs and Vite do."""
     if not f.endswith(".ts"):
@@ -24,7 +24,9 @@ codec_copy=codec.replace("http://zlib.net/manual.html#Advanced","zlib.net/manual
 build_number = os.environ.get("LC_BUILD_NUMBER", "")
 if not build_number.isascii() or not build_number.isdecimal():
     build_number = ""
-js="\n;\n".join([f"const LC_BUILD_NUMBER = {json.dumps(build_number)};", codec] + [read_src(f) for f in JS])
+test_build = os.environ.get("LC_TEST_BUILD") == "1"
+js="\n;\n".join([f"const LC_BUILD_NUMBER = {json.dumps(build_number)};",
+                  f"const LC_TEST_BUILD = {json.dumps(test_build)};", codec] + [read_src(f) for f in JS])
 html=f"""<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>The Long Century</title><style>{css}</style></head><body><script type="text/plain" id="codec-src">{codec_copy}</script><script>{js}</script></body></html>"""
 os.makedirs("dist",exist_ok=True)
 open("dist/long-century.html","w",encoding="utf8").write(html)

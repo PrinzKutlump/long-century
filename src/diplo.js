@@ -12,7 +12,17 @@ function nextWarId(){
 }
 function warScore(win,lose,amt){if(win==="REB"||lose==="REB")return;for(const w of G.wars){const sw=w.att.includes(win)?1:w.def.includes(win)?2:0,sl=w.att.includes(lose)?1:w.def.includes(lose)?2:0;if(!sw||!sl||sw===sl)continue;w.ws=clamp(w.ws+(sw===1?amt:-amt),-100,100);}}
 function joinWar(w,tag,side){const c=G.c[tag];if(!c||!c.alive||c.war.includes(w.id))return;(side===1?w.att:w.def).push(tag);c.war.push(w.id);}
-function declareWar(att,def,goal){const A=G.c[att],D=G.c[def];if(!A||!D||A.war.some(x=>D.war.includes(x)))return null;if((A.truce[def]||0)>G.t)return null;
+function declareWar(att,def,goal){
+ const A=G.c[att],D=G.c[def];
+ if(!A||!D||A.war.some(x=>D.war.includes(x))||(A.truce[def]||0)>G.t)return null;
+ if(typeof goal==="string")goal={k:goal};
+ const kind=goal?.k==="conquest"?"conquer":goal?.k;
+ const province=goal?.prov??goal?.p;
+ if(!Object.hasOwn(WARGOALS,kind)||((province||kind==="conquer"||kind==="colony")&&!P(province))){
+  msg("diplomacy","War declaration refused: invalid war goal or target province.");
+  return null;
+ }
+ if(kind!==goal.k||province!==goal.prov||!goal.tag)goal={...goal,k:kind,tag:goal.tag||def,prov:province};
  if(!goal.hist&&!goal.cong&&goal.k!=="contain"&&crisisWorthy(A,D)&&rng()<CONG_P){const h=crisisOpen(A,D,goal);if(h)return h.w||null;}
  const w={id:nextWarId(),att:[],def:[],goal,ws:0,start:G.t};G.wars.push(w);joinWar(w,att,1);joinWar(w,def,2);
  if(!goal.managed){for(const t of D.ally)if(G.c[t]&&G.c[t].alive&&!(G.c[t].truce[att]>G.t)&&rng()<.85&&t!==att)joinWar(w,t,2);if(D.sphere&&G.c[D.sphere]&&D.sphere!==att)joinWar(w,D.sphere,2);
@@ -41,7 +51,8 @@ function peaceMonth(){for(const w of G.wars.slice()){const A=G.c[w.att[0]],D=G.c
    }
    if(w.stalemate>=6){endWar(w,"white");continue;}
   }else w.stalemate=0;
-  if(pl)continue;if(w.ws>=need)aiPeace(w,1,w.ws-need);else if(w.ws<=-Math.max(25,need*.6)||(age>36&&w.ws<-10))aiPeace(w,2,-w.ws-Math.max(25,need*.6));else if(age>60&&Math.abs(w.ws)<20)endWar(w,"white");}}
+  if(pl)continue;if(w.ws>=need)aiPeace(w,1,w.ws-need);else if(w.ws<=-Math.max(25,need*.6)||(age>36&&w.ws<-10))aiPeace(w,2,-w.ws-Math.max(25,need*.6));else if(age>(w.july?48:36)){if(Math.abs(w.ws)<20)endWar(w,"white");else if(w.ws>=20)settleLong(w,1);}}} /* FX2: a long AI war ends near even in the old borders, or the side ahead takes what its score buys */
+function settleLong(w,side){const keys=[];for(const i of dealMenu(w,side))if(i.k!=="goal"&&dealVerdict(w,side,keys.concat(i.key)).ok)keys.push(i.key);return keys.length?applyDeal(w,side,keys):endWar(w,"white");}
 function peaceOffer(w,kind){const need=WARGOALS[w.goal.k].ws,me=G.player,side=w.att.includes(me)?1:2;
  if(kind==="enforce"&&side===1){if(w.ws>=need){endWar(w,"att");return{ok:true,txt:"They accept our terms."};}return{ok:false,txt:"They refuse: we need war score "+need+", we have "+Math.round(w.ws)+"."};}
  if(kind==="deal"){const keys=arguments[2]||[],v=dealVerdict(w,side,keys);if(!v.ok)return{ok:false,txt:v.why};const did=applyDeal(w,side,keys);return{ok:true,txt:"Peace is signed"+(did.length?": "+did.join(", "):"")+"."};}

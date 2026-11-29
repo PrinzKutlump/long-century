@@ -2,9 +2,9 @@
 
 Serves dist/ with `npx vite preview`, opens it in headless Chrome at phone size, starts a game,
 opens Settings, and fails on any page error, a missing Sound row, or a request for a missing file.
-Run after `npx vite build`:  python3 tools/vite_smoke.py
+Run with the same LC_TEST_BUILD setting as `npx vite build`:  python3 tools/vite_smoke.py
 """
-import os, signal, subprocess, sys, time, urllib.request
+import os, shutil, signal, subprocess, sys, time, urllib.request
 from playwright.sync_api import sync_playwright
 
 PORT = 4173
@@ -30,7 +30,8 @@ def main():
     try:
         wait_up(server)
         with sync_playwright() as p:
-            b = p.chromium.launch(executable_path="/usr/bin/google-chrome", args=["--no-sandbox"])
+            chrome = shutil.which("google-chrome") or shutil.which("chromium")
+            b = p.chromium.launch(executable_path=chrome, args=["--no-sandbox"])
             page = b.new_page(viewport={"width": 390, "height": 844})
             page.on("pageerror", lambda e: problems.append("page error: " + str(e)[:200]))
             page.on("response", lambda r: r.status >= 400 and problems.append(f"HTTP {r.status} {r.url}"))
@@ -47,8 +48,18 @@ def main():
             page.wait_for_timeout(300)
             if not page.evaluate("[...document.querySelectorAll('[data-a=sndset]')].length === 3"):
                 problems.append("Settings has no Sound row (ui_audio.js missing from the bundle?)")
-            if not page.evaluate("document.body.innerText.includes('100')"):
-                problems.append("Settings text does not mention the £100 million cheat")
+            expected_cheat = os.environ.get("LC_TEST_BUILD") == "1"
+            cheat = page.locator('#modal [data-a="cheat"]')
+            if cheat.count() != int(expected_cheat):
+                problems.append(f"Expected {int(expected_cheat)} Settings cheat button(s)")
+            if expected_cheat and cheat.count() == 1:
+                before = page.evaluate("me().tr")
+                cheat.click()
+                if page.evaluate("me().tr") != before + 100_000_000:
+                    problems.append("Settings cheat did not add £100 million")
+            if not expected_cheat:
+                if not page.evaluate("() => { const before = me().tr; ACT.cheat(); return me().tr === before; }"):
+                    problems.append("Release build cheat action changed the treasury")
             b.close()
     finally:
         os.killpg(server.pid, signal.SIGTERM)  # npx starts vite as a child: stop the whole group

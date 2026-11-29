@@ -145,7 +145,8 @@ def render(ledger, issues, prs, tickets, asks):
     for p in prs:
         for n in re.findall(r"(?:close[sd]?|fix(?:e[sd])?|resolve[sd]?)\s+#(\d+)", p["body"] or "", re.I):
             pr_for.setdefault(int(n), []).append(p)
-    ready, claimed, review, blocked = [], [], [], []
+    ready, claimed, review, blocked, backlog = [], [], [], [], []
+    gated = any("ready" in labels(t) for t in tickets)  # owner 29 Nov (#261): Ready is the `ready` label, about 12 tickets
     for t in sorted(tickets, key=lambda t: (prio(t), t["number"])):
         ls = labels(t)
         if t["number"] in pr_for:
@@ -154,6 +155,8 @@ def render(ledger, issues, prs, tickets, asks):
             blocked.append(t)
         elif "claimed" in ls:
             claimed.append(t)
+        elif gated and "ready" not in labels(t):
+            backlog.append(t)
         else:
             ready.append(t)
     no_ticket, no_row, bad_row, asks, inbox = gaps(ledger, tickets, asks)
@@ -183,6 +186,8 @@ def render(ledger, issues, prs, tickets, asks):
     meant = lambda t: ", ".join(sorted(l[4:] for l in labels(t) if l.startswith("for:"))) or "any"
     out += [f"## Ready ({len(ready)}): take the first one you can do", "", "| Ticket | Priority | Ledger | For |", "|---|---|---|---|"]
     out += [f"| {row(t)} | {'p'+str(prio(t)) if prio(t) < 4 else '—'} | {led(t)} | {meant(t)} |" for t in ready] or ["| none | | | |"]
+    if gated:
+        out += ["", f"Backlog: {len(backlog)} more open tickets. Only the owner or the weekly review adds the `ready` label (keep about 12)."]
     out += ["", f"## Claimed ({len(claimed)})", "", "| Ticket | Agent | Branch | Since | Last push |", "|---|---|---|---|---|"]
     for t in claimed:
         c = last_claim(t["number"])
@@ -316,6 +321,8 @@ def cmd_pr_check(pr_no):
             problems.append(f"#{n} is not an issue labelled `ticket`")
     if not ledger_ids(body) and not re.search(r"^\s*\**Ledger\**\s*:\s*plan\b", body, re.I | re.M):
         problems.append("the body has no `Ledger: <id>` (or `Ledger: plan <PLAN-ID>`) line")
+    if not re.search(r"^\s*\**Agent\**\s*:\s*(codex|claude|aistudio|owner)\b", body, re.I | re.M):
+        problems.append("the body has no `Agent: codex|claude|aistudio|owner` line")
     base = subprocess.run(["git", "show", f"origin/{pr['base']['ref']}:{LEDGER}"], capture_output=True, text=True)
     if base.returncode == 0 and "Owner-approved ledger change" not in body:
         problems += removed_or_weakened(json.loads(base.stdout)["items"], load_ledger())
