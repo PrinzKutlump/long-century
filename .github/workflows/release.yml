@@ -1,5 +1,6 @@
-# Release tier: every push to main. Builds the game and attaches dist/long-century.html
-# to a GitHub Release tagged build-<run number>, with notes from commit subjects.
+# Release tier: every push to main. Attaches the single-file game to a GitHub Release tagged
+# build-<run number> (notes from commit subjects), adds that commit's debug APK (job apk),
+# and publishes the Vite build (installable web app) to Pages.
 name: release
 on:
   push:
@@ -49,7 +50,8 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           tag="build-${{ github.run_number }}"
-          if gh release create "$tag" dist/long-century.html --target "$GITHUB_SHA" --title "$tag" --notes-file /tmp/notes.md; then
+          cp dist/long-century.html /tmp/long-century.html
+          if gh release create "$tag" /tmp/long-century.html --target "$GITHUB_SHA" --title "$tag" --notes-file /tmp/notes.md; then
             echo "- PASS release $tag" >> "$GITHUB_STEP_SUMMARY"
           else
             echo "- FAIL release $tag" >> "$GITHUB_STEP_SUMMARY"; exit 1
@@ -58,8 +60,11 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
+          npm ci
+          LC_SITE_BASE=/${{ github.event.repository.name }}/ npm run build
+          test -s dist/index.html
           mkdir -p _site
-          cp dist/long-century.html _site/index.html
+          cp -r dist/. _site/
           if gh release view nightly >/dev/null 2>&1; then
             gh release download nightly --pattern long-century-nightly-web.tar.gz
             mkdir -p _site/nightly
@@ -81,3 +86,29 @@ jobs:
       - name: Deploy Pages
         id: deployment
         uses: actions/deploy-pages@v4
+  apk:
+    needs: release
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    permissions:
+      contents: write
+    steps:
+      - name: Attach this commit's debug APK to the numbered release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          tag="build-${{ github.run_number }}"
+          src="android-debug-${GITHUB_SHA}"
+          for i in $(seq 1 60); do
+            if gh release view "$src" >/dev/null 2>&1; then
+              gh release download "$src" --pattern long-century-debug.apk --clobber && break
+            fi
+            sleep 30
+          done
+          if test -s long-century-debug.apk; then
+            gh release upload "$tag" --clobber long-century-debug.apk
+            echo "- PASS APK attached to $tag" >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "- FAIL no APK for $GITHUB_SHA after 30 minutes" >> "$GITHUB_STEP_SUMMARY"; exit 1
+          fi
