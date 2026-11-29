@@ -52,4 +52,15 @@ The build workspace cannot reach these sites (network is limited to package regi
 ## Where the assets are wanted
 - Ticket #43: great-work and city background pictures.
 - Ticket #41: old-book borders, paper, seals (all `original`).
-- Ticket #44: era sounds and music (synthesis first).
+- Ticket #44 / #157 / #190: era sounds and music (WebAudio synthesis + our own renders from verified Public Domain scores).
+
+## Planned 1.0 launch score editions and code SFX (B45a, #157 — pending #190 Opus export)
+
+- `src/platform/audio.js`, `src/ui_audio.js` | original | WebAudio UI taps, anvil pulse, bell, snare-and-brass cue synthesized in code | dedicated CC0 | Long Century contributors
+- *Marche favorite du Sultan Mahmud* (`menu`, Giuseppe Donizetti, 1788–1856) | PD score (`https://imslp.org/wiki/Marche_favorite_du_Sultan_Mahmud_(Donizetti,_Giuseppe)`) | Public Domain; Ed. Ricordi print `PMLP410555-Donizetti_Gius._-_Marche_favorite_du_Sultan_Mahmoud_ed.Ricordi_.pdf` (verified 2026-11-28); game audio to be rendered by us in `#190` | Public Domain | Giuseppe Donizetti
+- *Nocturnes, Op. 9* (`peace` Era 1, Frédéric Chopin, 1810–1849) | PD score (`https://imslp.org/wiki/Nocturnes,_Op.9_(Chopin,_Frédéric)`) | Public Domain; Leipzig: Fr. Kistner First Edition 1832 `PMLP02312-Chopin_Nocturnes_Op_9_Kistner_995_First_Edition_1832.pdf` (verified 2026-11-28); game audio to be rendered by us in `#190` | Public Domain | Frédéric Chopin
+- *An der schönen blauen Donau, Op. 314* (`peace` Era 2/3, Johann Strauss II, 1825–1899) | PD score (`https://imslp.org/wiki/The_Blue_Danube,_Op.314_(Strauss_Jr.,_Johann)`) | Public Domain; Vienna full score `Strauss_Jr_Op.314_Full_Score.pdf` (verified 2026-11-28); game audio to be rendered by us in `#190` | Public Domain | Johann Strauss II
+- *The Stars and Stripes Forever* (`war`, John Philip Sousa, 1854–1932) | PD score (`https://imslp.org/wiki/The_Stars_and_Stripes_Forever_(Sousa,_John_Philip)`) | Public Domain; Sousa manuscript & 1897 John Church / US Marine Band score `PMLP03235-Stars_and_Stripes_score.pdf` (verified 2026-11-28); game audio to be rendered by us in `#190` | Public Domain | John Philip Sousa
+- *3 Gymnopédies* (`crisis`, Erik Satie, 1866–1925) | PD score (`https://imslp.org/wiki/3_Gymnop%C3%A9dies_(Satie,_Erik)`) | Public Domain; BnF MS-8537 / 1895 first edition `TroisGymnopediesMSS.pdf` (verified 2026-11-28); game audio to be rendered by us in `#190` | Public Domain | Erik Satie
+- *Rule, Britannia!* (`victory`, Thomas Arne, 1710–1778) | PD score (`https://imslp.org/wiki/Rule_Britannia_(Arne,_Thomas_Augustine)`) | Public Domain; London: Henry Waylett First Edition c. 1740 `PMLP146712-Arne_Rule_Britannia.pdf` (verified 2026-11-28; Bundies CC-BY-NC-SA edition excluded); game audio to be rendered by us in `#190` | Public Domain | Thomas Arne
+
