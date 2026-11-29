@@ -745,6 +745,7 @@
    "id": "B78",
    "ask": "Owner test routine on the A56, added to the M1 plan (owner's words: 'How you want me to test the game. Yes add to m1 plan')",
    "status": "done",
+   "done": "2026-11-29",
    "nosrc": true,
    "note": "from from owner, Claude chat 29 Nov 2026, #369; ticket #370; docs/OWNER_TEST.md merged in PR #367"
   },
