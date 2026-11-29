@@ -13,43 +13,33 @@ function safeKeyToFile(key) {
 
 /**
  * Storage v2:
- * - Native Android (Capacitor): mirrors every save in Directory.Data/saves/ + IndexedDB
+ * - Native Android (Capacitor): keeps saves in Directory.Data/saves/
  * - Web / PWA: stores in IndexedDB ("vic" / objectStore "s") with persistent storage request
- * - Legacy migration: silently imports older localStorage keys into IndexedDB/native storage
- *   without blocking UI or calling confirm().
+ * - Android imports browser saves once, keeping existing native files.
+ * - Web silently imports older localStorage keys into IndexedDB.
  */
-export function createStorageAdapter() {
+export function createStorageAdapter({
+  filesystem = Filesystem,
+  isNative = () => Capacitor.getPlatform() === "android"
+} = {}) {
   const mem = {};
+  const nativeVersions = new Map();
   let db = null;
-  let initialized = false;
+  let initialization;
+  let nativeWrites = Promise.resolve();
   let migratedLegacyCount = 0;
 
-  const isNative = () => {
-    try {
-      return !!Capacitor?.isNativePlatform?.();
-    } catch {
-      return false;
-    }
-  };
-
   const openIdb = () =>
-    new Promise(resolve => {
-      try {
-        if (typeof indexedDB === "undefined") return resolve(null);
-        const req = indexedDB.open("vic", 1);
-        req.onupgradeneeded = () => {
-          if (!req.result.objectStoreNames.contains("s")) {
-            req.result.createObjectStore("s");
-          }
-        };
-        req.onsuccess = () => {
-          db = req.result;
-          resolve(db);
-        };
-        req.onerror = req.onblocked = () => resolve(null);
-      } catch {
-        resolve(null);
-      }
+    new Promise((resolve, reject) => {
+      if (typeof indexedDB === "undefined") return resolve();
+      const request = indexedDB.open("vic", 1);
+      request.onupgradeneeded = () => request.result.createObjectStore("s");
+      request.onsuccess = () => {
+        db = request.result;
+        resolve();
+      };
+      request.onerror = () => reject(request.error || new Error("Browser save store unavailable"));
+      request.onblocked = () => reject(new Error("Browser save store is blocked"));
     });
 
   const txIdb = (mode, fn) =>
@@ -65,69 +55,90 @@ export function createStorageAdapter() {
       }
     });
 
+  const nativePath = path => ({ path: `saves/${path}`, directory: Directory.Data });
+  const migrationMarker = ".browser-imported";
+
   async function readNativeDir() {
-    if (!isNative()) return;
-    try {
-      await Filesystem.mkdir({
-        path: "saves",
-        directory: Directory.Data,
-        recursive: true
-      }).catch(() => {});
-      const list = await Filesystem.readdir({
-        path: "saves",
-        directory: Directory.Data
-      });
-      for (const entry of list.files || []) {
-        const name = typeof entry === "string" ? entry : entry.name;
-        if (!name || !name.endsWith(".json")) continue;
-        try {
-          const res = await Filesystem.readFile({
-            path: `saves/${name}`,
-            directory: Directory.Data,
-            encoding: Encoding.UTF8
-          });
-          const parsed = JSON.parse(String(res.data || "{}"));
-          if (parsed && parsed.key && parsed.val !== undefined) {
-            mem[parsed.key] = parsed.val;
-          }
-        } catch {
-          // Skip malformed individual save file
-        }
+    await filesystem.mkdir({ path: "saves", directory: Directory.Data, recursive: true }).catch(() => {});
+    const list = await filesystem.readdir({ path: "saves", directory: Directory.Data });
+    const files = list.files.map(entry => typeof entry === "string" ? entry : entry.name);
+    for (const name of files.filter(name => name.endsWith(".json"))) {
+      const { data } = await filesystem.readFile({ ...nativePath(name), encoding: Encoding.UTF8 });
+      let record;
+      try {
+        record = JSON.parse(data);
+      } catch (error) {
+        // A fallback copy may leave an incomplete alternate slot after interruption.
+        if (/\.json\.[01]\.json$/.test(name)) continue;
+        throw error;
       }
-    } catch {
-      // Ignore native filesystem unavailable fallback
+      const { key, val, version = 0 } = record;
+      if (typeof key !== "string" || val === undefined || nativeFileName(key, version) !== name) {
+        throw new Error("Invalid native save file");
+      }
+      if (version <= (nativeVersions.get(key) ?? -1)) continue;
+      nativeVersions.set(key, version);
+      if (val === null) delete mem[key];
+      else mem[key] = val;
     }
+    return files.includes(migrationMarker);
+  }
+
+  async function writeNativeFile(name, data) {
+    const temp = `${name}.tmp`;
+    await filesystem.writeFile({ ...nativePath(temp), data, encoding: Encoding.UTF8 });
+    await filesystem.rename({ ...nativePath(temp), to: nativePath(name).path });
+  }
+
+  function nativeFileName(key, version) {
+    const base = safeKeyToFile(key);
+    return version === 0 ? base : `${base}.${version % 2}.json`;
   }
 
   async function writeNativeKey(key, val) {
-    if (!isNative()) return;
-    try {
-      await Filesystem.mkdir({
-        path: "saves",
-        directory: Directory.Data,
-        recursive: true
-      }).catch(() => {});
-      await Filesystem.writeFile({
-        path: `saves/${safeKeyToFile(key)}`,
-        data: JSON.stringify({ key, val, updatedAt: Date.now() }),
-        directory: Directory.Data,
-        encoding: Encoding.UTF8
-      });
-    } catch {
-      // IndexedDB remains primary mirror if native write fails
-    }
+    const version = (nativeVersions.get(key) ?? 0) + 1;
+    // The plugin may delete an existing target before rename. Keep the previous version in the other slot.
+    await writeNativeFile(nativeFileName(key, version), JSON.stringify({ key, val, version }));
+    nativeVersions.set(key, version);
   }
 
-  async function deleteNativeKey(key) {
-    if (!isNative()) return;
-    try {
-      await Filesystem.deleteFile({
-        path: `saves/${safeKeyToFile(key)}`,
-        directory: Directory.Data
-      });
-    } catch {
-      // Ignore missing native file
+  function enqueueNativeWrite(write) {
+    const operation = nativeWrites.then(init).then(write);
+    nativeWrites = operation.catch(() => {});
+    return operation;
+  }
+
+  async function migrateNativeBrowserSaves() {
+    const browserSaves = {};
+    if (db) await readBrowserSaves(browserSaves);
+    for (const key of LEGACY_KEYS) {
+      if (browserSaves[key] === undefined) {
+        const value = globalThis.localStorage?.getItem(key);
+        if (value != null) browserSaves[key] = value;
+      }
     }
+    for (const key of LEGACY_KEYS) {
+      if (nativeVersions.has(key) || browserSaves[key] === undefined) continue;
+      await writeNativeKey(key, browserSaves[key]);
+      mem[key] = browserSaves[key];
+      migratedLegacyCount++;
+    }
+    await writeNativeFile(migrationMarker, "1");
+  }
+
+  function readBrowserSaves(target) {
+    return new Promise((resolve, reject) => {
+      const transaction = db.transaction("s");
+      const request = transaction.objectStore("s").openCursor();
+      request.onsuccess = () => {
+        const cursor = request.result;
+        if (!cursor) return;
+        target[cursor.key] = cursor.value;
+        cursor.continue();
+      };
+      transaction.oncomplete = () => resolve();
+      transaction.onabort = () => reject(transaction.error || new Error("read failed"));
+    });
   }
 
   async function migrateLegacyLocalStorage() {
@@ -147,7 +158,6 @@ export function createStorageAdapter() {
           if (db) {
             await txIdb("readwrite", s => s.put(found[k], k)).catch(() => {});
           }
-          await writeNativeKey(k, found[k]);
         }
         localStorage.removeItem(k);
       }
@@ -156,67 +166,56 @@ export function createStorageAdapter() {
     }
   }
 
+  async function initialize() {
+    if (isNative()) {
+      if (await readNativeDir()) return;
+      await openIdb();
+      await migrateNativeBrowserSaves();
+      return;
+    }
+    await openIdb().catch(() => {});
+    if (db) await readBrowserSaves(mem).catch(() => {});
+    try {
+      if (typeof navigator !== "undefined" && navigator.storage?.persist) {
+        navigator.storage.persist().catch(() => {});
+      }
+    } catch {
+      // Ignore permission unavailability
+    }
+    await migrateLegacyLocalStorage();
+  }
+
+  function init() {
+    initialization ??= initialize();
+    return initialization;
+  }
+
   return {
     m: mem,
-    async init() {
-      if (initialized) return;
-      initialized = true;
-      await openIdb();
-      if (db) {
-        await new Promise(resolve => {
-          try {
-            const q = db.transaction("s").objectStore("s").openCursor();
-            q.onsuccess = () => {
-              const c = q.result;
-              if (c) {
-                mem[c.key] = c.value;
-                c.continue();
-              } else {
-                resolve();
-              }
-            };
-            q.onerror = () => resolve();
-          } catch {
-            resolve();
-          }
-        });
-      }
-      await readNativeDir();
-      try {
-        if (typeof navigator !== "undefined" && navigator.storage?.persist) {
-          navigator.storage.persist().catch(() => {});
-        }
-      } catch {
-        // Ignore permission unavailability
-      }
-      await migrateLegacyLocalStorage();
-    },
+    init,
     get(k) {
       return mem[k] === undefined ? null : mem[k];
     },
     async set(k, v) {
-      const old = mem[k];
-      mem[k] = v;
-      try {
-        if (db) {
-          await txIdb("readwrite", s => s.put(v, k));
-        }
-        await writeNativeKey(k, v);
-      } catch (err) {
-        if (!isNative()) {
-          if (old === undefined) delete mem[k];
-          else mem[k] = old;
-          throw err;
-        }
-        await writeNativeKey(k, v);
+      if (isNative()) {
+        return enqueueNativeWrite(async () => {
+          await writeNativeKey(k, v);
+          mem[k] = v;
+        });
       }
+      if (db) await txIdb("readwrite", s => s.put(v, k));
+      mem[k] = v;
     },
     async del(k) {
-      delete mem[k];
-      if (db) {
-        await txIdb("readwrite", s => s.delete(k)).catch(() => {});
+      if (isNative()) {
+        return enqueueNativeWrite(async () => {
+          if (mem[k] === undefined) return;
+          await writeNativeKey(k, null);
+          delete mem[k];
+        });
       }
-      await deleteNativeKey(k);
+      if (db) await txIdb("readwrite", s => s.delete(k)).catch(() => {});
+      delete mem[k];
     },
     stats() {
       return {
