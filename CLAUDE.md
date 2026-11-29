@@ -89,6 +89,7 @@ Then the flags and interface files (build.py appends these after the engine list
 100–150 words: commit, observed result with numbers, tests run, first remaining risk. Full logs stay in GitHub artifacts; quote only the first failing test, seed, month and state difference.
 
 ## Token rules
+- Full rules and the agent split: docs/AGENT_OPS.md (section 3). Always filter `gh api` output with `--jq`; one batched command beats five calls; regenerate generated files instead of merging them by hand.
 - Briefs about 300 words; point at the issue for acceptance checks.
 - Read plans by section only, never the whole plan file.
 - Screenshots: at most one per review, and only for UI tickets.
