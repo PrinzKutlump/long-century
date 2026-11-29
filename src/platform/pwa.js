@@ -1,8 +1,18 @@
 import { App as CapacitorApp } from "@capacitor/app";
 import { Capacitor } from "@capacitor/core";
+import { Haptics, ImpactStyle, NotificationType } from "@capacitor/haptics";
 import { registerSW } from "virtual:pwa-register";
 
 export function setupPWAAndCapacitor({ onAndroidBack } = {}) {
+  // WOW8 #194: native vibration on Android and iOS; ui_day.js haptic() falls back to navigator.vibrate on the web
+  if (Capacitor?.isNativePlatform?.()) {
+    window.LC_HAPTIC = (k) => {
+      const run = k === "war" ? Haptics.notification({ type: NotificationType.Warning })
+        : k === "done" ? Haptics.notification({ type: NotificationType.Success })
+        : Haptics.impact({ style: k === "era" ? ImpactStyle.Heavy : ImpactStyle.Light });
+      run?.catch?.(() => {});
+    };
+  }
   let deferredPrompt = null;
   const isStandalone = () =>
     window.matchMedia?.("(display-mode: standalone)")?.matches ||
@@ -99,9 +109,12 @@ export function setupPWAAndCapacitor({ onAndroidBack } = {}) {
   // Capacitor hardware back button on Android
   try {
     if (Capacitor?.isNativePlatform?.() && CapacitorApp?.addListener) {
+      CapacitorApp.addListener("appStateChange", state => {
+        window.dispatchEvent(new CustomEvent("lc:app-state", { detail: state }));
+      }).catch(() => {});
       CapacitorApp.addListener("backButton", () => {
         const handled = onAndroidBack ? onAndroidBack() : false;
-        if (!handled) {
+        if (!handled && window.confirm("Leave The Long Century?")) {
           CapacitorApp.minimizeApp?.().catch(() => {});
         }
       });

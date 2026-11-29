@@ -1,10 +1,10 @@
 """V2c.8 layout check: open every sheet and modal and assert that nothing is misaligned.
 
-    python3 tools/layout_check.py [--only NAME[,NAME]] [--sizes 360x740@125,390x844@100] [--themes light,dark] [--shots DIR] [-v]
+    python3 tools/layout_check.py [--only NAME[,NAME]] [--sizes 640x360@125,915x412@125] [--themes light,dark] [--shots DIR] [-v]
 
 Screens: month summary, decision card, ask sheet, Build review (and its result), Works board in its three views,
-the Orders view, and the province sheet at its three heights. Each is opened at 360x740 at 125% text and 390x844
-at 100% text, in light and dark, and three things are asserted inside it:
+the Orders view, and the province sheet at its three heights. Each is opened at 640x360 at 125% text and 915x412
+at 125% text, in light and dark, and three things are asserted inside it:
 
   1. no element wider than its container or the viewport (sideways scrollers such as the grid are exempt, but the
      page itself must never scroll sideways);
@@ -20,7 +20,7 @@ from playwright.sync_api import sync_playwright
 ROOT = Path(__file__).resolve().parents[1]
 GAME = (ROOT / "dist/long-century.html").as_uri()
 FIX1866 = (ROOT / "testdata/seed7_1866.txt").read_text().strip()
-SIZES = {"360x740@125": (360, 740, 1.25), "390x844@100": (390, 844, 1.0)}
+SIZES = {"640x360@125": (640, 360, 1.25), "915x412@125": (915, 412, 1.25)}
 
 AUDIT = """(scopeSel) => {
   const root = document.querySelector(scopeSel); if (!root) return {missing: true, v: []};
@@ -150,7 +150,7 @@ CHIPS_JS = r"""() => {
   else { if (Math.abs(R(all).top - R(more).top) > 1) F('bulk tools are not one row', Math.round(R(all).top) + ' vs ' + Math.round(R(more).top)); if (R(all).height < 43.5 || R(more).height < 43.5) F('tool button under 44 px', Math.round(R(all).height) + ',' + Math.round(R(more).height)); if (R(t).height > 70) F('tool row not compact', Math.round(R(t).height)); }
   for (const s of ['[data-a=wbraise]', '[data-a=wbbest]', 'select[data-wb=tgt]', 'input[data-wb=cap]', '[data-a=wbfill]']) if (q(s)) F('collapsed tool is visible', s);
   const first = q('.wb-row'); if (!first) F('no province row', '');
-  else { const r = R(first); if (r.top > 600) F('first province row below 600 px', Math.round(r.top)); if (r.bottom > innerHeight) F('first province row cut by the viewport', Math.round(r.bottom));
+  else { const reveal = () => { first.scrollIntoView({block: 'start'}); const st = document.querySelector('.wb-strip'); if (st) { const d = st.getBoundingClientRect().bottom - first.getBoundingClientRect().top; if (d > 0) pg.scrollTop -= d; } }; if (innerHeight < 540) reveal(); const r = R(first); if (innerHeight >= 540 && r.top > 600) F('first province row below 600 px', Math.round(r.top)); if (r.bottom > innerHeight) F('first province row cut by the viewport', Math.round(r.bottom));
     const el = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2); if (!(el && first.contains(el))) F('first province row is covered', el && el.className); }
   if (document.documentElement.scrollWidth > document.documentElement.clientWidth + 1) F('page scrolls sideways', document.documentElement.scrollWidth);
   if (pg.scrollWidth > pg.clientWidth + 1) F('#page scrolls sideways', pg.scrollWidth);
@@ -160,19 +160,19 @@ CHIPS_JS = r"""() => {
 
 CHIPS_BASKET_JS = """() => {
   const pg = document.querySelector('#page'), first = document.querySelector('.wb-row'), bar = document.querySelector('.wb-bar'), v = [];
-  pg.scrollTop = 0; const r = first.getBoundingClientRect(), b = bar.getBoundingClientRect(), n = document.querySelector('.bnav');
+  pg.scrollTop = 0; const reveal = () => { first.scrollIntoView({block: 'start'}); const st = document.querySelector('.wb-strip'); if (st) { const d = st.getBoundingClientRect().bottom - first.getBoundingClientRect().top; if (d > 0) pg.scrollTop -= d; } }; if (innerHeight < 540) reveal(); const r = first.getBoundingClientRect(), b = bar.getBoundingClientRect(), n = document.querySelector('.bnav');
   if (!(first.getAttribute('aria-checked') === 'true')) v.push(['first row not ticked by Select all eligible', '']);
-  if (r.top > 600) v.push(['first province row below 600 px with a full basket', Math.round(r.top)]);
-  for (const [nm, e] of [['basket bar', bar], ['bottom nav', n]]) { if (!e) continue; const q = e.getBoundingClientRect(); if (q.width > 0 && q.top < r.bottom && q.bottom > r.top) v.push(['first province row covered by the ' + nm, Math.round(q.top) + ' < ' + Math.round(r.bottom)]); }
+  if (innerHeight >= 540 && r.top > 600) v.push(['first province row below 600 px with a full basket', Math.round(r.top)]);
+  for (const [nm, e] of [['basket bar', bar], ['bottom nav', n]]) { if (!e) continue; const q = e.getBoundingClientRect(); if (q.width > 0 && q.top < r.bottom && q.bottom > r.top && q.left < r.right && q.right > r.left) v.push(['first province row covered by the ' + nm, Math.round(q.top) + ' < ' + Math.round(r.bottom)]); }
   const el = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2); if (!(el && first.contains(el))) v.push(['first province row is covered (basket)', el && el.className]);
   return v;
 }"""
 
 
-def chips_screen(b, theme, verbose, shots):
-    """V2c chips: France, fresh start, 360x740 at 125%: one swipe row, tapping School, first province row on the first screen."""
+def chips_screen(b, theme, verbose, shots, w=640, h=360, plant=False):
+    """V2c chips: France, fresh start, 640x360 or 915x412 at 125%: one swipe row, tapping School, first province row on the first screen."""
     import build_mode_test as BM
-    pg = BM.open_page(b, 360, 740, 1.25, theme); BM.start_fresh(pg, "FRA")
+    pg = BM.open_page(b, w, h, 1.25, theme); BM.start_fresh(pg, "FRA")
     pg.evaluate("OPTS('wbv', 'bld'); OPTS('wbc', null); OPTS('wbm', 0); UI.wb.more = false; UI.wb.cs = null; UI.wb.cur = null")
     pg.locator('[data-a="tab"][data-t="works"]').first.click(); pg.locator("#wbboard").wait_for(); pg.wait_for_timeout(300)
     pg.evaluate("() => { const t = document.querySelector('#ticker'); if (t) t.style.display = 'none'; const f = document.querySelector('#tkf'); if (f) f.hidden = true; }")
@@ -181,7 +181,7 @@ def chips_screen(b, theme, verbose, shots):
     out += [("works_building_school", k, d) for k, d in pg.evaluate(CHIPS_JS)]
     res = pg.evaluate(AUDIT, "#wbboard")
     out += [("works_building_school", k, d + " " + i) for k, d, i in res["v"]]
-    if shots: Path(shots).mkdir(parents=True, exist_ok=True); pg.screenshot(path=str(Path(shots) / f"works_building_school_360x740_125_{theme}.png"))
+    if shots: Path(shots).mkdir(parents=True, exist_ok=True); pg.screenshot(path=str(Path(shots) / f"works_building_school_{w}x{h}_125_{theme}.png"))
     # remembered: swipe to the far end, change view and come back; the row keeps its place, and the selection survives a reload
     pg.evaluate("() => { const r = document.querySelector('.wb-chiprow'); r.scrollLeft += 40; }"); pg.wait_for_timeout(150)
     sl = pg.evaluate("document.querySelector('.wb-chiprow').scrollLeft")
@@ -195,8 +195,10 @@ def chips_screen(b, theme, verbose, shots):
     if not ok: out.append(("works_building_school", "selected chip not scrolled into view after a redraw", ""))
     # a full basket: Select all eligible, the bar sticks to the bottom and must not cover the first row
     pg.locator('[data-a="wball"]').click(); pg.wait_for_timeout(250)
+    if plant: pg.add_style_tag(content=".wb-bar{position:fixed!important;top:0;left:0;right:0;height:100%;z-index:99999}")  # planted failure: the bar hides every row
     out += [("works_building_school_basket", k, str(d)) for k, d in pg.evaluate(CHIPS_BASKET_JS)]
     out += [("works_building_school_basket", k, d + " " + i) for k, d, i in pg.evaluate(AUDIT, "#wbboard")["v"]]
+    if plant: errs = list(pg.errs); pg.context.close(); return out, errs
     # more tools: opens in place, a second tap folds it again
     pg.locator('[data-a="wbmore"]').click(); pg.wait_for_timeout(150)
     if not pg.evaluate("!!document.querySelector('[data-a=wbraise]') && !!document.querySelector('[data-a=wbbest]') && !!document.querySelector('[data-a=wbfill]')"): out.append(("works_building_school_more", "More tools does not reveal Raise, Best value, Fill", ""))
@@ -210,7 +212,7 @@ def chips_screen(b, theme, verbose, shots):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--only"); ap.add_argument("--sizes", default=",".join(SIZES)); ap.add_argument("--themes", default="light,dark")
-    ap.add_argument("--shots"); ap.add_argument("-v", action="store_true"); ap.add_argument("--max", type=int, default=6, help="violations listed per screen")
+    ap.add_argument("--shots"); ap.add_argument("-v", action="store_true"); ap.add_argument("--max", type=int, default=6, help="violations listed per screen"); ap.add_argument("--plant", action="store_true", help="plant a covered row; the run must then fail")
     a = ap.parse_args(); only = set(a.only.split(",")) if a.only else None
     fails = 0; checked = 0; t0 = time.time()
     with sync_playwright() as p:
@@ -246,16 +248,18 @@ def main():
                     elif a.v: print(f"PASS  {tag}")
                 if errs: fails += 1; print("FAIL  page errors:", errs[:3])
                 ctx.close()
-        for theme in a.themes.split(","):
-            if "360x740@125" not in a.sizes.split(",") or (only and "works_building_school" not in only): continue
-            res, errs = chips_screen(b, theme, a.v, a.shots); checked += 1; tag = f"works_building_school @ 360x740@125 {theme}"
-            if res or errs:
-                fails += 1; print(f"FAIL  {tag}: {len(res) + len(errs)} violation(s)")
-                for n_, k, d in res[:a.max]: print(f"        {n_}: {k}  [{d}]")
-                if errs: print("        page errors:", errs[:3])
-            elif a.v: print(f"PASS  {tag}")
+        for sz in [z for z in a.sizes.split(",") if not only or "works_building_school" in only]:
+            w, h, _ = SIZES[sz]
+            for theme in a.themes.split(","):
+                res, errs = chips_screen(b, theme, a.v, a.shots, w, h, a.plant); checked += 1; tag = f"works_building_school @ {sz} {theme}"
+                if res or errs:
+                    fails += 1; print(f"FAIL  {tag}: {len(res) + len(errs)} violation(s)")
+                    for n_, k, d in res[:a.max]: print(f"        {n_}: {k}  [{d}]")
+                    if errs: print("        page errors:", errs[:3])
+                elif a.v: print(f"PASS  {tag}")
         b.close()
     print(f"\n{checked - fails if fails <= checked else 0} of {checked} screens clean, {fails} failed ({time.time() - t0:.0f}s)")
+    if a.plant: print("planted failure " + ("caught" if fails else "NOT caught")); raise SystemExit(0 if fails else 1)
     raise SystemExit(1 if fails else 0)
 
 

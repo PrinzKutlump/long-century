@@ -47,8 +47,9 @@ Release a claim you cannot finish: `/release <what is done, what is left>`. A ti
 1. Read the board (issue #1).
 2. `python3 tools/ledger.py --open` (or read `docs/LEDGER.md`).
 3. Do intake for any ask the owner gave you in this session (§3 step 2).
-4. Resume your own claimed ticket if you have one; otherwise claim the first Ready ticket labelled `for:<you>` (`for:claude`, `for:codex`, `for:aistudio`; the board's For column), p1 before p2 before p3. Take another agent's ticket only if it has waited a week or the owner says so.
-5. Token use: one ticket at a time; read the ticket, CLAUDE.md's source rules and only the functions you change (`tools/fn.py`); run only the tests for those files; short PR reports (CLAUDE.md report format).
+4. Resume your own claimed ticket if you have one; otherwise claim the first Ready ticket (label `ready`, about 12 on the board) labelled `for:<you>` (`for:claude`, `for:codex`, `for:aistudio`; the board's For column), p1 before p2 before p3. Take another agent's ticket only if it has waited a week or the owner says so.
+4a. Every PR body has an `Agent: codex|claude|aistudio|owner` line (checked by `coord`), so each agent's work can be counted.
+5. Token use (full rules in docs/AGENT_OPS.md): one ticket at a time; read the ticket, CLAUDE.md's source rules and only the functions you change (`tools/fn.py`); run only the tests for those files; short PR reports (CLAUDE.md report format).
 
 ## 6. Agents and how each one connects
 

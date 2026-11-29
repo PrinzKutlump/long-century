@@ -139,8 +139,9 @@
   {
    "id": "A20",
    "ask": "Conquer Egypt and Libya from Jerusalem; invade Greece by land",
-   "status": "unverified",
-   "note": "regions exist (PR #48); invasion path from Jerusalem not tested"
+   "status": "partial",
+   "note": "war declaration crash fixed (#74, #283); test_aud4.js declares war on EGY and GRE and fights at CAI and ATH; land invasion path from Jerusalem still untested (ticket #319)",
+   "probe": "diplo.js::War declaration refused"
   },
   {
    "id": "A21",
@@ -253,7 +254,7 @@
    "id": "B5",
    "ask": "Buildings, great works, decisions the player can use",
    "status": "partial",
-   "note": "Build mode and Works board exist",
+   "note": "Build mode and Works board exist; #31 adds quick orders and fixes completion; additional historical great works are tracked by #150.",
    "probe": "ui8.js::undo"
   },
   {
@@ -265,8 +266,9 @@
   {
    "id": "B7",
    "ask": "Miller true-Earth map, art, easy navigation",
-   "status": "unverified",
-   "note": "MP and AR tickets"
+   "status": "partial",
+   "probe": "ui5.js::function syncPixiAtlas",
+   "note": "MP and AR tickets; experimental Atlas switch wired in #81; phone comparison pending on #81"
   },
   {
    "id": "B8",
@@ -354,8 +356,9 @@
   {
    "id": "B20",
    "ask": "Android game first; finished game has a dynamic map and modern UI; new features easy to add. Chosen path (option 1): keep the JavaScript engine, Vite multi-file build, Capacitor Android app, PixiJS map; switch to Godot only if the PixiJS map fails a phone test on the Galaxy A56",
-   "status": "unverified",
-   "note": "from owner, Claude chat 27 Nov 2026"
+   "status": "partial",
+   "probe": "ui5.js::function syncPixiAtlas",
+   "note": "from owner, Claude chat 27 Nov 2026; experimental Atlas switch wired in #81; Galaxy A56 acceptance pending on #81"
   },
   {
    "id": "B21",
@@ -494,8 +497,10 @@
   {
    "id": "B42",
    "ask": "AI-made art can be added (replaces the earlier no-AI-images rule)",
-   "status": "unverified",
-   "note": "from owner, Claude chat 27 Nov 2026 (\"ai made art can be added\")"
+   "status": "done",
+   "note": "from owner, Claude chat 27 Nov 2026 (\"ai made art can be added\"); done: docs/ASSETS.md AI kind (owner 27 Nov)",
+   "done": "2026-11-27",
+   "nosrc": true
   },
   {
    "id": "B43",
@@ -518,8 +523,10 @@
   {
    "id": "B44",
    "ask": "Director's review and plan v3: status, assignments, pending and why, technical path to a commercial game, market research, ratings, recommendations and options; modify the plan",
-   "status": "unverified",
-   "note": "from owner, Claude chat 27 Nov"
+   "status": "done",
+   "note": "from owner, Claude chat 27 Nov; done: PR #154 (review doc and plan v3), 28 Nov",
+   "done": "2026-11-28",
+   "nosrc": true
   },
   {
    "id": "B45",
@@ -560,8 +567,10 @@
   {
    "id": "B51",
    "ask": "Remove the cheat option from the public release; keep it in test builds",
-   "status": "unverified",
-   "note": "from owner, Claude chat 27 Nov 2026"
+   "status": "done",
+   "probe": "ui5.js::LC_TEST_BUILD",
+   "done": "2026-11-29",
+   "note": "from owner, Claude chat 27 Nov 2026; CHEAT1 (#146), release and test modes verified by tools/vite_smoke.py"
   },
   {
    "id": "B52",
@@ -588,14 +597,16 @@
   {
    "id": "B58",
    "ask": "Approve plan v3; daily clock option B; hero nations Britain, Ottoman Empire, Sikh Empire, Prussia and the United States",
-   "status": "unverified",
-   "note": "from owner, Claude chat 27 Nov"
+   "status": "done",
+   "note": "from owner, Claude chat 27 Nov; done: PR #161, docs/PLAN_V3.md adopted, 28 Nov",
+   "done": "2026-11-28",
+   "nosrc": true
   },
   {
    "id": "B59",
    "ask": "Final structured plan for 1.0 and a 1.1 plan; Claude used minimally after today, most work divided between GPT/Codex and AI Studio; use GitHub's free resources extensively, especially at night when the owner is not working",
    "status": "partial",
-   "note": "from owner, Claude chat 27 Nov; nightly build artifact workflow in #179; publication, probes and morning report tracked in #162",
+   "note": "from owner, Claude chat 27 Nov; artifact build verified in #179; publication, probes and morning report implemented in #162; main-branch deployment and report verification pending in #162",
    "nosrc": true
   },
   {
@@ -609,6 +620,86 @@
    "ask": "Province count: raise from 184 to a level that stays mobile-friendly and fun, not the full historical ~1,000; replaces the full-count part of B47 and B60",
    "status": "unverified",
    "note": "from owner, Claude chat 28 Nov"
+  },
+  {
+   "id": "B62",
+   "ask": "Wow factor: creative, music, history and graphics direction for 1.0, learning from competitor games (living atlas that ages by era, signature moments, adaptive score, history against you, people who age, first five minutes)",
+   "status": "unverified",
+   "note": "from owner, Claude chat 28 Nov"
+  },
+  {
+   "id": "B63",
+   "ask": "Allow the SIL Open Font License for font files only (period fonts such as IM Fell, Playfair, Cormorant, Libre Caslon); OFL.txt ships beside each font",
+   "status": "done",
+   "note": "from owner, Claude chat 28 Nov; done: PR #200, docs/ASSETS.md and tools/assets_check.py, 28 Nov",
+   "done": "2026-11-28",
+   "nosrc": true
+  },
+  {
+   "id": "B64",
+   "ask": "Owner downloads of free resources the agents cannot fetch (list in Claude doc 'Free Resources to Download'); first batch: Natural Earth 10m physical vectors and 50m relief rasters",
+   "status": "done",
+   "note": "from owner, Claude chat 28 Nov; done: PR #202, data/raw/geo/natural_earth/; later download batches get new rows",
+   "done": "2026-11-28",
+   "nosrc": true
+  },
+  {
+   "id": "B65",
+   "ask": "Codex setup: GitHub access, one-time environment setup (Node packages, Playwright, Chrome), internet limited to package sites, automatic PR review if the plan offers it",
+   "status": "done",
+   "note": "done 29 Nov 2026 (#203 closed): Codex pushes t/ branches and opens PRs through the GitHub connector (gh pr create is blocked by GraphQL), Node 24 environment with the tools, internet limited to package domains plus github.com, automatic review on",
+   "nosrc": true,
+   "done": "2026-11-29"
+  },
+  {
+   "id": "B66",
+   "ask": "Visible mobile usability fixes alongside the nightly work: default PixiJS map, reachable Research, usable build menu, sheets that leave the map visible, and simpler building orders",
+   "status": "unverified",
+   "note": "M0 in docs/PLAN_1_0.md. Map, Research, sheets and simpler building landed via #225, #213, #212 and #226. Build menu landed in #288; owner check on the A56 is ticket #320."
+  },
+  {
+   "id": "B67",
+   "ask": "Landscape only: the game is played with the phone held sideways; revise the plans, layout rules and tickets for landscape",
+   "status": "unverified",
+   "note": "from owner, Claude chat 28 Nov ('Go for landscape only and revise plans accordingly')"
+  },
+  {
+   "id": "B68",
+   "ask": "Resolution target 1440p for future-proofing: tablets, high-end phones, iPhones and foldables",
+   "status": "unverified",
+   "note": "from owner, Claude chat 28 Nov ('resolution should be 1440p for future proofing for tablets and higher end phones and iphones and foldables')"
+  },
+  {
+   "id": "B69",
+   "ask": "Audit 28 Nov recommendations approved: review rule (Claude reviews Codex, Codex reviews Claude), stability freeze, Claude pauses WOW for FX2 and FX3, Ready list about 12, AI Studio zip rules (BASE.txt, MANIFEST.txt), auto-merge for docs and data PRs, delete merged branches, finish Codex setup #203",
+   "status": "unverified",
+   "note": "from owner request #261 (29 Nov 2026)"
+  },
+  {
+   "id": "B70",
+   "ask": "Save file size limit of 1 MB relaxed (lifted with the other constraints)",
+   "status": "done",
+   "note": "from owner request #261 (29 Nov 2026); done: PR #263 (CLAUDE.md budgets)",
+   "done": "2026-11-29",
+   "nosrc": true
+  },
+  {
+   "id": "B71",
+   "ask": "Evaluate the latest Godot, Summer Engine, Unity and Rust/WASM for hot loops as fallback or alternative engines to the current JavaScript, Capacitor and PixiJS stack; written comparison and recommendation",
+   "status": "unverified",
+   "note": "from from owner, Claude chat 29 Nov ('yes add it to ledger to evaluate latest godot, summer engine and unity'; Rust/WASM added 'yes add'); ticket #253; starts after AND4 / #81 result (M0 closes 13 Dec)"
+  },
+  {
+   "id": "B72",
+   "ask": "Asset quality rules: music in stereo with high bitrate and layers; pictures high resolution and 3D-looking with depth",
+   "status": "unverified",
+   "note": "from from owner, 29 Nov 2026: \"from now on add a rule for music to be stereo and have high bitrate and layers to make it better. picture must be high resolution and look 3d with depth.\" (ticket #294)"
+  },
+  {
+   "id": "B73",
+   "ask": "Automate the four agents and cut token waste: one ops guide, tool-use rules, daily jobs",
+   "status": "unverified",
+   "note": "from "
   }
  ]
 }

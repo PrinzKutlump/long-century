@@ -1,8 +1,14 @@
 // Era sound cues, synthesised with WebAudio. No audio files. Off by default; the level is kept with the other settings (vic.opt, key "sound": 0, 0.35 low, 0.7 medium).
 // The AudioContext is created only after the player turns sound on, which is a tap, so no context exists while sound is off.
-const SND={ctx:null,master:null,
+const SND={ctx:null,master:null,appActive:true,
+ paused(){return !this.appActive||document.hidden;},
+ syncPlayback(){
+  if(!this.ctx||this.ctx.state==="closed")return;
+  const transition=this.paused()?this.ctx.suspend():this.ctx.resume();
+  transition.catch(()=>{});
+ },
  level(){const v=+OPT("sound",0);return v>0?Math.min(1,v):0;},
- ensure(){try{if(!this.ctx){const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return null;this.ctx=new AC();this.master=this.ctx.createGain();this.master.connect(this.ctx.destination);}
+ ensure(){if(this.paused())return null;try{if(!this.ctx){const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return null;this.ctx=new AC();this.master=this.ctx.createGain();this.master.connect(this.ctx.destination);}
  if(this.ctx.state==="suspended")this.ctx.resume();return this.ctx;}catch(e){return null;}},
  tone(f,t,d,type,g,to){const c=this.ctx,o=c.createOscillator(),e=c.createGain();o.type=type;o.frequency.setValueAtTime(f,t);if(to)o.frequency.exponentialRampToValueAtTime(to,t+d);
  e.gain.setValueAtTime(0.0001,t);e.gain.exponentialRampToValueAtTime(g,t+0.01);e.gain.exponentialRampToValueAtTime(0.0001,t+d);o.connect(e);e.connect(this.master);o.start(t);o.stop(t+d+0.05);},
@@ -25,3 +31,9 @@ document.addEventListener("click",e=>{const el=e.target&&e.target.closest&&e.tar
 {const f=ACT.declare;ACT.declare=(d,el)=>{const n=G.wars.length;f(d,el);if(G.wars.length>n)SND.play("drum");};}
 {const f=ACT.peace;ACT.peace=(d,el)=>{const n=G.wars.length;f(d,el);if(G.wars.length<n)SND.play("victory");};}
 {const f=ACT.dealgo;ACT.dealgo=(d,el)=>{const n=G.wars.length;f(d,el);if(G.wars.length<n)SND.play("victory");};}
+
+document.addEventListener("visibilitychange",()=>SND.syncPlayback());
+window.addEventListener("lc:app-state",event=>{
+ SND.appActive=event.detail.isActive;
+ SND.syncPlayback();
+});

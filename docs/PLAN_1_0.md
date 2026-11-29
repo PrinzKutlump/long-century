@@ -6,17 +6,21 @@ Status: approved direction (plan v3, B58) turned into a work plan on 27 Nov 2026
 
 A 19th-century grand strategy game for Android phones, fully offline, 1836 to 1936, every nation under the same rules. Daily clock (option B): days pass for armies, fleets, construction and the date; economy and society settle monthly. A 2.5D PixiJS map where armies march, fleets sail and railways grow. About 400 provinces drawn from historical regions, up from 184 (owner, B61): enough to feel full, still easy to tap on a phone. Five polished hero nations (Britain, Ottoman Empire, Sikh Empire, Prussia, United States), all 62 nations playable. Modern UI, newspaper, loading screen with history, era music, achievements. Free download with opt-in rewarded ads and one Full Edition unlock. Scope details: `docs/PLAN_V3.md` section 3.
 
-## 2. Who does what (Claude minimal after 27 Nov 2026)
+## 2. Who does what (revised 29 Nov 2026, owner request #261, audit `docs/AUDIT_2026-11-28.md`)
 
 | Who | Does | Does not |
 |---|---|---|
-| **Codex (GPT)** | All game code: engine, map, UI, Android, CI and night jobs, tests. Reviews AI Studio PRs that touch `src/`. | Art direction, research |
-| **AI Studio (Gemini)** | Research, writing and media: history research and event data, newspaper and loading texts, style guide, pictures, sprites, music, store listing, closed-test kit, release and revenue documents. Reviews Codex PRs for plain-English text and history. Delivers only by PR. | Engine code in `src/*.js` (after the PR #77 repair) |
-| **Claude** | One weekly review (#166): milestone gates, spot-checks of PRs, ledger and audit. Rare design calls when an agent is stuck. | Day-to-day implementation |
+| **Codex (GPT)** | All game code: engine, map, UI, Android, CI and night jobs, tests. Reviews Claude's code PRs and AI Studio PRs that touch `src/`. | Art direction, research, plans |
+| **AI Studio (Gemini)** | Research, writing and media: history research and event data, newspaper and loading texts, style guide, pictures, sprites, music, store listing, closed-test kit, release and revenue documents. Delivers a zip of the ticket's files only, with `BASE.txt` and `MANIFEST.txt` (`docs/AI_STUDIO.md`); Claude or Codex opens the PR. | Engine code, plans, approvals, status lines |
+| **Claude** | Reviews every Codex PR against its acceptance checks; weekly review (#166) and gates; ledger; stability tickets FX2 #99 and FX3 #100, then one blocking ticket at a time. | New feature (WOW) work while a p1 stability ticket is open |
 | **Owner** | Merges green PRs in a daily 15-minute window; plays the nightly APK on the A56 on Fridays; decides open questions. | Coding |
 | **GitHub (automation)** | Night shift (#162), CI gates, board refresh, claims, ledger and coord checks. | — |
 
-Review without Claude: a PR merges when (1) CI is green, including `coord`, (2) the other AI agent has left an APPROVE comment against the ticket's acceptance checks, and (3) UI or media PRs carry one screenshot from the nightly build. Claude's weekly review spot-checks merged PRs and reopens anything that missed its checks.
+Review rule (owner, 29 Nov 2026): a PR merges when (1) CI is green, including `coord`, (2) the reviewer has left an APPROVE comment against the ticket's acceptance checks (Claude reviews Codex PRs; Codex reviews Claude's code PRs; AI Studio approves nothing), and (3) UI or media PRs carry one screenshot from the nightly build. Green docs-only and data-only PRs with an APPROVE may auto-merge; game code waits for the owner.
+
+Stability freeze (owner, 29 Nov 2026): no feature ticket gets the `ready` label while a p1 stability ticket is open (FX2 #99, FX3 #100, SV4 #98, PF1 #102, FX5 #101). A feature PR red for 24 hours goes back to draft.
+
+A report is a claim until GitHub shows it: a ticket moves only on a PR link, a CI run link or a night-report link.
 
 ## 3. Night shift: GitHub's free resources
 
@@ -45,13 +49,26 @@ The repository is public, so standard GitHub Actions runners cost nothing. Heavy
 | Weekly | Claude | #166 review comment |
 | Milestone end | Owner + Claude | Gate check; move unfinished tickets; plan changes only here |
 
-Work limits: at most 3 tickets in progress at once (Codex 2, AI Studio 1); Ready holds the current milestone only.
+Work limits: at most 3 tickets in progress at once (Codex 2, AI Studio 1). Ready is the `ready` label, about 12 tickets in milestone and dependency order, set by the owner or the weekly review; everything else is backlog.
 
 ## 5. Milestones and tickets
 
 ### M0 Phone proof (30 Nov to 13 Dec 2026)
 
-**Gate:** The APK from the nightly Release installs on the Galaxy A56; the owner gives the PixiJS map a go or no-go; one in-game year on the phone without a crash; the morning report arrives every day.
+**Landscape only (owner, 28 Nov 2026, B67).** The game is played sideways; layout rules in `docs/LANDSCAPE.md`. Visible fixes run alongside the night shift (B66). Claude builds the landscape shell first, Codex moves the tests and pages:
+
+| Ticket | Work | Agent | Note |
+|---|---|---|---|
+| #215 | LAND1: lock landscape, turn-your-phone card | Claude | first |
+| #216 | LAND2: left rail and top strip | Claude | replaces the bottom bar |
+| #217 | LAND3: side panel replaces the bottom sheet | Claude | build, army, province, review |
+| #219 | LAND5: test tools at 915x412 and 640x360 | Codex | before LAND3 merges |
+| #218 | LAND4: pages and pop-ups fit sideways | Codex | after LAND2 |
+| #206 | UX1: new PixiJS map on by default | Claude | tuned sideways |
+| #210 | UX5: build in three taps | Claude | from the side panel |
+
+
+**Gate:** The APK from the nightly Release installs on the Galaxy A56 and plays sideways; the owner gives the PixiJS map a go or no-go; one in-game year on the phone without a crash; the morning report arrives every day.
 
 | Ticket | Work | Agent | Note |
 |---|---|---|---|
@@ -206,7 +223,7 @@ Tickets per milestone and agent:
 Target **about 400 provinces** (range 350 to 450), up from 184. Not the full historical count (over 1,000), which would make provinces too small to tap and the phone too slow. Rules for the province plan (HP1 #147):
 - A province is a historical region or a group of first-level units (for example Brittany or the Rhine Province), never a modern border.
 - Denser where the history happens and where the hero nations play: Europe, the Ottoman lands, India, China and Japan, the eastern United States. Sparse in Siberia, the Sahara, the Amazon and the Canadian north.
-- Every province at least about 44 px across at the zoom where it is chosen on a 390 px screen, or reachable by search.
+- Every province at least about 44 px across at the zoom where it is chosen on a 915x412 screen, or reachable by search.
 - The scale test (HP2 #148) runs a 450-province world first; if it fails the A56 budgets, the count settles lower before the data work starts.
 
 Rough split of the 400: Europe 150, Ottoman lands and the Middle East 45, South Asia 50, East and South-East Asia 55, the Americas 60, Africa 25, Russia in Asia and Central Asia 15.

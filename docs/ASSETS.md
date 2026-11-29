@@ -9,18 +9,23 @@ Geodata above is tracked by the geodata workflow; files under assets/ are covere
 
 ## Free-licence rules for pictures, audio and other assets (2026-11-25, AI art added 2026-11-27)
 
-Owner rule (2026-11-25): pictures, audio and other assets must be free of licence strings. Only three kinds are allowed in this repo:
+Owner rule (2026-11-25): pictures, audio and other assets must be free of licence strings. Only these kinds are allowed in this repo:
 
 | Kind | Meaning | Needs |
 |---|---|---|
 | `original` | Made by us in code or by hand (SVG borders, CSS paper, WebAudio sounds, tunes played by our synth from public-domain notes). Dedicated CC0. | nothing |
 | `CC0` | Creator or museum waived rights (Creative Commons Zero). | source URL, author, retrieved date |
 | `PD` | Public domain by age or by government author. | source URL, rights line, retrieved date |
+| `OFL` | Fonts only, under the SIL Open Font License 1.1 (owner decision 28 Nov 2026, ledger B63), for example IM Fell, Playfair, Cormorant or Libre Caslon from Google Fonts. Ship the font's OFL.txt beside it; never sell the font file alone; keep the original font name only if unmodified. | source URL, author, retrieved date, OFL.txt in the same folder |
 | `AI` | Made with an AI tool (owner decision 27 Nov 2026, ledger B42), for example Gemini image, video or music generation in AI Studio. A person reviews each file before it ships. | tool and model, prompt, created date, reviewed_by; the tool's terms must allow commercial use |
 
-Never allowed: CC BY, CC BY-SA, CC BY-NC, ND, "free for personal use", AI output from a tool whose terms forbid commercial use, prompts that name a living artist or copy a known artwork, character or brand, anything with a visible brand, and portraits of living people. Historical figures may be shown, as period-style illustration, never as a fake photograph. If an item needs credit, it is out.
+Never allowed (OFL is allowed for font files only, nothing else): CC BY, CC BY-SA, CC BY-NC, ND, "free for personal use", AI output from a tool whose terms forbid commercial use, prompts that name a living artist or copy a known artwork, character or brand, anything with a visible brand, and portraits of living people. Historical figures may be shown, as period-style illustration, never as a fake photograph. If an item needs credit, it is out.
 
 AI art notes: AI-made pictures and music may not be protected by copyright, so others could reuse them; keep the prompt and the date so their origin is on record, and prefer AI output that a person has edited or composed into a larger piece. Google Play asks about AI-generated content in its policy forms (REL1 #95).
+
+## Resolution (owner, 28 Nov 2026, B68)
+
+Raster art is made for 1440p screens and tablets: backgrounds and map textures 3200 x 1440, event pictures 1600 x 900, portraits 768 x 1024, tokens and icons at 3x their on-screen size (or SVG). Ship WebP. Full rules in docs/LANDSCAPE.md.
 
 ## Order of preference
 1. **Make it ourselves** (kind `original`). Old-book borders, paper grain, seals, rules and flourishes are SVG and CSS. Cues and music are WebAudio. This costs no bytes of licence risk and almost no file size.
@@ -35,8 +40,18 @@ AI art notes: AI-made pictures and music may not be protected by copyright, so o
 
 The build workspace cannot reach these sites (network is limited to package registries and GitHub), so the owner or a networked agent downloads, resizes and commits the files; the checker below decides whether they may stay.
 
+## Quality rules for music and pictures (owner, 29 Nov 2026, B72)
+
+Owner words: "from now on add a rule for music to be stereo and have high bitrate and layers to make it better. picture must be high resolution and look 3d with depth." The numbers below are proposed by Claude; the owner may change them.
+
+**Music.** Stereo only (no mono). Shipped as Opus or OGG at 48 kHz and at least 160 kbps (target 192 kbps VBR); masters kept at 48 kHz 24-bit WAV or FLAC outside git (release asset). Every launch track is layered: separate stems of equal length and tempo, at least three (base, melody, tension or war), looped without a gap and mixed live in WebAudio by mood and era (see docs/MUSIC_PLAN.md section 5). The game still plays with sound off.
+
+**Pictures.** High resolution: at least the sizes in "Resolution" above, and full-screen art and map frames at 2560 x 1440 or more; WebP quality 90 or higher (lossless for tokens and icons). A 3D look with depth: lit and shaded like a rendered scene, with a clear foreground, middle ground and background and atmospheric perspective. Where the screen needs it, deliver the scene as separate transparent layers so the game can add parallax. Flat or low-resolution art is not accepted.
+
+**Existing items.** The three Era 1 samples (854 x 480 and 512 x 512, flat engraving look) stay as style samples, approved by the owner 29 Nov; the final Era 1 art is made to these rules. The six launch tracks in the list below are score editions only; the recordings are made to these rules.
+
 ## Size budget
-`dist/long-century.html` is capped at 1.8 MB by `test_art_budget.js`. Images: WebP, at most 60 KB each, at most 400 KB in total. Audio: prefer synthesis; any recorded file at most 80 KB (mono Opus or OGG). Larger items load on demand, never inline.
+`dist/long-century.html` is capped at 1.8 MB by `test_art_budget.js`. Pictures and music are never inline: they ship as separate files in the app (Capacitor assets) and load on demand. The old limits (images 60 KB each and 400 KB in total, audio 80 KB mono) are replaced by the quality rules above. Open for the owner: the APK size and the phone load time with this art and audio; Claude proposes a total media budget once the first real set exists (M2) and will update tools/assets_check.py then.
 
 ## How an asset gets in
 1. Put the file under `assets/` (for example `assets/img/great-works/pantheon.webp`).
@@ -45,6 +60,21 @@ The build workspace cannot reach these sites (network is limited to package regi
 4. `original` items made in code (`src/*.js`) need no file; list them in the manifest with `path: "src/ui_audio.js"` so they are counted as ours.
 
 ## Where the assets are wanted
-- Ticket #43: great-work and city background pictures.
+- Ticket #43 / #192: great-work, city background, and event pictures.
 - Ticket #41: old-book borders, paper, seals (all `original`).
-- Ticket #44: era sounds and music (synthesis first).
+- Ticket #44 / #157 / #190: era sounds and music (WebAudio synthesis + our own renders from verified Public Domain scores).
+
+## Planned 1.0 launch score editions and code SFX (B45a, #157 — pending #190 Opus export)
+
+- `src/platform/audio.js`, `src/ui_audio.js` | original | WebAudio UI taps, anvil pulse, bell, snare-and-brass cue synthesized in code | dedicated CC0 | Long Century contributors
+- *Marche favorite du Sultan Mahmud* (`menu`, Giuseppe Donizetti, 1788–1856) | PD score (`https://imslp.org/wiki/Marche_favorite_du_Sultan_Mahmud_(Donizetti,_Giuseppe)`) | Public Domain; Ed. Ricordi print `PMLP410555-Donizetti_Gius._-_Marche_favorite_du_Sultan_Mahmoud_ed.Ricordi_.pdf` (verified 2026-11-28); game audio to be rendered by us in `#190` | Public Domain | Giuseppe Donizetti
+- *Nocturnes, Op. 9* (`peace` Era 1, Frédéric Chopin, 1810–1849) | PD score (`https://imslp.org/wiki/Nocturnes,_Op.9_(Chopin,_Frédéric)`) | Public Domain; Leipzig: Fr. Kistner First Edition 1832 `PMLP02312-Chopin_Nocturnes_Op_9_Kistner_995_First_Edition_1832.pdf` (verified 2026-11-28); game audio to be rendered by us in `#190` | Public Domain | Frédéric Chopin
+- *An der schönen blauen Donau, Op. 314* (`peace` Era 2/3, Johann Strauss II, 1825–1899) | PD score (`https://imslp.org/wiki/The_Blue_Danube,_Op.314_(Strauss_Jr.,_Johann)`) | Public Domain; Vienna full score `Strauss_Jr_Op.314_Full_Score.pdf` (verified 2026-11-28); game audio to be rendered by us in `#190` | Public Domain | Johann Strauss II
+- *The Stars and Stripes Forever* (`war`, John Philip Sousa, 1854–1932) | PD score (`https://imslp.org/wiki/The_Stars_and_Stripes_Forever_(Sousa,_John_Philip)`) | Public Domain; Sousa manuscript & 1897 John Church / US Marine Band score `PMLP03235-Stars_and_Stripes_score.pdf` (verified 2026-11-28); game audio to be rendered by us in `#190` | Public Domain | John Philip Sousa
+- *3 Gymnopédies* (`crisis`, Erik Satie, 1866–1925) | PD score (`https://imslp.org/wiki/3_Gymnop%C3%A9dies_(Satie,_Erik)`) | Public Domain; BnF MS-8537 / 1895 first edition `TroisGymnopediesMSS.pdf` (verified 2026-11-28); game audio to be rendered by us in `#190` | Public Domain | Erik Satie
+- *Rule, Britannia!* (`victory`, Thomas Arne, 1710–1778) | PD score (`https://imslp.org/wiki/Rule_Britannia_(Arne,_Thomas_Augustine)`) | Public Domain; London: Henry Waylett First Edition c. 1740 `PMLP146712-Arne_Rule_Britannia.pdf` (verified 2026-11-28; Bundies CC-BY-NC-SA edition excluded); game audio to be rendered by us in `#190` | Public Domain | Thomas Arne
+- Ticket #158 (B45b Era-1 visual samples):
+  - `assets/samples/era1_map_frame.webp` | AI | tool: Gemini image generation in AI Studio; model: image generator; prompt: "1836 copper-plate engraved historical atlas map of Western Europe and the Mediterranean on warm cream parchment (#f4ecd8) with fine dark sepia ink (#2c221e) coastlines, hachured mountain ranges, hand-tinted muted washes for borders (#8b2635 crimson, #2d5a7b indigo, #4a6b53 sage), delicate latitude graticule lines, stippled ocean water-lining, thin dotted railway lines, and crisp serif cartography aesthetic. No modern UI, no text labels, no watermarks, flat top-down museum atlas plate."; created: 2026-11-28; reviewed_by: aistudio (owner review pending) | AI (commercial terms via Google AI Studio; no living artists/watermarks; note live map text comes from vector `labelLayer`, not raster) | Google AI Studio (`B42`)
+  - `assets/samples/era1_army_token.webp` | AI | tool: Gemini image generation in AI Studio; model: image generator; prompt: "Single 1836 military army unit counter token for a historical strategy board game, centered on warm cream parchment (#f4ecd8) background: antique burnished brass shield frame (#d4af37) with navy (#141b26) enamel inner rim, hand-painted copper-plate engraving illustration of a 19th-century line infantry soldier in shako hat and tunic standing at attention, clean silhouette readable at small sizes, no text, no numbers, no drop shadow clutter, no watermark."; created: 2026-11-28; reviewed_by: aistudio (owner review pending) | AI (commercial terms via Google AI Studio) | Google AI Studio (`B42`)
+  - `assets/samples/era1_event_picture.webp` | AI | tool: Gemini image generation in AI Studio; model: image generator; prompt: "1839 historical steel engraving illustration in the style of an 1840s illustrated London chronicle, wide 16:9 composition: statesmen and delegates in early Victorian frock coats and ottomans/coats gathered inside a grand neoclassical hall under tall arched windows, parchment scrolls on a mahogany table, fine cross-hatched sepia ink (#2c221e) linework on warm ivory-cream rag paper (#f4ecd8) with faint muted amber and slate washes. Period-accurate historical illustration, no text, no modern objects, no watermarks."; created: 2026-11-28; reviewed_by: aistudio (owner review pending) | AI (commercial terms via Google AI Studio) | Google AI Studio (`B42`)
+

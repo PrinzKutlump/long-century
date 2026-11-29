@@ -4,7 +4,7 @@
 
 At 390x800 the Settings sheet is scrolled to its maximum, then the cheat button and one option
 toggle are pressed. Each press re-renders the sheet through openModal; the sheet's scrollTop must
-change by at most 24 px across that press. Needs dist/long-century.html (run build.py first).
+change by at most 24 px across that press. Needs dist/long-century.html (run LC_TEST_BUILD=1 python3 build.py first).
 Exit status 1 on any failure.
 """
 import json, sys

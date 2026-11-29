@@ -522,3 +522,100 @@ html body{margin:0;height:100%;background-color:var(--bg);color:var(--ink);font:
 .wb-bar{flex-wrap:nowrap;align-items:center;padding:.25rem .4rem;gap:.3rem}
 .wb-bar .wb-bt{flex:1 1 0;min-width:0;font-size:.74rem;line-height:1.2}
 .wb-bar .wb-bb{flex:0 0 auto}.wb-bar .wb-bb .btn{flex:0 0 auto;white-space:nowrap;padding:.2rem .55rem;font-size:.86rem}
+/* LAND1 #215: turn-your-phone card for upright phones (landscape only, B67) */
+#turnph{display:none}
+@media (orientation:portrait) and (max-width:899px) and (pointer:coarse){#turnph{display:grid;place-items:center;position:fixed;inset:0;z-index:9999;background:rgba(20,14,6,.72);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}#turnph .tp-card{display:flex;flex-direction:column;align-items:center;gap:.5rem;max-width:18rem;padding:1.4rem 1.6rem;text-align:center;background-color:var(--panel);background-image:var(--paper);border-radius:16px;color:var(--ink);box-shadow:0 20px 50px rgba(0,0,0,.4)}#turnph b{font:600 1.25rem var(--serif)}#turnph span{font:italic 1rem var(--serif);color:var(--muted)}}
+/* LAND2 #216: landscape shell for phones held sideways (B67, docs/LANDSCAPE.md): left rail, compact top strip, map behind */
+@media (orientation:landscape) and (max-height:540px){
+#app{padding-left:calc(76px + env(safe-area-inset-left,0px))}
+.bnav{left:calc(6px + env(safe-area-inset-left,0px));right:auto;top:calc(6px + env(safe-area-inset-top,0px));bottom:calc(6px + env(safe-area-inset-bottom,0px));width:64px;max-width:none;margin:0;display:flex;flex-direction:column;justify-content:space-around;padding:4px 2px;border-radius:20px}
+.bnav .bn{flex:1 1 0;min-height:44px;max-height:64px;padding:2px 0}
+.bnav .l{font-size:.66rem;line-height:1.1}
+#app:not(.atlas) #stats{display:none}
+#app.hx:not(.atlas) #stats{display:flex}
+#page{
+  left:calc(76px + env(safe-area-inset-left,0px));
+  right:env(safe-area-inset-right,0px);
+  width:auto;
+  padding-bottom:1.2rem;
+}
+#modal{
+  align-items:center;
+  padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px)
+    env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px);
+}
+#modal .msheet{
+  width:min(94%,560px);
+  max-height:92%;
+  margin:0;
+  overflow:auto;
+}
+#map{bottom:0}
+#mapfoot{bottom:calc(8px + env(safe-area-inset-bottom,0px))}
+#zoom{bottom:auto}
+#card.bar{bottom:calc(8px + env(safe-area-inset-bottom,0px))}
+/* LAND3 #217: the bottom sheet becomes a right-side panel */
+#sheet{left:auto;right:calc(6px + env(safe-area-inset-right,0px));top:6px;bottom:auto;width:clamp(300px,40%,420px);max-height:none;border-radius:14px;border-top:0;border-left:3px double var(--line2);transform:translateX(110%)}
+#sheet.open{transform:none}
+#sheet[data-k=full]{width:min(65%,640px)}
+#sheet[data-k=peek]{top:auto;bottom:8px}
+#sheet .shb.tog svg{transform:rotate(90deg)}#sheet[data-k=full] .shb.tog svg{transform:rotate(-90deg)}
+}
+/* WOW1 #187: era map styles (sea, paper and border tone per era) and the era title card */
+#app[data-era=eng] #map{background-color:#d6cdb2}#app[data-era=lith] #map{background-color:#c6cfc2}#app[data-era=chromo] #map{background-color:#a9c3d3}#app[data-era=modern] #map{background-color:#a3b7c2}
+#app[data-era=eng] #map::after,#app[data-era=lith] #map::after{content:"";position:absolute;inset:0;pointer-events:none;background-image:var(--paper);mix-blend-mode:multiply;opacity:.55;z-index:1}
+#app[data-era=lith] #map::after{opacity:.3}
+#eracard{position:fixed;inset:0;z-index:9000;display:grid;place-items:center;background:rgba(30,20,8,.35);animation:ecbg .5s ease-out;cursor:pointer}
+#eracard .ec-in{display:flex;flex-direction:column;align-items:center;gap:.2rem;padding:1.4rem 2.6rem;background-color:var(--panel);background-image:var(--paper);border-top:3px double var(--line2);border-bottom:3px double var(--line2);box-shadow:0 20px 60px rgba(0,0,0,.35);animation:ecwipe 1.1s cubic-bezier(.2,.7,.2,1) both}
+#eracard i{font:italic 1rem var(--serif);color:var(--muted)}#eracard b{font:600 clamp(1.6rem,5vw,2.6rem)/1.1 var(--serif);font-variant:small-caps;color:var(--red,#8b2b20)}#eracard span{font:italic 1.05rem var(--serif);color:var(--ink)}
+#eracard.out{opacity:0;transition:opacity .5s}
+@keyframes ecwipe{from{clip-path:inset(0 100% 0 0);transform:translateY(6px)}to{clip-path:inset(0 0 0 0);transform:none}}@keyframes ecbg{from{background:rgba(30,20,8,0)}}
+@media (prefers-reduced-motion:reduce){#eracard .ec-in{animation:none}}
+/* WOW2 #188: signature moment banner */
+#moment{position:fixed;left:50%;top:calc(56px + env(safe-area-inset-top,0px));transform:translateX(-50%);z-index:8000;display:flex;align-items:center;gap:.8rem;max-width:min(560px,86vw);padding:.7rem 1.1rem .7rem .8rem;background-color:var(--panel);background-image:var(--paper);border:1px solid var(--line2);border-left:5px solid var(--gold);border-radius:14px;box-shadow:0 16px 40px rgba(30,18,4,.35);cursor:pointer;animation:moin .45s cubic-bezier(.2,.8,.2,1) both}
+#moment.mo-war{border-left-color:var(--red,#8b2b20)}#moment.mo-nation{border-left-color:var(--turq,#1b6f62)}
+#moment svg{flex:none;width:44px;height:44px;fill:none;stroke:var(--ink);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+#moment b{display:block;font:600 1.15rem/1.15 var(--serif);font-variant:small-caps}#moment span{font:italic .95rem/1.3 var(--serif);color:var(--muted)}
+#moment.out{opacity:0;transform:translate(-50%,-8px);transition:opacity .35s,transform .35s}
+@keyframes moin{from{opacity:0;transform:translate(-50%,-14px) scale(.96)}to{opacity:1;transform:translateX(-50%)}}
+@media (prefers-reduced-motion:reduce){#moment{animation:none}}
+
+/* WOW2b #188 */
+#moment.mo-battle,#moment.mo-famine{border-left-color:var(--red,#8b2b20)}#moment.mo-flood{border-left-color:var(--turq,#1b6f62)}
+.lcchron .lchead{display:flex;align-items:center;gap:.8rem;margin:.2rem 0 .6rem}.lcchron .lchead b{display:block;font:600 1.3rem var(--serif);font-variant:small-caps}
+.lcchron .lchead span:last-child,.lcchron .lchead div span{font:italic .95rem var(--serif);color:var(--muted)}.lcflag{display:block;width:60px}.lcflag svg{width:100%;height:auto;display:block;border:1px solid var(--line2)}
+.lcscroll{max-height:46vh;overflow-y:auto;padding:.6rem .8rem;background-color:var(--bg);background-image:var(--paper);border:1px solid var(--line2);box-shadow:inset 0 0 18px rgba(90,60,20,.25)}
+.lcl{display:flex;gap:.7rem;padding:.35rem 0;border-bottom:1px dotted var(--line2);font:1rem/1.3 var(--serif)}.lcl .lcy{flex:none;width:6.2rem;color:var(--muted);font-style:italic}
+.lcl-war .lcy,.lcl-battle .lcy{color:var(--red,#8b2b20)}
+
+/* WOW7 #193 */
+#opcard{position:fixed;left:84px;bottom:8px;width:min(600px,calc(100vw - 150px));padding:.4rem .7rem;z-index:8000;margin:0;box-shadow:0 16px 40px rgba(30,18,4,.35);background-color:var(--panel);background-image:var(--paper);animation:opin .4s ease-out both}
+#opcard .opch{display:grid;grid-template-columns:repeat(3,1fr);gap:.4rem;margin:.3rem 0}
+#opcard .opb{display:flex;flex-direction:column;align-items:flex-start;gap:.15rem;height:auto;min-height:44px;padding:.4rem .5rem;text-align:left;white-space:normal}
+#opcard .opb small{font:italic .72rem/1.2 var(--serif);color:var(--muted);font-weight:400}
+#opcard #oprep{margin:.2rem 0;min-height:1.2em}
+#opbub{position:fixed;z-index:8000;display:flex;align-items:center;gap:.5rem;max-width:min(300px,70vw);padding:.5rem .7rem;background:var(--panel);color:var(--ink);border:2px solid var(--gold);border-radius:12px;font:600 .92rem/1.2 var(--serif);box-shadow:0 10px 28px rgba(30,18,4,.4);animation:opin .4s ease-out both}
+#opbub::before{content:"";position:absolute;top:-8px;right:var(--ar,30px);border:8px solid transparent;border-top:0;border-bottom-color:var(--gold)}
+#opbub .btn{flex:none;color:var(--ink)}
+.ophead{margin:.1rem 0 .4rem;padding:.2rem .5rem;border-top:2px solid var(--ink);border-bottom:1px solid var(--ink);text-align:center}
+.ophead b{font:700 1.05rem/1.2 var(--serif);font-variant:small-caps}
+@keyframes opin{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){#opcard,#opbub{animation:none}}
+
+/* WOW8b #194 */
+@keyframes lcgrow{from{scale:.2;opacity:0}to{scale:1;opacity:1}}
+@keyframes lcpgin{from{opacity:0;translate:14px 0}to{opacity:1;translate:0 0}}
+@keyframes lcrise{from{opacity:0;translate:0 18px}to{opacity:1;translate:0 0}}
+@keyframes lcfade{from{opacity:0}to{opacity:1}}
+html.anim-on #units .grow,html.anim-on #bmcr .grow{transform-box:fill-box;transform-origin:center;animation:lcgrow .3s ease-out}
+html.anim-on #page.pgin{animation:lcpgin .22s ease-out}
+html.anim-on #modal:not([hidden]){animation:lcfade .18s ease-out}
+html.anim-on #modal:not([hidden]) .msheet{animation:lcrise .22s ease-out}
+@media (prefers-reduced-motion:reduce){html.anim-on #units .grow,html.anim-on #bmcr .grow,html.anim-on #page.pgin,html.anim-on #modal:not([hidden]),html.anim-on #modal:not([hidden]) .msheet{animation:none}}
+
+/* LAND4b: value cells may wrap in short landscape screens instead of clipping (640x360 at 125% text). */
+@media (orientation:landscape) and (max-height:540px){
+  .rv{max-width:58%;white-space:normal;overflow-wrap:anywhere}
+  .rv small{white-space:normal}
+  .mini b{font-size:.98rem}
+}

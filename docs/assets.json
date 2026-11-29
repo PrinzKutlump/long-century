@@ -3,8 +3,43 @@
   "original",
   "CC0",
   "PD",
-  "AI"
+  "AI",
+  "OFL"
  ],
  "budget_kb": 400,
- "items": []
+ "items": [
+  {
+   "path": "assets/samples/era1_army_token.webp",
+   "kind": "AI",
+   "license": "AI",
+   "tool": "Gemini image generation (AI Studio)",
+   "prompt": "Single 1836 military army unit counter token for a historical strategy board game, centered on warm cream parchment (#f4ecd8) background: antique burnished brass shield frame (#d4af37) with navy (#141b26) enamel inner rim, hand-painted copper-plate engraving illustration of a 19th-century line infantry soldier in shako hat and tunic standing at attention, clean silhouette readable at small sizes, no text, no numbers, no drop shadow clutter, no watermark.",
+   "created": "2026-11-28",
+   "reviewed_by": "aistudio (owner review pending)",
+   "sha256": "0469c1094da7b6bdec89cff937a9aa0e2aa64a2418d9a6c5bc94e5e7b91be9fd",
+   "note": "Era 1 army unit token sample frame (#158 B45b)"
+  },
+  {
+   "path": "assets/samples/era1_event_picture.webp",
+   "kind": "AI",
+   "license": "AI",
+   "tool": "Gemini image generation (AI Studio)",
+   "prompt": "1839 historical steel engraving illustration in the style of an 1840s illustrated London chronicle, wide 16:9 composition: statesmen and delegates in early Victorian frock coats and ottomans/coats gathered inside a grand neoclassical hall under tall arched windows, parchment scrolls on a mahogany table, fine cross-hatched sepia ink (#2c221e) linework on warm ivory-cream rag paper (#f4ecd8) with faint muted amber and slate washes. Period-accurate historical illustration, no text, no modern objects, no watermarks.",
+   "created": "2026-11-28",
+   "reviewed_by": "aistudio (owner review pending)",
+   "sha256": "790b5045e8662aba87af833c6db6a37e253945f0893d51844fecd08614163907",
+   "note": "Era 1 event picture sample frame (#158 B45b)"
+  },
+  {
+   "path": "assets/samples/era1_map_frame.webp",
+   "kind": "AI",
+   "license": "AI",
+   "tool": "Gemini image generation (AI Studio)",
+   "prompt": "1836 copper-plate engraved historical atlas map of Western Europe and the Mediterranean on warm cream parchment (#f4ecd8) with fine dark sepia ink (#2c221e) coastlines, hachured mountain ranges, hand-tinted muted washes for borders (#8b2635 crimson, #2d5a7b indigo, #4a6b53 sage), delicate latitude graticule lines, stippled ocean water-lining, thin dotted railway lines, and crisp serif cartography aesthetic. No modern UI, no text labels, no watermarks, flat top-down museum atlas plate.",
+   "created": "2026-11-28",
+   "reviewed_by": "aistudio (owner review pending)",
+   "sha256": "055b1d28d2e8461fcf344042855d7ba94047376db27a69cdcb81b29b03cd89d7",
+   "note": "Era 1 copper-plate map style sample frame (#158 B45b)"
+  }
+ ]
 }

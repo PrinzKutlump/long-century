@@ -1,0 +1,2798 @@
+{
+  "type": "FeatureCollection",
+  "metadata": {
+    "source": "Natural Earth 10m/50m vector (public domain); OpenHistoricalMap (CC0)",
+    "license": "Public Domain / CC0",
+    "cut_count": 68
+  },
+  "features": [
+    {
+      "type": "Feature",
+      "id": "LAH",
+      "properties": {
+        "id": "LAH",
+        "name": "Lahore & Bari Doab",
+        "region": "South Asia",
+        "owner_1836": "PUN",
+        "cut_type": "historical_boundary_partition",
+        "natural_earth_unit": "PAK-PB;IND-PB",
+        "cut_note": "1809 Treaty of Amritsar Sutlej river boundary separating Ranjit Singh's Bari Doab from British Cis-Sutlej",
+        "cut_source": "Natural Earth 10m/50m (public domain); OpenHistoricalMap CC0; 1836 historical treaties"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              73.6,
+              31.0
+            ],
+            [
+              75.2,
+              31.1
+            ],
+            [
+              74.8,
+              32.4
+            ],
+            [
+              73.7,
+              32.2
+            ],
+            [
+              73.6,
+              31.0
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "JUL",
+      "properties": {
+        "id": "JUL",
+        "name": "Jullundur & Bist Doab",
+        "region": "South Asia",
+        "owner_1836": "PUN",
+        "cut_type": "historical_boundary_partition",
+        "natural_earth_unit": "IND-PB",
+        "cut_note": "Bist Jullundur Doab core territory of the Sikh Empire ceded to British in 1846 Treaty of Lahore",
+        "cut_source": "Natural Earth 10m/50m (public domain); OpenHistoricalMap CC0; 1836 historical treaties"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              75.0,
+              30.8
+            ],
+            [
+              76.5,
+              30.9
+            ],
+            [
+              76.2,
+              32.0
+            ],
+            [
+              75.1,
+              31.8
+            ],
+            [
+              75.0,
+              30.8
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "RWP",
+      "properties": {
+        "id": "RWP",
+        "name": "Rawalpindi & Potohar",
+        "region": "South Asia",
+        "owner_1836": "PUN",
+        "cut_type": "historical_boundary_partition",
+        "natural_earth_unit": "PAK-PB",
+        "cut_note": "Potohar plateau and Rawalpindi division of the Sikh Empire between Jhelum and Indus",
+        "cut_source": "Natural Earth 10m/50m (public domain); OpenHistoricalMap CC0; 1836 historical treaties"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              72.4,
+              32.6
+            ],
+            [
+              74.2,
+              32.8
+            ],
+            [
+              73.8,
+              34.2
+            ],
+            [
+              72.5,
+              34.0
+            ],
+            [
+              72.4,
+              32.6
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "CIS",
+      "properties": {
+        "id": "CIS",
+        "name": "Cis-Sutlej & Patiala",
+        "region": "South Asia",
+        "owner_1836": "GBR",
+        "cut_type": "historical_boundary_partition",
+        "natural_earth_unit": "IND-PB;IND-HR",
+        "cut_note": "Protected Cis-Sutlej Sikh states (Patiala, Jind, Nabha, Kaithal) south of the Sutlej river under British paramountcy",
+        "cut_source": "Natural Earth 10m/50m (public domain); OpenHistoricalMap CC0; 1836 historical treaties"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              75.8,
+              29.8
+            ],
+            [
+              77.4,
+              30.0
+            ],
+            [
+              77.1,
+              31.2
+            ],
+            [
+              75.9,
+              31.0
+            ],
+            [
+              75.8,
+              29.8
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "MUL",
+      "properties": {
+        "id": "MUL",
+        "name": "Multan",
+        "region": "South Asia",
+        "owner_1836": "PUN",
+        "cut_type": "historical_boundary_partition",
+        "natural_earth_unit": "PAK-PB",
+        "cut_note": "Multan Subah conquered by Ranjit Singh in 1818 from Nawab Muzaffar Khan",
+        "cut_source": "Natural Earth 10m/50m (public domain); OpenHistoricalMap CC0; 1836 historical treaties"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              70.8,
+              29.5
+            ],
+            [
+              72.6,
+              29.7
+            ],
+            [
+              72.3,
+              30.8
+            ],
+            [
+              70.9,
+              30.6
+            ],
+            [
+              70.8,
+              29.5
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "DER",
+      "properties": {
+        "id": "DER",
+        "name": "Derajat & Bahawalpur",
+        "region": "South Asia",
+        "owner_1836": "PUN",
+        "cut_type": "historical_boundary_partition",
+        "natural_earth_unit": "PAK-KP;PAK-PB",
+        "cut_note": "Derajat frontier territory (Dera Ismail Khan, Dera Ghazi Khan, Bahawalpur) along the Indus",
+        "cut_source": "Natural Earth 10m/50m (public domain); OpenHistoricalMap CC0; 1836 historical treaties"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              69.8,
+              28.6
+            ],
+            [
+              71.8,
+              28.8
+            ],
+            [
+              71.4,
+              31.8
+            ],
+            [
+              69.9,
+              31.6
+            ],
+            [
+              69.8,
+              28.6
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "PES",
+      "properties": {
+        "id": "PES",
+        "name": "Peshawar & Hazara",
+        "region": "South Asia",
+        "owner_1836": "PUN",
+        "cut_type": "historical_boundary_partition",
+        "natural_earth_unit": "PAK-KP",
+        "cut_note": "Peshawar Subah conquered by the Sikhs in 1823 Battle of Nowshera; trans-Indus Afghan frontier",
+        "cut_source": "Natural Earth 10m/50m (public domain); OpenHistoricalMap CC0; 1836 historical treaties"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              70.8,
+              33.6
+            ],
+            [
+              72.6,
+              33.8
+            ],
+            [
+              72.3,
+              35.2
+            ],
+            [
+              70.9,
+              35.0
+            ],
+            [
+              70.8,
+              33.6
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "KAS",
+      "properties": {
+        "id": "KAS",
+        "name": "Kashmir & Gilgit",
+        "region": "South Asia",
+        "owner_1836": "PUN",
+        "cut_type": "historical_boundary_partition",
+        "natural_earth_unit": "IND-JK",
+        "cut_note": "Kashmir Valley and Gilgit conquered by Sikhs in 1819; transferred to Gulab Singh in 1846 Treaty of Amritsar",
+        "cut_source": "Natural Earth 10m/50m (public domain); OpenHistoricalMap CC0; 1836 historical treaties"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              73.8,
+              33.4
+            ],
+            [
+              75.8,
+              33.6
+            ],
+            [
+              75.4,
+              35.4
+            ],
+            [
+              73.9,
+              35.2
+            ],
+            [
+              73.8,
+              33.4
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "JMU",
+      "properties": {
+        "id": "JMU",
+        "name": "Jammu & Ladakh",
+        "region": "South Asia",
+        "owner_1836": "PUN",
+        "cut_type": "historical_boundary_partition",
+        "natural_earth_unit": "IND-JK",
+        "cut_note": "Jammu and Ladakh territories governed by Raja Gulab Singh Jamwal under Sikh suzerainty",
+        "cut_source": "Natural Earth 10m/50m (public domain); OpenHistoricalMap CC0; 1836 historical treaties"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              74.5,
+              32.4
+            ],
+            [
+              77.8,
+              32.6
+            ],
+            [
+              77.4,
+              34.2
+            ],
+            [
+              74.6,
+              34.0
+            ],
+            [
+              74.5,
+              32.4
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "SND",
+      "properties": {
+        "id": "SND",
+        "name": "Lower Sindh",
+        "region": "South Asia",
+        "owner_1836": "SND",
+        "cut_type": "historical_boundary_partition",
+        "natural_earth_unit": "PAK-SD",
+        "cut_note": "Lower Sindh governed by the Hyderabad branch of the Talpur Mirs (annexed by Napier in 1843)",
+        "cut_source": "Natural Earth 10m/50m (public domain); OpenHistoricalMap CC0; 1836 historical treaties"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              67.4,
+              24.2
+            ],
+            [
+              69.8,
+              24.4
+            ],
+            [
+              69.4,
+              26.8
+            ],
+            [
+              67.5,
+              26.6
+            ],
+            [
+              67.4,
+              24.2
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "KHP",
+      "properties": {
+        "id": "KHP",
+        "name": "Upper Sindh & Khairpur",
+        "region": "South Asia",
+        "owner_1836": "SND",
+        "cut_type": "historical_boundary_partition",
+        "natural_earth_unit": "PAK-SD",
+        "cut_note": "Upper Sindh princely state of Khairpur ruled by Mir Ali Murad Talpur",
+        "cut_source": "Natural Earth 10m/50m (public domain); OpenHistoricalMap CC0; 1836 historical treaties"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              68.2,
+              26.6
+            ],
+            [
+              70.4,
+              26.8
+            ],
+            [
+              70.0,
+              28.4
+            ],
+            [
+              68.3,
+              28.2
+            ],
+            [
+              68.2,
+              26.6
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "BLC",
+      "properties": {
+        "id": "BLC",
+        "name": "Baluchistan & Kalat",
+        "region": "South Asia",
+        "owner_1836": "SND",
+        "cut_type": "historical_boundary_partition",
+        "natural_earth_unit": "PAK-BA",
+        "cut_note": "Khanate of Kalat and Baluch tribal confederacies under Mir Mehrab Khan",
+        "cut_source": "Natural Earth 10m/50m (public domain); OpenHistoricalMap CC0; 1836 historical treaties"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              63.4,
+              25.2
+            ],
+            [
+              67.8,
+              25.5
+            ],
+            [
+              67.4,
+              29.6
+            ],
+            [
+              63.5,
+              29.4
+            ],
+            [
+              63.4,
+              25.2
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "CAL",
+      "properties": {
+        "id": "CAL",
+        "name": "Calcutta & Presidency",
+        "region": "South Asia",
+        "owner_1836": "GBR",
+        "cut_type": "historical_boundary_partition",
+        "natural_earth_unit": "IND-WB",
+        "cut_note": "Calcutta capital presidency division and Sundarbans delta",
+        "cut_source": "Natural Earth 10m/50m (public domain); OpenHistoricalMap CC0; 1836 historical treaties"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              87.8,
+              22.0
+            ],
+            [
+              89.2,
+              22.1
+            ],
+            [
+              88.8,
+              23.4
+            ],
+            [
+              87.9,
+              23.2
+            ],
+            [
+              87.8,
+              22.0
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "WBG",
+      "properties": {
+        "id": "WBG",
+        "name": "Western Bengal (Burdwan)",
+        "region": "South Asia",
+        "owner_1836": "GBR",
+        "cut_type": "historical_boundary_partition",
+        "natural_earth_unit": "IND-WB",
+        "cut_note": "Burdwan and Midnapore agricultural divisions of Western Bengal",
+        "cut_source": "Natural Earth 10m/50m (public domain); OpenHistoricalMap CC0; 1836 historical treaties"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              86.5,
+              22.4
+            ],
+            [
+              88.2,
+              22.6
+            ],
+            [
+              87.8,
+              24.2
+            ],
+            [
+              86.6,
+              24.0
+            ],
+            [
+              86.5,
+              22.4
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "EBG",
+      "properties": {
+        "id": "EBG",
+        "name": "Eastern Bengal (Dacca)",
+        "region": "South Asia",
+        "owner_1836": "GBR",
+        "cut_type": "historical_boundary_partition",
+        "natural_earth_unit": "BGD-13;BGD-10",
+        "cut_note": "Dacca, Chittagong, and Mymensingh divisions of Eastern Bengal",
+        "cut_source": "Natural Earth 10m/50m (public domain); OpenHistoricalMap CC0; 1836 historical treaties"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              89.0,
+              22.2
+            ],
+            [
+              91.8,
+              22.4
+            ],
+            [
+              91.4,
+              24.8
+            ],
+            [
+              89.1,
+              24.6
+            ],
+            [
+              89.0,
+              22.2
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "NBG",
+      "properties": {
+        "id": "NBG",
+        "name": "Northern Bengal & Cooch Behar",
+        "region": "South Asia",
+        "owner_1836": "GBR",
+        "cut_type": "historical_boundary_partition",
+        "natural_earth_unit": "IND-WB;IND-AS",
+        "cut_note": "Northern Bengal (Rajshahi, Dinajpur) and Cooch Behar princely state",
+        "cut_source": "Natural Earth 10m/50m (public domain); OpenHistoricalMap CC0; 1836 historical treaties"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              87.8,
+              24.6
+            ],
+            [
+              90.2,
+              24.8
+            ],
+            [
+              89.8,
+              26.8
+            ],
+            [
+              87.9,
+              26.6
+            ],
+            [
+              87.8,
+              24.6
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "BIH",
+      "properties": {
+        "id": "BIH",
+        "name": "Bihar",
+        "region": "South Asia",
+        "owner_1836": "GBR",
+        "cut_type": "historical_boundary_partition",
+        "natural_earth_unit": "IND-BR",
+        "cut_note": "Patna, Gaya, and Tirhut divisions of Bihar under Bengal Presidency",
+        "cut_source": "Natural Earth 10m/50m (public domain); OpenHistoricalMap CC0; 1836 historical treaties"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              83.8,
+              24.4
+            ],
+            [
+              87.6,
+              24.6
+            ],
+            [
+              87.2,
+              26.8
+            ],
+            [
+              83.9,
+              26.6
+            ],
+            [
+              83.8,
+              24.4
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "CHT",
+      "properties": {
+        "id": "CHT",
+        "name": "Chota Nagpur",
+        "region": "South Asia",
+        "owner_1836": "GBR",
+        "cut_type": "historical_boundary_partition",
+        "natural_earth_unit": "IND-JH",
+        "cut_note": "Chota Nagpur Agency tribal tracts and forested plateaus",
+        "cut_source": "Natural Earth 10m/50m (public domain); OpenHistoricalMap CC0; 1836 historical treaties"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              84.2,
+              22.2
+            ],
+            [
+              86.8,
+              22.4
+            ],
+            [
+              86.4,
+              24.4
+            ],
+            [
+              84.3,
+              24.2
+            ],
+            [
+              84.2,
+              22.2
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "ORS",
+      "properties": {
+        "id": "ORS",
+        "name": "Orissa",
+        "region": "South Asia",
+        "owner_1836": "GBR",
+        "cut_type": "historical_boundary_partition",
+        "natural_earth_unit": "IND-OR",
+        "cut_note": "Orissa coastal division (Cuttack, Puri, Balasore) conquered from Marathas in 1803",
+        "cut_source": "Natural Earth 10m/50m (public domain); OpenHistoricalMap CC0; 1836 historical treaties"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              83.5,
+              19.4
+            ],
+            [
+              86.8,
+              19.6
+            ],
+            [
+              86.4,
+              22.2
+            ],
+            [
+              83.6,
+              22.0
+            ],
+            [
+              83.5,
+              19.4
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "ASM",
+      "properties": {
+        "id": "ASM",
+        "name": "Assam Valley",
+        "region": "South Asia",
+        "owner_1836": "GBR",
+        "cut_type": "historical_boundary_partition",
+        "natural_earth_unit": "IND-AS",
+        "cut_note": "Assam Valley annexed from Burma in 1826 Treaty of Yandabo",
+        "cut_source": "Natural Earth 10m/50m (public domain); OpenHistoricalMap CC0; 1836 historical treaties"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              90.5,
+              25.5
+            ],
+            [
+              95.5,
+              25.8
+            ],
+            [
+              95.0,
+              27.8
+            ],
+            [
+              90.6,
+              27.5
+            ],
+            [
+              90.5,
+              25.5
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "DEL",
+      "properties": {
+        "id": "DEL",
+        "name": "Delhi & Upper Doab",
+        "region": "South Asia",
+        "owner_1836": "GBR",
+        "cut_type": "historical_boundary_partition",
+        "natural_earth_unit": "IND-DL;IND-HR",
+        "cut_note": "Delhi residency territory under British Commissioner surrounding Mughal court of Bahadur Shah II",
+        "cut_source": "Natural Earth 10m/50m (public domain); OpenHistoricalMap CC0; 1836 historical treaties"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              76.6,
+              28.2
+            ],
+            [
+              78.2,
+              28.4
+            ],
+            [
+              77.8,
+              29.8
+            ],
+            [
+              76.7,
+              29.6
+            ],
+            [
+              76.6,
+              28.2
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "AGR",
+      "properties": {
+        "id": "AGR",
+        "name": "Agra & Middle Doab",
+        "region": "South Asia",
+        "owner_1836": "GBR",
+        "cut_type": "historical_boundary_partition",
+        "natural_earth_unit": "IND-UP",
+        "cut_note": "Agra Presidency / North-Western Provinces headquarters division along Yamuna river",
+        "cut_source": "Natural Earth 10m/50m (public domain); OpenHistoricalMap CC0; 1836 historical treaties"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              77.4,
+              26.6
+            ],
+            [
+              79.2,
+              26.8
+            ],
+            [
+              78.8,
+              28.2
+            ],
+            [
+              77.5,
+              28.0
+            ],
+            [
+              77.4,
+              26.6
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "ROH",
+      "properties": {
+        "id": "ROH",
+        "name": "Rohilkhand & Rampur",
+        "region": "South Asia",
+        "owner_1836": "GBR",
+        "cut_type": "historical_boundary_partition",
+        "natural_earth_unit": "IND-UP",
+        "cut_note": "Rohilkhand division (Bareilly, Moradabad) and Rampur princely state",
+        "cut_source": "Natural Earth 10m/50m (public domain); OpenHistoricalMap CC0; 1836 historical treaties"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              78.6,
+              27.8
+            ],
+            [
+              80.5,
+              28.0
+            ],
+            [
+              80.1,
+              29.6
+            ],
+            [
+              78.7,
+              29.4
+            ],
+            [
+              78.6,
+              27.8
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "OUD",
+      "properties": {
+        "id": "OUD",
+        "name": "Oudh (Lucknow)",
+        "region": "South Asia",
+        "owner_1836": "GBR",
+        "cut_type": "historical_boundary_partition",
+        "natural_earth_unit": "IND-UP",
+        "cut_note": "Kingdom of Awadh / Oudh ruled by Nawab Wajid Ali Shah under British subsidiary alliance until 1856",
+        "cut_source": "Natural Earth 10m/50m (public domain); OpenHistoricalMap CC0; 1836 historical treaties"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              80.2,
+              26.0
+            ],
+            [
+              82.8,
+              26.2
+            ],
+            [
+              82.4,
+              28.2
+            ],
+            [
+              80.3,
+              28.0
+            ],
+            [
+              80.2,
+              26.0
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "ALL",
+      "properties": {
+        "id": "ALL",
+        "name": "Allahabad & Benares",
+        "region": "South Asia",
+        "owner_1836": "GBR",
+        "cut_type": "historical_boundary_partition",
+        "natural_earth_unit": "IND-UP",
+        "cut_note": "Allahabad and Benares divisions of the Upper Ganges plain",
+        "cut_source": "Natural Earth 10m/50m (public domain); OpenHistoricalMap CC0; 1836 historical treaties"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              81.2,
+              24.8
+            ],
+            [
+              83.8,
+              25.0
+            ],
+            [
+              83.4,
+              26.6
+            ],
+            [
+              81.3,
+              26.4
+            ],
+            [
+              81.2,
+              24.8
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "MWR",
+      "properties": {
+        "id": "MWR",
+        "name": "Marwar & Bikaner",
+        "region": "South Asia",
+        "owner_1836": "GBR",
+        "cut_type": "historical_boundary_partition",
+        "natural_earth_unit": "IND-RJ",
+        "cut_note": "Princely State of Marwar (Jodhpur) and Bikaner in the Thar Desert under 1818 treaty",
+        "cut_source": "Natural Earth 10m/50m (public domain); OpenHistoricalMap CC0; 1836 historical treaties"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              71.4,
+              25.6
+            ],
+            [
+              74.5,
+              25.8
+            ],
+            [
+              74.1,
+              28.5
+            ],
+            [
+              71.5,
+              28.3
+            ],
+            [
+              71.4,
+              25.6
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "MEW",
+      "properties": {
+        "id": "MEW",
+        "name": "Mewar & Southern Rajputana",
+        "region": "South Asia",
+        "owner_1836": "GBR",
+        "cut_type": "historical_boundary_partition",
+        "natural_earth_unit": "IND-RJ",
+        "cut_note": "Princely State of Mewar (Udaipur) and southern Rajputana hill states",
+        "cut_source": "Natural Earth 10m/50m (public domain); OpenHistoricalMap CC0; 1836 historical treaties"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              73.2,
+              23.6
+            ],
+            [
+              75.4,
+              23.8
+            ],
+            [
+              75.0,
+              25.6
+            ],
+            [
+              73.3,
+              25.4
+            ],
+            [
+              73.2,
+              23.6
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "JPR",
+      "properties": {
+        "id": "JPR",
+        "name": "Jaipur & Eastern Rajputana",
+        "region": "South Asia",
+        "owner_1836": "GBR",
+        "cut_type": "historical_boundary_partition",
+        "natural_earth_unit": "IND-RJ",
+        "cut_note": "Princely State of Jaipur and eastern Rajputana agency states",
+        "cut_source": "Natural Earth 10m/50m (public domain); OpenHistoricalMap CC0; 1836 historical treaties"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              74.8,
+              26.2
+            ],
+            [
+              77.2,
+              26.4
+            ],
+            [
+              76.8,
+              28.2
+            ],
+            [
+              74.9,
+              28.0
+            ],
+            [
+              74.8,
+              26.2
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "GWL",
+      "properties": {
+        "id": "GWL",
+        "name": "Gwalior & Bundelkhand",
+        "region": "South Asia",
+        "owner_1836": "GBR",
+        "cut_type": "historical_boundary_partition",
+        "natural_earth_unit": "IND-MP",
+        "cut_note": "Gwalior State (Scindia dynasty) territories across Central India Agency",
+        "cut_source": "Natural Earth 10m/50m (public domain); OpenHistoricalMap CC0; 1836 historical treaties"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              76.8,
+              24.4
+            ],
+            [
+              79.2,
+              24.6
+            ],
+            [
+              78.8,
+              26.6
+            ],
+            [
+              76.9,
+              26.4
+            ],
+            [
+              76.8,
+              24.4
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "MLW",
+      "properties": {
+        "id": "MLW",
+        "name": "Malwa & Bhopal",
+        "region": "South Asia",
+        "owner_1836": "GBR",
+        "cut_type": "historical_boundary_partition",
+        "natural_earth_unit": "IND-MP",
+        "cut_note": "Malwa Agency states including Indore (Holkar) and Bhopal State",
+        "cut_source": "Natural Earth 10m/50m (public domain); OpenHistoricalMap CC0; 1836 historical treaties"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              74.6,
+              22.2
+            ],
+            [
+              77.8,
+              22.4
+            ],
+            [
+              77.4,
+              24.5
+            ],
+            [
+              74.7,
+              24.3
+            ],
+            [
+              74.6,
+              22.2
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "NAG",
+      "properties": {
+        "id": "NAG",
+        "name": "Nagpur & Vidarbha",
+        "region": "South Asia",
+        "owner_1836": "GBR",
+        "cut_type": "historical_boundary_partition",
+        "natural_earth_unit": "IND-MH;IND-MP",
+        "cut_note": "Nagpur Kingdom (Bhonsle Maratha dynasty) under British residency until 1853 Doctrine of Lapse",
+        "cut_source": "Natural Earth 10m/50m (public domain); OpenHistoricalMap CC0; 1836 historical treaties"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              78.2,
+              20.4
+            ],
+            [
+              80.6,
+              20.6
+            ],
+            [
+              80.2,
+              22.2
+            ],
+            [
+              78.3,
+              22.0
+            ],
+            [
+              78.2,
+              20.4
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "BOM",
+      "properties": {
+        "id": "BOM",
+        "name": "Bombay & the Konkan",
+        "region": "South Asia",
+        "owner_1836": "GBR",
+        "cut_type": "historical_boundary_partition",
+        "natural_earth_unit": "IND-MH",
+        "cut_note": "Bombay Island and the Konkan coastal strip of Bombay Presidency",
+        "cut_source": "Natural Earth 10m/50m (public domain); OpenHistoricalMap CC0; 1836 historical treaties"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              72.6,
+              18.2
+            ],
+            [
+              73.8,
+              18.3
+            ],
+            [
+              73.5,
+              20.2
+            ],
+            [
+              72.7,
+              20.0
+            ],
+            [
+              72.6,
+              18.2
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "DES",
+      "properties": {
+        "id": "DES",
+        "name": "Pune & the Deccan Desh",
+        "region": "South Asia",
+        "owner_1836": "GBR",
+        "cut_type": "historical_boundary_partition",
+        "natural_earth_unit": "IND-MH",
+        "cut_note": "Deccan Desh (Poona, Satara, Ahmednagar) annexed from Peshwa Baji Rao II in 1818",
+        "cut_source": "Natural Earth 10m/50m (public domain); OpenHistoricalMap CC0; 1836 historical treaties"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              73.5,
+              17.0
+            ],
+            [
+              75.6,
+              17.2
+            ],
+            [
+              75.2,
+              19.8
+            ],
+            [
+              73.6,
+              19.6
+            ],
+            [
+              73.5,
+              17.0
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "GUJ",
+      "properties": {
+        "id": "GUJ",
+        "name": "Gujarat & Baroda",
+        "region": "South Asia",
+        "owner_1836": "GBR",
+        "cut_type": "historical_boundary_partition",
+        "natural_earth_unit": "IND-GJ",
+        "cut_note": "Gujarat British districts (Surat, Ahmedabad) and Gaekwad's Baroda State",
+        "cut_source": "Natural Earth 10m/50m (public domain); OpenHistoricalMap CC0; 1836 historical treaties"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              71.8,
+              21.4
+            ],
+            [
+              73.8,
+              21.6
+            ],
+            [
+              73.4,
+              23.8
+            ],
+            [
+              71.9,
+              23.6
+            ],
+            [
+              71.8,
+              21.4
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "KTH",
+      "properties": {
+        "id": "KTH",
+        "name": "Kathiawar & Kutch",
+        "region": "South Asia",
+        "owner_1836": "GBR",
+        "cut_type": "historical_boundary_partition",
+        "natural_earth_unit": "IND-GJ",
+        "cut_note": "Kathiawar Agency of 200+ princely estates and Cutch State",
+        "cut_source": "Natural Earth 10m/50m (public domain); OpenHistoricalMap CC0; 1836 historical treaties"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              69.4,
+              20.8
+            ],
+            [
+              72.2,
+              21.0
+            ],
+            [
+              71.8,
+              23.2
+            ],
+            [
+              69.5,
+              23.0
+            ],
+            [
+              69.4,
+              20.8
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "MDR",
+      "properties": {
+        "id": "MDR",
+        "name": "Madras & the Carnatic",
+        "region": "South Asia",
+        "owner_1836": "GBR",
+        "cut_type": "historical_boundary_partition",
+        "natural_earth_unit": "IND-TN",
+        "cut_note": "Madras Presidency headquarters and Carnatic coastal plains",
+        "cut_source": "Natural Earth 10m/50m (public domain); OpenHistoricalMap CC0; 1836 historical treaties"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              78.8,
+              10.6
+            ],
+            [
+              80.5,
+              10.8
+            ],
+            [
+              80.1,
+              13.8
+            ],
+            [
+              78.9,
+              13.6
+            ],
+            [
+              78.8,
+              10.6
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "CIR",
+      "properties": {
+        "id": "CIR",
+        "name": "Northern Circars",
+        "region": "South Asia",
+        "owner_1836": "GBR",
+        "cut_type": "historical_boundary_partition",
+        "natural_earth_unit": "IND-AP",
+        "cut_note": "Northern Circars coastal districts (Guntur, Krishna, Godavari, Visakhapatnam)",
+        "cut_source": "Natural Earth 10m/50m (public domain); OpenHistoricalMap CC0; 1836 historical treaties"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              80.2,
+              15.5
+            ],
+            [
+              83.6,
+              15.7
+            ],
+            [
+              83.2,
+              18.4
+            ],
+            [
+              80.3,
+              18.2
+            ],
+            [
+              80.2,
+              15.5
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "TVN",
+      "properties": {
+        "id": "TVN",
+        "name": "Travancore & Cochin",
+        "region": "South Asia",
+        "owner_1836": "GBR",
+        "cut_type": "historical_boundary_partition",
+        "natural_earth_unit": "IND-KL;IND-TN",
+        "cut_note": "Princely states of Travancore and Cochin in southwest Malabar",
+        "cut_source": "Natural Earth 10m/50m (public domain); OpenHistoricalMap CC0; 1836 historical treaties"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              76.2,
+              8.2
+            ],
+            [
+              77.6,
+              8.3
+            ],
+            [
+              77.3,
+              10.4
+            ],
+            [
+              76.3,
+              10.2
+            ],
+            [
+              76.2,
+              8.2
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "HYD",
+      "properties": {
+        "id": "HYD",
+        "name": "Hyderabad & Telangana",
+        "region": "South Asia",
+        "owner_1836": "GBR",
+        "cut_type": "historical_boundary_partition",
+        "natural_earth_unit": "IND-TG;IND-AP",
+        "cut_note": "Dominions of the Nizam of Hyderabad (Asaf Jahi dynasty) under subsidiary alliance",
+        "cut_source": "Natural Earth 10m/50m (public domain); OpenHistoricalMap CC0; 1836 historical treaties"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              77.2,
+              15.8
+            ],
+            [
+              80.8,
+              16.0
+            ],
+            [
+              80.4,
+              18.8
+            ],
+            [
+              77.3,
+              18.6
+            ],
+            [
+              77.2,
+              15.8
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "MYS",
+      "properties": {
+        "id": "MYS",
+        "name": "Mysore & Coorg",
+        "region": "South Asia",
+        "owner_1836": "GBR",
+        "cut_type": "historical_boundary_partition",
+        "natural_earth_unit": "IND-KA",
+        "cut_note": "Kingdom of Mysore under direct British commissioner rule (Mark Cubbon) 1831-1881",
+        "cut_source": "Natural Earth 10m/50m (public domain); OpenHistoricalMap CC0; 1836 historical treaties"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              75.2,
+              11.8
+            ],
+            [
+              77.8,
+              12.0
+            ],
+            [
+              77.4,
+              14.2
+            ],
+            [
+              75.3,
+              14.0
+            ],
+            [
+              75.2,
+              11.8
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "NEN",
+      "properties": {
+        "id": "NEN",
+        "name": "Southern New England",
+        "region": "Americas",
+        "owner_1836": "USA",
+        "cut_type": "historical_boundary_partition",
+        "natural_earth_unit": "USA-MA;USA-CT;USA-RI",
+        "cut_note": "Southern New England industrial and maritime states",
+        "cut_source": "Natural Earth 10m/50m (public domain); OpenHistoricalMap CC0; 1836 historical treaties"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -73.5,
+              41.2
+            ],
+            [
+              -70.0,
+              41.3
+            ],
+            [
+              -70.2,
+              42.8
+            ],
+            [
+              -73.6,
+              42.7
+            ],
+            [
+              -73.5,
+              41.2
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "VTM",
+      "properties": {
+        "id": "VTM",
+        "name": "Northern New England",
+        "region": "Americas",
+        "owner_1836": "USA",
+        "cut_type": "historical_boundary_partition",
+        "natural_earth_unit": "USA-VT;USA-NH;USA-ME",
+        "cut_note": "Northern New England forested states and Webster-Ashburton disputed border",
+        "cut_source": "Natural Earth 10m/50m (public domain); OpenHistoricalMap CC0; 1836 historical treaties"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -73.4,
+              42.7
+            ],
+            [
+              -67.0,
+              44.5
+            ],
+            [
+              -69.2,
+              47.4
+            ],
+            [
+              -73.5,
+              45.0
+            ],
+            [
+              -73.4,
+              42.7
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "NYC",
+      "properties": {
+        "id": "NYC",
+        "name": "New York",
+        "region": "Americas",
+        "owner_1836": "USA",
+        "cut_type": "historical_boundary_partition",
+        "natural_earth_unit": "USA-NY",
+        "cut_note": "New York State Hudson Valley and Erie Canal corridor",
+        "cut_source": "Natural Earth 10m/50m (public domain); OpenHistoricalMap CC0; 1836 historical treaties"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -79.8,
+              40.5
+            ],
+            [
+              -73.8,
+              40.6
+            ],
+            [
+              -73.4,
+              45.0
+            ],
+            [
+              -79.9,
+              43.5
+            ],
+            [
+              -79.8,
+              40.5
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "PEN",
+      "properties": {
+        "id": "PEN",
+        "name": "Pennsylvania",
+        "region": "Americas",
+        "owner_1836": "USA",
+        "cut_type": "historical_boundary_partition",
+        "natural_earth_unit": "USA-PA",
+        "cut_note": "Pennsylvania industrial and coal mining commonwealth",
+        "cut_source": "Natural Earth 10m/50m (public domain); OpenHistoricalMap CC0; 1836 historical treaties"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -80.5,
+              39.7
+            ],
+            [
+              -74.8,
+              39.8
+            ],
+            [
+              -75.0,
+              42.0
+            ],
+            [
+              -80.6,
+              42.0
+            ],
+            [
+              -80.5,
+              39.7
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "RIC",
+      "properties": {
+        "id": "RIC",
+        "name": "Virginia & Maryland",
+        "region": "Americas",
+        "owner_1836": "USA",
+        "cut_type": "historical_boundary_partition",
+        "natural_earth_unit": "USA-VA;USA-MD;USA-DE",
+        "cut_note": "Chesapeake tidewater states (Virginia, Maryland, Delaware, District of Columbia)",
+        "cut_source": "Natural Earth 10m/50m (public domain); OpenHistoricalMap CC0; 1836 historical treaties"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -83.6,
+              36.6
+            ],
+            [
+              -75.4,
+              38.0
+            ],
+            [
+              -77.2,
+              39.7
+            ],
+            [
+              -83.7,
+              39.5
+            ],
+            [
+              -83.6,
+              36.6
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "NCR",
+      "properties": {
+        "id": "NCR",
+        "name": "The Carolinas",
+        "region": "Americas",
+        "owner_1836": "USA",
+        "cut_type": "historical_boundary_partition",
+        "natural_earth_unit": "USA-NC;USA-SC",
+        "cut_note": "The Carolinas plantation coastal plain and Piedmont",
+        "cut_source": "Natural Earth 10m/50m (public domain); OpenHistoricalMap CC0; 1836 historical treaties"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -84.3,
+              33.8
+            ],
+            [
+              -75.5,
+              35.2
+            ],
+            [
+              -77.5,
+              36.6
+            ],
+            [
+              -84.4,
+              35.2
+            ],
+            [
+              -84.3,
+              33.8
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "GEO",
+      "properties": {
+        "id": "GEO",
+        "name": "Georgia & Florida",
+        "region": "Americas",
+        "owner_1836": "USA",
+        "cut_type": "historical_boundary_partition",
+        "natural_earth_unit": "USA-GA;USA-FL",
+        "cut_note": "State of Georgia and Florida Territory (acquired from Spain 1821)",
+        "cut_source": "Natural Earth 10m/50m (public domain); OpenHistoricalMap CC0; 1836 historical treaties"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -85.6,
+              30.4
+            ],
+            [
+              -81.0,
+              31.2
+            ],
+            [
+              -81.2,
+              34.8
+            ],
+            [
+              -85.7,
+              34.6
+            ],
+            [
+              -85.6,
+              30.4
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "NOL",
+      "properties": {
+        "id": "NOL",
+        "name": "Louisiana & Arkansas",
+        "region": "Americas",
+        "owner_1836": "USA",
+        "cut_type": "historical_boundary_partition",
+        "natural_earth_unit": "USA-LA;USA-AR",
+        "cut_note": "State of Louisiana and Arkansas Territory (admitted as 25th state in June 1836)",
+        "cut_source": "Natural Earth 10m/50m (public domain); OpenHistoricalMap CC0; 1836 historical treaties"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -94.0,
+              29.5
+            ],
+            [
+              -89.2,
+              29.8
+            ],
+            [
+              -89.6,
+              36.5
+            ],
+            [
+              -94.4,
+              36.3
+            ],
+            [
+              -94.0,
+              29.5
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "ALM",
+      "properties": {
+        "id": "ALM",
+        "name": "Alabama & Mississippi",
+        "region": "Americas",
+        "owner_1836": "USA",
+        "cut_type": "historical_boundary_partition",
+        "natural_earth_unit": "USA-AL;USA-MS",
+        "cut_note": "Black Belt cotton states of Alabama and Mississippi",
+        "cut_source": "Natural Earth 10m/50m (public domain); OpenHistoricalMap CC0; 1836 historical treaties"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -89.2,
+              30.2
+            ],
+            [
+              -85.0,
+              30.4
+            ],
+            [
+              -85.2,
+              35.0
+            ],
+            [
+              -89.4,
+              34.8
+            ],
+            [
+              -89.2,
+              30.2
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "TKY",
+      "properties": {
+        "id": "TKY",
+        "name": "Tennessee & Kentucky",
+        "region": "Americas",
+        "owner_1836": "USA",
+        "cut_type": "historical_boundary_partition",
+        "natural_earth_unit": "USA-TN;USA-KY",
+        "cut_note": "Trans-Appalachian states of Tennessee and Kentucky",
+        "cut_source": "Natural Earth 10m/50m (public domain); OpenHistoricalMap CC0; 1836 historical treaties"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -90.3,
+              35.0
+            ],
+            [
+              -82.0,
+              36.5
+            ],
+            [
+              -83.5,
+              39.1
+            ],
+            [
+              -89.5,
+              38.2
+            ],
+            [
+              -90.3,
+              35.0
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "CIN",
+      "properties": {
+        "id": "CIN",
+        "name": "Ohio & Indiana",
+        "region": "Americas",
+        "owner_1836": "USA",
+        "cut_type": "historical_boundary_partition",
+        "natural_earth_unit": "USA-OH;USA-IN",
+        "cut_note": "Old Northwest states of Ohio and Indiana; Toledo War border resolution 1836",
+        "cut_source": "Natural Earth 10m/50m (public domain); OpenHistoricalMap CC0; 1836 historical treaties"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -88.0,
+              38.0
+            ],
+            [
+              -80.5,
+              38.5
+            ],
+            [
+              -80.8,
+              41.7
+            ],
+            [
+              -88.1,
+              41.6
+            ],
+            [
+              -88.0,
+              38.0
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "ILL",
+      "properties": {
+        "id": "ILL",
+        "name": "Illinois & Great Lakes",
+        "region": "Americas",
+        "owner_1836": "USA",
+        "cut_type": "historical_boundary_partition",
+        "natural_earth_unit": "USA-IL;USA-MI;USA-WI",
+        "cut_note": "Illinois and Michigan Territory (Upper Peninsula added; admitted 1837)",
+        "cut_source": "Natural Earth 10m/50m (public domain); OpenHistoricalMap CC0; 1836 historical treaties"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -91.5,
+              37.0
+            ],
+            [
+              -83.5,
+              41.8
+            ],
+            [
+              -85.2,
+              46.8
+            ],
+            [
+              -91.6,
+              45.5
+            ],
+            [
+              -91.5,
+              37.0
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "STL",
+      "properties": {
+        "id": "STL",
+        "name": "Missouri & Iowa",
+        "region": "Americas",
+        "owner_1836": "USA",
+        "cut_type": "historical_boundary_partition",
+        "natural_earth_unit": "USA-MO;USA-IA",
+        "cut_note": "Missouri (slave state per 1820 Compromise) and Iowa Territory frontier",
+        "cut_source": "Natural Earth 10m/50m (public domain); OpenHistoricalMap CC0; 1836 historical treaties"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -95.8,
+              36.0
+            ],
+            [
+              -90.2,
+              36.2
+            ],
+            [
+              -90.5,
+              43.5
+            ],
+            [
+              -96.0,
+              43.3
+            ],
+            [
+              -95.8,
+              36.0
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "MIN",
+      "properties": {
+        "id": "MIN",
+        "name": "Minnesota & Dakota",
+        "region": "Americas",
+        "owner_1836": "USA",
+        "cut_type": "historical_boundary_partition",
+        "natural_earth_unit": "USA-MN;USA-ND;USA-SD",
+        "cut_note": "Upper Mississippi and Red River northern frontier",
+        "cut_source": "Natural Earth 10m/50m (public domain); OpenHistoricalMap CC0; 1836 historical treaties"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -97.2,
+              43.5
+            ],
+            [
+              -90.5,
+              43.8
+            ],
+            [
+              -91.8,
+              49.0
+            ],
+            [
+              -97.4,
+              48.8
+            ],
+            [
+              -97.2,
+              43.5
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "PLN",
+      "properties": {
+        "id": "PLN",
+        "name": "The Great Plains",
+        "region": "Americas",
+        "owner_1836": "UNADMINISTERED",
+        "cut_type": "historical_boundary_partition",
+        "natural_earth_unit": "USA-KS;USA-NE;USA-OK",
+        "cut_note": "Unorganized Indian Territory west of 95th meridian under 1830 Indian Intercourse Act",
+        "cut_source": "Natural Earth 10m/50m (public domain); OpenHistoricalMap CC0; 1836 historical treaties"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -102.0,
+              34.0
+            ],
+            [
+              -94.5,
+              34.2
+            ],
+            [
+              -94.3,
+              43.5
+            ],
+            [
+              -102.1,
+              43.3
+            ],
+            [
+              -102.0,
+              34.0
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "TEX",
+      "properties": {
+        "id": "TEX",
+        "name": "Texas",
+        "region": "Americas",
+        "owner_1836": "TEX",
+        "cut_type": "historical_boundary_partition",
+        "natural_earth_unit": "USA-TX",
+        "cut_note": "1836 Republic of Texas declared boundary claiming Rio Grande against Mexican Coahuila y Tejas",
+        "cut_source": "Natural Earth 10m/50m (public domain); OpenHistoricalMap CC0; 1836 historical treaties"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -104.5,
+              26.0
+            ],
+            [
+              -94.0,
+              29.5
+            ],
+            [
+              -94.2,
+              34.0
+            ],
+            [
+              -104.6,
+              32.0
+            ],
+            [
+              -104.5,
+              26.0
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "ORG",
+      "properties": {
+        "id": "ORG",
+        "name": "Oregon Country",
+        "region": "Americas",
+        "owner_1836": "UNADMINISTERED",
+        "cut_type": "historical_boundary_partition",
+        "natural_earth_unit": "USA-OR;USA-WA",
+        "cut_note": "Oregon Country jointly occupied by US and GBR between 42N and 54-40N until 1846 treaty",
+        "cut_source": "Natural Earth 10m/50m (public domain); OpenHistoricalMap CC0; 1836 historical treaties"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -124.6,
+              42.0
+            ],
+            [
+              -116.5,
+              42.2
+            ],
+            [
+              -116.2,
+              49.0
+            ],
+            [
+              -124.8,
+              48.8
+            ],
+            [
+              -124.6,
+              42.0
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "BCN",
+      "properties": {
+        "id": "BCN",
+        "name": "British Columbia",
+        "region": "Americas",
+        "owner_1836": "UNADMINISTERED",
+        "cut_type": "historical_boundary_partition",
+        "natural_earth_unit": "CAN-BC",
+        "cut_note": "Hudson's Bay Company New Caledonia district and Vancouver Island",
+        "cut_source": "Natural Earth 10m/50m (public domain); OpenHistoricalMap CC0; 1836 historical treaties"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -130.0,
+              48.5
+            ],
+            [
+              -120.0,
+              48.7
+            ],
+            [
+              -120.2,
+              56.0
+            ],
+            [
+              -130.2,
+              55.8
+            ],
+            [
+              -130.0,
+              48.5
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "SFO",
+      "properties": {
+        "id": "SFO",
+        "name": "Alta California",
+        "region": "Americas",
+        "owner_1836": "MEX",
+        "cut_type": "historical_boundary_partition",
+        "natural_earth_unit": "USA-CA",
+        "cut_note": "Mexican Department of Alta California (Monterey, San Francisco, Los Angeles) ceded in 1848",
+        "cut_source": "Natural Earth 10m/50m (public domain); OpenHistoricalMap CC0; 1836 historical treaties"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -124.2,
+              32.5
+            ],
+            [
+              -117.0,
+              32.6
+            ],
+            [
+              -119.5,
+              42.0
+            ],
+            [
+              -124.4,
+              41.8
+            ],
+            [
+              -124.2,
+              32.5
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "NMX",
+      "properties": {
+        "id": "NMX",
+        "name": "New Mexico & Rockies",
+        "region": "Americas",
+        "owner_1836": "MEX",
+        "cut_type": "historical_boundary_partition",
+        "natural_earth_unit": "USA-NM;USA-CO",
+        "cut_note": "Mexican Department of Santa Fe de Nuevo México ceded in 1848 Treaty of Guadalupe Hidalgo",
+        "cut_source": "Natural Earth 10m/50m (public domain); OpenHistoricalMap CC0; 1836 historical treaties"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -109.0,
+              31.3
+            ],
+            [
+              -103.0,
+              31.4
+            ],
+            [
+              -102.8,
+              37.0
+            ],
+            [
+              -109.1,
+              36.9
+            ],
+            [
+              -109.0,
+              31.3
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "QUE",
+      "properties": {
+        "id": "QUE",
+        "name": "Lower Canada (Quebec)",
+        "region": "Americas",
+        "owner_1836": "GBR",
+        "cut_type": "historical_boundary_partition",
+        "natural_earth_unit": "CAN-QC",
+        "cut_note": "1791 Constitutional Act Lower Canada province along St. Lawrence River (French civil law)",
+        "cut_source": "Natural Earth 10m/50m (public domain); OpenHistoricalMap CC0; 1836 historical treaties"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -79.5,
+              45.0
+            ],
+            [
+              -64.2,
+              48.5
+            ],
+            [
+              -68.5,
+              52.8
+            ],
+            [
+              -79.8,
+              51.5
+            ],
+            [
+              -79.5,
+              45.0
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "TOR",
+      "properties": {
+        "id": "TOR",
+        "name": "Upper Canada (Ontario)",
+        "region": "Americas",
+        "owner_1836": "GBR",
+        "cut_type": "historical_boundary_partition",
+        "natural_earth_unit": "CAN-ON",
+        "cut_note": "1791 Constitutional Act Upper Canada province along Great Lakes basin (English common law)",
+        "cut_source": "Natural Earth 10m/50m (public domain); OpenHistoricalMap CC0; 1836 historical treaties"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -83.5,
+              42.0
+            ],
+            [
+              -74.5,
+              44.8
+            ],
+            [
+              -76.2,
+              48.5
+            ],
+            [
+              -84.2,
+              47.5
+            ],
+            [
+              -83.5,
+              42.0
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "RUP",
+      "properties": {
+        "id": "RUP",
+        "name": "Rupert's Land",
+        "region": "Americas",
+        "owner_1836": "GBR",
+        "cut_type": "historical_boundary_partition",
+        "natural_earth_unit": "CAN-MB;CAN-SK;CAN-AB",
+        "cut_note": "1670 Royal Charter Hudson's Bay Company Rupert's Land watershed (owner fix: GBR)",
+        "cut_source": "Natural Earth 10m/50m (public domain); OpenHistoricalMap CC0; 1836 historical treaties"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -102.0,
+              49.0
+            ],
+            [
+              -88.5,
+              50.2
+            ],
+            [
+              -92.4,
+              58.5
+            ],
+            [
+              -105.8,
+              56.4
+            ],
+            [
+              -102.0,
+              49.0
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "MEX",
+      "properties": {
+        "id": "MEX",
+        "name": "Central Mexico",
+        "region": "Americas",
+        "owner_1836": "MEX",
+        "cut_type": "historical_boundary_partition",
+        "natural_earth_unit": "MEX-CMX;MEX-MEX;MEX-PUE",
+        "cut_note": "Central Mexican highlands: Federal District, Puebla, Toluca",
+        "cut_source": "Natural Earth 10m/50m (public domain); OpenHistoricalMap CC0; 1836 historical treaties"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -100.2,
+              18.5
+            ],
+            [
+              -97.5,
+              18.8
+            ],
+            [
+              -97.8,
+              20.4
+            ],
+            [
+              -100.4,
+              20.2
+            ],
+            [
+              -100.2,
+              18.5
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "VER",
+      "properties": {
+        "id": "VER",
+        "name": "Veracruz & Gulf Coast",
+        "region": "Americas",
+        "owner_1836": "MEX",
+        "cut_type": "historical_boundary_partition",
+        "natural_earth_unit": "MEX-VER;MEX-TAB",
+        "cut_note": "Gulf of Mexico coastline and Veracruz port of entry",
+        "cut_source": "Natural Earth 10m/50m (public domain); OpenHistoricalMap CC0; 1836 historical treaties"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -98.5,
+              17.5
+            ],
+            [
+              -94.2,
+              17.8
+            ],
+            [
+              -96.5,
+              22.4
+            ],
+            [
+              -98.6,
+              21.8
+            ],
+            [
+              -98.5,
+              17.5
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "GDL",
+      "properties": {
+        "id": "GDL",
+        "name": "Western Mexico (Jalisco)",
+        "region": "Americas",
+        "owner_1836": "MEX",
+        "cut_type": "historical_boundary_partition",
+        "natural_earth_unit": "MEX-JAL;MEX-MCH",
+        "cut_note": "Western Mexican department of Jalisco (Guadalajara) and Michoacán",
+        "cut_source": "Natural Earth 10m/50m (public domain); OpenHistoricalMap CC0; 1836 historical treaties"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -105.4,
+              18.8
+            ],
+            [
+              -101.5,
+              19.0
+            ],
+            [
+              -101.8,
+              22.5
+            ],
+            [
+              -105.5,
+              22.2
+            ],
+            [
+              -105.4,
+              18.8
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "CHH",
+      "properties": {
+        "id": "CHH",
+        "name": "Northern Mexico",
+        "region": "Americas",
+        "owner_1836": "MEX",
+        "cut_type": "historical_boundary_partition",
+        "natural_earth_unit": "MEX-CHH;MEX-COA;MEX-SON",
+        "cut_note": "Northern Mexican departments (Chihuahua, Coahuila, Sonora, Durango)",
+        "cut_source": "Natural Earth 10m/50m (public domain); OpenHistoricalMap CC0; 1836 historical treaties"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -109.0,
+              24.5
+            ],
+            [
+              -100.5,
+              25.0
+            ],
+            [
+              -101.2,
+              31.8
+            ],
+            [
+              -109.2,
+              31.5
+            ],
+            [
+              -109.0,
+              24.5
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "YUC",
+      "properties": {
+        "id": "YUC",
+        "name": "Yucatán & Oaxaca",
+        "region": "Americas",
+        "owner_1836": "MEX",
+        "cut_type": "historical_boundary_partition",
+        "natural_earth_unit": "MEX-YUC;MEX-OAX",
+        "cut_note": "Yucatán Peninsula (Republic of Yucatán 1841) and Oaxaca",
+        "cut_source": "Natural Earth 10m/50m (public domain); OpenHistoricalMap CC0; 1836 historical treaties"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -92.5,
+              16.0
+            ],
+            [
+              -86.8,
+              19.5
+            ],
+            [
+              -88.2,
+              21.6
+            ],
+            [
+              -92.8,
+              19.8
+            ],
+            [
+              -92.5,
+              16.0
+            ]
+          ]
+        ]
+      }
+    }
+  ]
+}

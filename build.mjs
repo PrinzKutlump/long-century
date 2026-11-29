@@ -24,6 +24,10 @@ const jsFiles = [
   "ui9.js",
   "ui_audio.js",
   "ui_day.js",
+  "ui_moments.js",
+  "ui_opening.js",
+  "ui_music.js",
+  "ui_motion.js",
 ];
 
 const css = ["ui.css", "ui3.css"]
@@ -52,6 +56,7 @@ if (!/^[0-9]+$/.test(buildNumber)) {
 
 const js = [
   `const LC_BUILD_NUMBER = ${JSON.stringify(buildNumber)};`,
+  `const LC_TEST_BUILD = ${process.env.LC_TEST_BUILD === "1"};`,
   codec,
   ...jsFiles.map((f) => readEngineFile(rootDir, f)),
 ].join("\n;\n");
