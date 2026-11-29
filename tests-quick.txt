@@ -12,6 +12,7 @@ test_e6.js
 test_m0.js
 test_m1.js
 test_research_queue.js
+test_save_resume_quick.js
 test_w1.js
 test_w5.js
 test_works_planner.js

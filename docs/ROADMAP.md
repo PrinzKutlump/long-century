@@ -43,7 +43,7 @@ Each table: what the player gets, how it works (the mechanics, short; full text 
 | Never freezes on End month | Month runs in a background worker; one state copy; fallback on main thread | B28, #91 AND7 | ◐ worker file exists, unused |
 | Code easy to extend | ES modules, no line over 300 characters, files under 600 lines, lint and type checks | B28, #9 PL3a, PL3b, PL5, PL6 | ○ |
 | Fast on mid-range phones | Phone bench mode, 4x CPU throttle in CI, owner runs it on the A56 | PL8, RL3 | ○ |
-| Mobile layout | 360–390 px, 125% text, 44 px targets, map ≥ 640 px, controls ≤ 8% | A16, FX6, UI11, #85 | ◐ 74 of 74 screens clean; 7 pages need redesign |
+| Mobile layout | landscape 915x412 and 640x360, 125% text, 44 px targets, map ≥ 55% width, rail plus strip ≤ 15% | A16, FX6, UI11, #85 | ◐ 74 of 74 screens clean; 7 pages need redesign |
 | CI that stays fast and strict | Quick, full, browser, stress, coord tiers; outcome policy | PL1, #7 PL2, #10 PL7, QA3, QA4 | ◐ |
 | Public repo hardening | Settings, derived data only, geodata rerun, Pages | PB2 #12, PB3 #13, PB4 #14, PB5 | ◐ PB2 settings done 27 Nov |
 | Province ids as data | About 350 province literals move to region tables, so maps and events can change without code | PL4 | ○ |
