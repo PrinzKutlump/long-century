@@ -49,7 +49,9 @@ jobs:
           done
           exit $fail
       - name: PixiJS pan and tap probes (both landscape sizes)
+        if: '!cancelled()'
         run: |
+          set -o pipefail
           for dims in "915 412" "640 360"; do
             read -r width height <<< "$dims"
             label="${width}x${height}"
