@@ -9,9 +9,9 @@ of the 1866 fixture at 4x CPU throttle; a refused write gives a plain message; n
 import sys
 from pathlib import Path
 from playwright.sync_api import sync_playwright
+from game_preview import chrome_path, game_url
 
 ROOT = Path(__file__).resolve().parents[1]
-URL = (ROOT / "dist/long-century.html").as_uri()
 FIX = (ROOT / "testdata/seed7_1866.txt").read_text().strip()
 fails = []
 
@@ -21,15 +21,15 @@ def check(name, ok, extra=""):
         fails.append(name)
 
 with sync_playwright() as p:
-    b = p.chromium.launch(executable_path="/usr/bin/google-chrome", args=["--no-sandbox"])
+    b = p.chromium.launch(executable_path=chrome_path(), args=["--no-sandbox"])
     ctx = b.new_context(viewport={"width": 390, "height": 800})
     net = []
-    ctx.on("request", lambda r: net.append(r.url) if not r.url.startswith(("file:", "blob:", "data:")) else None)
+    ctx.on("request", lambda r: net.append(r.url) if not r.url.startswith((game_url(), "blob:", "data:")) else None)
     pg = ctx.new_page()
     dialogs = []
     pg.on("dialog", lambda d: (dialogs.append(d.message), d.dismiss()))
-    pg.add_init_script("""if(location.protocol==='file:'&&!localStorage.getItem('seeded')){localStorage.setItem('seeded','1');localStorage.setItem('vic.auto','OLD');localStorage.setItem('vic.s1','OLD');}""")
-    pg.goto(URL)
+    pg.add_init_script("""if(!localStorage.getItem('seeded')){localStorage.setItem('seeded','1');localStorage.setItem('vic.auto','OLD');localStorage.setItem('vic.s1','OLD');}""")
+    pg.goto(game_url())
     pg.wait_for_function("typeof SAVES!=='undefined'&&typeof G!=='undefined'&&!!document.getElementById('start')", timeout=20000)
     check("old localStorage saves offered once and removed", len(dialogs) == 1 and pg.evaluate("localStorage.getItem('vic.auto')===null&&localStorage.getItem('vic.s1')===null"))
     pg.evaluate("SAVES.set('big','x'.repeat(5000000))")

@@ -10,10 +10,10 @@ the theme is the data-theme attribute on <html>. Uses the system Chrome through 
 import argparse, time
 from pathlib import Path
 from playwright.sync_api import sync_playwright
+from game_preview import chrome_path, game_url
 from PIL import Image, ImageDraw
 
 ROOT = Path(__file__).resolve().parents[1]
-GAME = (ROOT / "dist/long-century.html").as_uri()
 SIZES = [(640, 360, 1.25), (915, 412, 1.25)]
 THEMES = ["light", "dark"]
 
@@ -46,7 +46,7 @@ def main():
     run = time.strftime("%Y%m%d-%H%M%S"); out = ROOT / a.out / run; out.mkdir(parents=True, exist_ok=True)
     tiles = []; problems = []
     with sync_playwright() as p:
-        b = p.chromium.launch(executable_path="/usr/bin/google-chrome", args=["--no-sandbox"])
+        b = p.chromium.launch(executable_path=chrome_path(), args=["--no-sandbox"])
         for (w, h, tz) in SIZES:
             tag = f"{w}x{h}@{round(tz * 100)}"
             if a.only and a.only != tag: continue
@@ -54,7 +54,7 @@ def main():
                 ctx = b.new_context(viewport={"width": w, "height": h}, device_scale_factor=1, has_touch=True,
                                     color_scheme=theme)
                 pg = ctx.new_page(); errs = []; pg.on("pageerror", lambda e: errs.append(str(e)))
-                pg.goto(GAME); pg.locator("#start h1").wait_for()
+                pg.goto(game_url()); pg.locator("#start h1").wait_for()
                 pg.evaluate("(tz) => { localStorage.clear(); localStorage.setItem('vic.tz', tz); }", str(tz))
                 pg.reload(); pg.locator("#start h1").wait_for()
                 pg.evaluate("(t) => { document.documentElement.dataset.theme = t; }", theme)

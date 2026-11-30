@@ -4,13 +4,12 @@
  * material state does not depend on that: an uninterrupted run and the same run saved (real pack) at month 60 and resumed in
  * a FRESH engine (real unpack, the page's own load path) give identical material digests (tools/a0_lib.js digest: economy and
  * full) at every 12th month up to month 120, for seats SWI, GBR and nobody, and the resumed digest does not depend on the seat.
- * Runs on the built game (dist/long-century.html). LC_SR_MONTHS / LC_SR_SPLIT override the window (default 120 / 60). */
-const fs = require("node:fs");
+ * Runs on the Vite build (dist/lc-app-bundle.js). LC_SR_MONTHS / LC_SR_SPLIT override the window (default 120 / 60). */
 const vm = require("node:vm");
 const L = require("./tools/a0_lib");
 
 const MONTHS = +(process.env.LC_SR_MONTHS || 120), SPLIT = +(process.env.LC_SR_SPLIT || 60), SEED = 7;
-const html = fs.readFileSync("dist/long-century.html", "utf8");
+const { readBuiltSource } = require("./tools/build_source");
 let failed = 0;
 const check = (ok, text) => { if (ok) console.log("ok   " + text); else { failed++; console.log("FAIL " + text); } };
 
@@ -19,7 +18,7 @@ function engine() {
  const ctx = vm.createContext({ console, performance, setInterval: () => 1, clearInterval: () => {}, window: { addEventListener() {} },
   localStorage: { getItem() { return null; }, setItem() {} },
   document: { addEventListener() {}, querySelector: s => nodes.get(s), createElement: () => ({}), body: { appendChild(n) { nodes.set("#" + n.id, n); } } } });
- vm.runInContext(html.match(/<script>([\s\S]*)<\/script>/)[1], ctx);
+ vm.runInContext(readBuiltSource(), ctx);
  vm.runInContext(L.API_SOURCE, ctx);
  return { ctx, A: ctx.API, pack: () => vm.runInContext("pack()", ctx), unpack: z => { ctx.__z = z; vm.runInContext("unpack(__z)", ctx); } };
 }

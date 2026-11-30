@@ -16,11 +16,13 @@ BENCH = """() => {
 
 def bench():
     from playwright.sync_api import sync_playwright
+    from game_preview import game_url
 
     with sync_playwright() as playwright:
         browser = playwright.chromium.launch(executable_path=os.environ.get("LC_CHROME", "/usr/bin/google-chrome"))
         page = browser.new_page(viewport={"width": 390, "height": 844})
-        page.goto(Path("dist/long-century.html").resolve().as_uri())
+        page.goto(game_url())
+        page.wait_for_function('typeof newGame === "function"')
         session = page.context.new_cdp_session(page)
         session.send("Emulation.setCPUThrottlingRate", {"rate": 4})
         result = page.evaluate(BENCH)

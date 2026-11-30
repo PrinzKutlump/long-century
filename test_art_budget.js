@@ -1,5 +1,5 @@
 "use strict";
-// V0.4 art/UI budget checks (docs/archive/plans/Long_Century_UI_Art_Plan.md 4.4): size, no network URLs, one <style>, contrast.
+// V0.4 art/UI budget checks (docs/archive/plans/Long_Century_UI_Art_Plan.md 4.4): size, no network URLs, stylesheet entry, contrast.
 // Hard failures print "FAIL ..." and exit 1. Known contrast misses print "WARN KNOWN ..." and do not fail.
 const fs = require("node:fs");
 const path = require("node:path");
@@ -8,9 +8,12 @@ let failed = 0;
 const ok = (c, msg) => { console.log((c ? "ok   " : "FAIL ") + msg); if (!c) failed++; };
 
 // ---- 1. Size
-const html = read("dist/long-century.html");
+const shell = read("dist/index.html");
+const style = shell.match(/<link rel="stylesheet"[^>]+href="([^"]+)"/);
+const cssAsset = style ? read(path.join("dist/assets", path.basename(style[1]))) : "";
+const html = shell + read("dist/lc-app-bundle.js") + cssAsset;
 const bytes = Buffer.byteLength(html);
-ok(bytes <= 1.8 * 1024 * 1024, `dist HTML ${(bytes / 1024).toFixed(0)} KB <= 1843 KB (1.8 MB)`);
+ok(bytes <= 1.8 * 1024 * 1024, `Vite shell, classic bundle and CSS ${(bytes / 1024).toFixed(0)} KB <= 1843 KB (1.8 MB)`);
 
 // ---- 2. No network URLs.
 // Exceptions (documented): (a) the zlib manual link in doc comments inside the vendored pako block
@@ -27,9 +30,8 @@ ok(!(rest.match(urlRe) || []).length, `no http(s):// URL outside vendor block${(
 const enc = (html.match(/https?%3A%2F%2F[A-Za-z0-9.%_-]*/gi) || []).filter(u => !/^http%3A%2F%2Fwww\.w3\.org%2F2000%2Fsvg$/i.test(u) && !/^http%3A%2F%2Fwww\.w3\.org%2F2000%2Fsvg%2F?$/i.test(u));
 ok(!enc.length, `no encoded URL in data: URIs except the w3.org SVG namespace${enc[0] ? " (found " + enc[0] + ")" : ""}`);
 
-// ---- 3. One <style> in the template (build.py emits the single element; wrap_test.py checks the wrapped page)
-ok((html.match(/<style[\s>]/g) || []).length === 1, "exactly one <style> element in dist HTML");
-ok((read("build.py").match(/<style>/g) || []).length === 1, "build.py template has exactly one <style>");
+// ---- 3. One stylesheet for the built shell.
+ok((shell.match(/<link rel="stylesheet"/g) || []).length === 1 && cssAsset.length > 0, "exactly one Vite stylesheet");
 
 // ---- 4. Contrast (WCAG 2.x)
 const css = read("src/ui.css");
