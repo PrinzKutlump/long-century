@@ -8,7 +8,7 @@ Ticket ASSETCARD1 #400, trial ticket IMGB1 #402, ledger B82. Plan: docs/IMAGE_PR
 > STYLE: an antique printed illustration of its era, ink linework with hand-tinted washes on warm ivory rag paper (#f4ecd8). Ink colour dark sepia (#2c221e). Accents: brass gold (#d4af37), crimson (#9c2a22), slate blue (#141b26). Light comes from the top left.
 > DEPTH: always three planes: a darker foreground framing element, a clear middle subject, a hazy lighter background. Soft atmospheric haze, gentle vignette at the corners, fine paper grain. The picture should feel dimensional, like a lit diorama, not flat.
 > COMPOSITION: wide 16:9, the subject slightly off centre, space at the top for a title bar.
-> NEVER: any text, letters, numbers, signs, banners with writing, logos, watermarks, modern objects, photographs of real living people, famous copyrighted characters, gore. People are generic period figures with sensible hands and faces.
+> NEVER: any text, letters, numbers, signs, banners with writing, logos, watermarks, modern objects, photographs of real living people, famous copyrighted characters, gore. People are generic period figures with sensible hands and faces. Any papers, scrolls or petitions show only blank paper or faint wavy ruled lines, never readable or letter-like writing. Ships and buildings carry no lettering or names.
 
 ## Step 2. The prompts (one per picture; paste after the style card)
 
