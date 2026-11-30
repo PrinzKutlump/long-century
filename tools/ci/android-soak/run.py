@@ -111,8 +111,11 @@ def main():
             adb("shell", "am", "start", "-W", "-n", APP + "/.MainActivity")
             pid = adb("shell", "pidof", APP)
             port = adb("forward", "tcp:0", "localabstract:webview_devtools_remote_" + pid)
-            with connect(port) as ws:
+            ws = connect(port)
+            try:
                 exercise(ws, pid)
+            finally:
+                ws.close()
             assert reader.poll() is None, "Lost crash log stream"
         finally:
             reader.terminate()
