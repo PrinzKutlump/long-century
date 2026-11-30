@@ -315,7 +315,8 @@ def crane_undo(b):
     pg.evaluate("closeSheet()"); pg.wait_for_timeout(300)    # the confirm summary covers the map in landscape; dismiss it first
     q = pg.evaluate("(me().bq||[]).map(x => [x.id, x.p])")
     qp = q[0][1]
-    pg.evaluate(CENTER, [qp, 260]); pg.wait_for_timeout(150)
+    # Keep the badge below the Undo notice, which overlays the map in the Vite layout.
+    pg.evaluate("(id) => centerOn(P(id), 260, .68)", qp); pg.wait_for_timeout(150)
     box = pg.evaluate("(id) => { const r = document.querySelector(`#bmcr g.cr[data-cr='${id}'] .hit`).getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2, r.width, r.height]; }", qp)
     check(f"{label}: crane badge touch zone is >= 44 px", box[2] >= 43.5 and box[3] >= 43.5, box[2:])
     pg.mouse.click(box[0], box[1]); pg.wait_for_timeout(300)
