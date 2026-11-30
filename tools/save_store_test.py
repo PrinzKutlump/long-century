@@ -52,8 +52,12 @@ with sync_playwright() as p:
     pg.wait_for_function("(SAVES.get('vic.auto')||'').startsWith('V2:')&&!UI.autosaveFailed", timeout=30000)
     check("autosave lands in the store", True)
     pg.evaluate("indexedDB.deleteDatabase('vic')")
-    msg = pg.evaluate("""new Promise(r=>{const t=toast;window.toast=m=>r(m);SAVES.set=()=>Promise.reject(new Error('full'));slotSave(3);setTimeout(()=>r('none'),8000);})""")
+    pg.evaluate("""SAVES.set=()=>Promise.reject(new DOMException('Web quota reached','QuotaExceededError')); slotSave(3)""")
+    msg = pg.locator("#ticker").inner_text()
     check("refused write gives a plain message", "no room" in msg, msg)
+    check("Settings shows the failure and offers Export file",
+          "QuotaExceededError: Web quota reached" in pg.locator("#modal").inner_text()
+          and pg.locator("#modal [data-a=savefile]").inner_text() == "Export file")
     check("no network calls", not net, net[:3])
     b.close()
 sys.exit(1 if fails else 0)

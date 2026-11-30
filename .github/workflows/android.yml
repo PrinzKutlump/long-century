@@ -51,7 +51,7 @@ jobs:
           echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
           sudo udevadm control --reload-rules
           sudo udevadm trigger --name-match=kvm
-      - name: Install and launch the same APK
+      - name: Install the APK and verify native save after restart
         uses: reactivecircus/android-emulator-runner@v2
         with:
           api-level: 35
@@ -60,7 +60,7 @@ jobs:
           script: |
             adb install -t long-century-debug.apk
             adb shell am start -W -n com.longcentury.strategy/.MainActivity
-            adb shell dumpsys activity activities | grep -E '(mResumedActivity|topResumedActivity).*com\.longcentury\.strategy/\.MainActivity'
+            node tools/android_save_test.mjs
 
   publish:
     if: github.ref == 'refs/heads/main'
