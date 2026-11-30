@@ -1,10 +1,9 @@
 "use strict";
 const assert = require("node:assert/strict");
-const fs = require("node:fs");
+const { readBuiltSource } = require("./tools/build_source");
 const vm = require("node:vm");
 
-const source = fs.readFileSync("dist/long-century.html", "utf8")
- .match(/<script>([\s\S]*)<\/script>/)[1];
+const source = readBuiltSource();
 const storage = new Map();
 const context = vm.createContext({
  assert, console, Blob, CompressionStream, Response, setTimeout,

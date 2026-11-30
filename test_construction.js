@@ -4,7 +4,6 @@
  * everyone else's none), so a human sponsor and an AI sponsor must see identical funding. Part-fund a railway, queue a
  * mill, exhaust the payer, restore funds, transfer ownership, extinguish an owner and reload; every payment reconciles with
  * the balances and no balance goes negative because of construction. Runs on the built game (real pack/unpack). */
-const fs = require("node:fs");
 const vm = require("node:vm");
 const L = require("./tools/a0_lib");
 
@@ -12,7 +11,7 @@ let failed = 0;
 const check = (ok, text) => { if (ok) console.log("ok   " + text); else { failed++; console.log("FAIL " + text); } };
 const near = (a, b, e = 1e-6) => Math.abs(a - b) <= e * Math.max(1, Math.abs(a), Math.abs(b));
 
-const html = fs.readFileSync("dist/long-century.html", "utf8");
+const { readBuiltSource } = require("./tools/build_source");
 const SCENARIO = `(function(mode){
  const human=mode==="human",TAG="GBR";let c=G.c[TAG];
  const near=(a,b,e=1e-6)=>Math.abs(a-b)<=e*Math.max(1,Math.abs(a),Math.abs(b));
@@ -112,7 +111,7 @@ function runMode(mode) {
  const nodes = new Map();
  const context = vm.createContext({ console, performance, setInterval: () => 1, clearInterval: () => {}, window: { addEventListener() {} },
   document: { addEventListener() {}, querySelector: s => nodes.get(s), createElement: () => ({}), body: { appendChild(n) { nodes.set("#" + n.id, n); } } } });
- vm.runInContext(html.match(/<script>([\s\S]*)<\/script>/)[1], context);
+ vm.runInContext(readBuiltSource(), context);
  vm.runInContext(`newGame(null,7);${mode === "human" ? 'G.player="GBR";G.c.GBR.ai=false;' : ""}`, context);
  return vm.runInContext(SCENARIO + `(${JSON.stringify(mode)})`, context);
 }

@@ -47,7 +47,7 @@ jobs:
         with:
           node-version: 22
       - name: Build
-        run: python3 build.py
+        run: npm ci && npm run build
       - name: Century runs (4 at a time)
         run: |
           mkdir -p stress-out
@@ -82,7 +82,7 @@ jobs:
           python3 -m pip install --quiet playwright
           test -x /usr/bin/google-chrome
       - name: Build
-        run: python3 build.py
+        run: npm ci && npm run build
       - name: Sweep every page for every nation in this shard
         run: |
           mkdir -p stress-out

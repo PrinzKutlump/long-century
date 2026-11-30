@@ -9,8 +9,8 @@ Session start: run `python3 tools/ledger.py --open` and read the open rows of `d
 Coordination: follow [docs/COORDINATION.md](docs/COORDINATION.md). Session start: read the board (issue #1, generated), `python3 tools/ledger.py --open`, record any new owner ask (Owner request issue, or `docs/inbox/`), then resume your claim or claim the first Ready ticket you can do by commenting `/claim <agent> t/<id>-<slug>` on it. A PR needs `Closes #<ticket>` and `Ledger: <id>` (CI job `coord`). At session end, comment on the ticket what is done and what is left.
 
 Plain JS game with a few TypeScript engine files (`src/engine/*.ts`, stripped to JS at build time by `scripts/transpile-engine.cjs`, Node 22.13 or later). Two builds read the same sources:
-- `python3 build.py` (or `node build.mjs`): one file, `dist/long-century.html`. Used by CI, `century.js`, the tests and GitHub Pages.
-- `npx vite build`: the multi-file app in `dist/` (installable web app and the Capacitor Android app). Its file list is in `vite.config.js`; a new `ui*.js` file must be added there, in `build.mjs` and in `build.py`. Check it with `python3 tools/vite_smoke.py`.
+- `python3 build.py` (or `node build.mjs`): one file, `dist/long-century.html`. Available for standalone play and as a legacy release asset.
+- `npx vite build`: the multi-file app in `dist/` (installable web app and the Capacitor Android app). CI, tests and `century.js` use this build. Its file list is in `vite.config.js`; a new `ui*.js` file must be added there, in `build.mjs` and in `build.py`. Check it with `python3 tools/vite_smoke.py`.
 `dist/`, `dev-dist/` and the Android copies (`android/app/src/main/assets/public`) are generated and not tracked. Read this file first.
 
 ## Ticket flow
