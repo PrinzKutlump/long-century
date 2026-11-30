@@ -3,13 +3,14 @@
  * Runs the century (player SWI, century.js stepping) and reports the month each nation first knows 3 "key" techs, the median year for the
  * great powers of 1936, their techs known in 1936, and the outcome hash (sha256 of the save JSON without modelRev). Key techs = the techs that
  * unlock factory methods (METH_TECH), counting only techs learned in play. */
-const fs = require("node:fs"), path = require("node:path"), vm = require("node:vm");
+const path = require("node:path"), vm = require("node:vm");
+const { readBuiltSource } = require("./build_source");
 const { createHash } = require("node:crypto");
 const [seed = "7", root = path.join(__dirname, "..")] = process.argv.slice(2);
 const nodes = new Map();
 const b = { console, performance, digest: t => createHash("sha256").update(t).digest("hex"), args: { seed: +seed }, window: { addEventListener() {} },
  document: { addEventListener() {}, querySelector: s => nodes.get(s), createElement: () => ({}), body: { appendChild: n => nodes.set("#" + n.id, n) } } };
-const src = fs.readFileSync(path.join(root, "dist/long-century.html"), "utf8").match(/<script>([\s\S]*)<\/script>/)[1];
+const src = readBuiltSource(path.join(root, "dist/lc-app-bundle.js"));
 const harness = `
  newGame("SWI", args.seed);
  const first = {};

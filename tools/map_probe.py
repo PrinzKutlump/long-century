@@ -17,9 +17,9 @@ the same machine. The owner's phone is the final judge (see the V9 checklist).
 import argparse, json
 from pathlib import Path
 from playwright.sync_api import sync_playwright
+from game_preview import atlas_option, chrome_path, game_url, verify_atlas
 
 ROOT = Path(__file__).resolve().parents[1]
-GAME = (ROOT / "dist/long-century.html").as_uri()
 
 PAN = """async ([w, steps]) => {
   const v = UI.view; v.w = w; applyView();
@@ -78,7 +78,7 @@ def boot_ms(browser, cpu, width, height):
     pg = browser.new_page(viewport={"width": width, "height": height})
     if cpu > 1: pg.context.new_cdp_session(pg).send("Emulation.setCPUThrottlingRate", {"rate": cpu})
     t0 = __import__("time").perf_counter(); pg.add_init_script("localStorage.setItem('vic.tz', '1.25')")
-    pg.goto(GAME); pg.locator("#start h1").wait_for()
+    pg.goto(game_url()); pg.locator("#start h1").wait_for()
     ms = (__import__("time").perf_counter() - t0) * 1000; pg.close(); return round(ms)
 
 def settle(pg):
@@ -90,7 +90,8 @@ def run_one(b, a, loader):
     pg = b.new_page(viewport={"width": a.width, "height": a.height}, has_touch=True, color_scheme="light")
     errors = []; pg.on("pageerror", lambda e: errors.append(str(e)))
     pg.add_init_script("localStorage.setItem('vic.tz', '1.25')")
-    pg.goto(GAME); pg.locator("#start h1").wait_for(); loader(pg); settle(pg)
+    atlas_option(pg, a.vite)
+    pg.goto(game_url()); pg.locator("#start h1").wait_for(); loader(pg); settle(pg); verify_atlas(pg, a.vite)
     r = {"measure": {}, "pan": {}}
     for w in (150, 260, 380, 900): r["measure"][f"w{w}"] = pg.evaluate(MEASURE, [w])
     pg.evaluate("([w]) => centerOn(P(me().cap), w, .5)", [380]); pg.wait_for_timeout(200)
@@ -109,9 +110,9 @@ def budgets(out):
     mw = min(r["measure"]["w380"]["mapWidth"] for r in runs)
     map_target = round(out["viewport"][0] * .55)
     cover = max(r["atlas"]["coverPct"] for r in runs)
-    size = (ROOT / "dist/long-century.html").stat().st_size
+    size = sum((ROOT / "dist" / f).stat().st_size for f in ("index.html", "lc-app-bundle.js"))
     med, p95 = max(x["median"] for x in pan4), max(x["p95"] for x in pan4)
-    return [("dist HTML size", f"{size/1048576:.2f} MB", "<= 1.8 MB", size <= 1.8 * 1048576),
+    return [("HTML and classic bundle size", f"{size/1048576:.2f} MB", "<= 1.8 MB", size <= 1.8 * 1048576),
             ("boot to title, CPU 4x", f"{out['bootMs']['cpu4x']} ms", "<= 2000 ms", out["bootMs"]["cpu4x"] <= 2000),
             ("map pan median, CPU 4x (worst width)", f"{med} ms", "<= 17 ms", med <= 17),
             ("map pan p95, CPU 4x (worst width)", f"{p95} ms", "<= 25 ms", p95 <= 25),
@@ -121,6 +122,7 @@ def budgets(out):
 
 def main():
     ap = argparse.ArgumentParser()
+    ap.add_argument("--vite", action="store_true", help="measure the PixiJS renderer in the Vite app")
     ap.add_argument("--width", type=int, default=915); ap.add_argument("--height", type=int, default=412)
     ap.add_argument("--months", type=int, default=30); ap.add_argument("--out")
     ap.add_argument("--fixture"); ap.add_argument("--assert", dest="check", action="store_true"); ap.add_argument("--strict", action="store_true")
@@ -129,7 +131,7 @@ def main():
     if a.fixture:
         names = list(FIXTURES) if a.fixture == "all" else [a.fixture]
         with sync_playwright() as p:
-            b = p.chromium.launch(executable_path="/usr/bin/google-chrome", args=["--no-sandbox"])
+            b = p.chromium.launch(executable_path=chrome_path(), args=["--no-sandbox"])
             out = {"viewport": [a.width, a.height], "bootMs": {"cpu1x": boot_ms(b, 1, a.width, a.height), "cpu4x": boot_ms(b, 4, a.width, a.height)}}
             for n in names:
                 path = ROOT / FIXTURES.get(n, n); text = path.read_text().strip()
@@ -146,16 +148,18 @@ def main():
             if a.strict and not all(r[3] for r in rows): raise SystemExit(1)
         return
     with sync_playwright() as p:
-        b = p.chromium.launch(executable_path="/usr/bin/google-chrome", args=["--no-sandbox"])
+        b = p.chromium.launch(executable_path=chrome_path(), args=["--no-sandbox"])
         pg = b.new_page(viewport={"width": a.width, "height": a.height}, has_touch=True, color_scheme="light")
         errors = []; pg.on("pageerror", lambda e: errors.append(str(e)))
         pg.add_init_script("localStorage.setItem('vic.tz', '1.25')")
-        pg.goto(GAME); pg.locator("#start h1").wait_for()
+        atlas_option(pg, a.vite)
+        pg.goto(game_url()); pg.locator("#start h1").wait_for()
         pg.locator('[data-a="pick"][data-t="GBR"]').first.click(timeout=4000)
         for _ in range(a.months): pg.evaluate("if (G.card) cardDefault(); endMonth()")
         pg.evaluate("document.querySelectorAll('#modal [data-a=close]').forEach(e => e.click())"); pg.wait_for_timeout(300)
         if pg.locator('[data-a="cardhide"]').count(): pg.locator('[data-a="cardhide"]').first.click()
         pg.locator('[data-a="tab"][data-t="map"]').first.click(); pg.wait_for_timeout(500)
+        verify_atlas(pg, a.vite)
         for w in (150, 260, 380, 900): out["measure"][f"w{w}"] = pg.evaluate(MEASURE, [w])
         cdp = pg.context.new_cdp_session(pg)
         for rate in (1, 4):

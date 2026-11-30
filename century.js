@@ -1,5 +1,6 @@
 "use strict";
 const fs = require("node:fs");
+const { readBuiltSource } = require("./tools/build_source");
 const { createHash } = require("node:crypto");
 const vm = require("node:vm");
 const { performance } = require("node:perf_hooks");
@@ -27,8 +28,7 @@ const context = {
   body: { appendChild: node => nodes.set("#" + node.id, node) }
  }
 };
-const source = fs.readFileSync(process.env.LC_BUILD || __dirname + "/dist/long-century.html", "utf8")
- .match(/<script>([\s\S]*)<\/script>/)[1];
+const source = readBuiltSource();
 const harness = `
  newGame(args.player, args.seed);
  if (args.player && !G.c[args.player]?.alive) throw new Error("Unknown playable nation: " + args.player);
