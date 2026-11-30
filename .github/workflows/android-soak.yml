@@ -26,21 +26,29 @@ jobs:
           name: nightly-builds
           run-id: ${{ github.event.workflow_run.id }}
           github-token: ${{ github.token }}
-      - name: Download the Android build for this PR commit
+      - if: github.event_name == 'pull_request'
+        uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      - if: github.event_name == 'pull_request'
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - if: github.event_name == 'pull_request'
+        uses: android-actions/setup-android@v3
+        with:
+          packages: platforms;android-36 platform-tools build-tools;36.0.0
+      - name: Build the exact PR APK
         if: github.event_name == 'pull_request'
         env:
-          GH_TOKEN: ${{ github.token }}
-          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+          LC_TEST_BUILD: 1
         run: |
-          for attempt in {1..120}; do
-            id=$(gh run list --workflow android.yml --event push --commit "$HEAD_SHA" --json databaseId --jq '.[0].databaseId // empty')
-            if [[ -n "$id" ]] && gh run download "$id" -n long-century-debug-apk; then
-              mv long-century-debug.apk long-century-nightly-debug.apk
-              exit 0
-            fi
-            sleep 10
-          done
-          exit 1
+          npm ci
+          npm run build
+          npx --no-install cap sync android
+          (cd android && bash gradlew --no-daemon assembleDebug)
+          cp android/app/build/outputs/apk/debug/app-debug.apk long-century-nightly-debug.apk
       - run: python -m pip install websocket-client==1.8.0
       - name: Enable hardware acceleration
         run: |
