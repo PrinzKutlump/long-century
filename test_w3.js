@@ -1,6 +1,6 @@
 // W3: Prussia against Austria, 1866 style. Attack takes provinces; Hold and Dig in hold at 1.3:1; Fall back loses land but fewer men.
-const fs=require('fs'),vm=require('vm');
-const source=fs.readFileSync('dist/long-century.html','utf8').split('<script>')[1].split('</script>')[0];
+const vm=require('vm');
+const source=require("./tools/build_source").readBuiltSource();
 const src=source+'\n;globalThis.A={newGame,monthTick,G:()=>G,mkArmy,declareWar,thGet,strength,P};';
 function run(seed,stance,pru,aus,ob,months,aSt,aOb){const ctx={window:{addEventListener(){}},document:{addEventListener(){}},console,Math,JSON,Object,Array,Number,String,Date,Set,Map,isFinite};vm.createContext(ctx);vm.runInContext(src,ctx);ctx.aiMob=ctx.aiRecruit=ctx.aiNavy=()=>{};const A=ctx.A;A.newGame(null,seed);let G=A.G();
  G.armies=[];G.player=null;for(const t in G.c){G.c[t].ally=[];G.c[t].recq=[];G.c[t].guar=[];}G.c.PRU.ai=false;G.c.AUS.ai=false;G.c.AUS.truce={};G.c.PRU.truce={};
