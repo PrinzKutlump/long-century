@@ -16,6 +16,8 @@ Ticket ASSETPLAN1 #398, ledger B82. Status: Draft until the owner approves. Owne
 
 Map textures, borders, icons and flags are made by code, not here.
 
+Prompts for every batch (Flow, 30 Nov 2026): docs/IMAGE_PROMPTS_EVENTS.md (B1 rest, B2, Memory v3), docs/IMAGE_PROMPTS_WORKS.md (B6, B3), docs/IMAGE_PROMPTS_UNITS.md (B4, B5). B5 portraits are invented people of each role, never likenesses of real leaders.
+
 ## 2. Who does what
 
 | Who | Work | Time |
