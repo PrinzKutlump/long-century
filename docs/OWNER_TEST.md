@@ -25,8 +25,9 @@ If the game crashes or freezes: note the time, what you pressed last and the dat
 ## Extra tests per M1 step
 
 - **Step 1 (measure first):** tests 1 to 3, with the performance overlay on while you drag the map. Write down the lowest fps you saw during the drag.
-- **Step 2 (daily clock):** add test 4 at every speed (1 to 5), and Undo after staging an order (#289). Check that 30 days equals one month on the date and the progress bar.
-- **Step 3 (moving map):** raise an army, order it to a neighbouring province and watch it walk at speed 3 for 10 days while you drag the map. Armies and fleets should move without the map stuttering. Build a railway or a factory and see it appear. This round closes the M1 gate: pan at 30 fps or more, no crash, same state after resume.
+- **Step 2 (real map):** open the Atlas on the A56 with days running; drag and pinch, look for real coasts and borders, terrain, no ship on land, no railway across the Caspian. Write down the lowest fps (needs 30 or more).
+- **Step 3 (daily clock):** add test 4 at every speed (1 to 5), and Undo after staging an order (#289). Check that 30 days equals one month on the date and the progress bar.
+- **Step 4 (moving armies):** raise an army, order it to a neighbouring province and watch it walk at speed 3 for 10 days while you drag the map. Armies and fleets should move without the map stuttering. Build a railway or a factory and see it appear. This round closes the M1 gate: pan at 30 fps or more, no crash, same state after resume.
 
 ## What counts as a pass
 
