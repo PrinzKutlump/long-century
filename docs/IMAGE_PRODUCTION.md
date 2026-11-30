@@ -57,9 +57,9 @@ No automatic API script (the free API has no image models; docs/ASSET_PLAN.md se
 - Reject codes: TEXT, MARK, ANAT, ERA, STYLE, SIZE, LOOKALIKE. Rejects are listed by file name with the code.
 
 ## 6. Decisions for the owner
-- [ ] **Style of unit pictures.** The owner's Ottoman soldier is a rendered 3D-figure look with depth. The style guide asks for era engravings for event pictures. Recommendation: events stay in era engraving or lithograph style (they carry the period feel); unit and portrait pictures use the rendered figure look, because the owner asked for depth and 3D feel. Say yes or change.
-- [ ] **First batch nation.** Recommendation: the Ottoman Empire (8 prompts exist) plus 4 for Britain.
-- [ ] **Which tool.** Recommendation: AI Studio's image tool, because Google's launch note reports the visible mark is removed there; the Gemini app keeps it on free images.
+- [x] (owner yes, 30 Nov 2026) **Style of unit pictures.** The owner's Ottoman soldier is a rendered 3D-figure look with depth. The style guide asks for era engravings for event pictures. Recommendation: events stay in era engraving or lithograph style (they carry the period feel); unit and portrait pictures use the rendered figure look, because the owner asked for depth and 3D feel. Say yes or change.
+- [x] (owner yes, 30 Nov 2026) **First batch nation.** Recommendation: the Ottoman Empire (8 prompts exist) plus 4 for Britain.
+- [x] (owner yes, 30 Nov 2026) **Which tool.** Recommendation: AI Studio's image tool, because Google's launch note reports the visible mark is removed there; the Gemini app keeps it on free images.
 
 ## 7. Fallback if B1 fails
 Fewer pictures (the gate can ship with 40 events and 8 loading backgrounds), more public-domain art from museum collections (docs/ASSET_PLAN.md section 9), or a paid tool later if a budget appears.
