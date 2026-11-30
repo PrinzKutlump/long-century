@@ -152,6 +152,6 @@ AI Studio and the Gemini app run the same Google image models; the difference is
 3. **Free route that works:** make pictures by hand in the AI Studio image tool or the Gemini app, one batch at a time. Free app output is 1K, and 2K and the Pro model need a paid plan; daily limits apply and change.
 4. **Visible mark.** Reported: the visible mark stays on free and AI Pro app images and is removed in AI Studio. Rule: no picture with a visible mark ships. Check the first batch.
 5. **Data.** Free use lets Google use prompts for training and review. Prompts hold no secrets or personal details.
-6. **Preview models.** Google forbids production use of anything marked Preview. Use only models not marked Preview. Music (Lyria) and video (Veo) are Preview: no AI music or video ships.
+6. **Preview models.** Google forbids production use of anything marked Preview. Use only models not marked Preview. Music (Lyria) and video (Veo) are Preview: no AI music or video ships. Images: Nano Banana Pro (Gemini 3 Pro Image) is GA since 28 May 2026 (Google Cloud model page), so its output may ship once Flow shows no Preview label; record the model name in docs/assets.json.
 7. **Size.** 1K pictures are upscaled to 1600x900 with an open-source upscaler by Codex (licence to be checked first). Map textures at 3200x1440 are made by code from geodata, not by AI.
 8. **Trial:** 12 event pictures, 12 of 12 must pass review; Claude checks the first 5.
