@@ -345,6 +345,7 @@ for(const tag of ["PUN","CHL","MEX"]){
  const keys=agendaChoices(me()).map(([key])=>key);
  assert.equal(new Set(keys).size,keys.length);
 }
+document.documentElement={dataset:{theme:"light"}};
 SAVES.set=(k,v)=>k.endsWith("m")?Promise.reject(Error("Quota")):(SAVES.m[k]=v,Promise.resolve());
 slotSave(2).then(()=>{
  assert.ok(SAVES.get("vic.s2"));

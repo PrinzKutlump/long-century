@@ -201,6 +201,7 @@ test("Android copies browser saves once and keeps native saves across restart", 
   Object.defineProperty(globalThis, "indexedDB", {
     configurable: true,
     value: { open() {
+      if (browserStoreBlocked) throw new DOMException("WebView blocked IndexedDB", "SecurityError");
       const request = { result: { transaction() {
         const transaction = { objectStore: () => ({ openCursor() {
           const cursorRequest = {};
@@ -226,22 +227,35 @@ test("Android copies browser saves once and keeps native saves across restart", 
   });
 
   let failRename = true;
+  let browserStoreBlocked = false;
   const filesystem = {
     async mkdir() {},
     async readdir() { return { files: [...files.keys()].map(path => ({ name: path.slice(6) })) }; },
     async readFile({ path }) { return { data: files.get(path) }; },
     async writeFile({ path, data }) { files.set(path, data); },
-    async rename({ path, to }) {
+    async rename({ from, to }) {
+      if (!files.has(from)) throw new Error("Android Filesystem requires a valid from path");
       if (failRename) throw new Error("disk unavailable");
-      files.set(to, files.get(path));
-      files.delete(path);
+      files.set(to, files.get(from));
+      files.delete(from);
     },
   };
   const open = () => createStorageAdapter({ filesystem, isNative: () => true });
 
-  await assert.rejects(open().init(), /disk unavailable/);
+  const failed = open();
+  await failed.init();
+  assert.match(failed.stats().migrationError.message, /disk unavailable/);
+  await assert.rejects(failed.set("vic.s1", "failed save"), /disk unavailable/);
   assert.equal(browser.get("vic.s2"), "legacy slot");
   failRename = false;
+  browserStoreBlocked = true;
+  const blocked = open();
+  await blocked.init();
+  assert.equal(blocked.stats().migrationError.name, "SecurityError");
+  const largeSave = "x".repeat(1_000_000);
+  await blocked.set("vic.s3", largeSave);
+  assert.equal(files.has("saves/.browser-imported"), false);
+  browserStoreBlocked = false;
   const adapter = open();
   await adapter.init();
   assert.equal(adapter.get("vic.s1"), "native slot");
@@ -262,4 +276,5 @@ test("Android copies browser saves once and keeps native saves across restart", 
   assert.equal(restarted.get("vic.s1"), "latest update");
   assert.equal(restarted.get("vic.s2"), null);
   assert.equal(restarted.get("vic.auto"), "IndexedDB autosave");
+  assert.equal(restarted.get("vic.s3"), largeSave);
 });
