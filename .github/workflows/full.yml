@@ -27,7 +27,7 @@ jobs:
         with:
           node-version: 22
       - name: Build
-        run: python3 build.py
+        run: npm ci && npm run build
       - name: Engine tests for this shard (one line each)
         run: |
           fail=0
@@ -64,7 +64,7 @@ jobs:
         with:
           node-version: 22
       - name: Build
-        run: python3 build.py
+        run: npm ci && npm run build
       - name: Century run, seed 7
         run: |
           if node century.js 7 SWI --quiet > /tmp/century.out 2>&1 &&
@@ -82,7 +82,7 @@ jobs:
           name: century-7
           path: |
             /tmp/lc_last_run.txt
-            dist/long-century.html
+            dist/lc-app-bundle.js
           if-no-files-found: ignore
   full:
     needs: [engine, century]

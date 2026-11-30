@@ -1,9 +1,10 @@
 // A2: one seed, one build root (argv: root seed [player]); prints the italy1 war: state at Jan 1859, outcome, formation dates. Run for each rule variant to compare.
-const fs=require("fs"),vm=require("vm"),{createHash}=require("crypto"),{performance}=require("perf_hooks");
+const vm=require("vm"),{createHash}=require("crypto"),{performance}=require("perf_hooks");
+const { readBuiltSource } = require("./build_source");
 const [root,seed,player="SWI"]=process.argv.slice(2);
 const nodes=new Map();
 const b={console,performance,digest:t=>createHash("sha256").update(t).digest("hex"),memory:()=>0,args:{seed:+seed,player},window:{addEventListener(){}},document:{addEventListener(){},querySelector:s=>nodes.get(s),createElement:()=>({}),body:{appendChild:n=>nodes.set("#"+n.id,n)}}};
-const src=fs.readFileSync(root+"/dist/long-century.html","utf8").match(/<script>([\s\S]*)<\/script>/)[1];
+const src = readBuiltSource();
 const harness=`
  newGame(args.player,args.seed);
  const R={seed:args.seed};
