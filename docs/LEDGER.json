@@ -770,6 +770,14 @@
    "status": "partial",
    "nosrc": true,
    "note": "from owner, Claude chat 29 Nov 2026, #388; ticket #389 MAPSTD1; docs/MAP_STANDARD.md; M1 plan: real map is Step 2, before the daily clock"
+  },
+  {
+   "id": "B83",
+   "ask": "Start M1 work through agents one by one, five tickets at once (#368, #364, #349, #141, #102), keeping token use low without lowering quality",
+   "status": "partial",
+   "note": "from ",
+   "probe": "ui5.js::function tapAt",
+   "waits": "M1 tickets #368, #364, #349, #141, #102 are in progress with Codex"
   }
  ]
 }
