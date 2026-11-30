@@ -169,17 +169,27 @@ Standard: `docs/MAP_STANDARD.md` (MAPSTD1 #389). Every ticket below must quote i
 |---|---|---|---|
 | #376 | BUILD2: new build menu, option D (owner, 29 Nov) | Codex | Claude writes the design doc first; owner approves before code |
 | #378 | DETAIL1: three facts per Lens, refined (owner, 29 Nov) | Codex | |
-| #374 | MAPLOOK1: drawn borders and terrain shading | AI Studio | style sample to the owner first |
 | #380 | RAILBUG1: no railway across water | Codex | |
 | #355 | CIUI1: browser tier runs when UI files change | Codex (Claude proposed) | small CI change |
 | #357 | REL0: versionCode follows the build number | Codex (Claude proposed) | pairs with KEY1 |
 | #346 | MS1: milestones end on progress (B75) | Claude | |
 
+#### Pictures (owner, 30 Nov 2026: "Assign them to ai studio for m1 in main plan")
+
+Plan: `docs/IMAGE_PRODUCTION.md` and `docs/ASSET_PLAN.md` (PR #399). The owner makes the pictures in AI Studio's image tool (free route); Claude reviews each batch; Codex builds the prep tool. None of this blocks a step's check, and the owner put it in M1; map work keeps first claim on Codex. ART1440 #228 (PR #392, sizes) is back in M1 because the batches use it.
+
+| Ticket | Work | Agent | Note |
+|---|---|---|---|
+| #402 | IMGB1: trial batch of 12 event pictures, then batches B2 to B6 (about 105 pictures in all) | AI Studio (owner runs the tool) | B2 to B6 open one at a time after the trial passes |
+| #400 | ASSETCARD1: style card and batch card B1 | Claude | done in PR #399 |
+| #401 | IMGPREP1: `tools/img_prep.py` (resize, WebP, cut-out, manifest rows) | Codex | small tool; needed before the first merge of pictures |
+| #228 | ART1440: 1440p sizes and export settings | AI Studio | PR #392 ready |
+
 #### Moved to M2 on 29 Nov 2026 (owner: "Yes do it")
 
 None of these blocks the M1 gate. #148 HP2, #170 PL4 and #353 SAVEMIG1 open M2, because they must land before any new provinces (HPW1 #174).
 
-#148 HP2, #170 PL4, #353 SAVEMIG1, #358 SEC1, #360 CAL2, #359 DOC2, #149 SEA1, #227 LAND6 tablets, #228 ART1440, #300 AQ3, #319 A20, #14 PB4, #136 MAP5, #91 AND7 (back to M1 only if PF1 shows the month is too slow on the A56), #85 A11 (tap_probe already passes; the owner test watches it). #316 LAND6 Works header is folded into #375 and #376.
+#148 HP2, #170 PL4, #353 SAVEMIG1, #358 SEC1, #360 CAL2, #359 DOC2, #149 SEA1, #227 LAND6 tablets, #300 AQ3, #319 A20, #14 PB4, #136 MAP5, #91 AND7 (back to M1 only if PF1 shows the month is too slow on the A56), #85 A11 (tap_probe already passes; the owner test watches it). #316 LAND6 Works header is folded into #375 and #376.
 
 #### Owner decisions for M1
 
@@ -261,7 +271,7 @@ Tickets per milestone and agent:
 | Milestone | Codex | AI Studio | Owner | Claude |
 |---|---|---|---|---|
 | M0 | 12 | 3 | 1 | 1 |
-| M1 | 28 | 1 | 0 | 2 (plus BUILD2 design and all reviews) |
+| M1 | 31 | 1 | 0 | 2 (plus BUILD2 design and all reviews) |
 | M2 | 25 | 11 | 0 | 2 |
 | M3 | 19 | 3 | 0 | 0 |
 | M4 | 0 | 1 | 0 | 0 |
