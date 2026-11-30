@@ -247,7 +247,9 @@ Mood: steady, disciplined. Palette: sepia ink, faint national colours, ivory.
 Avoid: any writing, collage, border, scenery, ground, horizon, extra figures, numbers on uniforms or hull.
 ```
 
-## B5 leader portraits (invented people) (15 pictures)
+## B5 leader portraits: fallback only (15 pictures)
+
+Real leaders come from public-domain portraits (docs/IMAGE_PRODUCTION.md section 1). Use these invented-role prompts only when no public-domain portrait exists for a leader.
 
 ### `portrait_gbr_statesman.png` (Flow aspect 3:4)
 
