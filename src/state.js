@@ -41,17 +41,38 @@ function mkNation(n){const civ=!!n.civ,ref={};for(const r of REFORMS)ref[r.id]=0
  if(["GBR","MEX","CHL","UCA","CLM","VNZ","ECU","PEU","BOL","ARG","URU","HAI"].includes(n.tag))ref.slavery=2;
  const known={};["army","navy","com","cul","ind"].forEach((f,i)=>{TECHS.filter(t=>t.f===f).sort((a,b)=>a.y-b.y).slice(0,n.tech[i]).forEach(t=>known[t.id]=1);});
  const party=PARTY_OF[n.ideo];
- return{tag:n.tag,modern:civ?100:modStart(n.tag),modRef:civ?[]:(MOD_FREE[n.tag]||[]).slice(),aiResearchBias:n.aiResearchBias||null,n:n.n,adj:n.adj,col:n.col,cap:n.cap,gov:n.gov,ideo:n.ideo,cul:n.cul,acc:n.acc.slice(),lit:n.lit,civ,pres:n.pres,
+ const nation={tag:n.tag,modern:civ?100:modStart(n.tag),modRef:civ?[]:(MOD_FREE[n.tag]||[]).slice(),aiResearchBias:n.aiResearchBias||null,n:n.n,adj:n.adj,col:n.col,cap:n.cap,gov:n.gov,ideo:n.ideo,cul:n.cul,acc:n.acc.slice(),lit:n.lit,civ,pres:n.pres,
   tr:0,debt:0,tax:[.35,.3,.25],tariff:civ?.2:.1,sp:{edu:.6,adm:.7,soc:0,mil:.6},econ:party.econ,trade:party.trade,cit:party.cit,reforms:ref,tech:known,rp:0,res:null,resQ:[],
   elect:GOVS[n.gov].elect?24+Math.floor(rng()*36):0,rel:{},ally:[],war:[],truce:{},inf:{},sphere:null,infamy:0,we:0,ai:true,alive:true,
-  eff:{tax:.6,admin:.6},stat:{N:{},pop:0},prog:{},hist:[],bp:Object.assign({},(G&&G.price)||{}),fill:{},sold:{},impSh:{}};}
+  eff:{tax:.6,admin:.6},stat:{N:{},pop:0},prog:{},hist:[],bp:Object.assign({},(G&&G.price)||{}),fill:{},sold:{},impSh:{}};
+ // New-game initialization adds the extension after the starting nations are set up.
+ if(G?.ext)nation.ext={};
+ return nation;
+}
 /* Tech effects are summed once per tech object. Research clears the entry when it adds a tech; events and new states replace the object. */
 const TECH_FX=new WeakMap();
 function techFx(c,k){let fx=TECH_FX.get(c.tech);if(!fx){fx={};TECH_FX.set(c.tech,fx);}
  if(k in fx)return fx[k];let s=0;for(const id in c.tech){const t=TF[id];if(t&&t.fx[k])s+=t.fx[k];}return fx[k]=s;}
 function railMax(c){let m=c.civ||modHas(c,"e3")?1:0;for(const id in c.tech){const t=TF[id];if(t&&t.fx.rail)m=Math.max(m,t.fx.rail);}return m;}
-/* ---------- armies and fleets ---------- */
 let UID=1;
+/* ---------- shared save format ---------- */
+// Scratch values are rebuilt by the simulation and do not belong in a save.
+const SAVE_SKIP=new Set(["grainFreight","plist","_n","_craUn","_a","_gross","_art","_im","_inc",
+ "_ari","_cap","_gdp","_govPay","_works",
+ /* A3: the household market runs in every province, so its per-month report rows are rebuilt each month. They are saved only for the
+    provinces of the nation being played (the Economy page shows them straight after a load); everyone else's are not saved. */
+ "employerAccount","_causes","_bqDoneMonth","_playerState"]);
+const SAVE_OWN_ONLY=new Set(["localMarket","landUse"]);
+const SAVE_SCHEMA=3;
+const SAVE_RULESET="classic";
+/* A4: SAVE_SCHEMA is the codec (how the text is written); MODEL_REV (src/state.js) is the revision of the rules that produced the state.
+   They change independently: a schema change never alters outcomes, a model revision never alters the text format. A save that carries no
+   modelRev was written before A4 and its revision is unknown (LOADED_REV null); a save from a newer revision is refused. */
+function saveJSON(){
+ return JSON.stringify({...G,nextArmyId:UID,saveSchema:SAVE_SCHEMA,modelRev:MODEL_REV,ruleset:SAVE_RULESET},
+  function(key,value){return SAVE_SKIP.has(key)||(SAVE_OWN_ONLY.has(key)&&this.o!==G.player)?undefined:value;});
+}
+/* ---------- armies and fleets ---------- */
 function mkArmy(tag,loc,comp,naval){const u=[];for(const k in comp)for(let i=0;i<comp[k];i++)u.push({k,str:1,org:1});return{id:"a"+(UID++),o:tag,loc,u,naval:!!naval,dest:null,path:[],eta:0,siege:0,gen:null};}
 function startForces(c){const pop=popOf(c.tag),cap=c.cap,b=Math.max(1,Math.round(pop*(c.civ?.0045:.0022)/3));
  const big=["GBR","FRA","RUS","AUS","PRU","OTT","USA","SPA","NED","CHI","EGY","SAR","SWE","DEN","JAP","POR","BRA","MEX"].includes(c.tag);

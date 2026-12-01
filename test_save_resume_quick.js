@@ -5,6 +5,8 @@ const { spawnSync } = require("node:child_process");
 const { mkdtempSync, readFileSync, rmSync } = require("node:fs");
 const { tmpdir } = require("node:os");
 const { join } = require("node:path");
+const { compileFunction } = require("node:vm");
+const { readBuiltSource } = require("./tools/build_source");
 
 const checkpoint = 12;
 const continuation = 12;
@@ -29,3 +31,24 @@ try {
 } finally {
  rmSync(directory, { recursive: true, force: true });
 }
+
+const bindings = {
+ assert, performance, window: { addEventListener() {} },
+ document: { addEventListener() {} }, localStorage: { getItem() {}, setItem() {} }
+};
+const nationProbe = `
+ newGame("SWI", 7);
+ const province = provsOf("GBR")[0];
+ spawnNation("ZZZ", "Test nation", "Test", "#334455", province.c, "const", "LIB", [province.id], "GBR");
+ const dormant = DORMANT.find(d => !d[6] && !G.c[d[0]]);
+ assert.ok(dormant, "Expected a candidate for rebel independence");
+ rebelWin(G.c.SWI, "N:" + dormant[5]);
+ const tags = ["ZZZ", dormant[0]];
+ for (const tag of tags) assert.equal(JSON.stringify(G.c[tag].ext), "{}", tag + " should start with extension state");
+ G.c.ZZZ.ext.test = 12;
+ unpack(pack());
+ assert.equal(G.c.ZZZ.ext.test, 12, "Loading must preserve the new nation's data");
+ assert.equal(JSON.stringify(G.c[dormant[0]].ext), "{}");
+`;
+compileFunction(readBuiltSource() + "\n;\n" + nationProbe, Object.keys(bindings))(...Object.values(bindings));
+console.log("PASS nations formed by events and rebels keep extension state across save/load.");

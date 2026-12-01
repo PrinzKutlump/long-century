@@ -135,6 +135,7 @@ test("Sim worker handler runs ping, newGame, advance, pack, and unpack identical
     btoa: s => Buffer.from(s, "binary").toString("base64"),
     atob: s => Buffer.from(s, "base64").toString("binary"),
     performance: { now: () => Date.now() },
+    setTimeout: () => 0,
     localStorage: { getItem: () => null, setItem: () => {}, removeItem: () => {} },
     document: {
       readyState: "complete",
@@ -180,6 +181,22 @@ test("Sim worker handler runs ping, newGame, advance, pack, and unpack identical
   const unpacked = JSON.parse(sent[3].stateJson);
   assert.equal(unpacked.t, 1);
   assert.equal(unpacked.player, "PRU");
+
+  vm.runInContext(readEngineFile(ROOT, "ui.js"), sandbox, { filename: "ui.js" });
+  vm.runInContext(`
+    G._bqDoneMonth = G.t;
+    G._playerState = { marker: true };
+    G.plist[0]._causes = ["fixture"];
+  `, sandbox);
+  const provinceId = vm.runInContext("G.plist[0].id", sandbox);
+  const mainSave = vm.runInContext("pack()", sandbox);
+  sandbox.self.onmessage({ data: { id: 5, type: "pack" } });
+  assert.equal(sent[4].ok, true, sent[4].error);
+  assert.equal(sent[4].packedSave, mainSave);
+  const saved = JSON.parse(vm.runInContext("readSaveJSON(pack())", sandbox));
+  assert.equal(saved._bqDoneMonth, undefined);
+  assert.equal(saved._playerState, undefined);
+  assert.equal(saved.prov[provinceId]._causes, undefined);
 });
 
 test("Android copies browser saves once and keeps native saves across restart", async t => {
