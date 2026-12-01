@@ -1,27 +1,10 @@
 /* Web Worker simulation runtime for The Long Century.
    Runs heavy campaign initialization, monthly simulation ticks, and save compression off the main UI thread. */
-const W_SKIP = new Set([
-  "grainFreight", "plist", "_n", "_craUn", "_a", "_gross", "_art", "_im", "_inc",
-  "_ari", "_cap", "_gdp", "_govPay", "_works", "_causes", "_bqDoneMonth", "_playerState", "employerAccount"
-]);
-const W_SAVE_OWN_ONLY = new Set(["localMarket", "landUse"]);
-const W_SAVE_SCHEMA = 3;
-const W_SAVE_RULESET = "classic";
-
 function workerLiveSnapshotJSON() {
   return JSON.stringify(
     { ...G, nextArmyId: UID },
     function (key, value) {
       return key === "plist" ? undefined : value;
-    }
-  );
-}
-
-function workerSaveJSON() {
-  return JSON.stringify(
-    { ...G, nextArmyId: UID, saveSchema: W_SAVE_SCHEMA, modelRev: MODEL_REV, ruleset: W_SAVE_RULESET },
-    function (key, value) {
-      return W_SKIP.has(key) || (W_SAVE_OWN_ONLY.has(key) && this.o !== G.player) ? undefined : value;
     }
   );
 }
@@ -169,7 +152,7 @@ self.onmessage = function (ev) {
       }
       const res = advanceCampaign(msg.expectedMonth);
       const stateJson = workerLiveSnapshotJSON();
-      const packedSave = workerCompressSave(workerSaveJSON());
+      const packedSave = workerCompressSave(saveJSON());
       self.postMessage({
         id,
         ok: true,
@@ -185,7 +168,7 @@ self.onmessage = function (ev) {
       if (msg.stateJson) {
         workerRestoreFromObj(JSON.parse(msg.stateJson));
       }
-      const packedSave = workerCompressSave(workerSaveJSON());
+      const packedSave = workerCompressSave(saveJSON());
       self.postMessage({ id, ok: true, packedSave });
       return;
     }
