@@ -1,0 +1,64 @@
+name: Weak-machine benchmark
+on:
+  schedule:
+    - cron: '43 22 * * *'
+  workflow_dispatch:
+  pull_request:
+    paths: ['.github/workflows/weak-machine.yml', 'tools/ci/weak-machine/**']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      - run: npm ci && npm run build
+      - uses: actions/upload-artifact@v7
+        with:
+          name: benchmark-app
+          path: dist/
+      - name: Retrieve last green scheduled sample
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          mkdir baseline
+          id=$(gh run list --branch main --event schedule --status success --limit 100 --json databaseId,workflowName --jq 'map(select(.workflowName == "Weak-machine benchmark"))[0].databaseId // empty')
+          if [[ -n "$id" ]]; then
+            gh run download "$id" -n weak-machine-metrics -D baseline
+          else
+            echo '{}' > baseline/metrics.json
+          fi
+      - uses: actions/upload-artifact@v7
+        with:
+          name: benchmark-reference
+          path: baseline/
+  measure:
+    needs: build
+    runs-on: ubuntu-slim
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/download-artifact@v8
+        with:
+          name: benchmark-app
+          path: dist
+      - uses: actions/download-artifact@v8
+        with:
+          name: benchmark-reference
+          path: baseline
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install playwright==1.56.0 && python -m playwright install --with-deps --only-shell chromium
+      - run: python tools/ci/weak-machine/measure.py
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: weak-machine-metrics
+          path: metrics.json
+          if-no-files-found: error
