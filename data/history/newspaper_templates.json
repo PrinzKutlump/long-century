@@ -1,0 +1,5135 @@
+{
+  "meta": {
+    "ticket": "#126",
+    "ledger": [
+      "B40",
+      "B34"
+    ],
+    "feeds": [
+      "NEWS1 #119"
+    ],
+    "total_templates": 300,
+    "kinds": [
+      "war",
+      "peace",
+      "treaty",
+      "invention",
+      "election",
+      "disaster",
+      "construction",
+      "economy",
+      "player_deeds"
+    ],
+    "slots": [
+      "nation",
+      "province",
+      "leader",
+      "number",
+      "date"
+    ],
+    "offline_only": true,
+    "review_rule": "All 300 templates start reviewed: false until reviewed by Claude or the owner before NEWS1 #119 ships them."
+  },
+  "templates": [
+    {
+      "id": "t001",
+      "kind": "war",
+      "era": 1,
+      "register": "broadsheet",
+      "headline": "WAR DECLARED: {nation} MARCHES ON {province}",
+      "story": "Under orders issued by {leader} on {date}, columns of {nation} troops crossed the frontier toward {province}. Dispatches estimate {number} regulars and reserves now mobilising along the border roads.",
+      "slots": [
+        "date",
+        "leader",
+        "nation",
+        "number",
+        "province"
+      ],
+      "reviewed": true,
+      "review": "Owner approved 30 Nov 2026; headline and placeholders checked by Claude"
+    },
+    {
+      "id": "t002",
+      "kind": "war",
+      "era": 1,
+      "register": "gazette",
+      "headline": "{nation} ISSUES ULTIMATUM OVER {province}",
+      "story": "The War Office of {nation}, speaking for {leader} on {date}, announced active hostilities in the dispute concerning {province}. Supply trains carrying {number} tons of powder and rations were ordered forward.",
+      "slots": [
+        "date",
+        "leader",
+        "nation",
+        "number",
+        "province"
+      ],
+      "reviewed": true,
+      "review": "Owner approved 30 Nov 2026; headline and placeholders checked by Claude"
+    },
+    {
+      "id": "t003",
+      "kind": "war",
+      "era": 2,
+      "register": "wire",
+      "headline": "CANNON SOUND ACROSS {province} AS {nation} OPENS CAMPAIGN",
+      "story": "Telegraph wires from {province} report heavy skirmishing since {date} under directives from {leader} of {nation}. Garrison returns count {number} regiments holding forward redoubts.",
+      "slots": [
+        "date",
+        "leader",
+        "nation",
+        "number",
+        "province"
+      ],
+      "reviewed": true,
+      "review": "Owner approved 30 Nov 2026; headline and placeholders checked by Claude"
+    },
+    {
+      "id": "t004",
+      "kind": "war",
+      "era": 3,
+      "register": "broadsheet",
+      "headline": "{nation} MOBILISES {number} CORPS FOR {province} FRONT",
+      "story": "Placards posted by order of {leader} on {date} summoned reserves throughout {nation} for immediate service toward {province}. Military rail timetables have commandeered {number} locomotives for troop carriage.",
+      "slots": [
+        "date",
+        "leader",
+        "nation",
+        "number",
+        "province"
+      ],
+      "reviewed": true,
+      "review": "Owner approved 30 Nov 2026; headline and placeholders checked by Claude"
+    },
+    {
+      "id": "t005",
+      "kind": "war",
+      "era": 4,
+      "register": "wire",
+      "headline": "GENERAL MOBILISATION IN {nation}; FRONT OPENS AT {province}",
+      "story": "By proclamation dated {date}, the administration of {leader} committed {nation} to full campaign along the approaches to {province}. Field headquarters report {number} battalions moving by rail and motor column.",
+      "slots": [
+        "date",
+        "leader",
+        "nation",
+        "number",
+        "province"
+      ],
+      "reviewed": true,
+      "review": "Owner approved 30 Nov 2026; headline and placeholders checked by Claude"
+    },
+    {
+      "id": "t006",
+      "kind": "war",
+      "era": 1,
+      "register": "chronicle",
+      "headline": "BORDER FORTS OF {province} MANNED AS {nation} STRIKES",
+      "story": "Couriers arriving {date} confirm that {leader} has authorised field operations for {nation} in {province}. Local magazines report {number} field pieces positioned along the river crossings.",
+      "slots": [
+        "date",
+        "leader",
+        "nation",
+        "number",
+        "province"
+      ],
+      "reviewed": true,
+      "review": "Owner approved 30 Nov 2026; headline and placeholders checked by Claude"
+    },
+    {
+      "id": "t007",
+      "kind": "war",
+      "era": 2,
+      "register": "popular",
+      "headline": "BUGLES IN {province}: {nation} TAKES THE FIELD",
+      "story": "Crowds gathered outside public halls on {date} as {leader} addressed the chambers of {nation} upon the {province} crisis. Volunteers numbering {number} enrolled before dusk at county depots.",
+      "slots": [
+        "date",
+        "leader",
+        "nation",
+        "number",
+        "province"
+      ],
+      "reviewed": true,
+      "review": "Owner approved 30 Nov 2026; headline and placeholders checked by Claude"
+    },
+    {
+      "id": "t008",
+      "kind": "war",
+      "era": 3,
+      "register": "gazette",
+      "headline": "NAVAL AND LAND ORDERS ISSUED BY {nation} FOR {province}",
+      "story": "Admiralty and War Ministry notices dated {date} under {leader} place all {nation} forces bordering {province} on active footing. Coal bunkers and railheads have stockpiled {number} days of war stores.",
+      "slots": [
+        "date",
+        "leader",
+        "nation",
+        "number",
+        "province"
+      ],
+      "reviewed": true,
+      "review": "Owner approved 30 Nov 2026; headline and placeholders checked by Claude"
+    },
+    {
+      "id": "t009",
+      "kind": "war",
+      "era": 4,
+      "register": "chronicle",
+      "headline": "HEAVY ARTILLERY DUELS REPORTED NEAR {province}",
+      "story": "Front-line dispatches reaching the capital on {date} confirm that {nation} divisions under {leader} have engaged hostile trenches outside {province}. Casualty clearings and reserve depots list {number} effectives in sector.",
+      "slots": [
+        "date",
+        "leader",
+        "nation",
+        "number",
+        "province"
+      ],
+      "reviewed": true,
+      "review": "Owner approved 30 Nov 2026; headline and placeholders checked by Claude"
+    },
+    {
+      "id": "t010",
+      "kind": "war",
+      "era": 2,
+      "register": "broadsheet",
+      "headline": "{nation} CAVALRY CROSSES {province} HIGHLANDS",
+      "story": "Intelligence dated {date} from {province} confirms rapid forward scouting by {nation} squadrons acting on directives from {leader}. Advance brigades number roughly {number} sabres and horse guns.",
+      "slots": [
+        "date",
+        "leader",
+        "nation",
+        "number",
+        "province"
+      ],
+      "reviewed": true,
+      "review": "Owner approved 30 Nov 2026; headline and placeholders checked by Claude"
+    },
+    {
+      "id": "t011",
+      "kind": "war",
+      "era": 3,
+      "register": "popular",
+      "headline": "RECRUITING DRUMS BEAT ACROSS {nation} FOR {province}",
+      "story": "Following the cabinet communiqué of {date}, {leader} called upon {nation} municipalities to equip divisions bound for {province}. Enlistment rolls swelled by {number} names within forty-eight hours.",
+      "slots": [
+        "date",
+        "leader",
+        "nation",
+        "number",
+        "province"
+      ],
+      "reviewed": true,
+      "review": "Owner approved 30 Nov 2026; headline and placeholders checked by Claude"
+    },
+    {
+      "id": "t012",
+      "kind": "war",
+      "era": 1,
+      "register": "gazette",
+      "headline": "MILITIA CALLED TO COLOURS AS {nation} ENTERS {province}",
+      "story": "A royal warrant sealed {date} by {leader} summoned the provincial levies of {nation} toward {province}. Quartermasters tally {number} muskets issued from the citadel armouries.",
+      "slots": [
+        "date",
+        "leader",
+        "nation",
+        "number",
+        "province"
+      ],
+      "reviewed": true,
+      "review": "Owner approved 30 Nov 2026; headline and placeholders checked by Claude"
+    },
+    {
+      "id": "t013",
+      "kind": "war",
+      "era": 2,
+      "register": "chronicle",
+      "headline": "GUNBOATS ANCHOR OFF {province} UNDER {nation} FLAG",
+      "story": "Harbour masters reported on {date} that warships dispatched by {leader} of {nation} arrived within sight of {province}. Coastal batteries fired {number} warning salvos across the harbour bar.",
+      "slots": [
+        "date",
+        "leader",
+        "nation",
+        "number",
+        "province"
+      ],
+      "reviewed": true,
+      "review": "Owner approved 30 Nov 2026; headline and placeholders checked by Claude"
+    },
+    {
+      "id": "t014",
+      "kind": "war",
+      "era": 3,
+      "register": "wire",
+      "headline": "STAFF ORDERS SEND {nation} TRAINS TOWARD {province}",
+      "story": "Overnight telegraph traffic dated {date} reveals that {leader} has shifted {nation} mobilisation plans to the {province} theatre. Dispatch riders cite {number} miles of strategic track placed under martial control.",
+      "slots": [
+        "date",
+        "leader",
+        "nation",
+        "number",
+        "province"
+      ],
+      "reviewed": true,
+      "review": "Owner approved 30 Nov 2026; headline and placeholders checked by Claude"
+    },
+    {
+      "id": "t015",
+      "kind": "war",
+      "era": 4,
+      "register": "broadsheet",
+      "headline": "{nation} HIGH COMMAND OPENS OFFENSIVE IN {province}",
+      "story": "A morning communiqué dated {date} announced that forces loyal to {leader} and {nation} launched an assault across {province}. Preliminary estimates count {number} shells expended in the opening barrage.",
+      "slots": [
+        "date",
+        "leader",
+        "nation",
+        "number",
+        "province"
+      ],
+      "reviewed": true,
+      "review": "Owner approved 30 Nov 2026; headline and placeholders checked by Claude"
+    },
+    {
+      "id": "t016",
+      "kind": "war",
+      "era": 1,
+      "register": "popular",
+      "headline": "MARCHING SONGS HEARD IN {nation} OVER {province} DISPUTE",
+      "story": "Pamphlets circulating on {date} defend the decision of {leader} to commit {nation} arms in {province}. Public subscription raised {number} pounds for soldier families before noon.",
+      "slots": [
+        "date",
+        "leader",
+        "nation",
+        "number",
+        "province"
+      ],
+      "reviewed": true,
+      "review": "Owner approved 30 Nov 2026; headline and placeholders checked by Claude"
+    },
+    {
+      "id": "t017",
+      "kind": "war",
+      "era": 2,
+      "register": "gazette",
+      "headline": "SIEGE BATTERIES FORMED BY {nation} OUTSIDE {province}",
+      "story": "Official field bulletins dated {date} note that {nation} engineers authorised by {leader} have begun parallel trenches facing {province}. Sappers count {number} siege guns mounted on timber platforms.",
+      "slots": [
+        "date",
+        "leader",
+        "nation",
+        "number",
+        "province"
+      ],
+      "reviewed": true,
+      "review": "Owner approved 30 Nov 2026; headline and placeholders checked by Claude"
+    },
+    {
+      "id": "t018",
+      "kind": "war",
+      "era": 3,
+      "register": "chronicle",
+      "headline": "CONSCRIPT CLASSES SUMMONED IN {nation} FOR {province}",
+      "story": "Notices signed by {leader} on {date} called three reserve classes of {nation} into service along the {province} border. War offices expect {number} soldiers at assembly stations by week's end.",
+      "slots": [
+        "date",
+        "leader",
+        "nation",
+        "number",
+        "province"
+      ],
+      "reviewed": true,
+      "review": "Owner approved 30 Nov 2026; headline and placeholders checked by Claude"
+    },
+    {
+      "id": "t019",
+      "kind": "war",
+      "era": 4,
+      "register": "popular",
+      "headline": "BLACKOUT ORDERS ISSUED AS {nation} FIGHTS FOR {province}",
+      "story": "Municipal wardens enforced evening lamp blackouts on {date} after {leader} confirmed widening fighting in {province} for {nation}. Civil defence rolls now count {number} fire-watchers in the capital.",
+      "slots": [
+        "date",
+        "leader",
+        "nation",
+        "number",
+        "province"
+      ],
+      "reviewed": true,
+      "review": "Owner approved 30 Nov 2026; headline and placeholders checked by Claude"
+    },
+    {
+      "id": "t020",
+      "kind": "war",
+      "era": 1,
+      "register": "wire",
+      "headline": "EXPRESS RIDER CONFIRMS {nation} ADVANCE INTO {province}",
+      "story": "Post-chaise dispatches arriving {date} verify that {nation} vanguard battalions sent by {leader} occupied forward villages in {province}. Bridge pickets span {number} crossings along the valley.",
+      "slots": [
+        "date",
+        "leader",
+        "nation",
+        "number",
+        "province"
+      ],
+      "reviewed": true,
+      "review": "Owner approved 30 Nov 2026; headline and placeholders checked by Claude"
+    },
+    {
+      "id": "t021",
+      "kind": "war",
+      "era": 2,
+      "register": "broadsheet",
+      "headline": "{nation} PARLIAMENT CREDITS WAR CHEST FOR {province}",
+      "story": "In heated debate on {date}, allies of {leader} secured emergency war funds for {nation} forces operating in {province}. Treasury bills totalling {number} pounds were authorised at once.",
+      "slots": [
+        "date",
+        "leader",
+        "nation",
+        "number",
+        "province"
+      ],
+      "reviewed": true,
+      "review": "Owner approved 30 Nov 2026; headline and placeholders checked by Claude"
+    },
+    {
+      "id": "t022",
+      "kind": "war",
+      "era": 3,
+      "register": "wire",
+      "headline": "ARMOURED TRAINS PATROL {province} BORDER FOR {nation}",
+      "story": "Railway correspondents wired on {date} that {leader} ordered {nation} pioneer corps to patrol junctions outside {province}. Iron-plated cars carry {number} quick-firing guns along the embankment.",
+      "slots": [
+        "date",
+        "leader",
+        "nation",
+        "number",
+        "province"
+      ],
+      "reviewed": true,
+      "review": "Owner approved 30 Nov 2026; headline and placeholders checked by Claude"
+    },
+    {
+      "id": "t023",
+      "kind": "war",
+      "era": 4,
+      "register": "gazette",
+      "headline": "WAR CABINET OF {nation} REVIEWS {province} CAMPAIGN",
+      "story": "A concise statement from {leader} dated {date} confirmed stubborn resistance facing {nation} troops in {province}. Staff maps mark {number} contested ridges held through winter rains.",
+      "slots": [
+        "date",
+        "leader",
+        "nation",
+        "number",
+        "province"
+      ],
+      "reviewed": true,
+      "review": "Owner approved 30 Nov 2026; headline and placeholders checked by Claude"
+    },
+    {
+      "id": "t024",
+      "kind": "war",
+      "era": 1,
+      "register": "chronicle",
+      "headline": "GARRISON OF {province} BRACES AGAINST {nation}",
+      "story": "Letters smuggled out on {date} describe earthen bastions rising around {province} as {nation} columns advance under {leader}. Town granaries hold {number} days of biscuit and salt beef.",
+      "slots": [
+        "date",
+        "leader",
+        "nation",
+        "number",
+        "province"
+      ],
+      "reviewed": true,
+      "review": "Owner approved 30 Nov 2026; headline and placeholders checked by Claude"
+    },
+    {
+      "id": "t025",
+      "kind": "war",
+      "era": 2,
+      "register": "popular",
+      "headline": "WOUNDED TRAINS ARRIVE FROM {province} SECTOR",
+      "story": "Hospital carriages backed into sidings on {date} bearing men of {nation} engaged since {leader} opened the {province} offensive. Relief committees furnished {number} cots across church halls.",
+      "slots": [
+        "date",
+        "leader",
+        "nation",
+        "number",
+        "province"
+      ],
+      "reviewed": true,
+      "review": "Owner approved 30 Nov 2026; headline and placeholders checked by Claude"
+    },
+    {
+      "id": "t026",
+      "kind": "war",
+      "era": 3,
+      "register": "broadsheet",
+      "headline": "BLOCKADE SQUADRONS STEAM PAST {province} COAST",
+      "story": "Maritime reports dated {date} indicate cruisers ordered by {leader} of {nation} are halting merchantmen off {province}. Prize courts already hold {number} detained hulls at anchor.",
+      "slots": [
+        "date",
+        "leader",
+        "nation",
+        "number",
+        "province"
+      ],
+      "reviewed": true,
+      "review": "Owner approved 30 Nov 2026; headline and placeholders checked by Claude"
+    },
+    {
+      "id": "t027",
+      "kind": "war",
+      "era": 4,
+      "register": "chronicle",
+      "headline": "WIRE ENTANGLEMENTS CHECK ADVANCE IN {province}",
+      "story": "Inspectors returning {date} report dense field fortifications stalling {nation} infantry committed by {leader} in {province}. Pioneer gangs strung {number} yards of barbed wire before dawn.",
+      "slots": [
+        "date",
+        "leader",
+        "nation",
+        "number",
+        "province"
+      ],
+      "reviewed": true,
+      "review": "Owner approved 30 Nov 2026; headline and placeholders checked by Claude"
+    },
+    {
+      "id": "t028",
+      "kind": "war",
+      "era": 1,
+      "register": "gazette",
+      "headline": "{nation} BANNERS RAISED OVER {province} OUTPOSTS",
+      "story": "Dispatches published {date} praise {leader} as forward pickets of {nation} secured key defiles entering {province}. Regimental clerks logged {number} captured supply wagons.",
+      "slots": [
+        "date",
+        "leader",
+        "nation",
+        "number",
+        "province"
+      ],
+      "reviewed": true,
+      "review": "Owner approved 30 Nov 2026; headline and placeholders checked by Claude"
+    },
+    {
+      "id": "t029",
+      "kind": "war",
+      "era": 2,
+      "register": "wire",
+      "headline": "PRESS CENSORS HOLD {province} DISPATCHES IN {nation}",
+      "story": "Under wartime decrees enacted {date} by {leader}, {nation} editors may print only official notices regarding {province}. Telegraph offices processed {number} military ciphers overnight.",
+      "slots": [
+        "date",
+        "leader",
+        "nation",
+        "number",
+        "province"
+      ],
+      "reviewed": true,
+      "review": "Owner approved 30 Nov 2026; headline and placeholders checked by Claude"
+    },
+    {
+      "id": "t030",
+      "kind": "war",
+      "era": 3,
+      "register": "popular",
+      "headline": "FACTORY SHIFTS TURN TO SHELLS FOR {province} FRONT",
+      "story": "Metalworks across {nation} shifted to double shifts on {date} after {leader} warned of a long struggle over {province}. Foundries pledged {number} cases of brass cartridges per week.",
+      "slots": [
+        "date",
+        "leader",
+        "nation",
+        "number",
+        "province"
+      ],
+      "reviewed": true,
+      "review": "Owner approved 30 Nov 2026; headline and placeholders checked by Claude"
+    },
+    {
+      "id": "t031",
+      "kind": "war",
+      "era": 4,
+      "register": "wire",
+      "headline": "AIRCRAFT SCOUT LINES ABOVE {province} FOR {nation}",
+      "story": "Observers attached to {nation} forces reported on {date} that biplanes deployed under {leader} photographed batteries behind {province}. Pilots logged {number} sorties despite crosswinds.",
+      "slots": [
+        "date",
+        "leader",
+        "nation",
+        "number",
+        "province"
+      ],
+      "reviewed": true,
+      "review": "Owner approved 30 Nov 2026; headline and placeholders checked by Claude"
+    },
+    {
+      "id": "t032",
+      "kind": "war",
+      "era": 2,
+      "register": "chronicle",
+      "headline": "FLANKING MARCH IN {province} CREDITED TO {nation}",
+      "story": "Staff correspondence dated {date} indicates {nation} columns guided by {leader} bypassed main river forts in {province}. Forced marches covered {number} leagues in seventy-two hours.",
+      "slots": [
+        "date",
+        "leader",
+        "nation",
+        "number",
+        "province"
+      ],
+      "reviewed": true,
+      "review": "Owner approved 30 Nov 2026; headline and placeholders checked by Claude"
+    },
+    {
+      "id": "t033",
+      "kind": "war",
+      "era": 3,
+      "register": "gazette",
+      "headline": "{nation} RESERVISTS BOARD TROOPSHIPS BOUND FOR {province}",
+      "story": "Port authorities confirmed on {date} that transports requisitioned by {leader} cleared dockyards carrying {nation} infantry to {province}. Convoy manifests list {number} steam hulls.",
+      "slots": [
+        "date",
+        "leader",
+        "nation",
+        "number",
+        "province"
+      ],
+      "reviewed": true,
+      "review": "Owner approved 30 Nov 2026; headline and placeholders checked by Claude"
+    },
+    {
+      "id": "t034",
+      "kind": "war",
+      "era": 4,
+      "register": "broadsheet",
+      "headline": "WINTER STANDOFF HOLDS ALONG {province} LINE",
+      "story": "Military correspondents wrote on {date} that {nation} units under {leader} have dug deep shelters facing {province}. Quartermasters delivered {number} greatcoats ahead of frost.",
+      "slots": [
+        "date",
+        "leader",
+        "nation",
+        "number",
+        "province"
+      ],
+      "reviewed": true,
+      "review": "Owner approved 30 Nov 2026; headline and placeholders checked by Claude"
+    },
+    {
+      "id": "t035",
+      "kind": "peace",
+      "era": 1,
+      "register": "broadsheet",
+      "headline": "PEACE PROCLAIMED: {nation} SILENCES GUNS IN {province}",
+      "story": "Church bells rang across {nation} on {date} after {leader} ratified the cessation of hostilities covering {province}. Demobilisation clerks estimate {number} soldiers will return to farms by harvest.",
+      "slots": [
+        "date",
+        "leader",
+        "nation",
+        "number",
+        "province"
+      ],
+      "reviewed": true,
+      "review": "Owner approved 30 Nov 2026; headline and placeholders checked by Claude"
+    },
+    {
+      "id": "t036",
+      "kind": "peace",
+      "era": 2,
+      "register": "gazette",
+      "headline": "ARMISTICE SIGNED FOR {province}; {nation} STANDS DOWN",
+      "story": "An extraordinary edition dated {date} prints the decree of {leader} ending {nation} field operations near {province}. Field hospitals report {number} convalescents boarding homeward trains.",
+      "slots": [
+        "date",
+        "leader",
+        "nation",
+        "number",
+        "province"
+      ],
+      "reviewed": true,
+      "review": "Owner approved 30 Nov 2026; headline and placeholders checked by Claude"
+    },
+    {
+      "id": "t037",
+      "kind": "peace",
+      "era": 3,
+      "register": "wire",
+      "headline": "CEASEFIRE SOUNDED ON THE {province} FRONT ON {date}",
+      "story": "Urgent wires confirmed on {date} that {leader} instructed all {nation} commanders facing {province} to hold fire. Telegraph lines carried {number} truce orders before midnight.",
+      "slots": [
+        "date",
+        "leader",
+        "nation",
+        "number",
+        "province"
+      ],
+      "reviewed": true,
+      "review": "Owner approved 30 Nov 2026; headline and placeholders checked by Claude"
+    },
+    {
+      "id": "t038",
+      "kind": "peace",
+      "era": 4,
+      "register": "popular",
+      "headline": "CHEERING CROWDS HAIL PEACE IN {nation} OVER {province}",
+      "story": "Throngs filled capital boulevards on {date} as {leader} read the armistice protocol ending fighting in {province} for {nation}. Lantern processions stretched {number} miles along the riverfront.",
+      "slots": [
+        "date",
+        "leader",
+        "nation",
+        "number",
+        "province"
+      ],
+      "reviewed": true,
+      "review": "Owner approved 30 Nov 2026; headline and placeholders checked by Claude"
+    },
+    {
+      "id": "t039",
+      "kind": "peace",
+      "era": 1,
+      "register": "chronicle",
+      "headline": "WEARY REGIMENTS MARCH BACK FROM {province} TO {nation}",
+      "story": "Along dusty turnpikes on {date}, citizens greeted {nation} veterans released under {leader}'s peace settlement for {province}. Townships arranged {number} banquet tables along the parade green.",
+      "slots": [
+        "date",
+        "leader",
+        "nation",
+        "number",
+        "province"
+      ],
+      "reviewed": true,
+      "review": "Owner approved 30 Nov 2026; headline and placeholders checked by Claude"
+    },
+    {
+      "id": "t040",
+      "kind": "peace",
+      "era": 2,
+      "register": "broadsheet",
+      "headline": "EXCHANGE OF PRISONERS BEGINS IN {province} ON {date}",
+      "story": "Joint commissioners appointed by {leader} of {nation} met at border crossings in {province} on {date} to oversee humane repatriation. Ledgers record {number} captives returning under white flags.",
+      "slots": [
+        "date",
+        "leader",
+        "nation",
+        "number",
+        "province"
+      ],
+      "reviewed": true,
+      "review": "Owner approved 30 Nov 2026; headline and placeholders checked by Claude"
+    },
+    {
+      "id": "t041",
+      "kind": "peace",
+      "era": 3,
+      "register": "gazette",
+      "headline": "{nation} LIFTS MARTIAL DECREES AFTER {province} PEACE",
+      "story": "Ministers serving {leader} repealed extraordinary censorship across {nation} on {date} upon closure of the {province} campaign. Harbour pilots cleared {number} merchant ships at dawn.",
+      "slots": [
+        "date",
+        "leader",
+        "nation",
+        "number",
+        "province"
+      ],
+      "reviewed": true,
+      "review": "Owner approved 30 Nov 2026; headline and placeholders checked by Claude"
+    },
+    {
+      "id": "t042",
+      "kind": "peace",
+      "era": 4,
+      "register": "chronicle",
+      "headline": "SILENCE OVER {province}: {nation} GUNS WITHDRAWN",
+      "story": "Correspondents walking the front on {date} observed {nation} batteries limbering up under the accord signed by {leader}. Engineering crews dismantled {number} pontoon spans across the river.",
+      "slots": [
+        "date",
+        "leader",
+        "nation",
+        "number",
+        "province"
+      ],
+      "reviewed": true,
+      "review": "Owner approved 30 Nov 2026; headline and placeholders checked by Claude"
+    },
+    {
+      "id": "t043",
+      "kind": "peace",
+      "era": 1,
+      "register": "popular",
+      "headline": "TRADE WAGONS ROLL ONCE MORE BETWEEN {nation} AND {province}",
+      "story": "Carters and wool merchants resumed cross-border journeys on {date} after {leader} proclaimed amity covering {nation} and {province}. Customs gates cleared {number} laden carts on the opening day.",
+      "slots": [
+        "date",
+        "leader",
+        "nation",
+        "number",
+        "province"
+      ],
+      "reviewed": true,
+      "review": "Owner approved 30 Nov 2026; headline and placeholders checked by Claude"
+    },
+    {
+      "id": "t044",
+      "kind": "peace",
+      "era": 2,
+      "register": "wire",
+      "headline": "PEACE PARLEY CONCLUDED: {nation} QUITS {province} TRENCHES",
+      "story": "Envoys acting for {leader} signed final ceasefire protocols on {date}, sparing {province} and {nation} further bloodshed. Armouries began cataloguing {number} returned rifles.",
+      "slots": [
+        "date",
+        "leader",
+        "nation",
+        "number",
+        "province"
+      ],
+      "reviewed": true,
+      "review": "Owner approved 30 Nov 2026; headline and placeholders checked by Claude"
+    },
+    {
+      "id": "t045",
+      "kind": "peace",
+      "era": 3,
+      "register": "broadsheet",
+      "headline": "{nation} THANKSGIVING SERVICE MARKS {province} PEACE",
+      "story": "Civic dignitaries joined {leader} on {date} to commemorate the end of hostilities involving {nation} in {province}. Relief subscriptions raised {number} pounds for reconstruction in border parishes.",
+      "slots": [
+        "date",
+        "leader",
+        "nation",
+        "number",
+        "province"
+      ],
+      "reviewed": true,
+      "review": "Owner approved 30 Nov 2026; headline and placeholders checked by Claude"
+    },
+    {
+      "id": "t046",
+      "kind": "peace",
+      "era": 4,
+      "register": "gazette",
+      "headline": "DEMOBILISATION SCHEDULES ISSUED BY {nation} ON {date}",
+      "story": "Army orders signed by {leader} on {date} set phased discharge dates for {nation} levies returning from {province}. Railway boards scheduled {number} special troop trains weekly.",
+      "slots": [
+        "date",
+        "leader",
+        "nation",
+        "number",
+        "province"
+      ],
+      "reviewed": true,
+      "review": "Owner approved 30 Nov 2026; headline and placeholders checked by Claude"
+    },
+    {
+      "id": "t047",
+      "kind": "peace",
+      "era": 1,
+      "register": "chronicle",
+      "headline": "WHITE FLAGS REPLACE PIKES ON {province} WALLS",
+      "story": "Travellers reaching the capital on {date} report peaceful handovers along {province} roads under guarantees endorsed by {leader} of {nation}. Garrison strength was cut by {number} companies.",
+      "slots": [
+        "date",
+        "leader",
+        "nation",
+        "number",
+        "province"
+      ],
+      "reviewed": true,
+      "review": "Owner approved 30 Nov 2026; headline and placeholders checked by Claude"
+    },
+    {
+      "id": "t048",
+      "kind": "peace",
+      "era": 2,
+      "register": "popular",
+      "headline": "BREAD PRICES EASE AS {nation} MAKES PEACE IN {province}",
+      "story": "Grain factors lowered flour quotations on {date} following confirmation by {leader} that {nation} ships and rails linking {province} were reopen. Mills ground {number} additional bushels.",
+      "slots": [
+        "date",
+        "leader",
+        "nation",
+        "number",
+        "province"
+      ],
+      "reviewed": true,
+      "review": "Owner approved 30 Nov 2026; headline and placeholders checked by Claude"
+    },
+    {
+      "id": "t049",
+      "kind": "peace",
+      "era": 3,
+      "register": "wire",
+      "headline": "PORT OF {province} REOPENS TO {nation} STEAMERS",
+      "story": "Shipping agents received clearance on {date} after {leader} terminated coastal patrols between {nation} and {province}. Insurance rates fell {number} percent within a single afternoon.",
+      "slots": [
+        "date",
+        "leader",
+        "nation",
+        "number",
+        "province"
+      ],
+      "reviewed": true,
+      "review": "Owner approved 30 Nov 2026; headline and placeholders checked by Claude"
+    },
+    {
+      "id": "t050",
+      "kind": "peace",
+      "era": 4,
+      "register": "broadsheet",
+      "headline": "RECONSTRUCTION CREDITS VOTED FOR {province} BY {nation}",
+      "story": "Addressing lawmakers on {date}, {leader} urged rapid rebuilding across towns scarred during the {province} conflict with {nation}. Initial grants allocate {number} pounds for bridges and clinics.",
+      "slots": [
+        "date",
+        "leader",
+        "nation",
+        "number",
+        "province"
+      ],
+      "reviewed": true,
+      "review": "Owner approved 30 Nov 2026; headline and placeholders checked by Claude"
+    },
+    {
+      "id": "t051",
+      "kind": "peace",
+      "era": 1,
+      "register": "gazette",
+      "headline": "{nation} REDUCES STANDING BATTALIONS AFTER {province} ACCORD",
+      "story": "The Treasury of {nation} welcomed retrenchment measures signed {date} by {leader} upon quiet along the {province} border. War estimates drop by {number} pounds in the coming quarter.",
+      "slots": [
+        "date",
+        "leader",
+        "nation",
+        "number",
+        "province"
+      ],
+      "reviewed": true,
+      "review": "Owner approved 30 Nov 2026; headline and placeholders checked by Claude"
+    },
+    {
+      "id": "t052",
+      "kind": "peace",
+      "era": 2,
+      "register": "chronicle",
+      "headline": "BORDER GUARD RESTORES CIVIL MAGISTRATES IN {province}",
+      "story": "Gendarmes handed municipal keys back to civilian mayors on {date} under peace terms approved by {leader} for {nation} and {province}. Local courts reopened {number} civil dockets.",
+      "slots": [
+        "date",
+        "leader",
+        "nation",
+        "number",
+        "province"
+      ],
+      "reviewed": true,
+      "review": "Owner approved 30 Nov 2026; headline and placeholders checked by Claude"
+    },
+    {
+      "id": "t053",
+      "kind": "peace",
+      "era": 3,
+      "register": "popular",
+      "headline": "FAMILIES REUNITED AT {nation} TERMINI AFTER {province} TRUCE",
+      "story": "Platform crowds wept openly on {date} as {leader}'s truce brought home {nation} sons from {province}. Civic kitchens served {number} hot suppers before midnight.",
+      "slots": [
+        "date",
+        "leader",
+        "nation",
+        "number",
+        "province"
+      ],
+      "reviewed": true,
+      "review": "Owner approved 30 Nov 2026; headline and placeholders checked by Claude"
+    },
+    {
+      "id": "t054",
+      "kind": "peace",
+      "era": 4,
+      "register": "wire",
+      "headline": "ARMISTICE BUGLES ECHO ACROSS {province} AT ELEVENTH HOUR",
+      "story": "Field stations wired on {date} that {leader}'s orders ended artillery fire from {nation} batteries facing {province}. Joint inspection teams tallied {number} silent sector posts.",
+      "slots": [
+        "date",
+        "leader",
+        "nation",
+        "number",
+        "province"
+      ],
+      "reviewed": true,
+      "review": "Owner approved 30 Nov 2026; headline and placeholders checked by Claude"
+    },
+    {
+      "id": "t055",
+      "kind": "peace",
+      "era": 1,
+      "register": "broadsheet",
+      "headline": "ENVOYS EXCHANGE OLIVE BRANCHES IN {province} PEACE",
+      "story": "Formal letters published {date} record {leader}'s pledge that {nation} seeks tranquil commerce throughout {province}. Diplomatic couriers carried {number} sealed copies to neighbouring courts.",
+      "slots": [
+        "date",
+        "leader",
+        "nation",
+        "number",
+        "province"
+      ],
+      "reviewed": true,
+      "review": "Owner approved 30 Nov 2026; headline and placeholders checked by Claude"
+    },
+    {
+      "id": "t056",
+      "kind": "peace",
+      "era": 2,
+      "register": "gazette",
+      "headline": "CONSCRIPTS RETURN TO PLOUGH AND MILL IN {nation}",
+      "story": "Provincial governors reported on {date} that {leader}'s peace decree restored {nation} reservists from {province} duties. Agricultural boards noted {number} districts back at full tillage.",
+      "slots": [
+        "date",
+        "leader",
+        "nation",
+        "number",
+        "province"
+      ],
+      "reviewed": true,
+      "review": "Owner approved 30 Nov 2026; headline and placeholders checked by Claude"
+    },
+    {
+      "id": "t057",
+      "kind": "peace",
+      "era": 3,
+      "register": "chronicle",
+      "headline": "NAVAL MINES CLEARED OFF {province} BY {nation} TRAWLERS",
+      "story": "Hydrographic notices dated {date} state that crews sent by {leader} of {nation} are sweeping shipping lanes beside {province}. Patrol boats lifted {number} moored mines this week.",
+      "slots": [
+        "date",
+        "leader",
+        "nation",
+        "number",
+        "province"
+      ],
+      "reviewed": true,
+      "review": "Owner approved 30 Nov 2026; headline and placeholders checked by Claude"
+    },
+    {
+      "id": "t058",
+      "kind": "peace",
+      "era": 4,
+      "register": "popular",
+      "headline": "LAMPS RELIT IN {nation} AS {province} TRUCE HOLDS",
+      "story": "Gas and electric streetlights blazed across squares on {date} when {leader} announced peaceful settlement for {nation} in {province}. City halls hosted {number} celebratory concerts.",
+      "slots": [
+        "date",
+        "leader",
+        "nation",
+        "number",
+        "province"
+      ],
+      "reviewed": true,
+      "review": "Owner approved 30 Nov 2026; headline and placeholders checked by Claude"
+    },
+    {
+      "id": "t059",
+      "kind": "peace",
+      "era": 1,
+      "register": "wire",
+      "headline": "PEACE POSTAL SERVICE RESUMES TO {province}",
+      "story": "Postmasters announced on {date} that sealed mail bags from {nation} are once more crossing {province} checkpoints under {leader}'s accord. Clerks sorted {number} overdue family letters.",
+      "slots": [
+        "date",
+        "leader",
+        "nation",
+        "number",
+        "province"
+      ],
+      "reviewed": true,
+      "review": "Owner approved 30 Nov 2026; headline and placeholders checked by Claude"
+    },
+    {
+      "id": "t060",
+      "kind": "peace",
+      "era": 2,
+      "register": "broadsheet",
+      "headline": "WAR TAX SURCHARGE SUSPENDED BY {nation} ON {date}",
+      "story": "Mercantile chambers cheered {leader} on {date} as extraordinary levies raised during the {province} campaign lapsed across {nation}. Customs rebates returned {number} pounds to shippers.",
+      "slots": [
+        "date",
+        "leader",
+        "nation",
+        "number",
+        "province"
+      ],
+      "reviewed": true,
+      "review": "Owner approved 30 Nov 2026; headline and placeholders checked by Claude"
+    },
+    {
+      "id": "t061",
+      "kind": "peace",
+      "era": 3,
+      "register": "gazette",
+      "headline": "BORDER RAILWAYS REPAIRED BETWEEN {nation} AND {province}",
+      "story": "Bridge gangs working since {date} reconnected severed iron tracks under joint peace articles signed by {leader} for {nation} in {province}. Work trains laid {number} hundred sleepers.",
+      "slots": [
+        "date",
+        "leader",
+        "nation",
+        "number",
+        "province"
+      ],
+      "reviewed": true,
+      "review": "Owner approved 30 Nov 2026; headline and placeholders checked by Claude"
+    },
+    {
+      "id": "t062",
+      "kind": "peace",
+      "era": 4,
+      "register": "chronicle",
+      "headline": "DISARMAMENT COMMISSION CONVENES IN {province}",
+      "story": "Delegates named by {leader} of {nation} opened neutral talks in {province} on {date} to settle demilitarised zones. Observers inspected {number} emptied frontier magazines.",
+      "slots": [
+        "date",
+        "leader",
+        "nation",
+        "number",
+        "province"
+      ],
+      "reviewed": true,
+      "review": "Owner approved 30 Nov 2026; headline and placeholders checked by Claude"
+    },
+    {
+      "id": "t063",
+      "kind": "peace",
+      "era": 1,
+      "register": "popular",
+      "headline": "BALLADS OF PEACE PRINTED IN {nation} BROADSHEETS",
+      "story": "Street sellers hawked commemorative sheets on {date} praising {leader} for bringing {nation} safely out of the {province} strife. Printers struck {number} copies before nightfall.",
+      "slots": [
+        "date",
+        "leader",
+        "nation",
+        "number",
+        "province"
+      ],
+      "reviewed": true,
+      "review": "Owner approved 30 Nov 2026; headline and placeholders checked by Claude"
+    },
+    {
+      "id": "t064",
+      "kind": "peace",
+      "era": 2,
+      "register": "wire",
+      "headline": "RED CROSS AMBULANCES LEAVE {province} CAMPS",
+      "story": "Relief telegrams dated {date} report surgical wagons folding tents across {province} after {leader} concluded peace for {nation}. Volunteer nurses tended {number} remaining patients.",
+      "slots": [
+        "date",
+        "leader",
+        "nation",
+        "number",
+        "province"
+      ],
+      "reviewed": true,
+      "review": "Owner approved 30 Nov 2026; headline and placeholders checked by Claude"
+    },
+    {
+      "id": "t065",
+      "kind": "peace",
+      "era": 3,
+      "register": "broadsheet",
+      "headline": "{nation} REASSIGNS FLEETS TO PEACEFUL CONVOY DUTY",
+      "story": "Admiralty bulletins on {date} confirm {leader} ordered heavy {nation} cruisers home from {province} blockade stations. Dockyards scheduled {number} hulls for peacetime refit.",
+      "slots": [
+        "date",
+        "leader",
+        "nation",
+        "number",
+        "province"
+      ],
+      "reviewed": true,
+      "review": "Owner approved 30 Nov 2026; headline and placeholders checked by Claude"
+    },
+    {
+      "id": "t066",
+      "kind": "peace",
+      "era": 4,
+      "register": "gazette",
+      "headline": "VETERANS OF {province} AWARDED PEACE MEDALS BY {nation}",
+      "story": "An honour roll issued {date} by {leader} commended {nation} regiments that served patiently near {province}. Mint presses struck {number} bronze commemoratives.",
+      "slots": [
+        "date",
+        "leader",
+        "nation",
+        "number",
+        "province"
+      ],
+      "reviewed": true,
+      "review": "Owner approved 30 Nov 2026; headline and placeholders checked by Claude"
+    },
+    {
+      "id": "t067",
+      "kind": "peace",
+      "era": 1,
+      "register": "chronicle",
+      "headline": "QUIET RETURNS TO {province} COUNTRYSIDE",
+      "story": "Parish registers dated {date} confirm {nation} garrisons under {leader} have evacuated temporary billets across {province}. Villagers reclaimed {number} requisitioned barns.",
+      "slots": [
+        "date",
+        "leader",
+        "nation",
+        "number",
+        "province"
+      ],
+      "reviewed": true,
+      "review": "Owner approved 30 Nov 2026; headline and placeholders checked by Claude"
+    },
+    {
+      "id": "t068",
+      "kind": "peace",
+      "era": 2,
+      "register": "popular",
+      "headline": "STOCKS RALLY IN {nation} ON {province} PEACE NEWS",
+      "story": "Bourse brokers shouted bids on {date} as {leader} announced final signature of peace touching {nation} and {province}. Government consols jumped {number} points before closing bell.",
+      "slots": [
+        "date",
+        "leader",
+        "nation",
+        "number",
+        "province"
+      ],
+      "reviewed": true,
+      "review": "Owner approved 30 Nov 2026; headline and placeholders checked by Claude"
+    },
+    {
+      "id": "t069",
+      "kind": "treaty",
+      "era": 1,
+      "register": "broadsheet",
+      "headline": "TREATY SIGNED AT {province}: {nation} SEALS COMPACT",
+      "story": "Plenipotentiaries appointed by {leader} placed wax seals upon a formal treaty at {province} on {date}, binding {nation} to new diplomatic terms. Articles total {number} binding clauses.",
+      "slots": [
+        "date",
+        "leader",
+        "nation",
+        "number",
+        "province"
+      ],
+      "reviewed": true,
+      "review": "Owner approved 30 Nov 2026; headline and placeholders checked by Claude"
+    },
+    {
+      "id": "t070",
+      "kind": "treaty",
+      "era": 2,
+      "register": "gazette",
+      "headline": "{nation} RATIFIES COMMERCIAL TREATY TOUCHING {province}",
+      "story": "In solemn session on {date}, chambers backing {leader} approved a landmark accord securing {nation} customs privileges through {province}. Tariffs on staple goods were fixed at {number} percent.",
+      "slots": [
+        "date",
+        "leader",
+        "nation",
+        "number",
+        "province"
+      ],
+      "reviewed": true,
+      "review": "Owner approved 30 Nov 2026; headline and placeholders checked by Claude"
+    },
+    {
+      "id": "t071",
+      "kind": "treaty",
+      "era": 3,
+      "register": "wire",
+      "headline": "CONGRESS CONCLUDES WITH {nation} SIGNATURE ON {date}",
+      "story": "Telegraph keys clicked throughout {date} as {leader} authorised {nation} envoys to sign the {province} convention. Foreign chancelleries exchanged {number} ratified instruments.",
+      "slots": [
+        "date",
+        "leader",
+        "nation",
+        "number",
+        "province"
+      ],
+      "reviewed": true,
+      "review": "Owner approved 30 Nov 2026; headline and placeholders checked by Claude"
+    },
+    {
+      "id": "t072",
+      "kind": "treaty",
+      "era": 4,
+      "register": "broadsheet",
+      "headline": "NON-AGGRESSION PACT RATIFIED BY {nation} OVER {province}",
+      "story": "Diplomats standing beside {leader} on {date} published a mutual border guarantee safeguarding {nation} and {province}. The pact runs for {number} years without secret codicil.",
+      "slots": [
+        "date",
+        "leader",
+        "nation",
+        "number",
+        "province"
+      ],
+      "reviewed": true,
+      "review": "Owner approved 30 Nov 2026; headline and placeholders checked by Claude"
+    },
+    {
+      "id": "t073",
+      "kind": "treaty",
+      "era": 1,
+      "register": "chronicle",
+      "headline": "AMBASSADORS DINE IN {province} AFTER {nation} ACCORD",
+      "story": "Candlelit salons in {province} toasted {leader} on {date} following signature of a delicate frontier settlement involving {nation}. Boundary surveyors must mark {number} miles of border.",
+      "slots": [
+        "date",
+        "leader",
+        "nation",
+        "number",
+        "province"
+      ],
+      "reviewed": true,
+      "review": "Owner approved 30 Nov 2026; headline and placeholders checked by Claude"
+    },
+    {
+      "id": "t074",
+      "kind": "treaty",
+      "era": 2,
+      "register": "popular",
+      "headline": "CUSTOMS BARRIERS FALL BETWEEN {nation} AND {province}",
+      "story": "Merchants cheered in port taverns on {date} when {leader}'s new commercial treaty lowered duties for {nation} caravans entering {province}. Freight traffic rose {number} percent in its first week.",
+      "slots": [
+        "date",
+        "leader",
+        "nation",
+        "number",
+        "province"
+      ],
+      "reviewed": true,
+      "review": "Owner approved 30 Nov 2026; headline and placeholders checked by Claude"
+    },
+    {
+      "id": "t075",
+      "kind": "treaty",
+      "era": 3,
+      "register": "gazette",
+      "headline": "NAVAL TONNAGE CONVENTION ACCEPTED BY {nation}",
+      "story": "Dispatches dated {date} record {leader}'s assent to limits regulating {nation} capital ships stationed near {province}. Admiralty yards capped new keels at {number} thousand tons.",
+      "slots": [
+        "date",
+        "leader",
+        "nation",
+        "number",
+        "province"
+      ],
+      "reviewed": true,
+      "review": "Owner approved 30 Nov 2026; headline and placeholders checked by Claude"
+    },
+    {
+      "id": "t076",
+      "kind": "treaty",
+      "era": 4,
+      "register": "wire",
+      "headline": "ARBITRATION TREATY FILED AT {province} BY {nation}",
+      "story": "Under papers deposited on {date}, {leader} pledged {nation} to refer future disputes touching {province} to impartial judges. Jurists reviewed {number} boundary annexes.",
+      "slots": [
+        "date",
+        "leader",
+        "nation",
+        "number",
+        "province"
+      ],
+      "reviewed": true,
+      "review": "Owner approved 30 Nov 2026; headline and placeholders checked by Claude"
+    },
+    {
+      "id": "t077",
+      "kind": "treaty",
+      "era": 1,
+      "register": "broadsheet",
+      "headline": "EXTRADITION AND TRANSIT ARTICLES BOUND FOR {nation}",
+      "story": "Legal clerks in {province} released texts signed {date} by {leader}, easing river passage and mail transit for {nation}. River commissioners registered {number} licensed packet boats.",
+      "slots": [
+        "date",
+        "leader",
+        "nation",
+        "number",
+        "province"
+      ],
+      "reviewed": true,
+      "review": "Owner approved 30 Nov 2026; headline and placeholders checked by Claude"
+    },
+    {
+      "id": "t078",
+      "kind": "treaty",
+      "era": 2,
+      "register": "chronicle",
+      "headline": "ALLIANCE RENEWED BETWEEN {nation} AND {province} ENVOYS",
+      "story": "Formal dispatches on {date} reveal {leader} extended defensive consultations on behalf of {nation} concerning {province}. Staff officers scheduled {number} annual liaison talks.",
+      "slots": [
+        "date",
+        "leader",
+        "nation",
+        "number",
+        "province"
+      ],
+      "reviewed": true,
+      "review": "Owner approved 30 Nov 2026; headline and placeholders checked by Claude"
+    },
+    {
+      "id": "t079",
+      "kind": "treaty",
+      "era": 3,
+      "register": "popular",
+      "headline": "PAPER FLAGS CELEBRATE {nation} DIPLOMACY AT {province}",
+      "story": "Illustrated weeklies on {date} praised {leader}'s tact in winning favourable terms for {nation} in the {province} settlement. Readers snapped up {number} thousand commemorative prints.",
+      "slots": [
+        "date",
+        "leader",
+        "nation",
+        "number",
+        "province"
+      ],
+      "reviewed": true,
+      "review": "Owner approved 30 Nov 2026; headline and placeholders checked by Claude"
+    },
+    {
+      "id": "t080",
+      "kind": "treaty",
+      "era": 4,
+      "register": "gazette",
+      "headline": "POSTAL AND TELEGRAPH TREATY SIGNED FOR {province}",
+      "story": "Communications delegates meeting on {date} under {leader} brought {nation} and {province} under unified wire rates. Messages now cost {number} pence per ten words.",
+      "slots": [
+        "date",
+        "leader",
+        "nation",
+        "number",
+        "province"
+      ],
+      "reviewed": true,
+      "review": "Owner approved 30 Nov 2026; headline and placeholders checked by Claude"
+    },
+    {
+      "id": "t081",
+      "kind": "treaty",
+      "era": 1,
+      "register": "wire",
+      "headline": "BOUNDARY COMMISSION MAPS NEW LINE IN {province}",
+      "story": "Surveyors carrying chains left {province} on {date} under treaty articles countersigned by {leader} of {nation}. Granite obelisks will be sunk every {number} leagues.",
+      "slots": [
+        "date",
+        "leader",
+        "nation",
+        "number",
+        "province"
+      ],
+      "reviewed": true,
+      "review": "Owner approved 30 Nov 2026; headline and placeholders checked by Claude"
+    },
+    {
+      "id": "t082",
+      "kind": "treaty",
+      "era": 2,
+      "register": "broadsheet",
+      "headline": "GUARANTEE OF NEUTRALITY SIGNED FOR {province} STRAITS",
+      "story": "On {date}, {leader} committed {nation} alongside great-power signers to preserve open navigation past {province}. Treaty clauses forbid fortifications within {number} miles of shore.",
+      "slots": [
+        "date",
+        "leader",
+        "nation",
+        "number",
+        "province"
+      ],
+      "reviewed": true,
+      "review": "Owner approved 30 Nov 2026; headline and placeholders checked by Claude"
+    },
+    {
+      "id": "t083",
+      "kind": "treaty",
+      "era": 3,
+      "register": "chronicle",
+      "headline": "QUARANTINE AND SANITARY PACT ADOPTED AT {province}",
+      "story": "Medical delegates endorsed by {leader} of {nation} agreed on {date} to harmonise port inspections from {province} outward. Quarantine waits drop to {number} days for clean bills.",
+      "slots": [
+        "date",
+        "leader",
+        "nation",
+        "number",
+        "province"
+      ],
+      "reviewed": true,
+      "review": "Owner approved 30 Nov 2026; headline and placeholders checked by Claude"
+    },
+    {
+      "id": "t084",
+      "kind": "treaty",
+      "era": 4,
+      "register": "popular",
+      "headline": "WORKERS AND ENVOYS WELCOME TRADE COMPACT AT {province}",
+      "story": "Guild halls across {nation} debated the {date} tariff treaty negotiated by {leader} regarding {province} raw materials. Economists forecast {number} new export orders monthly.",
+      "slots": [
+        "date",
+        "leader",
+        "nation",
+        "number",
+        "province"
+      ],
+      "reviewed": true,
+      "review": "Owner approved 30 Nov 2026; headline and placeholders checked by Claude"
+    },
+    {
+      "id": "t085",
+      "kind": "treaty",
+      "era": 1,
+      "register": "gazette",
+      "headline": "SEPARATE PEACE TREATY ARCHIVED BY {nation} ON {date}",
+      "story": "Chancery clerks logged the inked parchment signed {date} by {leader}, closing {nation} claims upon {province}. War indemnities were settled at {number} thousand pounds.",
+      "slots": [
+        "date",
+        "leader",
+        "nation",
+        "number",
+        "province"
+      ],
+      "reviewed": true,
+      "review": "Owner approved 30 Nov 2026; headline and placeholders checked by Claude"
+    },
+    {
+      "id": "t086",
+      "kind": "treaty",
+      "era": 2,
+      "register": "wire",
+      "headline": "CONSULAR COURTS REFORMED IN {province} ACCORD",
+      "story": "Cables dated {date} note that {leader} accepted revised consular jurisdiction between {nation} and {province}. Mixed tribunals will hear {number} commercial appeals quarterly.",
+      "slots": [
+        "date",
+        "leader",
+        "nation",
+        "number",
+        "province"
+      ],
+      "reviewed": true,
+      "review": "Owner approved 30 Nov 2026; headline and placeholders checked by Claude"
+    },
+    {
+      "id": "t087",
+      "kind": "treaty",
+      "era": 3,
+      "register": "broadsheet",
+      "headline": "SILVER AND COINAGE UNION SIGNED BY {nation}",
+      "story": "Finance ministers advising {leader} joined a common mint standard on {date} facilitating settlements with {province} and {nation}. Coins hold {number} percent pure metal weight.",
+      "slots": [
+        "date",
+        "leader",
+        "nation",
+        "number",
+        "province"
+      ],
+      "reviewed": true,
+      "review": "Owner approved 30 Nov 2026; headline and placeholders checked by Claude"
+    },
+    {
+      "id": "t088",
+      "kind": "treaty",
+      "era": 4,
+      "register": "chronicle",
+      "headline": "MULTILATERAL PROTOCOL DEPOSITED IN {province}",
+      "story": "Archive keepers stamped three copies on {date} carrying {leader}'s signature for {nation} on the {province} security charter. Delegates represented {number} sovereign parliaments.",
+      "slots": [
+        "date",
+        "leader",
+        "nation",
+        "number",
+        "province"
+      ],
+      "reviewed": true,
+      "review": "Owner approved 30 Nov 2026; headline and placeholders checked by Claude"
+    },
+    {
+      "id": "t089",
+      "kind": "treaty",
+      "era": 1,
+      "register": "popular",
+      "headline": "TOASTS TO CONCORD ALONG {nation} QUAYS",
+      "story": "Shipowners hung bunting on {date} after {leader} confirmed free anchorage for {nation} brigs at {province}. Harbour masters counted {number} vessels clearing customs before sunset.",
+      "slots": [
+        "date",
+        "leader",
+        "nation",
+        "number",
+        "province"
+      ],
+      "reviewed": true,
+      "review": "Owner approved 30 Nov 2026; headline and placeholders checked by Claude"
+    },
+    {
+      "id": "t090",
+      "kind": "treaty",
+      "era": 2,
+      "register": "gazette",
+      "headline": "INDEMNITY BONDS ISSUED UNDER {province} TREATY",
+      "story": "Bankers for {nation} placed sovereign notes on {date} as directed by {leader} to honour the {province} treaty schedule. Installments span {number} equal semi-annual coupons.",
+      "slots": [
+        "date",
+        "leader",
+        "nation",
+        "number",
+        "province"
+      ],
+      "reviewed": true,
+      "review": "Owner approved 30 Nov 2026; headline and placeholders checked by Claude"
+    },
+    {
+      "id": "t091",
+      "kind": "treaty",
+      "era": 3,
+      "register": "wire",
+      "headline": "RAILWAY GAUGE PACT LINKS {nation} WITH {province}",
+      "story": "Engineering attachés signed technical protocols on {date} under {leader}'s eye, aligning freight couplings between {nation} and {province}. Rolling stock across {number} junctions becomes interchangeable.",
+      "slots": [
+        "date",
+        "leader",
+        "nation",
+        "number",
+        "province"
+      ],
+      "reviewed": true,
+      "review": "Owner approved 30 Nov 2026; headline and placeholders checked by Claude"
+    },
+    {
+      "id": "t092",
+      "kind": "treaty",
+      "era": 4,
+      "register": "broadsheet",
+      "headline": "MINORITY SCHOOLS PROTECTED BY {province} COVENANT",
+      "story": "Lawmakers in {nation} ratified humanitarian clauses on {date} championed by {leader} covering civic rights in {province}. Inspectors will visit {number} district boards each term.",
+      "slots": [
+        "date",
+        "leader",
+        "nation",
+        "number",
+        "province"
+      ],
+      "reviewed": true,
+      "review": "Owner approved 30 Nov 2026; headline and placeholders checked by Claude"
+    },
+    {
+      "id": "t093",
+      "kind": "treaty",
+      "era": 1,
+      "register": "chronicle",
+      "headline": "CHANCERY SEAL AFFIXED TO {nation} CONCORDAT",
+      "story": "Courier pouches delivered ratified parchment on {date} uniting {leader} and {nation} in peaceful jurisdiction with {province}. Parishes noted {number} articles read from civic steps.",
+      "slots": [
+        "date",
+        "leader",
+        "nation",
+        "number",
+        "province"
+      ],
+      "reviewed": true,
+      "review": "Owner approved 30 Nov 2026; headline and placeholders checked by Claude"
+    },
+    {
+      "id": "t094",
+      "kind": "treaty",
+      "era": 2,
+      "register": "popular",
+      "headline": "COALITION TREATY EASES TENSION OVER {province}",
+      "story": "Morning editors cheered {leader} on {date} as {nation} avoided armed confrontation over {province} through balanced concessions. Consols steadied within {number} hours of announcement.",
+      "slots": [
+        "date",
+        "leader",
+        "nation",
+        "number",
+        "province"
+      ],
+      "reviewed": true,
+      "review": "Owner approved 30 Nov 2026; headline and placeholders checked by Claude"
+    },
+    {
+      "id": "t095",
+      "kind": "treaty",
+      "era": 3,
+      "register": "gazette",
+      "headline": "MARITIME PRIZE RULES REVISED AT {province} SUMMIT",
+      "story": "Admiralty lawyers representing {leader} of {nation} initialled neutral-shipping rules at {province} on {date}. Sea captains received {number} pages of updated instructions.",
+      "slots": [
+        "date",
+        "leader",
+        "nation",
+        "number",
+        "province"
+      ],
+      "reviewed": true,
+      "review": "Owner approved 30 Nov 2026; headline and placeholders checked by Claude"
+    },
+    {
+      "id": "t096",
+      "kind": "treaty",
+      "era": 4,
+      "register": "wire",
+      "headline": "AIR AND RADIO ACCORD SIGNED FOR {nation} ROUTES",
+      "story": "Wireless directors under {leader} concluded cross-border frequency rules on {date} linking {nation} beacons to {province}. Coastal towers allocate {number} clear wavebands.",
+      "slots": [
+        "date",
+        "leader",
+        "nation",
+        "number",
+        "province"
+      ],
+      "reviewed": true,
+      "review": "Owner approved 30 Nov 2026; headline and placeholders checked by Claude"
+    },
+    {
+      "id": "t097",
+      "kind": "treaty",
+      "era": 1,
+      "register": "broadsheet",
+      "headline": "GRAIN TRANSIT PRIVILEGE WON BY {nation} ON {date}",
+      "story": "Merchants hailed {leader} on {date} for securing duty-free river barges serving {nation} through {province}. Granaries contracted {number} additional barges for autumn.",
+      "slots": [
+        "date",
+        "leader",
+        "nation",
+        "number",
+        "province"
+      ],
+      "reviewed": true,
+      "review": "Owner approved 30 Nov 2026; headline and placeholders checked by Claude"
+    },
+    {
+      "id": "t098",
+      "kind": "treaty",
+      "era": 2,
+      "register": "chronicle",
+      "headline": "SECRETARY OF {nation} PRESENTS {province} TREATY TO HOUSE",
+      "story": "Rising before packed galleries on {date}, {leader} defended every clause of {nation}'s compact concerning {province}. Debate lasted {number} hours before the division bell.",
+      "slots": [
+        "date",
+        "leader",
+        "nation",
+        "number",
+        "province"
+      ],
+      "reviewed": true,
+      "review": "Owner approved 30 Nov 2026; headline and placeholders checked by Claude"
+    },
+    {
+      "id": "t099",
+      "kind": "treaty",
+      "era": 3,
+      "register": "popular",
+      "headline": "FRONTIER FAIR CELEBRATES {nation} TREATY IN {province}",
+      "story": "Traders set up booths along old border stones on {date} celebrating {leader}'s trade treaty linking {nation} and {province}. Bailiffs estimated {number} visitors attended.",
+      "slots": [
+        "date",
+        "leader",
+        "nation",
+        "number",
+        "province"
+      ],
+      "reviewed": true,
+      "review": "Owner approved 30 Nov 2026; headline and placeholders checked by Claude"
+    },
+    {
+      "id": "t100",
+      "kind": "treaty",
+      "era": 4,
+      "register": "gazette",
+      "headline": "FISHERIES AND STRAITS PACT RATIFIED BY {nation}",
+      "story": "Coastguard notices dated {date} detail new trawling boundaries negotiated by {leader} for {nation} fleets off {province}. Patrol cutters enforce a {number}-mile coastal limit.",
+      "slots": [
+        "date",
+        "leader",
+        "nation",
+        "number",
+        "province"
+      ],
+      "reviewed": true,
+      "review": "Owner approved 30 Nov 2026; headline and placeholders checked by Claude"
+    },
+    {
+      "id": "t101",
+      "kind": "treaty",
+      "era": 1,
+      "register": "wire",
+      "headline": "HERALD READS {province} COMPACT BEFORE {nation} COURT",
+      "story": "Formal proclamation occurred {date} as heralds under {leader} announced final peace and border clauses for {nation} near {province}. Envoys rode {number} miles bearing copies.",
+      "slots": [
+        "date",
+        "leader",
+        "nation",
+        "number",
+        "province"
+      ],
+      "reviewed": true,
+      "review": "Owner approved 30 Nov 2026; headline and placeholders checked by Claude"
+    },
+    {
+      "id": "t102",
+      "kind": "treaty",
+      "era": 2,
+      "register": "broadsheet",
+      "headline": "PATENT AND COPYRIGHT PACT SIGNED WITH {province}",
+      "story": "Publishers and machinists in {nation} praised {leader} on {date} for protecting technical drawings traded with {province}. Registries logged {number} inaugural filings.",
+      "slots": [
+        "date",
+        "leader",
+        "nation",
+        "number",
+        "province"
+      ],
+      "reviewed": true,
+      "review": "Owner approved 30 Nov 2026; headline and placeholders checked by Claude"
+    },
+    {
+      "id": "t103",
+      "kind": "invention",
+      "era": 1,
+      "register": "broadsheet",
+      "headline": "STEAM TRIUMPH: {nation} ENGINEERS DEMONSTRATE ENGINE IN {province}",
+      "story": "Spectators crowded trial yards in {province} on {date} as artisans supported by {leader} of {nation} proved a high-pressure steam invention. Pistons ran {number} revolutions per minute without fault.",
+      "slots": [
+        "date",
+        "leader",
+        "nation",
+        "number",
+        "province"
+      ],
+      "reviewed": true,
+      "review": "Owner approved 30 Nov 2026; headline and placeholders checked by Claude"
+    },
+    {
+      "id": "t104",
+      "kind": "invention",
+      "era": 1,
+      "register": "chronicle",
+      "headline": "PATENT SEAL GRANTED BY {nation} FOR NEW LOOM IN {province}",
+      "story": "Records published {date} under {leader} note an ingenious self-acting shuttle built in {province} workshops of {nation}. Mill masters report output climbing {number} percent per frame.",
+      "slots": [
+        "date",
+        "leader",
+        "nation",
+        "number",
+        "province"
+      ],
+      "reviewed": true,
+      "review": "Owner approved 30 Nov 2026; headline and placeholders checked by Claude"
+    },
+    {
+      "id": "t105",
+      "kind": "invention",
+      "era": 2,
+      "register": "wire",
+      "headline": "TELEGRAPH NEEDLE SPEAKS ACROSS {province} ON {date}",
+      "story": "Witnesses watching the desk on {date} saw signals race between {nation} and {province} under patronage of {leader}. Copper wires spanned {number} miles over cedar poles.",
+      "slots": [
+        "date",
+        "leader",
+        "nation",
+        "number",
+        "province"
+      ],
+      "reviewed": true,
+      "review": "Owner approved 30 Nov 2026; headline and placeholders checked by Claude"
+    },
+    {
+      "id": "t106",
+      "kind": "invention",
+      "era": 2,
+      "register": "gazette",
+      "headline": "BESSEMER STEEL POURED IN {nation} FOUNDRIES AT {province}",
+      "story": "Metallurgists reporting to {leader} on {date} demonstrated rapid air-blast steel refinement inside {nation} works at {province}. One converter refined {number} tons inside twenty minutes.",
+      "slots": [
+        "date",
+        "leader",
+        "nation",
+        "number",
+        "province"
+      ],
+      "reviewed": true,
+      "review": "Owner approved 30 Nov 2026; headline and placeholders checked by Claude"
+    },
+    {
+      "id": "t107",
+      "kind": "invention",
+      "era": 3,
+      "register": "broadsheet",
+      "headline": "ELECTRIC DYNAMO ILLUMINATES {province} SQUARE ON {date}",
+      "story": "Gas lamps paled beside carbon arcs switched on {date} in {province} with encouragement from {leader} of {nation}. Dynamos fed {number} glowing street lanterns across the avenue.",
+      "slots": [
+        "date",
+        "leader",
+        "nation",
+        "number",
+        "province"
+      ],
+      "reviewed": true,
+      "review": "Owner approved 30 Nov 2026; headline and placeholders checked by Claude"
+    },
+    {
+      "id": "t108",
+      "kind": "invention",
+      "era": 3,
+      "register": "popular",
+      "headline": "IRON SCREW STEAMER BREAKS TRIAL RECORDS OFF {province}",
+      "story": "Crowds along breakwaters cheered on {date} as {nation} shipwrights backing {leader}'s fleet plans tested twin-screw boilers near {province}. Trials logged {number} knots cleanly.",
+      "slots": [
+        "date",
+        "leader",
+        "nation",
+        "number",
+        "province"
+      ],
+      "reviewed": true,
+      "review": "Owner approved 30 Nov 2026; headline and placeholders checked by Claude"
+    },
+    {
+      "id": "t109",
+      "kind": "invention",
+      "era": 4,
+      "register": "wire",
+      "headline": "WIRELESS SIGNALS LINK {nation} CAPITAL WITH {province}",
+      "story": "Radio operators confirmed clear Morse reception on {date} connecting {leader}'s cabinet in {nation} directly with {province}. Transmissions bridged {number} hundred miles over sea and mountain.",
+      "slots": [
+        "date",
+        "leader",
+        "nation",
+        "number",
+        "province"
+      ],
+      "reviewed": true,
+      "review": "Owner approved 30 Nov 2026; headline and placeholders checked by Claude"
+    },
+    {
+      "id": "t110",
+      "kind": "invention",
+      "era": 4,
+      "register": "chronicle",
+      "headline": "INTERNAL COMBUSTION LORRIES PARADE IN {province}",
+      "story": "Engineers in {nation} unveiled heavy petrol haulers on {date} before inspectors representing {leader} in {province}. Prototype chassis hauled {number} tons up steep cobbles.",
+      "slots": [
+        "date",
+        "leader",
+        "nation",
+        "number",
+        "province"
+      ],
+      "reviewed": true,
+      "review": "Owner approved 30 Nov 2026; headline and placeholders checked by Claude"
+    },
+    {
+      "id": "t111",
+      "kind": "invention",
+      "era": 1,
+      "register": "gazette",
+      "headline": "PRECISION LATHE PERFECTED IN {province} ARMOURIES",
+      "story": "Ordnance inspectors of {nation} reported to {leader} on {date} that interchangeable breech parts are now milled in {province}. Tolerances held within {number} thousandths of an inch.",
+      "slots": [
+        "date",
+        "leader",
+        "nation",
+        "number",
+        "province"
+      ],
+      "reviewed": true,
+      "review": "Owner approved 30 Nov 2026; headline and placeholders checked by Claude"
+    },
+    {
+      "id": "t112",
+      "kind": "invention",
+      "era": 2,
+      "register": "popular",
+      "headline": "PHOTOGRAPHIC PLATES CAPTURE {province} ARCHITECTURE",
+      "story": "Crowds pressed against studio windows on {date} after {nation} chemists backed by {leader} displayed sharp wet-collodion views of {province}. Exhibitions sold {number} stereoscope cards.",
+      "slots": [
+        "date",
+        "leader",
+        "nation",
+        "number",
+        "province"
+      ],
+      "reviewed": true,
+      "review": "Owner approved 30 Nov 2026; headline and placeholders checked by Claude"
+    },
+    {
+      "id": "t113",
+      "kind": "invention",
+      "era": 3,
+      "register": "wire",
+      "headline": "TELEPHONE EXCHANGE OPENS IN {province} FOR {nation}",
+      "story": "Subscribers heard live voices across copper lines on {date} as {leader} inaugurated exchange switchboards in {province} for {nation}. Switch-girls connected {number} initial lines.",
+      "slots": [
+        "date",
+        "leader",
+        "nation",
+        "number",
+        "province"
+      ],
+      "reviewed": true,
+      "review": "Owner approved 30 Nov 2026; headline and placeholders checked by Claude"
+    },
+    {
+      "id": "t114",
+      "kind": "invention",
+      "era": 4,
+      "register": "broadsheet",
+      "headline": "AVIATION TRIAL FLIES OVER {province} FIELDS ON {date}",
+      "story": "Spectators stared skyward on {date} as a braced biplane constructed by {nation} craftsmen flew past {leader}'s delegation in {province}. Craft remained aloft {number} minutes.",
+      "slots": [
+        "date",
+        "leader",
+        "nation",
+        "number",
+        "province"
+      ],
+      "reviewed": true,
+      "review": "Owner approved 30 Nov 2026; headline and placeholders checked by Claude"
+    },
+    {
+      "id": "t115",
+      "kind": "invention",
+      "era": 1,
+      "register": "chronicle",
+      "headline": "ROTARY PRINTING PRESS DOUBLES {nation} EDITIONS",
+      "story": "Mechanical cylinders installed on {date} by {province} machinists drew praise from {leader} and {nation} publishers. Presses now turn out {number} broadsheets every hour.",
+      "slots": [
+        "date",
+        "leader",
+        "nation",
+        "number",
+        "province"
+      ],
+      "reviewed": true,
+      "review": "Owner approved 30 Nov 2026; headline and placeholders checked by Claude"
+    },
+    {
+      "id": "t116",
+      "kind": "invention",
+      "era": 2,
+      "register": "gazette",
+      "headline": "ANTISEPTIC SURGERY REDUCES WARD LOSSES IN {province}",
+      "story": "Medical boards advising {leader} announced on {date} striking hospital gains across {nation} clinics starting in {province}. Post-operative survival improved by {number} percent.",
+      "slots": [
+        "date",
+        "leader",
+        "nation",
+        "number",
+        "province"
+      ],
+      "reviewed": true,
+      "review": "Owner approved 30 Nov 2026; headline and placeholders checked by Claude"
+    },
+    {
+      "id": "t117",
+      "kind": "invention",
+      "era": 3,
+      "register": "popular",
+      "headline": "SYNTHETIC FERTILISER TRIALS BOOST {province} HARVESTS",
+      "story": "Agronomists sponsored by {nation} reported to {leader} on {date} that fixed-nitrogen dressings transformed sandy fields in {province}. Wheat yields rose {number} bushels per acre.",
+      "slots": [
+        "date",
+        "leader",
+        "nation",
+        "number",
+        "province"
+      ],
+      "reviewed": true,
+      "review": "Owner approved 30 Nov 2026; headline and placeholders checked by Claude"
+    },
+    {
+      "id": "t118",
+      "kind": "invention",
+      "era": 4,
+      "register": "wire",
+      "headline": "DIESEL LOCOMOTIVE COMPLETES ENDURANCE RUN TO {province}",
+      "story": "Railway engineers wired on {date} that an oil-burning engine built in {nation} finished non-stop trials into {province} observed for {leader}. Fuel savings reached {number} percent.",
+      "slots": [
+        "date",
+        "leader",
+        "nation",
+        "number",
+        "province"
+      ],
+      "reviewed": true,
+      "review": "Owner approved 30 Nov 2026; headline and placeholders checked by Claude"
+    },
+    {
+      "id": "t119",
+      "kind": "invention",
+      "era": 1,
+      "register": "broadsheet",
+      "headline": "PERCUSSION CAPS TESTED BY {nation} DRILLMASTERS",
+      "story": "Trials held under rain in {province} on {date} convinced {leader} to adopt copper percussion ignition across {nation} infantry. Misfires fell below {number} per thousand rounds.",
+      "slots": [
+        "date",
+        "leader",
+        "nation",
+        "number",
+        "province"
+      ],
+      "reviewed": true,
+      "review": "Owner approved 30 Nov 2026; headline and placeholders checked by Claude"
+    },
+    {
+      "id": "t120",
+      "kind": "invention",
+      "era": 2,
+      "register": "chronicle",
+      "headline": "CANNING PLANT SUPPLIES FRESH RATIONS FROM {province}",
+      "story": "Navy victuallers inspected soldered tin lines on {date} praised by {leader} for provisioning {nation} crews far from {province}. Workers sealed {number} thousand tins weekly.",
+      "slots": [
+        "date",
+        "leader",
+        "nation",
+        "number",
+        "province"
+      ],
+      "reviewed": true,
+      "review": "Owner approved 30 Nov 2026; headline and placeholders checked by Claude"
+    },
+    {
+      "id": "t121",
+      "kind": "invention",
+      "era": 3,
+      "register": "gazette",
+      "headline": "STEAM TURBINE GENERATOR INSTALLED IN {province}",
+      "story": "Technical journals reported on {date} that {nation} inventors funded under {leader} coupled high-speed blades to powerhouses in {province}. Output reached {number} kilowatts.",
+      "slots": [
+        "date",
+        "leader",
+        "nation",
+        "number",
+        "province"
+      ],
+      "reviewed": true,
+      "review": "Owner approved 30 Nov 2026; headline and placeholders checked by Claude"
+    },
+    {
+      "id": "t122",
+      "kind": "invention",
+      "era": 4,
+      "register": "popular",
+      "headline": "TRACTOR DEMONSTRATION PLOUGHING {province} LOAM",
+      "story": "Farmers leaned on split fences on {date} watching {nation} motor ploughs endorsed by {leader} turn heavy stubble in {province}. Single crews cleared {number} acres before dusk.",
+      "slots": [
+        "date",
+        "leader",
+        "nation",
+        "number",
+        "province"
+      ],
+      "reviewed": true,
+      "review": "Owner approved 30 Nov 2026; headline and placeholders checked by Claude"
+    },
+    {
+      "id": "t123",
+      "kind": "invention",
+      "era": 1,
+      "register": "wire",
+      "headline": "SCREW PROPELLER REIGNS OVER PADDLE WHEEL IN {province}",
+      "story": "Tugboat trials conducted {date} off {province} convinced {leader} and {nation} shipyards to build submerged brass screws. Towing pull jumped {number} percent.",
+      "slots": [
+        "date",
+        "leader",
+        "nation",
+        "number",
+        "province"
+      ],
+      "reviewed": true,
+      "review": "Owner approved 30 Nov 2026; headline and placeholders checked by Claude"
+    },
+    {
+      "id": "t124",
+      "kind": "invention",
+      "era": 2,
+      "register": "broadsheet",
+      "headline": "SEWING MACHINES SPEED TAILORING WORKSHOPS OF {nation}",
+      "story": "Tradesmen in {province} demonstrated foot-treadle stitchers on {date} winning commendation from {leader} of {nation}. Coats now finish {number} times faster than by hand.",
+      "slots": [
+        "date",
+        "leader",
+        "nation",
+        "number",
+        "province"
+      ],
+      "reviewed": true,
+      "review": "Owner approved 30 Nov 2026; headline and placeholders checked by Claude"
+    },
+    {
+      "id": "t125",
+      "kind": "invention",
+      "era": 3,
+      "register": "chronicle",
+      "headline": "ELECTRIC TRAMCAR GLIDES ALONG {province} BOULEVARDS",
+      "story": "Overhead copper wires hummed on {date} as {nation} officials joining {leader} rode silent tramways through {province}. Daily ridership passed {number} thousand commuters.",
+      "slots": [
+        "date",
+        "leader",
+        "nation",
+        "number",
+        "province"
+      ],
+      "reviewed": true,
+      "review": "Owner approved 30 Nov 2026; headline and placeholders checked by Claude"
+    },
+    {
+      "id": "t126",
+      "kind": "invention",
+      "era": 4,
+      "register": "gazette",
+      "headline": "NITROGEN FIXATION TOWER COMMISSIONED IN {nation}",
+      "story": "Chemical boards briefed {leader} on {date} regarding high-pressure synthesis plants opening near {province} for {nation}. Works yield {number} tons of ammonia daily.",
+      "slots": [
+        "date",
+        "leader",
+        "nation",
+        "number",
+        "province"
+      ],
+      "reviewed": true,
+      "review": "Owner approved 30 Nov 2026; headline and placeholders checked by Claude"
+    },
+    {
+      "id": "t127",
+      "kind": "invention",
+      "era": 1,
+      "register": "popular",
+      "headline": "GASLIGHT LANTERNS EXTEND WORK HOURS IN {province}",
+      "story": "Municipal lamplighters lit cast-iron standards on {date} under civic charters praised by {leader} of {nation} in {province}. Mains pipe coal-gas along {number} streets.",
+      "slots": [
+        "date",
+        "leader",
+        "nation",
+        "number",
+        "province"
+      ],
+      "reviewed": true,
+      "review": "Owner approved 30 Nov 2026; headline and placeholders checked by Claude"
+    },
+    {
+      "id": "t128",
+      "kind": "invention",
+      "era": 2,
+      "register": "wire",
+      "headline": "SUBMARINE TELEGRAPH CABLE LANDS AT {province} SHORE",
+      "story": "Cable ships payed out armoured gutta-percha lines onto {province} beaches on {date} linking {nation} markets for {leader}. Test pulses cleared {number} words a minute.",
+      "slots": [
+        "date",
+        "leader",
+        "nation",
+        "number",
+        "province"
+      ],
+      "reviewed": true,
+      "review": "Owner approved 30 Nov 2026; headline and placeholders checked by Claude"
+    },
+    {
+      "id": "t129",
+      "kind": "invention",
+      "era": 3,
+      "register": "broadsheet",
+      "headline": "HYDRAULIC ELEVATOR RAISES STEEL FRAMES IN {province}",
+      "story": "Builders erecting multistory warehouses in {nation} credited {province} hoist patents showcased {date} before {leader}. Cranes lifted {number}-ton girders smoothly.",
+      "slots": [
+        "date",
+        "leader",
+        "nation",
+        "number",
+        "province"
+      ],
+      "reviewed": true,
+      "review": "Owner approved 30 Nov 2026; headline and placeholders checked by Claude"
+    },
+    {
+      "id": "t130",
+      "kind": "invention",
+      "era": 4,
+      "register": "chronicle",
+      "headline": "RADIO COMPASS GUIDES STEAMERS THROUGH {province} FOG",
+      "story": "Harbour beacons installed {date} by {nation} technicians acting on {leader}'s maritime decree steered liners safely past {province}. Signals reach {number} nautical miles.",
+      "slots": [
+        "date",
+        "leader",
+        "nation",
+        "number",
+        "province"
+      ],
+      "reviewed": true,
+      "review": "Owner approved 30 Nov 2026; headline and placeholders checked by Claude"
+    },
+    {
+      "id": "t131",
+      "kind": "invention",
+      "era": 1,
+      "register": "gazette",
+      "headline": "MACADAM ROAD SURFACE ROLLERS TESTED IN {province}",
+      "story": "Surveyors serving {leader} of {nation} approved crushed-stone paving methods demonstrated in {province} on {date}. Coach travel time fell {number} hours between towns.",
+      "slots": [
+        "date",
+        "leader",
+        "nation",
+        "number",
+        "province"
+      ],
+      "reviewed": true,
+      "review": "Owner approved 30 Nov 2026; headline and placeholders checked by Claude"
+    },
+    {
+      "id": "t132",
+      "kind": "invention",
+      "era": 2,
+      "register": "popular",
+      "headline": "BREECH-LOADING RIFLES PASS TRIALS AT {province} RANGE",
+      "story": "Marksmen firing prone on {date} amazed {leader} and {nation} inspectors visiting {province} ranges. Trained riflemen fired {number} aimed rounds each minute.",
+      "slots": [
+        "date",
+        "leader",
+        "nation",
+        "number",
+        "province"
+      ],
+      "reviewed": true,
+      "review": "Owner approved 30 Nov 2026; headline and placeholders checked by Claude"
+    },
+    {
+      "id": "t133",
+      "kind": "invention",
+      "era": 3,
+      "register": "wire",
+      "headline": "PHONOGRAPH RECORDS STATE SPEECH IN {nation} HALL",
+      "story": "Auditors gathered on {date} as {leader}'s address on {province} industry was etched onto wax cylinders inside {nation}. Engineers preserved {number} duplicate discs.",
+      "slots": [
+        "date",
+        "leader",
+        "nation",
+        "number",
+        "province"
+      ],
+      "reviewed": true,
+      "review": "Owner approved 30 Nov 2026; headline and placeholders checked by Claude"
+    },
+    {
+      "id": "t134",
+      "kind": "invention",
+      "era": 4,
+      "register": "broadsheet",
+      "headline": "SYNTHETIC RUBBER COMPOUNDS TESTED IN {nation} LABS",
+      "story": "Industrial chemists reported to {leader} on {date} successful elastic polymer batches cured at {nation} institutes in {province}. Seals withstood {number} hours of hot oil.",
+      "slots": [
+        "date",
+        "leader",
+        "nation",
+        "number",
+        "province"
+      ],
+      "reviewed": true,
+      "review": "Owner approved 30 Nov 2026; headline and placeholders checked by Claude"
+    },
+    {
+      "id": "t135",
+      "kind": "invention",
+      "era": 2,
+      "register": "chronicle",
+      "headline": "REFRIGERATED HOLDS BRING {province} BEEF TO {nation}",
+      "story": "Ammonia compressors hummed aboard ocean hulls docking {date} as {leader} inspected chilled cargoes entering {nation} from {province}. Shipments carried {number} tons unspoiled.",
+      "slots": [
+        "date",
+        "leader",
+        "nation",
+        "number",
+        "province"
+      ],
+      "reviewed": true,
+      "review": "Owner approved 30 Nov 2026; headline and placeholders checked by Claude"
+    },
+    {
+      "id": "t136",
+      "kind": "election",
+      "era": 1,
+      "register": "broadsheet",
+      "headline": "POLLS CLOSE IN {nation}; FACTIONS AWAIT {province} RETURNS",
+      "story": "Hustings across {nation} grew hoarse on {date} as {leader} awaited courier bags from county seats including {province}. Early tallies show {number} percent turnout among qualified electors.",
+      "slots": [
+        "date",
+        "leader",
+        "nation",
+        "number",
+        "province"
+      ],
+      "reviewed": true,
+      "review": "Owner approved 30 Nov 2026; headline and placeholders checked by Claude"
+    },
+    {
+      "id": "t137",
+      "kind": "election",
+      "era": 2,
+      "register": "gazette",
+      "headline": "{leader} WINS CONFIDENCE VOTE AS {nation} RETURNS CLEAR",
+      "story": "Official gazettes dated {date} announce a decisive parliamentary majority for {leader} throughout {nation}, anchored by heavy gains in {province}. Government benches hold {number} seats.",
+      "slots": [
+        "date",
+        "leader",
+        "nation",
+        "number",
+        "province"
+      ],
+      "reviewed": true,
+      "review": "Owner approved 30 Nov 2026; headline and placeholders checked by Claude"
+    },
+    {
+      "id": "t138",
+      "kind": "election",
+      "era": 3,
+      "register": "wire",
+      "headline": "CABINET RESHUFFLE FOLLOWS {nation} BALLOT IN {province}",
+      "story": "Overnight wires dated {date} confirm shifting coalitions in {nation} after brisk contests across {province}, leaving {leader} to assemble a working majority of {number} deputies.",
+      "slots": [
+        "date",
+        "leader",
+        "nation",
+        "number",
+        "province"
+      ],
+      "reviewed": true,
+      "review": "Owner approved 30 Nov 2026; headline and placeholders checked by Claude"
+    },
+    {
+      "id": "t139",
+      "kind": "election",
+      "era": 4,
+      "register": "popular",
+      "headline": "RECORD POLLS TURN OUT ACROSS {province} ON {date}",
+      "story": "Long queues waited calmly outside schoolhouses on {date} as {nation} citizens weighed {leader}'s record in {province}. Ballot boxes registered {number} thousand valid papers.",
+      "slots": [
+        "date",
+        "leader",
+        "nation",
+        "number",
+        "province"
+      ],
+      "reviewed": true,
+      "review": "Owner approved 30 Nov 2026; headline and placeholders checked by Claude"
+    },
+    {
+      "id": "t140",
+      "kind": "election",
+      "era": 1,
+      "register": "chronicle",
+      "headline": "SHOUTS AT HUSTINGS AS {nation} CHOOSES NEW CHAMBER",
+      "story": "Mounted constables kept order around market crosses in {province} on {date} while electors judged candidates loyal to {leader} of {nation}. Majority margin stood at {number} votes.",
+      "slots": [
+        "date",
+        "leader",
+        "nation",
+        "number",
+        "province"
+      ],
+      "reviewed": true,
+      "review": "Owner approved 30 Nov 2026; headline and placeholders checked by Claude"
+    },
+    {
+      "id": "t141",
+      "kind": "election",
+      "era": 2,
+      "register": "broadsheet",
+      "headline": "UPPER HOUSE REFORM DEBATED AFTER {province} BY-ELECTION",
+      "story": "Sharp losses in {province} on {date} prompted urgent caucus talks around {leader} inside {nation}. Opposition whips claimed {number} former ministerial constituencies.",
+      "slots": [
+        "date",
+        "leader",
+        "nation",
+        "number",
+        "province"
+      ],
+      "reviewed": true,
+      "review": "Owner approved 30 Nov 2026; headline and placeholders checked by Claude"
+    },
+    {
+      "id": "t142",
+      "kind": "election",
+      "era": 3,
+      "register": "wire",
+      "headline": "SECRET BALLOT DEBUTS QUIETLY ACROSS {province} WARDS",
+      "story": "Returning officers commended orderly polling booths on {date} as {nation} applied paper screens promoted by {leader} in {province}. Invalid papers dropped below {number} dozen.",
+      "slots": [
+        "date",
+        "leader",
+        "nation",
+        "number",
+        "province"
+      ],
+      "reviewed": true,
+      "review": "Owner approved 30 Nov 2026; headline and placeholders checked by Claude"
+    },
+    {
+      "id": "t143",
+      "kind": "election",
+      "era": 4,
+      "register": "gazette",
+      "headline": "COALITION TALKS OPEN AFTER HUNG {nation} PARLIAMENT",
+      "story": "No single faction achieved control on {date}, forcing {leader} to consult provincial deputies from {province} in {nation}. Negotiators seek {number} votes before the throne speech.",
+      "slots": [
+        "date",
+        "leader",
+        "nation",
+        "number",
+        "province"
+      ],
+      "reviewed": true,
+      "review": "Owner approved 30 Nov 2026; headline and placeholders checked by Claude"
+    },
+    {
+      "id": "t144",
+      "kind": "election",
+      "era": 1,
+      "register": "popular",
+      "headline": "TORCHLIGHT PARADE GREETS {province} VICTORY FOR {leader}",
+      "story": "Supporters marched past newspaper balconies on {date} celebrating {nation} election gains led by {leader} in {province}. Crowds cheered {number} newly elected deputies.",
+      "slots": [
+        "date",
+        "leader",
+        "nation",
+        "number",
+        "province"
+      ],
+      "reviewed": true,
+      "review": "Owner approved 30 Nov 2026; headline and placeholders checked by Claude"
+    },
+    {
+      "id": "t145",
+      "kind": "election",
+      "era": 2,
+      "register": "chronicle",
+      "headline": "FRANCHISE EXTENSION SWEEPS WORKMEN TO POLLS IN {nation}",
+      "story": "Clerks worked past midnight on {date} registering newly enfranchised artisans across {province} for {nation} under statutes signed by {leader}. Electoral rolls expanded by {number} thousand names.",
+      "slots": [
+        "date",
+        "leader",
+        "nation",
+        "number",
+        "province"
+      ],
+      "reviewed": true,
+      "review": "Owner approved 30 Nov 2026; headline and placeholders checked by Claude"
+    },
+    {
+      "id": "t146",
+      "kind": "election",
+      "era": 3,
+      "register": "broadsheet",
+      "headline": "RURAL RIDINGS SWING BEHIND {leader} IN {nation} VOTE",
+      "story": "Agrarian leagues carried market boroughs in {province} on {date}, tightening {leader}'s grip upon {nation} tariff policy. Farm-bloc deputies now count {number} seats.",
+      "slots": [
+        "date",
+        "leader",
+        "nation",
+        "number",
+        "province"
+      ],
+      "reviewed": true,
+      "review": "Owner approved 30 Nov 2026; headline and placeholders checked by Claude"
+    },
+    {
+      "id": "t147",
+      "kind": "election",
+      "era": 4,
+      "register": "wire",
+      "headline": "MINISTERIAL RESIGNATIONS HANDED TO {leader} AFTER POLL",
+      "story": "Constitutional etiquette held sway on {date} after unfavourable returns from {province} shook {nation} cabinets under {leader}. Outgoing ministers served {number} months in office.",
+      "slots": [
+        "date",
+        "leader",
+        "nation",
+        "number",
+        "province"
+      ],
+      "reviewed": true,
+      "review": "Owner approved 30 Nov 2026; headline and placeholders checked by Claude"
+    },
+    {
+      "id": "t148",
+      "kind": "election",
+      "era": 1,
+      "register": "gazette",
+      "headline": "BOROUGH POLL BOOKS CERTIFIED IN {province} ON {date}",
+      "story": "Sheriffs posted sealed parchment tallies on {date} confirming {nation} deputies supporting {leader} from {province} towns. Recounts shifted {number} contested seats.",
+      "slots": [
+        "date",
+        "leader",
+        "nation",
+        "number",
+        "province"
+      ],
+      "reviewed": true,
+      "review": "Owner approved 30 Nov 2026; headline and placeholders checked by Claude"
+    },
+    {
+      "id": "t149",
+      "kind": "election",
+      "era": 2,
+      "register": "popular",
+      "headline": "SPEECHES ECHO IN {province} MARKET SQUARE OVER TARIFFS",
+      "story": "Rival platform speakers debated grain and foundry duties in {province} on {date} as {leader} rallied {nation} voters. Listeners numbered {number} hundred under canvas awnings.",
+      "slots": [
+        "date",
+        "leader",
+        "nation",
+        "number",
+        "province"
+      ],
+      "reviewed": true,
+      "review": "Owner approved 30 Nov 2026; headline and placeholders checked by Claude"
+    },
+    {
+      "id": "t150",
+      "kind": "election",
+      "era": 3,
+      "register": "chronicle",
+      "headline": "LABOUR CANDIDATES ENTER {nation} ASSEMBLY FROM {province}",
+      "story": "Industrial mills around {province} returned trade delegates on {date}, reshaping debates confronting {leader} in {nation}. Union benches gained {number} fresh voices.",
+      "slots": [
+        "date",
+        "leader",
+        "nation",
+        "number",
+        "province"
+      ],
+      "reviewed": true,
+      "review": "Owner approved 30 Nov 2026; headline and placeholders checked by Claude"
+    },
+    {
+      "id": "t151",
+      "kind": "election",
+      "era": 4,
+      "register": "broadsheet",
+      "headline": "SUFFRAGE EXPANSION TESTED IN GENERAL POLL OF {nation}",
+      "story": "Women and young householders cast ballots across {province} on {date} in the largest contest in {nation} history under {leader}. Returning boards verified {number} districts cleanly.",
+      "slots": [
+        "date",
+        "leader",
+        "nation",
+        "number",
+        "province"
+      ],
+      "reviewed": true,
+      "review": "Owner approved 30 Nov 2026; headline and placeholders checked by Claude"
+    },
+    {
+      "id": "t152",
+      "kind": "election",
+      "era": 1,
+      "register": "wire",
+      "headline": "COURIER COACHES BRING FINAL TALLIES FROM {province}",
+      "story": "Chalk boards outside news offices filled slowly on {date} as mail packets delivered {province} results for {leader}'s party in {nation}. Lead fluctuated by {number} votes overnight.",
+      "slots": [
+        "date",
+        "leader",
+        "nation",
+        "number",
+        "province"
+      ],
+      "reviewed": true,
+      "review": "Owner approved 30 Nov 2026; headline and placeholders checked by Claude"
+    },
+    {
+      "id": "t153",
+      "kind": "election",
+      "era": 2,
+      "register": "gazette",
+      "headline": "CROWN INVITES {leader} TO FORM {nation} MINISTRY",
+      "story": "Summoned to the palace on {date} after orderly contests from the capital to {province}, {leader} accepted leadership of {nation}. Cabinet lists include {number} portfolios.",
+      "slots": [
+        "date",
+        "leader",
+        "nation",
+        "number",
+        "province"
+      ],
+      "reviewed": true,
+      "review": "Owner approved 30 Nov 2026; headline and placeholders checked by Claude"
+    },
+    {
+      "id": "t154",
+      "kind": "election",
+      "era": 3,
+      "register": "popular",
+      "headline": "POSTER WAR FLARES ON {province} WALLS BEFORE VOTE",
+      "story": "Bill-posters covered brick hoardings across {province} on {date} as {nation} factions clashed over {leader}'s naval estimates. Printing presses issued {number} handbills.",
+      "slots": [
+        "date",
+        "leader",
+        "nation",
+        "number",
+        "province"
+      ],
+      "reviewed": true,
+      "review": "Owner approved 30 Nov 2026; headline and placeholders checked by Claude"
+    },
+    {
+      "id": "t155",
+      "kind": "election",
+      "era": 4,
+      "register": "chronicle",
+      "headline": "MODERATES HOLD BALANCE AFTER {nation} POLL ON {date}",
+      "story": "Final counts declared {date} placed centrist deputies from {province} in decisive command of {nation} budgets under {leader}. Swinging seats numbered {number} overall.",
+      "slots": [
+        "date",
+        "leader",
+        "nation",
+        "number",
+        "province"
+      ],
+      "reviewed": true,
+      "review": "Owner approved 30 Nov 2026; headline and placeholders checked by Claude"
+    },
+    {
+      "id": "t156",
+      "kind": "election",
+      "era": 1,
+      "register": "broadsheet",
+      "headline": "PROPERTY QUALIFICATION DEBATED ON {nation} HUSTINGS",
+      "story": "Pamphleteers in {province} pressed {leader} on {date} to widen burgess rolls across {nation} boroughs. Petitions bore {number} signatures when laid before clerks.",
+      "slots": [
+        "date",
+        "leader",
+        "nation",
+        "number",
+        "province"
+      ],
+      "reviewed": true,
+      "review": "Owner approved 30 Nov 2026; headline and placeholders checked by Claude"
+    },
+    {
+      "id": "t157",
+      "kind": "election",
+      "era": 2,
+      "register": "wire",
+      "headline": "PROVINCIAL DIET ELECTIONS CONCLUDE IN {province}",
+      "story": "Telegraphs dated {date} confirm local assemblies in {province} echoed national alignments backing {leader} in {nation}. Turnout reached {number} percent despite sleet.",
+      "slots": [
+        "date",
+        "leader",
+        "nation",
+        "number",
+        "province"
+      ],
+      "reviewed": true,
+      "review": "Owner approved 30 Nov 2026; headline and placeholders checked by Claude"
+    },
+    {
+      "id": "t158",
+      "kind": "election",
+      "era": 3,
+      "register": "gazette",
+      "headline": "BUDGET ELECTION BRINGS STABLE MAJORITY TO {leader}",
+      "story": "Markets steadied on {date} once {province} tallies secured {nation} treasury continuity under {leader}. Ministerial benches gained {number} seats over the opposition.",
+      "slots": [
+        "date",
+        "leader",
+        "nation",
+        "number",
+        "province"
+      ],
+      "reviewed": true,
+      "review": "Owner approved 30 Nov 2026; headline and placeholders checked by Claude"
+    },
+    {
+      "id": "t159",
+      "kind": "election",
+      "era": 4,
+      "register": "popular",
+      "headline": "RADIO BROADCASTS SPEED {province} RETURNS ACROSS {nation}",
+      "story": "Families clustered around horn loudspeakers on {date} as announcers read live totals from {province} concerning {leader} in {nation}. Broadcasts ran {number} hours uninterrupted.",
+      "slots": [
+        "date",
+        "leader",
+        "nation",
+        "number",
+        "province"
+      ],
+      "reviewed": true,
+      "review": "Owner approved 30 Nov 2026; headline and placeholders checked by Claude"
+    },
+    {
+      "id": "t160",
+      "kind": "election",
+      "era": 1,
+      "register": "chronicle",
+      "headline": "OPPOSITION RETAINS SEATS IN {province} PORT DISTRICTS",
+      "story": "Dockside electors in {province} backed free-trade candidates on {date}, trimming {leader}'s cushion inside {nation}. Maritime seats fell by {number} votes.",
+      "slots": [
+        "date",
+        "leader",
+        "nation",
+        "number",
+        "province"
+      ],
+      "reviewed": true,
+      "review": "Owner approved 30 Nov 2026; headline and placeholders checked by Claude"
+    },
+    {
+      "id": "t161",
+      "kind": "election",
+      "era": 2,
+      "register": "broadsheet",
+      "headline": "DISSOLUTION ANNOUNCED BY {leader} AHEAD OF AUTUMN POLL",
+      "story": "A crisp notice on {date} dissolved the sitting house of {nation}, sending members scurrying home to {province}. Writs summon new chambers within {number} days.",
+      "slots": [
+        "date",
+        "leader",
+        "nation",
+        "number",
+        "province"
+      ],
+      "reviewed": true,
+      "review": "Owner approved 30 Nov 2026; headline and placeholders checked by Claude"
+    },
+    {
+      "id": "t162",
+      "kind": "election",
+      "era": 3,
+      "register": "wire",
+      "headline": "MUNICIPAL BALLOTS POINT TO SWING IN {province}",
+      "story": "Aldermen elected across {province} on {date} hinted at shifting sentiment toward {leader}'s platform in {nation}. Reform slates swept {number} wards.",
+      "slots": [
+        "date",
+        "leader",
+        "nation",
+        "number",
+        "province"
+      ],
+      "reviewed": true,
+      "review": "Owner approved 30 Nov 2026; headline and placeholders checked by Claude"
+    },
+    {
+      "id": "t163",
+      "kind": "election",
+      "era": 4,
+      "register": "gazette",
+      "headline": "EMERGENCY MANDATE SOUGHT BY {leader} ON {date}",
+      "story": "Addressing electors in {province} on {date}, {leader} asked {nation} citizens for united backing on slump relief. Rally halls held {number} thousand listeners.",
+      "slots": [
+        "date",
+        "leader",
+        "nation",
+        "number",
+        "province"
+      ],
+      "reviewed": true,
+      "review": "Owner approved 30 Nov 2026; headline and placeholders checked by Claude"
+    },
+    {
+      "id": "t164",
+      "kind": "election",
+      "era": 1,
+      "register": "popular",
+      "headline": "CARICATURES LAMPOON CONTEST IN {province} PRESS",
+      "story": "Satirical woodcuts mocked Pompous candidates around {province} on {date} while serious leaders weighed {leader}'s chances in {nation}. Copies sold out {number} editions.",
+      "slots": [
+        "date",
+        "leader",
+        "nation",
+        "number",
+        "province"
+      ],
+      "reviewed": true,
+      "review": "Owner approved 30 Nov 2026; headline and placeholders checked by Claude"
+    },
+    {
+      "id": "t165",
+      "kind": "election",
+      "era": 2,
+      "register": "chronicle",
+      "headline": "ELECTION PETITION SETTLED IN {nation} BENCH ON {date}",
+      "story": "Judges examining {province} poll rolls ruled on {date} that agents loyal to {leader} of {nation} held the seat fairly. Witnesses gave {number} sworn depositions.",
+      "slots": [
+        "date",
+        "leader",
+        "nation",
+        "number",
+        "province"
+      ],
+      "reviewed": true,
+      "review": "Owner approved 30 Nov 2026; headline and placeholders checked by Claude"
+    },
+    {
+      "id": "t166",
+      "kind": "election",
+      "era": 3,
+      "register": "broadsheet",
+      "headline": "CIVIC ASSOCIATIONS OBSERVE PEACEFUL VOTE IN {province}",
+      "story": "Watchmen reported zero serious brawls across {province} on {date} as {nation} completed general balloting under {leader}. Fines for disorderly taverns totalled {number}.",
+      "slots": [
+        "date",
+        "leader",
+        "nation",
+        "number",
+        "province"
+      ],
+      "reviewed": true,
+      "review": "Owner approved 30 Nov 2026; headline and placeholders checked by Claude"
+    },
+    {
+      "id": "t167",
+      "kind": "election",
+      "era": 4,
+      "register": "wire",
+      "headline": "COALITION CABINET TAKES OATHS IN {nation} ON {date}",
+      "story": "Sworn inside chambers on {date}, {leader} named deputies including {province} representatives to guide {nation} through winter. Program spans {number} urgent bills.",
+      "slots": [
+        "date",
+        "leader",
+        "nation",
+        "number",
+        "province"
+      ],
+      "reviewed": true,
+      "review": "Owner approved 30 Nov 2026; headline and placeholders checked by Claude"
+    },
+    {
+      "id": "t168",
+      "kind": "election",
+      "era": 2,
+      "register": "gazette",
+      "headline": "POLLING DISTRICTS REDRAWN TO REFLECT {province} GROWTH",
+      "story": "Census clerks presented boundary maps on {date} giving booming {province} towns fairer weight under {leader} in {nation}. Parliament added {number} urban seats.",
+      "slots": [
+        "date",
+        "leader",
+        "nation",
+        "number",
+        "province"
+      ],
+      "reviewed": true,
+      "review": "Owner approved 30 Nov 2026; headline and placeholders checked by Claude"
+    },
+    {
+      "id": "t169",
+      "kind": "disaster",
+      "era": 1,
+      "register": "broadsheet",
+      "headline": "BLIGHT AND FROST STRIKE HARVESTS ACROSS {province}",
+      "story": "Grave reports reaching {nation} on {date} tell of blackened fields across {province}, prompting emergency granary orders by {leader}. Relief wagons carry {number} tons of grain.",
+      "slots": [
+        "date",
+        "leader",
+        "nation",
+        "number",
+        "province"
+      ],
+      "reviewed": true,
+      "review": "Owner approved 30 Nov 2026; headline and placeholders checked by Claude"
+    },
+    {
+      "id": "t170",
+      "kind": "disaster",
+      "era": 2,
+      "register": "wire",
+      "headline": "GREAT FIRE SWEEPS TIMBER WARDS OF {province}",
+      "story": "Frantic wires dated {date} report high winds carrying sparks across {province} warehouses inside {nation}; {leader} ordered army engineers to clear firebreaks. Losses span {number} city blocks.",
+      "slots": [
+        "date",
+        "leader",
+        "nation",
+        "number",
+        "province"
+      ],
+      "reviewed": true,
+      "review": "Owner approved 30 Nov 2026; headline and placeholders checked by Claude"
+    },
+    {
+      "id": "t171",
+      "kind": "disaster",
+      "era": 3,
+      "register": "gazette",
+      "headline": "FLOODWATERS BREACH DYKES ALONG {province} RIVERBANKS",
+      "story": "Continuous rains overwhelmed embankments in {province} on {date}, summoning rescue boats mobilised by {leader} of {nation}. Relief shelters accommodate {number} displaced families.",
+      "slots": [
+        "date",
+        "leader",
+        "nation",
+        "number",
+        "province"
+      ],
+      "reviewed": true,
+      "review": "Owner approved 30 Nov 2026; headline and placeholders checked by Claude"
+    },
+    {
+      "id": "t172",
+      "kind": "disaster",
+      "era": 4,
+      "register": "popular",
+      "headline": "EARTHQUAKE SHAKES MASONRY ACROSS {province} AT DAWN",
+      "story": "Tremors collapsed brick chimneys across {province} on {date}, drawing swift medical columns dispatched by {leader} of {nation}. Tents now shelter {number} hundred homeless residents.",
+      "slots": [
+        "date",
+        "leader",
+        "nation",
+        "number",
+        "province"
+      ],
+      "reviewed": true,
+      "review": "Owner approved 30 Nov 2026; headline and placeholders checked by Claude"
+    },
+    {
+      "id": "t173",
+      "kind": "disaster",
+      "era": 1,
+      "register": "chronicle",
+      "headline": "CHOLERA QUARANTINE DECLARED AT {province} DOCKYARDS",
+      "story": "Port physicians alerted {leader} of {nation} on {date} after contagion appeared among tenements near {province}. Health inspectors cordoned {number} harbour streets.",
+      "slots": [
+        "date",
+        "leader",
+        "nation",
+        "number",
+        "province"
+      ],
+      "reviewed": true,
+      "review": "Owner approved 30 Nov 2026; headline and placeholders checked by Claude"
+    },
+    {
+      "id": "t174",
+      "kind": "disaster",
+      "era": 2,
+      "register": "wire",
+      "headline": "HURRICANE BATTERS SHIPPING ALONG {province} COASTLINE",
+      "story": "Maritime telegrams arriving {date} confirm gales drove merchant brigs ashore off {province}; {leader} alerted {nation} lifeboat stations. Wreck lists record {number} stranded vessels.",
+      "slots": [
+        "date",
+        "leader",
+        "nation",
+        "number",
+        "province"
+      ],
+      "reviewed": true,
+      "review": "Owner approved 30 Nov 2026; headline and placeholders checked by Claude"
+    },
+    {
+      "id": "t175",
+      "kind": "disaster",
+      "era": 3,
+      "register": "broadsheet",
+      "headline": "COLLIERY EXPLOSION TRAPS MINERS IN {province} SEAMS",
+      "story": "Volunteer rescue brigades descended shafts near {province} on {date} while {leader} pledged state compensation from {nation}. Lamps illuminated {number} yards of collapsed gallery.",
+      "slots": [
+        "date",
+        "leader",
+        "nation",
+        "number",
+        "province"
+      ],
+      "reviewed": true,
+      "review": "Owner approved 30 Nov 2026; headline and placeholders checked by Claude"
+    },
+    {
+      "id": "t176",
+      "kind": "disaster",
+      "era": 4,
+      "register": "gazette",
+      "headline": "INFLUENZA SURGE CLOSES HALLS ACROSS {province}",
+      "story": "Health ministries serving {leader} ordered schools and theatres shut across {nation}, centred on {province}, on {date}. Emergency infirmaries set up {number} extra cots.",
+      "slots": [
+        "date",
+        "leader",
+        "nation",
+        "number",
+        "province"
+      ],
+      "reviewed": true,
+      "review": "Owner approved 30 Nov 2026; headline and placeholders checked by Claude"
+    },
+    {
+      "id": "t177",
+      "kind": "disaster",
+      "era": 1,
+      "register": "popular",
+      "headline": "DRIFTING SNOW ISOLATES {province} MAIL COACHES",
+      "story": "Blizzards piled drifts roof-high along passes in {province} on {date}, delaying couriers bound for {leader} and {nation}. Clearance gangs dug through {number} miles of road.",
+      "slots": [
+        "date",
+        "leader",
+        "nation",
+        "number",
+        "province"
+      ],
+      "reviewed": true,
+      "review": "Owner approved 30 Nov 2026; headline and placeholders checked by Claude"
+    },
+    {
+      "id": "t178",
+      "kind": "disaster",
+      "era": 2,
+      "register": "chronicle",
+      "headline": "DROUGHT SHRINKS CANALS AND WELLS OF {province}",
+      "story": "Unbroken heat baked pasturelands across {province} by {date}, compelling {leader} to waive rail grain rates across {nation}. Tank wagons haul water {number} miles daily.",
+      "slots": [
+        "date",
+        "leader",
+        "nation",
+        "number",
+        "province"
+      ],
+      "reviewed": true,
+      "review": "Owner approved 30 Nov 2026; headline and placeholders checked by Claude"
+    },
+    {
+      "id": "t179",
+      "kind": "disaster",
+      "era": 3,
+      "register": "wire",
+      "headline": "BOILER BLAST WRECKS TEXTILE MILL IN {province}",
+      "story": "Shaken witnesses pulled survivors from rubble in {province} on {date} as {leader} ordered factory-inspection inquiries across {nation}. Magistrates counted {number} damaged frames.",
+      "slots": [
+        "date",
+        "leader",
+        "nation",
+        "number",
+        "province"
+      ],
+      "reviewed": true,
+      "review": "Owner approved 30 Nov 2026; headline and placeholders checked by Claude"
+    },
+    {
+      "id": "t180",
+      "kind": "disaster",
+      "era": 4,
+      "register": "broadsheet",
+      "headline": "MINE-DAMP FIRE SUMMONS {nation} RESCUERS TO {province}",
+      "story": "Crews in breathing apparatus entered deep pits in {province} on {date} under emergency funds released by {leader} of {nation}. Exhaust fans ran {number} straight hours.",
+      "slots": [
+        "date",
+        "leader",
+        "nation",
+        "number",
+        "province"
+      ],
+      "reviewed": true,
+      "review": "Owner approved 30 Nov 2026; headline and placeholders checked by Claude"
+    },
+    {
+      "id": "t181",
+      "kind": "disaster",
+      "era": 1,
+      "register": "gazette",
+      "headline": "SPRING THAW WASHES OUT STONE BRIDGES IN {province}",
+      "story": "Ice-jams tore away timber piers across {province} on {date}, cutting post roads between provincial towns and {leader} in {nation}. Sapper units laid {number} temporary spans.",
+      "slots": [
+        "date",
+        "leader",
+        "nation",
+        "number",
+        "province"
+      ],
+      "reviewed": true,
+      "review": "Owner approved 30 Nov 2026; headline and placeholders checked by Claude"
+    },
+    {
+      "id": "t182",
+      "kind": "disaster",
+      "era": 2,
+      "register": "popular",
+      "headline": "LOCUST SWARMS DARKEN SKIES OVER {province} PLAINS",
+      "story": "Farmers beat copper pans across {province} on {date} as swarms stripped green shoots, prompting tax deferrals from {leader} of {nation}. Aid grants totalled {number} thousand pounds.",
+      "slots": [
+        "date",
+        "leader",
+        "nation",
+        "number",
+        "province"
+      ],
+      "reviewed": true,
+      "review": "Owner approved 30 Nov 2026; headline and placeholders checked by Claude"
+    },
+    {
+      "id": "t183",
+      "kind": "disaster",
+      "era": 3,
+      "register": "chronicle",
+      "headline": "VOLCANIC ASH FALLS OVER HARBOURS NEAR {province}",
+      "story": "Coasters arriving {date} wore grey decks from distant eruptions affecting {province} trade with {nation}, prompting maritime warnings by {leader}. Visibility fell to {number} yards.",
+      "slots": [
+        "date",
+        "leader",
+        "nation",
+        "number",
+        "province"
+      ],
+      "reviewed": true,
+      "review": "Owner approved 30 Nov 2026; headline and placeholders checked by Claude"
+    },
+    {
+      "id": "t184",
+      "kind": "disaster",
+      "era": 4,
+      "register": "wire",
+      "headline": "TYPHOON TEARS TELEGRAPH LINES ACROSS {province}",
+      "story": "Delayed radio cables dated {date} describe torn iron roofs across {province}, moving {leader} to dispatch naval supply hulls from {nation}. Sailors cleared {number} fallen poles.",
+      "slots": [
+        "date",
+        "leader",
+        "nation",
+        "number",
+        "province"
+      ],
+      "reviewed": true,
+      "review": "Owner approved 30 Nov 2026; headline and placeholders checked by Claude"
+    },
+    {
+      "id": "t185",
+      "kind": "disaster",
+      "era": 1,
+      "register": "broadsheet",
+      "headline": "GRAIN FLEET SCATTERED BY NORTH GALES OFF {province}",
+      "story": "Underwriters gathered grimly on {date} after equinoctial squalls dispersed corn ships bound from {province} to {nation}; {leader} ordered revenue cutters out. Losses hit {number} hulls.",
+      "slots": [
+        "date",
+        "leader",
+        "nation",
+        "number",
+        "province"
+      ],
+      "reviewed": true,
+      "review": "Owner approved 30 Nov 2026; headline and placeholders checked by Claude"
+    },
+    {
+      "id": "t186",
+      "kind": "disaster",
+      "era": 2,
+      "register": "gazette",
+      "headline": "DAM BREACH FLOODED VALLEY TOWNS IN {province}",
+      "story": "Inspectors examining masonry walls on {date} found collapsed sluices in {province}, prompting emergency engineering decrees by {leader} in {nation}. Relief funds topped {number} pounds.",
+      "slots": [
+        "date",
+        "leader",
+        "nation",
+        "number",
+        "province"
+      ],
+      "reviewed": true,
+      "review": "Owner approved 30 Nov 2026; headline and placeholders checked by Claude"
+    },
+    {
+      "id": "t187",
+      "kind": "disaster",
+      "era": 3,
+      "register": "popular",
+      "headline": "FOREST FIRES CLOAK {province} TIMBERLANDS IN SMOKE",
+      "story": "Rail passengers rode beneath amber skies in {province} on {date} while crews sent by {leader} of {nation} dug wide trenches. Blazes threatened {number} logging camps.",
+      "slots": [
+        "date",
+        "leader",
+        "nation",
+        "number",
+        "province"
+      ],
+      "reviewed": true,
+      "review": "Owner approved 30 Nov 2026; headline and placeholders checked by Claude"
+    },
+    {
+      "id": "t188",
+      "kind": "disaster",
+      "era": 4,
+      "register": "chronicle",
+      "headline": "WINTER COAL SHORTAGE CHILLS WORKER QUARTERS IN {province}",
+      "story": "Frozen canals stranded barges on {date}, pressing {leader} to commandeer priority coal trains inside {nation} for {province}. Municipal yards rationed {number} sacks per household.",
+      "slots": [
+        "date",
+        "leader",
+        "nation",
+        "number",
+        "province"
+      ],
+      "reviewed": true,
+      "review": "Owner approved 30 Nov 2026; headline and placeholders checked by Claude"
+    },
+    {
+      "id": "t189",
+      "kind": "disaster",
+      "era": 1,
+      "register": "wire",
+      "headline": "LANDSLIDE BLOCKS MOUNTAIN PASS ENTERING {province}",
+      "story": "Avalanches roared down steep gorges in {province} on {date}, severing pack trails from {nation} until {leader} dispatched road gangs. Workers shifted {number} tons of slate.",
+      "slots": [
+        "date",
+        "leader",
+        "nation",
+        "number",
+        "province"
+      ],
+      "reviewed": true,
+      "review": "Owner approved 30 Nov 2026; headline and placeholders checked by Claude"
+    },
+    {
+      "id": "t190",
+      "kind": "disaster",
+      "era": 2,
+      "register": "broadsheet",
+      "headline": "SCARLET FEVER SWEEPS CROWDED WARDS IN {province}",
+      "story": "Parish doctors urged fresh waterworks in {province} on {date} after outbreaks prompted sanitary grants from {leader} of {nation}. Disinfection teams visited {number} tenements.",
+      "slots": [
+        "date",
+        "leader",
+        "nation",
+        "number",
+        "province"
+      ],
+      "reviewed": true,
+      "review": "Owner approved 30 Nov 2026; headline and placeholders checked by Claude"
+    },
+    {
+      "id": "t191",
+      "kind": "disaster",
+      "era": 3,
+      "register": "gazette",
+      "headline": "RAILWAY VIADUCT COLLAPSES IN {province} STORM",
+      "story": "Raging floodwaters undermined masonry piers in {province} on {date}, halting trunk mails to {nation} and forcing inquiry by {leader}. Detours add {number} miles to journeys.",
+      "slots": [
+        "date",
+        "leader",
+        "nation",
+        "number",
+        "province"
+      ],
+      "reviewed": true,
+      "review": "Owner approved 30 Nov 2026; headline and placeholders checked by Claude"
+    },
+    {
+      "id": "t192",
+      "kind": "disaster",
+      "era": 4,
+      "register": "popular",
+      "headline": "HEATWAVE TRIGGERS WILDFIRE NEAR {province} GRANARIES",
+      "story": "Volunteer firemen saved harbour silos in {province} on {date} with pumps rushed by rail on orders of {leader} in {nation}. Hoses ran {number} consecutive hours.",
+      "slots": [
+        "date",
+        "leader",
+        "nation",
+        "number",
+        "province"
+      ],
+      "reviewed": true,
+      "review": "Owner approved 30 Nov 2026; headline and placeholders checked by Claude"
+    },
+    {
+      "id": "t193",
+      "kind": "disaster",
+      "era": 1,
+      "register": "chronicle",
+      "headline": "SHIPWRECK OFF {province} ROCKS PROMPTS LIGHTHOUSE BILL",
+      "story": "Following tragic losses beneath coastal fog on {date}, merchants in {province} petitioned {leader} of {nation} for beacon towers. Subscriptions matched {number} pounds at once.",
+      "slots": [
+        "date",
+        "leader",
+        "nation",
+        "number",
+        "province"
+      ],
+      "reviewed": true,
+      "review": "Owner approved 30 Nov 2026; headline and placeholders checked by Claude"
+    },
+    {
+      "id": "t194",
+      "kind": "disaster",
+      "era": 2,
+      "register": "wire",
+      "headline": "BANK PANIC SPARKED BY CROP FAILURE IN {province}",
+      "story": "Short harvests in {province} on {date} strained country notes across {nation}, leading {leader} to dispatch bullion escorts. Treasury vaults backed {number} local branches.",
+      "slots": [
+        "date",
+        "leader",
+        "nation",
+        "number",
+        "province"
+      ],
+      "reviewed": true,
+      "review": "Owner approved 30 Nov 2026; headline and placeholders checked by Claude"
+    },
+    {
+      "id": "t195",
+      "kind": "disaster",
+      "era": 3,
+      "register": "broadsheet",
+      "headline": "TSUNAMI WAVE FLOODS LOW DOCKS OF {province}",
+      "story": "Retreating tides heralded surging swells along {province} piers on {date}; {leader} dispatched hospital steamers from {nation}. Repairs will occupy {number} dockyard gangs.",
+      "slots": [
+        "date",
+        "leader",
+        "nation",
+        "number",
+        "province"
+      ],
+      "reviewed": true,
+      "review": "Owner approved 30 Nov 2026; headline and placeholders checked by Claude"
+    },
+    {
+      "id": "t196",
+      "kind": "disaster",
+      "era": 4,
+      "register": "gazette",
+      "headline": "FAMINE RELIEF TRAINS ROLL NIGHTLY TO {province}",
+      "story": "Coordinated by ministries under {leader}, sealed grain wagons crossed {nation} toward stricken districts in {province} on {date}. Kitchens fed {number} thousand daily.",
+      "slots": [
+        "date",
+        "leader",
+        "nation",
+        "number",
+        "province"
+      ],
+      "reviewed": true,
+      "review": "Owner approved 30 Nov 2026; headline and placeholders checked by Claude"
+    },
+    {
+      "id": "t197",
+      "kind": "disaster",
+      "era": 1,
+      "register": "popular",
+      "headline": "FOUNDATION SUBSIDENCE THREATENS {province} GRANARY",
+      "story": "Builders braced timber cribbing beneath lakeside walls in {province} on {date} under civic grants approved by {leader} of {nation}. Crews drove {number} oak pilings.",
+      "slots": [
+        "date",
+        "leader",
+        "nation",
+        "number",
+        "province"
+      ],
+      "reviewed": true,
+      "review": "Owner approved 30 Nov 2026; headline and placeholders checked by Claude"
+    },
+    {
+      "id": "t198",
+      "kind": "disaster",
+      "era": 2,
+      "register": "chronicle",
+      "headline": "MINE FLOODING HALTS IRON PITS IN {province}",
+      "story": "Steam pumps worked desperately across {province} shafts on {date} after underground springs broke through, threatening {nation} metal quotas under {leader}. Output fell {number} tons.",
+      "slots": [
+        "date",
+        "leader",
+        "nation",
+        "number",
+        "province"
+      ],
+      "reviewed": true,
+      "review": "Owner approved 30 Nov 2026; headline and placeholders checked by Claude"
+    },
+    {
+      "id": "t199",
+      "kind": "disaster",
+      "era": 3,
+      "register": "wire",
+      "headline": "SEVERE FROST CRACKS WATER MAINS IN {province}",
+      "story": "Sub-zero nights froze iron pipes across {province} on {date}, prompting emergency standpipes manned under {leader}'s order in {nation}. Plumbers logged {number} hundred breaks.",
+      "slots": [
+        "date",
+        "leader",
+        "nation",
+        "number",
+        "province"
+      ],
+      "reviewed": true,
+      "review": "Owner approved 30 Nov 2026; headline and placeholders checked by Claude"
+    },
+    {
+      "id": "t200",
+      "kind": "disaster",
+      "era": 4,
+      "register": "broadsheet",
+      "headline": "DUST STORMS PARALYSE PLAINS FARMING IN {province}",
+      "story": "Topsoil drifted over fence posts in {province} on {date}, pressing {leader} to pass seed loans across {nation}. Agrarian banks extended credit to {number} farms.",
+      "slots": [
+        "date",
+        "leader",
+        "nation",
+        "number",
+        "province"
+      ],
+      "reviewed": true,
+      "review": "Owner approved 30 Nov 2026; headline and placeholders checked by Claude"
+    },
+    {
+      "id": "t201",
+      "kind": "disaster",
+      "era": 2,
+      "register": "gazette",
+      "headline": "CATTLE PLAGUE CHECKED BY {province} CORDONS",
+      "story": "Veterinary magistrates praised strict roadside inspections enacted {date} by {leader} across {nation} pastures bordering {province}. Quarantine saved {number} thousand head.",
+      "slots": [
+        "date",
+        "leader",
+        "nation",
+        "number",
+        "province"
+      ],
+      "reviewed": true,
+      "review": "Owner approved 30 Nov 2026; headline and placeholders checked by Claude"
+    },
+    {
+      "id": "t202",
+      "kind": "construction",
+      "era": 1,
+      "register": "broadsheet",
+      "headline": "IRON RAILS REACH {province} AS {nation} OPENS LINE",
+      "story": "Decorated with evergreen garlands on {date}, the first locomotive puffed into {province} before {leader} and cheering citizens of {nation}. Navvies laid {number} miles of iron track.",
+      "slots": [
+        "date",
+        "leader",
+        "nation",
+        "number",
+        "province"
+      ],
+      "reviewed": true,
+      "review": "Owner approved 30 Nov 2026; headline and placeholders checked by Claude"
+    },
+    {
+      "id": "t203",
+      "kind": "construction",
+      "era": 1,
+      "register": "chronicle",
+      "headline": "STONE FORTRESS WALLS COMPLETED AT {province}",
+      "story": "Engineers in {nation} turned over completed casemates in {province} on {date} following inspection by {leader}. Bastions mount {number} heavy coastal guns.",
+      "slots": [
+        "date",
+        "leader",
+        "nation",
+        "number",
+        "province"
+      ],
+      "reviewed": true,
+      "review": "Owner approved 30 Nov 2026; headline and placeholders checked by Claude"
+    },
+    {
+      "id": "t204",
+      "kind": "construction",
+      "era": 2,
+      "register": "wire",
+      "headline": "GRANITE DRYDOCK FLOODED AT {province} HARBOUR",
+      "story": "Shipwrights opened sluice gates on {date} as {nation} dedicated deepwater naval slips in {province} under {leader}. Basin takes warships up to {number} feet long.",
+      "slots": [
+        "date",
+        "leader",
+        "nation",
+        "number",
+        "province"
+      ],
+      "reviewed": true,
+      "review": "Owner approved 30 Nov 2026; headline and placeholders checked by Claude"
+    },
+    {
+      "id": "t205",
+      "kind": "construction",
+      "era": 2,
+      "register": "gazette",
+      "headline": "STEEL MILL CHIMNEYS RISE IN {province} ON {date}",
+      "story": "Blast furnaces lit for the first time in {province} on {date}, marking {leader}'s drive to expand heavy workshops across {nation}. Foundries employ {number} skilled hands.",
+      "slots": [
+        "date",
+        "leader",
+        "nation",
+        "number",
+        "province"
+      ],
+      "reviewed": true,
+      "review": "Owner approved 30 Nov 2026; headline and placeholders checked by Claude"
+    },
+    {
+      "id": "t206",
+      "kind": "construction",
+      "era": 3,
+      "register": "broadsheet",
+      "headline": "GREAT BRIDGE SPANS GORGE OUTSIDE {province}",
+      "story": "Riveters drove the final red-hot bolt on {date} as {nation} trains rolled over {province} waterways praised by {leader}. Lattice arches soar {number} feet high.",
+      "slots": [
+        "date",
+        "leader",
+        "nation",
+        "number",
+        "province"
+      ],
+      "reviewed": true,
+      "review": "Owner approved 30 Nov 2026; headline and placeholders checked by Claude"
+    },
+    {
+      "id": "t207",
+      "kind": "construction",
+      "era": 3,
+      "register": "popular",
+      "headline": "CANAL LOCKS OPEN SHIPPING ACROSS {province} ISTHMUS",
+      "story": "Bands played aboard decorated steamers on {date} as {leader} cut ribbons opening {nation}'s new locks in {province}. Vessels save {number} days on oceanic routes.",
+      "slots": [
+        "date",
+        "leader",
+        "nation",
+        "number",
+        "province"
+      ],
+      "reviewed": true,
+      "review": "Owner approved 30 Nov 2026; headline and placeholders checked by Claude"
+    },
+    {
+      "id": "t208",
+      "kind": "construction",
+      "era": 4,
+      "register": "wire",
+      "headline": "HYDROELECTRIC DAM GENERATES POWER IN {province}",
+      "story": "Turbines began humming behind concrete walls in {province} on {date} as {leader} threw switches brightening factories across {nation}. Spillways drop {number} megawatts onto lines.",
+      "slots": [
+        "date",
+        "leader",
+        "nation",
+        "number",
+        "province"
+      ],
+      "reviewed": true,
+      "review": "Owner approved 30 Nov 2026; headline and placeholders checked by Claude"
+    },
+    {
+      "id": "t209",
+      "kind": "construction",
+      "era": 4,
+      "register": "chronicle",
+      "headline": "GRAND NATIONAL UNIVERSITY CHARTERED IN {province}",
+      "story": "Scholars marched in robes on {date} as {leader} opened limestone lecture halls and laboratories in {province} for {nation}. Inaugural endowments fund {number} chairs.",
+      "slots": [
+        "date",
+        "leader",
+        "nation",
+        "number",
+        "province"
+      ],
+      "reviewed": true,
+      "review": "Owner approved 30 Nov 2026; headline and placeholders checked by Claude"
+    },
+    {
+      "id": "t210",
+      "kind": "construction",
+      "era": 1,
+      "register": "gazette",
+      "headline": "TELEGRAPH POSTS LINK {province} WITH CAPITAL OF {nation}",
+      "story": "Wire gangs raised the final glass insulators into {province} on {date}, winning praise from {leader} of {nation}. Merchants sent {number} inaugural greetings.",
+      "slots": [
+        "date",
+        "leader",
+        "nation",
+        "number",
+        "province"
+      ],
+      "reviewed": true,
+      "review": "Owner approved 30 Nov 2026; headline and placeholders checked by Claude"
+    },
+    {
+      "id": "t211",
+      "kind": "construction",
+      "era": 2,
+      "register": "popular",
+      "headline": "BOULEVARDS AND SEWERS REBUILD {province} QUARTERS",
+      "story": "Broad paved avenues and clean granite drains replaced cramped lanes in {province} on {date} under urban works backed by {leader} of {nation}. Crews paved {number} miles.",
+      "slots": [
+        "date",
+        "leader",
+        "nation",
+        "number",
+        "province"
+      ],
+      "reviewed": true,
+      "review": "Owner approved 30 Nov 2026; headline and placeholders checked by Claude"
+    },
+    {
+      "id": "t212",
+      "kind": "construction",
+      "era": 3,
+      "register": "wire",
+      "headline": "UNDERGROUND RAILWAY CARRIES FIRST PASSENGERS IN {province}",
+      "story": "Subsurface carriages glowed with incandescent lamps on {date} as {leader} rode inaugural {nation} trains beneath {province}. Stations welcomed {number} thousand riders.",
+      "slots": [
+        "date",
+        "leader",
+        "nation",
+        "number",
+        "province"
+      ],
+      "reviewed": true,
+      "review": "Owner approved 30 Nov 2026; headline and placeholders checked by Claude"
+    },
+    {
+      "id": "t213",
+      "kind": "construction",
+      "era": 4,
+      "register": "broadsheet",
+      "headline": "CEMENT FACTORY AND SILO COMPLEX OPEN IN {province}",
+      "story": "Industrial bulletins dated {date} highlight vast rotary kilns ignited in {province} under {nation} expansion plans backed by {leader}. Works turn out {number} tons daily.",
+      "slots": [
+        "date",
+        "leader",
+        "nation",
+        "number",
+        "province"
+      ],
+      "reviewed": true,
+      "review": "Owner approved 30 Nov 2026; headline and placeholders checked by Claude"
+    },
+    {
+      "id": "t214",
+      "kind": "construction",
+      "era": 1,
+      "register": "chronicle",
+      "headline": "IRRIGATION SLUICES WATER PARCHED FIELDS OF {province}",
+      "story": "Water rushed down freshly dug brick channels across {province} on {date} as {leader} launched {nation} agricultural works. Canals command {number} thousand acres.",
+      "slots": [
+        "date",
+        "leader",
+        "nation",
+        "number",
+        "province"
+      ],
+      "reviewed": true,
+      "review": "Owner approved 30 Nov 2026; headline and placeholders checked by Claude"
+    },
+    {
+      "id": "t215",
+      "kind": "construction",
+      "era": 2,
+      "register": "gazette",
+      "headline": "LIGHTHOUSE AND BREAKWATER BUILT AT {province} BAY",
+      "story": "Fresnel lenses swept coastal shoals off {province} on {date} after crews backed by {leader} finished storm breakwaters for {nation}. Lanterns shine {number} miles seaward.",
+      "slots": [
+        "date",
+        "leader",
+        "nation",
+        "number",
+        "province"
+      ],
+      "reviewed": true,
+      "review": "Owner approved 30 Nov 2026; headline and placeholders checked by Claude"
+    },
+    {
+      "id": "t216",
+      "kind": "construction",
+      "era": 3,
+      "register": "popular",
+      "headline": "CRYSTAL EXHIBITION PAVILION OPENS IN {province}",
+      "story": "Iron arches and broad glass roofs sheltered inventions from {nation} and abroad in {province} on {date} as {leader} opened gates. Attendance passed {number} thousand.",
+      "slots": [
+        "date",
+        "leader",
+        "nation",
+        "number",
+        "province"
+      ],
+      "reviewed": true,
+      "review": "Owner approved 30 Nov 2026; headline and placeholders checked by Claude"
+    },
+    {
+      "id": "t217",
+      "kind": "construction",
+      "era": 4,
+      "register": "wire",
+      "headline": "RADIO MAST TOWER TOPPED OUT ABOVE {province}",
+      "story": "Riggers hoisted copper aerials atop steel lattice masts in {province} on {date} for {nation} communications backed by {leader}. Towers stand {number} feet tall.",
+      "slots": [
+        "date",
+        "leader",
+        "nation",
+        "number",
+        "province"
+      ],
+      "reviewed": true,
+      "review": "Owner approved 30 Nov 2026; headline and placeholders checked by Claude"
+    },
+    {
+      "id": "t218",
+      "kind": "construction",
+      "era": 1,
+      "register": "broadsheet",
+      "headline": "TEXTILE FACTORY WHEELS TURN ALONG {province} MILLSTREAM",
+      "story": "Waterwheels and auxiliary boilers powered {number} spindles in {province} on {date} as {nation} clothiers thanked {leader} for improved turnpikes.",
+      "slots": [
+        "date",
+        "leader",
+        "nation",
+        "number",
+        "province"
+      ],
+      "reviewed": true,
+      "review": "Owner approved 30 Nov 2026; headline and placeholders checked by Claude"
+    },
+    {
+      "id": "t219",
+      "kind": "construction",
+      "era": 2,
+      "register": "chronicle",
+      "headline": "CUSTOMS HOUSE AND EXCHANGE COMPLETED IN {province}",
+      "story": "Marble porticoes opened for business on {date}, housing brokers and customs weighers in {province} under decrees signed by {leader} of {nation}. Hall seats {number} traders.",
+      "slots": [
+        "date",
+        "leader",
+        "nation",
+        "number",
+        "province"
+      ],
+      "reviewed": true,
+      "review": "Owner approved 30 Nov 2026; headline and placeholders checked by Claude"
+    },
+    {
+      "id": "t220",
+      "kind": "construction",
+      "era": 3,
+      "register": "gazette",
+      "headline": "MILITARY ACADEMY AND BARRACKS DEDICATED AT {province}",
+      "story": "Cadets marched smartly past {leader} on {date} as {nation} dedicated modern brick barracks and map rooms in {province}. Grounds house {number} officers in training.",
+      "slots": [
+        "date",
+        "leader",
+        "nation",
+        "number",
+        "province"
+      ],
+      "reviewed": true,
+      "review": "Owner approved 30 Nov 2026; headline and placeholders checked by Claude"
+    },
+    {
+      "id": "t221",
+      "kind": "construction",
+      "era": 4,
+      "register": "popular",
+      "headline": "AUTOMOBILE WORKS ROLL FIRST CHASSIS IN {province}",
+      "story": "Assembly belts clicked steadily inside bright glass workshops in {province} on {date} under {nation} industrial loans endorsed by {leader}. Output targets {number} cars weekly.",
+      "slots": [
+        "date",
+        "leader",
+        "nation",
+        "number",
+        "province"
+      ],
+      "reviewed": true,
+      "review": "Owner approved 30 Nov 2026; headline and placeholders checked by Claude"
+    },
+    {
+      "id": "t222",
+      "kind": "construction",
+      "era": 1,
+      "register": "wire",
+      "headline": "MACADAM HIGHROAD LINKS {province} OVER MOUNTAIN PASS",
+      "story": "Stagecoaches saved a full day reaching {province} on {date} after state engineers employed by {leader} finished graded paving in {nation}. Crews blasted {number} rock cuttings.",
+      "slots": [
+        "date",
+        "leader",
+        "nation",
+        "number",
+        "province"
+      ],
+      "reviewed": true,
+      "review": "Owner approved 30 Nov 2026; headline and placeholders checked by Claude"
+    },
+    {
+      "id": "t223",
+      "kind": "construction",
+      "era": 2,
+      "register": "broadsheet",
+      "headline": "ARMOURED DOCKYARD SLIPWAYS LAID IN {province}",
+      "story": "Heavy iron cranes rose above tidal mudflats in {province} on {date} as {nation} enlarged naval construction bays under {leader}. Ways support hulls up to {number} thousand tons.",
+      "slots": [
+        "date",
+        "leader",
+        "nation",
+        "number",
+        "province"
+      ],
+      "reviewed": true,
+      "review": "Owner approved 30 Nov 2026; headline and placeholders checked by Claude"
+    },
+    {
+      "id": "t224",
+      "kind": "construction",
+      "era": 3,
+      "register": "chronicle",
+      "headline": "HOSPITAL PAVILIONS AND WATERWORKS OPEN IN {province}",
+      "story": "Filtered reservoirs and airy brick wards opened across {province} on {date} under municipal reforms guided by {leader} of {nation}. Beds serve {number} hundred patients.",
+      "slots": [
+        "date",
+        "leader",
+        "nation",
+        "number",
+        "province"
+      ],
+      "reviewed": true,
+      "review": "Owner approved 30 Nov 2026; headline and placeholders checked by Claude"
+    },
+    {
+      "id": "t225",
+      "kind": "construction",
+      "era": 4,
+      "register": "gazette",
+      "headline": "OIL REFINERY AND PIPELINE TERMINUS BUILT AT {province}",
+      "story": "Steel storage tanks gleamed beside piers in {province} on {date} as {nation} completed cracking stills approved by {leader}. Pipelines span {number} miles from oilfields.",
+      "slots": [
+        "date",
+        "leader",
+        "nation",
+        "number",
+        "province"
+      ],
+      "reviewed": true,
+      "review": "Owner approved 30 Nov 2026; headline and placeholders checked by Claude"
+    },
+    {
+      "id": "t226",
+      "kind": "construction",
+      "era": 1,
+      "register": "popular",
+      "headline": "STONE GRANARIES BUILT BESIDE {province} WHARVES",
+      "story": "Merchants praised dry, rat-proof warehouses raised along {province} piers on {date} with harbour loans backed by {leader} of {nation}. Vaults store {number} thousand sacks.",
+      "slots": [
+        "date",
+        "leader",
+        "nation",
+        "number",
+        "province"
+      ],
+      "reviewed": true,
+      "review": "Owner approved 30 Nov 2026; headline and placeholders checked by Claude"
+    },
+    {
+      "id": "t227",
+      "kind": "construction",
+      "era": 2,
+      "register": "wire",
+      "headline": "DOUBLE-TRACK IRON RAILWAY CONNECTS {province} MINES",
+      "story": "Coal trains began moving smoothly on {date} after double rails linked deep pits in {province} to smelters across {nation} under {leader}. Engines haul {number} wagons each.",
+      "slots": [
+        "date",
+        "leader",
+        "nation",
+        "number",
+        "province"
+      ],
+      "reviewed": true,
+      "review": "Owner approved 30 Nov 2026; headline and placeholders checked by Claude"
+    },
+    {
+      "id": "t228",
+      "kind": "construction",
+      "era": 3,
+      "register": "broadsheet",
+      "headline": "CENTRAL POSTAL HALL DEDICATED IN {province}",
+      "story": "Sorting machines and pneumatic tubes commenced service in {province} on {date} as {leader} opened {nation}'s new civic hall. Clerks handle {number} thousand letters daily.",
+      "slots": [
+        "date",
+        "leader",
+        "nation",
+        "number",
+        "province"
+      ],
+      "reviewed": true,
+      "review": "Owner approved 30 Nov 2026; headline and placeholders checked by Claude"
+    },
+    {
+      "id": "t229",
+      "kind": "construction",
+      "era": 4,
+      "register": "chronicle",
+      "headline": "AIRFIELD HANGARS GRADED OUTSIDE {province}",
+      "story": "Timber-and-steel sheds rose along flat turf near {province} on {date} as {nation} built mail-plane fields promoted by {leader}. Runways stretch {number} yards clear.",
+      "slots": [
+        "date",
+        "leader",
+        "nation",
+        "number",
+        "province"
+      ],
+      "reviewed": true,
+      "review": "Owner approved 30 Nov 2026; headline and placeholders checked by Claude"
+    },
+    {
+      "id": "t230",
+      "kind": "construction",
+      "era": 1,
+      "register": "gazette",
+      "headline": "NAVAL ARSENAL FOUNDRY CASTS ANCHORS IN {province}",
+      "story": "Reverberatory furnaces glowed inside {province} dockyards on {date}, giving {leader}'s fleet across {nation} domestic anchor iron. Smiths cast {number} links an hour.",
+      "slots": [
+        "date",
+        "leader",
+        "nation",
+        "number",
+        "province"
+      ],
+      "reviewed": true,
+      "review": "Owner approved 30 Nov 2026; headline and placeholders checked by Claude"
+    },
+    {
+      "id": "t231",
+      "kind": "construction",
+      "era": 2,
+      "register": "popular",
+      "headline": "PUBLIC LIBRARY AND MUSEUM WING OPEN IN {province}",
+      "story": "Citizens filed beneath carved stone columns in {province} on {date} at {leader}'s invitation to browse archives collected across {nation}. Shelves hold {number} thousand volumes.",
+      "slots": [
+        "date",
+        "leader",
+        "nation",
+        "number",
+        "province"
+      ],
+      "reviewed": true,
+      "review": "Owner approved 30 Nov 2026; headline and placeholders checked by Claude"
+    },
+    {
+      "id": "t232",
+      "kind": "construction",
+      "era": 3,
+      "register": "wire",
+      "headline": "CHEMICAL FERTILISER WORKS OPENED NEAR {province}",
+      "story": "Tall brick scrubbers began production in {province} on {date} to nourish {nation} soils under agricultural targets set by {leader}. Output exceeds {number} tons monthly.",
+      "slots": [
+        "date",
+        "leader",
+        "nation",
+        "number",
+        "province"
+      ],
+      "reviewed": true,
+      "review": "Owner approved 30 Nov 2026; headline and placeholders checked by Claude"
+    },
+    {
+      "id": "t233",
+      "kind": "construction",
+      "era": 4,
+      "register": "broadsheet",
+      "headline": "ELECTRIFIED TRUNK RAIL SPANS {province} GRADIENTS",
+      "story": "Overhead catenaries eliminated coal smoke inside tunnels near {province} on {date} as {leader} rode {nation}'s newest electric express. Speed reached {number} miles hourly.",
+      "slots": [
+        "date",
+        "leader",
+        "nation",
+        "number",
+        "province"
+      ],
+      "reviewed": true,
+      "review": "Owner approved 30 Nov 2026; headline and placeholders checked by Claude"
+    },
+    {
+      "id": "t234",
+      "kind": "construction",
+      "era": 2,
+      "register": "chronicle",
+      "headline": "RIVER EMBANKMENTS LOCKED ALONG {province} QUAYS",
+      "story": "Broad granite walks protected low warehouses in {province} on {date} as hydraulic gangs directed by {leader} of {nation} finished floodwalls. Masons cut {number} thousand blocks.",
+      "slots": [
+        "date",
+        "leader",
+        "nation",
+        "number",
+        "province"
+      ],
+      "reviewed": true,
+      "review": "Owner approved 30 Nov 2026; headline and placeholders checked by Claude"
+    },
+    {
+      "id": "t235",
+      "kind": "economy",
+      "era": 1,
+      "register": "broadsheet",
+      "headline": "TREASURY OF {nation} REPORTS SURPLUS FROM {province} TRADE",
+      "story": "Accounts tabled on {date} by {leader} show customs and excise receipts from {province} boosted {nation} balances cleanly. Reserves gained {number} thousand pounds this quarter.",
+      "slots": [
+        "date",
+        "leader",
+        "nation",
+        "number",
+        "province"
+      ],
+      "reviewed": true,
+      "review": "Owner approved 30 Nov 2026; headline and placeholders checked by Claude"
+    },
+    {
+      "id": "t236",
+      "kind": "economy",
+      "era": 2,
+      "register": "gazette",
+      "headline": "TARIFF RATES REVISED BY {nation} ON {province} IMPORTS",
+      "story": "Commercial schedules published {date} under {leader} reset duties touching textiles and ironware passing {province} into {nation}. Standard rates now sit at {number} percent.",
+      "slots": [
+        "date",
+        "leader",
+        "nation",
+        "number",
+        "province"
+      ],
+      "reviewed": true,
+      "review": "Owner approved 30 Nov 2026; headline and placeholders checked by Claude"
+    },
+    {
+      "id": "t237",
+      "kind": "economy",
+      "era": 3,
+      "register": "wire",
+      "headline": "INDUSTRIAL INDEX SURGES AS {province} MILLS EXPAND",
+      "story": "Bourse tickers hummed briskly on {date} after factory inspectors for {leader} reported surging output across {province} and {nation}. Manufactured exports rose {number} percent.",
+      "slots": [
+        "date",
+        "leader",
+        "nation",
+        "number",
+        "province"
+      ],
+      "reviewed": true,
+      "review": "Owner approved 30 Nov 2026; headline and placeholders checked by Claude"
+    },
+    {
+      "id": "t238",
+      "kind": "economy",
+      "era": 4,
+      "register": "broadsheet",
+      "headline": "DEPOSIT INSURANCE AND BANK CHARTER PASSED BY {nation}",
+      "story": "Addressing anxious depositors on {date}, {leader} enacted reserve rules steadying commercial houses from the capital to {province} across {nation}. Credit lines reopened with {number} million pounds.",
+      "slots": [
+        "date",
+        "leader",
+        "nation",
+        "number",
+        "province"
+      ],
+      "reviewed": true,
+      "review": "Owner approved 30 Nov 2026; headline and placeholders checked by Claude"
+    },
+    {
+      "id": "t239",
+      "kind": "economy",
+      "era": 1,
+      "register": "chronicle",
+      "headline": "GRAIN PRICES STEADY AS {province} HARVEST CLEARS MARKETS",
+      "story": "Corn exchanges in {nation} quoted calmer rates on {date} once barges arrived from {province}, easing budget pressure on {leader}. Granaries logged {number} thousand bushels.",
+      "slots": [
+        "date",
+        "leader",
+        "nation",
+        "number",
+        "province"
+      ],
+      "reviewed": true,
+      "review": "Owner approved 30 Nov 2026; headline and placeholders checked by Claude"
+    },
+    {
+      "id": "t240",
+      "kind": "economy",
+      "era": 2,
+      "register": "popular",
+      "headline": "STOCK EXCHANGE FLOATS RAILWAY BONDS FOR {province}",
+      "story": "Brokers filled subscription books within hours on {date} for iron lines joining {nation} ports to {province} under {leader}'s guarantee. Bonds yielded {number} percent.",
+      "slots": [
+        "date",
+        "leader",
+        "nation",
+        "number",
+        "province"
+      ],
+      "reviewed": true,
+      "review": "Owner approved 30 Nov 2026; headline and placeholders checked by Claude"
+    },
+    {
+      "id": "t241",
+      "kind": "economy",
+      "era": 3,
+      "register": "gazette",
+      "headline": "GOLD RESERVE STRENGTHENED AT {nation} CENTRAL BANK",
+      "story": "Vault audits issued {date} by {leader}'s financial board recorded brisk bullion inflows credited to exports from {province} and {nation}. Coverage stands at {number} percent.",
+      "slots": [
+        "date",
+        "leader",
+        "nation",
+        "number",
+        "province"
+      ],
+      "reviewed": true,
+      "review": "Owner approved 30 Nov 2026; headline and placeholders checked by Claude"
+    },
+    {
+      "id": "t242",
+      "kind": "economy",
+      "era": 4,
+      "register": "wire",
+      "headline": "COMMERCIAL SLUMP STRAINS WORKSHOPS IN {province}",
+      "story": "Slow export orders forced short-time shifts across {province} on {date}, prompting emergency tariff discussions under {leader} in {nation}. Unsold stocks climbed {number} percent.",
+      "slots": [
+        "date",
+        "leader",
+        "nation",
+        "number",
+        "province"
+      ],
+      "reviewed": true,
+      "review": "Owner approved 30 Nov 2026; headline and placeholders checked by Claude"
+    },
+    {
+      "id": "t243",
+      "kind": "economy",
+      "era": 1,
+      "register": "broadsheet",
+      "headline": "ARTISAN GUILDS COMPETE WITH NEW LOOMS IN {province}",
+      "story": "Trade returns dated {date} reveal brisk rivalry between hand weavers and steam looms in {province}, drawing fiscal scrutiny from {leader} in {nation}. Output differed by {number} percent.",
+      "slots": [
+        "date",
+        "leader",
+        "nation",
+        "number",
+        "province"
+      ],
+      "reviewed": true,
+      "review": "Owner approved 30 Nov 2026; headline and placeholders checked by Claude"
+    },
+    {
+      "id": "t244",
+      "kind": "economy",
+      "era": 2,
+      "register": "chronicle",
+      "headline": "COAL AND IRON OUTPUT REACHES RECORD IN {province}",
+      "story": "Pit managers reported on {date} that {province} seams delivered record tonnages to {nation} blast furnaces backed by {leader}. Shipments reached {number} thousand tons.",
+      "slots": [
+        "date",
+        "leader",
+        "nation",
+        "number",
+        "province"
+      ],
+      "reviewed": true,
+      "review": "Owner approved 30 Nov 2026; headline and placeholders checked by Claude"
+    },
+    {
+      "id": "t245",
+      "kind": "economy",
+      "era": 3,
+      "register": "popular",
+      "headline": "WORKERS SEE REAL WAGES RISE ACROSS {nation} TOWNS",
+      "story": "Household ledgers compiled {date} show cheaper bread and steadier factory hours lifted families in {province} under {leader}'s {nation} policies. Purchasing power gained {number} percent.",
+      "slots": [
+        "date",
+        "leader",
+        "nation",
+        "number",
+        "province"
+      ],
+      "reviewed": true,
+      "review": "Owner approved 30 Nov 2026; headline and placeholders checked by Claude"
+    },
+    {
+      "id": "t246",
+      "kind": "economy",
+      "era": 4,
+      "register": "gazette",
+      "headline": "PUBLIC WORKS LOANS STIMULATE {province} TRADE",
+      "story": "Treasury circulars dated {date} confirmed {leader} placed municipal construction orders across {province} to steady {nation} employment. Contracts engage {number} thousand hands.",
+      "slots": [
+        "date",
+        "leader",
+        "nation",
+        "number",
+        "province"
+      ],
+      "reviewed": true,
+      "review": "Owner approved 30 Nov 2026; headline and placeholders checked by Claude"
+    },
+    {
+      "id": "t247",
+      "kind": "economy",
+      "era": 1,
+      "register": "wire",
+      "headline": "SOVEREIGN DEBT SERVICED PUNCTUALLY BY {nation}",
+      "story": "London and continental bill-brokers noted on {date} timely coupon settlements from {leader}'s treasury backed by {province} revenues in {nation}. Bond yields tightened {number} basis points.",
+      "slots": [
+        "date",
+        "leader",
+        "nation",
+        "number",
+        "province"
+      ],
+      "reviewed": true,
+      "review": "Owner approved 30 Nov 2026; headline and placeholders checked by Claude"
+    },
+    {
+      "id": "t248",
+      "kind": "economy",
+      "era": 2,
+      "register": "broadsheet",
+      "headline": "FREE PORT PRIVILEGES BOOST {province} SHIPPING",
+      "story": "Warehouse roofs expanded along piers in {province} on {date} as {leader}'s liberal tariff drew foreign cargos to {nation}. Registered tonnage jumped {number} percent.",
+      "slots": [
+        "date",
+        "leader",
+        "nation",
+        "number",
+        "province"
+      ],
+      "reviewed": true,
+      "review": "Owner approved 30 Nov 2026; headline and placeholders checked by Claude"
+    },
+    {
+      "id": "t249",
+      "kind": "economy",
+      "era": 3,
+      "register": "chronicle",
+      "headline": "JOINT-STOCK SYNDICATES BACK {nation} FACTORIES",
+      "story": "New corporate charters filed {date} under {leader} channelled domestic savings into chemical and steel plants across {province} in {nation}. Paid-up capital reached {number} thousand pounds.",
+      "slots": [
+        "date",
+        "leader",
+        "nation",
+        "number",
+        "province"
+      ],
+      "reviewed": true,
+      "review": "Owner approved 30 Nov 2026; headline and placeholders checked by Claude"
+    },
+    {
+      "id": "t250",
+      "kind": "economy",
+      "era": 4,
+      "register": "gazette",
+      "headline": "CURRENCY PARITY DEFENDED BY {nation} ON {date}",
+      "story": "Exchange desks reported steady bills on {date} after {leader} ruled out devaluation despite credit strain touching {province} inside {nation}. Reserves held {number} million.",
+      "slots": [
+        "date",
+        "leader",
+        "nation",
+        "number",
+        "province"
+      ],
+      "reviewed": true,
+      "review": "Owner approved 30 Nov 2026; headline and placeholders checked by Claude"
+    },
+    {
+      "id": "t251",
+      "kind": "economy",
+      "era": 1,
+      "register": "popular",
+      "headline": "SILK AND WOOL FAIRS DRAW BUYERS TO {province}",
+      "story": "Carriages packed inns around {province} on {date} as buyers praised tariff certainty maintained by {leader} across {nation}. Bales cleared {number} thousand in value.",
+      "slots": [
+        "date",
+        "leader",
+        "nation",
+        "number",
+        "province"
+      ],
+      "reviewed": true,
+      "review": "Owner approved 30 Nov 2026; headline and placeholders checked by Claude"
+    },
+    {
+      "id": "t252",
+      "kind": "economy",
+      "era": 2,
+      "register": "wire",
+      "headline": "STEEL RAILS CUT FREIGHT CHARGES FROM {province}",
+      "story": "Agricultural shippers praised lower carriage fees on {date} linking {province} pastures with {nation} docks under {leader}. Rates dropped {number} percent per ton-mile.",
+      "slots": [
+        "date",
+        "leader",
+        "nation",
+        "number",
+        "province"
+      ],
+      "reviewed": true,
+      "review": "Owner approved 30 Nov 2026; headline and placeholders checked by Claude"
+    },
+    {
+      "id": "t253",
+      "kind": "economy",
+      "era": 3,
+      "register": "broadsheet",
+      "headline": "TRUST AND MONOPOLY INQUIRY OPENED BY {nation}",
+      "story": "Select committees under {leader} subpoenaed freight and steel ledgers on {date} to test pricing fairness across {province} inside {nation}. Hearings span {number} trade syndicates.",
+      "slots": [
+        "date",
+        "leader",
+        "nation",
+        "number",
+        "province"
+      ],
+      "reviewed": true,
+      "review": "Owner approved 30 Nov 2026; headline and placeholders checked by Claude"
+    },
+    {
+      "id": "t254",
+      "kind": "economy",
+      "era": 4,
+      "register": "chronicle",
+      "headline": "AUTOMOBILE AND ELECTRIC EXPORTS LEAD {nation} LEDGERS",
+      "story": "Customs summaries published {date} showed precision machinery from {province} outpaced raw grain exports for {nation} under {leader}. Foreign sales grew {number} percent.",
+      "slots": [
+        "date",
+        "leader",
+        "nation",
+        "number",
+        "province"
+      ],
+      "reviewed": true,
+      "review": "Owner approved 30 Nov 2026; headline and placeholders checked by Claude"
+    },
+    {
+      "id": "t255",
+      "kind": "economy",
+      "era": 1,
+      "register": "gazette",
+      "headline": "TIMBER AND NAVAL STORES BOOM IN {province} PORTS",
+      "story": "Shipbuilding demand kept sawmills buzzing in {province} on {date}, filling tax coffers managed by {leader} of {nation}. Yards stacked {number} thousand felled trunks.",
+      "slots": [
+        "date",
+        "leader",
+        "nation",
+        "number",
+        "province"
+      ],
+      "reviewed": true,
+      "review": "Owner approved 30 Nov 2026; headline and placeholders checked by Claude"
+    },
+    {
+      "id": "t256",
+      "kind": "economy",
+      "era": 2,
+      "register": "popular",
+      "headline": "MIDDLE-CLASS SAVINGS BANKS GROW IN {province}",
+      "story": "Clerks and shopkeepers opened thousands of small passbooks in {province} on {date} under thrift statutes championed by {leader} in {nation}. Deposits reached {number} thousand pounds.",
+      "slots": [
+        "date",
+        "leader",
+        "nation",
+        "number",
+        "province"
+      ],
+      "reviewed": true,
+      "review": "Owner approved 30 Nov 2026; headline and placeholders checked by Claude"
+    },
+    {
+      "id": "t257",
+      "kind": "economy",
+      "era": 3,
+      "register": "wire",
+      "headline": "CANNED FOOD CONTRACTS SUSTAIN {province} GRAZIERS",
+      "story": "Export tinned beef found wide markets abroad on {date}, rewarding stockmen in {province} and customs collectors under {leader} of {nation}. Shipments hit {number} thousand cases.",
+      "slots": [
+        "date",
+        "leader",
+        "nation",
+        "number",
+        "province"
+      ],
+      "reviewed": true,
+      "review": "Owner approved 30 Nov 2026; headline and placeholders checked by Claude"
+    },
+    {
+      "id": "t258",
+      "kind": "economy",
+      "era": 4,
+      "register": "broadsheet",
+      "headline": "DEBT REFINANCING CUTS ANNUAL BURDEN ON {nation}",
+      "story": "Bankers underwriting conversion bonds on {date} allowed {leader} to retire costly short bills weighing upon {nation} and {province}. Interest charges drop {number} thousand yearly.",
+      "slots": [
+        "date",
+        "leader",
+        "nation",
+        "number",
+        "province"
+      ],
+      "reviewed": true,
+      "review": "Owner approved 30 Nov 2026; headline and placeholders checked by Claude"
+    },
+    {
+      "id": "t259",
+      "kind": "economy",
+      "era": 1,
+      "register": "chronicle",
+      "headline": "COPPER AND IRON DUTIES DEBATED IN {nation} CHAMBER",
+      "story": "Mine owners from {province} urged {leader} on {date} to hold firm against cheap foreign ore entering {nation}. Petitions listed {number} pit jobs at stake.",
+      "slots": [
+        "date",
+        "leader",
+        "nation",
+        "number",
+        "province"
+      ],
+      "reviewed": true,
+      "review": "Owner approved 30 Nov 2026; headline and placeholders checked by Claude"
+    },
+    {
+      "id": "t260",
+      "kind": "economy",
+      "era": 2,
+      "register": "gazette",
+      "headline": "TELEGRAPH QUOTATIONS UNIFY {nation} MARKET PRICES",
+      "story": "Provincial grain merchants in {province} aligned morning prices on {date} with capital boards monitored by {leader} of {nation}. Spreads narrowed within {number} percent.",
+      "slots": [
+        "date",
+        "leader",
+        "nation",
+        "number",
+        "province"
+      ],
+      "reviewed": true,
+      "review": "Owner approved 30 Nov 2026; headline and placeholders checked by Claude"
+    },
+    {
+      "id": "t261",
+      "kind": "economy",
+      "era": 3,
+      "register": "popular",
+      "headline": "SHOPKEEPERS WELCOME STEADY FUEL SUPPLIES IN {province}",
+      "story": "Coal and refined oil dealers in {province} reported ample winter stocks on {date}, praising {nation} rail priority managed by {leader}. Yards stacked {number} tons.",
+      "slots": [
+        "date",
+        "leader",
+        "nation",
+        "number",
+        "province"
+      ],
+      "reviewed": true,
+      "review": "Owner approved 30 Nov 2026; headline and placeholders checked by Claude"
+    },
+    {
+      "id": "t262",
+      "kind": "economy",
+      "era": 4,
+      "register": "wire",
+      "headline": "EXCHANGE RATES STABILISE AFTER BANK HOLIDAY IN {nation}",
+      "story": "Reopened tellers reported calm deposits across {province} on {date} following decisive oversight ordered by {leader} of {nation}. Withdrawals eased {number} percent.",
+      "slots": [
+        "date",
+        "leader",
+        "nation",
+        "number",
+        "province"
+      ],
+      "reviewed": true,
+      "review": "Owner approved 30 Nov 2026; headline and placeholders checked by Claude"
+    },
+    {
+      "id": "t263",
+      "kind": "economy",
+      "era": 1,
+      "register": "broadsheet",
+      "headline": "CUSTOMS COLLECTORS CURB SMUGGLING ON {province} COAST",
+      "story": "Revenue cutters intercepting moonlit luggers near {province} on {date} reinforced treasury estimates presented by {leader} of {nation}. Seized contraband netted {number} pounds.",
+      "slots": [
+        "date",
+        "leader",
+        "nation",
+        "number",
+        "province"
+      ],
+      "reviewed": true,
+      "review": "Owner approved 30 Nov 2026; headline and placeholders checked by Claude"
+    },
+    {
+      "id": "t264",
+      "kind": "economy",
+      "era": 2,
+      "register": "chronicle",
+      "headline": "PAPER MILLS EXPAND PRINTING SUPPLIES IN {province}",
+      "story": "Newspaper publishers across {nation} welcomed steady rag-and-pulp shipments from {province} on {date} under industrial credits backed by {leader}. Mills produced {number} tons monthly.",
+      "slots": [
+        "date",
+        "leader",
+        "nation",
+        "number",
+        "province"
+      ],
+      "reviewed": true,
+      "review": "Owner approved 30 Nov 2026; headline and placeholders checked by Claude"
+    },
+    {
+      "id": "t265",
+      "kind": "economy",
+      "era": 3,
+      "register": "gazette",
+      "headline": "RAILWAY DIVIDENDS LIFT {nation} BOURSE CONFIDENCE",
+      "story": "Directors declared solid dividends on {date} along trunk tracks carrying {province} freight inside {nation} during {leader}'s term. Shares paid {number} percent.",
+      "slots": [
+        "date",
+        "leader",
+        "nation",
+        "number",
+        "province"
+      ],
+      "reviewed": true,
+      "review": "Owner approved 30 Nov 2026; headline and placeholders checked by Claude"
+    },
+    {
+      "id": "t266",
+      "kind": "economy",
+      "era": 4,
+      "register": "popular",
+      "headline": "COOPERATIVE STORES SPREAD ACROSS {province} MILL TOWNS",
+      "story": "Mill hands pooled modest shares across {province} on {date} under friendly-society rules recognised by {leader} in {nation}. Membership passed {number} thousand.",
+      "slots": [
+        "date",
+        "leader",
+        "nation",
+        "number",
+        "province"
+      ],
+      "reviewed": true,
+      "review": "Owner approved 30 Nov 2026; headline and placeholders checked by Claude"
+    },
+    {
+      "id": "t267",
+      "kind": "economy",
+      "era": 2,
+      "register": "wire",
+      "headline": "PRECIOUS METAL STRIKE SPARKS MINING RUSH IN {province}",
+      "story": "Assay offices verified rich quartz veins in {province} on {date}, drawing prospectors and mint officers of {nation} appointed by {leader}. Initial bullion weighed {number} ounces.",
+      "slots": [
+        "date",
+        "leader",
+        "nation",
+        "number",
+        "province"
+      ],
+      "reviewed": true,
+      "review": "Owner approved 30 Nov 2026; headline and placeholders checked by Claude"
+    },
+    {
+      "id": "t268",
+      "kind": "player_deeds",
+      "era": 1,
+      "register": "broadsheet",
+      "headline": "BOLD STROKE BY {leader}: {nation} RESHAPES {province}",
+      "story": "Observers across rival capitals studied dispatches dated {date} after {leader} pushed an ambitious programme for {nation} through {province}. Chronicles cite {number} months of careful preparation.",
+      "slots": [
+        "date",
+        "leader",
+        "nation",
+        "number",
+        "province"
+      ],
+      "reviewed": true,
+      "review": "Owner approved 30 Nov 2026; headline and placeholders checked by Claude"
+    },
+    {
+      "id": "t269",
+      "kind": "player_deeds",
+      "era": 2,
+      "register": "gazette",
+      "headline": "{nation} PROVES METTLE UNDER {leader} IN {province}",
+      "story": "Foreign envoys wired home on {date} noting how {nation}'s treasury and public works in {province} rose visibly under {leader}'s stewardship. Assessments place prestige ahead by {number} points.",
+      "slots": [
+        "date",
+        "leader",
+        "nation",
+        "number",
+        "province"
+      ],
+      "reviewed": true,
+      "review": "Owner approved 30 Nov 2026; headline and placeholders checked by Claude"
+    },
+    {
+      "id": "t270",
+      "kind": "player_deeds",
+      "era": 3,
+      "register": "wire",
+      "headline": "HISTORIANS NOTE {nation} FEAT ACHIEVED ON {date}",
+      "story": "Commentators reviewing dispatches dated {date} marvelled that {leader} guided {nation} to transform {province} ahead of rival timetables. Records mark {number} milestones surpassed.",
+      "slots": [
+        "date",
+        "leader",
+        "nation",
+        "number",
+        "province"
+      ],
+      "reviewed": true,
+      "review": "Owner approved 30 Nov 2026; headline and placeholders checked by Claude"
+    },
+    {
+      "id": "t271",
+      "kind": "player_deeds",
+      "era": 4,
+      "register": "popular",
+      "headline": "CITIZENS HAIL {leader} AS {nation} LEADS IN {province}",
+      "story": "Crowds bearing banners filled streets on {date} praising {leader}'s long-sighted direction of {nation} affairs touching {province}. Celebrations drew {number} thousand townsfolk.",
+      "slots": [
+        "date",
+        "leader",
+        "nation",
+        "number",
+        "province"
+      ],
+      "reviewed": true,
+      "review": "Owner approved 30 Nov 2026; headline and placeholders checked by Claude"
+    },
+    {
+      "id": "t272",
+      "kind": "player_deeds",
+      "era": 1,
+      "register": "chronicle",
+      "headline": "FROM MODEST MEANS, {nation} ADVANCES {province} FORTUNES",
+      "story": "Editorial writers reflecting on {date} traced {nation}'s steady climb since {leader} turned attention toward roads and schools in {province}. Output grew {number} percent.",
+      "slots": [
+        "date",
+        "leader",
+        "nation",
+        "number",
+        "province"
+      ],
+      "reviewed": true,
+      "review": "Owner approved 30 Nov 2026; headline and placeholders checked by Claude"
+    },
+    {
+      "id": "t273",
+      "kind": "player_deeds",
+      "era": 2,
+      "register": "broadsheet",
+      "headline": "REFORM AND RAIL MARK {leader}'S RECORD IN {nation}",
+      "story": "A special supplement dated {date} credits {leader} with pairing fiscal discipline in {nation} with bold rail expansion into {province}. Lines span {number} new districts.",
+      "slots": [
+        "date",
+        "leader",
+        "nation",
+        "number",
+        "province"
+      ],
+      "reviewed": true,
+      "review": "Owner approved 30 Nov 2026; headline and placeholders checked by Claude"
+    },
+    {
+      "id": "t274",
+      "kind": "player_deeds",
+      "era": 3,
+      "register": "gazette",
+      "headline": "GREAT POWERS TAKE MEASURE OF {nation} POLICY IN {province}",
+      "story": "Diplomatic correspondents noted on {date} that embassies now weigh {leader}'s quiet influence across {nation} and {province} with respect. Delegations signed {number} memoranda.",
+      "slots": [
+        "date",
+        "leader",
+        "nation",
+        "number",
+        "province"
+      ],
+      "reviewed": true,
+      "review": "Owner approved 30 Nov 2026; headline and placeholders checked by Claude"
+    },
+    {
+      "id": "t275",
+      "kind": "player_deeds",
+      "era": 4,
+      "register": "wire",
+      "headline": "BEATING HISTORY: {nation} SURPASSES OLD EXPECTATIONS IN {province}",
+      "story": "Statistical offices publishing {date} comparisons noted {nation} under {leader} built schools and mills in {province} decades ahead of forecast. Gains top {number} percent.",
+      "slots": [
+        "date",
+        "leader",
+        "nation",
+        "number",
+        "province"
+      ],
+      "reviewed": true,
+      "review": "Owner approved 30 Nov 2026; headline and placeholders checked by Claude"
+    },
+    {
+      "id": "t276",
+      "kind": "player_deeds",
+      "era": 1,
+      "register": "popular",
+      "headline": "MERCHANTS TOAST {leader}'S FORESIGHT FOR {nation}",
+      "story": "Chamber dinners in {province} cheered on {date} as {nation} trade accounts balanced smoothly under {leader}'s steady tariff hand. Exports rose {number} thousand pounds.",
+      "slots": [
+        "date",
+        "leader",
+        "nation",
+        "number",
+        "province"
+      ],
+      "reviewed": true,
+      "review": "Owner approved 30 Nov 2026; headline and placeholders checked by Claude"
+    },
+    {
+      "id": "t277",
+      "kind": "player_deeds",
+      "era": 2,
+      "register": "chronicle",
+      "headline": "QUIET STATECRAFT OF {nation} BEARS FRUIT IN {province}",
+      "story": "Rather than rash bluster, {leader} steered {nation} through lean seasons on {date} to consolidate prosperity across {province}. Treasury coffers hold {number} thousand in reserve.",
+      "slots": [
+        "date",
+        "leader",
+        "nation",
+        "number",
+        "province"
+      ],
+      "reviewed": true,
+      "review": "Owner approved 30 Nov 2026; headline and placeholders checked by Claude"
+    },
+    {
+      "id": "t278",
+      "kind": "player_deeds",
+      "era": 3,
+      "register": "broadsheet",
+      "headline": "EDUCATION DRIVE LIFTS LITERACY ACROSS {province}",
+      "story": "School inspectors reporting to {leader} on {date} praised {nation}'s patient school funding across {province} villages. Literacy climbed {number} percent over the decade.",
+      "slots": [
+        "date",
+        "leader",
+        "nation",
+        "number",
+        "province"
+      ],
+      "reviewed": true,
+      "review": "Owner approved 30 Nov 2026; headline and placeholders checked by Claude"
+    },
+    {
+      "id": "t279",
+      "kind": "player_deeds",
+      "era": 4,
+      "register": "gazette",
+      "headline": "{nation} STANDS FIRM AGAINST CRISIS THROUGH {province} WORKS",
+      "story": "While peers floundered on {date}, {leader} kept {nation} workshops humming from the capital to {province} through public orders. Employment held within {number} percent of peak.",
+      "slots": [
+        "date",
+        "leader",
+        "nation",
+        "number",
+        "province"
+      ],
+      "reviewed": true,
+      "review": "Owner approved 30 Nov 2026; headline and placeholders checked by Claude"
+    },
+    {
+      "id": "t280",
+      "kind": "player_deeds",
+      "era": 1,
+      "register": "wire",
+      "headline": "UNRIVALLED DISCIPLINE CREDITED TO {nation} CORPS IN {province}",
+      "story": "Military attachés observing autumn drills in {province} on {date} commended supply readiness maintained by {leader} for {nation}. Maneuvres fielded {number} disciplined companies.",
+      "slots": [
+        "date",
+        "leader",
+        "nation",
+        "number",
+        "province"
+      ],
+      "reviewed": true,
+      "review": "Owner approved 30 Nov 2026; headline and placeholders checked by Claude"
+    },
+    {
+      "id": "t281",
+      "kind": "player_deeds",
+      "era": 2,
+      "register": "popular",
+      "headline": "NEWSPAPERS MARVEL AT {nation} MODERNISATION SPEED",
+      "story": "Foreign illustrators sketched bustling depots in {province} on {date} as {leader}'s reforms remade {nation} institutions in one generation. Workshops increased by {number}.",
+      "slots": [
+        "date",
+        "leader",
+        "nation",
+        "number",
+        "province"
+      ],
+      "reviewed": true,
+      "review": "Owner approved 30 Nov 2026; headline and placeholders checked by Claude"
+    },
+    {
+      "id": "t282",
+      "kind": "player_deeds",
+      "era": 3,
+      "register": "chronicle",
+      "headline": "DIPLOMATIC TRIUMPH WON BY {nation} WITHOUT GUNSHOT",
+      "story": "Commentators applauded {leader} on {date} after patient diplomacy settled rival pressures facing {nation} in {province}. Agreements spared {number} thousand troops from winter camps.",
+      "slots": [
+        "date",
+        "leader",
+        "nation",
+        "number",
+        "province"
+      ],
+      "reviewed": true,
+      "review": "Owner approved 30 Nov 2026; headline and placeholders checked by Claude"
+    },
+    {
+      "id": "t283",
+      "kind": "player_deeds",
+      "era": 4,
+      "register": "broadsheet",
+      "headline": "CIVIC PRIDE SWELLS AS {nation} COMPLETES LANDMARK IN {province}",
+      "story": "Bands played beneath scaffolding on {date} when {leader} unveiled a monumental work binding {province} pride to {nation}. Crowds numbered {number} thousand.",
+      "slots": [
+        "date",
+        "leader",
+        "nation",
+        "number",
+        "province"
+      ],
+      "reviewed": true,
+      "review": "Owner approved 30 Nov 2026; headline and placeholders checked by Claude"
+    },
+    {
+      "id": "t284",
+      "kind": "player_deeds",
+      "era": 1,
+      "register": "gazette",
+      "headline": "BALANCED BOOKS KEEP {nation} CREDIT PRIME AT HOME AND ABROAD",
+      "story": "Debt registers audited {date} placed {nation} among the soundest borrowers in Europe and Asia under {leader}, easing capital flow into {province}. Spreads beat peers by {number} points.",
+      "slots": [
+        "date",
+        "leader",
+        "nation",
+        "number",
+        "province"
+      ],
+      "reviewed": true,
+      "review": "Owner approved 30 Nov 2026; headline and placeholders checked by Claude"
+    },
+    {
+      "id": "t285",
+      "kind": "player_deeds",
+      "era": 2,
+      "register": "popular",
+      "headline": "PROVINCIAL DELEGATES THANK {leader} FOR {province} CHARTER",
+      "story": "Town halls in {province} sent illuminated scrolls on {date} thanking {leader} for fair representation inside {nation}. Delegations numbered {number} civic mayors.",
+      "slots": [
+        "date",
+        "leader",
+        "nation",
+        "number",
+        "province"
+      ],
+      "reviewed": true,
+      "review": "Owner approved 30 Nov 2026; headline and placeholders checked by Claude"
+    },
+    {
+      "id": "t286",
+      "kind": "player_deeds",
+      "era": 3,
+      "register": "wire",
+      "headline": "FLEETS CARRY {nation} COLOURS SAFELY PAST {province}",
+      "story": "Harbour dispatches on {date} celebrated disciplined squadrons dispatched by {leader} protecting {nation} merchantmen trading off {province}. Escorts guarded {number} crossings.",
+      "slots": [
+        "date",
+        "leader",
+        "nation",
+        "number",
+        "province"
+      ],
+      "reviewed": true,
+      "review": "Owner approved 30 Nov 2026; headline and placeholders checked by Claude"
+    },
+    {
+      "id": "t287",
+      "kind": "player_deeds",
+      "era": 4,
+      "register": "chronicle",
+      "headline": "CENTURY LEDGER ENTERS GOLDEN NOTE FOR {nation}",
+      "story": "Chroniclers reviewing state annals on {date} underscored {leader}'s role in keeping {nation} solvent and respected in {province}. Milestones crossed {number} targets.",
+      "slots": [
+        "date",
+        "leader",
+        "nation",
+        "number",
+        "province"
+      ],
+      "reviewed": true,
+      "review": "Owner approved 30 Nov 2026; headline and placeholders checked by Claude"
+    },
+    {
+      "id": "t288",
+      "kind": "player_deeds",
+      "era": 1,
+      "register": "broadsheet",
+      "headline": "PRUDENT RESERVES CARRY {nation} THROUGH LEAN WINTER",
+      "story": "Granary clerks acting under {leader} opened emergency stores across {province} on {date}, sparing {nation} towns from speculative hunger. Stocks lasted {number} weeks.",
+      "slots": [
+        "date",
+        "leader",
+        "nation",
+        "number",
+        "province"
+      ],
+      "reviewed": true,
+      "review": "Owner approved 30 Nov 2026; headline and placeholders checked by Claude"
+    },
+    {
+      "id": "t289",
+      "kind": "player_deeds",
+      "era": 2,
+      "register": "gazette",
+      "headline": "RAILWAY RING UNIFIES {nation} COMMERCE AROUND {province}",
+      "story": "Completed iron junctions celebrated {date} cut dispatch riders from days to hours under {leader}'s infrastructure plan for {nation} and {province}. Daily freights run {number} trains.",
+      "slots": [
+        "date",
+        "leader",
+        "nation",
+        "number",
+        "province"
+      ],
+      "reviewed": true,
+      "review": "Owner approved 30 Nov 2026; headline and placeholders checked by Claude"
+    },
+    {
+      "id": "t290",
+      "kind": "player_deeds",
+      "era": 3,
+      "register": "popular",
+      "headline": "EXHIBITION MEDALS SHOWER {nation} CRAFTSMEN FROM {province}",
+      "story": "Judges pinned gold awards upon {nation} precision looms shipped from {province} on {date}, validating {leader}'s technical schools. Artisans claimed {number} prizes.",
+      "slots": [
+        "date",
+        "leader",
+        "nation",
+        "number",
+        "province"
+      ],
+      "reviewed": true,
+      "review": "Owner approved 30 Nov 2026; headline and placeholders checked by Claude"
+    },
+    {
+      "id": "t291",
+      "kind": "player_deeds",
+      "era": 4,
+      "register": "chronicle",
+      "headline": "INDEPENDENT SPIRIT PRESERVED BY {nation} AT {province}",
+      "story": "Through shifting alliances recorded on {date}, {leader} safeguarded {nation} sovereignty and border peace across {province}. Envoys kept {number} unbroken treaties.",
+      "slots": [
+        "date",
+        "leader",
+        "nation",
+        "number",
+        "province"
+      ],
+      "reviewed": true,
+      "review": "Owner approved 30 Nov 2026; headline and placeholders checked by Claude"
+    },
+    {
+      "id": "t292",
+      "kind": "player_deeds",
+      "era": 1,
+      "register": "wire",
+      "headline": "MINISTERS PRAISED FOR ORDERLY TAX REFORM IN {nation}",
+      "story": "Taxpayers in {province} noted fairer assessments on {date} after {leader} eliminated corrupt middlemen across {nation}. Net collections rose {number} percent.",
+      "slots": [
+        "date",
+        "leader",
+        "nation",
+        "number",
+        "province"
+      ],
+      "reviewed": true,
+      "review": "Owner approved 30 Nov 2026; headline and placeholders checked by Claude"
+    },
+    {
+      "id": "t293",
+      "kind": "player_deeds",
+      "era": 2,
+      "register": "broadsheet",
+      "headline": "{leader} TURNS DIPLOMATIC CRISIS INTO {nation} ADVANTAGE",
+      "story": "Seasoned observers admired {leader}'s steady nerve on {date} when rivals pressed {province}, leaving {nation} stronger without ruinous war. Prestige rose {number} points.",
+      "slots": [
+        "date",
+        "leader",
+        "nation",
+        "number",
+        "province"
+      ],
+      "reviewed": true,
+      "review": "Owner approved 30 Nov 2026; headline and placeholders checked by Claude"
+    },
+    {
+      "id": "t294",
+      "kind": "player_deeds",
+      "era": 3,
+      "register": "gazette",
+      "headline": "HARBOUR WORKS TRANSFORM {province} INTO {nation} GATEWAY",
+      "story": "Dredgers and stone quays funded under {leader} opened {province} to deep-draft liners by {date}, doubling {nation} customs trade. Pier frontage grew {number} yards.",
+      "slots": [
+        "date",
+        "leader",
+        "nation",
+        "number",
+        "province"
+      ],
+      "reviewed": true,
+      "review": "Owner approved 30 Nov 2026; headline and placeholders checked by Claude"
+    },
+    {
+      "id": "t295",
+      "kind": "player_deeds",
+      "era": 4,
+      "register": "popular",
+      "headline": "GENERATION OF PEACE REMEMBERED ACROSS {nation} ON {date}",
+      "story": "Veterans and schoolchildren joined {leader} on {date} marking {number} years since {nation} last suffered hostile occupation in {province}.",
+      "slots": [
+        "date",
+        "leader",
+        "nation",
+        "number",
+        "province"
+      ],
+      "reviewed": true,
+      "review": "Owner approved 30 Nov 2026; headline and placeholders checked by Claude"
+    },
+    {
+      "id": "t296",
+      "kind": "player_deeds",
+      "era": 1,
+      "register": "chronicle",
+      "headline": "FRONTIER OUTPOST BLOSSOMS INTO THRIVING {province} MART",
+      "story": "Travellers revisiting {province} on {date} scarcely recognised dusty crossroads turned thriving {nation} depots under {leader}. Population grew by {number} thousand.",
+      "slots": [
+        "date",
+        "leader",
+        "nation",
+        "number",
+        "province"
+      ],
+      "reviewed": true,
+      "review": "Owner approved 30 Nov 2026; headline and placeholders checked by Claude"
+    },
+    {
+      "id": "t297",
+      "kind": "player_deeds",
+      "era": 2,
+      "register": "wire",
+      "headline": "FOREIGN PRESS QUOTES {leader} ON {nation} PROGRESS",
+      "story": "Leading journals reprinted {leader}'s {date} address detailing {nation} canal and foundry targets touching {province}. Dispatches travelled {number} capitals overnight.",
+      "slots": [
+        "date",
+        "leader",
+        "nation",
+        "number",
+        "province"
+      ],
+      "reviewed": true,
+      "review": "Owner approved 30 Nov 2026; headline and placeholders checked by Claude"
+    },
+    {
+      "id": "t298",
+      "kind": "player_deeds",
+      "era": 3,
+      "register": "broadsheet",
+      "headline": "SCIENTIFIC SOCIETIES ELECT {nation} PATRONS IN {province}",
+      "story": "Astronomers and engineers in {province} named {leader} honorary patron on {date} for steady {nation} university funding. Observatories added {number} brass instruments.",
+      "slots": [
+        "date",
+        "leader",
+        "nation",
+        "number",
+        "province"
+      ],
+      "reviewed": true,
+      "review": "Owner approved 30 Nov 2026; headline and placeholders checked by Claude"
+    },
+    {
+      "id": "t299",
+      "kind": "player_deeds",
+      "era": 4,
+      "register": "gazette",
+      "headline": "SOCIAL COMPACT STEADIES {nation} FACTORIES ON {date}",
+      "story": "Conciliation boards backed by {leader} averted bitter lockouts across {province} on {date}, keeping {nation} exports flowing smoothly. Accords covered {number} mills.",
+      "slots": [
+        "date",
+        "leader",
+        "nation",
+        "number",
+        "province"
+      ],
+      "reviewed": true,
+      "review": "Owner approved 30 Nov 2026; headline and placeholders checked by Claude"
+    },
+    {
+      "id": "t300",
+      "kind": "player_deeds",
+      "era": 2,
+      "register": "popular",
+      "headline": "CARTOGRAPHERS MARK NEW {nation} RAILWAYS ACROSS {province}",
+      "story": "Fresh atlas plates engraved {date} trace bright red iron lines built under {leader} linking {nation} capitals with {province}. Maps record {number} new stations.",
+      "slots": [
+        "date",
+        "leader",
+        "nation",
+        "number",
+        "province"
+      ],
+      "reviewed": true,
+      "review": "Owner approved 30 Nov 2026; headline and placeholders checked by Claude"
+    }
+  ]
+}
