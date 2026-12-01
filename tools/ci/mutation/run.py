@@ -1,4 +1,4 @@
-"""Run a curated mutation sample in each engine implementation module."""
+"""Test an inverted guard from each eligible file in the production engine manifest."""
 from collections import Counter
 import json
 import os
@@ -7,20 +7,7 @@ import re
 import subprocess
 import tempfile
 
-MUTATIONS = {
-    "state.ts": [
-        ("isLeapYear(year)) return 29", "isLeapYear(year)) return 28"),
-        ("g.t = (g.t || 0) + 1", "g.t = (g.t || 0) + 2"),
-    ],
-    "migrate.ts": [
-        ("return clamp(raw, base * PRICE_MIN_MULT, base * PRICE_MAX_MULT);", "return raw;"),
-        ("g.marketGoods = {};", "g.marketGoods = [];"),
-    ],
-    "simulation.ts": [
-        ("1 + 0.04 * ex", "1 - 0.04 * ex"),
-        ("const minP = base * 0.25;", "const minP = base * 0.10;"),
-    ],
-}
+CONDITION = re.compile(r"(?m)^(?P<lead>[ \t]*if[ \t]*\()(?P<negation>!?)(?P<name>[A-Za-z_$][\w$]*(?:\.[A-Za-z_$][\w$]*)*)\)")
 TESTS = ["test_d0.js", "test_e4.js", "test_aud1.js", "test_save_resume_quick.js", "test_commands.js"]
 FAIL = re.compile(r"^(FAIL|FAILED|ERROR)\b", re.M)
 OUT = Path("mutation-results").resolve()
@@ -42,17 +29,35 @@ def run(tree, commands, logfile):
     return "pass"
 
 
-def probe(tree, source, original, old, new, index, tests):
-    if original.count(old) != 1:
-        return dict(file=source.name, status="uncovered", mutation=old)
-    line = original[:original.index(old)].count("\n") + 1
-    source.write_text(original.replace(old, new, 1))
+def sample(source, original):
+    """Invert one simple branch condition from the middle of each manifest file."""
+    matches = list(CONDITION.finditer(original))
+    if not matches:
+        return None
+    match = matches[len(matches)//2]
+    negation = "" if match["negation"] else "!"
+    replacement = match["lead"] + negation + match["name"] + ")"
+    mutant = original[:match.start()] + replacement + original[match.end():]
+    line = original.count("\n", 0, match.start()) + 1
+    return mutant, dict(file=source.name, line=line, mutation=match.group().strip(), replacement=replacement.strip())
+
+
+def probe(tree, source, baseline, index, tests):
+    original = source.read_text()
+    chosen = sample(source, original)
+    if not chosen:
+        return dict(file=source.name, status="uncovered", why="No supported branch pattern")
+    mutation, details = chosen
+    source.write_text(mutation)
     try:
         result = run(tree, [["python3", "build.py"]], f"{index}-build.log")
         if result != "pass":
-            return dict(file=source.name, line=line, status="invalid", mutation=old)
+            return dict(details, status="invalid")
+        bundle = tree / "dist/long-century.html"
+        if bundle.read_bytes() == baseline:
+            return dict(details, status="not bundled")
         result = run(tree, tests, f"{index}-tests.log")
-        return dict(file=source.name, line=line, status={"fail":"killed", "pass":"survived", "timeout":"timeout"}[result], mutation=old)
+        return dict(details, status={"fail": "killed", "pass": "survived", "timeout": "timeout"}[result])
     finally:
         source.write_text(original)
 
@@ -64,13 +69,11 @@ with tempfile.TemporaryDirectory() as temp:
     tests = [["node", name] for name in TESTS]
     if run(tree, [["python3","build.py"], *tests], "baseline.log") != "pass":
         raise SystemExit("Baseline tests must pass before measuring mutations")
-    reports = []
-    for name, patterns in MUTATIONS.items():
-        source = tree / "src" / "engine" / name
-        original = source.read_text()
-        for old, new in patterns:
-            reports.append(probe(tree, source, original, old, new, len(reports), tests))
-    by_file = {name: dict(Counter(r["status"] for r in reports if r["file"]==name)) for name in MUTATIONS}
+    manifest = json.loads((tree / "engine-files.json").read_text())
+    baseline = (tree / "dist/long-century.html").read_bytes()
+    reports = [probe(tree, tree / "src" / name, baseline, index, tests)
+               for index, name in enumerate(manifest)]
+    by_file = {name: dict(Counter(r["status"] for r in reports if r["file"] == name)) for name in manifest}
     (OUT / "report.json").write_text(json.dumps(dict(files=by_file, mutations=reports), indent=2))
     summary = "\n".join(f"- {name}: {counts}" for name, counts in by_file.items())
     print(summary)
