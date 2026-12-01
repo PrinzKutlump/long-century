@@ -28,10 +28,11 @@ OUT.mkdir(exist_ok=True)
 
 
 def run(tree, commands, logfile):
+    env = dict(os.environ, LC_BUILD=str(tree / "dist/long-century.html"))
     with (OUT / logfile).open("w") as log:
         for args in commands:
             try:
-                p = subprocess.run(args, cwd=tree, text=True, stdout=subprocess.PIPE,
+                p = subprocess.run(args, cwd=tree, env=env, text=True, stdout=subprocess.PIPE,
                                    stderr=subprocess.STDOUT, timeout=120)
             except subprocess.TimeoutExpired:
                 return "timeout"
