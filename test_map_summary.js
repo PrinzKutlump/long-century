@@ -49,6 +49,7 @@ vm.runInContext(`
 
 const messages = [];
 const worker = vm.createContext({
+ performance,
  self: { postMessage: (msg, transfer) => messages.push(structuredClone(msg, { transfer })) }
 });
 vm.runInContext(fs.readFileSync("dist/sim-worker.js", "utf8"), worker);
@@ -69,4 +70,16 @@ assert.ok(next.mapUpdate.indices.length <= start.mapUpdate.columns.owner.length)
 const reset = request({ id: 3, type: "sync", stateJson: start.stateJson });
 assert.ok(reset.mapUpdate.full);
 assert.equal(reset.mapUpdate.month, 0);
+worker.self.onmessage({ data: { id: 4, type: "mapTransferProbe" } });
+assert.equal(messages.length, 101);
+for (const [index, message] of messages.slice(0, -1).entries()) {
+ assert.equal(message.id, 4);
+ assert.equal(message.ok, true);
+ assert.ok(Number.isFinite(message.sentAt));
+ assert.equal(message.mapUpdate.full, false);
+ assert.equal(message.mapUpdate.month, index + 6);
+ assert.ok(message.mapUpdate.indices instanceof Uint16Array);
+ assert.equal(Object.hasOwn(message, "stateJson"), false);
+}
+assert.equal(messages.at(-1).probeComplete, true);
 console.log("PASS typed map snapshots, sparse updates, front changes, snapshot-only map reads and transferable worker updates.");

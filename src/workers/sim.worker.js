@@ -141,12 +141,30 @@ function workerPostMap(id, payload) {
   workerMapSummary = summary;
 }
 
+function workerProbeMapTransfer(id) {
+  newGame("MEX", 7);
+  workerMapSummary = captureMapSummary();
+  for (let index = 0; index < 105; index++) {
+    advanceCampaign(G.t);
+    const { summary, update, buffers } = workerMapUpdate();
+    workerMapSummary = summary;
+    if (index < 5) continue;
+    const sentAt = performance.timeOrigin + performance.now();
+    self.postMessage({ id, ok: true, mapUpdate: update, sentAt }, buffers);
+  }
+  self.postMessage({ id, ok: true, probeComplete: true });
+}
+
 self.onmessage = function (ev) {
   const msg = ev.data || {};
   const id = msg.id;
   try {
     if (msg.type === "ping") {
       self.postMessage({ id, ok: true, modelRev: MODEL_REV });
+      return;
+    }
+    if (msg.type === "mapTransferProbe") {
+      workerProbeMapTransfer(id);
       return;
     }
     if (msg.type === "newGame") {

@@ -360,6 +360,7 @@ async function copyPerformanceReport(){
   navigator.userAgent,
   "Screen "+screen.width+" × "+screen.height+" · Viewport "+innerWidth+" × "+innerHeight,
   performanceNumbers(performanceOverlay),
+  ...(mapTransferResult?[mapTransferResult]:[]),
   ...(Number.isFinite(errors)?["Errors "+errors]:[])
  ].join("\n");
  try{
@@ -374,10 +375,29 @@ async function copyPerformanceReport(){
   toast("Select and copy the performance report.");
  }
 }
+let mapTransferResult="",mapTransferRunning=false;
+ACT.measuremap=async()=>{
+ if(!LC_TEST_BUILD||mapTransferRunning||!window.LC_MEASURE_MAP_TRANSFER)return;
+ mapTransferRunning=true;
+ mapTransferResult="Measuring 100 map updates…";
+ openSettings();
+ try{
+  const {p95,max}=await window.LC_MEASURE_MAP_TRANSFER();
+  mapTransferResult="Map transfer · p95 "+p95.toFixed(3)+" ms · slowest "+max.toFixed(3)+" ms · target ≤ 1 ms per tick";
+ }catch(error){
+  mapTransferResult="Map test failed: "+error.message;
+ }finally{
+  mapTransferRunning=false;
+  if($("#map-transfer-result"))openSettings();
+ }
+};
 function performanceSettings(){
  return `<h3>Performance</h3><div class="setrow">
   <button class="btn sm" data-a="performance" aria-pressed="${!!performanceOverlay}">Show performance</button>
   <button class="btn sm" data-a="copyperformance">Copy report</button></div>
+  ${window.LC_MEASURE_MAP_TRANSFER?`<div class="setrow">
+   <button class="btn sm" data-a="measuremap"${mapTransferRunning?" disabled":""}>Measure map transfer</button>
+   <output id="map-transfer-result" aria-live="polite">${esc(mapTransferResult)}</output></div>`:""}
   <label class="performance-report" hidden>Performance report <textarea id="performance-report" readonly></textarea></label>`;
 }
 function openSettings(){const dark=(document.documentElement.dataset.theme||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"))==="dark",tz=UI.tz||1;

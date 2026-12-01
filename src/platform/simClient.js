@@ -63,3 +63,39 @@ export function createSimClient(onMapUpdate) {
     }
   };
 }
+
+// Use a separate campaign and measure the map delta by itself.
+export async function measureMapTransfer() {
+  const worker = new Worker(`${import.meta.env.BASE_URL}sim-worker.js`);
+  const samples = [];
+  let timeout;
+  try {
+    return await new Promise((resolve, reject) => {
+      timeout = setTimeout(() => reject(new Error("Map test timed out")), 90000);
+      worker.onerror = () => reject(new Error("Map test worker failed"));
+      worker.onmessage = ({ data }) => {
+        const receivedAt = performance.timeOrigin + performance.now();
+        if (!data.ok) {
+          reject(new Error(data.error || "Map test failed"));
+          return;
+        }
+        if (data.probeComplete) {
+          if (samples.length !== 100) {
+            reject(new Error("Map test did not return 100 samples"));
+            return;
+          }
+          samples.sort((a, b) => a - b);
+          resolve({ p95: samples[94], max: samples[99] });
+          return;
+        }
+        if (Number.isFinite(data.sentAt) && data.mapUpdate?.full === false) {
+          samples.push(Math.max(0, receivedAt - data.sentAt));
+        }
+      };
+      worker.postMessage({ type: "mapTransferProbe" });
+    });
+  } finally {
+    clearTimeout(timeout);
+    worker.terminate();
+  }
+}
