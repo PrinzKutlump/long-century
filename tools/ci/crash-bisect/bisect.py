@@ -20,8 +20,14 @@ def replay(tree, sha, seed, target):
     result = tree / "replayed.json"
     result.unlink(missing_ok=True)
     try:
-        subprocess.run(["python3", "build.py"], cwd=tree, check=True, timeout=120)
-        env = dict(os.environ, LC_BUILD=str(tree / "dist/long-century.html"))
+        env = os.environ.copy()
+        if (tree / "tools/build_source.js").exists():
+            subprocess.run(["npm", "ci"], cwd=tree, check=True, timeout=180)
+            subprocess.run(["npm", "run", "build"], cwd=tree, check=True, timeout=120)
+            env["LC_BUILD"] = str(tree / "dist/lc-app-bundle.js")
+        else:
+            subprocess.run(["python3", "build.py"], cwd=tree, check=True, timeout=120)
+            env["LC_BUILD"] = str(tree / "dist/long-century.html")
         subprocess.run(["node", "tools/stress/run.js", "--seed", str(seed), "--player", "SWI",
                         "--resume", "240,720,1080", "--out", str(result)], cwd=tree, env=env, timeout=600)
         if not result.exists():
