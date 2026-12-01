@@ -15,7 +15,7 @@ jobs:
       - uses: actions/setup-node@v7
         with:
           node-version: 22.16.0
-      - run: python3 build.py
+      - run: npm ci && npm run build
       - run: python3 tools/ci/arm-parity/campaign.py 7 x64
       - uses: actions/upload-artifact@v7
         with:
@@ -33,7 +33,7 @@ jobs:
       - uses: actions/setup-node@v7
         with:
           node-version: 22.16.0
-      - run: python3 build.py
+      - run: npm ci && npm run build
       - run: python3 tools/ci/arm-parity/campaign.py ${{ matrix.seed }} arm64
       - uses: actions/upload-artifact@v7
         with:
