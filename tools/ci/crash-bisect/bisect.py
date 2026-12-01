@@ -21,8 +21,9 @@ def replay(tree, sha, seed, target):
     result.unlink(missing_ok=True)
     try:
         subprocess.run(["python3", "build.py"], cwd=tree, check=True, timeout=120)
+        env = dict(os.environ, LC_BUILD=str(tree / "dist/long-century.html"))
         subprocess.run(["node", "tools/stress/run.js", "--seed", str(seed), "--player", "SWI",
-                        "--resume", "240,720,1080", "--out", str(result)], cwd=tree, timeout=600)
+                        "--resume", "240,720,1080", "--out", str(result)], cwd=tree, env=env, timeout=600)
         if not result.exists():
             return "skip"
         record = json.loads(result.read_text())
