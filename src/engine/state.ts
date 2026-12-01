@@ -77,6 +77,19 @@ export function getCalendarDateState(
   };
 }
 
+/* G.t counts months since January of startYear (src/state.js yearOf/monthOf), not days. */
+export function getCalendarDateFromMonths(
+  months: number = 0,
+  startYear: number = ENGINE_START_YEAR
+): CalendarDateState {
+  const t = Number.isFinite(months) ? Math.max(0, Math.floor(months)) : 0;
+  const baseYear = Number.isFinite(startYear) ? Math.floor(startYear) : ENGINE_START_YEAR;
+  const year = baseYear + Math.floor(t / 12);
+  const monthIndex = t % 12;
+  const monthName = ENGINE_MONTH_NAMES[monthIndex] || "January";
+  return { t, startYear: baseYear, year, month: monthIndex + 1, day: 1, monthIndex, monthName, dateLabel: `${monthName} ${year}` };
+}
+
 export function createInitialEngineState(
   options: InitialEngineStateOptions = {}
 ): InitialEngineState {
@@ -123,7 +136,7 @@ export function syncInitialEngineState(
   if (!g || !g.c) return g;
   if (!Number.isFinite(g.startYear)) g.startYear = ENGINE_START_YEAR;
 
-  const cal = getCalendarDateState(g.t || 0, g.startYear);
+  const cal = getCalendarDateFromMonths(g.t || 0, g.startYear);
 
   for (const tag of Object.keys(g.c)) {
     const c = g.c[tag];
@@ -197,7 +210,7 @@ export function advanceEngineDate(
   months: number = 1
 ): InitialEngineState {
   const delta = Number.isFinite(months) ? Math.max(0, Math.floor(months)) : 1;
-  const nextCal = getCalendarDateState(state.t + delta, state.startYear);
+  const nextCal = getCalendarDateFromMonths(state.t + delta, state.startYear);
   return {
     ...state,
     ...nextCal,

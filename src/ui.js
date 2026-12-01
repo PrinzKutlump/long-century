@@ -265,6 +265,7 @@ function applySaveDefaults(g){
    if(w.unspent===undefined)w.unspent=null;
   }
  }
+ if(typeof ensureExt==="function")ensureExt(g);
  return report;
 }
 

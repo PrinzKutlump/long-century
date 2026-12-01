@@ -76,6 +76,9 @@ function spreadForces(c){const mine=G.armies.filter(a=>a.o===c.tag&&!a.naval&&!a
  let i=0;for(const{p}of prs){const n=quota[p.id]||0;if(n<=0)continue;let a=G.armies.find(x=>x.o===c.tag&&x.loc===p.id&&!x.naval&&!x.reb);if(!a){a=mkArmy(c.tag,p.id,{},false);G.armies.push(a);}a.u.push(...ord.slice(i,i+n));i+=n;}
  if(i<ord.length){let a=G.armies.find(x=>x.o===c.tag&&x.loc===prs[0].p.id&&!x.naval&&!x.reb);if(!a){a=mkArmy(c.tag,prs[0].p.id,{},false);G.armies.push(a);}a.u.push(...ord.slice(i));}
  G.armies=G.armies.filter(a=>a.u.length);}
+/* P1a (#463): all new Phase 1-4 state lives under an ext block (p.x is already the map coordinate). Defaults are safe: every rule flag is off, so the game plays as before. */
+function ensureExt(g){const x=g.ext||(g.ext={});if(x.rev==null)x.rev=1;const r=x.rules||(x.rules={});for(const k of["econ2","society2","techTrade2","war2"])if(typeof r[k]!=="boolean")r[k]=false;
+ for(const c of Object.values(g.c))if(!c.ext||typeof c.ext!=="object")c.ext={};for(const p of g.plist||[])if(!p.ext||typeof p.ext!=="object")p.ext={};return g;}
 /* ---------- a new game ---------- */
 function newGame(player,seed){buildAdj();G={v:1,t:0,seed:seed||12345,player:player||null,c:{},prov:{},plist:[],armies:[],wars:[],price:{},pricePrev:{},log:[],msgs:[],cbs:[],ev:{},gp:[],stats:{}};UID=1;
  _SL={landAt:{},navAt:{},navP:{},c:{}};PIPE={};LVG={};
@@ -97,4 +100,4 @@ function newGame(player,seed){buildAdj();G={v:1,t:0,seed:seed||12345,player:play
  calibrate();seedCash();for(let k=0;k<4;k++)econMonth(true);base();
  for(let r=0;r<3;r++){econMonth(true);for(const tag in G.c){const c=G.c[tag],st=c.stat,inc=(st.taxes||0)+(st.tariffs||0),out=(st.pay||0)+(st.gov||0);if(inc>0){const k=clamp(out*1.03/inc,.2,3);c.tax=c.tax.map(x=>clamp(x*k,.02,.8));}}}
  for(let i=0;i<2;i++)econMonth(true);for(const tag in G.c){const c=G.c[tag];c.tr=Math.max(50,(c.stat.taxes||0)*3);c.inv=0;c.debt=0;}
- for(const tag in G.c){const c=G.c[tag];if(typeof litOf==="function")c.stat.lit=litOf(c);}if(typeof rankPowers==="function")rankPowers();return G;}
+ for(const tag in G.c){const c=G.c[tag];if(typeof litOf==="function")c.stat.lit=litOf(c);}if(typeof rankPowers==="function")rankPowers();ensureExt(G);return G;}
