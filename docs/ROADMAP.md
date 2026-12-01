@@ -30,6 +30,15 @@ The stages of MASTER_PLAN §3 stay, with two Android stages put in front of the 
 | **H. Whole world, art and sound** | Every corner of the map and the era's look and sound | MP11–MP14, AR1–AR8, UI2, UI4, UI6, UI7, UI8, UI10, UI12, UI13, SC2, SC4, CA2–CA5, #6 CA1, #43, #94 MUS1, #41, #70, #66 | Art budgets; every nation playable |
 | **I. Release** | On Google Play | PROG1c, RL4, RL5, RL6, SC5, #95 REL1, #40 (1917 scenario) | Phone gate, licences, store checks |
 
+### 2.1 Plan v3.1 additions (1 Dec 2026, B88; full wave order: MASTER_PLAN §3, regenerated here by #474)
+
+| Wave | New tickets |
+|---|---|
+| 1 | QA6 finite-state invariant, QA7 core-hash check, SV6 one save skip list, VM1 map summary contract, MAP0 map engine trial (PixiJS vs MapLibre GL) |
+| 2 | PF0 daily-clock speed test (before DAY3–DAY7), UIR2 budget sheet (cost → lever → effect), UIR3 top bar |
+| 3B | PO7 bureaucratic capacity and institutions, RS10 innovation spread |
+| 4 | H6 events for Europe, the Americas and Asia |
+
 ## 3. Feature map
 
 Each table: what the player gets, how it works (the mechanics, short; full text in DESIGN), where it is tracked, and its status.
