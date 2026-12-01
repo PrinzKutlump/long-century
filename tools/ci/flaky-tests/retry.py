@@ -1,5 +1,6 @@
 """Repeat each failed engine test from the scheduled full workflow three times."""
 import json
+import os
 from pathlib import Path
 import re
 import subprocess
@@ -29,8 +30,9 @@ def run(name, attempt):
         if archive.wait():
             raise RuntimeError("git archive failed")
         subprocess.run(["python3", "build.py"], cwd=dest, check=True)
+        env = dict(os.environ, LC_BUILD=str(dest / "dist/long-century.html"))
         try:
-            result = subprocess.run(["node", name], cwd=dest, text=True, stdout=subprocess.PIPE,
+            result = subprocess.run(["node", name], cwd=dest, env=env, text=True, stdout=subprocess.PIPE,
                                     stderr=subprocess.STDOUT, timeout=900)
             (OUT / f"{name}.{attempt}.log").write_text(result.stdout)
             return "fail" if result.returncode or FAIL.search(result.stdout) else "pass"
