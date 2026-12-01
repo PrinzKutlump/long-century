@@ -1,0 +1,24 @@
+name: UI readability
+on:
+  pull_request:
+    types: [opened, reopened, synchronize, labeled]
+permissions:
+  contents: read
+jobs:
+  test:
+    if: contains(github.event.pull_request.labels.*.name, 'ui')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 100
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      - run: npm ci && npm run build
+      - run: npm install --prefix "$RUNNER_TEMP/a11y" axe-core@4.10.3 && pip install playwright
+      - run: python tools/ci/readability/audit.py
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: readability-findings
+          path: readability.json
