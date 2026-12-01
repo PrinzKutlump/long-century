@@ -565,7 +565,7 @@
    "id": "B49",
    "ask": "Historical great projects added for each region and nation",
    "status": "unverified",
-   "note": "from owner, Claude chat 27 Nov 2026"
+   "note": "from owner, Claude chat 27 Nov 2026; follow-up #494"
   },
   {
    "id": "B50",
@@ -670,7 +670,7 @@
    "id": "B67",
    "ask": "Landscape only: the game is played with the phone held sideways; revise the plans, layout rules and tickets for landscape",
    "status": "unverified",
-   "note": "from owner, Claude chat 28 Nov ('Go for landscape only and revise plans accordingly')"
+   "note": "from owner, Claude chat 28 Nov ('Go for landscape only and revise plans accordingly'); follow-up #496"
   },
   {
    "id": "B68",
@@ -790,31 +790,31 @@
    "id": "B84",
    "ask": "Phase 1 economic loop and construction pipeline: production methods, local vs market price, infrastructure and market access, sector construction queue, private investment pool (gap-fill of the existing economy; new state under x, flags off by default). Issue #462",
    "status": "unverified",
-   "note": "from owner, Claude chat, 2026-12-01"
+   "note": "from owner, Claude chat, 2026-12-01; follow-up #495"
   },
   {
    "id": "B85",
    "ask": "Phase 2 pops, interest groups, laws and institutions: group clout and approval, bureaucratic capacity, institution levels, probabilistic law enactment. Issue #462",
    "status": "unverified",
-   "note": "from owner, Claude chat, 2026-12-01"
+   "note": "from owner, Claude chat, 2026-12-01; follow-up #492"
   },
   {
    "id": "B86",
    "ask": "Phase 3 technology, trade and diplomacy: innovation spread, tech modifiers, bilateral trade routes with tariffs and convoys, diplomatic actions and infamy. Issue #462",
    "status": "unverified",
-   "note": "from owner, Claude chat, 2026-12-01"
+   "note": "from owner, Claude chat, 2026-12-01; follow-up #497"
   },
   {
    "id": "B87",
    "ask": "Phase 4 frontline warfare and mobilization (title cut off in the ask; assumed). Issue #462",
    "status": "unverified",
-   "note": "from owner, Claude chat, 2026-12-01"
+   "note": "from owner, Claude chat, 2026-12-01; follow-up #493"
   },
   {
    "id": "B88",
    "ask": "Adopt master plan v3.1: four waves with checkpoints, no scope cut; daily clock speed test with fallback; calibration time limits; owner play session at every gate; releases in steps; simulation in a worker with a fixed map summary and a map engine trial; deep simulation, few levers (budget sheet and top bar); cheat stays test-build only; DeepSeek not adopted. Issue #472",
    "status": "unverified",
-   "note": "from owner, Claude chat, 2026-12-01"
+   "note": "from owner, Claude chat, 2026-12-01; follow-up #480"
   }
  ]
 }
