@@ -1,0 +1,24 @@
+name: Engine mutation sample
+on:
+  schedule:
+    - cron: '29 4 * * 0'
+  workflow_dispatch:
+  pull_request:
+    paths: ['.github/workflows/mutation.yml', 'tools/ci/mutation/**']
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 110
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      - run: python tools/ci/mutation/run.py
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: engine-mutation-results
+          path: mutation-results/
