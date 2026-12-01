@@ -212,17 +212,17 @@ self.onmessage = function (ev) {
       const { summary, update, buffers } = workerMapUpdate();
       const stateJson = workerLiveSnapshotJSON();
       const packedSave = workerCompressSave(saveJSON());
-      self.postMessage({
-        id,
-        ok: true,
-        t: G.t,
-        challengeEnded: !!res.challengeEnded,
-        reportDone: !!res.reportDone,
-        stateJson,
-        packedSave,
-        mapUpdate: update,
-        ...(msg.measureDelivery ? { sentAt: performance.timeOrigin + performance.now() } : {})
-      }, buffers);
+      const timing = () => msg.measureDelivery ? { sentAt: performance.timeOrigin + performance.now() } : {};
+      const reply = {
+        id, ok: true, t: G.t, challengeEnded: !!res.challengeEnded,
+        reportDone: !!res.reportDone, stateJson, packedSave
+      };
+      if (msg.splitMap) {
+        self.postMessage({ id, ok: true, type: "turnMap", t: G.t, mapUpdate: update, ...timing() }, buffers);
+        self.postMessage({ ...reply, ...timing() });
+      } else {
+        self.postMessage({ ...reply, mapUpdate: update, ...timing() }, buffers);
+      }
       workerMapSummary = summary;
       return;
     }

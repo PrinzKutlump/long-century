@@ -16,8 +16,12 @@ export function createSimClient(onMapUpdate) {
         const msg = ev.data || {};
         const job = pending.get(msg.id);
         if (!job) return;
+        if (msg.type === "turnMap") {
+          job.mapUpdate = msg.mapUpdate;
+          return;
+        }
         pending.delete(msg.id);
-        if (msg.ok) job.resolve(msg);
+        if (msg.ok) job.resolve(job.mapUpdate ? { ...msg, mapUpdate: job.mapUpdate } : msg);
         else job.reject(new Error(msg.error || "Simulation worker error"));
       };
       worker.onerror = err => {
@@ -48,7 +52,7 @@ export function createSimClient(onMapUpdate) {
     async advanceMonth({ expectedMonth, stateJson }) {
       busy = true;
       try {
-        const result = await call({ type: "advance", expectedMonth, stateJson });
+        const result = await call({ type: "advance", expectedMonth, stateJson, splitMap: true });
         if (result.mapUpdate) onMapUpdate?.(result.mapUpdate);
         return result;
       } finally {
@@ -73,7 +77,7 @@ function summarizeTransfer(samples) {
 // Only one probe message is in flight. The worker prepares deltas before timing starts.
 export async function measureMapTransfer() {
   const worker = new Worker(`${import.meta.env.BASE_URL}sim-worker.js`);
-  const delivery = { map: [], control: [], turn: [] };
+  const delivery = { map: [], control: [], turn: [], turnMap: [] };
   let paired;
   let timeout;
   try {
@@ -87,17 +91,23 @@ export async function measureMapTransfer() {
           return;
         }
         if (paired) {
+          if (data.type === "turnMap") {
+            if (data.t >= 6) delivery.turnMap.push(Math.max(0, receivedAt - data.sentAt));
+            return;
+          }
           if (data.t >= 6 && Number.isFinite(data.sentAt)) {
             delivery.turn.push(Math.max(0, receivedAt - data.sentAt));
           }
           if (data.t === 105) {
             try {
-              resolve({ ...paired, turn: summarizeTransfer(delivery.turn) });
+              resolve({
+                ...paired, turn: summarizeTransfer(delivery.turn), turnMap: summarizeTransfer(delivery.turnMap)
+              });
             } catch (error) {
               reject(error);
             }
           } else {
-            worker.postMessage({ type: "advance", expectedMonth: data.t ?? 0, measureDelivery: true });
+            worker.postMessage({ type: "advance", expectedMonth: data.t ?? 0, measureDelivery: true, splitMap: true });
           }
           return;
         }
