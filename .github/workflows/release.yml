@@ -70,6 +70,10 @@ jobs:
             mkdir -p _site/nightly
             tar -xzf long-century-nightly-web.tar.gz -C _site/nightly
           fi
+      - name: Add CI trends
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python tools/ci/trends/build.py _site/trends
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site
