@@ -26,6 +26,7 @@ jobs:
           github-token: ${{ github.token }}
           pattern: engine-logs-shard-*
           path: original
+      - run: npm ci && npm run build
       - run: python3 tools/ci/flaky-tests/retry.py
       - uses: actions/upload-artifact@v7
         with:

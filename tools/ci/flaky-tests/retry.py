@@ -3,6 +3,7 @@ import json
 import os
 from pathlib import Path
 import re
+import shutil
 import subprocess
 import tempfile
 
@@ -29,8 +30,8 @@ def run(name, attempt):
         archive.stdout.close()
         if archive.wait():
             raise RuntimeError("git archive failed")
-        subprocess.run(["python3", "build.py"], cwd=dest, check=True)
-        env = dict(os.environ, LC_BUILD=str(dest / "dist/long-century.html"))
+        shutil.copytree(ROOT / "dist", dest / "dist")
+        env = dict(os.environ, LC_BUILD=str(dest / "dist/lc-app-bundle.js"))
         try:
             result = subprocess.run(["node", name], cwd=dest, env=env, text=True, stdout=subprocess.PIPE,
                                     stderr=subprocess.STDOUT, timeout=900)
