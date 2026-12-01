@@ -10,7 +10,7 @@ Lead a country from 1836 through 1936 in a single-player historical strategy gam
 
 ## Build
 
-Run `python3 build.py` from the repository root. Open `dist/long-century.html` in a browser. Node.js 22 can run the engine tests listed in [tests-quick.txt](tests-quick.txt).
+Run `python3 build.py` from the repository root. Open `dist/long-century.html` in a browser. To build and test the Android/PWA runtime, use Node.js 22.13+ and run `npm ci` then `npm run build`. This build is the input for the engine tests in [tests-quick.txt](tests-quick.txt) and the Playwright probes.
 
 ## Project
 

@@ -3,7 +3,7 @@
  * historic detail is unknown and never a refund. Loads testdata/prev_build_save.txt (a pre-schema build) and
  * testdata/seed7_{1840,1866,1934}.txt (saved by older model revisions), plus a fresh save with pending work. Each is
  * saved and restored twice and run a further 12 months: no duplicated completion, no lost commitment, no refund, no NaN, and the
- * run is identical to one that was never saved. Runs on the built game (dist/long-century.html). */
+ * run is identical to one that was never saved. Runs on the Vite build (dist/lc-app-bundle.js). */
 const fs = require("node:fs");
 const zlib = require("node:zlib");
 const { engine, nonFinite } = require("./tools/a4_lib");

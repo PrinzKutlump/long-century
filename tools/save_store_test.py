@@ -9,9 +9,9 @@ of the 1866 fixture at 4x CPU throttle; a refused write gives a plain message; n
 import sys
 from pathlib import Path
 from playwright.sync_api import sync_playwright
+from game_preview import chrome_path, game_url
 
 ROOT = Path(__file__).resolve().parents[1]
-URL = (ROOT / "dist/long-century.html").as_uri()
 FIX = (ROOT / "testdata/seed7_1866.txt").read_text().strip()
 fails = []
 
@@ -21,15 +21,15 @@ def check(name, ok, extra=""):
         fails.append(name)
 
 with sync_playwright() as p:
-    b = p.chromium.launch(executable_path="/usr/bin/google-chrome", args=["--no-sandbox"])
+    b = p.chromium.launch(executable_path=chrome_path(), args=["--no-sandbox"])
     ctx = b.new_context(viewport={"width": 390, "height": 800})
     net = []
-    ctx.on("request", lambda r: net.append(r.url) if not r.url.startswith(("file:", "blob:", "data:")) else None)
+    ctx.on("request", lambda r: net.append(r.url) if not r.url.startswith((game_url(), "blob:", "data:")) else None)
     pg = ctx.new_page()
     dialogs = []
     pg.on("dialog", lambda d: (dialogs.append(d.message), d.dismiss()))
-    pg.add_init_script("""if(location.protocol==='file:'&&!localStorage.getItem('seeded')){localStorage.setItem('seeded','1');localStorage.setItem('vic.auto','OLD');localStorage.setItem('vic.s1','OLD');}""")
-    pg.goto(URL)
+    pg.add_init_script("""if(!localStorage.getItem('seeded')){localStorage.setItem('seeded','1');localStorage.setItem('vic.auto','OLD');localStorage.setItem('vic.s1','OLD');}""")
+    pg.goto(game_url())
     pg.wait_for_function("typeof SAVES!=='undefined'&&typeof G!=='undefined'&&!!document.getElementById('start')", timeout=20000)
     check("old localStorage saves offered once and removed", len(dialogs) == 1 and pg.evaluate("localStorage.getItem('vic.auto')===null&&localStorage.getItem('vic.s1')===null"))
     pg.evaluate("SAVES.set('big','x'.repeat(5000000))")
@@ -52,8 +52,12 @@ with sync_playwright() as p:
     pg.wait_for_function("(SAVES.get('vic.auto')||'').startsWith('V2:')&&!UI.autosaveFailed", timeout=30000)
     check("autosave lands in the store", True)
     pg.evaluate("indexedDB.deleteDatabase('vic')")
-    msg = pg.evaluate("""new Promise(r=>{const t=toast;window.toast=m=>r(m);SAVES.set=()=>Promise.reject(new Error('full'));slotSave(3);setTimeout(()=>r('none'),8000);})""")
+    pg.evaluate("""SAVES.set=()=>Promise.reject(new DOMException('Web quota reached','QuotaExceededError')); slotSave(3)""")
+    msg = pg.locator("#ticker").inner_text()
     check("refused write gives a plain message", "no room" in msg, msg)
+    check("Settings shows the failure and offers Export file",
+          "QuotaExceededError: Web quota reached" in pg.locator("#modal").inner_text()
+          and pg.locator("#modal [data-a=savefile]").inner_text() == "Export file")
     check("no network calls", not net, net[:3])
     b.close()
 sys.exit(1 if fails else 0)

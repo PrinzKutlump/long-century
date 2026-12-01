@@ -124,7 +124,23 @@ Why first: the 30 fps gate can't be judged without a number from the phone, the 
 
 **Check 1** (owner round: `docs/OWNER_TEST.md`, tests 1 to 4): the game saves and loads on the A56; a Phone check with fps for an idle map and for a pan; the PixiJS probe runs in CI; the PF1 profile report is posted.
 
-#### Step 2: Daily clock and speed
+#### Step 2: The real map (owner, 29 Nov 2026, B81: the game is played on the map, so it comes before everything else)
+
+Standard: `docs/MAP_STANDARD.md` (MAPSTD1 #389). Every ticket below must quote its numbers, and every map PR must quote an A56 Atlas fps reading with days running (gate: 30 fps or more).
+
+| Ticket | Work | Agent |
+|---|---|---|
+| #14 | PB4: real geodata run in the public repo (coasts, borders, rivers) | Codex |
+| #144 | MAPDATA1: real province shapes as a geometry asset | Codex |
+| #114 | MAP1: PixiJS renderer layers, level of detail, labels | Codex |
+| #374 | MAPLOOK1: terrain and style, after the owner picks one of three samples | AI Studio |
+| #373 | MAPFEEL1: natural pinch, drag inertia and easing | Codex |
+| #349, #350 | MAPPERF1 and MAPPERF2: reuse badges and labels; antialias and resolution tested on the A56 | Codex |
+| #379, #380 | NAVBUG1 fleets never on land; RAILBUG1 no rail across water | Codex |
+
+**Check 2** (owner round: `docs/OWNER_TEST.md`, map test): real coasts and borders, terrain visible, drag and pinch feel natural, Atlas at 30 fps or more with days running, no ship on land, no rail across the Caspian.
+
+#### Step 3: Daily clock and speed
 
 | Ticket | Work | Agent |
 |---|---|---|
@@ -133,24 +149,19 @@ Why first: the 30 fps gate can't be judged without a number from the phone, the 
 | #108 | DAY4: construction on the daily clock | Codex |
 | #112, #377 | DAY8 + SPEED1: pause and speeds 1 to 5 (one PR; #377 holds the owner's checks) | Codex |
 | #289 | QOL-M1d: staged orders and 1-tap Undo before End Day (BUILD2 relies on it) | Codex |
-| #350 | MAPPERF2: antialias and resolution settings tested on the A56 | Codex |
 
-**Check 2** (owner round: `docs/OWNER_TEST.md`, tests 1 to 5 at every speed): pause and speeds 1 to 5 work; night stress shows 0 resume drift; desktop at or under 4 ms per day; A56 month time recorded in a Phone check.
+**Check 3** (owner round: `docs/OWNER_TEST.md`, tests 1 to 5 at every speed): pause and speeds 1 to 5 work; night stress shows 0 resume drift; desktop at or under 4 ms per day; A56 month time recorded in a Phone check.
 
-#### Step 3: Moving map and calmer screen (closes the M1 gate)
+#### Step 4: Moving armies and calmer screen (closes the M1 gate)
 
 | Ticket | Work | Agent |
 |---|---|---|
-| #114 | MAP1: PixiJS renderer layers and level of detail | Codex |
-| #144 | MAPDATA1: province shapes as a geometry asset (only the part MAP1 needs) | Codex |
-| #373 | MAPFEEL1: natural pinch, drag inertia and easing | Codex |
 | #107 | DAY3: movement and war on the daily clock | Codex |
 | #115 | MAP2: armies and fleets move on the map | Codex |
-| #379 | NAVBUG1: fleets drawn at sea or in port, never on land | Codex |
 | #116 | MAP3: buildings and railways appear on the map | Codex |
 | #375 | UIDENSITY1: smaller, calmer UI; map at least 55% of width (absorbs LAND6 #316) | Codex |
 
-**Check 3 = M1 gate** (owner round: `docs/OWNER_TEST.md`, all tests plus the moving-armies test).
+**Check 4 = M1 gate** (owner round: `docs/OWNER_TEST.md`, all tests plus the moving-armies test).
 
 #### Alongside (any time; none blocks a step)
 
@@ -158,17 +169,27 @@ Why first: the 30 fps gate can't be judged without a number from the phone, the 
 |---|---|---|---|
 | #376 | BUILD2: new build menu, option D (owner, 29 Nov) | Codex | Claude writes the design doc first; owner approves before code |
 | #378 | DETAIL1: three facts per Lens, refined (owner, 29 Nov) | Codex | |
-| #374 | MAPLOOK1: drawn borders and terrain shading | AI Studio | style sample to the owner first |
 | #380 | RAILBUG1: no railway across water | Codex | |
 | #355 | CIUI1: browser tier runs when UI files change | Codex (Claude proposed) | small CI change |
 | #357 | REL0: versionCode follows the build number | Codex (Claude proposed) | pairs with KEY1 |
 | #346 | MS1: milestones end on progress (B75) | Claude | |
 
+#### Pictures (owner, 30 Nov 2026: "Assign them to ai studio for m1 in main plan")
+
+Plan: `docs/IMAGE_PRODUCTION.md` and `docs/ASSET_PLAN.md` (PR #399). The owner makes the pictures in AI Studio's image tool (free route); Claude reviews each batch; Codex builds the prep tool. None of this blocks a step's check, and the owner put it in M1; map work keeps first claim on Codex. ART1440 #228 (PR #392, sizes) is back in M1 because the batches use it.
+
+| Ticket | Work | Agent | Note |
+|---|---|---|---|
+| #402 | IMGB1: trial batch of 12 event pictures, then batches B2 to B6 (about 105 pictures in all) | AI Studio (owner runs the tool) | B2 to B6 open one at a time after the trial passes |
+| #400 | ASSETCARD1: style card and batch card B1 | Claude | done in PR #399 |
+| #401 | IMGPREP1: `tools/img_prep.py` (resize, WebP, cut-out, manifest rows) | Codex | small tool; needed before the first merge of pictures |
+| #228 | ART1440: 1440p sizes and export settings | AI Studio | PR #392 ready |
+
 #### Moved to M2 on 29 Nov 2026 (owner: "Yes do it")
 
 None of these blocks the M1 gate. #148 HP2, #170 PL4 and #353 SAVEMIG1 open M2, because they must land before any new provinces (HPW1 #174).
 
-#148 HP2, #170 PL4, #353 SAVEMIG1, #358 SEC1, #360 CAL2, #359 DOC2, #149 SEA1, #227 LAND6 tablets, #228 ART1440, #300 AQ3, #319 A20, #14 PB4, #136 MAP5, #91 AND7 (back to M1 only if PF1 shows the month is too slow on the A56), #85 A11 (tap_probe already passes; the owner test watches it). #316 LAND6 Works header is folded into #375 and #376.
+#148 HP2, #170 PL4, #353 SAVEMIG1, #358 SEC1, #360 CAL2, #359 DOC2, #149 SEA1, #227 LAND6 tablets, #300 AQ3, #319 A20, #14 PB4, #136 MAP5, #91 AND7 (back to M1 only if PF1 shows the month is too slow on the A56), #85 A11 (tap_probe already passes; the owner test watches it). #316 LAND6 Works header is folded into #375 and #376.
 
 #### Owner decisions for M1
 
@@ -250,7 +271,7 @@ Tickets per milestone and agent:
 | Milestone | Codex | AI Studio | Owner | Claude |
 |---|---|---|---|---|
 | M0 | 12 | 3 | 1 | 1 |
-| M1 | 28 | 1 | 0 | 2 (plus BUILD2 design and all reviews) |
+| M1 | 31 | 1 | 0 | 2 (plus BUILD2 design and all reviews) |
 | M2 | 25 | 11 | 0 | 2 |
 | M3 | 19 | 3 | 0 | 0 |
 | M4 | 0 | 1 | 0 | 0 |

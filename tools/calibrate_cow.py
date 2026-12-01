@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Compare the game with Correlates of War data, 1836-1936, and write docs/CALIBRATION_REPORT.md.
 
-Calibration only: reads the built game (dist/long-century.html, run `python3 build.py` first) through
+Calibration only: reads the built game (dist/lc-app-bundle.js, run `npm run build` first) through
 tools/cal_harness.js and never changes engine code.
 
   python3 tools/calibrate_cow.py                  # runs seeds 7 3 11 (about 90 s each, 2 at a time)

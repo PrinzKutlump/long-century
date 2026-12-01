@@ -26,6 +26,7 @@ from playwright.sync_api import sync_playwright
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import build_mode_test as B
+from game_preview import chrome_path, game_url
 from build_mode_test import check, open_page, start_fresh, start_1866, TABLOG, ADVANCE, STATUS, ORDERS, reload_and_continue
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -447,8 +448,8 @@ def main():
     if a.no_layout and "layout" in only: only.remove("layout")
     if a.no_hash and "unchanged" in only: only.remove("unchanged")
     with sync_playwright() as p:
-        b = p.chromium.launch(executable_path="/usr/bin/google-chrome", args=["--no-sandbox"])
-        pg0 = b.new_page(); pg0.goto(B.GAME); pg0.locator("#start h1").wait_for()
+        b = p.chromium.launch(executable_path=chrome_path(), args=["--no-sandbox"])
+        pg0 = b.new_page(); pg0.goto(game_url()); pg0.locator("#start h1").wait_for()
         B.GOODN.update(pg0.evaluate("Object.fromEntries(Object.keys(GOODS).map(g => [g, GOODS[g].n.toLowerCase()]))")); pg0.close()
         for name in only:
             if name in SC:

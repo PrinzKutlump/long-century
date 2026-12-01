@@ -739,7 +739,7 @@
    "id": "B77",
    "ask": "Merge the retro and review PRs; recheck and refine the M1 plan (owner's words: 'Merge. And recheck m1 plan and refine it')",
    "status": "unverified",
-   "note": "from owner, Claude chat 29 Nov 2026, #363; tickets #364, #365, #366; 29 Nov: playtest tickets #372-#380 added to the steps, 15 tickets moved to M2, #316 folded (owner: \"Yes do it\")"
+   "note": "from owner, Claude chat 29 Nov 2026, #363; tickets #364, #365, #366; 29 Nov: playtest tickets #372-#380 added to the steps, 15 tickets moved to M2, #316 folded (owner: \"Yes do it\"); #364 adds test-build frame and month timing plus clipboard report; A56 check remains"
   },
   {
    "id": "B78",
@@ -754,14 +754,37 @@
    "ask": "First A56 test of build-110 (owner words: 'Opened in 5 sec. Provinces selected. Map zooms and drags. But doesn't feel natural or smooth ... Autosaving and self save not worked ng ... Railways through caspian.'). Tickets #372-#380, owner request #371",
    "status": "partial",
    "nosrc": true,
-   "note": "from owner, Claude chat 29 Nov 2026, #371; tickets #372-#380 (SAVEBUG1, MAPFEEL1, MAPLOOK1, UIDENSITY1, BUILD2, SPEED1, DETAIL1, NAVBUG1, RAILBUG1)"
+   "note": "from owner, Claude chat 29 Nov 2026, #371; tickets #372-#380 (SAVEBUG1, MAPFEEL1, MAPLOOK1, UIDENSITY1, BUILD2, SPEED1, DETAIL1, NAVBUG1, RAILBUG1); #372 Android save regression: node tools/android_save_test.mjs on the debug APK; Galaxy A56 verification per #370"
   },
   {
    "id": "B80",
    "ask": "Claude builds nothing in M1; Codex builds with Claude's instructions and supervision (owner words: 'Dont take anything. Let codex built with your instructions and supervision')",
-   "status": "partial",
+   "status": "done",
+   "done": "2026-11-29",
    "nosrc": true,
    "note": "from owner, Claude chat 29 Nov 2026, #382; ticket #382; M1 plan agent columns changed"
+  },
+  {
+   "id": "B81",
+   "ask": "The game is played on the map, every other thing comes later; the current map is bare bone and not up to standards (owner words, 29 Nov 2026)",
+   "status": "partial",
+   "nosrc": true,
+   "note": "from owner, Claude chat 29 Nov 2026, #388; ticket #389 MAPSTD1; docs/MAP_STANDARD.md; M1 plan: real map is Step 2, before the daily clock"
+  },
+  {
+   "id": "B82",
+   "ask": "Why AI Studio does not deliver reliably; plan and recommendation for art, music, portraits, maps, models; keep AI Studio or find a replacement (owner words, 30 Nov 2026)",
+   "status": "partial",
+   "nosrc": true,
+   "note": "from owner, Claude chat 30 Nov 2026, #397; ticket #398; docs/ASSET_PLAN.md"
+  },
+  {
+   "id": "B83",
+   "ask": "Start M1 work through agents one by one, five tickets at once (#368, #364, #349, #141, #102), keeping token use low without lowering quality",
+   "status": "partial",
+   "note": "from ",
+   "probe": "ui5.js::function tapAt",
+   "waits": "M1 tickets #368, #364, #349, #141, #102 are in progress with Codex"
   }
  ]
 }

@@ -26,8 +26,8 @@ for (const name of readdirSync(__dirname).filter(name => /^test_.*\.js$/.test(na
   if (run.error) quiet ? transcript.push(String(run.error)) : console.error(run.error);
  }
 }
-/* V2c.8: the browser layout check runs whenever Chrome is installed (it needs dist/long-century.html, so run build.py first) */
-if (existsSync("/usr/bin/google-chrome") && existsSync(__dirname + "/dist/long-century.html")) {
+/* V2c.8: the browser layout check runs whenever Chrome is installed (it needs the Vite build, so run npm run build first) */
+if (existsSync("/usr/bin/google-chrome") && existsSync(__dirname + "/dist/index.html")) {
  const started = performance.now();
  ran++;
  const run = spawnSync("python3", ["tools/layout_check.py"], { cwd: __dirname, encoding: "utf8" });
