@@ -39,6 +39,14 @@ The lettered stages below are kept as the ticket lists and now sit inside the wa
 | 3B | PO7 bureaucratic capacity and institutions, RS10 innovation spread |
 | 4 | H6 events for Europe, the Americas and Asia |
 
+### 2.2 Plan v3.2 additions (2 Dec 2026, B89, from the external review)
+
+| Wave | New tickets |
+|---|---|
+| 1 | AND9 Play target API 36 and safe areas, AND10 16 KB native check, SV7 native save backup ring, GIT1 repository weight, CI1 workflows to tiers |
+| 2 | MAP6 map texture and GPU budget |
+| 4 | RL7 closed test (12 testers, 14 days; start early), REV0 owner check of Play merchant eligibility (any time) |
+
 ## 3. Feature map
 
 Each table: what the player gets, how it works (the mechanics, short; full text in DESIGN), where it is tracked, and its status.
