@@ -41,10 +41,14 @@ function mkNation(n){const civ=!!n.civ,ref={};for(const r of REFORMS)ref[r.id]=0
  if(["GBR","MEX","CHL","UCA","CLM","VNZ","ECU","PEU","BOL","ARG","URU","HAI"].includes(n.tag))ref.slavery=2;
  const known={};["army","navy","com","cul","ind"].forEach((f,i)=>{TECHS.filter(t=>t.f===f).sort((a,b)=>a.y-b.y).slice(0,n.tech[i]).forEach(t=>known[t.id]=1);});
  const party=PARTY_OF[n.ideo];
- return{tag:n.tag,modern:civ?100:modStart(n.tag),modRef:civ?[]:(MOD_FREE[n.tag]||[]).slice(),aiResearchBias:n.aiResearchBias||null,n:n.n,adj:n.adj,col:n.col,cap:n.cap,gov:n.gov,ideo:n.ideo,cul:n.cul,acc:n.acc.slice(),lit:n.lit,civ,pres:n.pres,
+ const nation={tag:n.tag,modern:civ?100:modStart(n.tag),modRef:civ?[]:(MOD_FREE[n.tag]||[]).slice(),aiResearchBias:n.aiResearchBias||null,n:n.n,adj:n.adj,col:n.col,cap:n.cap,gov:n.gov,ideo:n.ideo,cul:n.cul,acc:n.acc.slice(),lit:n.lit,civ,pres:n.pres,
   tr:0,debt:0,tax:[.35,.3,.25],tariff:civ?.2:.1,sp:{edu:.6,adm:.7,soc:0,mil:.6},econ:party.econ,trade:party.trade,cit:party.cit,reforms:ref,tech:known,rp:0,res:null,resQ:[],
   elect:GOVS[n.gov].elect?24+Math.floor(rng()*36):0,rel:{},ally:[],war:[],truce:{},inf:{},sphere:null,infamy:0,we:0,ai:true,alive:true,
-  eff:{tax:.6,admin:.6},stat:{N:{},pop:0},prog:{},hist:[],bp:Object.assign({},(G&&G.price)||{}),fill:{},sold:{},impSh:{}};}
+  eff:{tax:.6,admin:.6},stat:{N:{},pop:0},prog:{},hist:[],bp:Object.assign({},(G&&G.price)||{}),fill:{},sold:{},impSh:{}};
+ // New-game initialization adds the extension after the starting nations are set up.
+ if(G?.ext)nation.ext={};
+ return nation;
+}
 /* Tech effects are summed once per tech object. Research clears the entry when it adds a tech; events and new states replace the object. */
 const TECH_FX=new WeakMap();
 function techFx(c,k){let fx=TECH_FX.get(c.tech);if(!fx){fx={};TECH_FX.set(c.tech,fx);}
