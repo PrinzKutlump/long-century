@@ -66,23 +66,7 @@ function render(){if(UI.tab!=="map"){const f=document.getElementById("tkf");if(f
 /* ---------- turns ---------- */
 function setPlay(v){if(v&&G&&G.card){UI.cardHide=0;drawCard();toast("A decree awaits your seal.");v=0;}UI.play=v;if(!v)UI.advanceTo=null;clearInterval(UI.timer);if(v)UI.timer=setInterval(()=>{if(document.hidden)return;endMonth();},700);if(G&&G.player)drawTop();}
 /* ---------- saves ---------- */
-// These values are produced and consumed within the economy pass.
-const SKIP=new Set(["grainFreight","plist","_n","_craUn","_a","_gross","_art","_im","_inc",
- "_ari","_cap","_gdp","_govPay","_works",
- /* A3: the household market runs in every province, so its per-month report rows are rebuilt each month. They are saved only for the
-    provinces of the nation being played (the Economy page shows them straight after a load); everyone else's are not saved. */
- "employerAccount"]);
-const SAVE_OWN_ONLY=new Set(["localMarket","landUse"]);
-const SAVE_SCHEMA=3;
-const SAVE_RULESET="classic";
-/* A4: SAVE_SCHEMA is the codec (how the text is written); MODEL_REV (src/state.js) is the revision of the rules that produced the state.
-   They change independently: a schema change never alters outcomes, a model revision never alters the text format. A save that carries no
-   modelRev was written before A4 and its revision is unknown (LOADED_REV null); a save from a newer revision is refused. */
 let LOADED_REV=MODEL_REV;
-function saveJSON(){
- return JSON.stringify({...G,nextArmyId:UID,saveSchema:SAVE_SCHEMA,modelRev:MODEL_REV,ruleset:SAVE_RULESET},
-  function(key,value){return SKIP.has(key)||(SAVE_OWN_ONLY.has(key)&&this.o!==G.player)?undefined:value;});
-}
 function compressSave(json){
  return "V2:"+encodeSaveBytes(SAVE_COMPRESSION.deflate(json,{level:2}));
 }
