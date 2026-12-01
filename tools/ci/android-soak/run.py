@@ -49,19 +49,28 @@ def evaluate(ws, expression):
 
 
 def tap(ws, selector):
-    coords = evaluate(ws, """(() => {
+    expression = """(() => {
         const el = document.querySelector(%s);
-        if (!el) return null;
-        el.scrollIntoView({block:'nearest',inline:'nearest'});
-        const r = el.getBoundingClientRect();
+        if (!el) return {missing:true};
+        if (el.id !== 'map') el.scrollIntoView({block:'nearest',inline:'nearest'});
+        const r = el.getBoundingClientRect(), blockers = new Set();
         for (const fy of [.5,.3,.7,.15,.85]) for (const fx of [.5,.3,.7,.15,.85]) {
             const x = r.x+r.width*fx, y = r.y+r.height*fy;
-            if (el.contains(document.elementFromPoint(x,y))) return {x,y};
+            const hit = document.elementFromPoint(x,y);
+            if (el.contains(hit) && (el.id !== 'map' || !hit.closest('#mapbtns'))) return {x,y};
+            blockers.add(hit ? (hit.id || hit.tagName) : 'outside viewport');
         }
-        return null;
-    })()""" % json.dumps(selector))
-    if not coords:
-        raise RuntimeError(f"Touch target missing or covered: {selector}")
+        return {blockers:[...blockers], width:r.width, height:r.height, tab:UI.tab};
+    })()""" % json.dumps(selector)
+    for _ in range(25):
+        coords = evaluate(ws, expression)
+        if "x" in coords:
+            break
+        if selector != "#eracard" and evaluate(ws, "!!document.querySelector('#eracard')"):
+            tap(ws, "#eracard")
+        time.sleep(.2)
+    else:
+        raise RuntimeError(f"Touch target missing or covered: {selector}: {coords}")
     call(ws, "Input.dispatchTouchEvent", {"type": "touchStart", "touchPoints": [coords]})
     call(ws, "Input.dispatchTouchEvent", {"type": "touchEnd", "touchPoints": []})
 
