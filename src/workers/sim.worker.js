@@ -140,6 +140,7 @@ function workerRestoreFromObj(g) {
   delete g.nextArmyId;
   _SL = { landAt: {}, navAt: {}, navP: {}, c: {} };
   if (typeof migrateGameState === "function") migrateGameState(g);
+  ensureExt(g);
   G = g;
   return g;
 }
