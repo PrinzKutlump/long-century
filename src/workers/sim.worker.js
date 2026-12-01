@@ -128,6 +128,55 @@ function workerRestoreFromObj(g) {
   return g;
 }
 
+let workerMapSummary = null;
+
+function workerMapUpdate(reset = false) {
+  const summary = captureMapSummary();
+  return { summary, ...makeMapUpdate(summary, reset ? null : workerMapSummary) };
+}
+
+function workerPostMap(id, payload) {
+  const { summary, update, buffers } = workerMapUpdate(true);
+  self.postMessage({ id, ok: true, ...payload, mapUpdate: update }, buffers);
+  workerMapSummary = summary;
+}
+
+let mapTransferProbe = null;
+
+function prepareMapTransferProbe() {
+  newGame("MEX", 7);
+  workerMapSummary = captureMapSummary();
+  const updates = [];
+  for (let index = 0; index < 105; index++) {
+    advanceCampaign(G.t);
+    const { summary, update, buffers } = workerMapUpdate();
+    workerMapSummary = summary;
+    updates.push({ update, buffers });
+  }
+  mapTransferProbe = { updates, index: 0, sends: { map: [], control: [] } };
+  self.postMessage({ ok: true, probeReady: true });
+}
+
+function sendMapTransferSample() {
+  const { updates, sends, index } = mapTransferProbe;
+  if (index === updates.length * 2) {
+    self.postMessage({ ok: true, sends });
+    mapTransferProbe = null;
+    return;
+  }
+  const pair = Math.floor(index / 2);
+  // Alternate which message goes first, waiting for the receiver between sends.
+  const kind = index % 2 === pair % 2 ? "control" : "map";
+  const { update, buffers } = updates[pair];
+  const sample = { ok: true, kind, warmup: pair < 5 };
+  if (kind === "map") sample.mapUpdate = update;
+  mapTransferProbe.index++;
+  const start = performance.now();
+  sample.sentAt = performance.timeOrigin + start;
+  self.postMessage(sample, kind === "map" ? buffers : []);
+  if (!sample.warmup) sends[kind].push(performance.now() - start);
+}
+
 self.onmessage = function (ev) {
   const msg = ev.data || {};
   const id = msg.id;
@@ -136,15 +185,23 @@ self.onmessage = function (ev) {
       self.postMessage({ id, ok: true, modelRev: MODEL_REV });
       return;
     }
+    if (msg.type === "mapTransferProbe") {
+      prepareMapTransferProbe();
+      return;
+    }
+    if (msg.type === "mapTransferSample" && mapTransferProbe) {
+      sendMapTransferSample();
+      return;
+    }
     if (msg.type === "newGame") {
       newGame(msg.tag || null, msg.seed);
-      self.postMessage({ id, ok: true, stateJson: workerLiveSnapshotJSON() });
+      workerPostMap(id, { stateJson: workerLiveSnapshotJSON() });
       return;
     }
     if (msg.type === "sync") {
       const g = JSON.parse(msg.stateJson);
       workerRestoreFromObj(g);
-      self.postMessage({ id, ok: true, t: G.t });
+      workerPostMap(id, { t: G.t });
       return;
     }
     if (msg.type === "advance") {
@@ -152,17 +209,21 @@ self.onmessage = function (ev) {
         workerRestoreFromObj(JSON.parse(msg.stateJson));
       }
       const res = advanceCampaign(msg.expectedMonth);
+      const { summary, update, buffers } = workerMapUpdate();
       const stateJson = workerLiveSnapshotJSON();
       const packedSave = workerCompressSave(saveJSON());
-      self.postMessage({
-        id,
-        ok: true,
-        t: G.t,
-        challengeEnded: !!res.challengeEnded,
-        reportDone: !!res.reportDone,
-        stateJson,
-        packedSave
-      });
+      const timing = () => msg.measureDelivery ? { sentAt: performance.timeOrigin + performance.now() } : {};
+      const reply = {
+        id, ok: true, t: G.t, challengeEnded: !!res.challengeEnded,
+        reportDone: !!res.reportDone, stateJson, packedSave
+      };
+      if (msg.splitMap) {
+        self.postMessage({ id, ok: true, type: "turnMap", t: G.t, mapUpdate: update, ...timing() }, buffers);
+        self.postMessage({ ...reply, ...timing() });
+      } else {
+        self.postMessage({ ...reply, mapUpdate: update, ...timing() }, buffers);
+      }
+      workerMapSummary = summary;
       return;
     }
     if (msg.type === "pack") {
@@ -180,7 +241,7 @@ self.onmessage = function (ev) {
       delete g.modelRev;
       delete g.ruleset;
       workerRestoreFromObj(g);
-      self.postMessage({ id, ok: true, stateJson: workerLiveSnapshotJSON() });
+      workerPostMap(id, { stateJson: workerLiveSnapshotJSON() });
       return;
     }
     self.postMessage({ id, ok: false, error: "Unknown worker message: " + msg.type });

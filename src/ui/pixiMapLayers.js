@@ -73,10 +73,10 @@ export function parseColorCss(c, fallback = "#ece4cf") {
 }
 
 export function drawCanvas2DFallback(canvasEl, runtime, sc, animPhase) {
-  if (!canvasEl || !runtime.G || !runtime.WORLD || !runtime.UI) return;
+  if (!canvasEl || !runtime.summary || !runtime.WORLD || !runtime.UI) return;
   const ctx = canvasEl.getContext("2d");
   if (!ctx) return;
-  const G = runtime.G;
+  const summary = runtime.summary;
   const UI = runtime.UI;
   const WORLD = runtime.WORLD;
   const dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -91,8 +91,7 @@ export function drawCanvas2DFallback(canvasEl, runtime, sc, animPhase) {
   const pulse = 0.5 + 0.5 * Math.sin(animPhase);
   const bmOn = typeof runtime.bmOn === "function" && runtime.bmOn();
   const bmSel = new Set(UI?.bm?.sel || []);
-  const seen = typeof runtime.seenSet === "function" ? runtime.seenSet() : new Set();
-  const meTag = G.player;
+  const meTag = summary.player;
 
   ctx.save();
   ctx.scale(sc, sc);
@@ -114,7 +113,7 @@ export function drawCanvas2DFallback(canvasEl, runtime, sc, animPhase) {
 
   // 2. Province fills, borders, selection, occupation, build-mode
   for (const w of WORLD.provs) {
-    const p = runtime.P(w.id);
+    const p = runtime.province(w.id);
     if (!p) continue;
     const rings = runtime.provPts ? runtime.provPts(w) : [];
     if (!rings.length) continue;
@@ -135,7 +134,7 @@ export function drawCanvas2DFallback(canvasEl, runtime, sc, animPhase) {
     const isBm = bmSel.has(p.id);
     const isOcc = !!p.ctl && p.ctl !== p.o;
     if (isOcc) {
-      ctx.fillStyle = p.ctl === "REB" ? "rgba(30,30,30,0.22)" : (G.c[p.ctl]?.col || "#9c2a22") + "38";
+      ctx.fillStyle = p.ctl === "REB" ? "rgba(30,30,30,0.22)" : (runtime.nationColour(p.ctl, "#9c2a22")) + "38";
       ctx.fill();
     }
     if (isBm) {
@@ -156,12 +155,12 @@ export function drawCanvas2DFallback(canvasEl, runtime, sc, animPhase) {
   ctx.strokeStyle = dark ? "rgba(146, 180, 216, 0.72)" : "rgba(36, 71, 107, 0.68)";
   ctx.lineWidth = 1.5 * invSc;
   ctx.beginPath();
-  for (const p of G.plist) {
+  for (const p of summary.list) {
     if (!p.rail || p.rail <= 0) continue;
     for (const nid of runtime.ADJ?.[p.id] || []) {
       const key = p.id < nid ? p.id + "|" + nid : nid + "|" + p.id;
       if (drawnPairs.has(key)) continue;
-      const q = runtime.P(nid);
+      const q = runtime.province(nid);
       if (!q || !q.rail) continue;
       drawnPairs.add(key);
       ctx.moveTo(p.x, p.y);
@@ -170,9 +169,9 @@ export function drawCanvas2DFallback(canvasEl, runtime, sc, animPhase) {
   }
   ctx.stroke();
 
-  for (const p of G.plist) {
+  for (const p of summary.list) {
     if (!p.o || p.waste) continue;
-    const facLv = (p.factories || []).reduce((s, f) => s + (f.lv || 0), 0);
+    const facLv = p.industry;
     if (facLv > 0) {
       ctx.fillStyle = "rgba(90, 61, 30, 0.82)";
       ctx.fillRect(p.x - 3.5, p.y + 4, 7, 4.5);
@@ -184,12 +183,11 @@ export function drawCanvas2DFallback(canvasEl, runtime, sc, animPhase) {
   }
 
   // 4. Marching army & navy dashed arrows
-  for (const a of G.armies || []) {
-    if (!a.u.length || !a.path?.length) continue;
-    if (!(a.o === meTag || (G.c[a.o] && runtime.friendly?.(meTag, a.o)) || seen.has(a.loc))) continue;
-    const pts = [a.loc].concat(a.path.slice(0, 6)).map(id => runtime.P(id)).filter(Boolean);
+  for (const a of summary.armies) {
+    if (!a.count || !a.path?.length) continue;
+    const pts = [a.loc].concat(a.path.slice(0, 6)).map(id => runtime.province(id)).filter(Boolean);
     if (pts.length < 2) continue;
-    const colCss = a.reb ? "#222222" : G.c[a.o]?.col || "#9c2a22";
+    const colCss = a.reb ? "#222222" : runtime.nationColour(a.o, "#9c2a22");
     ctx.save();
     ctx.strokeStyle = colCss;
     ctx.lineWidth = 2.5 * invSc;
@@ -215,8 +213,20 @@ export function drawCanvas2DFallback(canvasEl, runtime, sc, animPhase) {
   }
 
   // 5. Active battles
-  for (const b of G.bt || []) {
-    const p = runtime.P(b.p);
+  for (const front of summary.fronts) {
+    ctx.beginPath();
+    for (const [x1, y1, x2, y2] of runtime.frontGeometry(front).segments) {
+      ctx.moveTo(x1, y1);
+      ctx.lineTo(x2, y2);
+    }
+    ctx.strokeStyle = front.side === "us" ? "#5e9b5e" : front.side === "them" ? "#c0413a" : "#695b45";
+    ctx.lineWidth = 2 * invSc;
+    ctx.stroke();
+  }
+
+  for (const b of summary.battles) {
+    if (!b.active) continue;
+    const p = runtime.province(b.p);
     if (!p) continue;
     ctx.fillStyle = `rgba(192, 65, 58, ${(0.28 + pulse * 0.2).toFixed(2)})`;
     ctx.beginPath();
@@ -235,10 +245,9 @@ export function drawCanvas2DFallback(canvasEl, runtime, sc, animPhase) {
   const hitMarkers = [];
   const tokenPlacements = [];
   const seenLocs = new Map();
-  for (const a of G.armies || []) {
-    if (!a.u.length) continue;
-    if (!(a.o === meTag || (G.c[a.o] && runtime.friendly?.(meTag, a.o)) || seen.has(a.loc))) continue;
-    const p = runtime.P(a.loc);
+  for (const a of summary.armies) {
+    if (!a.count) continue;
+    const p = runtime.province(a.loc);
     if (!p) continue;
     const key = `${a.loc}|${a.o}|${a.naval ? "N" : "L"}`;
     let entry = seenLocs.get(key);
@@ -250,12 +259,12 @@ export function drawCanvas2DFallback(canvasEl, runtime, sc, animPhase) {
         naval: !!a.naval,
         count: 0,
         moving: !!a.path?.length,
-        th: a.th || null,
-        ns: a.naval ? (a.sr || runtime.SEAR_OF?.[a.loc] || null) : null
+        th: a.theatre || null,
+        ns: a.region || null
       };
       seenLocs.set(key, entry);
     }
-    entry.count += a.u.length;
+    entry.count += a.count;
   }
 
   const byProvCount = {};
@@ -267,7 +276,7 @@ export function drawCanvas2DFallback(canvasEl, runtime, sc, animPhase) {
     const wx = entry.p.x + Math.cos(angle) * offsetR;
     const wy = entry.p.y + Math.sin(angle) * offsetR + (entry.naval ? 14 * invSc : -12 * invSc) + bob;
 
-    const fillCss = entry.reb ? "#222222" : (G.c[entry.o]?.col || "#7e1928");
+    const fillCss = entry.reb ? "#222222" : (runtime.nationColour(entry.o, "#7e1928"));
     const strokeCss = entry.o === meTag ? "#f6e6b8" : "#1d150a";
 
     ctx.save();

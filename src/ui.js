@@ -14,30 +14,93 @@ const MODES={pol:"Political",dip:"Diplomacy",pop:"Population",mil:"Unrest",ind:"
 function hexMix(a,b,t){const p=x=>[1,3,5].map(i=>parseInt(x.slice(i,i+2),16)),A=p(a),B=p(b);return"#"+A.map((v,i)=>Math.round(v+(B[i]-v)*t).toString(16).padStart(2,"0")).join("");}
 function heat(t){t=clamp(t,0,1);return t<.5?hexMix("#e8e3c8","#e0a54a",t*2):hexMix("#e0a54a","#a8322a",(t-.5)*2);}
 const TERC={p:"#c9d6a0",h:"#b7b07a",m:"#9a8f7e",f:"#6f9a64",j:"#4f8a55",d:"#e3d29a",s:"#d1c98d"};
-function provColor(p){const m=UI.mode;if(p.waste)return"#d9d2bf";if(m==="ter")return TERC[p.t];
- if(m==="pol"){if(!p.o)return p.colz?"#d8cdb0":"#ece4cf";const c=G.c[p.o];let col=c.col;if(p.col===0)col=hexMix(col,"#ffffff",.35);if(p.ctl&&p.ctl!==p.o)col=hexMix(col,p.ctl==="REB"?"#222222":G.c[p.ctl].col,.5);return typeof eraCol==="function"?eraCol(col):col;}
+const MAP_DIP_COLOURS=["#e8e1cf","#5e9b5e","#c0413a","#4f7fbf","#8fb8de","#b9d4b0","#e4b2a6"];
+let atlasReadModel=null, workerAtlasSummary=null;
+function setAtlasSummary(snapshot){
+ const {countries,columns}=snapshot,byTag=Object.create(null),provinces=Object.create(null);
+ for(const country of countries)if(country)byTag[country.tag]=country;
+ const list=WORLD.provs.map((w,i)=>{
+  const owner=countries[columns.owner[i]],controller=countries[columns.controller[i]],flags=columns.flags[i];
+  const province={id:w.id,n:w.n,x:w.x,y:w.y,t:w.t,o:owner?.tag,ctl:controller?.tag,
+   colourKey:columns.colourKey[i],un:columns.unrest[i],militancy:columns.militancy[i],pop:columns.population[i],
+   industry:columns.industry[i],rail:columns.rail[i],fort:columns.fort[i],flags,waste:!!(flags&MAP_WASTE)};
+  provinces[w.id]=province;
+  return province;
+ });
+ atlasReadModel={...snapshot,byTag,provinces,list};
+}
+function refreshAtlasSummary(){if(G)setAtlasSummary(captureMapSummary());}
+function receiveAtlasUpdate(update){
+ workerAtlasSummary=applyMapUpdate(workerAtlasSummary,update);
+ setAtlasSummary(workerAtlasSummary);
+ if(UI.tab==="map"&&UI.view)drawAtlasSummary();
+}
+function atlasProvince(id){return atlasReadModel?.provinces[id];}
+function atlasNationColour(tag,fallback){return atlasReadModel?.byTag[tag]?.colour||fallback;}
+const atlasFrontCache=new WeakMap();
+function atlasFrontGeometry(front){
+ const cached=atlasFrontCache.get(front);if(cached)return cached;
+ const segments=[],midpoints=[];let sx=0,sy=0;
+ for(const [from,to] of front.borders){
+  const a=atlasProvince(from),b=atlasProvince(to);
+  const mx=(a.x+b.x)/2,my=(a.y+b.y)/2,dx=b.x-a.x,dy=b.y-a.y;
+  const length=Math.hypot(dx,dy)||1,half=Math.min(length*.32,22),px=-dy/length*half,py=dx/length*half;
+  sx+=mx;sy+=my;midpoints.push([mx,my,dx/length,dy/length]);
+  segments.push([mx-px,my-py,mx+px,my+py]);
+ }
+ const cx=sx/segments.length,cy=sy/segments.length;let anchor=null,distance=Infinity;
+ for(const midpoint of midpoints){
+  const d=Math.hypot(midpoint[0]-cx,midpoint[1]-cy);
+  if(d<distance){distance=d;anchor=midpoint;}
+ }
+ const geometry={segments,cx,cy,anchor};
+ atlasFrontCache.set(front,geometry);return geometry;
+}
+function provColor(p){const m=UI.mode,map=atlasReadModel;if(p.waste)return"#d9d2bf";if(m==="ter")return TERC[p.t];
+ if(m==="pol"){
+  if(!p.o)return p.flags&MAP_COLONIZABLE?"#d8cdb0":"#ece4cf";
+  let col="#"+p.colourKey.toString(16).padStart(6,"0");
+  if(p.flags&MAP_COLONY)col=hexMix(col,"#ffffff",.35);
+  if(p.ctl&&p.ctl!==p.o)col=hexMix(col,atlasNationColour(p.ctl,"#222222"),.5);
+  return typeof eraCol==="function"?eraCol(col,map.month):col;
+ }
  if(!p.o)return"#ece4cf";
- if(m==="dip"){const pl=me(),o=p.o;if(o===pl.tag)return"#5e9b5e";if(hostile(pl.tag,o))return"#c0413a";if(pl.ally.includes(o))return"#4f7fbf";if(G.c[o].sphere===pl.tag)return"#8fb8de";const r=pl.rel[o]||0;return r>40?"#b9d4b0":r<-40?"#e4b2a6":"#e8e1cf";}
+ if(m==="dip")return MAP_DIP_COLOURS[map.byTag[p.o].diplomacy];
  if(m==="pop")return heat(Math.log10(1+p.pop/Math.max(1,WP[p.id].a)*40)/2.2);
- if(m==="mil"){let a=0,b=0;for(const q of p.pops){a+=q.mil*q.n;b+=q.n;}return heat((b?a/b:0)/6);}
- if(m==="ind"){const l=sum(p.factories,f=>f.lv);return l?hexMix("#f0e2c0","#5a3d1e",Math.min(1,l/12)):"#ece4cf";}
- if(m==="rail")return p.rail?hexMix("#f0e2c0","#24476b",p.rail/5):"#ece4cf";return"#ccc";}
-let CL_=null,CLK_="";
-function clusters(){const k=G.t+"|"+G.plist.map(p=>p.o||"").join("");if(k===CLK_)return CL_;const seen=new Set(),out=[];for(const p of G.plist){if(!p.o||seen.has(p.id))continue;const L=[],st=[p];seen.add(p.id);while(st.length){const x=st.pop();L.push(x);for(const id of ADJ[x.id]){const y=P(id);if(y.o===p.o&&!seen.has(id)){seen.add(id);st.push(y);}}}out.push([p.o,L]);}CL_=out;CLK_=k;return out;}
+ if(m==="mil")return heat(p.militancy/6);
+ if(m==="ind")return p.industry?hexMix("#f0e2c0","#5a3d1e",Math.min(1,p.industry/12)):"#ece4cf";
+ if(m==="rail")return p.rail?hexMix("#f0e2c0","#24476b",p.rail/5):"#ece4cf";
+ return"#ccc";
+}
+let clusterModel=null,clusterList=[];
+function clusters(){
+ const map=atlasReadModel;if(clusterModel===map)return clusterList;
+ const seen=new Set(),out=[];
+ for(const p of map.list){
+  if(!p.o||seen.has(p.id))continue;
+  const group=[],stack=[p];seen.add(p.id);
+  while(stack.length){
+   const province=stack.pop();group.push(province);
+   for(const id of ADJ[province.id]){
+    const neighbour=map.provinces[id];
+    if(neighbour.o===p.o&&!seen.has(id)){seen.add(id);stack.push(neighbour);}
+   }
+  }
+  out.push([p.o,group]);
+ }
+ clusterModel=map;return clusterList=out;
+}
 const LEG={pol:"Nations; lighter shades are colonies, mixed shades are occupied.",dip:"Green: us. Blue: allies and our sphere. Red: at war with us.",pop:"Darker: more crowded.",mil:"Darker red: angrier people.",ind:"Darker: more factories.",rail:"Darker blue: better railways.",ter:"Plains, hills, mountains, forest, jungle, desert, steppe."};
 let WP={};
 const setH=(el,s)=>{if(el._h!==s){el.innerHTML=s;el._h=s;}};
-/* provinces the player and friends can see: ours, theirs and every neighbor of them */
-function seenSet(){const s=new Set(),me=G.player;for(const p of G.plist)if(p.ctl&&(p.ctl===me||friendly(me,p.ctl))){s.add(p.id);for(const v of ADJ[p.id])s.add(v);}return s;}
-/* arrows for marching armies we can see, crossed swords where a battle is on */
-function mapMoves(){const seen=seenSet(),me=G.player,out=[];
- for(const a of G.armies){if(!a.u.length||!a.path.length)continue;if(!(a.o===me||(G.c[a.o]&&friendly(me,a.o))||seen.has(a.loc)))continue;
-  const pts=[a.loc].concat(a.path.slice(0,6)).map(id=>P(id)),n=pts.length,e=pts[n-1],q=pts[n-2],dx=e.x-q.x,dy=e.y-q.y,L=Math.hypot(dx,dy)||1,pb=Math.min(11,L*.3),tx=e.x-dx/L*pb,ty=e.y-dy/L*pb,an=Math.atan2(dy,dx),col=a.reb?"#202020":G.c[a.o]?G.c[a.o].col:"#888",
-   d0=pts[1],l0=Math.hypot(d0.x-pts[0].x,d0.y-pts[0].y)||1,s0=Math.min(10,l0*.3),sx=pts[0].x+(d0.x-pts[0].x)/l0*s0,sy=pts[0].y+(d0.y-pts[0].y)/l0*s0,
-   d="M"+sx.toFixed(0)+" "+sy.toFixed(0)+pts.slice(1,n-1).map(p=>"L"+p.x.toFixed(0)+" "+p.y.toFixed(0)).join("")+"L"+tx.toFixed(0)+" "+ty.toFixed(0),h=[0,-2.6,2.6].map((o,i)=>(i?(tx-Math.cos(an+o)*11):tx+Math.cos(an)*5).toFixed(1)+","+(i?(ty-Math.sin(an+o)*11):ty+Math.sin(an)*5).toFixed(1)).join(" ");
-  out.push(`<path class="arw h" d="${d}"/><path class="arw${a.naval?" sea":""}" d="${d}" stroke="${col}"/><polygon class="ahd" points="${h}" fill="${col}"/>`);}
- const bt=(G.bt||[]).map(r=>[r.p,1,r.m]),done=(G.battles||[]).filter(b=>b.t===G.t-1&&!bt.some(x=>x[0]===b.p)&&(seen.has(b.p)||b.w===me||b.l===me)).map(b=>[b.p,0,b.m]);
- return{arrows:out.join(""),bats:bt.concat(done).map(([id,on,m])=>{const p=P(id);return`<g class="bat${on?"":" done"}" data-p="${id}" transform="translate(${p.x},${p.y-26})"><circle r="8.5"/><path d="M-4.5 -4.5L4.5 4.5M4.5 -4.5L-4.5 4.5M-5.5 -2.5L-2.5 -5.5M5.5 -2.5L2.5 -5.5"/></g>`;}).join("")};}
+/* The SVG fallback uses the same active and recent battle markers as the map summary. */
+function mapBattleMarkers(){
+ return atlasReadModel.battles.map(({p:id,active})=>{
+  const p=atlasProvince(id);if(!p)return"";
+  const swords='<path d="M-4.5 -4.5L4.5 4.5M4.5 -4.5L-4.5 4.5M-5.5 -2.5L-2.5 -5.5M5.5 -2.5L2.5 -5.5"/>';
+  return `<g class="bat${active?"":" done"}" data-p="${id}" transform="translate(${p.x},${p.y-26})"><circle r="8.5"/>${swords}</g>`;
+ }).join("");
+}
 /* ---------- sheets ---------- */
 /* openSheet and closeSheet live in ui7.js (V1.4: peek, half and full) */
 /* ---------- pages ---------- */

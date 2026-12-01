@@ -27,17 +27,17 @@ Object.assign(ACT,{tdif:d=>{const nl=$("#natlist");nl.dataset.f=d.f;document.que
 const mapRect=()=>UI.mr=$("#map").getBoundingClientRect();
 const MAPIC={idle:'<path d="M4 4l11 11M20 4L9 15M13 17l4 4M11 17l-4 4"/>',find:'<circle cx="11" cy="11" r="6.5"/><path d="M16 16l5 5"/>',cap:'<circle cx="12" cy="12" r="3.2"/><circle cx="12" cy="12" r="8"/><path d="M12 1v4M12 19v4M1 12h4M19 12h4"/>'};
 const mic=k=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${MAPIC[k]}</svg>`;
-function buildMap(){WP={};for(const w of WORLD.provs)WP[w.id]=w;UI._fl=null;UI._sc=0;UI._lbk="";UI._llk="";
+function buildMap(){thSync();refreshAtlasSummary();WP={};for(const w of WORLD.provs)WP[w.id]=w;UI._fl=null;UI._sc=0;UI._lbk="";UI._llk="";
  const s=[`<svg id="svg" viewBox="0 0 ${WORLD.w} ${WORLD.h}" preserveAspectRatio="xMidYMid meet"><defs id="fdefs"></defs><defs id="fdefs2"></defs><rect x="-2000" y="-2000" width="${WORLD.w+4000}" height="${WORLD.h+4000}" fill="var(--sea)"/><g id="pvs">`];
  for(const w of WORLD.provs)s.push(`<path class="pv" id="pv-${w.id}" data-p="${w.id}" d="${w.d}"/>`);s.push(`</g><g id="bmov"></g><g id="plbl"></g><g id="lbls"></g><g id="ths"></g><g id="fronts"></g><g id="arrows"></g><g id="bats"></g><g id="units"></g><g id="bmcr"></g></svg>`);
  $("#map").innerHTML=s.join("")+`<div id="mapbtns"><div id="zoom"><button class="btn" data-a="zoom" data-z="1" aria-label="Zoom in">+</button><button class="btn" data-a="zoom" data-z="-1" aria-label="Zoom out">−</button></div><button class="btn" data-a="capital" aria-label="Go to the capital">${mic("cap")}</button><button class="btn" data-a="nextth" aria-label="Next theatre needing orders">${mic("idle")}<span class="bdg" id="idlen" hidden></span></button><button class="btn" data-a="findprovince" aria-label="Find a province">${mic("find")}</button><button class="btn" id="bmbtn" data-a="bmopen" aria-label="Build: choose a project and select provinces">${ic("works")}</button></div><div id="bmstack"><div id="bmtop" hidden></div><div id="bmundo" role="status" hidden></div></div><div id="bmbot" hidden></div><div id="mapfoot"><div id="lens"><button class="btn lensb" id="lensb" data-a="lens" aria-haspopup="true" aria-expanded="false" aria-label="Map lens"><span class="lk">Lens</span><b id="lensn"></b>${CHEV}</button><div id="lenspop" role="menu" aria-label="Map lens" hidden>${Object.keys(MODES).map(k=>`<button class="btn" role="menuitem" data-a="mode" data-m="${k}">${MODES[k]}</button>`).join("")}</div></div><div id="legend" class="${OPT("lgmin",1)?"min":""}"></div></div>`;
- const c=me(),cap=P(c.cap),r=mapRect(),w0=r.width<700?380:900;UI.view={w:w0,h:w0*r.height/Math.max(1,r.width)};UI.view.x=cap.x-UI.view.w/2;UI.view.y=cap.y-UI.view.h*.4;applyView();bindMap();}
+ const cap=atlasProvince(atlasReadModel.byTag[atlasReadModel.player]?.capital)||atlasReadModel.list[0],r=mapRect(),w0=r.width<700?380:900;UI.view={w:w0,h:w0*r.height/Math.max(1,r.width)};UI.view.x=cap.x-UI.view.w/2;UI.view.y=cap.y-UI.view.h*.4;applyView();bindMap();}
 function applyView(){const v=UI.view,svg=$("#svg");if(!svg)return;const r=UI.mr&&UI.mr.width?UI.mr:mapRect(),asp=r.height/Math.max(1,r.width);v.w=clamp(v.w,140,WORLD.w*1.1);v.h=v.w*asp;v.x=clamp(v.x,-v.w*.5,WORLD.w-v.w*.5);v.y=clamp(v.y,-v.h*.5,WORLD.h-v.h*.5);svg.setAttribute("viewBox",`${v.x.toFixed(1)} ${v.y.toFixed(1)} ${v.w.toFixed(1)} ${v.h.toFixed(1)}`);
  if($("#map").classList.contains("has-pixi"))window.LC_PIXIMAP?.syncView();
  const sc=r.width/v.w;if(Math.abs(sc-(UI._sc||0))>1e-4){UI._sc=sc;mapScale(sc);}}
 /* things whose size on the screen should stay readable at every zoom */
 function mapScale(sc){const u=$("#units"),sw=(3/sc).toFixed(2)+"px";if(u)u.style.setProperty("--kc",(1/sc).toFixed(4));{const bc=$("#bmcr");if(bc)bc.style.setProperty("--kc",(1/sc).toFixed(4));}for(const k of["#lbls","#plbl"]){const g=$(k);if(g)g.style.setProperty("--sw",sw);}
- if(G&&G.player)drawTheatres(0);placeLabels(sc);}
+ if(atlasReadModel?.player)drawTheatres(0);placeLabels(sc);}
 function centerOn(p,w,fy){const v=UI.view;if(w)v.w=w;applyView();v.x=p.x-v.w/2;v.y=p.y-v.h*(fy==null?.2:fy);applyView();}
 function bindMap(){const el=$("#map");if(el._bound)return;el._bound=1;const pts=new Map();let start=null,moved=false,raf=0,lpT=0,lpDone=false;
  const flush=()=>{raf=0;applyView();},qv=()=>{if(!raf)raf=requestAnimationFrame(flush);};
@@ -54,14 +54,14 @@ function bindMap(){const el=$("#map");if(el._bound)return;el._bound=1;const pts=
 function zoom(z){const v=UI.view,k=z>0?1/1.4:1.4,cx=v.x+v.w/2,cy=v.y+v.h/2;v.w*=k;applyView();v.x=cx-v.w/2;v.y=cy-v.h/2;applyView();}
 /* ---------- V1.1 labels: one layout pass per zoom band, greedy on measured boxes ---------- */
 /* nation anchors: area-weighted centre of each connected cluster (cached with the owners) */
-function labelLayout(){const key=G.t+"|"+G.plist.map(p=>p.o||"").join("");if(UI._lbk===key)return UI._lbl;const items=[];
+function labelLayout(){const map=atlasReadModel,key=map.month+"|"+map.list.map(p=>p.o||"").join(",");if(UI._lbk===key)return UI._lbl;const items=[];
  for(const[t,L]of clusters()){const A=sum(L,p=>WP[p.id].a);if(A<300)continue;let cx=sum(L,p=>p.x*WP[p.id].a)/A,cy=sum(L,p=>p.y*WP[p.id].a)/A,x0=1e9,x1=-1e9,big=L[0],bd=1e18;
   for(const p of L){const h=Math.sqrt(WP[p.id].a)/2;x0=Math.min(x0,p.x-h);x1=Math.max(x1,p.x+h);const d=Math.hypot(p.x-cx,p.y-cy);if(d<bd)bd=d;if(WP[p.id].a>WP[big.id].a)big=p;}
   if(bd>Math.sqrt(WP[big.id].a)*.9){cx=big.x;cy=big.y;}
-  items.push({t,nm:G.c[t].n.toUpperCase(),ab:t,pri:A,A,x:cx,y:cy,span:Math.max(40,x1-x0)*1.1,k:Math.sqrt(A)/9});}
+  items.push({t,nm:atlasReadModel.byTag[t].name.toUpperCase(),ab:t,pri:A,A,x:cx,y:cy,span:Math.max(40,x1-x0)*1.1,k:Math.sqrt(A)/9});}
  UI._lbk=key;return UI._lbl=items;}
-function provLabelItems(){const caps=new Set(),me_=G.player;for(const t in G.c)if(G.c[t].alive&&G.c[t].cap)caps.add(G.c[t].cap);const my=me_&&G.c[me_]?G.c[me_].cap:"";
- return G.plist.filter(p=>!p.waste).map(p=>{const a=WP[p.id].a,w1=p.n.split(/ (?:&|and) /)[0].split(" ")[0];return{nm:p.n,ab:w1.length>5?w1.slice(0,4)+".":w1,pri:a*(p.id===my?60:caps.has(p.id)?6:1),x:p.x,y:p.y,span:Math.sqrt(a)*1.2,k:10};});}
+function provLabelItems(){const map=atlasReadModel,caps=new Set(map.countries.filter(c=>c?.alive).map(c=>c.capital)),my=map.byTag[map.player]?.capital;
+ return map.list.filter(p=>!p.waste).map(p=>{const a=WP[p.id].a,w1=p.n.split(/ (?:&|and) /)[0].split(" ")[0];return{nm:p.n,ab:w1.length>5?w1.slice(0,4)+".":w1,pri:a*(p.id===my?60:caps.has(p.id)?6:1),x:p.x,y:p.y,span:Math.sqrt(a)*1.2,k:10};});}
 /* text widths from the real font, measured once per string */
 function lblFont(kind){const L=UI._lf=UI._lf||{};if(L[kind])return L[kind];const g=$(kind==="n"?"#lbls":"#plbl");g.insertAdjacentHTML("beforeend",`<text class="${kind==="n"?"lbl":"plbl"}" font-size="100">M</text>`);const t=g.lastChild;const cs=getComputedStyle(t),f={font:cs.fontWeight+" 100px "+cs.fontFamily,ls:(parseFloat(cs.letterSpacing)||0)/100,m:{}};g.removeChild(t);return L[kind]=f;}
 function lblW(f,txt,px){let w=f.m[txt];if(w==null){const c=UI._lc=UI._lc||document.createElement("canvas").getContext("2d");c.font=f.font;w=f.m[txt]=c.measureText(txt).width/100+f.ls*txt.length;}return w*px;}
@@ -76,21 +76,24 @@ function lblPass(items,kind,sc,avoid){const f=lblFont(kind),pl=(avoid||[]).slice
    for(const dy of[0,-h*.55,h*.55]){const cx=it.x*sc,cy=it.y*sc+dy,x0=cx-w/2-LBL_PAD,x1=cx+w/2+LBL_PAD,y0=cy-h/2-LBL_PAD,y1=cy+h/2+LBL_PAD;
     if(pl.some(q=>x0<q[2]&&x1>q[0]&&y0<q[3]&&y1>q[1]))continue;pl.push([x0,y0,x1,y1]);out.push({ln,x:it.x,y:it.y+dy/sc,px,t:it.t});done=true;break;}}}
  return out;}
-function placeLabels(sc){const l=$("#lbls"),pg=$("#plbl");if(!l||!pg||!G||!G.plist||!UI.view||!sc)return;const nat=UI.view.w>=600,bk=Math.round(Math.log(sc)/Math.log(1.1)),
- key=(nat?"n|"+G.t+"|"+labelLayout().length+UI._lbk:"p|"+(G.player||"")+"|"+(G.player&&G.c[G.player]?G.c[G.player].cap:""))+"|"+bk+"|"+(UI._mkk||"");
+function placeLabels(sc){const l=$("#lbls"),pg=$("#plbl"),map=atlasReadModel;if(!l||!pg||!map||!UI.view||!sc)return;const nat=UI.view.w>=600,bk=Math.round(Math.log(sc)/Math.log(1.1)),
+ key=(nat?"n|"+map.month+"|"+labelLayout().length+UI._lbk:"p|"+(map.player||"")+"|"+(map.byTag[map.player]?.capital||""))+"|"+bk+"|"+(UI._mkk||"");
  if(UI._llk!==key){UI._llk=key;UI._lsc=sc;const items=nat?labelLayout().map(o=>Object.assign({},o)):provLabelItems(),out=lblPass(items,nat?"n":"p",sc,(UI._mkb||[]).map(m=>[m[0]*sc-m[2]/2-3,m[1]*sc-m[3]/2-3,m[0]*sc+m[2]/2+3,m[1]*sc+m[3]/2+3])),on=nat?l:pg,off=nat?pg:l;if(off.firstChild)off.textContent="";
   on.innerHTML=out.map(o=>{const n=o.ln.length;return`<text class="${nat?"lbl":"plbl"}" x="${o.x.toFixed(1)}" y="${o.y.toFixed(1)}" data-px="${o.px.toFixed(2)}">`+o.ln.map((s,i)=>`<tspan x="${o.x.toFixed(1)}" dy="${i?LBL_LH+"em":(.35-(n-1)*LBL_LH/2).toFixed(3)+"em"}">${esc(s)}</tspan>`).join("")+`</text>`;}).join("");}
  const on=nat?l:pg;on.style.display="";(nat?pg:l).style.display="none";
  for(const t of on.children)t.setAttribute("font-size",(t.dataset.px/sc).toFixed(3));
  if(Math.abs(sc/UI._lsc-1)>.002){clearTimeout(UI._lt);UI._lt=setTimeout(()=>{UI._llk="";UI._lf=null;if(UI._sc)placeLabels(UI._sc);},140);}}
-function legendHTML(){const m=UI.mode,c=me(),sw=(col,l)=>`<span><i class="sw" style="background:${col}"></i>${l}</span>`,H=heat;
- const S={pol:[sw(c.col,"Our land"),sw(hexMix(c.col,"#ffffff",.35),"A colony"),sw(hexMix(c.col,"#c0413a",.5),"Occupied"),sw("#ece4cf","Unclaimed")],dip:[sw("#5e9b5e","Us"),sw("#4f7fbf","Allies"),sw("#8fb8de","Our sphere"),sw("#c0413a","At war with us"),sw("#b9d4b0","Friendly"),sw("#e4b2a6","Cool")],pop:[sw(H(.15),"Few people"),sw(H(.9),"Crowded")],mil:[sw(H(.05),"Calm"),sw(H(.9),"Angry")],ind:[sw("#f0e2c0","No factories"),sw("#5a3d1e","Many factories")],rail:[sw("#f0e2c0","No railway"),sw("#24476b","Best railway")],ter:Object.keys(TERRAIN).map(k=>sw(TERC[k]||"#ccc",TERRAIN[k].n))};
+function legendHTML(){const m=UI.mode,col=atlasNationColour(atlasReadModel.player,"#ece4cf"),sw=(col,l)=>`<span><i class="sw" style="background:${col}"></i>${l}</span>`,H=heat;
+ const S={
+  pol:[sw(col,"Our land"),sw(hexMix(col,"#ffffff",.35),"A colony"),sw(hexMix(col,"#c0413a",.5),"Occupied"),sw("#ece4cf","Unclaimed")],
+  dip:[sw("#5e9b5e","Us"),sw("#4f7fbf","Allies"),sw("#8fb8de","Our sphere"),sw("#c0413a","At war with us"),sw("#b9d4b0","Friendly"),sw("#e4b2a6","Cool")],
+  pop:[sw(H(.15),"Few people"),sw(H(.9),"Crowded")],mil:[sw(H(.05),"Calm"),sw(H(.9),"Angry")],ind:[sw("#f0e2c0","No factories"),sw("#5a3d1e","Many factories")],rail:[sw("#f0e2c0","No railway"),sw("#24476b","Best railway")],ter:Object.keys(TERRAIN).map(k=>sw(TERC[k]||"#ccc",TERRAIN[k].n))};
  return`<button class="lgh" data-a="lg" aria-expanded="${!UI.lgmin}"><span>Key</span>${CHEV}</button><div class="lgb">${(S[m]||[]).join("")}<span class="muted">${esc(LEG[m])}</span></div>`;}
 function ensureFlags(tags){const k=[...tags].sort().join();if(UI._fl===k)return;UI._fl=k;setH($("#fdefs"),[...tags].map(t=>{const m=flagSVG(t,"").match(/<svg[^>]*>([\s\S]*)<\/svg>/);return m?`<symbol id="fl-${t}" viewBox="0 0 30 20" preserveAspectRatio="none">${m[1]}</symbol>`:"";}).join(""));}
 const atlasPixiBindings = {
- get G(){return G;}, get ADJ(){return ADJ;}, get SEAR_OF(){return SEAR_OF;},
- UI, WORLD, ACT, P, seenSet, friendly, navSheet, provColor,
- get bmOn(){return bmOn;},
+ get summary(){return atlasReadModel;}, get ADJ(){return ADJ;},
+ UI, WORLD, ACT, province:atlasProvince, nationColour:atlasNationColour, navSheet, provColor, frontGeometry:atlasFrontGeometry,
+ bmOn:()=>!!(UI.bm?.on&&UI.bm.proj&&atlasReadModel?.player),
  labelLayout, provLabelItems,
  get provPts(){return provPts;}, get bbOf(){return bbOf;}, get edgeDist(){return edgeDist;}
 };
@@ -108,15 +111,24 @@ function syncPixiAtlas(){
   if($("#modal [data-k=pixiAtlas]"))openSettings();
  });
 }
-function drawMap(){for(const p of G.plist){const e=document.getElementById("pv-"+p.id);if(e){const f=provColor(p);if(e._f!==f){e.setAttribute("fill",f);e._f=f;}e.classList.toggle("sel",UI.sel===p.id);e.classList.toggle("occupied",!!p.ctl&&p.ctl!==p.o);e.classList.toggle("restive",UI.mode==="mil"&&p.un>=25&&p.ctl===p.o);}}
- const mv=mapMoves();setH($("#arrows"),"");setH($("#bats"),mv.bats);
+function drawMap(){refreshAtlasSummary();bmDraw();drawAtlasSummary();}
+function drawAtlasSummary(){
+ const map=atlasReadModel;if(!map)return;
+ for(const p of map.list){
+  const e=document.getElementById("pv-"+p.id);if(!e)continue;
+  const f=provColor(p);if(e._f!==f){e.setAttribute("fill",f);e._f=f;}
+  e.classList.toggle("sel",UI.sel===p.id);
+  e.classList.toggle("occupied",!!p.ctl&&p.ctl!==p.o);
+  e.classList.toggle("restive",UI.mode==="mil"&&p.un>=25&&p.ctl===p.o);
+ }
+ setH($("#bats"),mapBattleMarkers());
  drawTheatres(1);
  const lg=$("#legend");if(lg){const h=legendHTML()+UI.lgmin;if(lg._h!==h){lg.innerHTML=legendHTML();lg._h=h;}lg.classList.toggle("min",!!UI.lgmin);}
- const ib=$("#idlen");if(ib){const n=G.player?thNeeds(me()).length:0;ib.textContent=n;ib.hidden=!n;}
- bmDraw();lensSync();applyView();UI._sc=0;applyView();syncPixiAtlas();eraSync();}
+ const ib=$("#idlen");if(ib){const n=map.theatres.filter(theatre=>theatre.needsOrders).length;ib.textContent=n;ib.hidden=!n;}
+ lensSync();applyView();UI._sc=0;applyView();syncPixiAtlas();eraSync();}
 UI.lgmin=OPT("lgmin",1);
 /* after a new game or a load the header has its Atlas shape only once render has run, so the first view is set afterwards */
-function atlasHome(){UI.mr=null;mapRect();const c=me();centerOn(P(c.cap),UI.view.w,.4);}
+function atlasHome(){UI.mr=null;mapRect();const cap=atlasProvince(atlasReadModel.byTag[atlasReadModel.player]?.capital);if(cap)centerOn(cap,UI.view.w,.4);}
 /* a tap on the map: show the province, with a link to the orders of its theatre */
 function pickProv(id){if(bmOn()){closeChooser();return bmTap(id);}closeChooser();closeLens();UI.thsheet=null;UI.nsheet=null;UI.sel=id;drawMap();openSheet(provHTML(P(id))+thProvLink(id));}
 /* ---------- V1.2 taps from geometry: marker, province under the finger, else the nearest within reach ---------- */
@@ -348,6 +360,7 @@ async function copyPerformanceReport(){
   navigator.userAgent,
   "Screen "+screen.width+" × "+screen.height+" · Viewport "+innerWidth+" × "+innerHeight,
   performanceNumbers(performanceOverlay),
+  ...(mapTransferResult?[mapTransferResult]:[]),
   ...(Number.isFinite(errors)?["Errors "+errors]:[])
  ].join("\n");
  try{
@@ -362,10 +375,38 @@ async function copyPerformanceReport(){
   toast("Select and copy the performance report.");
  }
 }
+let mapTransferResult="",mapTransferRunning=false;
+ACT.measuremap=async()=>{
+ if(!LC_TEST_BUILD||mapTransferRunning||!window.LC_MEASURE_MAP_TRANSFER)return;
+ mapTransferRunning=true;
+ mapTransferResult="Measuring map updates, control messages and turn replies…";
+ openSettings();
+ try{
+  const {map,control,senderMap,senderControl,turn,turnMap}=await window.LC_MEASURE_MAP_TRANSFER();
+  const timing=({p95,max})=>"p95 "+p95.toFixed(3)+" ms · slowest "+max.toFixed(3)+" ms";
+  mapTransferResult=[
+   "Map delivery · "+timing(map),
+   "Control delivery · "+timing(control),
+   "Worker send · map "+timing(senderMap),
+   "Worker send · control "+timing(senderControl),
+   "Turn map message · "+timing(turnMap),
+   "Turn state and save reply · "+timing(turn),
+   "Map delivery target ≤ 1 ms per tick"
+  ].join("\n");
+ }catch(error){
+  mapTransferResult="Map test failed: "+error.message;
+ }finally{
+  mapTransferRunning=false;
+  if($("#map-transfer-result"))openSettings();
+ }
+};
 function performanceSettings(){
  return `<h3>Performance</h3><div class="setrow">
   <button class="btn sm" data-a="performance" aria-pressed="${!!performanceOverlay}">Show performance</button>
   <button class="btn sm" data-a="copyperformance">Copy report</button></div>
+  ${window.LC_MEASURE_MAP_TRANSFER?`<div class="setrow">
+   <button class="btn sm" data-a="measuremap"${mapTransferRunning?" disabled":""}>Measure map transfer</button>
+   <output id="map-transfer-result" aria-live="polite" style="white-space:pre-line">${esc(mapTransferResult)}</output></div>`:""}
   <label class="performance-report" hidden>Performance report <textarea id="performance-report" readonly></textarea></label>`;
 }
 function openSettings(){const dark=(document.documentElement.dataset.theme||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"))==="dark",tz=UI.tz||1;
@@ -449,6 +490,7 @@ function endMonth(expectedMonth=G.t){if(G.card){setPlay(0);UI.cardHide=0;drawCar
  if(started!==null)lastMonthMs=performance.now()-started;
  {const f0=[];for(const m of G.msgs){if(m===before||m.t<G.t-1)break;f0.push(m);}dispMonth(f0,true);}UI._br=null;
  if(G.card){setPlay(0);UI.cardHide=0;UI.cardSel=null;if(UI.tab!=="news"){UI.tab="news";UI.dipT=null;closeSheet();}}
+ if(UI.tab!=="map")refreshAtlasSummary();
  mhPush();autosaveSoon();render();if(UI.tab==="map"&&UI.sel&&$("#sheet").classList.contains("open")){const p=P(UI.sel);if(p)openSheet(provHTML(p)+thProvLink(UI.sel));}if(UI.tab==="map"&&UI.thsheet&&$("#sheet").classList.contains("open"))openSheet(thSheetHTML(UI.thsheet));if(UI.tab==="map"&&UI.nsheet&&$("#sheet").classList.contains("open"))openSheet(navSheetHTML(UI.nsheet));
  const fresh=[];for(const m of G.msgs){if(m===before)break;fresh.push(m);}const mine=fresh.filter(m=>/war|politics/.test(m.cat)&&m.txt.includes(me().n));if(fresh.length)toast((mine[0]||fresh[0]).txt);
  const d=monthDiff(sn);
@@ -486,11 +528,15 @@ function showChronicle(final){const c=me(),A=objList(c),sc=objScore(A),rk=G.rank
 const ERAS=[{y:1836,k:"eng",n:"The Age of Revolutions",s:"Copper-plate engraving, hand-tinted",mix:.5,sat:.4},{y:1848,k:"lith",n:"The Age of Steam",s:"The coloured lithograph",mix:.28,sat:.72},
  {y:1871,k:"chromo",n:"The Age of Empire",s:"The chromolithograph",mix:.04,sat:1.08},{y:1914,k:"modern",n:"The Age of Crisis",s:"The modern chart",mix:.1,sat:.82}];
 function eraOf(t){const y=yearOf(t);let e=ERAS[0];for(const x of ERAS)if(y>=x.y)e=x;return e;}
-function eraCol(hex){if(typeof hex!=="string"||hex[0]!=="#"||hex.length!==7||!OPT("eraMap",1)||!G)return hex;const e=eraOf(G.t),c=[1,3,5].map(i=>parseInt(hex.slice(i,i+2),16)),g=.3*c[0]+.59*c[1]+.11*c[2];
+function eraCol(hex,month){if(typeof hex!=="string"||hex[0]!=="#"||hex.length!==7||!OPT("eraMap",1))return hex;const e=eraOf(month),c=[1,3,5].map(i=>parseInt(hex.slice(i,i+2),16)),g=.3*c[0]+.59*c[1]+.11*c[2];
  const d="#"+c.map(v=>Math.max(0,Math.min(255,Math.round(g+(v-g)*e.sat))).toString(16).padStart(2,"0")).join("");return e.mix?hexMix(d,"#efe2c2",e.mix):d;}
-function eraSync(){const app=$("#app");if(!app||!G)return;const on=!!OPT("eraMap",1),e=eraOf(G.t),k=on?e.k:"";
- if(app.dataset.era!==k)app.dataset.era=k;const dt=G.t-(UI.eraT==null?G.t:UI.eraT);if(UI.eraK&&on&&UI.eraK!==e.k&&dt>=0&&dt<=2)eraCard(e);UI.eraK=e.k;UI.eraT=G.t;}
-function eraCard(e){const old=$("#eracard");if(old)old.remove();if(OPT("moments",1)===0||(typeof navigator!=="undefined"&&navigator.webdriver))return;$("#app").insertAdjacentHTML("beforeend",`<div id="eracard" data-a="eraskip" role="status"><div class="ec-in"><i>${yearOf(G.t)}</i><b>${esc(e.n)}</b><span>${esc(e.s)}</span></div></div>`);
+function eraSync(){const app=$("#app"),month=atlasReadModel?.month;if(!app||month==null)return;const on=!!OPT("eraMap",1),e=eraOf(month),k=on?e.k:"";
+ if(app.dataset.era!==k)app.dataset.era=k;const dt=month-(UI.eraT??month);if(UI.eraK&&on&&UI.eraK!==e.k&&dt>=0&&dt<=2)eraCard(e,month);UI.eraK=e.k;UI.eraT=month;}
+function eraCard(e,month){
+ const old=$("#eracard");if(old)old.remove();
+ if(OPT("moments",1)===0||(typeof navigator!=="undefined"&&navigator.webdriver))return;
+ const text=`<div class="ec-in"><i>${yearOf(month)}</i><b>${esc(e.n)}</b><span>${esc(e.s)}</span></div>`;
+ $("#app").insertAdjacentHTML("beforeend",`<div id="eracard" data-a="eraskip" role="status">${text}</div>`);
  if(typeof haptic==="function")haptic("era");setTimeout(()=>{const c=$("#eracard");if(c)c.classList.add("out");setTimeout(()=>{const c2=$("#eracard");if(c2)c2.remove();},500);},2600);}
 Object.assign(ACT,{eraskip:()=>{const c=$("#eracard");if(c)c.remove();}});
 

@@ -6,13 +6,13 @@ import { ASSET_MANIFEST, getProvinceSceneMeta } from "./platform/assetManifest.j
 import { createStorageAdapter } from "./platform/storage.js";
 import { createAudioEngine } from "./platform/audio.js";
 import { setupPWAAndCapacitor } from "./platform/pwa.js";
-import { createSimClient } from "./platform/simClient.js";
+import { createSimClient, measureMapTransfer } from "./platform/simClient.js";
 import { createPixiMapController } from "./ui/pixiMap.js";
 import { createInitialEngineState, getPlayerEngineState, syncInitialEngineState, advanceGameMonth } from "./engine/state.ts";
 
 const storage = createStorageAdapter();
 const audio = createAudioEngine();
-const simClient = createSimClient();
+const simClient = createSimClient(update => window.receiveAtlasUpdate?.(update));
 const pixiMap = createPixiMapController();
 const pwa = setupPWAAndCapacitor({
   onAndroidBack: () => {
@@ -28,6 +28,7 @@ window.LC_ASSET_FN = { getProvinceSceneMeta };
 window.SAVES_V2 = storage;
 window.AUD = audio;
 window.LC_SIM = simClient;
+window.LC_MEASURE_MAP_TRANSFER = measureMapTransfer;
 window.LC_PWA = pwa;
 window.LC_PIXIMAP = pixiMap;
 window.EngineState = {
