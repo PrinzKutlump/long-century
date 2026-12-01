@@ -1,0 +1,26 @@
+name: Browser heap soak
+on:
+  schedule:
+    - cron: '33 21 * * *'
+  workflow_dispatch:
+  pull_request:
+    paths: ['.github/workflows/heap-soak.yml', 'tools/ci/heap-soak/**']
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 110
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      - run: npm ci && npm run build && pip install playwright
+      - run: PYTHONPATH=tools python tools/ci/heap-soak/heap.py
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: browser-heap-soak
+          path: heap-evidence/
+          retention-days: 7
