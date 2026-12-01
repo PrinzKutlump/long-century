@@ -1,3 +1,4 @@
+// FENCED (P1a, #463): not in engine-files.json, so never bundled or run. Kept as reference for ledger B22; do not wire without a ticket.
 import type {
   InfraState,
   InvestmentPoolState,
