@@ -379,16 +379,17 @@ let mapTransferResult="",mapTransferRunning=false;
 ACT.measuremap=async()=>{
  if(!LC_TEST_BUILD||mapTransferRunning||!window.LC_MEASURE_MAP_TRANSFER)return;
  mapTransferRunning=true;
- mapTransferResult="Measuring map updates and control messages…";
+ mapTransferResult="Measuring map updates, control messages and turn replies…";
  openSettings();
  try{
-  const {map,control,senderMap,senderControl}=await window.LC_MEASURE_MAP_TRANSFER();
+  const {map,control,senderMap,senderControl,turn}=await window.LC_MEASURE_MAP_TRANSFER();
   const timing=({p95,max})=>"p95 "+p95.toFixed(3)+" ms · slowest "+max.toFixed(3)+" ms";
   mapTransferResult=[
    "Map delivery · "+timing(map),
    "Control delivery · "+timing(control),
    "Worker send · map "+timing(senderMap),
    "Worker send · control "+timing(senderControl),
+   "Full turn reply · "+timing(turn),
    "Map delivery target ≤ 1 ms per tick"
   ].join("\n");
  }catch(error){

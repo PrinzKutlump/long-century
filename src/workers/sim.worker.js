@@ -220,7 +220,8 @@ self.onmessage = function (ev) {
         reportDone: !!res.reportDone,
         stateJson,
         packedSave,
-        mapUpdate: update
+        mapUpdate: update,
+        ...(msg.measureDelivery ? { sentAt: performance.timeOrigin + performance.now() } : {})
       }, buffers);
       workerMapSummary = summary;
       return;

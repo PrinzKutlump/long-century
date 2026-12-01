@@ -64,12 +64,18 @@ assert.ok(start.mapUpdate.full);
 assert.ok(start.mapUpdate.columns.owner instanceof Uint16Array);
 const next = request({ id: 2, type: "advance", expectedMonth: 0 });
 assert.equal(next.mapUpdate.full, false);
+assert.equal(next.sentAt, undefined);
 assert.equal(next.mapUpdate.month, 1);
 assert.ok(next.mapUpdate.indices instanceof Uint16Array);
 assert.ok(next.mapUpdate.indices.length <= start.mapUpdate.columns.owner.length);
 const reset = request({ id: 3, type: "sync", stateJson: start.stateJson });
 assert.ok(reset.mapUpdate.full);
 assert.equal(reset.mapUpdate.month, 0);
+const measured = request({ id: 4, type: "advance", expectedMonth: 0, measureDelivery: true });
+assert.ok(Number.isFinite(measured.sentAt));
+assert.equal(measured.stateJson, next.stateJson);
+assert.equal(measured.packedSave, next.packedSave);
+assert.deepEqual(measured.mapUpdate, next.mapUpdate);
 assert.equal(request({ type: "mapTransferProbe" }).probeReady, true);
 for (let index = 0; index < 210; index++) {
  const message = request({ type: "mapTransferSample" });

@@ -73,11 +73,12 @@ function summarizeTransfer(samples) {
 // Only one probe message is in flight. The worker prepares deltas before timing starts.
 export async function measureMapTransfer() {
   const worker = new Worker(`${import.meta.env.BASE_URL}sim-worker.js`);
-  const delivery = { map: [], control: [] };
+  const delivery = { map: [], control: [], turn: [] };
+  let paired;
   let timeout;
   try {
     return await new Promise((resolve, reject) => {
-      timeout = setTimeout(() => reject(new Error("Map test timed out")), 90000);
+      timeout = setTimeout(() => reject(new Error("Map test timed out")), 180000);
       worker.onerror = () => reject(new Error("Map test worker failed"));
       worker.onmessage = ({ data }) => {
         const receivedAt = performance.timeOrigin + performance.now();
@@ -85,14 +86,30 @@ export async function measureMapTransfer() {
           reject(new Error(data.error || "Map test failed"));
           return;
         }
+        if (paired) {
+          if (data.t >= 6 && Number.isFinite(data.sentAt)) {
+            delivery.turn.push(Math.max(0, receivedAt - data.sentAt));
+          }
+          if (data.t === 105) {
+            try {
+              resolve({ ...paired, turn: summarizeTransfer(delivery.turn) });
+            } catch (error) {
+              reject(error);
+            }
+          } else {
+            worker.postMessage({ type: "advance", expectedMonth: data.t ?? 0, measureDelivery: true });
+          }
+          return;
+        }
         if (data.sends) {
           try {
-            resolve({
+            paired = {
               map: summarizeTransfer(delivery.map),
               control: summarizeTransfer(delivery.control),
               senderMap: summarizeTransfer(data.sends.map),
               senderControl: summarizeTransfer(data.sends.control)
-            });
+            };
+            worker.postMessage({ type: "newGame", tag: "MEX", seed: 7 });
           } catch (error) {
             reject(error);
           }
