@@ -110,7 +110,7 @@ const harness = `
      allocMsPerProvince: pilotProvinces ? +((timings["econ.alloc"] || 0) / 120 / pilotProvinces).toFixed(3) : 0,
      totalProvincesOwned: G.plist.filter(p => p.o && G.c[p.o].alive).length };
    }
-   if (G.t===1200) { record.stateHash = digest(saved); record.stateJsonHash = digest(saveJSON().replace(/"modelRev":[0-9]+,/, "")); } // A4: stateHash (compressed text) changes with any new save field; stateJsonHash is the outcome hash, independent of modelRev and of the codec
+   if (G.t===1200) { record.stateHash = digest(saved); record.stateJsonHash = digest(saveJSON().replace(/"modelRev":[0-9]+,/, "")); record.stateCoreHash = digest(JSON.stringify(JSON.parse(saveJSON().replace(/"modelRev":[0-9]+,/, "")), (k, v) => k === "ext" ? undefined : v)); } // A4: stateHash (compressed text) changes with any new save field; stateJsonHash is the outcome hash, independent of modelRev and of the codec
    console.log(JSON.stringify(record));
    spent = 0;
    for (const key in timings) delete timings[key];
@@ -135,6 +135,6 @@ if (!quiet) {
  fs.writeFileSync("/tmp/lc_last_run.txt", [...lines, error ? "ERROR " + (error.stack || error) : ""].join("\n") + "\n");
  const status = error ? "FAILED " + String(error.message || error).split("\n")[0] : "OK";
  console.log(`century ${seed} ${player}: ${status}; last year=${last.year || "-"}; ` +
-  `worst ms/month=${worstMs}; largest save=${largestSave} B; stateHash=${last.stateHash || "-"}; full output /tmp/lc_last_run.txt`);
+  `worst ms/month=${worstMs}; largest save=${largestSave} B; stateHash=${last.stateHash || "-"}; stateCoreHash=${last.stateCoreHash || "-"}; full output /tmp/lc_last_run.txt`);
  process.exitCode = error ? 1 : 0;
 }

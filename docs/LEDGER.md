@@ -3,7 +3,7 @@
 Generated from docs/LEDGER.json by tools/ledger.py. Do not edit by hand.
 Rules: docs/DEV_WORKFLOW.md section 'Feature ledger'. Done rows stay forever for later audits.
 
-Totals: done 35, partial 23, missing 9, unverified 45, closed 2  (audited 2026-11-25)
+Totals: done 35, partial 23, missing 9, unverified 50, closed 2  (audited 2026-11-25)
 
 ## A. Devlet-i Aliyye asks (Ottoman 1911+ game) as carried into the Long Century
 
@@ -128,3 +128,8 @@ Totals: done 35, partial 23, missing 9, unverified 45, closed 2  (audited 2026-1
 | B81 | The game is played on the map, every other thing comes later; the current map is bare bone and not up to standards (owner words, 29 Nov 2026) | partial | from owner, Claude chat 29 Nov 2026, #388; ticket #389 MAPSTD1; docs/MAP_STANDARD.md; M1 plan: real map is Step 2, before the daily clock |  |
 | B82 | Why AI Studio does not deliver reliably; plan and recommendation for art, music, portraits, maps, models; keep AI Studio or find a replacement (owner words, 30 Nov 2026) | partial | from owner, Claude chat 30 Nov 2026, #397; ticket #398; docs/ASSET_PLAN.md |  |
 | B83 | Start M1 work through agents one by one, five tickets at once (#368, #364, #349, #141, #102), keeping token use low without lowering quality | partial | from  |  |
+| B84 | Phase 1 economic loop and construction pipeline: production methods, local vs market price, infrastructure and market access, sector construction queue, private investment pool (gap-fill of the existing economy; new state under x, flags off by default). Issue #462 | unverified | from owner, Claude chat, 2026-12-01 |  |
+| B85 | Phase 2 pops, interest groups, laws and institutions: group clout and approval, bureaucratic capacity, institution levels, probabilistic law enactment. Issue #462 | unverified | from owner, Claude chat, 2026-12-01 |  |
+| B86 | Phase 3 technology, trade and diplomacy: innovation spread, tech modifiers, bilateral trade routes with tariffs and convoys, diplomatic actions and infamy. Issue #462 | unverified | from owner, Claude chat, 2026-12-01 |  |
+| B87 | Phase 4 frontline warfare and mobilization (title cut off in the ask; assumed). Issue #462 | unverified | from owner, Claude chat, 2026-12-01 |  |
+| B88 | Adopt master plan v3.1: four waves with checkpoints, no scope cut; daily clock speed test with fallback; calibration time limits; owner play session at every gate; releases in steps; simulation in a worker with a fixed map summary and a map engine trial; deep simulation, few levers (budget sheet and top bar); cheat stays test-build only; DeepSeek not adopted. Issue #472 | unverified | from owner, Claude chat, 2026-12-01 |  |
