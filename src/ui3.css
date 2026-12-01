@@ -527,14 +527,32 @@ html body{margin:0;height:100%;background-color:var(--bg);color:var(--ink);font:
 @media (orientation:portrait) and (max-width:899px) and (pointer:coarse){#turnph{display:grid;place-items:center;position:fixed;inset:0;z-index:9999;background:rgba(20,14,6,.72);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}#turnph .tp-card{display:flex;flex-direction:column;align-items:center;gap:.5rem;max-width:18rem;padding:1.4rem 1.6rem;text-align:center;background-color:var(--panel);background-image:var(--paper);border-radius:16px;color:var(--ink);box-shadow:0 20px 50px rgba(0,0,0,.4)}#turnph b{font:600 1.25rem var(--serif)}#turnph span{font:italic 1rem var(--serif);color:var(--muted)}}
 /* LAND2 #216: landscape shell for phones held sideways (B67, docs/LANDSCAPE.md): left rail, compact top strip, map behind */
 @media (orientation:landscape) and (max-height:540px){
-#app{padding-left:calc(76px + env(safe-area-inset-left,0px))}
-.bnav{left:calc(6px + env(safe-area-inset-left,0px));right:auto;top:calc(6px + env(safe-area-inset-top,0px));bottom:calc(6px + env(safe-area-inset-bottom,0px));width:64px;max-width:none;margin:0;display:flex;flex-direction:column;justify-content:space-around;padding:4px 2px;border-radius:20px}
-.bnav .bn{flex:1 1 0;min-height:44px;max-height:64px;padding:2px 0}
-.bnav .l{font-size:.66rem;line-height:1.1}
+#app{
+  --rail-end:calc(56px + env(safe-area-inset-left,0px));
+  --sheet-edge:calc(4px + env(safe-area-inset-right,0px));
+  --panel-max:calc(45vw - var(--rail-end) - var(--sheet-edge) - 2px);
+  padding-left:var(--rail-end);
+}
+#app .bnav{
+  left:calc(4px + env(safe-area-inset-left,0px));right:auto;top:50%;bottom:auto;width:48px;max-width:none;
+  margin:0;padding:2px;transform:translateY(-50%);display:flex;flex-direction:column;gap:2px;border-radius:14px;
+}
+#app .bnav .bn{width:44px;height:44px;min-height:44px;padding:0}
+#app .bnav .bn[aria-current="page"]{transform:none}
+#app .bnav .bn svg{width:20px;height:20px}
+#app .bnav .l{display:none}
+#app>header.top{align-self:flex-end;width:fit-content;max-width:100%}
+#app>header.top #hdr{gap:4px;min-height:44px;padding:0 4px}
+#hdr .crest{width:26px;height:26px}
+#hdr .month{font-size:.94rem}
+#hdr .rumi,#hdr .mbar,#app>header.top .band{display:none}
+#app #hdr .acts>.hb,#app #hdr .acts>.end{min-width:44px;min-height:44px;height:44px}
+#hdr .acts>.hb svg{width:18px;height:18px}
+#hdr .when.xp{min-width:44px;min-height:44px}
 #app:not(.atlas) #stats{display:none}
 #app.hx:not(.atlas) #stats{display:flex}
 #page{
-  left:calc(76px + env(safe-area-inset-left,0px));
+  left:0;
   right:env(safe-area-inset-right,0px);
   width:auto;
   padding-bottom:1.2rem;
@@ -555,9 +573,14 @@ html body{margin:0;height:100%;background-color:var(--bg);color:var(--ink);font:
 #zoom{bottom:auto}
 #card.bar{bottom:calc(8px + env(safe-area-inset-bottom,0px))}
 /* LAND3 #217: the bottom sheet becomes a right-side panel */
-#sheet{left:auto;right:calc(6px + env(safe-area-inset-right,0px));top:6px;bottom:auto;width:clamp(300px,40%,420px);max-height:none;border-radius:14px;border-top:0;border-left:3px double var(--line2);transform:translateX(110%)}
+#sheet{
+  left:auto;right:var(--sheet-edge);top:4px;bottom:auto;width:min(420px,var(--panel-max));
+  max-height:calc(100% - 8px);border-radius:12px;border-top:0;border-left:3px double var(--line2);transform:translateX(110%);
+}
+#sheet .shbody{padding-inline:.55rem}
+#sheet .shbody :is(.row,.seg){flex-wrap:wrap}
+#sheet .shbody :is(.row,.seg) > *{min-width:0;white-space:normal}
 #sheet.open{transform:none}
-#sheet[data-k=full]{width:min(65%,640px)}
 #sheet[data-k=peek]{top:auto;bottom:8px}
 #sheet .shb.tog svg{transform:rotate(90deg)}#sheet[data-k=full] .shb.tog svg{transform:rotate(-90deg)}
 }
@@ -618,4 +641,22 @@ html.anim-on #modal:not([hidden]) .msheet{animation:lcrise .22s ease-out}
   .rv{max-width:58%;white-space:normal;overflow-wrap:anywhere}
   .rv small{white-space:normal}
   .mini b{font-size:.98rem}
+}
+
+/* Keep the actual touch area large even where the icon or foreground is compact. */
+@media (orientation:landscape) and (max-height:540px){
+  #app :is(h3,.sl-h) .inf{width:44px;height:44px}
+  #app :is(button.gz.tap,button[data-a=thst]){min-width:44px;min-height:44px}
+}
+
+/* Allow side-sheet text and metrics to flow on the smallest landscape screens. */
+@media (orientation:landscape) and (max-height:540px) and (max-width:760px){
+  #sheet .ph{gap:.35rem}
+  #sheet .ph h2,#sheet .bmpt,#sheet .pkn3 i,#sheet .lm{overflow-wrap:anywhere}
+  #sheet .mini{grid-template-columns:repeat(2,minmax(0,1fr))}
+  #sheet .pkr{display:grid;grid-template-columns:44px 1fr auto}
+  #sheet .pkr .pkn{grid-column:1/-1;grid-row:2;line-height:1.2}
+  #sheet .pkn3{gap:.2rem;padding-inline:.2rem}
+  #sheet .bmp{gap:.35rem}
+  #sheet .bmpc{max-width:3.5rem}
 }
