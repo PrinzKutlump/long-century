@@ -70,7 +70,7 @@ jobs:
             mkdir -p _site/nightly
             tar -xzf long-century-nightly-web.tar.gz -C _site/nightly
           fi
-      - uses: actions/upload-pages-artifact@v3
+      - uses: actions/upload-pages-artifact@v5
         with:
           path: _site
   deploy:
