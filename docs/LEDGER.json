@@ -809,6 +809,12 @@
    "ask": "Phase 4 frontline warfare and mobilization (title cut off in the ask; assumed). Issue #462",
    "status": "unverified",
    "note": "from owner, Claude chat, 2026-12-01"
+  },
+  {
+   "id": "B88",
+   "ask": "Adopt master plan v3.1: four waves with checkpoints, no scope cut; daily clock speed test with fallback; calibration time limits; owner play session at every gate; releases in steps; simulation in a worker with a fixed map summary and a map engine trial; deep simulation, few levers (budget sheet and top bar); cheat stays test-build only; DeepSeek not adopted. Issue #472",
+   "status": "unverified",
+   "note": "from owner, Claude chat, 2026-12-01"
   }
  ]
 }
