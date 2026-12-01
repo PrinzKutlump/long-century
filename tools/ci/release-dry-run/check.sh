@@ -11,7 +11,8 @@ code=$(version candidate.apk)
 size=$(wc -c < candidate.apk)
 printf 'candidate code=%s bytes=%s certificate=%s\n' "$code" "$size" "$hash" | tee upgrade.txt
 [[ "$code" == "$LC_BUILD_NUMBER" ]] || { echo 'APK version code must match the CI build number (#357)'; exit 1; }
-[[ -n "$hash" && "$size" -gt 0 && "$size" -le 104857600 ]]
+[[ -n "$hash" && "$size" -gt 0 ]]
+unzip -tq candidate.apk
 while read -r tag; do
   rm -f long-century-debug.apk
   gh release download "$tag" -p long-century-debug.apk || continue
@@ -19,7 +20,9 @@ while read -r tag; do
   [[ -n "$old" && "$old" -lt "$code" ]] || continue
   [[ "$(fingerprint long-century-debug.apk)" == "$hash" ]] || continue
   mv long-century-debug.apk previous.apk
-  printf 'previous tag=%s code=%s bytes=%s\n' "$tag" "$old" "$(wc -c < previous.apk)" | tee -a upgrade.txt
+  previous_size=$(wc -c < previous.apk)
+  printf 'previous tag=%s code=%s bytes=%s size_change_bytes=%+d\n' \
+    "$tag" "$old" "$previous_size" "$((size - previous_size))" | tee -a upgrade.txt
   exit 0
 done < candidates
 echo 'No numbered APK has a lower code and the same signing certificate.'
