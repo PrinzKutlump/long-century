@@ -1,4 +1,5 @@
-import { Application, Container, Graphics, Text, TextStyle } from "pixi.js";
+import { Application, Container, Graphics, Text } from "pixi.js";
+import { createUnitBadges, drawCanvas2DFallback, parseColorCss } from "./pixiMapLayers.js";
 
 function hexToInt(hex) {
   if (!hex || typeof hex !== "string") return 0xcccccc;
@@ -28,12 +29,6 @@ function pointInProv(w, x, y, provPts) {
   return false;
 }
 
-function parseColorCss(c, fallback = "#ece4cf") {
-  if (!c) return fallback;
-  if (c.startsWith("#")) return c;
-  return fallback;
-}
-
 export function createPixiMapController() {
   let runtime;
   let hostEl = null;
@@ -54,10 +49,16 @@ export function createPixiMapController() {
 
   let hitMarkers = []; // screen-space marker hitboxes { x, y, r, kind, id, label }
   let animPhase = 0;
-  let animTimer = null;
+  let animFrame = null;
+  let lastPaint = null;
   let pendingDraw = false;
+  let moving = false;
+  let frameCount = 0;
+  let frameTextCreated = 0;
   let labelCacheKey = "";
-  let cachedLabelNodes = [];
+  let visibleLabels = 0;
+  const labelNodes = [];
+  let badges;
 
   function ensureCanvas(host) {
     hostEl = host;
@@ -104,16 +105,15 @@ export function createPixiMapController() {
         moveGfx = new Graphics();
         unitLayer = new Container();
         labelLayer = new Container();
+        badges = createUnitBadges(unitLayer);
 
         worldRoot.addChild(oceanGfx, provGfx, overlayGfx, railGfx, moveGfx, unitLayer, labelLayer);
         app.stage.addChild(worldRoot);
         usePixi = true;
-        startAnimLoop();
         return true;
       } catch {
         usePixi = false;
         app = null;
-        startAnimLoop();
         return false;
       }
     })();
@@ -121,16 +121,39 @@ export function createPixiMapController() {
     return initializing;
   }
 
-  function startAnimLoop() {
-    if (animTimer) return;
-    animTimer = setInterval(() => {
-      if (document.hidden || !hostEl?.classList.contains("has-pixi")) return;
-      if (!runtime.G || !runtime.UI || runtime.UI.tab !== "map") return;
-      if (!document.getElementById("map")?.isConnected) return;
-      animPhase = (animPhase + 0.14) % (Math.PI * 2);
-      renderDynamicOverlayAndStage();
-    }, 90);
+  function mapVisible() {
+    return !document.hidden && hostEl?.isConnected && canvasEl?.isConnected && runtime?.UI?.tab === "map";
   }
+
+  function scheduleFrame() {
+    if (animFrame === null && mapVisible()) animFrame = requestAnimationFrame(paintFrame);
+  }
+
+  function paintFrame(now) {
+    animFrame = null;
+    if (!mapVisible()) {
+      lastPaint = null;
+      return;
+    }
+    const elapsed = lastPaint === null ? 0 : now - lastPaint;
+    if (pendingDraw || elapsed >= 90) {
+      animPhase = (animPhase + Math.min(elapsed, 90) * 0.14 / 90) % (Math.PI * 2);
+      lastPaint = now;
+      pendingDraw = false;
+      renderDynamicOverlayAndStage();
+    }
+    if (moving) scheduleFrame();
+    else lastPaint = null;
+  }
+
+  function syncView() {
+    pendingDraw = true;
+    scheduleFrame();
+  }
+
+  document.addEventListener("visibilitychange", () => {
+    if (mapVisible()) syncView();
+  });
 
   function resizeToHost() {
     if (!hostEl || !canvasEl) return { w: 800, h: 600 };
@@ -266,6 +289,8 @@ export function createPixiMapController() {
     const v = UI.view;
     const sc = cw / Math.max(1, v.w);
 
+    frameCount++;
+    frameTextCreated = 0;
     if (usePixi && app && worldRoot) {
       worldRoot.position.set(-v.x * sc, -v.y * sc);
       worldRoot.scale.set(sc, sc);
@@ -273,7 +298,8 @@ export function createPixiMapController() {
       updatePixiLabels(sc);
       app.render();
     } else {
-      drawCanvas2DFallback(sc);
+      hitMarkers = drawCanvas2DFallback(canvasEl, runtime, sc, animPhase) || [];
+      moving = true;
     }
   }
 
@@ -285,10 +311,7 @@ export function createPixiMapController() {
     const meTag = G.player;
 
     moveGfx.clear();
-    while (unitLayer.children.length) {
-      const ch = unitLayer.removeChildAt(0);
-      ch.destroy({ children: true });
-    }
+    moving = false;
     hitMarkers = [];
 
     const invSc = 1 / Math.max(0.25, sc);
@@ -300,6 +323,7 @@ export function createPixiMapController() {
       if (!(a.o === meTag || (G.c[a.o] && runtime.friendly?.(meTag, a.o)) || seen.has(a.loc))) continue;
       const pts = [a.loc].concat(a.path.slice(0, 6)).map(id => runtime.P(id)).filter(Boolean);
       if (pts.length < 2) continue;
+      moving = true;
 
       const colInt = a.reb ? 0x222222 : hexToInt(G.c[a.o]?.col || "#9c2a22");
       const last = pts[pts.length - 1];
@@ -335,6 +359,7 @@ export function createPixiMapController() {
     for (const b of btList) {
       const p = runtime.P(b.p);
       if (!p) continue;
+      moving = true;
       const rPx = (9 + pulse * 4) * invSc;
       moveGfx.circle(p.x, p.y - 16 * invSc, rPx).fill({ color: 0xc0413a, alpha: 0.28 + pulse * 0.2 });
       moveGfx.circle(p.x, p.y - 16 * invSc, 6.5 * invSc)
@@ -370,8 +395,10 @@ export function createPixiMapController() {
       entry.count += a.u.length;
     }
 
+    badges.begin(seenLocs);
     const byProvCount = {};
-    for (const entry of seenLocs.values()) {
+    for (const [key, entry] of seenLocs) {
+      if (entry.naval) moving = true;
       const idx = (byProvCount[entry.p.id] = (byProvCount[entry.p.id] || 0) + 1) - 1;
       const angle = idx * 2.1;
       const offsetR = idx === 0 ? 0 : 18 * invSc;
@@ -379,41 +406,9 @@ export function createPixiMapController() {
       const wx = entry.p.x + Math.cos(angle) * offsetR;
       const wy = entry.p.y + Math.sin(angle) * offsetR + (entry.naval ? 14 * invSc : -12 * invSc) + bob;
 
-      const badge = new Container();
-      badge.position.set(wx, wy);
-      badge.scale.set(invSc, invSc);
-
-      const g = new Graphics();
       const fillCol = entry.reb ? 0x222222 : hexToInt(G.c[entry.o]?.col || "#7e1928");
       const strokeCol = entry.o === meTag ? 0xf6e6b8 : 0x1d150a;
-
-      if (entry.naval) {
-        // Stylized steam warship hull silhouette
-        g.poly([-14, 2, 14, 2, 10, 8, -10, 8], true)
-          .fill({ color: fillCol, alpha: 0.96 })
-          .stroke({ width: 1.5, color: strokeCol, alpha: 0.95 });
-        g.rect(-5, -5, 10, 7).fill({ color: 0xf8f0dc, alpha: 0.95 });
-      } else {
-        // Military corps counter shield
-        g.roundRect(-13, -9, 26, 18, 4)
-          .fill({ color: fillCol, alpha: 0.96 })
-          .stroke({ width: 1.6, color: strokeCol, alpha: 0.96 });
-      }
-      badge.addChild(g);
-
-      const labelTxt = new Text({
-        text: String(entry.count),
-        style: new TextStyle({
-          fontFamily: "system-ui, sans-serif",
-          fontSize: 10.5,
-          fontWeight: "700",
-          fill: entry.naval ? 0x141b26 : 0xffffff
-        })
-      });
-      labelTxt.anchor.set(0.5);
-      labelTxt.position.set(0, entry.naval ? -1.5 : 0);
-      badge.addChild(labelTxt);
-      unitLayer.addChild(badge);
+      frameTextCreated += badges.place(key, entry, wx, wy, invSc, fillCol, strokeCol);
 
       const sx = (wx - UI.view.x) * sc;
       const sy = (wy - UI.view.y) * sc;
@@ -439,17 +434,16 @@ export function createPixiMapController() {
     const G = runtime.G;
     const nat = UI.view.w >= 580;
     const band = Math.round(Math.log(Math.max(0.1, sc)) / Math.log(1.18));
-    const key = `${nat ? "N" : "P"}|${G.t}|${band}|${G.player || ""}`;
+    const dark = document.documentElement.dataset.theme === "dark" ||
+      (!document.documentElement.dataset.theme && matchMedia?.("(prefers-color-scheme: dark)")?.matches);
+    const key = `${nat ? "N" : "P"}|${band}|${G.player || ""}|${dark}`;
 
     const invSc = 1 / Math.max(0.25, sc);
 
     if (labelCacheKey !== key) {
       labelCacheKey = key;
-      while (labelLayer.children.length) {
-        const ch = labelLayer.removeChildAt(0);
-        ch.destroy();
-      }
-      cachedLabelNodes = [];
+      const previousVisible = visibleLabels;
+      visibleLabels = 0;
 
       const items = nat
         ? (typeof runtime.labelLayout === "function" ? runtime.labelLayout().map(o => ({ ...o })) : [])
@@ -457,9 +451,6 @@ export function createPixiMapController() {
       items.sort((a, b) => b.pri - a.pri);
 
       const placed = (UI._mkbPixi || []).slice();
-      const dark = document.documentElement.dataset.theme === "dark" ||
-        (!document.documentElement.dataset.theme && matchMedia?.("(prefers-color-scheme: dark)")?.matches);
-
       for (const it of items) {
         const px = Math.max(10, Math.min(15.5, sc * it.k));
         const text = (it.nm || "").length > 18 && !nat ? (it.ab || it.nm) : it.nm;
@@ -473,315 +464,34 @@ export function createPixiMapController() {
         if (placed.some(q => x0 < q[2] && x1 > q[0] && y0 < q[3] && y1 > q[1])) continue;
         placed.push([x0, y0, x1, y1]);
 
-        const txt = new Text({
-          text,
-          style: new TextStyle({
+        let txt = labelNodes[visibleLabels++];
+        if (!txt) {
+          txt = new Text({ text: "" });
+          txt.anchor.set(0.5);
+          labelLayer.addChild(txt);
+          labelNodes.push(txt);
+          frameTextCreated++;
+        }
+        if (txt.text !== text) txt.text = text;
+        const styleKey = `${nat}|${dark}|${px}`;
+        if (txt.atlasStyle !== styleKey) {
+          txt.style = {
             fontFamily: nat ? "Georgia, serif" : "system-ui, -apple-system, sans-serif",
             fontSize: px,
             fontWeight: nat ? "700" : "600",
             fill: dark ? 0xf6eedc : 0x1d150a,
             stroke: { color: dark ? 0x141b26 : 0xfbf5e6, width: 3.5, join: "round" },
             letterSpacing: nat ? 1.1 : 0.2
-          })
-        });
-        txt.anchor.set(0.5);
+          };
+          txt.atlasStyle = styleKey;
+        }
         txt.position.set(it.x, it.y);
-        txt.scale.set(invSc, invSc);
-        labelLayer.addChild(txt);
-        cachedLabelNodes.push(txt);
-        if (cachedLabelNodes.length >= (nat ? 42 : 55)) break;
+        txt.visible = true;
+        if (visibleLabels >= (nat ? 42 : 55)) break;
       }
-    } else {
-      for (const txt of cachedLabelNodes) {
-        txt.scale.set(invSc, invSc);
-      }
+      for (let i = visibleLabels; i < previousVisible; i++) labelNodes[i].visible = false;
     }
-  }
-
-  function drawCanvas2DFallback(sc) {
-    if (!canvasEl || !runtime.G || !runtime.WORLD || !runtime.UI) return;
-    const ctx = canvasEl.getContext("2d");
-    if (!ctx) return;
-    const G = runtime.G;
-    const UI = runtime.UI;
-    const WORLD = runtime.WORLD;
-    const dpr = Math.min(window.devicePixelRatio || 1, 2);
-    const v = UI.view;
-    const dark = document.documentElement.dataset.theme === "dark" ||
-      (!document.documentElement.dataset.theme && matchMedia?.("(prefers-color-scheme: dark)")?.matches);
-
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    ctx.clearRect(0, 0, canvasEl.width / dpr, canvasEl.height / dpr);
-
-    const invSc = 1 / Math.max(0.25, sc);
-    const pulse = 0.5 + 0.5 * Math.sin(animPhase);
-    const bmOn = typeof runtime.bmOn === "function" && runtime.bmOn();
-    const bmSel = new Set(UI?.bm?.sel || []);
-    const seen = typeof runtime.seenSet === "function" ? runtime.seenSet() : new Set();
-    const meTag = G.player;
-
-    ctx.save();
-    ctx.scale(sc, sc);
-    ctx.translate(-v.x, -v.y);
-
-    // 1. Ocean cartographic graticule
-    ctx.strokeStyle = dark ? "rgba(59, 77, 82, 0.3)" : "rgba(95, 118, 112, 0.25)";
-    ctx.lineWidth = 0.7 * invSc;
-    ctx.beginPath();
-    for (let x = 0; x <= WORLD.w; x += 180) {
-      ctx.moveTo(x, 0);
-      ctx.lineTo(x, WORLD.h);
-    }
-    for (let y = 0; y <= WORLD.h; y += 140) {
-      ctx.moveTo(0, y);
-      ctx.lineTo(WORLD.w, y);
-    }
-    ctx.stroke();
-
-    // 2. Province fills, borders, selection, occupation, build-mode
-    for (const w of WORLD.provs) {
-      const p = runtime.P(w.id);
-      if (!p) continue;
-      const rings = runtime.provPts ? runtime.provPts(w) : [];
-      if (!rings.length) continue;
-      ctx.beginPath();
-      for (const pts of rings) {
-        if (!pts.length) continue;
-        ctx.moveTo(pts[0][0], pts[0][1]);
-        for (let i = 1; i < pts.length; i++) ctx.lineTo(pts[i][0], pts[i][1]);
-        ctx.closePath();
-      }
-      ctx.save();
-      ctx.globalAlpha = bmOn && p.o !== meTag ? 0.42 : 1;
-      ctx.fillStyle = parseColorCss(runtime.provColor(p));
-      ctx.fill();
-      ctx.restore();
-
-      const isSel = UI.sel === p.id;
-      const isBm = bmSel.has(p.id);
-      const isOcc = !!p.ctl && p.ctl !== p.o;
-      if (isOcc) {
-        ctx.fillStyle = p.ctl === "REB" ? "rgba(30,30,30,0.22)" : (G.c[p.ctl]?.col || "#9c2a22") + "38";
-        ctx.fill();
-      }
-      if (isBm) {
-        ctx.fillStyle = "rgba(156, 42, 34, 0.32)";
-        ctx.fill();
-      } else if (isSel) {
-        ctx.fillStyle = "rgba(246, 230, 184, 0.24)";
-        ctx.fill();
-      }
-
-      ctx.strokeStyle = isBm || isSel ? (dark ? "#f2e5c7" : "#1f1409") : (dark ? "rgba(22,17,11,0.55)" : "rgba(54,40,22,0.48)");
-      ctx.lineWidth = (isBm || isSel ? 2.2 : 0.65) * invSc;
-      ctx.stroke();
-    }
-
-    // 3. Railways & factory/fort indicators
-    const drawnPairs = new Set();
-    ctx.strokeStyle = dark ? "rgba(146, 180, 216, 0.72)" : "rgba(36, 71, 107, 0.68)";
-    ctx.lineWidth = 1.5 * invSc;
-    ctx.beginPath();
-    for (const p of G.plist) {
-      if (!p.rail || p.rail <= 0) continue;
-      for (const nid of runtime.ADJ?.[p.id] || []) {
-        const key = p.id < nid ? p.id + "|" + nid : nid + "|" + p.id;
-        if (drawnPairs.has(key)) continue;
-        const q = runtime.P(nid);
-        if (!q || !q.rail) continue;
-        drawnPairs.add(key);
-        ctx.moveTo(p.x, p.y);
-        ctx.lineTo(q.x, q.y);
-      }
-    }
-    ctx.stroke();
-
-    for (const p of G.plist) {
-      if (!p.o || p.waste) continue;
-      const facLv = (p.factories || []).reduce((s, f) => s + (f.lv || 0), 0);
-      if (facLv > 0) {
-        ctx.fillStyle = "rgba(90, 61, 30, 0.82)";
-        ctx.fillRect(p.x - 3.5, p.y + 4, 7, 4.5);
-      }
-      if ((p.fort || 0) > 0) {
-        ctx.fillStyle = "rgba(106, 85, 53, 0.82)";
-        ctx.fillRect(p.x + 5, p.y + 4, 5, 5);
-      }
-    }
-
-    // 4. Marching army & navy dashed arrows
-    for (const a of G.armies || []) {
-      if (!a.u.length || !a.path?.length) continue;
-      if (!(a.o === meTag || (G.c[a.o] && runtime.friendly?.(meTag, a.o)) || seen.has(a.loc))) continue;
-      const pts = [a.loc].concat(a.path.slice(0, 6)).map(id => runtime.P(id)).filter(Boolean);
-      if (pts.length < 2) continue;
-      const colCss = a.reb ? "#222222" : G.c[a.o]?.col || "#9c2a22";
-      ctx.save();
-      ctx.strokeStyle = colCss;
-      ctx.lineWidth = 2.5 * invSc;
-      ctx.setLineDash([6 * invSc, 4 * invSc]);
-      ctx.lineDashOffset = -animPhase * 6 * invSc;
-      ctx.beginPath();
-      ctx.moveTo(pts[0].x, pts[0].y);
-      for (let i = 1; i < pts.length; i++) ctx.lineTo(pts[i].x, pts[i].y);
-      ctx.stroke();
-      ctx.restore();
-
-      const last = pts[pts.length - 1];
-      const prev = pts[pts.length - 2];
-      const ang = Math.atan2(last.y - prev.y, last.x - prev.x);
-      const hs = 7 * invSc;
-      ctx.fillStyle = colCss;
-      ctx.beginPath();
-      ctx.moveTo(last.x, last.y);
-      ctx.lineTo(last.x - Math.cos(ang - 0.5) * hs, last.y - Math.sin(ang - 0.5) * hs);
-      ctx.lineTo(last.x - Math.cos(ang + 0.5) * hs, last.y - Math.sin(ang + 0.5) * hs);
-      ctx.closePath();
-      ctx.fill();
-    }
-
-    // 5. Active battles
-    for (const b of G.bt || []) {
-      const p = runtime.P(b.p);
-      if (!p) continue;
-      ctx.fillStyle = `rgba(192, 65, 58, ${(0.28 + pulse * 0.2).toFixed(2)})`;
-      ctx.beginPath();
-      ctx.arc(p.x, p.y - 16 * invSc, (9 + pulse * 4) * invSc, 0, Math.PI * 2);
-      ctx.fill();
-      ctx.fillStyle = "#9c2a22";
-      ctx.strokeStyle = "#fff6e2";
-      ctx.lineWidth = 1.5 * invSc;
-      ctx.beginPath();
-      ctx.arc(p.x, p.y - 16 * invSc, 6.2 * invSc, 0, Math.PI * 2);
-      ctx.fill();
-      ctx.stroke();
-    }
-
-    // 6. Unit & fleet tokens (world-drawn, screen-constant size, hit-tested)
-    hitMarkers = [];
-    const tokenPlacements = [];
-    const seenLocs = new Map();
-    for (const a of G.armies || []) {
-      if (!a.u.length) continue;
-      if (!(a.o === meTag || (G.c[a.o] && runtime.friendly?.(meTag, a.o)) || seen.has(a.loc))) continue;
-      const p = runtime.P(a.loc);
-      if (!p) continue;
-      const key = `${a.loc}|${a.o}|${a.naval ? "N" : "L"}`;
-      let entry = seenLocs.get(key);
-      if (!entry) {
-        entry = {
-          p,
-          o: a.o,
-          reb: !!a.reb,
-          naval: !!a.naval,
-          count: 0,
-          moving: !!a.path?.length,
-          th: a.th || null,
-          ns: a.naval ? (a.sr || runtime.SEAR_OF?.[a.loc] || null) : null
-        };
-        seenLocs.set(key, entry);
-      }
-      entry.count += a.u.length;
-    }
-
-    const byProvCount = {};
-    for (const entry of seenLocs.values()) {
-      const idx = (byProvCount[entry.p.id] = (byProvCount[entry.p.id] || 0) + 1) - 1;
-      const angle = idx * 2.1;
-      const offsetR = idx === 0 ? 0 : 18 * invSc;
-      const bob = entry.naval ? Math.sin(animPhase + entry.p.x) * 1.4 * invSc : (entry.moving ? Math.sin(animPhase * 2) * 1.3 * invSc : 0);
-      const wx = entry.p.x + Math.cos(angle) * offsetR;
-      const wy = entry.p.y + Math.sin(angle) * offsetR + (entry.naval ? 14 * invSc : -12 * invSc) + bob;
-
-      const fillCss = entry.reb ? "#222222" : (G.c[entry.o]?.col || "#7e1928");
-      const strokeCss = entry.o === meTag ? "#f6e6b8" : "#1d150a";
-
-      ctx.save();
-      ctx.translate(wx, wy);
-      ctx.scale(invSc, invSc);
-      if (entry.naval) {
-        ctx.fillStyle = fillCss;
-        ctx.strokeStyle = strokeCss;
-        ctx.lineWidth = 1.5;
-        ctx.beginPath();
-        ctx.moveTo(-14, 2);
-        ctx.lineTo(14, 2);
-        ctx.lineTo(10, 8);
-        ctx.lineTo(-10, 8);
-        ctx.closePath();
-        ctx.fill();
-        ctx.stroke();
-        ctx.fillStyle = "#f8f0dc";
-        ctx.fillRect(-5, -5, 10, 7);
-      } else {
-        ctx.fillStyle = fillCss;
-        ctx.strokeStyle = strokeCss;
-        ctx.lineWidth = 1.6;
-        ctx.beginPath();
-        ctx.roundRect(-13, -9, 26, 18, 4);
-        ctx.fill();
-        ctx.stroke();
-      }
-      ctx.fillStyle = entry.naval ? "#141b26" : "#ffffff";
-      ctx.font = "700 10.5px system-ui, -apple-system, sans-serif";
-      ctx.textAlign = "center";
-      ctx.textBaseline = "middle";
-      ctx.fillText(String(entry.count), 0, entry.naval ? -1.5 : 0);
-      ctx.restore();
-
-      const sx = (wx - v.x) * sc;
-      const sy = (wy - v.y) * sc;
-      hitMarkers.push({
-        x: sx,
-        y: sy,
-        r: 15,
-        o: entry.o,
-        pId: entry.p.id,
-        naval: entry.naval,
-        th: entry.th,
-        ns: entry.ns
-      });
-      tokenPlacements.push([sx - 18, sy - 14, sx + 18, sy + 14]);
-    }
-    UI._mkbPixi = tokenPlacements;
-
-    // 7. Zoom-tiered decluttered country & province labels
-    const nat = v.w >= 580;
-    const items = nat
-      ? (typeof runtime.labelLayout === "function" ? runtime.labelLayout().map(o => ({ ...o })) : [])
-      : (typeof runtime.provLabelItems === "function" ? runtime.provLabelItems() : []);
-    items.sort((a, b) => b.pri - a.pri);
-    const placed = tokenPlacements.slice();
-    let count = 0;
-    for (const it of items) {
-      const px = Math.max(10, Math.min(15.5, sc * it.k));
-      const text = (it.nm || "").length > 18 && !nat ? (it.ab || it.nm) : it.nm;
-      const estW = text.length * px * 0.56 + 10;
-      const estH = px * 1.35 + 6;
-      const cx = (it.x - v.x) * sc;
-      const cy = (it.y - v.y) * sc;
-      const x0 = cx - estW / 2, x1 = cx + estW / 2, y0 = cy - estH / 2, y1 = cy + estH / 2;
-      if (placed.some(q => x0 < q[2] && x1 > q[0] && y0 < q[3] && y1 > q[1])) continue;
-      placed.push([x0, y0, x1, y1]);
-
-      ctx.save();
-      ctx.translate(it.x, it.y);
-      ctx.scale(invSc, invSc);
-      ctx.font = `${nat ? "700" : "600"} ${px.toFixed(1)}px ${nat ? "Georgia, serif" : "system-ui, -apple-system, sans-serif"}`;
-      ctx.textAlign = "center";
-      ctx.textBaseline = "middle";
-      ctx.lineJoin = "round";
-      ctx.lineWidth = 3.5;
-      ctx.strokeStyle = dark ? "#141b26" : "#fbf5e6";
-      ctx.fillStyle = dark ? "#f6eedc" : "#1d150a";
-      ctx.strokeText(text, 0, 0);
-      ctx.fillText(text, 0, 0);
-      ctx.restore();
-
-      if (++count >= (nat ? 42 : 55)) break;
-    }
-
-    ctx.restore();
+    for (let i = 0; i < visibleLabels; i++) labelNodes[i].scale.set(invSc, invSc);
   }
 
   function pickAtScreen(cx, cy) {
@@ -843,7 +553,7 @@ export function createPixiMapController() {
         mounting = initRenderer(host).then(ready => {
           if (!ready || !hostEl || canvasEl.parentElement !== hostEl) return false;
           buildProvinceGeometry();
-          renderDynamicOverlayAndStage();
+          syncView();
           return true;
         }).finally(() => { mounting = null; });
       }
@@ -853,6 +563,8 @@ export function createPixiMapController() {
       hostEl?.classList.remove("has-pixi");
       canvasEl?.remove();
       hostEl = null;
+      if (animFrame !== null) cancelAnimationFrame(animFrame);
+      animFrame = lastPaint = null;
     },
     redrawGeometry() {
       labelCacheKey = "";
@@ -860,23 +572,18 @@ export function createPixiMapController() {
       if (!usePixi && !initializing) {
         initRenderer(hostEl).then(() => {
           buildProvinceGeometry();
-          renderDynamicOverlayAndStage();
+          syncView();
         });
         return;
       }
       buildProvinceGeometry();
-      renderDynamicOverlayAndStage();
+      syncView();
     },
-    syncView() {
-      if (pendingDraw || !hostEl) return;
-      pendingDraw = true;
-      requestAnimationFrame(() => {
-        pendingDraw = false;
-        renderDynamicOverlayAndStage();
-      });
-    },
+    syncView,
+    frameStats: () => ({ frames: frameCount, textCreated: frameTextCreated, badges: badges?.size() || 0 }),
     invalidateLabels() {
       labelCacheKey = "";
+      syncView();
     },
     pickAtScreen,
     isActive: () => !!hostEl?.classList.contains("has-pixi") && !!canvasEl?.isConnected
