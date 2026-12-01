@@ -82,6 +82,14 @@ def exercise(ws, pid):
             break
         time.sleep(1)
     tap(ws, start_button)
+    skip_intro = '[data-a=opskip]'
+    for _ in range(40):
+        if evaluate(ws, f'!!document.querySelector("{skip_intro}")'):
+            tap(ws, skip_intro)
+            break
+        if not evaluate(ws, "typeof OP !== 'undefined' && OP.step > 0"):
+            break
+        time.sleep(.25)
     rail = ".bnav [data-a=tab]"
     pages = evaluate(ws, f"Array.from(document.querySelectorAll('{rail}'), el => el.dataset.t)")
     assert "map" in pages and len(pages) > 1, pages
