@@ -2,7 +2,7 @@
  * Async Web Worker client bridging simulation advances & save compression off the main thread.
  * Falls back cleanly to synchronous execution if Web Workers are unavailable.
  */
-export function createSimClient() {
+export function createSimClient(onMapUpdate) {
   let worker = null;
   let seq = 0;
   const pending = new Map();
@@ -48,11 +48,9 @@ export function createSimClient() {
     async advanceMonth({ expectedMonth, stateJson }) {
       busy = true;
       try {
-        return await call({
-          type: "advance",
-          expectedMonth,
-          stateJson
-        });
+        const result = await call({ type: "advance", expectedMonth, stateJson });
+        if (result.mapUpdate) onMapUpdate?.(result.mapUpdate);
+        return result;
       } finally {
         busy = false;
       }

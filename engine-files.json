@@ -19,5 +19,6 @@
   "campaign.js",
   "programmes.js",
   "prog_tanzimat.js",
-  "turn.js"
+  "turn.js",
+  "map-summary.js"
 ]

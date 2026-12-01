@@ -144,6 +144,19 @@ function workerRestoreFromObj(g) {
   return g;
 }
 
+let workerMapSummary = null;
+
+function workerMapUpdate(reset = false) {
+  const summary = captureMapSummary();
+  return { summary, ...makeMapUpdate(summary, reset ? null : workerMapSummary) };
+}
+
+function workerPostMap(id, payload) {
+  const { summary, update, buffers } = workerMapUpdate(true);
+  self.postMessage({ id, ok: true, ...payload, mapUpdate: update }, buffers);
+  workerMapSummary = summary;
+}
+
 self.onmessage = function (ev) {
   const msg = ev.data || {};
   const id = msg.id;
@@ -154,13 +167,13 @@ self.onmessage = function (ev) {
     }
     if (msg.type === "newGame") {
       newGame(msg.tag || null, msg.seed);
-      self.postMessage({ id, ok: true, stateJson: workerLiveSnapshotJSON() });
+      workerPostMap(id, { stateJson: workerLiveSnapshotJSON() });
       return;
     }
     if (msg.type === "sync") {
       const g = JSON.parse(msg.stateJson);
       workerRestoreFromObj(g);
-      self.postMessage({ id, ok: true, t: G.t });
+      workerPostMap(id, { t: G.t });
       return;
     }
     if (msg.type === "advance") {
@@ -168,6 +181,7 @@ self.onmessage = function (ev) {
         workerRestoreFromObj(JSON.parse(msg.stateJson));
       }
       const res = advanceCampaign(msg.expectedMonth);
+      const { summary, update, buffers } = workerMapUpdate();
       const stateJson = workerLiveSnapshotJSON();
       const packedSave = workerCompressSave(workerSaveJSON());
       self.postMessage({
@@ -177,8 +191,10 @@ self.onmessage = function (ev) {
         challengeEnded: !!res.challengeEnded,
         reportDone: !!res.reportDone,
         stateJson,
-        packedSave
-      });
+        packedSave,
+        mapUpdate: update
+      }, buffers);
+      workerMapSummary = summary;
       return;
     }
     if (msg.type === "pack") {
@@ -196,7 +212,7 @@ self.onmessage = function (ev) {
       delete g.modelRev;
       delete g.ruleset;
       workerRestoreFromObj(g);
-      self.postMessage({ id, ok: true, stateJson: workerLiveSnapshotJSON() });
+      workerPostMap(id, { stateJson: workerLiveSnapshotJSON() });
       return;
     }
     self.postMessage({ id, ok: false, error: "Unknown worker message: " + msg.type });

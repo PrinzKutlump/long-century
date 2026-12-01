@@ -12,7 +12,7 @@ import { createInitialEngineState, getPlayerEngineState, syncInitialEngineState,
 
 const storage = createStorageAdapter();
 const audio = createAudioEngine();
-const simClient = createSimClient();
+const simClient = createSimClient(update => window.receiveAtlasUpdate?.(update));
 const pixiMap = createPixiMapController();
 const pwa = setupPWAAndCapacitor({
   onAndroidBack: () => {

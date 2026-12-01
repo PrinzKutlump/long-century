@@ -347,27 +347,56 @@ Object.assign(ACT,{
 /* ================= THE MAP: theatres, fronts, battles and fleet stations (W6) ================= */
 function bbOf(id){const w=WP[id];if(w._bb)return w._bb;const n=w.d.match(/-?\d+(?:\.\d+)?/g)||[];let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;for(let i=0;i+1<n.length;i+=2){const x=+n[i],y=+n[i+1];if(x<x0)x0=x;if(x>x1)x1=x;if(y<y0)y0=y;if(y>y1)y1=y;}return w._bb=[x0,y0,x1,y1];}
 const STW={attack:"Attack",probe:"Probe",hold:"Hold",dig:"Dig in",fall:"Fall back",garr:"Garrison"};
-function drawTheatres(force){const gT=$("#ths"),gF=$("#fronts"),gU=$("#units");if(!gT||!gF||!gU||!G.player||!UI.view)return;const sc=UI._sc||(UI.mr&&UI.mr.width?UI.mr.width/UI.view.w:1),bk=Math.round(Math.log(Math.max(.05,sc))/Math.log(1.3));if(!force&&UI._thb===bk)return;UI._thb=bk;
- const c=me(),tag=c.tag,rows=thRows(c).filter(r=>r!=="res"),X=thUX(),en=X.enemies;let defs="",ol="",ln="",arw="";const nd=new Set(thNeeds(c)),items=[],placed=[];
+function drawTheatres(force){const map=atlasReadModel,gT=$("#ths"),gF=$("#fronts"),gU=$("#units");if(!gT||!gF||!gU||!map?.player||!UI.view)return;
+ const sc=UI._sc||(UI.mr&&UI.mr.width?UI.mr.width/UI.view.w:1),bk=Math.round(Math.log(Math.max(.05,sc))/Math.log(1.3));if(!force&&UI._thb===bk)return;UI._thb=bk;
+ const col=atlasNationColour(map.player,"#ece4cf"),items=[],placed=[];
+ let defs="",ol="",ln="",arw="";
  const fit=(x,y,w,h)=>{for(const[dx,dy]of[[0,0],[0,-h-3],[0,h+3],[w*.6,0],[-w*.6,0],[0,-2*h-6],[0,2*h+6]]){const bx=x*sc+dx-w/2,by=y*sc+dy-h/2;if(!placed.some(q=>bx<q[2]&&bx+w>q[0]&&by<q[3]&&by+h>q[1])){placed.push([bx,by,bx+w,by+h]);return[x+dx/sc,y+dy/sc];}}return null;};
- for(const r of rows){const ids=REGION[r].p.filter(id=>{const p=P(id);return p.ctl===tag&&!p.waste;});if(!ids.length)continue;let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;for(const id of ids){const b=bbOf(id);x0=Math.min(x0,b[0]);y0=Math.min(y0,b[1]);x1=Math.max(x1,b[2]);y1=Math.max(y1,b[3]);}
+ for(const {region:r,provinces:ids,needsOrders} of map.theatres){if(!ids.length)continue;let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;for(const id of ids){const b=bbOf(id);x0=Math.min(x0,b[0]);y0=Math.min(y0,b[1]);x1=Math.max(x1,b[2]);y1=Math.max(y1,b[3]);}
   const pd=ids.map(id=>`<path d="${WP[id].d}"/>`).join(""),bx=`x="${(x0-30).toFixed(0)}" y="${(y0-30).toFixed(0)}" width="${(x1-x0+60).toFixed(0)}" height="${(y1-y0+60).toFixed(0)}"`;
   defs+=`<mask id="thm-${r}" maskUnits="userSpaceOnUse" ${bx}><rect ${bx} fill="#000"/><g fill="#fff" stroke="#fff" stroke-width="7" stroke-linejoin="round">${pd.replace(/<path /g,'<path vector-effect="non-scaling-stroke" ')}</g><g fill="#000" stroke="none">${pd}</g></mask>`;
-  ol+=`<g class="thg"><rect ${bx} class="tho${nd.has(r)?" need":""}" fill="${c.col}" mask="url(#thm-${r})"/></g>`;}
- /* fronts: a short coloured segment across every border where our theatre faces enemy ground; an arrow shows who is attacking; a chip gives ours : theirs */
- if(en.size)for(const r of rows){const T=thGet(tag,r,1),mine=new Set(REGION[r].p.filter(id=>P(id).ctl===tag&&!P(id).waste));for(const a of X.all)if(a.th===r)mine.add(a.loc);const byE={};
-  for(const u of mine)for(const v of ADJ[u]){const q=P(v);if(q.waste||!en.has(q.ctl))continue;(byE[REG_OF[v]]=byE[REG_OF[v]]||[]).push([u,v,q.ctl]);}
-  for(const E in byE){const pr=byE[E],ours=T.st==="attack"||T.st==="probe",et=pr[0][2],Te=G.th&&G.th[et]&&G.th[et][E],theirs=!ours&&Te&&(Te.st==="attack"||Te.st==="probe"),cls=ours?"us":theirs?"them":"quiet",M=[];let sx=0,sy=0,best=null,bd=1e9;
-   for(const[u,v]of pr){const a=P(u),b=P(v),mx=(a.x+b.x)/2,my=(a.y+b.y)/2,dx=b.x-a.x,dy=b.y-a.y,L=Math.hypot(dx,dy)||1,h=Math.min(L*.32,22),px=-dy/L*h,py=dx/L*h;sx+=mx;sy+=my;ln+=`<line class="fln ${cls}" x1="${(mx-px).toFixed(0)}" y1="${(my-py).toFixed(0)}" x2="${(mx+px).toFixed(0)}" y2="${(my+py).toFixed(0)}" vector-effect="non-scaling-stroke"/>`;M.push([mx,my,dx/L,dy/L]);}
-   const cx=sx/pr.length,cy=sy/pr.length;for(const m of M){const d=Math.hypot(m[0]-cx,m[1]-cy);if(d<bd){bd=d;best=m;}}
-   if(cls!=="quiet"&&best){const sg=ours?1:-1,ang=Math.atan2(best[3]*sg,best[2]*sg)*180/Math.PI;arw+=`<g transform="translate(${best[0].toFixed(0)},${best[1].toFixed(0)}) rotate(${ang.toFixed(0)})" class="farw ${cls}" data-th="${r}"><g class="us"><rect class="hit" x="-22" y="-23" width="44" height="46" fill="transparent" pointer-events="none"/><path d="M-20 0H6"/><polygon points="14,0 4,-6 4,6"/></g></g>`;}
-   const Fm=thMine(X,r),Q=thTheirs(X,E),fog=thFog(Fm),est=Q.b*(1+(hash01(tag+r+E+G.t)*2-1)*fog),n=Fm.k.inf+Fm.k.cav+Fm.k.art;if(!n)continue;
-   items.push({pri:cls==="quiet"?2:0,x:cx,y:cy-12/sc,w:50,h:16,s:p=>`<g class="fchip ${cls}" data-th="${r}" transform="translate(${p[0].toFixed(0)},${p[1].toFixed(0)})"><g class="us"><rect class="hit" x="-30" y="-23" width="60" height="46" fill="transparent"/><rect class="cb" x="-25" y="-8" width="50" height="16" rx="8"/><text x="0" y="3.3">${n} : ${Q.b>.05?"~"+Math.round(est):"0"}</text></g></g>`});}}
- for(const r of rows){const hub=thHub(tag,r);if(!hub)continue;const p=P(hub),T=thGet(tag,r,1),nm=REGION[r].n.replace(/^The /,"").split(" and ")[0],txt=nm+": "+(STW[T.st]||"Hold"),w=Math.min(150,12+txt.length*5.2);
-  items.push({pri:nd.has(r)?1:3,x:p.x,y:p.y,w,h:16,s:q=>`<g class="tlab${nd.has(r)?" need":""}" data-th="${r}" transform="translate(${q[0].toFixed(0)},${q[1].toFixed(0)})"><g class="us"><rect class="hit" x="${(-Math.max(w,38)/2-3).toFixed(0)}" y="-23" width="${(Math.max(w,38)+6).toFixed(0)}" height="46" fill="transparent"/><rect class="tb" x="${(-w/2).toFixed(0)}" y="-8" width="${w.toFixed(0)}" height="16" rx="3"/><text x="0" y="3.2">${esc(txt)}</text></g></g>`});}
- const st={};for(const a of navFleets(tag)){const s=st[a.sr]=st[a.sr]||{n:0,loc:a.loc,b:0};s.n+=a.u.length;if(a.u.length>s.b){s.b=a.u.length;s.loc=a.loc;}}
- for(const sr in st){const p=P(st[sr].loc),T=nsGet(tag,sr),m=T?T.m:"port",lab=st[sr].n+" "+(m==="port"?"in port":m==="blockade"?"blockade":m==="patrol"?"patrol":m==="seek"?"seek":"cover");
-  items.push({pri:4,x:p.x,y:p.y+10/sc,w:78,h:18,s:q=>`<g class="fanch${m==="port"?" idle":""}" data-ns="${sr}" transform="translate(${q[0].toFixed(0)},${q[1].toFixed(0)})"><g class="us"><rect class="hit" x="-42" y="-23" width="84" height="46" fill="transparent"/><rect class="tb" x="-39" y="-8.5" width="78" height="17" rx="8.5"/><circle class="ac" r="7.5" cx="-30" cy="0"/><path d="M-30 -3.6v7M-33 -1.2h6M-34 1.4a4 4 0 0 0 8 0"/><text x="-18" y="3.1">${esc(lab)}</text></g></g>`});}
+  ol+=`<g class="thg"><rect ${bx} class="tho${needsOrders?" need":""}" fill="${col}" mask="url(#thm-${r})"/></g>`;}
+ for(const front of map.fronts){
+  const {region:r,side:cls,count,enemyCount}=front;
+  const {segments,cx,cy,anchor}=atlasFrontGeometry(front);
+  for(const [x1,y1,x2,y2] of segments){
+   ln+=`<line class="fln ${cls}" x1="${x1.toFixed(0)}" y1="${y1.toFixed(0)}" x2="${x2.toFixed(0)}" y2="${y2.toFixed(0)}" vector-effect="non-scaling-stroke"/>`;
+  }
+  if(cls!=="quiet"&&anchor){
+   const [x,y,dx,dy]=anchor,sign=cls==="us"?1:-1,ang=Math.atan2(dy*sign,dx*sign)*180/Math.PI;
+   const transform=`translate(${x.toFixed(0)},${y.toFixed(0)}) rotate(${ang.toFixed(0)})`;
+   arw+=`<g transform="${transform}" class="farw ${cls}" data-th="${r}"><g class="us"><rect class="hit" x="-22" y="-23" width="44" height="46" fill="transparent" pointer-events="none"/><path d="M-20 0H6"/><polygon points="14,0 4,-6 4,6"/></g></g>`;
+  }
+  if(!count)continue;
+  items.push({pri:cls==="quiet"?2:0,x:cx,y:cy-12/sc,w:50,h:16,s:p=>{
+   const transform=`translate(${p[0].toFixed(0)},${p[1].toFixed(0)})`;
+   const hit='<rect class="hit" x="-30" y="-23" width="60" height="46" fill="transparent"/>';
+   const box='<rect class="cb" x="-25" y="-8" width="50" height="16" rx="8"/>';
+   return `<g class="fchip ${cls}" data-th="${r}" transform="${transform}"><g class="us">${hit}${box}<text x="0" y="3.3">${count} : ${enemyCount}</text></g></g>`;
+  }});
+ }
+ for(const {region:r,hub,stance,needsOrders} of map.theatres){
+  if(!hub)continue;
+  const p=atlasProvince(hub),nm=REGION[r].n.replace(/^The /,"").split(" and ")[0];
+  const txt=nm+": "+(STW[stance]||"Hold"),w=Math.min(150,12+txt.length*5.2),hitW=Math.max(w,38)+6;
+  items.push({pri:needsOrders?1:3,x:p.x,y:p.y,w,h:16,s:q=>{
+   const transform=`translate(${q[0].toFixed(0)},${q[1].toFixed(0)})`;
+   const hit=`<rect class="hit" x="${(-hitW/2).toFixed(0)}" y="-23" width="${hitW.toFixed(0)}" height="46" fill="transparent"/>`;
+   const box=`<rect class="tb" x="${(-w/2).toFixed(0)}" y="-8" width="${w.toFixed(0)}" height="16" rx="3"/>`;
+   return `<g class="tlab${needsOrders?" need":""}" data-th="${r}" transform="${transform}"><g class="us">${hit}${box}<text x="0" y="3.2">${esc(txt)}</text></g></g>`;
+  }});
+ }
+ for(const {station,loc,count,mission} of map.fleets){
+  const p=atlasProvince(loc),labels={port:"in port",blockade:"blockade",patrol:"patrol",seek:"seek"};
+  const lab=count+" "+(labels[mission]||"cover");
+  items.push({pri:4,x:p.x,y:p.y+10/sc,w:78,h:18,s:q=>{
+   const transform=`translate(${q[0].toFixed(0)},${q[1].toFixed(0)})`;
+   const hit='<rect class="hit" x="-42" y="-23" width="84" height="46" fill="transparent"/>';
+   const box='<rect class="tb" x="-39" y="-8.5" width="78" height="17" rx="8.5"/>';
+   const anchor='<circle class="ac" r="7.5" cx="-30" cy="0"/><path d="M-30 -3.6v7M-33 -1.2h6M-34 1.4a4 4 0 0 0 8 0"/>';
+   return `<g class="fanch${mission==="port"?" idle":""}" data-ns="${station}" transform="${transform}"><g class="us">${hit}${box}${anchor}<text x="-18" y="3.1">${esc(lab)}</text></g></g>`;
+  }});
+ }
  items.sort((a,b)=>a.pri-b.pri);let chips="";const mk=[];for(const it of items){const p=fit(it.x,it.y,it.w,it.h);if(p){chips+=it.s(p);mk.push([+p[0].toFixed(1),+p[1].toFixed(1),it.w,it.h]);}}
  /* V2c.8: the province names keep clear of these boxes (labels are laid out after the markers) */
  const mkk=mk.map(m=>m.join(":")).join(",");if(UI._mkk!==mkk){UI._mkk=mkk;UI._mkb=mk;UI._llk="";}

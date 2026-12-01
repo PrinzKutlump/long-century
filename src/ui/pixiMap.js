@@ -176,10 +176,10 @@ export function createPixiMapController() {
 
   function buildProvinceGeometry() {
     if (!usePixi || !provGfx || !overlayGfx || !railGfx) return;
-    const G = runtime.G;
+    const summary = runtime.summary;
     const UI = runtime.UI;
     const WORLD = runtime.WORLD;
-    if (!G || !WORLD) return;
+    if (!summary || !WORLD) return;
 
     provGfx.clear();
     overlayGfx.clear();
@@ -204,7 +204,7 @@ export function createPixiMapController() {
     const borderCol = dark ? 0x16110b : 0x362816;
 
     for (const w of WORLD.provs) {
-      const p = runtime.P ? runtime.P(w.id) : G.prov?.[w.id];
+      const p = runtime.province(w.id);
       if (!p) continue;
       const rings = runtime.provPts ? runtime.provPts(w) : [];
       if (!rings.length) continue;
@@ -212,7 +212,7 @@ export function createPixiMapController() {
       const fillHex = parseColorCss(runtime.provColor ? runtime.provColor(p) : "#ece4cf");
       const fillInt = hexToInt(fillHex);
       let alpha = 1;
-      if (bmOn && p.o !== G.player) alpha = 0.42;
+      if (bmOn && p.o !== summary.player) alpha = 0.42;
 
       for (const pts of rings) {
         if (pts.length < 3) continue;
@@ -243,7 +243,7 @@ export function createPixiMapController() {
           overlayGfx.fill({ color: 0xf6e6b8, alpha: 0.22 });
           overlayGfx.stroke({ width: 2.3, color: dark ? 0xf2e5c7 : 0x1f1409, alpha: 0.96 });
         } else if (isOcc) {
-          const occCol = p.ctl === "REB" ? 0x1e1e1e : hexToInt(G.c[p.ctl]?.col || "#9c2a22");
+          const occCol = p.ctl === "REB" ? 0x1e1e1e : hexToInt(runtime.nationColour(p.ctl, "#9c2a22"));
           overlayGfx.fill({ color: occCol, alpha: 0.22 });
           overlayGfx.stroke({ width: 1.4, color: occCol, alpha: 0.85 });
         }
@@ -252,12 +252,12 @@ export function createPixiMapController() {
 
     // Railway lines & industrial markers
     const drawnPairs = new Set();
-    for (const p of G.plist) {
+    for (const p of summary.list) {
       if (!p.rail || p.rail <= 0) continue;
       for (const nid of runtime.ADJ?.[p.id] || []) {
         const key = p.id < nid ? p.id + "|" + nid : nid + "|" + p.id;
         if (drawnPairs.has(key)) continue;
-        const q = runtime.P(nid);
+        const q = runtime.province(nid);
         if (!q || !q.rail) continue;
         drawnPairs.add(key);
         railGfx.moveTo(p.x, p.y).lineTo(q.x, q.y);
@@ -266,9 +266,9 @@ export function createPixiMapController() {
     railGfx.stroke({ width: 1.1, color: dark ? 0xc9b48a : 0x3a2a18, alpha: 0.4 }); // WOW1: railways drawn as fine dark lines, not bold blue
 
     // Little building/factory indicators on provinces with industry/forts
-    for (const p of G.plist) {
+    for (const p of summary.list) {
       if (!p.o || p.waste) continue;
-      const facLv = (p.factories || []).reduce((s, f) => s + (f.lv || 0), 0);
+      const facLv = p.industry;
       if (facLv > 0) {
         railGfx.rect(p.x - 3.5, p.y + 4, 7, 4.5).fill({ color: 0x5a3d1e, alpha: 0.78 });
       }
@@ -280,10 +280,10 @@ export function createPixiMapController() {
   }
 
   function renderDynamicOverlayAndStage() {
-    const G = runtime.G;
+    const summary = runtime.summary;
     const UI = runtime.UI;
     const WORLD = runtime.WORLD;
-    if (!G || !UI || !UI.view || !WORLD || !hostEl) return;
+    if (!summary || !UI || !UI.view || !WORLD || !hostEl) return;
 
     const { w: cw } = resizeToHost();
     const v = UI.view;
@@ -305,10 +305,9 @@ export function createPixiMapController() {
 
   function drawDynamicMovesAndUnits(sc) {
     if (!moveGfx || !unitLayer) return;
-    const G = runtime.G;
+    const summary = runtime.summary;
     const UI = runtime.UI;
-    const seen = typeof runtime.seenSet === "function" ? runtime.seenSet() : new Set();
-    const meTag = G.player;
+    const meTag = summary.player;
 
     moveGfx.clear();
     moving = false;
@@ -318,14 +317,13 @@ export function createPixiMapController() {
     const pulse = 0.5 + 0.5 * Math.sin(animPhase);
 
     // Marching army & navy arrows
-    for (const a of G.armies || []) {
-      if (!a.u.length || !a.path?.length) continue;
-      if (!(a.o === meTag || (G.c[a.o] && runtime.friendly?.(meTag, a.o)) || seen.has(a.loc))) continue;
-      const pts = [a.loc].concat(a.path.slice(0, 6)).map(id => runtime.P(id)).filter(Boolean);
+    for (const a of summary.armies) {
+      if (!a.count || !a.path?.length) continue;
+      const pts = [a.loc].concat(a.path.slice(0, 6)).map(id => runtime.province(id)).filter(Boolean);
       if (pts.length < 2) continue;
       moving = true;
 
-      const colInt = a.reb ? 0x222222 : hexToInt(G.c[a.o]?.col || "#9c2a22");
+      const colInt = a.reb ? 0x222222 : hexToInt(runtime.nationColour(a.o, "#9c2a22"));
       const last = pts[pts.length - 1];
       const prev = pts[pts.length - 2];
       const ang = Math.atan2(last.y - prev.y, last.x - prev.x);
@@ -354,10 +352,18 @@ export function createPixiMapController() {
       ], true).fill({ color: colInt, alpha: 0.95 });
     }
 
+    for (const front of summary.fronts) {
+      const color = front.side === "us" ? 0x5e9b5e : front.side === "them" ? 0xc0413a : 0x695b45;
+      for (const [x1, y1, x2, y2] of runtime.frontGeometry(front).segments) {
+        moveGfx.moveTo(x1, y1).lineTo(x2, y2);
+      }
+      moveGfx.stroke({ width: 2 * invSc, color, alpha: 0.9 });
+    }
+
     // Active & recent battles with pulsing aura
-    const btList = (G.bt || []).map(r => ({ p: r.p, active: true, m: r.m }));
-    for (const b of btList) {
-      const p = runtime.P(b.p);
+    for (const b of summary.battles) {
+      if (!b.active) continue;
+      const p = runtime.province(b.p);
       if (!p) continue;
       moving = true;
       const rPx = (9 + pulse * 4) * invSc;
@@ -372,10 +378,9 @@ export function createPixiMapController() {
     const seenLocs = new Map();
 
     // Group visible armies by province/sea zone & owner for crisp non-cluttered markers
-    for (const a of G.armies || []) {
-      if (!a.u.length) continue;
-      if (!(a.o === meTag || (G.c[a.o] && runtime.friendly?.(meTag, a.o)) || seen.has(a.loc))) continue;
-      const p = runtime.P(a.loc);
+    for (const a of summary.armies) {
+      if (!a.count) continue;
+      const p = runtime.province(a.loc);
       if (!p) continue;
       const key = `${a.loc}|${a.o}|${a.naval ? "N" : "L"}`;
       let entry = seenLocs.get(key);
@@ -387,12 +392,12 @@ export function createPixiMapController() {
           naval: !!a.naval,
           count: 0,
           moving: !!a.path?.length,
-          th: a.th || null,
-          ns: a.naval ? (a.sr || runtime.SEAR_OF?.[a.loc] || null) : null
+          th: a.theatre || null,
+          ns: a.region || null
         };
         seenLocs.set(key, entry);
       }
-      entry.count += a.u.length;
+      entry.count += a.count;
     }
 
     badges.begin(seenLocs);
@@ -406,7 +411,7 @@ export function createPixiMapController() {
       const wx = entry.p.x + Math.cos(angle) * offsetR;
       const wy = entry.p.y + Math.sin(angle) * offsetR + (entry.naval ? 14 * invSc : -12 * invSc) + bob;
 
-      const fillCol = entry.reb ? 0x222222 : hexToInt(G.c[entry.o]?.col || "#7e1928");
+      const fillCol = entry.reb ? 0x222222 : hexToInt(runtime.nationColour(entry.o, "#7e1928"));
       const strokeCol = entry.o === meTag ? 0xf6e6b8 : 0x1d150a;
       frameTextCreated += badges.place(key, entry, wx, wy, invSc, fillCol, strokeCol);
 
@@ -429,14 +434,14 @@ export function createPixiMapController() {
   }
 
   function updatePixiLabels(sc) {
-    if (!labelLayer || !runtime.G || !runtime.UI) return;
+    if (!labelLayer || !runtime.summary || !runtime.UI) return;
     const UI = runtime.UI;
-    const G = runtime.G;
+    const summary = runtime.summary;
     const nat = UI.view.w >= 580;
     const band = Math.round(Math.log(Math.max(0.1, sc)) / Math.log(1.18));
     const dark = document.documentElement.dataset.theme === "dark" ||
       (!document.documentElement.dataset.theme && matchMedia?.("(prefers-color-scheme: dark)")?.matches);
-    const key = `${nat ? "N" : "P"}|${band}|${G.player || ""}|${dark}`;
+    const key = `${nat ? "N" : "P"}|${band}|${summary.player || ""}|${dark}`;
 
     const invSc = 1 / Math.max(0.25, sc);
 
@@ -505,10 +510,10 @@ export function createPixiMapController() {
     // First check unit/navy/theatre markers
     for (const m of hitMarkers) {
       if (Math.hypot(lx - m.x, ly - m.y) <= m.r) {
-        if (m.th && runtime.ACT?.thsheet && m.o === runtime.G.player) {
+        if (m.th && runtime.ACT?.thsheet && m.o === runtime.summary?.player) {
           return { kind: "theatre", th: m.th, pId: m.pId };
         }
-        if (m.naval && m.ns && runtime.navSheet && m.o === runtime.G.player) {
+        if (m.naval && m.ns && runtime.navSheet && m.o === runtime.summary?.player) {
           return { kind: "navy", ns: m.ns, pId: m.pId };
         }
         return { kind: "province", pId: m.pId };
