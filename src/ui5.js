@@ -379,11 +379,18 @@ let mapTransferResult="",mapTransferRunning=false;
 ACT.measuremap=async()=>{
  if(!LC_TEST_BUILD||mapTransferRunning||!window.LC_MEASURE_MAP_TRANSFER)return;
  mapTransferRunning=true;
- mapTransferResult="Measuring 100 map updates…";
+ mapTransferResult="Measuring map updates and control messages…";
  openSettings();
  try{
-  const {p95,max}=await window.LC_MEASURE_MAP_TRANSFER();
-  mapTransferResult="Map transfer · p95 "+p95.toFixed(3)+" ms · slowest "+max.toFixed(3)+" ms · target ≤ 1 ms per tick";
+  const {map,control,senderMap,senderControl}=await window.LC_MEASURE_MAP_TRANSFER();
+  const timing=({p95,max})=>"p95 "+p95.toFixed(3)+" ms · slowest "+max.toFixed(3)+" ms";
+  mapTransferResult=[
+   "Map delivery · "+timing(map),
+   "Control delivery · "+timing(control),
+   "Worker send · map "+timing(senderMap),
+   "Worker send · control "+timing(senderControl),
+   "Map delivery target ≤ 1 ms per tick"
+  ].join("\n");
  }catch(error){
   mapTransferResult="Map test failed: "+error.message;
  }finally{
@@ -397,7 +404,7 @@ function performanceSettings(){
   <button class="btn sm" data-a="copyperformance">Copy report</button></div>
   ${window.LC_MEASURE_MAP_TRANSFER?`<div class="setrow">
    <button class="btn sm" data-a="measuremap"${mapTransferRunning?" disabled":""}>Measure map transfer</button>
-   <output id="map-transfer-result" aria-live="polite">${esc(mapTransferResult)}</output></div>`:""}
+   <output id="map-transfer-result" aria-live="polite" style="white-space:pre-line">${esc(mapTransferResult)}</output></div>`:""}
   <label class="performance-report" hidden>Performance report <textarea id="performance-report" readonly></textarea></label>`;
 }
 function openSettings(){const dark=(document.documentElement.dataset.theme||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"))==="dark",tz=UI.tz||1;

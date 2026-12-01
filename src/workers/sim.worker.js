@@ -141,18 +141,40 @@ function workerPostMap(id, payload) {
   workerMapSummary = summary;
 }
 
-function workerProbeMapTransfer(id) {
+let mapTransferProbe = null;
+
+function prepareMapTransferProbe() {
   newGame("MEX", 7);
   workerMapSummary = captureMapSummary();
+  const updates = [];
   for (let index = 0; index < 105; index++) {
     advanceCampaign(G.t);
     const { summary, update, buffers } = workerMapUpdate();
     workerMapSummary = summary;
-    if (index < 5) continue;
-    const sentAt = performance.timeOrigin + performance.now();
-    self.postMessage({ id, ok: true, mapUpdate: update, sentAt }, buffers);
+    updates.push({ update, buffers });
   }
-  self.postMessage({ id, ok: true, probeComplete: true });
+  mapTransferProbe = { updates, index: 0, sends: { map: [], control: [] } };
+  self.postMessage({ ok: true, probeReady: true });
+}
+
+function sendMapTransferSample() {
+  const { updates, sends, index } = mapTransferProbe;
+  if (index === updates.length * 2) {
+    self.postMessage({ ok: true, sends });
+    mapTransferProbe = null;
+    return;
+  }
+  const pair = Math.floor(index / 2);
+  // Alternate which message goes first, waiting for the receiver between sends.
+  const kind = index % 2 === pair % 2 ? "control" : "map";
+  const { update, buffers } = updates[pair];
+  const sample = { ok: true, kind, warmup: pair < 5 };
+  if (kind === "map") sample.mapUpdate = update;
+  mapTransferProbe.index++;
+  const start = performance.now();
+  sample.sentAt = performance.timeOrigin + start;
+  self.postMessage(sample, kind === "map" ? buffers : []);
+  if (!sample.warmup) sends[kind].push(performance.now() - start);
 }
 
 self.onmessage = function (ev) {
@@ -164,7 +186,11 @@ self.onmessage = function (ev) {
       return;
     }
     if (msg.type === "mapTransferProbe") {
-      workerProbeMapTransfer(id);
+      prepareMapTransferProbe();
+      return;
+    }
+    if (msg.type === "mapTransferSample" && mapTransferProbe) {
+      sendMapTransferSample();
       return;
     }
     if (msg.type === "newGame") {

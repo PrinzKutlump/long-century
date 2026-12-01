@@ -64,10 +64,16 @@ export function createSimClient(onMapUpdate) {
   };
 }
 
-// Use a separate campaign and measure the map delta by itself.
+function summarizeTransfer(samples) {
+  if (samples.length !== 100) throw new Error("Map test did not return 100 samples per measurement");
+  const sorted = [...samples].sort((a, b) => a - b);
+  return { p95: sorted[94], max: sorted[99] };
+}
+
+// Only one probe message is in flight. The worker prepares deltas before timing starts.
 export async function measureMapTransfer() {
   const worker = new Worker(`${import.meta.env.BASE_URL}sim-worker.js`);
-  const samples = [];
+  const delivery = { map: [], control: [] };
   let timeout;
   try {
     return await new Promise((resolve, reject) => {
@@ -79,18 +85,23 @@ export async function measureMapTransfer() {
           reject(new Error(data.error || "Map test failed"));
           return;
         }
-        if (data.probeComplete) {
-          if (samples.length !== 100) {
-            reject(new Error("Map test did not return 100 samples"));
-            return;
+        if (data.sends) {
+          try {
+            resolve({
+              map: summarizeTransfer(delivery.map),
+              control: summarizeTransfer(delivery.control),
+              senderMap: summarizeTransfer(data.sends.map),
+              senderControl: summarizeTransfer(data.sends.control)
+            });
+          } catch (error) {
+            reject(error);
           }
-          samples.sort((a, b) => a - b);
-          resolve({ p95: samples[94], max: samples[99] });
           return;
         }
-        if (Number.isFinite(data.sentAt) && data.mapUpdate?.full === false) {
-          samples.push(Math.max(0, receivedAt - data.sentAt));
+        if (!data.probeReady && !data.warmup) {
+          delivery[data.kind].push(Math.max(0, receivedAt - data.sentAt));
         }
+        worker.postMessage({ type: "mapTransferSample" });
       };
       worker.postMessage({ type: "mapTransferProbe" });
     });
