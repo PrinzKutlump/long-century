@@ -53,8 +53,12 @@ def tap(ws, selector):
         const el = document.querySelector(%s);
         if (!el) return null;
         el.scrollIntoView({block:'nearest',inline:'nearest'});
-        const r = el.getBoundingClientRect(), x = r.x+r.width/2, y = r.y+r.height/2;
-        return el.contains(document.elementFromPoint(x,y)) ? {x,y} : null;
+        const r = el.getBoundingClientRect();
+        for (const fy of [.5,.3,.7,.15,.85]) for (const fx of [.5,.3,.7,.15,.85]) {
+            const x = r.x+r.width*fx, y = r.y+r.height*fy;
+            if (el.contains(document.elementFromPoint(x,y))) return {x,y};
+        }
+        return null;
     })()""" % json.dumps(selector))
     if not coords:
         raise RuntimeError(f"Touch target missing or covered: {selector}")
