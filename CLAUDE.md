@@ -13,6 +13,8 @@ Plain JS game with a few TypeScript engine files (`src/engine/*.ts`, stripped to
 - `npx vite build`: the multi-file app in `dist/` (installable web app and the Capacitor Android app). CI, tests and `century.js` use this build. Its file list is in `vite.config.js`; a new `ui*.js` file must be added there, in `build.mjs` and in `build.py`. Check it with `python3 tools/vite_smoke.py`.
 `dist/`, `dev-dist/` and the Android copies (`android/app/src/main/assets/public`) are generated and not tracked. Read this file first.
 
+For outcome validation, a behavior-preserving refactor keeps both state hash pins unchanged. An intentional feature or balance change explains new pins in its PR and includes the eight-seed outcome comparison from the `seeds` workflow. Mark the PR `balance` to run it or dispatch it manually. The deterministic hash checks still apply.
+
 ## Ticket flow
 - One ticket, one branch: `t/<id>-<slug>`, for example `t/a5-research-balance`. One agent per ticket.
 - Work in your own worktree. Never switch branches in a shared folder.
