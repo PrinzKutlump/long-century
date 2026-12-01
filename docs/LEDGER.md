@@ -3,7 +3,7 @@
 Generated from docs/LEDGER.json by tools/ledger.py. Do not edit by hand.
 Rules: docs/DEV_WORKFLOW.md section 'Feature ledger'. Done rows stay forever for later audits.
 
-Totals: done 35, partial 23, missing 9, unverified 45, closed 2  (audited 2026-11-25)
+Totals: done 35, partial 24, missing 9, unverified 45, closed 2  (audited 2026-11-25)
 
 ## A. Devlet-i Aliyye asks (Ottoman 1911+ game) as carried into the Long Century
 
@@ -128,3 +128,4 @@ Totals: done 35, partial 23, missing 9, unverified 45, closed 2  (audited 2026-1
 | B81 | The game is played on the map, every other thing comes later; the current map is bare bone and not up to standards (owner words, 29 Nov 2026) | partial | from owner, Claude chat 29 Nov 2026, #388; ticket #389 MAPSTD1; docs/MAP_STANDARD.md; M1 plan: real map is Step 2, before the daily clock |  |
 | B82 | Why AI Studio does not deliver reliably; plan and recommendation for art, music, portraits, maps, models; keep AI Studio or find a replacement (owner words, 30 Nov 2026) | partial | from owner, Claude chat 30 Nov 2026, #397; ticket #398; docs/ASSET_PLAN.md |  |
 | B83 | Start M1 work through agents one by one, five tickets at once (#368, #364, #349, #141, #102), keeping token use low without lowering quality | partial | from  |  |
+| B84 | Add 15 CI and release checks, each tracked in a separate issue and implementation PR | partial | from owner request #416; implementation tickets #417–#431 and PRs #432–#446 |  |
