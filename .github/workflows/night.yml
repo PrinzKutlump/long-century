@@ -126,7 +126,7 @@ jobs:
       id-token: write
     environment: github-pages
     steps:
-      - uses: actions/deploy-pages@v4
+      - uses: actions/deploy-pages@v5
 
   stress:
     runs-on: ubuntu-latest
