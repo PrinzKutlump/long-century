@@ -68,6 +68,12 @@ const SAVE_RULESET="classic";
 /* A4: SAVE_SCHEMA is the codec (how the text is written); MODEL_REV (src/state.js) is the revision of the rules that produced the state.
    They change independently: a schema change never alters outcomes, a model revision never alters the text format. A save that carries no
    modelRev was written before A4 and its revision is unknown (LOADED_REV null); a save from a newer revision is refused. */
+function validateSaveVersion(g){
+ if(g.saveSchema!==undefined&&(![2,SAVE_SCHEMA].includes(g.saveSchema)||g.ruleset!==SAVE_RULESET))
+  throw new Error("unsupported save rules");
+ if(g.modelRev!==undefined&&(!Number.isSafeInteger(g.modelRev)||g.modelRev<1||g.modelRev>MODEL_REV))throw new Error("save from a newer model revision");
+ return g.modelRev??null;
+}
 function saveJSON(){
  return JSON.stringify({...G,nextArmyId:UID,saveSchema:SAVE_SCHEMA,modelRev:MODEL_REV,ruleset:SAVE_RULESET},
   function(key,value){return SAVE_SKIP.has(key)||(SAVE_OWN_ONLY.has(key)&&this.o!==G.player)?undefined:value;});
