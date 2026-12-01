@@ -1,0 +1,76 @@
+name: Weekly signed Android upgrade
+on:
+  schedule:
+    - cron: '47 4 * * 0'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  upgrade:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - uses: android-actions/setup-android@v3
+        with:
+          packages: platforms;android-36 platform-tools build-tools;36.0.0
+      - name: Locate current and previous numbered Android builds
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          code=$(gh run list --workflow android.yml --branch main --commit "$GITHUB_SHA" --status success --limit 1 --json number --jq '.[0].number // empty')
+          test -n "$code" || { echo 'No successful Android build for this revision'; exit 1; }
+          echo "LC_BUILD_NUMBER=$code" >> "$GITHUB_ENV"
+          gh release list --limit 30 --json tagName --jq '.[].tagName | select(test("^build-[0-9]+$"))' > candidates
+      - name: Build the signed candidate
+        env:
+          LC_TEST_BUILD: 1
+          LC_ANDROID_DEBUG_KEYSTORE_B64: ${{ secrets.LC_ANDROID_DEBUG_KEYSTORE_B64 }}
+          LC_ANDROID_DEBUG_PASSWORD: ${{ secrets.LC_ANDROID_DEBUG_PASSWORD }}
+        run: |
+          test -n "$LC_ANDROID_DEBUG_KEYSTORE_B64" && test -n "$LC_ANDROID_DEBUG_PASSWORD" || {
+            echo 'Configure the shared Android signing secrets from #368'; exit 1;
+          }
+          npm ci
+          npm run build
+          npx --no-install cap sync android
+          export LC_ANDROID_DEBUG_KEYSTORE="$(mktemp)"
+          trap 'rm -f "$LC_ANDROID_DEBUG_KEYSTORE"' EXIT
+          printf '%s' "$LC_ANDROID_DEBUG_KEYSTORE_B64" | base64 --decode > "$LC_ANDROID_DEBUG_KEYSTORE"
+          unset LC_ANDROID_DEBUG_KEYSTORE_B64
+          (cd android && bash gradlew --no-daemon assembleDebug)
+          cp android/app/build/outputs/apk/debug/app-debug.apk candidate.apk
+      - name: Verify certificate, version code and size
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: bash tools/ci/release-dry-run/check.sh
+      - name: Prepare KVM
+        run: |
+          sudo chmod a+rw /dev/kvm
+          test -w /dev/kvm
+      - uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 35
+          arch: x86_64
+          target: google_apis
+          script: |
+            adb install -t previous.apk
+            node tools/ci/release-dry-run/upgrade.mjs save
+            adb install -r -t candidate.apk
+            node tools/ci/release-dry-run/upgrade.mjs load
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: android-upgrade-metadata
+          path: upgrade.txt
