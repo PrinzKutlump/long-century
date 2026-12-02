@@ -132,3 +132,18 @@ The [AI Studio review](https://github.com/PrinzKutlump/long-century/issues/86) r
 [Phase 1 #495](https://github.com/PrinzKutlump/long-century/issues/495) supersedes the earlier sector-queue scaffold ticket [#467](https://github.com/PrinzKutlump/long-century/issues/467). Before moving queue promotion to the daily clock [#108](https://github.com/PrinzKutlump/long-century/issues/108), test that repeated calls in the same scheduled period do not start extra entries, promotion preserves the project ID, and saving before promotion or after partial funding resumes identically. Sector routing and private investment belong with EC2 under the Phase 1 tracker.
 
 For [AND5c #530](https://github.com/PrinzKutlump/long-century/issues/530), the construction, Works planner and quick save/resume tests passed. This review changes documentation only. The existing seed-7 hash pins and save format continue to apply.
+
+### AND5a capital-distance market access review
+
+A read-only seed 7 SWI century compared straight-line map distance from each nation's capital with the cheapest available freight path. The sample includes non-capital owned provinces with freight graph nodes. Pair counts compare provinces within the same nation, excluding tied distances, tied route costs and unreachable endpoints. The freight frame uses current rail, ports, closures and hostile control with an empty capacity ledger, so it measures route availability before shipments allocate capacity.
+
+| Month | Provinces | No route within freight reach | Comparable pairs | Opposite rankings |
+|---|---:|---:|---:|---:|
+| 1 | 99 | 8 | 230 | 36 |
+| 240 | 106 | 5 | 302 | 52 |
+| 720 | 125 | 1 | 468 | 68 |
+| 1200 | 127 | 0 | 540 | 86 |
+
+At month 720, Scotland was farther from London than Ireland in map distance (79.4 vs 61.7 units) but had the cheaper freight route (0.015 vs 0.032 of the goods price). At months 1 and 240, some provinces had a map distance but no route within the freight reach limit.
+
+Keep capital distance out of the production multiplier for [AND5a #527](https://github.com/PrinzKutlump/long-century/issues/527). Evaluate rail and ports, market price separation, and blockades together under [#495](https://github.com/PrinzKutlump/long-century/issues/495) (FD2 and FD6). The distance ranks do not test the pending local-price model or a proposed coefficient. This review makes no engine or save change. The seed-7 packed and core hashes matched the same-runtime baseline. [Full CI](https://github.com/PrinzKutlump/long-century/actions/runs/46881038887) passed the save/resume checks.
