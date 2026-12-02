@@ -153,6 +153,8 @@ def main():
         ap.error("Calibration data lacks war categories. Run again without --reuse.")
     if any(e.get("cause") not in STATE_LOSS_CAUSES for d in runs.values() for e in d["destroyed"]):
         ap.error("Calibration data lacks state-loss causes. Run again without --reuse.")
+    if any(not all(str(y) in d.get("britishIndia", {}) for y in SNAP_YEARS) for d in runs.values()):
+        ap.error("Calibration data lacks the British India split. Run again without --reuse.")
     gd = game_decades(runs)
     n = len(runs)
     L = [f"# Calibration report: game vs Correlates of War, 1836-1936",
@@ -198,6 +200,23 @@ def main():
         fm = len(d["formed"]) + len([e for e in d.get("renamed", []) if e["to"] in ("Germany", "Italy")])
         L.append(f"- seed {s}: {len(d['wars'])} / {gp} / {len(d['destroyed'])} / {fm}")
     L += ["", "## (b) Power rankings at 1850, 1880, 1914", ""]
+    L += ["### Britain and British India", "",
+          "Britain's population and army comparisons exclude British-owned DEL and BOM. Land units are split by station at the snapshot, "
+          "since the engine does not retain a recruitment origin for every unit. Other British holdings remain in the Britain row. "
+          "British India is shown separately as a game-only series. Steel is unchanged.", ""]
+    india_rows = []
+    for year in SNAP_YEARS:
+        key = str(year)
+        values = []
+        for group in ("britain", "india"):
+            for metric in ("pop", "units"):
+                total = sum((d["snaps"][key].get("GBR", {}) if group == "britain" else
+                             d["britishIndia"][key]).get(metric, 0) for d in runs.values())
+                values.append(f"{total / n:,.1f}")
+        india_rows.append((year, *values))
+    L.append(md_table(["Year", "Britain population", "Britain land units",
+                       "British India population", "British India land units"], india_rows))
+    L += [""]
     tables, cells = snapshot_tables(runs, nmc)
     for y, mname, rows, rho, top_c, top_g in tables:
         L += [f"### {y}: {mname}", "",
