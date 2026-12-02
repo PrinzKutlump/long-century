@@ -16,6 +16,7 @@ from collections import defaultdict
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 COW = Path(ROOT) / "data" / "derived" / "cow_summary.json"
+WAR_KINDS = ("inter-state", "extra-state", "intra-state")
 DECADES = ["1836-39"] + [f"{y}s" for y in range(1840, 1940, 10)]
 SNAP_YEARS = (1850, 1880, 1914)
 GP_TAGS = {"GBR", "FRA", "RUS", "AUS", "USA", "PRU", "GER", "OTT", "SAR", "ITA", "CHI", "JAP"}
@@ -57,6 +58,8 @@ def game_decades(runs):
     out = {k: [0.0] * 11 for k in ("wars", "gpwars", "destroyed", "formed")}
     for d in runs.values():
         for w in d["wars"]:
+            if w["kind"] != "inter-state":
+                continue
             i = decade(1836 + w["t"] // 12)
             out["wars"][i] += 1
             if set(w["sideA"]) | set(w["sideD"]) | {w["att"], w["def"]} & GP_TAGS:
@@ -145,6 +148,8 @@ def main():
     except (OSError, TypeError, KeyError, ValueError) as exc:
         ap.error(f"COW aggregate summary unavailable or invalid ({exc}). See #13 and tools/derive_cow.py.")
     runs = run_seeds(a.seeds, a.reuse)
+    if any(w.get("kind") not in WAR_KINDS for d in runs.values() for w in d["wars"]):
+        ap.error("Calibration data lacks war categories. Run again without --reuse.")
     gd = game_decades(runs)
     n = len(runs)
     L = [f"# Calibration report: game vs Correlates of War, 1836-1936",
@@ -156,13 +161,25 @@ def main():
          "- Units. COW milper and tpop are thousands, irst is thousand tons (iron and steel combined). Game army = land units (`MEN` = 3 per unit in the engine, scale unproven), steel = annual output of steel factories (units/yr), population = `popOf` (people). No unit conversion is assumed: each series is turned into a share of the pool of the 8 largest COW powers by CINC in that year (inter-year and inter-unit safe), and ranks are compared. Ratio = game share / COW share (+0.005 smoothing).",
          "- Game steel is steel only; COW irst also counts pig iron. Game iron ore is mined, not smelted, so it is not comparable.",
          ""]
-    L += ["Sources: " + "; ".join(citations), "", "## (a) Wars and states per decade", "", f"Game = mean of {n} seed(s); COW inter-state counts are exact.", ""]
+    L += ["Sources: " + "; ".join(citations), "", "## (a) Wars and states per decade", "", f"Game = mean of {n} seed(s). Both war columns in this table count inter-state wars.", ""]
     rows = []
     for i, d in enumerate(DECADES):
         rows.append((d, cw_all[i], f"{gd['wars'][i]:.1f}", cw_gp[i], f"{gd['gpwars'][i]:.1f}", cd[i], f"{gd['destroyed'][i]:.1f}", cf[i], f"{gd['formed'][i]:.1f}"))
     rows.append(("Total", sum(cw_all), f"{sum(gd['wars']):.1f}", sum(cw_gp), f"{sum(gd['gpwars']):.1f}", sum(cd), f"{sum(gd['destroyed']):.1f}", sum(cf), f"{sum(gd['formed']):.1f}"))
     L.append(md_table(["Decade", "COW wars", "Game wars", "COW GP wars", "Game GP wars", "COW states ended (NMC)", "Game destroyed", "COW states joined (NMC)", "Game formed"], rows))
-    L += ["", "Per seed totals (wars / GP wars / destroyed / formed):", ""]
+    buckets = {kind: [0] * len(DECADES) for kind in WAR_KINDS}
+    for run in runs.values():
+        for war in run["wars"]:
+            buckets[war["kind"]][decade(1836 + war["t"] // 12)] += 1
+    L += ["", "### War starts by category", "",
+          "Game proxy: formal civil wars use the engine marker. Other wars start between two independent states or involve a subject. "
+          "Opening wars are included. Local rebel fighting outside a formal war is excluded.", ""]
+    cat_rows = [(label, *(value for kind in WAR_KINDS
+                          for value in (cow["wars"][kind]["total"][i], f"{buckets[kind][i] / n:.1f}")))
+                for i, label in enumerate(DECADES)]
+    cat_cols = ["Decade", *(f"{side} {kind}" for kind in WAR_KINDS for side in ("COW", "Game"))]
+    L.append(md_table(cat_cols, cat_rows))
+    L += ["", "Per seed totals (all wars / all GP wars / destroyed / formed):", ""]
     for s, d in sorted(runs.items()):
         gp = sum(1 for w in d["wars"] if (set(w["sideA"]) | set(w["sideD"])) & (GP_TAGS | set(w["gp"])))
         fm = len(d["formed"]) + len([e for e in d.get("renamed", []) if e["to"] in ("Germany", "Italy")])
@@ -184,7 +201,7 @@ def main():
             continue  # 1836-39 is a partial bucket
         sc = abs(math.log((gd["wars"][i] + 1) / (cw_all[i] + 1)))
         if "wars" not in fam or sc > fam["wars"][0]:
-            fam["wars"] = (sc, "wars started", d, "all", cw_all[i], gd["wars"][i])
+            fam["wars"] = (sc, "inter-state wars started", d, "all", cw_all[i], gd["wars"][i])
         sc = abs(math.log((gd["destroyed"][i] + 1) / (cd[i] + 1)))
         if "destroyed" not in fam or sc > fam["destroyed"][0]:
             fam["destroyed"] = (sc, "states destroyed", d, "all", cd[i], gd["destroyed"][i])

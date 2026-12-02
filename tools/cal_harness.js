@@ -19,9 +19,15 @@ const harness = `
  let calKnown = new Set(calLive());
  const calNames = Object.fromEntries(calLive().map(t => [t, G.c[t].n]));
  const calOrig = declareWar, calWars = [];
+ const calState = tag => !!(G.c[tag]?.alive && !G.c[tag].overlord);
+ const calRecordWar = (w, att, def) => calWars.push({
+  w, t: w.start ?? G.t, att, def, gp: (G.gp || []).slice(), goal: w.goal?.k,
+  independent: calState(att) && calState(def)
+ });
+ for (const w of G.wars) calRecordWar(w, w.att[0], w.def[0]);
  declareWar = function (...a) {
   const before = G.wars.length, w = calOrig(...a);
-  if (w && G.wars.length > before) calWars.push({ w, t: G.t, att: a[0], def: a[1], gp: (G.gp || []).slice(), goal: w.goal && w.goal.k });
+  if (w && G.wars.length > before) calRecordWar(w, a[0], a[1]);
   return w;
  };
  const calSnap = () => {
@@ -45,7 +51,9 @@ const harness = `
   if (CAL_SNAP[G.t]) calRec.snaps[CAL_SNAP[G.t]] = calSnap();
   if (G.t % 12 === 0) calRec.gpByYear[yearOf(G.t)] = (G.gp || []).slice();
  }
- calRec.wars = calWars.map(x => ({ t: x.t, att: x.att, def: x.def, goal: x.goal, gp: x.gp, sideA: x.w.att.slice(), sideD: x.w.def.slice() }));
+ calRec.wars = calWars.map(x => ({ t: x.t, att: x.att, def: x.def, goal: x.goal,
+  kind: x.w.civil ? "intra-state" : x.independent ? "inter-state" : "extra-state",
+  gp: x.gp, sideA: x.w.att.slice(), sideD: x.w.def.slice() }));
  calRec.formedFlags = Object.values(G.c).filter(c => c.formed).map(c => ({ tag: c.tag, formed: c.formed, alive: c.alive }));
  emit(JSON.stringify(calRec));
 `;
