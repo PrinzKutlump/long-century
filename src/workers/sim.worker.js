@@ -176,6 +176,7 @@ self.onmessage = function (ev) {
     if (msg.type === "unpack") {
       const jsonText = workerReadSaveJSON(String(msg.saveText || ""));
       const g = JSON.parse(jsonText);
+      validateSaveVersion(g);
       delete g.saveSchema;
       delete g.modelRev;
       delete g.ruleset;

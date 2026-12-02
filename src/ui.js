@@ -85,10 +85,7 @@ function unpack(z){
  g.plist=WORLD.provs.map(w=>g.prov[w.id]);
  if(g.plist.some(p=>!p||!Array.isArray(p.pops)||!Array.isArray(p.build)||!Array.isArray(p.factories)))
   throw new Error("bad provinces");
- if(g.saveSchema!==undefined&&(![2,SAVE_SCHEMA].includes(g.saveSchema)||g.ruleset!==SAVE_RULESET))
-  throw new Error("unsupported save rules");
- if(g.modelRev!==undefined&&(!Number.isSafeInteger(g.modelRev)||g.modelRev<1||g.modelRev>MODEL_REV))throw new Error("save from a newer model revision");
- const savedRev=g.modelRev===undefined?null:g.modelRev;
+ const savedRev=validateSaveVersion(g);
  delete g.saveSchema;
  delete g.modelRev;
  delete g.ruleset;
