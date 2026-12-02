@@ -32,12 +32,17 @@ const source = readBuiltSource();
 const harness = `
  newGame(args.player, args.seed);
  if (args.player && !G.c[args.player]?.alive) throw new Error("Unknown playable nation: " + args.player);
- const formations = {};
+ const formations = {}, warsByDecade = {};
+ const noteWar = () => {
+  const decade = Math.floor(yearOf(G.t) / 10) * 10;
+  warsByDecade[decade] = (warsByDecade[decade] || 0) + 1;
+ };
+ for (const war of G.wars) noteWar();
  let wars = G.wars.length, destroyed = 0;
  const originalDeclareWar = declareWar;
  declareWar = function (...args) {
   const war = originalDeclareWar(...args);
-  if (war) wars++;
+  if (war) { wars++; noteWar(); }
   return war;
  };
  const originalMonthTick = monthTick;
@@ -86,6 +91,7 @@ const harness = `
     if (tag === "CSA") seceded = provsOf(tag).map(p => p.id);
    }
   }
+  if (!formations.japan && G.c.JAP?.civ) formations.japan = dateStr(G.t);
   if (!formations.union && seceded.length && !G.c.CSA.alive &&
       seceded.every(id => P(id).o === "USA")) formations.union = dateStr(G.t);
   if (G.t % 120 === 0) {
@@ -116,7 +122,7 @@ const harness = `
    for (const key in timings) delete timings[key];
   }
  }
- console.log(JSON.stringify({ formations }));
+ console.log(JSON.stringify({ formations, warsByDecade }));
 `;
 const bindings = { ...context, PROFILE: Boolean(process.env.LC_PROFILE) };
 if (!quiet) {
