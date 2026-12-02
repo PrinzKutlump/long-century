@@ -248,7 +248,7 @@ html body{margin:0;height:100%;background-color:var(--bg);color:var(--ink);font:
 .qbtns{display:flex;flex-wrap:wrap;gap:.3rem;margin-top:.35rem}
 .thc{border:1px solid var(--line2);border-radius:10px;background:var(--panel2);padding:.6rem .7rem;margin:.5rem 0;display:flex;flex-direction:column;gap:.35rem}.thc.hot{border-color:var(--red,#a33)}
 .thh{display:flex;justify-content:space-between;align-items:center;gap:.5rem}.thh b{font-size:1.05rem}
-.thst{width:100%}.thst .btn{flex:1 1 30%;min-height:40px}.thd{color:var(--muted);font-style:italic}
+.thst{width:100%}.thst .btn{flex:1 1 30%;min-height:44px}.thd{color:var(--muted);font-style:italic}
 .thsel{display:grid;grid-template-columns:1fr 1fr;gap:.4rem}.thsel label{display:flex;flex-direction:column;font-size:.82rem;color:var(--muted);gap:.15rem}.thsel label:first-child{grid-column:1/-1}.thsel select{width:100%;font-size:.95rem}
 .thacts{display:flex;justify-content:flex-end}.mvr{display:flex;justify-content:space-between;align-items:center;padding:.35rem 0;border-bottom:1px solid var(--line2)}.mvr small{color:var(--muted)}.mvs{display:inline-flex;align-items:center;gap:.7rem}.mvs .btn{min-width:44px;min-height:44px}.mvto{display:flex;flex-direction:column;gap:.2rem;margin:.4rem 0}
 .thsel select{width:100%;box-sizing:border-box}.thsel label{align-items:stretch}
@@ -660,3 +660,6 @@ html.anim-on #modal:not([hidden]) .msheet{animation:lcrise .22s ease-out}
   #sheet .bmp{gap:.35rem}
   #sheet .bmpc{max-width:3.5rem}
 }
+
+.provincial-markets > summary{min-height:44px;align-content:center}
+.government-kpis .kpi .v,.phm .small{white-space:normal;overflow-wrap:anywhere}
