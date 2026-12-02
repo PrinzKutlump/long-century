@@ -116,3 +116,11 @@ Stage A (stable base) comes first: the daily conversion multiplies any existing 
 | CAUSE1 | Causal breakdown on every key number | UI1a | Sums match the number |
 | SOC2 | Strata, needs, standard of living, radicalism, interest groups, legitimacy, laws (AI Studio Phase 2 asks) | DAY6, PO1 | Owner check; groups react differently to one law |
 | BAL1 | Balance guardrails: price band 0.25–1.75x, penalty floors 0.15x, positive opening cash flow and stable radicalism for every country | DAY5 | Fixture for each guardrail; no death spiral in the stress tier |
+
+### AND5b price-swing review
+
+On main at `eb041d7`, a read-only seed 7 SWI century sampled all 31 goods after each of 1,200 months. All 37,200 prices were finite and positive. The range was 0.20× base price (oil) to 5.00× (ships). The proposed BAL1 band would have clipped 2,775 observations below 0.25× and 3,511 above 1.75×.
+
+The ordinary monthly supply/demand adjustment is capped at ±4%. The manufactured-goods floor is 102% of current recipe input cost per output unit and can override that adjustment. The largest measured increase was ships at month 52 (+29.37%, from 46.79 to 60.53), exactly matching their 60.53 production-cost floor. Their base is 32, so the proposed 1.75× ceiling would cap them at 56, below that floor. The largest fall was rubber at month 3 (−4.00%). The existing blockade access floor is 0.15×.
+
+Keep the current bounds for [AND5b #525](https://github.com/PrinzKutlump/long-century/issues/525). Evaluate the tighter band with recipe margins, shortages and opening stability under [BAL1 #124](https://github.com/PrinzKutlump/long-century/issues/124), where the effects can be measured together. This review makes no engine or save changes. The seed-7 packed and core hashes matched the existing same-runtime baseline, and hosted seed-7 save/resume checkpoints at months 240 and 720 passed in [full CI](https://github.com/PrinzKutlump/long-century/actions/runs/46871727432).
