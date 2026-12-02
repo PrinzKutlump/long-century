@@ -16,7 +16,7 @@ Biggest gaps: a dynamic graphics-chip map, a modern UI, an installable Android a
 
 ## 2. Wave order (MASTER_PLAN v3.1 §3, owner 1 Dec 2026, B88)
 
-The lettered stages below are kept as the ticket lists and now sit inside the waves of MASTER_PLAN §3 (column Wave). A wave starts when the previous gate holds, including the owner play session (§3.5); tickets inside a wave run in parallel when their files do not overlap. FX1 (#27) is done.
+The lettered stages below are kept as the ticket lists and now sit inside the waves of MASTER_PLAN §3 (column Wave). A wave starts when the previous gate holds, including the owner play session (§3.5), subject to the explicit Wave 1 deferral recorded below; tickets inside a wave run in parallel when their files do not overlap. FX1 (#27) is done.
 
 | Wave | Stage | Goal for the player | Tickets | Gate |
 |---|---|---|---|---|
@@ -38,6 +38,36 @@ The lettered stages below are kept as the ticket lists and now sit inside the wa
 | 2 | PF0 daily-clock speed test (before DAY3–DAY7), UIR2 budget sheet (cost → lever → effect), UIR3 top bar |
 | 3B | PO7 bureaucratic capacity and institutions, RS10 innovation spread |
 | 4 | H6 events for Europe, the Americas and Asia |
+
+### Wave 1 status register (2 Dec 2026)
+
+Use MASTER_PLAN §3.2 for Wave 1 membership and the table below for acceptance and dependencies. The lettered stage rows retain the historical work breakdown. GitHub ticket labels are used for scheduling and can differ from the foundation work listed here.
+
+| Status | Tasks and evidence |
+|---|---|
+| Complete or covered by an accepted replacement | PB2 [#12](https://github.com/PrinzKutlump/long-century/issues/12), PB5 [#15](https://github.com/PrinzKutlump/long-century/issues/15), PL1 [#3](https://github.com/PrinzKutlump/long-century/issues/3), QA1 [PR #28](https://github.com/PrinzKutlump/long-century/pull/28) (weekly stress workflow and report), QA6 [#477](https://github.com/PrinzKutlump/long-century/issues/477), QA7 [#478](https://github.com/PrinzKutlump/long-century/issues/478), FX1 [#27](https://github.com/PrinzKutlump/long-century/issues/27), FX2 [#99](https://github.com/PrinzKutlump/long-century/issues/99), FX3 [#100](https://github.com/PrinzKutlump/long-century/issues/100), FX4 (fulfilled by SV1 per MASTER_PLAN), SV1 [#4](https://github.com/PrinzKutlump/long-century/issues/4), SV4 [#98](https://github.com/PrinzKutlump/long-century/issues/98), SV6 [#479](https://github.com/PrinzKutlump/long-century/issues/479), AND3 [#80](https://github.com/PrinzKutlump/long-century/issues/80), AND4 [#81](https://github.com/PrinzKutlump/long-century/issues/81), AND6 [#90](https://github.com/PrinzKutlump/long-century/issues/90), PL9 [#141](https://github.com/PrinzKutlump/long-century/issues/141), DEP1 [#142](https://github.com/PrinzKutlump/long-century/issues/142). |
+| Implemented and verified | PB3 [#541](https://github.com/PrinzKutlump/long-century/pull/541) derived calibration, PB4 [#528](https://github.com/PrinzKutlump/long-century/pull/528) public geodata release and checksums, PL2 [#523](https://github.com/PrinzKutlump/long-century/pull/523) unused TypeScript scaffold removal, PL3a [#540](https://github.com/PrinzKutlump/long-century/pull/540) engine source split, PL7 [#532](https://github.com/PrinzKutlump/long-century/pull/532) eight-seed outcome workflow ([successful main run](https://github.com/PrinzKutlump/long-century/actions/runs/46857485945)), QA3 [#522](https://github.com/PrinzKutlump/long-century/pull/522) full-tier save/resume checkpoints ([successful checkpoint run](https://github.com/PrinzKutlump/long-century/actions/runs/46765907564)), AUD3 [#537](https://github.com/PrinzKutlump/long-century/pull/537) unified audio. |
+| Open, CI and repository | SEC1 [#96](https://github.com/PrinzKutlump/long-century/issues/96) security baseline, QA2 [#97](https://github.com/PrinzKutlump/long-century/issues/97) conservation checks. SEC1 related work: [#358](https://github.com/PrinzKutlump/long-century/issues/358) and [#444](https://github.com/PrinzKutlump/long-century/pull/444). |
+| Open, engine and source organization | CA1 [#6](https://github.com/PrinzKutlump/long-century/issues/6) like-for-like calibration, PL4 [#170](https://github.com/PrinzKutlump/long-century/issues/170) province IDs as data, FX5 [#101](https://github.com/PrinzKutlump/long-century/issues/101) move nation-specific rules into data. |
+| Open, saves, UI and Android | SV2 [#8](https://github.com/PrinzKutlump/long-century/issues/8) save epoch (worker-side validation merged in [#536](https://github.com/PrinzKutlump/long-century/pull/536)), AND5 [#86](https://github.com/PrinzKutlump/long-century/issues/86) review and route the useful AI Studio ideas. |
+| Owner-deferred | VM1 [#480](https://github.com/PrinzKutlump/long-century/issues/480) / [PR #484](https://github.com/PrinzKutlump/long-century/pull/484) and AND7 [#91](https://github.com/PrinzKutlump/long-century/issues/91). Resume after Wave 2 is complete and the owner considers the map and UI polished ([#514](https://github.com/PrinzKutlump/long-century/issues/514)). Wave 2 may proceed while they are deferred. VM1's 1 ms maximum remains pending. |
+| Dependency pending | MAP0, the A56 map-engine trial and owner decision, follows VM1 and AND4. AND4 is closed, so MAP0 waits on VM1. |
+
+Items below still need acceptance evidence or a dedicated issue. Open a ticket when dependencies are ready and link existing work first.
+
+| Task | Evidence and remaining check |
+|---|---|
+| PL6 | Test directory split and quiet runner depend on PL3b. Verify CI uses the resulting entry points. |
+| QA4 | Weekly stress publishes Actions artifacts. Per-run JSON as a release asset remains open under [#524](https://github.com/PrinzKutlump/long-century/issues/524). |
+| PL3b, PL5 | PL3a has merged. Finish the UI source split, then verify lint and state type checks. |
+| WD1, NF0, NF1 | After PL4, move nation metadata into data, verify the flavour pack loader, and track nation-specific rule migration with FX5. |
+| SV3 | After SV2, verify the compact save format round-trips and continues identically. |
+| FX6, UI10, UI11 | Automatic browser routing [#521](https://github.com/PrinzKutlump/long-century/pull/521) and both landscape sweep sizes [#534](https://github.com/PrinzKutlump/long-century/pull/534) are on main. Record a post-merge zero-violation sweep at both sizes and verify accessibility CI coverage. |
+| PL8 | The throttled benchmark and [#364](https://github.com/PrinzKutlump/long-century/issues/364) overlay are available. Verify the Galaxy A56 baseline in PERF.md. |
+
+The Wave 1 gate is still open. Keep the stress results, full UI sweep, phone performance evidence, and owner play session visible until their acceptance is recorded. The explicit VM1/AND7 deferral and its MAP0 dependency carry forward without delaying Wave 2.
+
+The older Stage A row also lists open [#75](https://github.com/PrinzKutlump/long-century/issues/75), [#76](https://github.com/PrinzKutlump/long-century/issues/76) and [#102](https://github.com/PrinzKutlump/long-century/issues/102). #75 and #76 remain linked to the foundation backlog. PF1 (#102) is scheduled in Wave 3 by the Master Plan.
 
 ## 3. Feature map
 
