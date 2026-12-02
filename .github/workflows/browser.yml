@@ -1,4 +1,4 @@
-# Browser tier: PRs labelled ui. Playwright checks; screenshots go to a CI artifact.
+# Browser tier: Runs for UI changes and PRs labelled ui. Playwright checks; screenshots go to a CI artifact.
 # The tools launch /usr/bin/google-chrome, which the Ubuntu runner image provides;
 # Playwright's own chromium is installed as well for any tool that asks for it.
 name: browser
@@ -13,25 +13,50 @@ permissions:
   contents: read
 jobs:
   browser:
-    if: github.event_name == 'workflow_dispatch' || contains(github.event.pull_request.labels.*.name, 'ui')
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v7
+        with:
+          fetch-depth: 2
+      - name: Check if browser tests apply
+        id: scope
+        env:
+          FORCE_BROWSER: ${{ github.event_name == 'workflow_dispatch' || contains(github.event.pull_request.labels.*.name, 'ui') }}
+        run: |
+          run=false
+          if [[ "$FORCE_BROWSER" == true ]]; then
+            run=true
+          else
+            # A pull_request checkout is GitHub's test merge. Its first parent is the base.
+            status=0
+            git diff --quiet HEAD^1 HEAD -- ':(glob)src/ui*.js' src/ui src/styles ':(glob)**/*.css' index.html .github/workflows/browser.yml || status=$?
+            case "$status" in
+              0) echo "No UI changes. Browser checks skipped." >> "$GITHUB_STEP_SUMMARY" ;;
+              1) run=true ;;
+              *) exit "$status" ;;
+            esac
+          fi
+          echo "run=$run" >> "$GITHUB_OUTPUT"
       - uses: actions/setup-node@v4
+        if: steps.scope.outputs.run == 'true'
         with:
           node-version: 22
       - uses: actions/setup-python@v5
+        if: steps.scope.outputs.run == 'true'
         with:
           python-version: "3.12"
       - name: Install Playwright and chromium
+        if: steps.scope.outputs.run == 'true'
         run: |
           python3 -m pip install --quiet playwright
           python3 -m playwright install --with-deps chromium
           test -x /usr/bin/google-chrome && echo "google-chrome present"
       - name: Build
+        if: steps.scope.outputs.run == 'true'
         run: npm ci && npm run build
       - name: Browser checks (one line each)
+        if: steps.scope.outputs.run == 'true'
         run: |
           fail=0
           mkdir -p shots
@@ -49,7 +74,7 @@ jobs:
           done
           exit $fail
       - name: PixiJS pan and tap probes (both landscape sizes)
-        if: '!cancelled()'
+        if: "!cancelled() && steps.scope.outputs.run == 'true'"
         run: |
           set -o pipefail
           for dims in "915 412" "640 360"; do
@@ -68,12 +93,12 @@ jobs:
             python3 tools/tap_probe.py --vite --width "$width" --height "$height" --widths 380 | tee -a "$GITHUB_STEP_SUMMARY"
           done
       - name: Collect screenshots
-        if: always()
+        if: always() && steps.scope.outputs.run == 'true'
         run: |
           mkdir -p shots-artifact
           cp -r shots/. shots-artifact/ 2>/dev/null || true
       - uses: actions/upload-artifact@v4
-        if: always()
+        if: always() && steps.scope.outputs.run == 'true'
         with:
           name: browser-shots
           path: shots-artifact/
