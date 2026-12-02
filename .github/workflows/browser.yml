@@ -35,7 +35,7 @@ jobs:
         run: |
           fail=0
           mkdir -p shots
-          for t in tools/layout_check.py tools/works_board_test.py tools/build_mode_test.py; do
+          for t in tools/layout_check.py tools/works_board_test.py tools/build_mode_test.py tools/sound_test.py; do
             name=$(basename "$t")
             args=()
             if [ "$name" = layout_check.py ]; then args=(--shots shots); fi

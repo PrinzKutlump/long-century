@@ -5,7 +5,9 @@
 Checks, on testdata/seed7_1866.txt loaded with loadText:
   sound_off_default     sound is off and no AudioContext is created before enabling
   enable_creates_ctx    choosing Low in Settings creates one AudioContext
-  tick_on_month         advancing one month plays the "tick" cue
+  tick_on_month         advancing one month plays exactly one tick cue
+  audio_shared          music and cues use one master volume and one context
+  pause_in_background   native background/foreground events pause and resume audio
   mute_silences         choosing Off plays nothing and creates no further context
   no_page_errors        no uncaught page errors during the run
 Run tools/layout_check.py separately for the Settings sheet fit (74 of 74).
@@ -60,20 +62,28 @@ def main():
         pg.locator('[data-a="sndset"][data-v="0.35"]').first.click()
         pg.wait_for_timeout(300)
         created = pg.evaluate("() => window.__acCount")
-        check("enable_creates_ctx", created >= 1 and pg.evaluate("() => OPT('sound', 0)") == 0.35, created)
+        check("enable_creates_ctx", created == 1 and pg.evaluate("() => OPT('sound', 0)") == 0.35, created)
+
+        check("audio_shared", pg.evaluate("""() => MUSIC.state().on && MUSIC.vol() === .35
+            && SND.master.gain.value > 0 && !document.querySelector('[data-a="musset"]')"""))
+        pg.evaluate("window.dispatchEvent(new CustomEvent('lc:app-state',{detail:{isActive:false}}))")
+        pg.wait_for_function("SND.ctx.state === 'suspended'")
+        pg.evaluate("window.dispatchEvent(new CustomEvent('lc:app-state',{detail:{isActive:true}}))")
+        pg.wait_for_function("SND.ctx.state === 'running'")
+        check("pause_in_background", True)
 
         pg.evaluate("() => { window.__plays = []; }")
         pg.evaluate("() => { if (G.card) cardDefault(); endMonth(); }")
         pg.wait_for_timeout(200)
         plays = pg.evaluate("() => window.__plays")
-        check("tick_on_month", len(plays) > 0, len(plays))
+        check("tick_on_month", plays.count(2000) == 1, plays)
 
         pg.evaluate("openSettings()"); pg.wait_for_timeout(200)
         before = pg.evaluate("() => window.__acCount")
         pg.locator('[data-a="sndset"][data-v="0"]').first.click(); pg.wait_for_timeout(200)
         pg.evaluate("() => { window.__plays = []; }")
         pg.evaluate("() => { if (G.card) cardDefault(); endMonth(); }"); pg.wait_for_timeout(200)
-        silent = pg.evaluate("() => window.__plays.length === 0") and pg.evaluate("() => window.__acCount") == before
+        silent = pg.evaluate("() => window.__plays.length === 0 && !MUSIC.state().on && SND.master.gain.value === 0") and pg.evaluate("() => window.__acCount") == before
         check("mute_silences", silent, pg.evaluate("() => window.__plays"))
 
         check("no_page_errors", not errs, errs[:3])
