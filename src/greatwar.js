@@ -85,7 +85,9 @@ function julyCard(w,c,kind,side){
  }
  const lead=w.att[0]===c.tag||w.def[0]===c.tag;
  return cardOpen({kind:"july",id:"july-exit",ctx:{war:w.id},title:"A government under strain",txt:"War exhaustion has reached "+Math.round(w.july.wear[c.tag])+" out of 100. Unless you choose otherwise, your government does what any other would at this point.",
-  def:lead?"armistice":"exit",opts:[{k:lead?"armistice":"exit",label:lead?"Propose an armistice":"Sign a separate peace",txt:lead?"If your opponent agrees, end the war. The war score and enemy exhaustion affect acceptance.":"Return occupied provinces, leave the war, sign a four-year truce and lose 5 prestige."},{k:"continue",label:"Continue the war",txt:"Keep fighting. A new peace review can follow in twelve months."}]});
+  def:lead?"armistice":"exit",opts:[{k:lead?"armistice":"exit",label:lead?"Propose an armistice":"Sign a separate peace",txt:lead?
+    "If your opponent agrees, end the war. The war score and enemy exhaustion affect acceptance.":"Return occupied provinces, leave the war, sign a four-year truce and lose 5 prestige."},{k:"continue",label:"Continue the war",
+    txt:"Keep fighting. A new peace review can follow in twelve months."}]});
 }
 
 function chooseJulyCard(card,key){
