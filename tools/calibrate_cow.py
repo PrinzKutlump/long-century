@@ -16,6 +16,7 @@ from collections import defaultdict
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 COW = Path(ROOT) / "data" / "derived" / "cow_summary.json"
+STATE_LOSS_CAUSES = ("conquest", "annexation", "plebiscite", "unification", "rebellion", "unattributed")
 WAR_KINDS = ("inter-state", "extra-state", "intra-state")
 DECADES = ["1836-39"] + [f"{y}s" for y in range(1840, 1940, 10)]
 SNAP_YEARS = (1850, 1880, 1914)
@@ -150,6 +151,8 @@ def main():
     runs = run_seeds(a.seeds, a.reuse)
     if any(w.get("kind") not in WAR_KINDS for d in runs.values() for w in d["wars"]):
         ap.error("Calibration data lacks war categories. Run again without --reuse.")
+    if any(e.get("cause") not in STATE_LOSS_CAUSES for d in runs.values() for e in d["destroyed"]):
+        ap.error("Calibration data lacks state-loss causes. Run again without --reuse.")
     gd = game_decades(runs)
     n = len(runs)
     L = [f"# Calibration report: game vs Correlates of War, 1836-1936",
@@ -179,6 +182,16 @@ def main():
                 for i, label in enumerate(DECADES)]
     cat_cols = ["Decade", *(f"{side} {kind}" for kind in WAR_KINDS for side in ("COW", "Game"))]
     L.append(md_table(cat_cols, cat_rows))
+    loss_buckets = {kind: [0] * len(DECADES) for kind in STATE_LOSS_CAUSES}
+    for run in runs.values():
+        for loss in run["destroyed"]:
+            loss_buckets[loss["cause"]][decade(1836 + (loss["t"] - 1) // 12)] += 1
+    loss_rows = [(label, *(f"{loss_buckets[kind][i] / n:.1f}" for kind in STATE_LOSS_CAUSES))
+                 for i, label in enumerate(DECADES)]
+    L += ["", "### Game state losses by cause", "",
+          "Counts are means per seed. Attribution uses the engine action that removed the last province. "
+          "NMC membership exits give only a total. Unattributed losses remain visible.", ""]
+    L.append(md_table(["Decade", *STATE_LOSS_CAUSES], loss_rows))
     L += ["", "Per seed totals (all wars / all GP wars / destroyed / formed):", ""]
     for s, d in sorted(runs.items()):
         gp = sum(1 for w in d["wars"] if (set(w["sideA"]) | set(w["sideD"])) & (GP_TAGS | set(w["gp"])))

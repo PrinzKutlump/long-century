@@ -30,6 +30,28 @@ const harness = `
   if (w && G.wars.length > before) calRecordWar(w, a[0], a[1]);
   return w;
  };
+ const lossByTag = new Map();
+ let lossCause = null;
+ const withLossCause = (original, cause) => function (...args) {
+  const previous = lossCause;
+  lossCause = typeof cause === "function" ? cause(args) : cause;
+  try { return original.apply(this, args); }
+  finally { lossCause = previous; }
+ };
+ const originalTransfer = transferProv;
+ transferProv = function (province, ...args) {
+  const tag = province.o, alive = G.c[tag]?.alive;
+  const result = originalTransfer.call(this, province, ...args);
+  if (alive && !G.c[tag]?.alive) lossByTag.set(tag, lossCause || "unattributed");
+  return result;
+ };
+ endWar = withLossCause(endWar, ([war]) => war.civil ? "rebellion" : war.goal?.k === "annex" ? "annexation" : "conquest");
+ annexAll = withLossCause(annexAll, () => lossCause || "annexation");
+ takeProv = withLossCause(takeProv, ([, , war]) => war?.civil ? "rebellion" : lossCause || "conquest");
+ plebisciteDo = withLossCause(plebisciteDo, "plebiscite");
+ formNation = withLossCause(formNation, "unification");
+ unify = withLossCause(unify, "unification");
+ rebelWin = withLossCause(rebelWin, "rebellion");
  const calSnap = () => {
   const o = {};
   for (const tag of calLive()) {
@@ -42,10 +64,11 @@ const harness = `
   return o;
  };
  while (G.t < 1200) {
+  lossByTag.clear();
   const before = new Set(calLive());
   monthTick();
   const now = new Set(calLive());
-  for (const t of before) if (!now.has(t)) calRec.destroyed.push({ t: G.t, tag: t });
+  for (const t of before) if (!now.has(t)) calRec.destroyed.push({ t: G.t, tag: t, cause: lossByTag.get(t) || "unattributed" });
   for (const t of now) if (!calKnown.has(t)) { calRec.formed.push({ t: G.t, tag: t }); calKnown.add(t); }
   for (const t of calLive()) { if (calNames[t] && calNames[t] !== G.c[t].n) calRec.renamed.push({ t: G.t, tag: t, from: calNames[t], to: G.c[t].n }); calNames[t] = G.c[t].n; }
   if (CAL_SNAP[G.t]) calRec.snaps[CAL_SNAP[G.t]] = calSnap();
