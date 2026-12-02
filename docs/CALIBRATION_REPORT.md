@@ -181,9 +181,9 @@ Spearman rank correlation inside the pool: 0.48. Top 8 by this metric, COW: CHI,
 - states destroyed, 1840s, all: COW 0.00 vs game 2.33 (|ln ratio| 1.20)
 - wars started, 1930s, all: COW 4.00 vs game 0.67 (|ln ratio| 1.10)
 
-## The 3 largest mismatches and suggested engine parameters (not changed here)
+## Earlier calibration findings and suggested engine parameters
 
-Judged from the tables above (3 seeds, shares inside the COW top-8 pool).
+The figures below come from the earlier calibration baseline. See the tables above for the regenerated results.
 
 1. **Population of Britain, 4-5x COW (1850: 4.3x, 1880: 5.2x, 1914: 5.3x).** The game's GBR includes India (DEL/BOM etc.; `governedIndia`), COW's UKG does not. Not an engine fault: compare GBR without Indian provinces, or add an `exclude` list to this tool. If the game should show a UK-core ranking, the knob is the start population of the Indian provinces in `src/world.js` (do not edit by hand, one 83k-char line).
 2. **Army size ranks (1914 rank correlation -0.02; 1880 0.45).** Continental conscript powers are at 0.35-0.4 of their COW share in 1914 (Germany, France, Austria) and Russia at 0.5-0.75, while GBR 2.7x, USA 3.7x, China 2.2x. Suggested: in `src/society.js` `soldiersWanted(c,p)` (the `solT` target), raise the target for conscription/mass-army reforms and cap it for volunteer-army governments; check `MEN` (3, `src/mil.js`) and the war-time `U.sup` upkeep in mil.js, which is what limits recruiting.
