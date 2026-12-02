@@ -9,6 +9,7 @@ Owner ask 29 Nov 2026, ledger B73. Short on purpose: agents read it by section, 
 | Plan, triage, review PRs, docs, ledger, stress tier | Claude (this Project, cloud) | claude.ai | Reads GitHub by API; cheap for reading and judging |
 | Small engine or UI tickets, one file at a time | Codex (cloud) | chatgpt.com/codex | Opens PRs by connector; automatic review on every PR |
 | Work that needs the owner's PC (Windows builds, `adb`, git cleanup) | Claude Code (Code tab, Documents\long-century) | owner's PC | Has the files and a shell; use `py -3` for Python |
+| Small, well-bounded tickets labelled `for:kimi` (docs, tests, one UI file, data checks) | Kimi (Moonshot, GitHub connection) | kimi.com | Opens PRs by its GitHub connection; start at `docs/KIMI_START.md`; Claude audits every PR; no engine change until its first two PRs are accepted |
 | Art, audio, data packs, big generated assets | Google AI Studio | aistudio.google.com | Cannot push; delivers a zip, Claude or Codex opens the PR |
 | Phone playtests, merges, repo settings | Owner | A56 and GitHub | Nobody else can |
 
