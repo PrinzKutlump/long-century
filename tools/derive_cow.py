@@ -16,7 +16,8 @@ from calibrate_cow import DECADES, SNAP_YEARS, decade
 GP_CODES = {2, 200, 220, 255, 300, 325, 365, 640, 710, 740}
 METRICS = ("milper", "irst", "tpop")
 CITATIONS = (
-    "Correlates of War Project, War Data v4.0, https://correlatesofwar.org/data-sets/COW-war/",
+    "Sarkees and Wayman (2010), Resort to War: 1816–2007 "
+    "(inter-state and extra-state v4.0, intra-state v4.1), https://correlatesofwar.org/data-sets/cow-war/",
     "Correlates of War Project, National Material Capabilities v7.0, "
     "https://correlatesofwar.org/data-sets/national-material-capabilities/",
 )
@@ -35,7 +36,7 @@ def summarize_wars(path):
         year = int(row.get("startyear1") or row["startyear"])
         if year > 0:
             first[war] = min(first.get(war, year), year)
-        codes = (row.get("ccode"), row.get("ccode1"), row.get("ccode2"))
+        codes = (row.get("ccode"), row.get("ccode1"), row.get("ccode2"), row.get("ccodea"), row.get("ccodeb"))
         if any(int(code) in GP_CODES for code in codes if code):
             great_powers.add(war)
     rows = {"total": [0] * len(DECADES), "great_powers": [0] * len(DECADES)}
