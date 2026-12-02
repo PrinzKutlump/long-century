@@ -36,7 +36,7 @@ document.addEventListener("click",e=>{
  const el=e.target?.closest?.("[data-a]");
  if(!el||el.disabled||el.dataset.a==="sndset")return;
  SND.play("tap");
- if(!MUSIC.timer&&SND.level())MUSIC.start();
+ if(G&&!MUSIC.timer&&SND.level())MUSIC.start();
 },true);
 {const f=endMonth;endMonth=function(){const t0=G.t,r=f.apply(this,arguments);if(G.t!==t0)SND.play("tick");return r;};}
 {const f=drawCard;const has=()=>{try{return !!document.getElementById("card");}catch(e){return false;}};drawCard=function(){const had=has();const r=f.apply(this,arguments);if(!had&&has())SND.play("bell");return r;};}
