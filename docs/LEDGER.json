@@ -872,8 +872,10 @@
   {
    "id": "B102",
    "ask": "Merge the useful shared agent rules into CLAUDE.md and AGENTS.md, add GEMINI.md; keep the current claims system, not folder ownership (owner, 4 Dec 2026)",
-   "status": "unverified",
-   "note": "from owner, Claude chat, 2026-12-04, #627"
+   "status": "done",
+   "note": "from owner, Claude chat, 2026-12-04, #627; merged in PR #639 (ticket #637)",
+   "nosrc": true,
+   "done": "2026-12-04"
   },
   {
    "id": "B103",
@@ -884,8 +886,10 @@
   {
    "id": "B104",
    "ask": "Claude owns every map and look ticket and writes full briefs so the owner can assign Claude Sonnet and Haiku agents (supersedes 29 Nov: Claude takes no build tickets in M1)",
-   "status": "unverified",
-   "note": "from owner, Claude chat, 2026-12-04, #643"
+   "status": "done",
+   "note": "from owner, Claude chat, 2026-12-04, #643; written into MASTER_PLAN 3.0 and docs/MAP_LOOK_ORDER.md (PR #646)",
+   "nosrc": true,
+   "done": "2026-12-04"
   },
   {
    "id": "B105",
@@ -897,7 +901,8 @@
    "id": "B106",
    "ask": "Until Friday 11 Dec 2026: at least 7 of every 10 merged changes must be visible on the phone",
    "status": "unverified",
-   "note": "from owner, Claude chat, 2026-12-04, #643"
+   "note": "from owner, Claude chat, 2026-12-04, #643",
+   "waits": "Rule in force until Friday 11 Dec 2026; check then."
   },
   {
    "id": "B107",
@@ -921,7 +926,8 @@
    "id": "B96",
    "ask": "Start all remaining Wave 1 tasks through agents, keep tokens efficient, report when Wave 1 is complete, find fixes if trouble (owner's words, issue #518, 1 Dec 2026).",
    "status": "unverified",
-   "note": "from owner, issue #518; held behind the presentation reset (B94) until the owner signs off on the A56; Wave 1 leftovers stay on the board"
+   "note": "from owner, issue #518; held behind the presentation reset (B94) until the owner signs off on the A56; Wave 1 leftovers stay on the board",
+   "waits": "Held behind the presentation reset (B94) until the owner signs off on the A56."
   },
   {
    "id": "B89",
