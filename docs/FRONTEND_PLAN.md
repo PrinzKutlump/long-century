@@ -1,6 +1,6 @@
 # Frontend plan: map, menus, icons, graphics (UIPLAN1, ledger B99)
 
-Status: plan, 4 Dec 2026 (Claude Opus, for the owner). To be carried out by a **Sonnet lead** that hands work packages to **Haiku and Sonnet agents**.
+Status: **approved by the owner, 4 Dec 2026 (ledger B100)**; written by Claude Opus. To be carried out by a **Sonnet lead** that hands work packages to **Haiku and Sonnet agents**.
 Read with `docs/FIGMA.md` (design rules and v3 look), `docs/MAP_STANDARD.md` (16 map checks), `docs/LANDSCAPE.md` (layout budgets) and `CLAUDE.md` (coding rules).
 
 Goal: the player opens the game on the Galaxy A56 and sees a living Victorian atlas with a calm, beautiful, readable interface that gives the most information without clutter (owner, B97, B98).
@@ -67,8 +67,7 @@ starts agents, reviews every PR against the acceptance checks, runs the touched 
 
 **Escalate to the owner** (plain words, options with pros and cons): any change to how the game plays, any new screen not in Figma, any licence question, any budget miss on the A56.
 
-**Coordination with Codex:** MAPDATA1 #144, MAP1 #114, MAPLOOK1 #374, MAPFEEL1 #373 and UNIT1 #566 already exist. The FE map packages below are the visual specification for those tickets.
-Before starting one, the lead reads the ticket's claim: if Codex holds it, the lead posts the FE spec as a comment and reviews Codex's PR against it instead of building in parallel.
+**Map ownership (owner, 4 Dec 2026, B100):** the owner is not satisfied with Codex's map work. The map tickets MAPDATA1 #144, MAP1 #114, MAPLOOK1 #374, MAPFEEL1 #373 and UNIT1 #566 move to the FE lead and its Claude agents. Codex's open map PRs (#581, #583, #591) are not merged as they stand; the FE agents may reuse any part that passes the FE checks, and credit it in their PR. Codex keeps non-map tickets.
 
 **Brief template (lead to agent):**
 ```
