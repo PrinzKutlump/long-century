@@ -10,7 +10,13 @@ def read_src(f):
         return open("src/"+f,encoding="utf8").read()
     js="process.stdout.write(require('./scripts/transpile-engine.cjs').readEngineFile(process.cwd(),process.argv[1]))"
     return subprocess.run(["node","--no-warnings","-e",js,f],check=True,capture_output=True,text=True).stdout
-css="\n".join(open("src/"+f,encoding="utf8").read() for f in ["ui.css","ui3.css"])
+import re, base64
+def inline_font(match):
+    """The one-file build cannot fetch /fonts/, so each woff2 is inlined as a data URI."""
+    with open("public/fonts/"+match.group(1), "rb") as font:
+        return 'url("data:font/woff2;base64,'+base64.b64encode(font.read()).decode()+'")'
+font_css=re.sub(r'url\("/fonts/([^"]+)"\)', inline_font, open("src/styles/fonts.css",encoding="utf8").read())
+css="\n".join([open("src/"+f,encoding="utf8").read() for f in ["ui.css","ui3.css"]]+[font_css])
 with open("src/vendor/pako.js", encoding="utf8") as source:
     compression = source.read()
 with open("src/vendor/pako-LICENSE.txt", encoding="utf8") as source:

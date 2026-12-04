@@ -5,6 +5,10 @@ Every shipped asset: file, source, licence, author.
 - data/raw/geo/ne_{10m,50m}_{coastline,land,lakes,rivers_lake_centerlines,admin_0_countries,admin_1_states_provinces}.geojson, data/raw/geo/ne_10m_populated_places.geojson | Natural Earth vector, github.com/nvkelso/natural-earth-vector at commit ca96624a56bd078437bca8184e78163e5039ad19 (fetched by the geodata workflow, clipped to lat -60..80) | public domain | Natural Earth contributors
 - data/raw/geo/ohm_admin_{1836-01-01,1866-01-01,1900-01-01,1914-01-01}.geojson | OpenHistoricalMap Overpass API, admin_level 2 and 4 boundaries, features with a non-CC0 license tag dropped (see data/raw/geo/SOURCES.md) | CC0 | OpenHistoricalMap contributors
 
+- public/fonts/old-standard-tt-{400,400-italic,700}.woff2, public/fonts/OFL-old-standard-tt.txt | Old Standard TT, npm @fontsource/old-standard-tt 5.3.0 (latin subset) | OFL-1.1 | The Old Standard Project Authors
+- public/fonts/libre-caslon-text-{400,400-italic,700}.woff2, public/fonts/OFL-libre-caslon-text.txt | Libre Caslon Text, npm @fontsource/libre-caslon-text 5.3.0 (latin subset) | OFL-1.1 | The Libre Caslon Text Project Authors
+- public/fonts/cinzel-{400,700}.woff2, public/fonts/OFL-cinzel.txt | Cinzel, npm @fontsource/cinzel 5.3.0 (latin subset) | OFL-1.1 | The Cinzel Project Authors
+
 Geodata above is tracked by the geodata workflow; files under assets/ are covered by the checker below.
 
 ## Free-licence rules for pictures, audio and other assets (2026-11-25, AI art added 2026-11-27)

@@ -40,6 +40,86 @@
    "reviewed_by": "aistudio (owner review pending)",
    "sha256": "055b1d28d2e8461fcf344042855d7ba94047376db27a69cdcb81b29b03cd89d7",
    "note": "Era 1 copper-plate map style sample frame (#158 B45b)"
+  },
+  {
+   "path": "public/fonts/old-standard-tt-400.woff2",
+   "kind": "OFL",
+   "license": "OFL",
+   "font": "Old Standard TT",
+   "source_url": "https://www.npmjs.com/package/@fontsource/old-standard-tt (fontsource 5.3.0, latin subset)",
+   "author": "The Old Standard Project Authors",
+   "retrieved": "2026-12-04",
+   "note": "woff2 copy of Old Standard TT 400; licence public/fonts/OFL-old-standard-tt.txt (FE2, #597, B99)"
+  },
+  {
+   "path": "public/fonts/old-standard-tt-400-italic.woff2",
+   "kind": "OFL",
+   "license": "OFL",
+   "font": "Old Standard TT",
+   "source_url": "https://www.npmjs.com/package/@fontsource/old-standard-tt (fontsource 5.3.0, latin subset)",
+   "author": "The Old Standard Project Authors",
+   "retrieved": "2026-12-04",
+   "note": "woff2 copy of Old Standard TT 400-italic; licence public/fonts/OFL-old-standard-tt.txt (FE2, #597, B99)"
+  },
+  {
+   "path": "public/fonts/old-standard-tt-700.woff2",
+   "kind": "OFL",
+   "license": "OFL",
+   "font": "Old Standard TT",
+   "source_url": "https://www.npmjs.com/package/@fontsource/old-standard-tt (fontsource 5.3.0, latin subset)",
+   "author": "The Old Standard Project Authors",
+   "retrieved": "2026-12-04",
+   "note": "woff2 copy of Old Standard TT 700; licence public/fonts/OFL-old-standard-tt.txt (FE2, #597, B99)"
+  },
+  {
+   "path": "public/fonts/libre-caslon-text-400.woff2",
+   "kind": "OFL",
+   "license": "OFL",
+   "font": "Libre Caslon Text",
+   "source_url": "https://www.npmjs.com/package/@fontsource/libre-caslon-text (fontsource 5.3.0, latin subset)",
+   "author": "The Libre Caslon Text Project Authors",
+   "retrieved": "2026-12-04",
+   "note": "woff2 copy of Libre Caslon Text 400; licence public/fonts/OFL-libre-caslon-text.txt (FE2, #597, B99)"
+  },
+  {
+   "path": "public/fonts/libre-caslon-text-400-italic.woff2",
+   "kind": "OFL",
+   "license": "OFL",
+   "font": "Libre Caslon Text",
+   "source_url": "https://www.npmjs.com/package/@fontsource/libre-caslon-text (fontsource 5.3.0, latin subset)",
+   "author": "The Libre Caslon Text Project Authors",
+   "retrieved": "2026-12-04",
+   "note": "woff2 copy of Libre Caslon Text 400-italic; licence public/fonts/OFL-libre-caslon-text.txt (FE2, #597, B99)"
+  },
+  {
+   "path": "public/fonts/libre-caslon-text-700.woff2",
+   "kind": "OFL",
+   "license": "OFL",
+   "font": "Libre Caslon Text",
+   "source_url": "https://www.npmjs.com/package/@fontsource/libre-caslon-text (fontsource 5.3.0, latin subset)",
+   "author": "The Libre Caslon Text Project Authors",
+   "retrieved": "2026-12-04",
+   "note": "woff2 copy of Libre Caslon Text 700; licence public/fonts/OFL-libre-caslon-text.txt (FE2, #597, B99)"
+  },
+  {
+   "path": "public/fonts/cinzel-400.woff2",
+   "kind": "OFL",
+   "license": "OFL",
+   "font": "Cinzel",
+   "source_url": "https://www.npmjs.com/package/@fontsource/cinzel (fontsource 5.3.0, latin subset)",
+   "author": "The Cinzel Project Authors",
+   "retrieved": "2026-12-04",
+   "note": "woff2 copy of Cinzel 400; licence public/fonts/OFL-cinzel.txt (FE2, #597, B99)"
+  },
+  {
+   "path": "public/fonts/cinzel-700.woff2",
+   "kind": "OFL",
+   "license": "OFL",
+   "font": "Cinzel",
+   "source_url": "https://www.npmjs.com/package/@fontsource/cinzel (fontsource 5.3.0, latin subset)",
+   "author": "The Cinzel Project Authors",
+   "retrieved": "2026-12-04",
+   "note": "woff2 copy of Cinzel 700; licence public/fonts/OFL-cinzel.txt (FE2, #597, B99)"
   }
  ]
 }

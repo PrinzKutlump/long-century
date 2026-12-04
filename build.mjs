@@ -30,9 +30,13 @@ const jsFiles = [
   "ui_motion.js",
 ];
 
-const css = ["ui.css", "ui3.css"]
-  .map((f) => readUtf8(path.join("src", f)))
-  .join("\n");
+// The one-file build cannot fetch /fonts/, so each woff2 is inlined as a data URI.
+const fontCss = readUtf8(path.join("src", "styles", "fonts.css")).replace(
+  /url\("\/fonts\/([^"]+)"\)/g,
+  (_m, name) =>
+    `url("data:font/woff2;base64,${fs.readFileSync(path.join(rootDir, "public", "fonts", name)).toString("base64")}")`,
+);
+const css = [...["ui.css", "ui3.css"].map((f) => readUtf8(path.join("src", f))), fontCss].join("\n");
 
 const compression = readUtf8("src/vendor/pako.js");
 const licenseText = readUtf8("src/vendor/pako-LICENSE.txt");

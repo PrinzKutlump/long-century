@@ -1,5 +1,6 @@
 import "./ui.css";
 import "./ui3.css";
+import "./styles/fonts.css";
 import "./styles/modern.css";
 
 import { ASSET_MANIFEST, getProvinceSceneMeta } from "./platform/assetManifest.js";
