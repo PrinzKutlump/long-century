@@ -859,6 +859,54 @@
    "note": "from owner, Claude chat, 2026-12-04; docs/FRONTEND_PLAN.md"
   },
   {
+   "id": "B101",
+   "ask": "Empire 1836 plan harvest: province-ID map, free GIS pipeline, world-market fallback, production methods, JSON trigger rules, border replay, DOM binder; Blitz mode deferred (owner, 4 Dec 2026)",
+   "status": "unverified",
+   "note": "from owner, Claude chat, 2026-12-04, #551"
+  },
+  {
+   "id": "B102",
+   "ask": "Merge the useful shared agent rules into CLAUDE.md and AGENTS.md, add GEMINI.md; keep the current claims system, not folder ownership (owner, 4 Dec 2026)",
+   "status": "unverified",
+   "note": "from owner, Claude chat, 2026-12-04, #627"
+  },
+  {
+   "id": "B103",
+   "ask": "Gemini automatic review of every pull request, free tier, pinned and owner-safe (owner, 4 Dec 2026)",
+   "status": "unverified",
+   "note": "from owner, Claude chat, 2026-12-04, #627"
+  },
+  {
+   "id": "B104",
+   "ask": "Claude owns every map and look ticket and writes full briefs so the owner can assign Claude Sonnet and Haiku agents (supersedes 29 Nov: Claude takes no build tickets in M1)",
+   "status": "unverified",
+   "note": "from owner, Claude chat, 2026-12-04, #643"
+  },
+  {
+   "id": "B105",
+   "ask": "Redesign the Figma map frame as a real atlas (relief, coasts, rivers, cities, tabletop armies) before other look work",
+   "status": "unverified",
+   "note": "from owner, Claude chat, 2026-12-04, #643"
+  },
+  {
+   "id": "B106",
+   "ask": "Until Friday 11 Dec 2026: at least 7 of every 10 merged changes must be visible on the phone",
+   "status": "unverified",
+   "note": "from owner, Claude chat, 2026-12-04, #643"
+  },
+  {
+   "id": "B107",
+   "ask": "Armies drawn as 45-degree tabletop pieces instead of shield seals; fleets keep hull seals",
+   "status": "unverified",
+   "note": "from owner, Claude chat, 2026-12-04, #642"
+  },
+  {
+   "id": "B108",
+   "ask": "Map option B: flat antique atlas zoomed out, map leans back up to about 30 degrees when zoomed in; labels, pieces and buildings upright; Options switch; auto-off below 30 fps; buildings as small Blender models",
+   "status": "unverified",
+   "note": "from owner, Claude chat, 2026-12-04, #647"
+  },
+  {
    "id": "B95",
    "ask": "Clean up and start Codex assignments; do the map tickets first; start and complete #144, #114, #561, #568, #571, #572 now (owner's words, issues #575, #580, #582, 4 Dec 2026).",
    "status": "unverified",

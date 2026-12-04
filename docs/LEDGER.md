@@ -3,7 +3,7 @@
 Generated from docs/LEDGER.json by tools/ledger.py. Do not edit by hand.
 Rules: docs/DEV_WORKFLOW.md section 'Feature ledger'. Done rows stay forever for later audits.
 
-Totals: done 35, partial 23, missing 9, unverified 59, closed 2  (audited 2026-11-25)
+Totals: done 35, partial 23, missing 9, unverified 67, closed 2  (audited 2026-11-25)
 
 ## A. Devlet-i Aliyye asks (Ottoman 1911+ game) as carried into the Long Century
 
@@ -140,5 +140,13 @@ Totals: done 35, partial 23, missing 9, unverified 59, closed 2  (audited 2026-1
 | B90 | Review the competitive analysis document (three hypothetical rival strategies, incumbents, tooling, pricing, revenue scenarios) against the project's current state and trajectory, and recommend improvements (owner's words: 'Analyze this document, analyze our long century project's current situation and future trajectory and give your recommendations for improving project based on this research'). Issue #552, ticket #553 | unverified | from from owner, Claude chat, 2026-12-04; review merged (PR #554); decisions R1-R11 still open with owner |  |
 | B99 | Detailed plan after research on UI, UX, map, menus, icons, other graphics and frontend parts of the genre, to be assigned to Sonnet and implemented with Haiku and Sonnet agents (owner's words, Claude chat, 4 Dec 2026). | unverified | from owner, Claude chat, 2026-12-04; docs/FRONTEND_PLAN.md |  |
 | B100 | Approve the frontend plan to be executed through agents; not satisfied with the map work being done by Codex (owner's words, Claude chat, 4 Dec 2026). | unverified | from owner, Claude chat, 2026-12-04; docs/FRONTEND_PLAN.md |  |
+| B101 | Empire 1836 plan harvest: province-ID map, free GIS pipeline, world-market fallback, production methods, JSON trigger rules, border replay, DOM binder; Blitz mode deferred (owner, 4 Dec 2026) | unverified | from owner, Claude chat, 2026-12-04, #551 |  |
+| B102 | Merge the useful shared agent rules into CLAUDE.md and AGENTS.md, add GEMINI.md; keep the current claims system, not folder ownership (owner, 4 Dec 2026) | unverified | from owner, Claude chat, 2026-12-04, #627 |  |
+| B103 | Gemini automatic review of every pull request, free tier, pinned and owner-safe (owner, 4 Dec 2026) | unverified | from owner, Claude chat, 2026-12-04, #627 |  |
+| B104 | Claude owns every map and look ticket and writes full briefs so the owner can assign Claude Sonnet and Haiku agents (supersedes 29 Nov: Claude takes no build tickets in M1) | unverified | from owner, Claude chat, 2026-12-04, #643 |  |
+| B105 | Redesign the Figma map frame as a real atlas (relief, coasts, rivers, cities, tabletop armies) before other look work | unverified | from owner, Claude chat, 2026-12-04, #643 |  |
+| B106 | Until Friday 11 Dec 2026: at least 7 of every 10 merged changes must be visible on the phone | unverified | from owner, Claude chat, 2026-12-04, #643 |  |
+| B107 | Armies drawn as 45-degree tabletop pieces instead of shield seals; fleets keep hull seals | unverified | from owner, Claude chat, 2026-12-04, #642 |  |
+| B108 | Map option B: flat antique atlas zoomed out, map leans back up to about 30 degrees when zoomed in; labels, pieces and buildings upright; Options switch; auto-off below 30 fps; buildings as small Blender models | unverified | from owner, Claude chat, 2026-12-04, #647 |  |
 | B95 | Clean up and start Codex assignments; do the map tickets first; start and complete #144, #114, #561, #568, #571, #572 now (owner's words, issues #575, #580, #582, 4 Dec 2026). | unverified | from owner, GitHub issues #575 #580 #582; Codex asked to take the six tickets; #144 and #114 have PRs #583 and #581; covered by B94 |  |
 | B96 | Start all remaining Wave 1 tasks through agents, keep tokens efficient, report when Wave 1 is complete, find fixes if trouble (owner's words, issue #518, 1 Dec 2026). | unverified | from owner, issue #518; held behind the presentation reset (B94) until the owner signs off on the A56; Wave 1 leftovers stay on the board |  |
