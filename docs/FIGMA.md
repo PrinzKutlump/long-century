@@ -55,3 +55,18 @@ Owner: "game is map first" and the look must be Victorian. New page "Screens v2"
 - **Type (all OFL):** Old Standard TT (headings and numerals), Libre Caslon Text (body), Cinzel (small-caps labels and buttons). Replaces EB Garamond and the missing IM Fell.
 - **Frames:** V1 Map HUD, V2 Province sheet, V3 Nation sheet, V4 Diplomacy sheet (915x412).
 - **Still to do:** Economy, Military and Research as sheets; 640x360 compact versions; update the Design System page components to the new style. Small caps labels are 11 to 13 px (engraved capitals); everything else keeps the 14 px minimum.
+
+## Design philosophy (owner, 4 Dec 2026, ledger B97)
+
+Owner: the v2 design is a good start; the design should give the most information without clutter and without confusing the player.
+
+Rules for every screen:
+1. **Three layers.** Always visible: at most 5 top-bar gauges and one ranked alert. One tap: a sheet with at most 6 rows. Two taps: details (a row with a chevron).
+2. **Every number carries a verdict:** a trend arrow plus colour, never colour alone (done on the top bar: Treasury and Prestige up, Army flat, Order down).
+3. **One alert at a time**, most serious first, with a "+N" count. A modal appears only when the player must decide something (an event).
+4. **Map lenses instead of more panels:** Realm, Trade, War, Order show different facts on the same map.
+5. **Facts at the point of attention:** tap a province and a small tooltip gives name, owner, people and income trend before any sheet opens.
+6. **One primary action per sheet.** War and other irreversible actions look different (crimson) and ask to confirm.
+7. **Explain why.** Every warning gives its reasons in plain words (war warning meter, NB2 #570).
+8. **Ornament only on frames.** Decoration never sits between the player and a number.
+9. **Tests:** a new player finds treasury, a threat and a province's owner in five seconds; any action takes at most two taps.

@@ -845,6 +845,12 @@
    "ask": "Review the competitive analysis document (three hypothetical rival strategies, incumbents, tooling, pricing, revenue scenarios) against the project's current state and trajectory, and recommend improvements (owner's words: 'Analyze this document, analyze our long century project's current situation and future trajectory and give your recommendations for improving project based on this research'). Issue #552, ticket #553",
    "status": "unverified",
    "note": "from from owner, Claude chat, 2026-12-04"
+  },
+  {
+   "id": "B97",
+   "ask": "Design philosophy: the UI should give maximum information without clutter or confusing the player; v2 map-first Victorian design approved as a start (owner's words, Claude chat, 4 Dec 2026).",
+   "status": "unverified",
+   "note": "from owner, Claude chat, 2026-12-04; docs/FIGMA.md"
   }
  ]
 }
