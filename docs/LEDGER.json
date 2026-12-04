@@ -839,6 +839,12 @@
    "ask": "Owner approved all decisions D1-D7 of the direction review (4 Dec 2026): presentation reset first (map, units, screens); Figma for every screen; Blender for units, ships, buildings, terrain via night job; nation AI (AI1-AI6) now; agents start from GitHub; auto-merge for green hash-neutral PRs; process freeze until A56 sign-off. Owner's words: 'Yes to all'.",
    "status": "unverified",
    "note": "from owner, Claude chat, 2026-12-04; direction review PR #557"
+  },
+  {
+   "id": "B90",
+   "ask": "Review the competitive analysis document (three hypothetical rival strategies, incumbents, tooling, pricing, revenue scenarios) against the project's current state and trajectory, and recommend improvements (owner's words: 'Analyze this document, analyze our long century project's current situation and future trajectory and give your recommendations for improving project based on this research'). Issue #552, ticket #553",
+   "status": "unverified",
+   "note": "from from owner, Claude chat, 2026-12-04"
   }
  ]
 }
