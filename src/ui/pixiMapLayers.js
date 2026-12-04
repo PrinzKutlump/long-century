@@ -358,3 +358,28 @@ export function drawCanvas2DFallback(canvasEl, runtime, sc, animPhase) {
   ctx.restore();
   return hitMarkers;
 }
+
+// Trace only edges shared by provinces with different owners. Coastlines
+// and same-owner borders retain the regular province stroke.
+export function drawCountryBorders(graphics, provinces, ringsFor, ownerOf, color) {
+  const edges = new Map();
+  for (const province of provinces) {
+    const owner = ownerOf(province.id);
+    if (!owner) continue;
+    for (const ring of ringsFor(province)) {
+      for (let i = 0; i < ring.length; i++) {
+        const a = ring[i], b = ring[(i + 1) % ring.length];
+        const start = a.join(","), end = b.join(",");
+        if (start === end) continue;
+        const key = start < end ? start + "|" + end : end + "|" + start;
+        const previous = edges.get(key);
+        if (previous === undefined) edges.set(key, owner);
+        else if (previous && previous !== owner) {
+          graphics.moveTo(a[0], a[1]).lineTo(b[0], b[1]);
+          edges.set(key, null);
+        }
+      }
+    }
+  }
+  graphics.stroke({ width: 1.25, color, alpha: 0.78 });
+}
