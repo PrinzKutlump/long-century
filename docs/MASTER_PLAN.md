@@ -74,6 +74,19 @@ The work is re-sequenced into four waves with checkpoints; **no ticket is cut**.
 | S7 | Wave 3 batches (MP11–MP13), Wave 4 (art, scenarios) |
 | S8 | Wave 4 release |
 
+### 3.0 Presentation reset (owner approved 4 Dec 2026, ledger B94; runs before and beside Wave 1 leftovers)
+
+Goal: the game looks and feels like a modern grand strategy game on the Galaxy A56 before anything else grows. Detail: `docs/retro/DIRECTION_2026-12-04.md`.
+
+1. **Map first:** MAPDATA1 #144, MAP1 #114, MAPLOOK1 #374, MAPFEEL1 #373, MAPPERF2 #350, then MAP2 #115 and MAP3 #116 with real unit and building art.
+2. **Figma first for screens:** FIG1 (tokens and frame set), FIG2, FIG3. The owner approves a screen in Figma before Codex builds it.
+3. **Blender night job:** BLN1 scaffold, BLN2 terrain relief, BLN3 land units, BLN4 ships, BLN5 buildings; era looks 1836, 1870, 1914; nation colour masks.
+4. **Nation brain in parallel (rule 1: same rules for every nation):** AI1 evaluator, NB1 goals and character data, AI2, NB2 war warning meter.
+5. **Less owner work:** AUTO1 auto-merge for green hash-neutral PRs the owner approved, AUTO2 start agents from GitHub, AUTO3 daily digest.
+Ticket numbers: FIG1 #558, FIG2 #559, FIG3 #560, BLN1 #561 to BLN5 #565, UNIT1 #566, NB1 #567, AI1 #568, AI2 #569, NB2 #570, AUTO1 #571, AUTO2 #572, AUTO3 #573.
+6. **Process freeze:** until the owner signs off the presentation on the A56 (30-minute session), no new CI, process or documentation tickets are opened, except for fixes to what exists. Engine feature tickets wait unless they are in items 1 to 5.
+7. **Gate P:** map at 915x412 shows relief, borders, units and buildings; pan and zoom feel smooth on the A56; three screens built from approved Figma frames; owner says yes.
+
 ### 3.1 Wave 0: unblock (days)
 Merge or close every open PR with green CI (first #471, the `ext` scaffold). Owner settings: PB2 branch protection, Pages on.
 

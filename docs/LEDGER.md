@@ -3,7 +3,7 @@
 Generated from docs/LEDGER.json by tools/ledger.py. Do not edit by hand.
 Rules: docs/DEV_WORKFLOW.md section 'Feature ledger'. Done rows stay forever for later audits.
 
-Totals: done 35, partial 23, missing 9, unverified 53, closed 2  (audited 2026-11-25)
+Totals: done 35, partial 23, missing 9, unverified 54, closed 2  (audited 2026-11-25)
 
 ## A. Devlet-i Aliyye asks (Ottoman 1911+ game) as carried into the Long Century
 
@@ -136,3 +136,4 @@ Totals: done 35, partial 23, missing 9, unverified 53, closed 2  (audited 2026-1
 | B91 | Is the game worth continuing; serious issues with graphics, map, units, UI/UX and frontend; non-player nations should have their own AI; use free tools, Figma and Blender; automate tasks and tickets to remove load on the developer; stop forgetting earlier decisions (owner's words: 'Is current state of game worth it to work on it further. I have serious issues with current graphics, map , units, and other UI UX and frontend of game. Non player nations should have their own ai. Using free tools to enhance project. Figma and blender use. Automation of task and tickets to remove unnecessary load on developer. And other things that we already discussed in project but you keep forgetting'). Issue #555, ticket #556 | unverified | from from owner, Claude chat, 2026-12-04 |  |
 | B92 | Assess Blender Agent Skills (EL4CTEO/blender-skills) for the project (owner's words: 'How can this help my project'). Issue #549; answered in docs/retro/DIRECTION_2026-12-04.md section 5, ticket #556 | unverified | from from owner, 2026-12-03, issue #549 |  |
 | B93 | Detailed plan to use Blender in Wave 2 to rework the map and the user interface and experience (owner's words: 'Make a detailed plan to use blender in wave 2 to rework map and user interface/experiance.'). Issue #550; first answer in docs/retro/DIRECTION_2026-12-04.md sections 4 and 5, ticket #556; detailed plan follows the owner's decisions D1-D3 | unverified | from from owner, 2026-12-03, issue #550 |  |
+| B94 | Owner approved all decisions D1-D7 of the direction review (4 Dec 2026): presentation reset first (map, units, screens); Figma for every screen; Blender for units, ships, buildings, terrain via night job; nation AI (AI1-AI6) now; agents start from GitHub; auto-merge for green hash-neutral PRs; process freeze until A56 sign-off. Owner's words: 'Yes to all'. | unverified | from owner, Claude chat, 2026-12-04; direction review PR #557 |  |
