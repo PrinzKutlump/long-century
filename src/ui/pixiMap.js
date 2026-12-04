@@ -43,6 +43,7 @@ export function createPixiMapController() {
   let provGfx = null;
   let overlayGfx = null;
   let railGfx = null;
+  let buildingGfx = null;
   let moveGfx = null;
   let unitLayer = null;
   let labelLayer = null;
@@ -102,12 +103,13 @@ export function createPixiMapController() {
         provGfx = new Graphics();
         overlayGfx = new Graphics();
         railGfx = new Graphics();
+        buildingGfx = new Graphics();
         moveGfx = new Graphics();
         unitLayer = new Container();
         labelLayer = new Container();
         badges = createUnitBadges(unitLayer);
 
-        worldRoot.addChild(oceanGfx, provGfx, overlayGfx, railGfx, moveGfx, unitLayer, labelLayer);
+        worldRoot.addChild(oceanGfx, provGfx, overlayGfx, railGfx, buildingGfx, moveGfx, unitLayer, labelLayer);
         app.stage.addChild(worldRoot);
         usePixi = true;
         return true;
@@ -184,6 +186,7 @@ export function createPixiMapController() {
     provGfx.clear();
     overlayGfx.clear();
     railGfx.clear();
+    buildingGfx.clear();
 
     // Ocean cartographic graticule
     oceanGfx.clear();
@@ -270,10 +273,10 @@ export function createPixiMapController() {
       if (!p.o || p.waste) continue;
       const facLv = (p.factories || []).reduce((s, f) => s + (f.lv || 0), 0);
       if (facLv > 0) {
-        railGfx.rect(p.x - 3.5, p.y + 4, 7, 4.5).fill({ color: 0x5a3d1e, alpha: 0.78 });
+        buildingGfx.rect(p.x - 3.5, p.y + 4, 7, 4.5).fill({ color: 0x5a3d1e, alpha: 0.78 });
       }
       if ((p.fort || 0) > 0) {
-        railGfx.poly([p.x + 5, p.y + 5, p.x + 8, p.y + 2, p.x + 11, p.y + 5, p.x + 11, p.y + 9, p.x + 5, p.y + 9], true)
+        buildingGfx.poly([p.x + 5, p.y + 5, p.x + 8, p.y + 2, p.x + 11, p.y + 5, p.x + 11, p.y + 9, p.x + 5, p.y + 9], true)
           .fill({ color: 0x6a5535, alpha: 0.78 });
       }
     }
@@ -294,6 +297,9 @@ export function createPixiMapController() {
     if (usePixi && app && worldRoot) {
       worldRoot.position.set(-v.x * sc, -v.y * sc);
       worldRoot.scale.set(sc, sc);
+      // Keep local infrastructure out of the strategic overview.
+      railGfx.visible = v.w < 580;
+      buildingGfx.visible = v.w < 360;
       drawDynamicMovesAndUnits(sc);
       updatePixiLabels(sc);
       app.render();
