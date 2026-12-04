@@ -1,6 +1,7 @@
 # Frontend plan: map, menus, icons, graphics (UIPLAN1, ledger B99)
 
-Status: plan, 4 Dec 2026 (Claude Opus, for the owner). To be carried out by a **Sonnet lead** that hands work packages to **Haiku and Sonnet agents**. Read with `docs/FIGMA.md` (design rules and v3 look), `docs/MAP_STANDARD.md` (16 map checks), `docs/LANDSCAPE.md` (layout budgets) and `CLAUDE.md` (coding rules).
+Status: plan, 4 Dec 2026 (Claude Opus, for the owner). To be carried out by a **Sonnet lead** that hands work packages to **Haiku and Sonnet agents**.
+Read with `docs/FIGMA.md` (design rules and v3 look), `docs/MAP_STANDARD.md` (16 map checks), `docs/LANDSCAPE.md` (layout budgets) and `CLAUDE.md` (coding rules).
 
 Goal: the player opens the game on the Galaxy A56 and sees a living Victorian atlas with a calm, beautiful, readable interface that gives the most information without clutter (owner, B97, B98).
 
@@ -10,14 +11,14 @@ Goal: the player opens the game on the Galaxy A56 and sees a living Victorian at
 
 | Source | Finding | What we take |
 |---|---|---|
-| Victoria 3 UX dev diary 29 | Three UX pillars: right information at the right time; clear cause and effect; actions kept apart from information. Nested tooltips. Every map action is reachable from five lenses, each with its own map mode. | Rail buttons are lenses; nested breakdowns; navigation and action look different. |
+| Victoria 3 UX dev diary 29 | Three pillars: right information at the right time; clear cause and effect; actions apart from information. Nested tooltips. Five lenses, each with a map mode. | Rail buttons are lenses; nested breakdowns. |
 | Victoria 3 UI dev diary 30 | Art Nouveau ornament on panels and buttons, used with care so it never hides the information. Navigation buttons and action buttons are styled differently. | Ornament only on frames and corners (the "ornament budget"). |
-| Victoria 3 graphics dev diaries 49, 50, 85 | Zoomed out, the map becomes a paper map with drawn mountains, forests and rivers, set on a table; zoomed in it is a living terrain map with trains and cities. | Far zoom: paper atlas with drawn symbols. Near zoom: relief and living details. Fade between them. |
+| Victoria 3 graphics dev diaries 49, 50, 85 | Far zoom is a paper map with drawn mountains, forests, rivers; near zoom is living terrain with trains and cities. | Paper atlas far, relief near, fade between. |
 | Victoria 3 dev diary 74 | Map mode transitions fade; colour-blind modes; more information exposed in lists. | 200 ms fade between lenses; three colour-blind palettes. |
 | Civilization VI interviews (Firaxis) | Keep the game on the map; pull gameplay out of panels into the map; distinct silhouettes keep units readable. | Units as shaped seals; map-first sheets. |
-| Imperator: Rome border work (Intel paper) and hobby renderers | Paradox-style smooth borders come from distance fields; they need very large textures and can stutter when a province changes owner. | We already have vector shapes, so we draw borders as precomputed polylines, not distance fields. No 8k textures on the A56. |
+| Imperator: Rome border work (Intel paper) and hobby renderers | Smooth borders from distance fields need very large textures and can stutter when a province changes owner. | We have vector shapes: precomputed polylines, no 8k textures. |
 | PixiJS v8 docs | Culling is built in but off by default; BitmapText for text that changes often; spritesheets cut texture swaps; filters are expensive. | Cull map layers; BitmapText for numbers on the map; one atlas per layer; no runtime filters on the map. |
-| Mobile HUD guidance (Epic, thumb-zone research) | Show only what matters now, about 5 to 6 active controls; primary actions where thumbs reach. In landscape the comfortable zone is near the left and right edges and the bottom. | Rail on the left edge, speed and dispatch at the bottom, sheet actions at the bottom of the sheet; at most 6 controls visible on the map. |
+| Mobile HUD guidance (Epic, thumb-zone research) | About 5 to 6 active controls; primary actions where thumbs reach; in landscape that is the side edges and the bottom. | Rail left, speed and dispatch bottom, sheet actions at the sheet bottom; at most 6 map controls. |
 
 Sources: see section 9.
 
@@ -41,7 +42,8 @@ Sources: see section 9.
 ## 3. Target architecture (what the code will look like)
 
 - **Tokens:** `src/styles/tokens.css` holds every colour, gradient, radius, spacing and font as CSS custom properties, Day and Night sets, generated from the Figma variables. No hex colour in any other CSS file after FE1.
-- **UI kit:** `src/ui_kit.js` and `src/ui_kit.css` build the Figma v3 components as small functions returning DOM nodes: `plate()`, `medallion()`, `indexTabs()`, `gauge()`, `ribbon()`, `sheet()`, `row()`, `chevronSeal()`, `dial()`, `tooltip()`, `dispatch()`, `legend()`. Screens are composed only from these.
+- **UI kit:** `src/ui_kit.js` and `src/ui_kit.css` build the Figma v3 components as small functions returning DOM nodes: `plate()`, `medallion()`, `indexTabs()`, `gauge()`, `ribbon()`, `sheet()`, `row()`, `chevronSeal()`, `dial()`, `tooltip()`, `dispatch()`, `legend()`.
+Screens are composed only from these.
 - **Shell:** one layout module (rail, top bar, map viewport, sheet host, dispatch line, speed) replaces the old jump bar and page system.
 - **Map:** PixiJS layers in a fixed order: sea, land fill (province palette), relief (near), paper symbols (far), borders, rail and roads, labels, buildings, units, selection, paths. Each layer states which zoom levels draw it. Map modes change only the province palette and legend.
 - **Icons:** original SVGs drawn in Figma, stored in `assets/icons/*.svg`, built into one sprite (DOM) and one texture atlas (PixiJS) by `tools/icons_build.mjs`.
@@ -52,7 +54,8 @@ Sources: see section 9.
 
 ## 4. Agents and how work is split
 
-**Sonnet lead (one session):** owns this plan, claims tickets, writes each brief (about 300 words, pointing at the ticket), starts agents, reviews every PR against the acceptance checks, runs the touched tests and `tools/layout_check.py`, takes at most one screenshot per review, merges nothing (the owner merges).
+**Sonnet lead (one session):** owns this plan, claims tickets, writes each brief (about 300 words, pointing at the ticket),
+starts agents, reviews every PR against the acceptance checks, runs the touched tests and `tools/layout_check.py`, takes at most one screenshot per review, merges nothing (the owner merges).
 
 **Haiku agents (H):** mechanical, fully specified work: token conversion, file moves, wiring rows to existing components, probes and tests from a spec, build scripts, docs. Rule for Haiku: never invent a design or a value; if the spec does not say, stop and report.
 
@@ -64,7 +67,8 @@ Sources: see section 9.
 
 **Escalate to the owner** (plain words, options with pros and cons): any change to how the game plays, any new screen not in Figma, any licence question, any budget miss on the A56.
 
-**Coordination with Codex:** MAPDATA1 #144, MAP1 #114, MAPLOOK1 #374, MAPFEEL1 #373 and UNIT1 #566 already exist. The FE map packages below are the visual specification for those tickets. Before starting one, the lead reads the ticket's claim: if Codex holds it, the lead posts the FE spec as a comment and reviews Codex's PR against it instead of building in parallel.
+**Coordination with Codex:** MAPDATA1 #144, MAP1 #114, MAPLOOK1 #374, MAPFEEL1 #373 and UNIT1 #566 already exist. The FE map packages below are the visual specification for those tickets.
+Before starting one, the lead reads the ticket's claim: if Codex holds it, the lead posts the FE spec as a comment and reviews Codex's PR against it instead of building in parallel.
 
 **Brief template (lead to agent):**
 ```
@@ -142,7 +146,9 @@ Size: S (under a day of agent work), M (one to two days), L (split before starti
 4. **Phase D** in the order 17, 18, 19, then 20 to 24 as frames are approved.
 5. **Phase E.**
 
-**Gate P (presentation sign-off, MASTER_PLAN 3.0):** after FE16 and FE19: an APK on the A56; the owner plays 30 minutes and answers yes or no to: map looks like a Victorian atlas; pan and zoom feel smooth; a new player finds treasury, a threat and a province owner in five seconds; any action within two taps. No Phase E work before the yes.
+**Gate P (presentation sign-off, MASTER_PLAN 3.0):** after FE16 and FE19: an APK on the A56;
+ the owner plays 30 minutes and answers yes or no to: map looks like a Victorian atlas; pan and zoom feel smooth; a new player finds treasury, a threat and a province owner in five seconds; any action within two taps.
+No Phase E work before the yes.
 
 ---
 
