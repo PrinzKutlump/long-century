@@ -93,3 +93,9 @@ Owner: buttons and menus were "boxy and without soul"; recheck the Figma work ag
 ## Cleanup (owner, 4 Dec 2026)
 
 Deleted to free Figma page slots: the first "Screens" page (v1 frames and the 640x360 compact tests) and the superseded v2 row. The page "Screens v2" is renamed "Screens" and holds only V3-1 to V3-4 (https://www.figma.com/design/tLo35jE5dCcfGmdLxDPT5A?node-id=14-46). The rules learned from v1 (14 px text, 44 px taps, compact-frame rules) stay in this document. Figma version history can restore anything deleted. The file now uses 2 of 3 pages.
+
+## Design System page rebuilt in v3 (owner: "remove boxy", 4 Dec 2026)
+
+The v1 components (Button, RailTab, StatChip, Panel) and the two v1 layout frames are deleted. New components: **Plate** (Primary, Secondary, Danger; Label text property), **Medallion** (Default, Active), **Index tab** (Default, Active), **Gauge** (label, value, trend), **Ribbon**, **Unit seal** (Army or Fleet, Own or Other), **Sheet** (ribbon title, leader row, plate). The colour and layout variables are kept.
+
+Also deleted by mistake in the same step: the older frame "Budget sheet UIR2 (915x412)" from an earlier session. It can be restored from Figma version history (File, Show version history, pick a version from 4 Dec before the cleanup). The v3 Nation sheet (Budget tab) covers the same content.
