@@ -72,3 +72,9 @@ Release a claim you cannot finish: `/release <what is done, what is left>`. A ti
 - `tools/coord.py audit`: ledger rows without a ticket, tickets without a ledger row, inbox files, stale claims. Exit code 1 if any gap.
 - `tools/coord.py pr-check`: the PR rules in §3 step 6 (used by CI).
 - `.github/workflows/coord.yml`: runs the claim commands, refreshes the board on every issue, comment and PR event and nightly, and runs `pr-check` on pull requests.
+
+## Owner-approved automatic merges
+
+The Owner-approved merge workflow evaluates same-repository `t/` PRs into `main` after CI, on a periodic check, or by manual dispatch. The repository owner must approve the current head commit, and its quick, full and coord pull-request workflows must pass. Both state-hash pin files must match the base. Drafts, UI and balance PRs, and changes under `.github/` stay in manual review. The workflow uses the regular merge endpoint with the verified head SHA, so GitHub still enforces branch protection. The latest owner decision and base and head revisions are checked again before the merge request.
+
+Set the repository variable `AUTO_MERGE_APP_CLIENT_ID` and the Actions secret `AUTO_MERGE_APP_PRIVATE_KEY` for a GitHub App installed only on this repo. Grant Contents write and Pull requests read. The workflow stays disabled without the client ID. An installation token preserves the usual push-triggered release workflows. Keep the app outside branch-protection bypass lists.
