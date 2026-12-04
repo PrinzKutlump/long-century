@@ -32,3 +32,14 @@ Page "Screens" in the same file: https://www.figma.com/design/tLo35jE5dCcfGmdLxD
 | FIG3-4 Research | #560 | Current research with progress, two tech lists |
 
 Map shapes are placeholders; the real map look comes from MAPLOOK1 #374 and the Blender art (BLN2). Not approved yet: the owner approves each frame in Figma before Codex builds it. The tickets stay open until then.
+
+## Mobile refinement (4 Dec 2026, after owner request)
+
+Audit of the seven 915x412 screens found 91 texts under 14 px and list rows only 18 px high. Fixed in Figma:
+
+- **Text:** body and labels at least 14 px (rail tab labels stay at 12 px because the rail is 56 px wide).
+- **Touch:** buttons at least 44 px; tappable list rows 44 px high with a chevron; read-only rows 32 px.
+- **Fit:** every panel checked so its content fits the 360 px content height (province panel trimmed to 5 rows).
+- **Compact 640x360 frames:** FIG-M1 Map HUD, FIG-M2 Province panel, FIG-M3 Nation. Rules they follow: show only 3 top-strip chips; war alert is one line plus a tap; a panel shows summary rows and a "(3) ›" row for drill-down; at most 4 rows per panel in a 3-column layout; map shapes scale with the frame.
+- **Not yet done:** compact versions of Economy, Military, Diplomacy and Research. They follow the same rules; build them after the owner approves the 915x412 versions.
+- **Assumption:** Capacitor reports the usable width, so the camera cutout is already excluded from the 915 px. To be confirmed on the A56.
