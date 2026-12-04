@@ -1,4 +1,5 @@
 import { Application, Container, Graphics, Text } from "pixi.js";
+import { loadAtlasGeometry } from "./atlasGeometry.js";
 import { createUnitBadges, drawCanvas2DFallback, parseColorCss } from "./pixiMapLayers.js";
 
 function hexToInt(hex) {
@@ -85,13 +86,7 @@ export function createPixiMapController() {
       const w = Math.max(320, Math.round(rect.width || 800));
       const h = Math.max(240, Math.round(rect.height || 600));
       try {
-        geometry ??= await import("./mapGeometry.json").then(({ default: paths }) => new Map(
-          Object.entries(paths).map(([id, rings]) => [id, rings.map((ring) => {
-            const points = [];
-            for (let i = 0; i < ring.length; i += 2) points.push([ring[i], ring[i + 1]]);
-            return points;
-          })])
-        )).catch(() => null);
+        geometry ??= await loadAtlasGeometry().catch(() => null);
         const instance = new Application();
         await instance.init({
           canvas: canvasEl,
