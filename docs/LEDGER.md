@@ -3,7 +3,7 @@
 Generated from docs/LEDGER.json by tools/ledger.py. Do not edit by hand.
 Rules: docs/DEV_WORKFLOW.md section 'Feature ledger'. Done rows stay forever for later audits.
 
-Totals: done 35, partial 23, missing 9, unverified 50, closed 2  (audited 2026-11-25)
+Totals: done 35, partial 23, missing 9, unverified 51, closed 2  (audited 2026-11-25)
 
 ## A. Devlet-i Aliyye asks (Ottoman 1911+ game) as carried into the Long Century
 
@@ -133,3 +133,4 @@ Totals: done 35, partial 23, missing 9, unverified 50, closed 2  (audited 2026-1
 | B86 | Phase 3 technology, trade and diplomacy: innovation spread, tech modifiers, bilateral trade routes with tariffs and convoys, diplomatic actions and infamy. Issue #462 | unverified | from owner, Claude chat, 2026-12-01; follow-up #497 |  |
 | B87 | Phase 4 frontline warfare and mobilization (title cut off in the ask; assumed). Issue #462 | unverified | from owner, Claude chat, 2026-12-01; follow-up #493 |  |
 | B88 | Adopt master plan v3.1: four waves with checkpoints, no scope cut; daily clock speed test with fallback; calibration time limits; owner play session at every gate; releases in steps; simulation in a worker with a fixed map summary and a map engine trial; deep simulation, few levers (budget sheet and top bar); cheat stays test-build only; DeepSeek not adopted. Issue #472 | unverified | from owner, Claude chat, 2026-12-01; follow-up #480 |  |
+| B90 | Review the competitive analysis document (three hypothetical rival strategies, incumbents, tooling, pricing, revenue scenarios) against the project's current state and trajectory, and recommend improvements (owner's words: 'Analyze this document, analyze our long century project's current situation and future trajectory and give your recommendations for improving project based on this research'). Issue #552, ticket #553 | unverified | from from owner, Claude chat, 2026-12-04 |  |
