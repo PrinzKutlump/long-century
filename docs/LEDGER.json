@@ -845,6 +845,18 @@
    "ask": "Review the competitive analysis document (three hypothetical rival strategies, incumbents, tooling, pricing, revenue scenarios) against the project's current state and trajectory, and recommend improvements (owner's words: 'Analyze this document, analyze our long century project's current situation and future trajectory and give your recommendations for improving project based on this research'). Issue #552, ticket #553",
    "status": "unverified",
    "note": "from from owner, Claude chat, 2026-12-04"
+  },
+  {
+   "id": "B99",
+   "ask": "Detailed plan after research on UI, UX, map, menus, icons, other graphics and frontend parts of the genre, to be assigned to Sonnet and implemented with Haiku and Sonnet agents (owner's words, Claude chat, 4 Dec 2026).",
+   "status": "unverified",
+   "note": "from owner, Claude chat, 2026-12-04; docs/FRONTEND_PLAN.md"
+  },
+  {
+   "id": "B100",
+   "ask": "Approve the frontend plan to be executed through agents; not satisfied with the map work being done by Codex (owner's words, Claude chat, 4 Dec 2026).",
+   "status": "unverified",
+   "note": "from owner, Claude chat, 2026-12-04; docs/FRONTEND_PLAN.md"
   }
  ]
 }
