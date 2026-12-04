@@ -1,5 +1,5 @@
 import { Application, Container, Graphics, Text } from "pixi.js";
-import { createUnitBadges, drawCanvas2DFallback, parseColorCss } from "./pixiMapLayers.js";
+import { createUnitBadges, drawCanvas2DFallback, drawCountryBorders, parseColorCss } from "./pixiMapLayers.js";
 
 function hexToInt(hex) {
   if (!hex || typeof hex !== "string") return 0xcccccc;
@@ -43,10 +43,10 @@ export function createPixiMapController() {
   let provGfx = null;
   let overlayGfx = null;
   let railGfx = null;
+  let buildingGfx = null, countryGfx = null;
   let moveGfx = null;
   let unitLayer = null;
   let labelLayer = null;
-
   let hitMarkers = []; // screen-space marker hitboxes { x, y, r, kind, id, label }
   let animPhase = 0;
   let animFrame = null;
@@ -102,12 +102,14 @@ export function createPixiMapController() {
         provGfx = new Graphics();
         overlayGfx = new Graphics();
         railGfx = new Graphics();
+        buildingGfx = new Graphics();
+        countryGfx = new Graphics();
         moveGfx = new Graphics();
         unitLayer = new Container();
         labelLayer = new Container();
         badges = createUnitBadges(unitLayer);
 
-        worldRoot.addChild(oceanGfx, provGfx, overlayGfx, railGfx, moveGfx, unitLayer, labelLayer);
+        worldRoot.addChild(oceanGfx, provGfx, countryGfx, overlayGfx, railGfx, buildingGfx, moveGfx, unitLayer, labelLayer);
         app.stage.addChild(worldRoot);
         usePixi = true;
         return true;
@@ -184,7 +186,8 @@ export function createPixiMapController() {
     provGfx.clear();
     overlayGfx.clear();
     railGfx.clear();
-
+    buildingGfx.clear();
+    countryGfx.clear();
     // Ocean cartographic graticule
     oceanGfx.clear();
     const dark = document.documentElement.dataset.theme === "dark" ||
@@ -250,7 +253,7 @@ export function createPixiMapController() {
       }
     }
 
-    // Railway lines & industrial markers
+    drawCountryBorders(countryGfx, WORLD.provs, w => runtime.provPts?.(w) ?? [], id => runtime.P(id)?.o, borderCol);
     const drawnPairs = new Set();
     for (const p of G.plist) {
       if (!p.rail || p.rail <= 0) continue;
@@ -270,10 +273,10 @@ export function createPixiMapController() {
       if (!p.o || p.waste) continue;
       const facLv = (p.factories || []).reduce((s, f) => s + (f.lv || 0), 0);
       if (facLv > 0) {
-        railGfx.rect(p.x - 3.5, p.y + 4, 7, 4.5).fill({ color: 0x5a3d1e, alpha: 0.78 });
+        buildingGfx.rect(p.x - 3.5, p.y + 4, 7, 4.5).fill({ color: 0x5a3d1e, alpha: 0.78 });
       }
       if ((p.fort || 0) > 0) {
-        railGfx.poly([p.x + 5, p.y + 5, p.x + 8, p.y + 2, p.x + 11, p.y + 5, p.x + 11, p.y + 9, p.x + 5, p.y + 9], true)
+        buildingGfx.poly([p.x + 5, p.y + 5, p.x + 8, p.y + 2, p.x + 11, p.y + 5, p.x + 11, p.y + 9, p.x + 5, p.y + 9], true)
           .fill({ color: 0x6a5535, alpha: 0.78 });
       }
     }
@@ -294,6 +297,8 @@ export function createPixiMapController() {
     if (usePixi && app && worldRoot) {
       worldRoot.position.set(-v.x * sc, -v.y * sc);
       worldRoot.scale.set(sc, sc);
+      railGfx.visible = v.w < 580;
+      buildingGfx.visible = v.w < 360;
       drawDynamicMovesAndUnits(sc);
       updatePixiLabels(sc);
       app.render();
