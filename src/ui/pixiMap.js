@@ -1,5 +1,5 @@
 import { Application, Container, Graphics, Text } from "pixi.js";
-import { createUnitBadges, drawCanvas2DFallback, parseColorCss } from "./pixiMapLayers.js";
+import { createUnitBadges, drawCanvas2DFallback, drawCountryBorders, parseColorCss } from "./pixiMapLayers.js";
 
 function hexToInt(hex) {
   if (!hex || typeof hex !== "string") return 0xcccccc;
@@ -43,7 +43,7 @@ export function createPixiMapController() {
   let provGfx = null;
   let overlayGfx = null;
   let railGfx = null;
-  let buildingGfx = null;
+  let buildingGfx = null, countryGfx = null;
   let moveGfx = null;
   let unitLayer = null;
   let labelLayer = null;
@@ -104,12 +104,13 @@ export function createPixiMapController() {
         overlayGfx = new Graphics();
         railGfx = new Graphics();
         buildingGfx = new Graphics();
+        countryGfx = new Graphics();
         moveGfx = new Graphics();
         unitLayer = new Container();
         labelLayer = new Container();
         badges = createUnitBadges(unitLayer);
 
-        worldRoot.addChild(oceanGfx, provGfx, overlayGfx, railGfx, buildingGfx, moveGfx, unitLayer, labelLayer);
+        worldRoot.addChild(oceanGfx, provGfx, countryGfx, overlayGfx, railGfx, buildingGfx, moveGfx, unitLayer, labelLayer);
         app.stage.addChild(worldRoot);
         usePixi = true;
         return true;
@@ -187,6 +188,7 @@ export function createPixiMapController() {
     overlayGfx.clear();
     railGfx.clear();
     buildingGfx.clear();
+    countryGfx.clear();
 
     // Ocean cartographic graticule
     oceanGfx.clear();
@@ -253,7 +255,7 @@ export function createPixiMapController() {
       }
     }
 
-    // Railway lines & industrial markers
+    drawCountryBorders(countryGfx, WORLD.provs, w => runtime.provPts?.(w) ?? [], id => runtime.P(id)?.o, borderCol);
     const drawnPairs = new Set();
     for (const p of G.plist) {
       if (!p.rail || p.rail <= 0) continue;
@@ -297,7 +299,6 @@ export function createPixiMapController() {
     if (usePixi && app && worldRoot) {
       worldRoot.position.set(-v.x * sc, -v.y * sc);
       worldRoot.scale.set(sc, sc);
-      // Keep local infrastructure out of the strategic overview.
       railGfx.visible = v.w < 580;
       buildingGfx.visible = v.w < 360;
       drawDynamicMovesAndUnits(sc);
