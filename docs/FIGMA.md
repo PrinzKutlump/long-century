@@ -89,3 +89,7 @@ Owner: buttons and menus were "boxy and without soul"; recheck the Figma work ag
 4. **Silhouette before colour.** Unit types differ by shape (shield, hull); nations by colour; trends by arrow and colour.
 5. **Ornament budget.** Flourishes only on frames, ribbons and corners; never inside a list or behind a number.
 6. **Colour-blind mode** to be added (relations and trends must stay readable).
+
+## Cleanup (owner, 4 Dec 2026)
+
+Deleted to free Figma page slots: the first "Screens" page (v1 frames and the 640x360 compact tests) and the superseded v2 row. The page "Screens v2" is renamed "Screens" and holds only V3-1 to V3-4 (https://www.figma.com/design/tLo35jE5dCcfGmdLxDPT5A?node-id=14-46). The rules learned from v1 (14 px text, 44 px taps, compact-frame rules) stay in this document. Figma version history can restore anything deleted. The file now uses 2 of 3 pages.
