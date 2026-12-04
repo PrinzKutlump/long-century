@@ -82,7 +82,6 @@ function containWin(A,T,w){const back=(T.gains||[]).filter(x=>G.t-x.t<180&&P(x.i
  for(const x of back){const o=G.c[x.from];if(o&&o.alive&&x.from!==T.tag){transferProv(P(x.id),x.from);n++;}else if(o&&x.from!==T.tag)(dead[x.from]=dead[x.from]||[]).push(x.id);}
  for(const t in dead)if(restoreNation(t,dead[t]))n+=dead[t].length;T.gains=(T.gains||[]).filter(x=>P(x.id).o===T.tag);T.infamy=Math.max(0,T.infamy*.5-5);G.contained=(G.contained||0)+1;
  const txt=T.n+" is forced to give up "+(n?n+" recent conquest"+(n>1?"s":""):"its ambitions")+"; its infamy falls.";msg("diplomacy",txt);G.log.unshift({t:G.t,txt});}
-function inCoal(t,vs){const co=G.coal&&G.coal[vs];return!!co&&co.mem.includes(t);}
 function coalJoin(w,att,def,goal){if(goal.hist)return;const A=G.c[att],cs=G.coal||{};
  if(cs[att])for(const t of cs[att].mem){const m=G.c[t];if(!m||!m.alive||t===def||w.att.includes(t)||w.def.includes(t)||m.war.length>=2||(m.truce[att]||0)>G.t)continue;if(rng()<.8)pullIn(w,t,2);}
  if(goal.k==="contain"&&cs[def])for(const t of cs[def].mem){const m=G.c[t];if(!m||!m.alive||w.att.includes(t)||w.def.includes(t)||m.war.length>=2||(m.truce[def]||0)>G.t)continue;if(rng()<.7)pullIn(w,t,1);}}

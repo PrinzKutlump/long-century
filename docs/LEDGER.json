@@ -934,6 +934,12 @@
    "ask": "Learn from the external senior technical audit (2 Dec 2026): improve the plan and streamline execution. Owner: it is a review to improve strategic view, not a list of orders; no scope cut. Result: Play/Android hardening tickets, save backup ring, repo-weight and CI tidy tickets, and a recorded review.",
    "status": "unverified",
    "note": "from owner, Claude chat 2 Dec 2026"
+  },
+  {
+   "id": "B109",
+   "ask": "Audit the whole repo and clear the dead code and obsolete data; check for old data not needed; strategize the board and plans to streamline the work flow (owner's words, 4 Dec 2026)",
+   "status": "unverified",
+   "note": "from from owner, Claude chat, 2026-12-04, #654; ticket #655 (CLEAN1)"
   }
  ]
 }

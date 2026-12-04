@@ -12,7 +12,6 @@ const MONTHS=["January","February","March","April","May","June","July","August",
 const dateStr=t=>MONTHS[monthOf(t)]+" "+yearOf(t);
 const provsOf=tag=>G.plist.filter(p=>p.o===tag);
 function popOf(tag){let s=0;for(const p of G.plist)if(p.o===tag)s+=p.pop;return s;}
-const isCiv=tag=>!!C(tag).civ;
 /* ---------- world adjacency ---------- */
 let ADJ=null,SEAADJ=null;
 function buildAdj(){ADJ={};SEAADJ={};for(const p of WORLD.provs){ADJ[p.id]=p.adj.slice();SEAADJ[p.id]=[];}for(const[a,b,m]of WORLD.sea){SEAADJ[a].push([b,m]);SEAADJ[b].push([a,m]);}fillLanes();}
