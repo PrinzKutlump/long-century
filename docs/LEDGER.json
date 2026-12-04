@@ -917,6 +917,12 @@
    "ask": "Start all remaining Wave 1 tasks through agents, keep tokens efficient, report when Wave 1 is complete, find fixes if trouble (owner's words, issue #518, 1 Dec 2026).",
    "status": "unverified",
    "note": "from owner, issue #518; held behind the presentation reset (B94) until the owner signs off on the A56; Wave 1 leftovers stay on the board"
+  },
+  {
+   "id": "B89",
+   "ask": "Learn from the external senior technical audit (2 Dec 2026): improve the plan and streamline execution. Owner: it is a review to improve strategic view, not a list of orders; no scope cut. Result: Play/Android hardening tickets, save backup ring, repo-weight and CI tidy tickets, and a recorded review.",
+   "status": "unverified",
+   "note": "from owner, Claude chat 2 Dec 2026"
   }
  ]
 }

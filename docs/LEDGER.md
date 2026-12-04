@@ -3,7 +3,7 @@
 Generated from docs/LEDGER.json by tools/ledger.py. Do not edit by hand.
 Rules: docs/DEV_WORKFLOW.md section 'Feature ledger'. Done rows stay forever for later audits.
 
-Totals: done 35, partial 23, missing 9, unverified 67, closed 2  (audited 2026-11-25)
+Totals: done 35, partial 23, missing 9, unverified 68, closed 2  (audited 2026-11-25)
 
 ## A. Devlet-i Aliyye asks (Ottoman 1911+ game) as carried into the Long Century
 
@@ -150,3 +150,4 @@ Totals: done 35, partial 23, missing 9, unverified 67, closed 2  (audited 2026-1
 | B108 | Map option B: flat antique atlas zoomed out, map leans back up to about 30 degrees when zoomed in; labels, pieces and buildings upright; Options switch; auto-off below 30 fps; buildings as small Blender models | unverified | from owner, Claude chat, 2026-12-04, #647 |  |
 | B95 | Clean up and start Codex assignments; do the map tickets first; start and complete #144, #114, #561, #568, #571, #572 now (owner's words, issues #575, #580, #582, 4 Dec 2026). | unverified | from owner, GitHub issues #575 #580 #582; Codex asked to take the six tickets; #144 and #114 have PRs #583 and #581; covered by B94 |  |
 | B96 | Start all remaining Wave 1 tasks through agents, keep tokens efficient, report when Wave 1 is complete, find fixes if trouble (owner's words, issue #518, 1 Dec 2026). | unverified | from owner, issue #518; held behind the presentation reset (B94) until the owner signs off on the A56; Wave 1 leftovers stay on the board |  |
+| B89 | Learn from the external senior technical audit (2 Dec 2026): improve the plan and streamline execution. Owner: it is a review to improve strategic view, not a list of orders; no scope cut. Result: Play/Android hardening tickets, save backup ring, repo-weight and CI tidy tickets, and a recorded review. | unverified | from owner, Claude chat 2 Dec 2026 |  |
