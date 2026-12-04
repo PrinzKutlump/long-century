@@ -43,3 +43,15 @@ Audit of the seven 915x412 screens found 91 texts under 14 px and list rows only
 - **Compact 640x360 frames:** FIG-M1 Map HUD, FIG-M2 Province panel, FIG-M3 Nation. Rules they follow: show only 3 top-strip chips; war alert is one line plus a tap; a panel shows summary rows and a "(3) ›" row for drill-down; at most 4 rows per panel in a 3-column layout; map shapes scale with the frame.
 - **Not yet done:** compact versions of Economy, Military, Diplomacy and Research. They follow the same rules; build them after the owner approves the 915x412 versions.
 - **Assumption:** Capacitor reports the usable width, so the camera cutout is already excluded from the 915 px. To be confirmed on the A56.
+
+## Direction v2: map first, Victorian (owner feedback, 4 Dec 2026)
+
+Owner: "game is map first" and the look must be Victorian. New page "Screens v2" (https://www.figma.com/design/tLo35jE5dCcfGmdLxDPT5A?node-id=14-46). It replaces the first set as the direction; the first set stays on page "Screens" for the layout rules.
+
+- **Map first:** the map is always visible. Every management view is a right-hand sheet (300 to 330 px) over the map, never a full screen. Map share with a sheet open: 57 to 60%.
+- **Atlas map:** graticule lines, water-lining along coasts, province outlines with an inner engraved line, compass rose, title cartouche, army tokens as brass and crimson seals.
+- **Victorian chrome:** walnut rail with brass ring buttons, dark baize top bar with brass-lettered gauges, "The Times" dispatch line for news and war warnings.
+- **Sheets:** parchment with a double border (brass outside, ink hairline inside), corner ornaments, ruled title, ledger tabs, dotted leader lines between label and value, brass plate buttons (crimson for war).
+- **Type (all OFL):** Old Standard TT (headings and numerals), Libre Caslon Text (body), Cinzel (small-caps labels and buttons). Replaces EB Garamond and the missing IM Fell.
+- **Frames:** V1 Map HUD, V2 Province sheet, V3 Nation sheet, V4 Diplomacy sheet (915x412).
+- **Still to do:** Economy, Military and Research as sheets; 640x360 compact versions; update the Design System page components to the new style. Small caps labels are 11 to 13 px (engraved capitals); everything else keeps the 14 px minimum.
