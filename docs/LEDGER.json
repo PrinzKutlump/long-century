@@ -857,6 +857,24 @@
    "ask": "Approve the frontend plan to be executed through agents; not satisfied with the map work being done by Codex (owner's words, Claude chat, 4 Dec 2026).",
    "status": "unverified",
    "note": "from owner, Claude chat, 2026-12-04; docs/FRONTEND_PLAN.md"
+  },
+  {
+   "id": "B101",
+   "ask": "Empire 1836 plan harvest: province-ID map, free GIS pipeline, world-market fallback, production methods, JSON trigger rules, border replay, DOM binder; Blitz mode deferred (owner, 4 Dec 2026)",
+   "status": "unverified",
+   "note": "from owner, Claude chat, 2026-12-04, #551"
+  },
+  {
+   "id": "B102",
+   "ask": "Merge the useful shared agent rules into CLAUDE.md and AGENTS.md, add GEMINI.md; keep the current claims system, not folder ownership (owner, 4 Dec 2026)",
+   "status": "unverified",
+   "note": "from owner, Claude chat, 2026-12-04, #627"
+  },
+  {
+   "id": "B103",
+   "ask": "Gemini automatic review of every pull request, free tier, pinned and owner-safe (owner, 4 Dec 2026)",
+   "status": "unverified",
+   "note": "from owner, Claude chat, 2026-12-04, #627"
   }
  ]
 }
