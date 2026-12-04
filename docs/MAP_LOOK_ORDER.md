@@ -5,6 +5,7 @@ Owner decisions, 4 Dec 2026 (#643, ledger B104–B107):
 - Claude owns every map and look ticket; each ticket holds a full brief so the owner can start a Claude Sonnet or Haiku agent on it.
 - The Figma map frame is redesigned as a real atlas first.
 - Armies are tabletop pieces (#642).
+- Map option B (#647, B108): flat atlas zoomed out, gentle tilt up close, switch in Options, auto-off below 30 fps.
 - Until Friday 11 Dec 2026 at least 7 of every 10 merged changes must be visible on the phone.
 
 Labels: `model:sonnet`, `model:haiku`, `model:opus` (Claude lead: Figma design and reviews). `ready` means its needs are met.
@@ -43,7 +44,8 @@ Run at most 3 Sonnet and 2 Haiku agents at the same time, and at most 2 open pul
 | 3 | MAP6 #503 | (Memory guard for cheaper phones) | Haiku | #630 |
 | 4 | FE13a #608 | Antique-atlas symbols when zoomed out | Sonnet | #114, atlas frame |
 | 4 | MAP2 #115 | Armies march and fleets sail day by day | Sonnet | #566 |
-| 4 | MAP3 #116 | Railways, cities and buildings appear as built | Sonnet | #114, #599 |
+| 4 | MAP3 #116 | Railways, cities and buildings (small 3D-looking models) appear as built | Sonnet | #114, #599; art BLN5 #565 |
+| 4 | MAPTILT1 #648 | Map leans back up to 30° when zoomed in (option B), pieces upright | Sonnet | #373, #630, #114 |
 | 4 | FE8 #603 | Rail buttons switch map mode with their sheet | Sonnet | #602, #630 |
 | 4 | FE10 #605 | One alert line, most serious first | Sonnet | #602 |
 | 5 | FE13b #644 | Painted relief up close | Sonnet | #608, BLN2 #562 |
