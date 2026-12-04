@@ -70,3 +70,22 @@ Rules for every screen:
 7. **Explain why.** Every warning gives its reasons in plain words (war warning meter, NB2 #570).
 8. **Ornament only on frames.** Decoration never sits between the player and a number.
 9. **Tests:** a new player finds treasury, a threat and a province's owner in five seconds; any action takes at most two taps.
+
+## v3: soul and lessons from the competition (owner, 4 Dec 2026, ledger B98)
+
+Owner: buttons and menus were "boxy and without soul"; recheck the Figma work against strategy-game competition. Frames V3-1 to V3-4 sit in the lower row of page "Screens v2" (the free Figma plan allows only 3 pages); the v2 row above is superseded.
+
+**What changed (soul):** brass medallion rail buttons with drawn icons (globe, crown, scales, crossed sabres, letter, book); pill-shaped brass plates with rivets and bevel; ribbon banners with swallowtail ends for titles and the dispatch line; rounded parchment sheets with curled corner flourishes and a soft shadow; arched index tabs; a brass dial for war risk; armies as shield seals and fleets as hull seals (different silhouettes).
+
+**Lessons taken from the competition:**
+- **Victoria 3 (Paradox UX dev diaries 29, 30, 74):** three pillars: the right information at the right time; clear cause and effect; actions kept apart from information. Nested tooltips explain numbers layer by layer. Each lens has its own map mode, and opening a panel switches the map mode. Ornament is used sparingly so it does not distract from the information. Navigation buttons and action buttons look different. Colour-blind modes.
+- **Civilization VI (Firaxis interviews):** keep the game on the map and pull gameplay out of panels into the map; distinct silhouettes make units readable.
+- **Mobile strategy (EasyTech European War, Call of War, mobile RTS write-ups):** a phone cannot hold a PC interface; fewer, larger controls, and the map stays the main surface.
+
+**Rules added to the design philosophy (B97):**
+1. **Rail buttons are the lenses.** Each one opens its sheet and switches the map mode (V3-3: Envoys shows relations with a legend; V3-4: Nation shows income). No separate lens bar.
+2. **Navigation looks different from action.** Navigation: a row with a brass chevron seal or an underlined line. Action: a pill plate (brass, parchment, or crimson for war).
+3. **Nested breakdowns.** Every number can be tapped for its causes; underlined lines open the next level (V3-4: Upkeep → army, navy, railways).
+4. **Silhouette before colour.** Unit types differ by shape (shield, hull); nations by colour; trends by arrow and colour.
+5. **Ornament budget.** Flourishes only on frames, ribbons and corners; never inside a list or behind a number.
+6. **Colour-blind mode** to be added (relations and trends must stay readable).

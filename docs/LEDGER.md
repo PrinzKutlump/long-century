@@ -3,7 +3,7 @@
 Generated from docs/LEDGER.json by tools/ledger.py. Do not edit by hand.
 Rules: docs/DEV_WORKFLOW.md section 'Feature ledger'. Done rows stay forever for later audits.
 
-Totals: done 35, partial 23, missing 9, unverified 56, closed 2  (audited 2026-11-25)
+Totals: done 35, partial 23, missing 9, unverified 57, closed 2  (audited 2026-11-25)
 
 ## A. Devlet-i Aliyye asks (Ottoman 1911+ game) as carried into the Long Century
 
@@ -139,3 +139,4 @@ Totals: done 35, partial 23, missing 9, unverified 56, closed 2  (audited 2026-1
 | B94 | Owner approved all decisions D1-D7 of the direction review (4 Dec 2026): presentation reset first (map, units, screens); Figma for every screen; Blender for units, ships, buildings, terrain via night job; nation AI (AI1-AI6) now; agents start from GitHub; auto-merge for green hash-neutral PRs; process freeze until A56 sign-off. Owner's words: 'Yes to all'. | unverified | from owner, Claude chat, 2026-12-04; direction review PR #557 |  |
 | B90 | Review the competitive analysis document (three hypothetical rival strategies, incumbents, tooling, pricing, revenue scenarios) against the project's current state and trajectory, and recommend improvements (owner's words: 'Analyze this document, analyze our long century project's current situation and future trajectory and give your recommendations for improving project based on this research'). Issue #552, ticket #553 | unverified | from from owner, Claude chat, 2026-12-04 |  |
 | B97 | Design philosophy: the UI should give maximum information without clutter or confusing the player; v2 map-first Victorian design approved as a start (owner's words, Claude chat, 4 Dec 2026). | unverified | from owner, Claude chat, 2026-12-04; docs/FIGMA.md |  |
+| B98 | Buttons and menus are boxy and without soul; recheck the Figma work and refine; check the strategy-game competition for inspiration and design philosophy (owner's words, Claude chat, 4 Dec 2026). | unverified | from owner, Claude chat, 2026-12-04; docs/FIGMA.md v3 |  |
