@@ -815,6 +815,24 @@
    "ask": "Adopt master plan v3.1: four waves with checkpoints, no scope cut; daily clock speed test with fallback; calibration time limits; owner play session at every gate; releases in steps; simulation in a worker with a fixed map summary and a map engine trial; deep simulation, few levers (budget sheet and top bar); cheat stays test-build only; DeepSeek not adopted. Issue #472",
    "status": "unverified",
    "note": "from owner, Claude chat, 2026-12-01; follow-up #480"
+  },
+  {
+   "id": "B91",
+   "ask": "Is the game worth continuing; serious issues with graphics, map, units, UI/UX and frontend; non-player nations should have their own AI; use free tools, Figma and Blender; automate tasks and tickets to remove load on the developer; stop forgetting earlier decisions (owner's words: 'Is current state of game worth it to work on it further. I have serious issues with current graphics, map , units, and other UI UX and frontend of game. Non player nations should have their own ai. Using free tools to enhance project. Figma and blender use. Automation of task and tickets to remove unnecessary load on developer. And other things that we already discussed in project but you keep forgetting'). Issue #555, ticket #556",
+   "status": "unverified",
+   "note": "from from owner, Claude chat, 2026-12-04"
+  },
+  {
+   "id": "B92",
+   "ask": "Assess Blender Agent Skills (EL4CTEO/blender-skills) for the project (owner's words: 'How can this help my project'). Issue #549; answered in docs/retro/DIRECTION_2026-12-04.md section 5, ticket #556",
+   "status": "unverified",
+   "note": "from from owner, 2026-12-03, issue #549"
+  },
+  {
+   "id": "B93",
+   "ask": "Detailed plan to use Blender in Wave 2 to rework the map and the user interface and experience (owner's words: 'Make a detailed plan to use blender in wave 2 to rework map and user interface/experiance.'). Issue #550; first answer in docs/retro/DIRECTION_2026-12-04.md sections 4 and 5, ticket #556; detailed plan follows the owner's decisions D1-D3",
+   "status": "unverified",
+   "note": "from from owner, 2026-12-03, issue #550"
   }
  ]
 }
