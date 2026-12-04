@@ -468,8 +468,9 @@
   {
    "id": "B36",
    "ask": "Date controller: pause, play and speed controls for the daily clock, the current date always visible",
-   "status": "unverified",
-   "note": "from owner, Claude chat 27 Nov 2026 (\"Add date controller\")"
+   "status": "partial",
+   "note": "from owner, Claude chat 27 Nov 2026 (\"Add date controller\"); DAY8 #112 and SPEED1 #377 add speeds 1–5, date/Space pause and timed advance. Galaxy A56 verification still pending.",
+   "probe": "ui_day.js::ACT.dayspeed"
   },
   {
    "id": "B37",
@@ -487,9 +488,10 @@
   {
    "id": "B39",
    "ask": "A small progress bar or indicator beside the date (the #hdr-when header) showing how far the current month has run as days pass",
-   "status": "partial",
-   "note": "from owner, Claude chat 27 Nov 2026; first slice in DAY1a (ui_day.js): End Day, weekday date in #hdr-date, month bar, daily ticker; engine still settles monthly until DAY2-DAY7",
-   "probe": "ui_day.js::function endDay"
+   "status": "done",
+   "note": "from owner, Claude chat 27 Nov 2026; DAY1a introduced the month bar, and DAY8 #112 / SPEED1 #377 show it beside the date at both landscape sizes during manual and timed advance.",
+   "done": "2026-12-04",
+   "probe": "ui_day.js::button.querySelector.*mbar.*style.width"
   },
   {
    "id": "B40",

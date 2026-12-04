@@ -52,7 +52,14 @@ function showCabinetReport(offset=0){
 }
 
 function showAdvance(){
- openModal(`<div class="msheet" tabindex="-1"><div class="sh-h"><h2>Advance time</h2><button class="x" data-a="close" aria-label="Close">×</button></div>
+ const speeds = CLOCK_TEXT.rates.map((rate, i) => {
+  const speed = i + 1;
+  const selected = speed === daySpeed();
+  return `<button class="btn ${selected ? "on" : ""}" data-a="dayspeed" data-s="${speed}" aria-pressed="${selected}" aria-label="${CLOCK_TEXT.speed} ${speed}: ${rate}">${speed}</button>`;
+ });
+ openModal(`<div class="msheet" tabindex="-1"><div class="sh-h"><h2>${CLOCK_TEXT.title}</h2><button class="x" data-a="close" aria-label="Close">×</button></div>
+ <div class="row" role="group" aria-label="${CLOCK_TEXT.speed}">${speeds.join("")}</div>
+ <p class="small muted">${CLOCK_TEXT.speed} ${daySpeed()} · ${CLOCK_TEXT.rates[daySpeed() - 1]}</p>
  <div class="row">${[3,6,12,0].map(n=>`<button class="btn sm" data-a="advance" data-n="${n}">${n?n+" months":"Until interrupted"}</button>`).join("")}</div>
  <p class="small muted">Always pauses for decisions, attacks on your country, and lost or occupied provinces.</p>
  ${swHTML("stopWar","Pause when joining a war",OPT("stopWar",1)!==0)}
