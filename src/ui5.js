@@ -42,14 +42,15 @@ function centerOn(p,w,fy){const v=UI.view;if(w)v.w=w;applyView();v.x=p.x-v.w/2;v
 function bindMap(){const el=$("#map");if(el._bound)return;el._bound=1;const pts=new Map();let start=null,moved=false,raf=0,lpT=0,lpDone=false;
  const flush=()=>{raf=0;applyView();},qv=()=>{if(!raf)raf=requestAnimationFrame(flush);};
  const at=(v,cx,cy)=>{const r=UI.mr,s=v.w/r.width;return[v.x+(cx-r.left)*s,v.y+(cy-r.top)*s];};
- el.addEventListener("pointerdown",e=>{if(e.target.closest("#pickc"))return;closeChooser();if(!e.target.closest("#lens"))closeLens();if(e.target.closest("button,#legend,#bmtop,#bmbot,#bmundo"))return;if(UI.hx)hdrX(false);mapRect();el.setPointerCapture(e.pointerId);pts.set(e.pointerId,[e.clientX,e.clientY]);if(pts.size===1)moved=false;clearTimeout(lpT);lpDone=false;if(pts.size===1&&G.player&&UI.tab==="map"){const lx=e.clientX,ly=e.clientY;lpT=setTimeout(()=>{if(pts.size!==1||moved)return;const pe=document.elementsFromPoint(lx,ly).map(q=>q.closest("[data-p]")).find(Boolean);if(pe){lpDone=true;bmLong(pe.dataset.p);}},550);}start={v:Object.assign({},UI.view),pts:new Map(pts)};});
- el.addEventListener("pointermove",e=>{if(!pts.has(e.pointerId)||!start)return;pts.set(e.pointerId,[e.clientX,e.clientY]);const P0=[...start.pts.values()],P1=[...pts.values()],r=UI.mr,sv=start.v;
+ el.addEventListener("pointerdown",e=>{const px=el.classList.contains("has-pixi");if(e.target.closest("#pickc")){if(px)e.stopImmediatePropagation();return;}closeChooser();if(!e.target.closest("#lens"))closeLens();if(e.target.closest("button,#legend,#bmtop,#bmbot,#bmundo")){if(px)e.stopImmediatePropagation();return;}if(UI.hx)hdrX(false);mapRect();if(!px)el.setPointerCapture(e.pointerId);pts.set(e.pointerId,[e.clientX,e.clientY]);if(pts.size===1)moved=false;clearTimeout(lpT);lpDone=false;if(pts.size===1&&G.player&&UI.tab==="map"){const lx=e.clientX,ly=e.clientY;lpT=setTimeout(()=>{if(pts.size!==1||moved)return;const pe=document.elementsFromPoint(lx,ly).map(q=>q.closest("[data-p]")).find(Boolean);if(pe){lpDone=true;bmLong(pe.dataset.p);}},550);}start={v:Object.assign({},UI.view),pts:new Map(pts)};},true);
+ el.addEventListener("pointermove",e=>{if(el.classList.contains("has-pixi")||!pts.has(e.pointerId)||!start)return;pts.set(e.pointerId,[e.clientX,e.clientY]);const P0=[...start.pts.values()],P1=[...pts.values()],r=UI.mr,sv=start.v;
   if(P1.length===1){const dx=P1[0][0]-P0[0][0],dy=P1[0][1]-P0[0][1];if(Math.hypot(dx,dy)>8){moved=true;clearTimeout(lpT);}if(!moved&&Math.hypot(dx,dy)<=8)return;const s=sv.w/r.width;UI.view.x=sv.x-dx*s;UI.view.y=sv.y-dy*s;qv();}
   else if(P1.length>=2&&P0.length>=2){moved=true;const d0=Math.hypot(P0[0][0]-P0[1][0],P0[0][1]-P0[1][1])||1,d1=Math.hypot(P1[0][0]-P1[1][0],P1[0][1]-P1[1][1])||1,k=clamp(d0/d1,.05,20),m0x=(P0[0][0]+P0[1][0])/2,m0y=(P0[0][1]+P0[1][1])/2,m1x=(P1[0][0]+P1[1][0])/2,m1y=(P1[0][1]+P1[1][1])/2,[sx,sy]=at(sv,m0x,m0y),nw=clamp(sv.w*k,140,WORLD.w*1.1),s=nw/r.width;
    UI.view.w=nw;UI.view.x=sx-(m1x-r.left)*s;UI.view.y=sy-(m1y-r.top)*s;qv();}});
- const up=e=>{const had=pts.delete(e.pointerId);if(!had)return;clearTimeout(lpT);if(lpDone){lpDone=false;if(!pts.size)return;}else if(!pts.size&&!moved)tapAt(e.clientX,e.clientY);if(pts.size)start={v:Object.assign({},UI.view),pts:new Map(pts)};};
+ const up=e=>{const had=pts.delete(e.pointerId);if(!had)return;clearTimeout(lpT);if(el.classList.contains("has-pixi"))return;if(lpDone){lpDone=false;if(!pts.size)return;}else if(!pts.size&&!moved)tapAt(e.clientX,e.clientY);if(pts.size)start={v:Object.assign({},UI.view),pts:new Map(pts)};};
  el.addEventListener("pointerup",up);el.addEventListener("pointercancel",e=>{pts.delete(e.pointerId);clearTimeout(lpT);});
- el.addEventListener("wheel",e=>{e.preventDefault();mapRect();const k=e.deltaY>0?1.18:1/1.18,[sx,sy]=at(UI.view,e.clientX,e.clientY),v=UI.view,nw=clamp(v.w*k,140,WORLD.w*1.1),s=nw/UI.mr.width;v.w=nw;v.x=sx-(e.clientX-UI.mr.left)*s;v.y=sy-(e.clientY-UI.mr.top)*s;qv();},{passive:false});
+ el.addEventListener("wheel",e=>{if(el.classList.contains("has-pixi"))return;e.preventDefault();mapRect();const k=e.deltaY>0?1.18:1/1.18,[sx,sy]=at(UI.view,e.clientX,e.clientY),v=UI.view,nw=clamp(v.w*k,140,WORLD.w*1.1),s=nw/UI.mr.width;v.w=nw;v.x=sx-(e.clientX-UI.mr.left)*s;v.y=sy-(e.clientY-UI.mr.top)*s;qv();},{passive:false});
+ UI._mapTap=(x,y)=>{if(!lpDone)tapAt(x,y);};UI._mapGesture=()=>{moved=true;clearTimeout(lpT);};
  window.addEventListener("resize",()=>{mapRect();applyView();UI._llk="";UI._lf=null;placeLabels(UI._sc);});}
 function zoom(z){const v=UI.view,k=z>0?1/1.4:1.4,cx=v.x+v.w/2,cy=v.y+v.h/2;v.w*=k;applyView();v.x=cx-v.w/2;v.y=cy-v.h/2;applyView();}
 /* ---------- V1.1 labels: one layout pass per zoom band, greedy on measured boxes ---------- */
@@ -89,7 +90,7 @@ function legendHTML(){const m=UI.mode,c=me(),sw=(col,l)=>`<span><i class="sw" st
 const atlasPixiBindings = {
  get G(){return G;}, get ADJ(){return ADJ;}, get SEAR_OF(){return SEAR_OF;},
  UI, WORLD, ACT, P, seenSet, friendly, navSheet, provColor,
- get bmOn(){return bmOn;},
+ get bmOn(){return bmOn;}, onViewChange:()=>applyView(), onMapTap:(x,y)=>UI._mapTap&&UI._mapTap(x,y), onMapGesture:()=>UI._mapGesture&&UI._mapGesture(),
  labelLayout, provLabelItems,
  get provPts(){return provPts;}, get bbOf(){return bbOf;}, get edgeDist(){return edgeDist;}
 };
