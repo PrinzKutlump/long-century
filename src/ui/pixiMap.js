@@ -1,6 +1,7 @@
 import { Application, Container, Graphics, Text } from "pixi.js";
-import { loadAtlasGeometry } from "./atlasGeometry.js";
 import { createUnitBadges, drawCanvas2DFallback, parseColorCss } from "./pixiMapLayers.js";
+
+import { loadAtlasGeometry } from "./atlasGeometry.js";
 
 function hexToInt(hex) {
   if (!hex || typeof hex !== "string") return 0xcccccc;
@@ -39,7 +40,6 @@ export function createPixiMapController() {
   let initializing = null;
   let geometry;
   let mounting = null;
-
   let worldRoot = null;
   let oceanGfx = null;
   let provGfx = null;
