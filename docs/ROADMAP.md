@@ -18,6 +18,8 @@ Biggest gaps: a dynamic graphics-chip map, a modern UI, an installable Android a
 
 The lettered stages below are kept as the ticket lists and now sit inside the waves of MASTER_PLAN §3 (column Wave). A wave starts when the previous gate holds, including the owner play session (§3.5), subject to the explicit Wave 1 deferral recorded below; tickets inside a wave run in parallel when their files do not overlap. FX1 (#27) is done.
 
+**Presentation reset (owner, 4 Dec 2026, B94) goes first.** Order: MAPDATA1 #144, MAP1 #114, MAPLOOK1 #374, MAPFEEL1 #373, MAPPERF2 #350; FIG1 to FIG3; BLN1 to BLN5; MAP2 #115, MAP3 #116, UNIT1; AI1, NB1, AI2, NB2 in parallel; AUTO1 to AUTO3. Gate P: owner signs off on the A56. Details: MASTER_PLAN §3.0. Process freeze until then.
+
 | Wave | Stage | Goal for the player | Tickets | Gate |
 |---|---|---|---|---|
 | 1 | **A. Stable base on a phone** | The game never crashes, saves always reload, and installs on the Galaxy A56 | #27 FX1, #74, #75, #76, #98 SV4, #97 QA2, #99 FX2, #100 FX3, #101 FX5, #102 PF1, #80 AND3, #82 LED3, #96 SEC1, #7 PL2, #10 PL7, FX4, FX6, QA3, QA4, PB2, PB3 #13, PB4 #14, PB5, PL1, SV1, SV2 #8 | Stress tier green (MASTER_PLAN S0 gate); APK installs on the A56 |
