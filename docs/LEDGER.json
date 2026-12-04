@@ -820,31 +820,31 @@
    "id": "B91",
    "ask": "Is the game worth continuing; serious issues with graphics, map, units, UI/UX and frontend; non-player nations should have their own AI; use free tools, Figma and Blender; automate tasks and tickets to remove load on the developer; stop forgetting earlier decisions (owner's words: 'Is current state of game worth it to work on it further. I have serious issues with current graphics, map , units, and other UI UX and frontend of game. Non player nations should have their own ai. Using free tools to enhance project. Figma and blender use. Automation of task and tickets to remove unnecessary load on developer. And other things that we already discussed in project but you keep forgetting'). Issue #555, ticket #556",
    "status": "unverified",
-   "note": "from from owner, Claude chat, 2026-12-04"
+   "note": "from from owner, Claude chat, 2026-12-04; answered in docs/retro/DIRECTION_2026-12-04.md, approved as B94; built by tickets #558-#573"
   },
   {
    "id": "B92",
    "ask": "Assess Blender Agent Skills (EL4CTEO/blender-skills) for the project (owner's words: 'How can this help my project'). Issue #549; answered in docs/retro/DIRECTION_2026-12-04.md section 5, ticket #556",
    "status": "unverified",
-   "note": "from from owner, 2026-12-03, issue #549"
+   "note": "from from owner, 2026-12-03, issue #549; answered in docs/retro/DIRECTION_2026-12-04.md, approved as B94; built by tickets #558-#573"
   },
   {
    "id": "B93",
    "ask": "Detailed plan to use Blender in Wave 2 to rework the map and the user interface and experience (owner's words: 'Make a detailed plan to use blender in wave 2 to rework map and user interface/experiance.'). Issue #550; first answer in docs/retro/DIRECTION_2026-12-04.md sections 4 and 5, ticket #556; detailed plan follows the owner's decisions D1-D3",
    "status": "unverified",
-   "note": "from from owner, 2026-12-03, issue #550"
+   "note": "from from owner, 2026-12-03, issue #550; answered in docs/retro/DIRECTION_2026-12-04.md, approved as B94; built by tickets #558-#573"
   },
   {
    "id": "B94",
    "ask": "Owner approved all decisions D1-D7 of the direction review (4 Dec 2026): presentation reset first (map, units, screens); Figma for every screen; Blender for units, ships, buildings, terrain via night job; nation AI (AI1-AI6) now; agents start from GitHub; auto-merge for green hash-neutral PRs; process freeze until A56 sign-off. Owner's words: 'Yes to all'.",
    "status": "unverified",
-   "note": "from owner, Claude chat, 2026-12-04; direction review PR #557"
+   "note": "from owner, Claude chat, 2026-12-04; direction review PR #557; tickets #558-#573 open; plan in MASTER_PLAN 3.0"
   },
   {
    "id": "B90",
    "ask": "Review the competitive analysis document (three hypothetical rival strategies, incumbents, tooling, pricing, revenue scenarios) against the project's current state and trajectory, and recommend improvements (owner's words: 'Analyze this document, analyze our long century project's current situation and future trajectory and give your recommendations for improving project based on this research'). Issue #552, ticket #553",
    "status": "unverified",
-   "note": "from from owner, Claude chat, 2026-12-04"
+   "note": "from from owner, Claude chat, 2026-12-04; review merged (PR #554); decisions R1-R11 still open with owner"
   },
   {
    "id": "B99",
@@ -905,6 +905,18 @@
    "ask": "Map option B: flat antique atlas zoomed out, map leans back up to about 30 degrees when zoomed in; labels, pieces and buildings upright; Options switch; auto-off below 30 fps; buildings as small Blender models",
    "status": "unverified",
    "note": "from owner, Claude chat, 2026-12-04, #647"
+  },
+  {
+   "id": "B95",
+   "ask": "Clean up and start Codex assignments; do the map tickets first; start and complete #144, #114, #561, #568, #571, #572 now (owner's words, issues #575, #580, #582, 4 Dec 2026).",
+   "status": "unverified",
+   "note": "from owner, GitHub issues #575 #580 #582; Codex asked to take the six tickets; #144 and #114 have PRs #583 and #581; covered by B94"
+  },
+  {
+   "id": "B96",
+   "ask": "Start all remaining Wave 1 tasks through agents, keep tokens efficient, report when Wave 1 is complete, find fixes if trouble (owner's words, issue #518, 1 Dec 2026).",
+   "status": "unverified",
+   "note": "from owner, issue #518; held behind the presentation reset (B94) until the owner signs off on the A56; Wave 1 leftovers stay on the board"
   },
   {
    "id": "B89",
