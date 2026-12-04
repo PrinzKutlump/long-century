@@ -17,6 +17,8 @@ Work was lost or duplicated because each AI worked from its own chat: AI Studio 
 
 Every open ledger row must have a ticket (or a stated reason it waits). Every ticket names its ledger row in a line `Ledger: A5` (several: `Ledger: A1, B5`). `tools/coord.py audit` checks both directions every night and on every board refresh; gaps are listed at the top of the board until someone fixes them.
 
+For M1, each step closes only after the owner check is complete and a filled Phone check issue is linked to the step; include the night-report link when it provides gate evidence.
+
 ## 3. The life of a request
 
 1. **The owner asks for something in any tool** (Claude chat, Codex, AI Studio).
