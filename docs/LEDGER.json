@@ -946,6 +946,12 @@
    "ask": "Set up Blender for the project; all asset types (units, ships, buildings, flags, icons) connect to it (owner's words: 'how to setup blender for project', 'all of them connect to it')",
    "status": "unverified",
    "note": "from owner, Claude chat 4 Dec 2026; issue #659; tickets #561-#565, #660"
+  },
+  {
+   "id": "B111",
+   "ask": "Start clearing our tickets through the Luna and Sol agents, but complete #561 first (owner's words: 'Start clearing our tickets through luna and sol agents. But complete 561 first')",
+   "status": "unverified",
+   "note": "from owner, GitHub issue #663, 4 Dec 2026; #561 merged in PR #584"
   }
  ]
 }
