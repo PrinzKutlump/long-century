@@ -86,6 +86,7 @@ Goal: the game looks and feels like a modern grand strategy game on the Galaxy A
 Ticket numbers: FIG1 #558, FIG2 #559, FIG3 #560, BLN1 #561 to BLN5 #565, UNIT1 #566, NB1 #567, AI1 #568, AI2 #569, NB2 #570, AUTO1 #571, AUTO2 #572, AUTO3 #573.
 6. **Process freeze:** until the owner signs off the presentation on the A56 (30-minute session), no new CI, process or documentation tickets are opened, except for fixes to what exists. Engine feature tickets wait unless they are in items 1 to 5.
 7. **Gate P:** map at 915x412 shows relief, borders, units and buildings; pan and zoom feel smooth on the A56; three screens built from approved Figma frames; owner says yes.
+8. **Map and look owner (owner, 4 Dec 2026, B104–B107):** Claude owns every map and look ticket, with full briefs for Claude Sonnet and Haiku agents; the Figma map frame is redesigned as a real atlas first; armies are tabletop pieces; until Fri 11 Dec 2026 at least 7 of every 10 merged changes are visible on the phone. Order: `docs/MAP_LOOK_ORDER.md`.
 
 ### 3.1 Wave 0: unblock (days)
 Merge or close every open PR with green CI (first #471, the `ext` scaffold). Owner settings: PB2 branch protection, Pages on.

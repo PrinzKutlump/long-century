@@ -3,7 +3,7 @@
 Generated from docs/LEDGER.json by tools/ledger.py. Do not edit by hand.
 Rules: docs/DEV_WORKFLOW.md section 'Feature ledger'. Done rows stay forever for later audits.
 
-Totals: done 35, partial 23, missing 9, unverified 60, closed 2  (audited 2026-11-25)
+Totals: done 35, partial 23, missing 9, unverified 64, closed 2  (audited 2026-11-25)
 
 ## A. Devlet-i Aliyye asks (Ottoman 1911+ game) as carried into the Long Century
 
@@ -143,3 +143,7 @@ Totals: done 35, partial 23, missing 9, unverified 60, closed 2  (audited 2026-1
 | B101 | Empire 1836 plan harvest: province-ID map, free GIS pipeline, world-market fallback, production methods, JSON trigger rules, border replay, DOM binder; Blitz mode deferred (owner, 4 Dec 2026) | unverified | from owner, Claude chat, 2026-12-04, #551 |  |
 | B102 | Merge the useful shared agent rules into CLAUDE.md and AGENTS.md, add GEMINI.md; keep the current claims system, not folder ownership (owner, 4 Dec 2026) | unverified | from owner, Claude chat, 2026-12-04, #627 |  |
 | B103 | Gemini automatic review of every pull request, free tier, pinned and owner-safe (owner, 4 Dec 2026) | unverified | from owner, Claude chat, 2026-12-04, #627 |  |
+| B104 | Claude owns every map and look ticket and writes full briefs so the owner can assign Claude Sonnet and Haiku agents (supersedes 29 Nov: Claude takes no build tickets in M1) | unverified | from owner, Claude chat, 2026-12-04, #643 |  |
+| B105 | Redesign the Figma map frame as a real atlas (relief, coasts, rivers, cities, tabletop armies) before other look work | unverified | from owner, Claude chat, 2026-12-04, #643 |  |
+| B106 | Until Friday 11 Dec 2026: at least 7 of every 10 merged changes must be visible on the phone | unverified | from owner, Claude chat, 2026-12-04, #643 |  |
+| B107 | Armies drawn as 45-degree tabletop pieces instead of shield seals; fleets keep hull seals | unverified | from owner, Claude chat, 2026-12-04, #642 |  |
