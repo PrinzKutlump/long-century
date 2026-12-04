@@ -15,4 +15,4 @@ Measured against the rules:
 | 915x412 | 60% | 14.3% |
 | 640x360 | 57% | 17.9% |
 
-At 640x360 the chrome share is over 15%. Fixing it needs a rail under 48 px or a strip under 32 px, which breaks the 44 px tap rule; owner to decide at FIG2 review (suggest: allow 18% at 640x360).
+At 640x360 the chrome share is over 15%. Fixing it needs a rail under 48 px or a strip under 32 px, which breaks the 44 px tap rule; **owner decided 4 Dec 2026: 18% is allowed at 640x360** (the 15% rule stays for 915x412).
