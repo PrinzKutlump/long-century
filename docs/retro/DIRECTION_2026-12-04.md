@@ -97,12 +97,12 @@ Android first, landscape only, Galaxy A56 is the test phone (B20, B67). JavaScri
 
 ## 9. Owner decisions
 
-- [ ] D1: Option A, the presentation reset: map, units and screens first; engine features, CI and process tickets wait until the owner signs it off on the A56.
-- [ ] D2: Figma for every screen, approved by the owner before code.
-- [ ] D3: Blender for units, ships, buildings and terrain, rendered by a night job from scripts in the repo.
-- [ ] D4: Nation brain (AI1–AI6) starts now, in parallel; confirm that "own AI" means goals and character per nation under the same rules.
-- [ ] D5: Start agents from GitHub (`@codex`, the `jules` label) and stop relaying prompts by hand.
-- [ ] D6: Automatic merge for green, approved pull requests that leave the engine hash unchanged.
-- [ ] D7: Process freeze until the presentation sign-off.
+- [x] D1: Option A, the presentation reset: map, units and screens first; engine features, CI and process tickets wait until the owner signs it off on the A56.
+- [x] D2: Figma for every screen, approved by the owner before code.
+- [x] D3: Blender for units, ships, buildings and terrain, rendered by a night job from scripts in the repo.
+- [x] D4: Nation brain (AI1–AI6) starts now, in parallel; confirm that "own AI" means goals and character per nation under the same rules.
+- [x] D5: Start agents from GitHub (`@codex`, the `jules` label) and stop relaying prompts by hand.
+- [x] D6: Automatic merge for green, approved pull requests that leave the engine hash unchanged.
+- [x] D7: Process freeze until the presentation sign-off.
 
-After the decisions, Claude rewrites the plan (MASTER_PLAN §3 and ROADMAP §2) in one plan PR and opens the tickets.
+Owner answered "Yes to all" on 4 Dec 2026 (B94). Claude rewrote the plan (MASTER_PLAN §3 and ROADMAP §2) in one plan PR and opens the tickets.
