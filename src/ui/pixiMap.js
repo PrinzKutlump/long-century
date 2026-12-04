@@ -47,7 +47,6 @@ export function createPixiMapController() {
   let moveGfx = null;
   let unitLayer = null;
   let labelLayer = null;
-
   let hitMarkers = []; // screen-space marker hitboxes { x, y, r, kind, id, label }
   let animPhase = 0;
   let animFrame = null;
@@ -189,7 +188,6 @@ export function createPixiMapController() {
     railGfx.clear();
     buildingGfx.clear();
     countryGfx.clear();
-
     // Ocean cartographic graticule
     oceanGfx.clear();
     const dark = document.documentElement.dataset.theme === "dark" ||
