@@ -77,7 +77,8 @@ hd("belgianNeutrality",1839,4,"GBR","The Treaty of London","The powers are asked
 
 hd("tanzimatEdict",1839,11,"OTT","The Edict of Gülhane","Officials propose a programme of legal, fiscal and administrative reform.",
  "The 1839 edict inaugurated the Tanzimat reform era.",
- [["Back the reformers","Open the Tanzimat programme with momentum and the officials' support (the edict itself is a programme card on the Government page).",c=>{const s=c.prog&&c.prog.tanzimat;if(!s||s.done)return{ok:false,txt:"No programme to back."};s.momentum=clamp(s.momentum+10,0,100);s.support.bureaucrats=clamp((s.support.bureaucrats||50)+8,0,100);return{ok:true,txt:"The reformers have the Sultan's ear."};}],
+ [["Back the reformers","Open the Tanzimat programme with momentum and the officials' support (the edict itself is a programme card on the Government page).",c=>{const s=c.prog&&c.prog.tanzimat;if(!s||s.done)return{ok:false,txt:"No programme to back."};
+   s.momentum=clamp(s.momentum+10,0,100);s.support.bureaucrats=clamp((s.support.bureaucrats||50)+8,0,100);return{ok:true,txt:"The reformers have the Sultan's ear."};}],
   ["Defer implementation","Save the money. Lose 2 prestige.",pp(0,-2,0,0)]],c=>!!(c.prog&&c.prog.tanzimat&&c.prog.tanzimat.phase===0&&!c.prog.tanzimat.done));
 
 hd("opiumCrisis",1839,6,"CHI","The Canton Trade Crisis","The Qing crackdown on the opium trade has brought a confrontation with Britain.",

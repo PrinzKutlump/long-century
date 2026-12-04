@@ -18,7 +18,8 @@ let ADJ=null,SEAADJ=null;
 function buildAdj(){ADJ={};SEAADJ={};for(const p of WORLD.provs){ADJ[p.id]=p.adj.slice();SEAADJ[p.id]=[];}for(const[a,b,m]of WORLD.sea){SEAADJ[a].push([b,m]);SEAADJ[b].push([a,m]);}fillLanes();}
 /* the drawn sea lanes leave many ports unreachable: link every thinly connected port to its nearest ports, at the same speed as the drawn lanes */
 function fillLanes(){const pv={};for(const p of WORLD.provs)pv[p.id]=p;const D=(a,b)=>Math.hypot(pv[a].x-pv[b].x,pv[a].y-pv[b].y),r=WORLD.sea.map(([a,b,m])=>D(a,b)/m).sort((x,y)=>x-y),K=r[r.length>>1]||60,ports=WORLD.provs.filter(p=>p.sea).map(p=>p.id);
- for(const a of ports){let need=3-SEAADJ[a].length;if(need<=0)continue;const near=ports.filter(b=>b!==a&&!SEAADJ[a].some(e=>e[0]===b)).sort((x,y)=>D(a,x)-D(a,y));for(const b of near){if(need<=0)break;const d=D(a,b);if(d>K*4.5)break;const m=Math.max(1,Math.round(d/K));SEAADJ[a].push([b,m]);SEAADJ[b].push([a,m]);need--;}}}
+ for(const a of ports){let need=3-SEAADJ[a].length;if(need<=0)continue;const near=ports.filter(b=>b!==a&&!SEAADJ[a].some(e=>e[0]===b)).sort((x,y)=>D(a,x)-D(a,y));for(const b of near){if(need<=0)break;const d=D(a,b);if(d>K*4.5)break;const m=Math.max(1,Math.round(d/K));
+   SEAADJ[a].push([b,m]);SEAADJ[b].push([a,m]);need--;}}}
 /* ---------- people ---------- */
 function mkPop(t,c,n,lit,ideo){return{t,c,n,lit,mil:1,con:clamp(lit*4,0,10),cash:0,inc:0,ld:1,ed:.5,xd:.1,job:1,id:ideo};}
 function baseIdeo(cn,stratum){const r=cn.ideo,w={REA:.25,CON:.45,LIB:.2,SOC:0,ANL:0,COM:0,FAS:0};w[r]+=.25;if(stratum===2){w.REA+=.1;w.CON+=.1;}if(stratum===1&&cn.civ)w.LIB+=.1;if(!cn.civ){w.REA+=.3;w.LIB*=.3;}const t=sum(IK,k=>w[k]);for(const k of IK)w[k]=r2(w[k]/t);return w;}
@@ -68,6 +69,12 @@ const SAVE_RULESET="classic";
 /* A4: SAVE_SCHEMA is the codec (how the text is written); MODEL_REV (src/state.js) is the revision of the rules that produced the state.
    They change independently: a schema change never alters outcomes, a model revision never alters the text format. A save that carries no
    modelRev was written before A4 and its revision is unknown (LOADED_REV null); a save from a newer revision is refused. */
+function validateSaveVersion(g){
+ if(g.saveSchema!==undefined&&(![2,SAVE_SCHEMA].includes(g.saveSchema)||g.ruleset!==SAVE_RULESET))
+  throw new Error("unsupported save rules");
+ if(g.modelRev!==undefined&&(!Number.isSafeInteger(g.modelRev)||g.modelRev<1||g.modelRev>MODEL_REV))throw new Error("save from a newer model revision");
+ return g.modelRev??null;
+}
 function saveJSON(){
  return JSON.stringify({...G,nextArmyId:UID,saveSchema:SAVE_SCHEMA,modelRev:MODEL_REV,ruleset:SAVE_RULESET},
   function(key,value){return SAVE_SKIP.has(key)||(SAVE_OWN_ONLY.has(key)&&this.o!==G.player)?undefined:value;});
@@ -79,7 +86,8 @@ function startForces(c){const pop=popOf(c.tag),cap=c.cap,b=Math.max(1,Math.round
  const nb=Math.min(b,c.civ?60:40),inf=Math.max(1,Math.round(nb*.7)),cav=Math.round(nb*.18),art=Math.max(0,nb-inf-cav);
  G.armies.push(mkArmy(c.tag,cap,{inf,cav,art}));
  const nav={GBR:{mow:24,frig:30,clip:20},FRA:{mow:12,frig:16,clip:10},RUS:{mow:10,frig:10,clip:6},USA:{mow:4,frig:10,clip:8},SPA:{mow:4,frig:8,clip:6},NED:{mow:3,frig:8,clip:8},OTT:{mow:6,frig:8,clip:4},
-  EGY:{mow:4,frig:6,clip:3},SWE:{mow:3,frig:4,clip:2},DEN:{mow:3,frig:4,clip:2},AUS:{mow:2,frig:4,clip:2},SAR:{mow:2,frig:4,clip:2},POR:{mow:1,frig:4,clip:3},BRA:{mow:1,frig:4,clip:2},PRU:{frig:3,clip:2},SIC:{mow:1,frig:3,clip:2},GRE:{frig:2,clip:1},MEX:{frig:2,clip:1},CHL:{frig:2,clip:1},ARG:{frig:2,clip:1},JAP:{frig:1,clip:1},CHI:{frig:2,clip:2}}[c.tag];
+  EGY:{mow:4,frig:6,clip:3},SWE:{mow:3,frig:4,clip:2},DEN:{mow:3,frig:4,clip:2},AUS:{mow:2,frig:4,clip:2},SAR:{mow:2,frig:4,clip:2},POR:{mow:1,frig:4,clip:3},BRA:{mow:1,frig:4,clip:2},PRU:{frig:3,clip:2},SIC:{mow:1,frig:3,clip:2},GRE:{frig:2,clip:1},MEX:{frig:2,clip:1},CHL:{
+    frig:2,clip:1},ARG:{frig:2,clip:1},JAP:{frig:1,clip:1},CHI:{frig:2,clip:2}}[c.tag];
  if(nav&&P(cap).sea)G.armies.push(mkArmy(c.tag,cap,nav,true));
  if(big&&c.tag==="GBR"){G.armies.push(mkArmy("GBR","CAL",{inf:12,cav:3,art:2}));G.armies.push(mkArmy("GBR","QUE",{inf:2}));G.armies.push(mkArmy("GBR","CPT",{inf:1}));}
  if(c.tag==="RUS")G.armies.push(mkArmy("RUS","WAR",{inf:8,cav:3,art:2}),mkArmy("RUS","TIF",{inf:5,cav:2}));
@@ -93,7 +101,8 @@ function spreadForces(c){const mine=G.armies.filter(a=>a.o===c.tag&&!a.naval&&!a
  const kc={};for(const u of pool)kc[u.k]=(kc[u.k]||0)+1;const seen={};const key=u=>{seen[u.k]=(seen[u.k]||0)+1;return seen[u.k]/kc[u.k];};
  const ord=pool.map(u=>[key(u),u]).sort((x,y)=>x[0]-y[0]).map(x=>x[1]);let free=0;for(const{p}of prs)free+=room[p.id];
  const quota={};let left=ord.length;if(left<=free){for(const{p}of prs){const n=Math.min(room[p.id],left);quota[p.id]=n;left-=n;}}
- else{let tot=0;for(const{p}of prs){const full=supLim(p);quota[p.id]=Math.floor(ord.length*full/prs.reduce((s,x)=>s+x.l,0));tot+=quota[p.id];}for(const{p}of prs){if(tot>=ord.length)break;quota[p.id]++;tot++;}for(const{p}of prs){const k=(G.armies.find(a=>a.o===c.tag&&a.loc===p.id&&!a.naval&&a.u.length)||{u:[]}).u.length;quota[p.id]=Math.max(0,quota[p.id]-k);}}
+ else{let tot=0;for(const{p}of prs){const full=supLim(p);quota[p.id]=Math.floor(ord.length*full/prs.reduce((s,x)=>s+x.l,0));tot+=quota[p.id];}for(const{p}of prs){if(tot>=ord.length)break;quota[p.id]++;tot++;}for(const{p}of prs){
+   const k=(G.armies.find(a=>a.o===c.tag&&a.loc===p.id&&!a.naval&&a.u.length)||{u:[]}).u.length;quota[p.id]=Math.max(0,quota[p.id]-k);}}
  let i=0;for(const{p}of prs){const n=quota[p.id]||0;if(n<=0)continue;let a=G.armies.find(x=>x.o===c.tag&&x.loc===p.id&&!x.naval&&!x.reb);if(!a){a=mkArmy(c.tag,p.id,{},false);G.armies.push(a);}a.u.push(...ord.slice(i,i+n));i+=n;}
  if(i<ord.length){let a=G.armies.find(x=>x.o===c.tag&&x.loc===prs[0].p.id&&!x.naval&&!x.reb);if(!a){a=mkArmy(c.tag,prs[0].p.id,{},false);G.armies.push(a);}a.u.push(...ord.slice(i));}
  G.armies=G.armies.filter(a=>a.u.length);}
@@ -105,7 +114,8 @@ function newGame(player,seed){buildAdj();G={v:1,t:0,seed:seed||12345,player:play
  _SL={landAt:{},navAt:{},navP:{},c:{}};PIPE={};LVG={};
  for(const n of WORLD.nats)G.c[n.tag]=mkNation(n);
  for(const w of WORLD.provs){const p={id:w.id,n:w.n,o:w.o,ctl:w.o,x:w.x,y:w.y,t:w.t,farm:w.farm,mine:w.mine,pop:w.pop,c:w.c,mc:w.mc,mp:w.mp,f:w.f,sea:w.sea,rail:0,fort:0,port:w.sea?1:0,core:w.o?[w.o]:[],un:0,occ:0,build:[],rebels:0,col:w.f.includes("U")?0:1,waste:w.f.includes("W")};
-  G.prov[p.id]=p;G.plist.push(p);if(p.o)genPops(p,G.c[p.o]);else{p.pops=[];if(!p.waste&&p.pop>0){p.pops.push(mkPop("FAR",p.c,p.pop*.93,.02,{REA:.6,CON:.4,LIB:0,SOC:0,ANL:0,COM:0,FAS:0}));p.pops.push(mkPop("LAB",p.c,p.pop*.05,.02,{REA:.6,CON:.4,LIB:0,SOC:0,ANL:0,COM:0,FAS:0}));p.pops.push(mkPop("ARI",p.c,p.pop*.02,.05,{REA:.7,CON:.3,LIB:0,SOC:0,ANL:0,COM:0,FAS:0}));}p.factories=[];p.farmCap=p.pop;p.mineCap=p.pop*.05;}}
+  G.prov[p.id]=p;G.plist.push(p);if(p.o)genPops(p,G.c[p.o]);else{p.pops=[];if(!p.waste&&p.pop>0){p.pops.push(mkPop("FAR",p.c,p.pop*.93,.02,{REA:.6,CON:.4,LIB:0,SOC:0,ANL:0,COM:0,FAS:0}));p.pops.push(mkPop("LAB",p.c,p.pop*.05,.02,{REA:.6,CON:.4,LIB:0,SOC:0,ANL:0,COM:0,
+    FAS:0}));p.pops.push(mkPop("ARI",p.c,p.pop*.02,.05,{REA:.7,CON:.3,LIB:0,SOC:0,ANL:0,COM:0,FAS:0}));}p.factories=[];p.farmCap=p.pop;p.mineCap=p.pop*.05;}}
  for(const p of G.plist){if(p.o&&C(p.o).civ&&(WORLD.fac[p.id]||p.pop>4000))p.rail=WORLD.fac[p.id]?1:0;if(p.o==="GBR"&&["LON","MID","SCO"].includes(p.id))p.rail=1;p.fort=p.id===(p.o&&C(p.o).cap)?2:p.t==="m"?1:0;}
  for(const g of GK){G.price[g]=GOODS[g].p;G.pricePrev[g]=GOODS[g].p;}
  for(const a in G.c){const ca=G.c[a];for(const b in G.c)if(a!==b)ca.rel[b]=0;startForces(ca);}

@@ -154,11 +154,18 @@ for (const [t, x] of Object.entries(seats).sort()) P(`| ${t} | ${x.n} | ${pct(x.
 P("");
 if (uiFiles.length) {
  const nat = {};
- for (const f of uiFiles) Object.assign(nat, JSON.parse(fs.readFileSync(path.join(dir, f), "utf8")).nations || {});
+ const nations = new Set();
+ for (const f of uiFiles) {
+  const sweep = JSON.parse(fs.readFileSync(path.join(dir, f), "utf8"));
+  for (const [tag, result] of Object.entries(sweep.nations || {})) {
+   nations.add(tag);
+   nat[`${tag} @ ${sweep.size || "unspecified"}`] = result;
+  }
+ }
  const tags = Object.keys(nat).sort();
  P(`## 9. Interface sweep (every nation, every page, one year of play)`);
  const pe = tags.filter(t => nat[t].pageErrors.length || nat[t].playErrors.length);
- P(`Nations swept: ${tags.length}. With page or play errors: ${pe.length}.`);
+ P(`Nations swept: ${nations.size}. Nation/viewport combinations: ${tags.length}. With page or play errors: ${pe.length}.`);
  for (const t of pe.slice(0, 20)) P(`- ${t}: ${[...nat[t].pageErrors, ...nat[t].playErrors].slice(0, 2).join(" / ").replace(/\n/g, " ").slice(0, 300)}`);
  const stuck = tags.filter(t => nat[t].stuck !== null && nat[t].stuck !== undefined);
  if (stuck.length) P(`- End month did not advance for: ${stuck.join(", ")}.`);

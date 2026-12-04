@@ -1,12 +1,15 @@
 "use strict";
 /* ================= THEATRES (W1-W3): the player and the AI command theatres; armies are hidden machinery ================= */
-const STANCES=[["attack","Attack","Push into enemy ground on the objective. Plainly hopeless attacks are refused unless the push is all-out."],["probe","Probe","Small attacks on weak spots only, with few losses."],["hold","Hold","Stay where the men are and fight off attacks."],["dig","Dig in","Hold, build trenches (about 15% better defence than a plain hold after a few months) and use less supply."],["fall","Fall back","Give ground slowly toward our hub or a line we name, rather than fight a stronger enemy."],["garr","Garrison","Keep watch over our land, hunt rebels, and return to the hub when there is nothing to do."]];
+const STANCES=[["attack","Attack","Push into enemy ground on the objective. Plainly hopeless attacks are refused unless the push is all-out."],["probe","Probe","Small attacks on weak spots only, with few losses."],["hold","Hold",
+  "Stay where the men are and fight off attacks."],["dig","Dig in","Hold, build trenches (about 15% better defence than a plain hold after a few months) and use less supply."],["fall","Fall back",
+  "Give ground slowly toward our hub or a line we name, rather than fight a stronger enemy."],["garr","Garrison","Keep watch over our land, hunt rebels, and return to the hub when there is nothing to do."]];
 const STN={};STANCES.forEach(s=>STN[s[0]]=s);
 const INT_N=["Cautious","Normal","All-out"],PRI_N=["Low","Normal","High"];
 const thTypeOf=u=>u.k==="cav"?"cav":UNITS[u.k].sup2===1?"art":"inf";
 function thGet(tag,reg,make){G.th=G.th||{};const T=G.th[tag]=G.th[tag]||{};let t=T[reg];if(!t&&make)t=T[reg]={st:"hold",ob:"",it:1,pr:1,t0:G.t};return t;}
 /* every land army belongs to a theatre; old saves and new recruits are assigned by where they stand */
-function thSync(){G.th=G.th||{};if(G.player&&G.c[G.player])navSync(G.player);for(const c of Object.values(G.c))for(const g of c.leaders||[])if(!g.id)g.id="g"+(G.gid=(G.gid||0)+1);for(const a of G.armies){if(a.gen&&!a.gen.id)a.gen.id="g"+(G.gid=(G.gid||0)+1);if(a.naval||a.reb)continue;if(a.xf&&!a.path.length)a.xf=null;if(a.th!=="res"&&!REGION[a.th])a.th=REG_OF[a.loc];}}
+function thSync(){G.th=G.th||{};if(G.player&&G.c[G.player])navSync(G.player);for(const c of Object.values(G.c))for(const g of c.leaders||[])if(!g.id)g.id="g"+(G.gid=(G.gid||0)+1);for(const a of G.armies){if(a.gen&&!a.gen.id)a.gen.id="g"+(G.gid=(G.gid||0)+1);if(a.naval||
+  a.reb)continue;if(a.xf&&!a.path.length)a.xf=null;if(a.th!=="res"&&!REGION[a.th])a.th=REG_OF[a.loc];}}
 function thBrig(tag,reg){const r={inf:0,cav:0,art:0,con:0,n:0,mv:0};for(const a of G.armies)if(a.o===tag&&!a.naval&&!a.reb&&a.th===reg){for(const u of a.u){r[thTypeOf(u)]++;if(u.mob)r.con++;r.n++;if(a.xf)r.mv++;}}return r;}
 /* the hub: our best province in the region, by railway, port, size and fortress */
 function thHub(tag,reg){const R=REGION[reg],c=G.c[tag];let best=null,bv=-1;if(!R)return null;for(const id of R.p){const p=P(id);if(p.ctl!==tag||p.waste)continue;const v=p.rail*3+(p.sea?1.5:0)+p.pop/3000+p.fort+(id===c.cap?4:0);if(v>bv){bv=v;best=id;}}return best;}
@@ -41,7 +44,8 @@ function thTransfer(tag,from,to,want,dry,destP){const c=G.c[tag];if(from===to&&!
  return{ok:sent>0?1:0,n:sent,eta,txt:sent?"":"The brigades cannot sail or march there now (see the war messages)."};}
 /* per-nation context built once a month: foes, our armies, their strength by province, and every province worth attacking or relieving */
 function thCtx(c){const tag=c.tag,enemies=thFoes(tag),all=[],load={},def={},defL={},ea=[];
- for(const a of G.armies){if(!a.u.length)continue;if(a.o===tag&&!a.reb&&!a.naval){all.push(a);const k=a.path.length?a.path[a.path.length-1]:a.loc;load[k]=(load[k]||0)+a.u.length;}else if(enemies.size&&hostile(tag,armyTag(a))){const s=strength(a);def[a.loc]=(def[a.loc]||0)+s;if(!a.naval&&!a.reb){defL[a.loc]=1;ea.push(a);}}}
+ for(const a of G.armies){if(!a.u.length)continue;if(a.o===tag&&!a.reb&&!a.naval){all.push(a);const k=a.path.length?a.path[a.path.length-1]:a.loc;load[k]=(load[k]||0)+a.u.length;}else if(enemies.size&&hostile(tag,armyTag(a))){const s=strength(a);def[a.loc]=(def[a.loc]||
+   0)+s;if(!a.naval&&!a.reb){defL[a.loc]=1;ea.push(a);}}}
  const tg=[],tgs=new Set();if(enemies.size){for(const p of G.plist){if(!p.o||p.waste)continue;const own=p.o===tag;if(enemies.has(p.ctl)||(own&&p.ctl!==tag)){tg.push({p,own,def:def[p.id]||0,ch:0});tgs.add(p.id);}}
   for(const id in defL)if(!tgs.has(id)){const p=P(id);if(!p.waste)tg.push({p,own:false,def:def[id]||0,ch:1});}}
  const goal=new Set();for(const wid of c.war){const w=warOf(wid);if(w&&w.goal&&w.goal.prov)goal.add(w.goal.prov);}
@@ -58,7 +62,8 @@ function theatreOrders(tag,reg,X){const c=G.c[tag],T=thGet(tag,reg);if(!T||!c)re
  const send=(a,n,t)=>{let b=a;if(n<a.u.length){b=mkArmy(a.o,a.loc,{},false);b.u=a.u.splice(0,n);b.th=a.th;b.it=a.it;b.pri=a.pri;b.dc=a.dc;G.armies.push(b);}if(orderMove(b,t)){load[a.loc]-=n;load[t]=(load[t]||0)+n;return true;}if(b!==a){a.u.push(...b.u);b.u=[];}return false;};
  const idleAt={};for(const b of live)(idleAt[b.loc]=idleAt[b.loc]||[]).push(b);
  const grpOf=t=>{const g=[];for(const v of ADJ[t])for(const b of idleAt[v]||[])if(b.u.length&&!b.path.length)g.push(b);return g;};
- const rally=t=>{const g=grpOf(t).filter(b=>{const q=findPath(b,t);return q&&q.length===1&&ADJ[b.loc].includes(t);});if(g.length<2)return false;const et=g.map(b=>edgeTime(b,b.loc,t)),Tm=Math.max(...et);let ok=0;g.forEach((b,i)=>{const n=b.u.length,from=b.loc;if(orderMove(b,t)){b.hold=Tm-et[i];ok++;load[from]-=n;load[t]=(load[t]||0)+n;}});return ok>0;};
+ const rally=t=>{const g=grpOf(t).filter(b=>{const q=findPath(b,t);return q&&q.length===1&&ADJ[b.loc].includes(t);});if(g.length<2)return false;const et=g.map(b=>edgeTime(b,b.loc,t)),Tm=Math.max(...et);let ok=0;g.forEach((b,i)=>{const n=b.u.length,from=b.loc;
+   if(orderMove(b,t)){b.hold=Tm-et[i];ok++;load[from]-=n;load[t]=(load[t]||0)+n;}});return ok>0;};
  /* the ground this theatre may reach: its objective, or else its own region and the regions beside its men */
  const near=new Set([reg]);for(const a of mine){near.add(REG_OF[a.loc]);for(const v of ADJ[a.loc])near.add(REG_OF[v]);}
  const inScope=t=>ob?(ob===t.p.id||ob===REG_OF[t.p.id]||(t.own&&near.has(REG_OF[t.p.id]))):near.has(REG_OF[t.p.id]);
@@ -74,7 +79,8 @@ function theatreOrders(tag,reg,X){const c=G.c[tag],T=thGet(tag,reg);if(!T||!c)re
   const front=P(a.loc).ctl===tag&&a.u.length>=4&&ADJ[a.loc].some(v=>def[v]>0),keep=front?Math.ceil(a.u.length*.2):0;
   for(const[,t,rl]of cand.slice(0,4)){if(t===a.loc){sent=1;break;}if(rl){if(rally(t)){sent=1;break;}continue;}const avail=a.u.length-(P(t).ctl===tag?0:keep),n=Math.min(avail,cap(t)-(load[t]||0));if(n<Math.min(3,avail))continue;if(send(a,n,t)){sent=1;break;}if(!a.path.length&&!(a.u.length))break;}
   if(sent&&a.path.length)continue;
-  const ex=(load[a.loc]||0)-cap(a.loc);if(ex>0&&a.u.length&&!a.path.length){const L=[],n=Math.min(ex,a.u.length);for(const p of G.plist){if(p.o!==tag||p.ctl!==tag||p.waste||p.id===a.loc)continue;const room=cap(p.id)-(load[p.id]||0);if(room<Math.min(3,n))continue;L.push([Math.min(room,n)*2-dist2(a.loc,p.id)/40,p.id]);}L.sort((x,y)=>y[0]-x[0]);for(const[,id]of L.slice(0,4))if(send(a,Math.min(n,cap(id)-(load[id]||0)),id))break;}}}
+  const ex=(load[a.loc]||0)-cap(a.loc);if(ex>0&&a.u.length&&!a.path.length){const L=[],n=Math.min(ex,a.u.length);for(const p of G.plist){if(p.o!==tag||p.ctl!==tag||p.waste||p.id===a.loc)continue;const room=cap(p.id)-(load[p.id]||0);if(room<Math.min(3,n))continue;
+    L.push([Math.min(room,n)*2-dist2(a.loc,p.id)/40,p.id]);}L.sort((x,y)=>y[0]-x[0]);for(const[,id]of L.slice(0,4))if(send(a,Math.min(n,cap(id)-(load[id]||0)),id))break;}}}
 /* the AI chooses stances, objectives and transfers; it works from the same facts the player is shown */
 /* ================= W4: what happened on each front, and the odds ================= */
 const TERR_IN={p:"on the plains",h:"in the hills",m:"in the mountains",f:"in the forest",j:"in the jungle",d:"in the desert",s:"on the steppe"};
@@ -141,7 +147,8 @@ const thN1=x=>{const v=Math.round(x*10)/10;return String(v>=10?Math.round(v):v);
 /* the minister's words for one theatre, with the odds behind them */
 function thAdvice(X,reg){const E=thEval(X,reg);if(!E.best)return null;const rows=[],nm=r=>REGION[r].n,pc=o=>Math.round(o*100)+"%";
  E.att.slice(0,2).forEach(a=>rows.push({st:"attack",ob:a.ob,odds:a.odds,lo:a.lo,lt:a.lt,txt:"Attack in "+tNm(nm(a.ob))+": odds of taking ground "+pc(a.odds)+", expected losses "+thBr(a.lo)+" over three months (theirs "+thN1(a.lt)+")",ev:a.ev}));
- if(E.Ds.length){rows.push({st:"dig",odds:E.dig.odds,lo:E.dig.lo,lt:E.dig.lt,txt:"Dig in: odds of holding "+pc(E.dig.odds)+", expected losses "+thBr(E.dig.lo)+" over three months (theirs "+thN1(E.dig.lt)+")",ev:E.dig.ev});rows.push({st:"fall",odds:null,lo:E.fall.lo,lt:E.fall.lt,txt:"Fall back: gives up ground, but losses fall to about "+thBr(E.fall.lo),ev:E.fall.ev});}
+ if(E.Ds.length){rows.push({st:"dig",odds:E.dig.odds,lo:E.dig.lo,lt:E.dig.lt,txt:"Dig in: odds of holding "+pc(E.dig.odds)+", expected losses "+thBr(E.dig.lo)+" over three months (theirs "+thN1(E.dig.lt)+")",ev:E.dig.ev});rows.push({st:"fall",odds:null,lo:E.fall.lo,
+   lt:E.fall.lt,txt:"Fall back: gives up ground, but losses fall to about "+thBr(E.fall.lo),ev:E.fall.ev});}
  const b=E.best,fog=E.att[0]?E.att[0].fog:thCalc(X,reg,E.Ds[0],"def",null,1,0).fog;return{best:b,rows,fog,E};}
 /* ---- the general of a theatre: automatic unless the player names one ---- */
 function thGens(c,X){const fx=new Set(),L=c.leaders=c.leaders||[],T0=G.th&&G.th[c.tag]||{};
@@ -156,10 +163,13 @@ function aiStances(c,X){const tag=c.tag,war=X.enemies.size>0,home=REG_OF[c.cap],
   if(!rb&&P(c.cap).o===tag&&P(c.cap).ctl===tag)for(const r of regs)if(r!==home){const need=X.all.filter(a=>a.th===r&&!a.xf&&a.loc!==c.cap&&!a.bt);if(need.length)thTransfer(tag,r,home,{inf:99,cav:99,art:99},false,c.cap);}return;}
  const info={};for(const r of regs){const T=thGet(tag,r,1);if(!X.all.some(a=>a.th===r&&!a.xf))continue;const E=thEval(X,r);info[r]=E;const b=E.best;if(!b){T.st="hold";T.ob="";}else{T.st=b.st;T.ob=b.ob||"";}T.it=1;T.pr=E.totH>0?2:1;}
  if(G.t%3===0){const needs=Object.keys(info).map(r=>[r,info[r].totH*(1-info[r].dig.odds)]).sort((a,b)=>b[1]-a[1]);
-  for(const r in info){if(info[r].Ds.length||info[r].att.length&&info[r].best&&info[r].best.st==="attack")continue;const to=needs.find(x=>x[0]!==r&&x[1]>2&&thHub(tag,x[0]));if(!to)break;const B=thBrig(tag,r);if(B.n-B.mv<3)continue;thTransfer(tag,r,to[0],{inf:Math.floor((B.inf-B.mv)*.75),cav:Math.floor(B.cav*.75),art:Math.floor(B.art*.75)});}}}
+  for(const r in info){if(info[r].Ds.length||info[r].att.length&&info[r].best&&info[r].best.st==="attack")continue;const to=needs.find(x=>x[0]!==r&&x[1]>2&&thHub(tag,x[0]));if(!to)break;const B=thBrig(tag,r);if(B.n-B.mv<3)continue;thTransfer(tag,r,to[0],{
+    inf:Math.floor((B.inf-B.mv)*.75),cav:Math.floor(B.cav*.75),art:Math.floor(B.art*.75)});}}}
 function thRun(c){thSync();const X=thCtx(c);if(!X.all.length)return;const fx=thGens(c,X);aiGens(c,X.all.filter(a=>!fx.has(a.th)));if(c.ai)aiStances(c,X);const regs=new Set();for(const a of X.all)if(REGION[a.th])regs.add(a.th);for(const r of regs){thGet(c.tag,r,1);theatreOrders(c.tag,r,X);}}
 /* ================= W5: the navy by station ================= */
-const MISSIONS=[["port","Fleet in port","Stays in harbour, repairs, and keeps our ports from being blockaded."],["blockade","Blockade","Sits in the target's biggest open ports in this sea. Their trade falls and our war score rises with the share of their coast shut."],["patrol","Patrol and escort","Covers our transports and convoys. In a fight on a lane, patrol ships join our side, and enemy fleets are 25% more likely to be caught here."],["seek","Seek battle","Goes for the strongest enemy fleet in this sea and fights where it finds it, if we are not far weaker."],["landing","Support landing","Sails to the coast we are landing on and covers the transports."]];
+const MISSIONS=[["port","Fleet in port","Stays in harbour, repairs, and keeps our ports from being blockaded."],["blockade","Blockade","Sits in the target's biggest open ports in this sea. Their trade falls and our war score rises with the share of their coast shut."],
+  ["patrol","Patrol and escort","Covers our transports and convoys. In a fight on a lane, patrol ships join our side, and enemy fleets are 25% more likely to be caught here."],["seek","Seek battle",
+  "Goes for the strongest enemy fleet in this sea and fights where it finds it, if we are not far weaker."],["landing","Support landing","Sails to the coast we are landing on and covers the transports."]];
 const MIS={};MISSIONS.forEach(m=>MIS[m[0]]=m);
 function nsGet(tag,sr,make){G.ns=G.ns||{};const T=G.ns[tag]=G.ns[tag]||{};let t=T[sr];if(!t&&make)t=T[sr]={m:"port",tg:""};return t;}
 const navFleets=tag=>G.armies.filter(a=>a.o===tag&&a.naval&&!a.reb&&a.u.length&&a.u.some(isWarship));
@@ -178,8 +188,10 @@ function navOrders(c,sr,F){const tag=c.tag,T=nsGet(tag,sr,1),en=thFoes(tag),mine
    if(a.u.length>=6&&open.length>1){const b=mkArmy(a.o,a.loc,{},true);b.u=a.u.splice(Math.floor(a.u.length/2));b.sr=sr;b.ms=T.m;G.armies.push(b);idle.push(b);}
    if(orderMove(a,first.id))taken.add(first.id);else home(a);}return;}
  if(T.m==="patrol"||T.m==="landing"){const reg=T.m==="landing"&&REGION[T.tg]?T.tg:null;
-  for(const l of G.armies){if(l.o!==tag||l.naval||l.reb||!l.path.length||ADJ[l.loc].includes(l.path[0]))continue;const d=l.path[0];if(SEAR_OF[d]!==sr||taken.has(d))continue;if(reg&&REG_OF[l.path[l.path.length-1]]!==reg&&REG_OF[d]!==reg)continue;const a=idle.find(x=>!x.path.length&&x.loc!==d);if(!a)break;if(orderMove(a,d))taken.add(d);}
-  if(reg){let dest=null;for(const id of REGION[reg].p){const p=P(id);if(!p.sea||SEAR_OF[id]!==sr||p.waste||!SEAADJ[id].length)continue;if(!dest||(en.has(p.ctl)&&!en.has(P(dest).ctl)))dest=id;}if(dest)for(const a of idle)if(!a.path.length&&a.loc!==dest&&(nf[dest]||0)<strength(a)*.8)orderMove(a,dest);}
+  for(const l of G.armies){if(l.o!==tag||l.naval||l.reb||!l.path.length||ADJ[l.loc].includes(l.path[0]))continue;const d=l.path[0];if(SEAR_OF[d]!==sr||taken.has(d))continue;if(reg&&REG_OF[l.path[l.path.length-1]]!==reg&&REG_OF[d]!==reg)continue;
+    const a=idle.find(x=>!x.path.length&&x.loc!==d);if(!a)break;if(orderMove(a,d))taken.add(d);}
+  if(reg){let dest=null;for(const id of REGION[reg].p){const p=P(id);if(!p.sea||SEAR_OF[id]!==sr||p.waste||!SEAADJ[id].length)continue;if(!dest||(en.has(p.ctl)&&!en.has(P(dest).ctl)))dest=id;}if(dest)for(const a of idle)if(!a.path.length&&a.loc!==dest&&(nf[dest]||
+    0)<strength(a)*.8)orderMove(a,dest);}
   for(const a of idle)if(!a.path.length&&!taken.has(a.loc)&&!(reg&&SEAR_OF[a.loc]===sr&&P(a.loc).sea&&REG_OF[a.loc]===reg))home(a);return;}
  if(T.m==="seek"&&en.size){let best=null,bv=0;for(const id in nf)if(SEAR_OF[id]===sr&&nf[id]>bv){bv=nf[id];best=id;}
   for(const a of idle){if(best&&a.loc!==best&&strength(a)>=bv*.7){if(orderMove(a,best))continue;}if(!best||a.loc!==best)home(a);}return;}
@@ -194,7 +206,8 @@ function aiStations(c,F){const tag=c.tag,en=thFoes(tag),S=G.ns&&G.ns[tag];if(S)f
  for(const a of left){let best=null,bv=-1e9;for(const sr in val){if((got[sr]||0)>=val[sr].n)continue;const v=val[sr].top.pop/400-dist2(a.loc,val[sr].top.id)/90;if(v>bv){bv=v;best=sr;}}
   if(best){a.sr=best;got[best]=(got[best]||0)+Math.max(1,Math.ceil(a.u.length/6));const T=nsGet(tag,best,1);T.m="blockade";let w=null,wv=0;for(const t in val[best].who)if(val[best].who[t]>wv){wv=val[best].who[t];w=t;}T.tg=w||"";}
   else a.sr=homeOf(a);}
- for(const l of G.armies){if(l.o!==tag||l.naval||l.reb||!l.path.length||ADJ[l.loc].includes(l.path[0]))continue;const sr=SEAR_OF[l.path[0]],T=nsGet(tag,sr,1);if(T.m==="port"){const a=F.find(x=>!got[x.sr]&&!x.path.length&&x.sr!==sr);if(a){a.sr=sr;T.m="patrol";}else if(F.some(x=>x.sr===sr))T.m="patrol";}}
+ for(const l of G.armies){if(l.o!==tag||l.naval||l.reb||!l.path.length||ADJ[l.loc].includes(l.path[0]))continue;const sr=SEAR_OF[l.path[0]],T=nsGet(tag,sr,1);if(T.m==="port"){const a=F.find(x=>!got[x.sr]&&!x.path.length&&x.sr!==sr);if(a){a.sr=sr;T.m="patrol";}
+   else if(F.some(x=>x.sr===sr))T.m="patrol";}}
 }
 function navRun(c){navSplit(c);const F=navSync(c.tag);if(!F.length)return;if(c.ai)aiStations(c,F);const regs=new Set(F.map(a=>a.sr));for(const sr of regs)navOrders(c,sr,F);}
 function aiNavy(c){navRun(c);}
