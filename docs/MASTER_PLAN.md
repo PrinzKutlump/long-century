@@ -1,6 +1,6 @@
 # The Long Century: master plan v3.1 (rules, waves, tickets, targets)
 
-Status: v3.1, 1 Dec 2026 (owner approved; ledger B88). Re-sequences v2 into four waves with checkpoints; no ticket cut. What changed: §0.
+Status: v3.2, 2 Dec 2026 (ledger B89: lessons from an external audit, additive); v3.1 1 Dec 2026 (owner approved; ledger B88). Re-sequences v2 into four waves with checkpoints; no ticket cut. What changed: §0.
 
 Status: plan, 24 Nov 2026 (Claude), after a full audit, a cleanup of all plans and a 316-century stress run. **Supersedes** master plan v1 and every plan now in `docs/archive/` (GPT plan, engine plan, UI/art plan, civilising plan, PLAN.md, checkpoint plans, the 24 Nov review). Detail that still applies is cited as "[archive: file §]". Game design: `docs/DESIGN.md`. Verified state and stress results: `docs/STATUS.md`. Map detail: `docs/MAP_PROVINCES_PLAN.md`, `docs/ART_MAP_GPT_PLAN.md` (their rules sections yield to §1 below).
 
@@ -24,6 +24,14 @@ The work is re-sequenced into four waves with checkpoints; **no ticket is cut**.
 | 10 | Design principle "deep simulation, few levers" (rule 19, DESIGN §11) | Owner, 1 Dec 2026: budget and top bar in the cost → lever → effect style |
 | 11 | Automation notes move to `docs/AUTOMATION.md` | A plan of work, not a setup guide; DeepSeek is not adopted (roles per B21 unchanged) |
 | 12 | `src/engine/types.ts` stays (the live `state.ts` imports it); only `simulation.ts` and `migrate.ts` are deleted (PL2) | Deleting `types.ts` breaks the Vite build |
+
+### 0.1 v3.2 (2 Dec 2026, ledger B89): lessons from the external audit
+
+The owner asked for the review to sharpen the plan, not to order changes. Nothing is cut and no scope moves. The review and what was done with each point are in `docs/REVIEW_2026-12-02_external_audit.md`. New tickets are in §4 (V3.2 new tickets): AND9, AND10, SV7, MAP6, RL7, REV0, GIT1, CI1. Habits adopted:
+- **Check the plan against the tree.** Before a wave starts, `tools/coord.py audit` and the board are read, so a ticket already merged is not planned twice.
+- **Platform rules are tickets, not surprises.** Play deadlines, WebView limits and GPU memory have an owner and a gate (AND9, AND10, SV7, MAP6, RL7).
+- **Repository weight is watched, never rewritten without the owner** (GIT1).
+- **Facts from outside are verified at the source before they enter the plan** (the Play target level was checked on Google's page; one date in the review, 1 Feb 2027 for 16 KB, was not confirmed).
 
 ## 1. Rules (one list; the archived plans' rule lists are retired)
 
@@ -86,6 +94,7 @@ Goal: the game looks and feels like a modern grand strategy game on the Galaxy A
 Ticket numbers: FIG1 #558, FIG2 #559, FIG3 #560, BLN1 #561 to BLN5 #565, UNIT1 #566, NB1 #567, AI1 #568, AI2 #569, NB2 #570, AUTO1 #571, AUTO2 #572, AUTO3 #573.
 6. **Process freeze:** until the owner signs off the presentation on the A56 (30-minute session), no new CI, process or documentation tickets are opened, except for fixes to what exists. Engine feature tickets wait unless they are in items 1 to 5.
 7. **Gate P:** map at 915x412 shows relief, borders, units and buildings; pan and zoom feel smooth on the A56; three screens built from approved Figma frames; owner says yes.
+8. **Map and look owner (owner, 4 Dec 2026, B104–B107):** Claude owns every map and look ticket, with full briefs for Claude Sonnet and Haiku agents; the Figma map frame is redesigned as a real atlas first; armies are tabletop pieces; map option B, a gentle tilt up close (B108, #647); until Fri 11 Dec 2026 at least 7 of every 10 merged changes are visible on the phone. Order: `docs/MAP_LOOK_ORDER.md`.
 
 ### 3.1 Wave 0: unblock (days)
 Merge or close every open PR with green CI (first #471, the `ext` scaffold). Owner settings: PB2 branch protection, Pages on.
@@ -97,6 +106,7 @@ Merge or close every open PR with green CI (first #471, the `ext` scaffold). Own
 - **Saves and UI:** SV1–SV4, **SV6**, FX6, UI10, UI11, AUD3.
 - **Simulation off the screen thread:** **VM1**, then AND7 (#91) once SV6 has merged.
 - **Android gate:** AND3 (#80) in week 1 so the owner tests on the Galaxy A56 throughout, AND4 (#81), AND5 (#86), AND6 (#90), PL8, PL9 (#141), DEP1 (#142), **MAP0**.
+- **Android and Play hardening (v3.2):** AND9 (API 36, safe areas, back), AND10 (16 KB check), SV7 (native save backup, after SV1), CI1, GIT1. MAP6 follows MAP0; RL7 and REV0 start early because they have waiting time (14 days, owner's console check).
 
 **Gate:** stress tier green (0 crashes, 0 invariant breaks including QA6, 0 resume divergences, 0 phantom income); `ui_sweep.py` 0 violations; AND4 and PL8 pass on the A56; owner picks the map engine (MAP0).
 
@@ -469,6 +479,18 @@ Size: S under 60k tokens; M one day; L split first. "After": tickets that must m
 | UIR2 | Budget sheet in the cost → lever → effect style: spending sliders with money in, projected effect out (no `rng()` draw), adviser's mark, Apply and Cancel only; effect numbers open CAUSE1 | M | UIR1 | Preview equals the applied result next month; 44 px; fits 640x360 |
 | UIR3 | Top bar: five headline numbers with trends, each one tap to its page, inside the 15% strip limit | S | UIR1 | Layout audit 0 violations at 915x412 and 640x360 |
 | H6 | Events for Europe, the Americas and Asia built from scratch (see §R) | L | HI1 | Count and spread by region and decade in §T bands; audited by HI7 |
+
+### V3.2 New tickets (2 Dec 2026, ledger B89)
+| Id | Ticket | Size | After | Acceptance |
+|---|---|---|---|---|
+| AND9 (#500) | Play target API 36, edge-to-edge safe areas, predictive back | S | AND3 | HUD not clipped on the A56 at 915x412; back works |
+| AND10 (#501) | 16 KB native-library alignment check in CI | S | AND3 | CI fails on a misaligned library; plugins pass |
+| SV7 (#502) | Native save backup ring (3 generations, survives WebView eviction) | M | SV1 | IndexedDB wiped in a test, last save restored; empty state never replaces a backup |
+| MAP6 (#503) | Map texture and GPU memory budget (compressed textures, labels, context loss) | M | MAP0 | 30-minute soak on the A56, no context loss |
+| RL7 (#504) | Closed test with 12 or more testers for 14 days | S | RL1 | Play Console shows the requirement met; RL4 waits for it |
+| REV0 (#505) | Owner check of Play merchant and payments eligibility | S | — | Written answer in STATUS.md before REV1 |
+| GIT1 (#506) | Stop repository weight growing (raw data, screenshots) | S | — | Size report; no history rewrite without the owner |
+| CI1 (#507) | Map the 16 workflows to the four tiers | S | — | Table merged; nothing deleted without a replacement |
 
 ## T. Targets (one table; measured by the seeds and stress tiers)
 

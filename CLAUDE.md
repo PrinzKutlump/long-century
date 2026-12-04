@@ -87,6 +87,16 @@ Then the flags and interface files (build.py appends these after the engine list
 - Map at least 55% of the screen width when a panel is open.
 - Rail plus top strip at most 15% of the screen.
 
+## Shared rules for every agent (owner, 4 Dec 2026, ledger B102, #627)
+Claude, Codex and Gemini follow the same rules: this file, read through AGENTS.md (Codex) and GEMINI.md (Gemini). Work is shared through the claims board, not by folder ownership.
+- Change code step by step; never rewrite a working part in one pass. Commit `d80b29e` is the baseline before the presentation reset (to be tagged `v0-baseline` by the owner).
+- New code never tests a nation tag (`=== "GBR"`); nation differences come from data (rule 1).
+- Province map (MAPID1 #630): province id = R + G*256 (16-bit, ocean 0), read with integer `texelFetch`; owner compared as an integer byte, never a float epsilon; the tap picker is a `Uint16Array`, decoded once, canvas freed. Static map memory at most 80.25 MiB at 4096 wide, 20.25 MiB at 2048 wide.
+- The PixiJS renderer handles `webglcontextlost` and `webglcontextrestored` (Android drops GPU memory when the player switches apps).
+- Geodata only from Natural Earth (public domain), OpenHistoricalMap (CC0) and Cliopatria (CC BY 4.0, credited in NOTICE.md). Never GPL data such as `aourednik/historical-basemaps`.
+- No public chat and no in-game browser of other players' content in 1.0 (store rules). Custom scenarios, if any, are local files.
+- New screen text goes through the string table (UIB1 #632, competitive review R1).
+
 ## Report format (end of every ticket)
 100–150 words: commit, observed result with numbers, tests run, first remaining risk. Full logs stay in GitHub artifacts; quote only the first failing test, seed, month and state difference.
 
