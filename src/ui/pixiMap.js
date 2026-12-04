@@ -36,6 +36,7 @@ export function createPixiMapController() {
   let app = null;
   let usePixi = false;
   let initializing = null;
+  let geometry;
   let mounting = null;
 
   let worldRoot = null;
@@ -84,6 +85,13 @@ export function createPixiMapController() {
       const w = Math.max(320, Math.round(rect.width || 800));
       const h = Math.max(240, Math.round(rect.height || 600));
       try {
+        geometry ??= await import("./mapGeometry.json").then(({ default: paths }) => new Map(
+          Object.entries(paths).map(([id, rings]) => [id, rings.map((ring) => {
+            const points = [];
+            for (let i = 0; i < ring.length; i += 2) points.push([ring[i], ring[i + 1]]);
+            return points;
+          })])
+        )).catch(() => null);
         const instance = new Application();
         await instance.init({
           canvas: canvasEl,
@@ -206,7 +214,7 @@ export function createPixiMapController() {
     for (const w of WORLD.provs) {
       const p = runtime.P ? runtime.P(w.id) : G.prov?.[w.id];
       if (!p) continue;
-      const rings = runtime.provPts ? runtime.provPts(w) : [];
+      const rings = geometry?.get(w.id) ?? runtime.provPts?.(w) ?? [];
       if (!rings.length) continue;
 
       const fillHex = parseColorCss(runtime.provColor ? runtime.provColor(p) : "#ece4cf");
