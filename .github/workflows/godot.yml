@@ -12,6 +12,19 @@ permissions:
   contents: read
 
 jobs:
+  quick:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 2
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '9.0.x'
+      - run: |
+          node sim/LongCentury.Tests/generate-fixture.mjs
+          git diff --exit-code -- sim/LongCentury.Tests/seed7.txt
+          dotnet test sim/LongCentury.Tests/LongCentury.Tests.csproj --configuration Release
+
   android:
     runs-on: ubuntu-24.04
     timeout-minutes: 20
@@ -24,6 +37,9 @@ jobs:
         with:
           distribution: temurin
           java-version: '17'
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '9.0.x'
       - uses: android-actions/setup-android@v3
       - name: Install Android tools
         run: sdkmanager "build-tools;$BUILD_TOOLS" "platforms;android-35"
@@ -31,15 +47,15 @@ jobs:
         run: |
           test "$(cat godot/VERSION)" = "$GODOT_VERSION"
           release="https://github.com/godotengine/godot-builds/releases/download/$GODOT_VERSION"
-          editor="Godot_v${GODOT_VERSION}_linux.x86_64"
+          editor="Godot_v${GODOT_VERSION}_mono_linux_x86_64"
           curl -fsSL --retry 3 "$release/$editor.zip" -o /tmp/godot.zip
           unzip -q /tmp/godot.zip -d "$RUNNER_TEMP"
-          mv "$RUNNER_TEMP/$editor" "$RUNNER_TEMP/godot"
-          echo "$RUNNER_TEMP" >> "$GITHUB_PATH"
-          curl -fsSL --retry 3 "$release/Godot_v${GODOT_VERSION}_export_templates.tpz" -o /tmp/templates.zip
-          template_dir="$HOME/.local/share/godot/export_templates/${GODOT_VERSION/-/.}"
+          mv "$RUNNER_TEMP/$editor/${editor%_x86_64}.x86_64" "$RUNNER_TEMP/$editor/godot"
+          echo "$RUNNER_TEMP/$editor" >> "$GITHUB_PATH"
+          curl -fsSL --retry 3 "$release/Godot_v${GODOT_VERSION}_mono_export_templates.tpz" -o /tmp/templates.zip
+          template_dir="$HOME/.local/share/godot/export_templates/${GODOT_VERSION/-/.}.mono"
           mkdir -p "$template_dir"
-          unzip -j /tmp/templates.zip templates/android_debug.apk -d "$template_dir"
+          unzip -j /tmp/templates.zip "templates/android_*" -d "$template_dir"
       - name: Configure Android export
         run: |
           mkdir -p "$HOME/.config/godot" "$HOME/.android"
