@@ -74,3 +74,25 @@ Fewer pictures (the gate can ship with 40 events and 8 loading backgrounds), mor
 - `docs/assets.json` row per picture: path, kind `AI`, tool, model, prompt, date, reviewer, sha256, ticket.
 - `python3 tools/assets_check.py` must pass in the PR; dist size budget stays under test_art_budget.js (pictures ship as separate files, loaded on demand).
 - Tickets: ASSETCARD1 (style card and batch card B1, Claude), IMGPREP1 (`tools/img_prep.py`, Codex), IMGB1 (trial batch, owner and Claude). B2 to B6 are opened when B1 passes.
+
+### Preparing a batch
+
+Install Pillow in the Python environment used for asset work (`python3 -m pip install Pillow`).
+Pillow uses the [MIT-CMU licence](https://github.com/python-pillow/Pillow/blob/main/LICENSE).
+The tool uses Pillow's Lanczos resampling for both shrinking and enlarging images.
+For a unit cut-out, supply an alpha PNG or pass `--masks` with grayscale PNGs
+named like the input stems. Black is transparent and white is opaque. Masks must
+match the oriented source dimensions. The tool uses no segmentation model.
+
+Run from the repository root with the source folder, an output folder inside
+`assets/` or `public/assets/`, and the batch's exact target size.
+
+```sh
+python3 tools/img_prep.py incoming assets/batch --size 1024 1024 --metadata provenance.json
+python3 tools/assets_check.py
+```
+
+Key the metadata JSON by source filename. Each entry supplies `kind`, `license`,
+and the provenance required by the asset manifest. For example, the entry for an
+original illustration could be `{"unit.png":{"kind":"unit","license":"original"}}`.
+AI entries also need `tool`, `prompt`, `created`, and `reviewed_by`.

@@ -1,12 +1,14 @@
-// Run with Node and GDAL: node art/geo/spike.mjs LAND.geojson art/geo/anchors.csv src/world.js OUTPUT_DIR
+// Run with Node and GDAL: node art/geo/spike.mjs LAND.geojson art/geo/anchors.csv data/world/world.json OUTPUT_DIR
 import {readFileSync, writeFileSync, mkdirSync} from 'node:fs';
 import {spawnSync} from 'node:child_process';
 import {join} from 'node:path';
 
 const [landFile, anchorsFile, worldFile, output] = process.argv.slice(2);
-if (!output) throw Error('Supply land, anchors, world.js and output paths');
+if (!output) throw Error('Supply land, anchors, world JSON and output paths');
 const json = (path) => JSON.parse(readFileSync(path, 'utf8'));
-const provinces = JSON.parse(readFileSync(worldFile, 'utf8').match(/const WORLD\s*=\s*(\{.*\});/)[1]).provs;
+const worldSource = readFileSync(worldFile, 'utf8');
+const legacyWorld = worldSource.match(/const WORLD\s*=\s*(\{.*\});/);
+const provinces = JSON.parse(legacyWorld?.[1] ?? worldSource).provs;
 const rings = json(landFile).features.flatMap(({geometry}) =>
   (geometry.type === 'Polygon' ? [geometry.coordinates] : geometry.coordinates).flat());
 const anchors = new Map(readFileSync(anchorsFile, 'utf8').trim().split('\n').slice(1).map(row => {

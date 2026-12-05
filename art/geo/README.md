@@ -6,7 +6,7 @@ The CSV joins game provinces to representative Natural Earth populated places. S
 
 Reproduce with Node and GDAL:
  
-    node art/geo/spike.mjs /path/to/ne_50m_land.geojson art/geo/anchors.csv src/world.js out
+    node art/geo/spike.mjs /path/to/ne_50m_land.geojson art/geo/anchors.csv data/world/world.json out
 
 Use Natural Earth commit ca96624a56bd078437bca8184e78163e5039ad19 for land and populated places. Land GeoJSON SHA-256 is e874b27a51d146452be360cafb3cc50c86001074a67d534113e6534682f9826b. The report was produced against the 184-province checkpoint map. The script checks that every input province has an anchor.
 

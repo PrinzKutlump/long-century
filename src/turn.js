@@ -153,7 +153,7 @@ function execCommand(actor,command,options){
  const province=P(command.province);
  if(!province||province.o!==country.tag||province.ctl!==country.tag)return {ok:false,why:"We do not control this province."};
  let result;
- if(kind==="rail")result=railCan(country,province);
+ if(kind==="rail")result=railCan(country,province,command.target);
  else if(kind==="factory"){
   if(!Object.hasOwn(RECIPE,command.good))return {ok:false,why:"Unknown factory type."};
   result=facCan(country,province,command.good);

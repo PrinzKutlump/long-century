@@ -23,3 +23,4 @@ For automatic code review. Flag only real problems, each tied to a rule below; s
 - Disabled buttons must say why, in plain English. Costly or irreversible orders ask for confirmation.
 - No credentials, personal details or raw Correlates of War files. Art must be original, CC0, public domain or logged AI in docs/ASSETS.md.
 - A PR needs `Closes #<ticket>`, `Ledger: <id>` and `Agent: <name>` lines.
+- Shared rules (CLAUDE.md, "Shared rules for every agent"): flag new nation-tag checks, a `Uint32Array` or float-epsilon province picker, a map renderer with no context-lost handler, GPL geodata, and public chat or user-content browsing.

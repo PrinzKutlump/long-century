@@ -197,6 +197,25 @@ test("Sim worker handler runs ping, newGame, advance, pack, and unpack identical
   assert.equal(saved._bqDoneMonth, undefined);
   assert.equal(saved._playerState, undefined);
   assert.equal(saved.prov[provinceId]._causes, undefined);
+  for (const [metadata, message] of [
+    [{ saveSchema: saved.saveSchema + 1 }, "unsupported save rules"],
+    [{ ruleset: "unknown" }, "unsupported save rules"],
+    [{ modelRev: saved.modelRev + 1 }, "save from a newer model revision"]
+  ]) {
+    sandbox.editedSave = JSON.stringify({ ...saved, ...metadata });
+    assert.throws(() => vm.runInContext("unpack(editedSave)", sandbox), { message });
+    sandbox.self.onmessage({ data: { type: "unpack", saveText: sandbox.editedSave } });
+    assert.equal(sent.at(-1).ok, false);
+    assert.equal(sent.at(-1).error, message);
+    assert.equal(vm.runInContext("pack()", sandbox), mainSave);
+  }
+
+  const legacySave = fs.readFileSync(path.join(ROOT, "testdata/prev_build_save.txt"), "utf8").trim();
+  sandbox.legacySave = legacySave;
+  assert.doesNotThrow(() => vm.runInContext("unpack(legacySave)", sandbox));
+  sandbox.self.onmessage({ data: { type: "unpack", saveText: legacySave } });
+  assert.equal(sent.at(-1).ok, true, sent.at(-1).error);
+
 });
 
 test("Android copies browser saves once and keeps native saves across restart", async t => {

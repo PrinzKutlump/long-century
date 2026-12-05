@@ -9,7 +9,8 @@ const VOTEW=[{ARI:1,CAP:1,BUR:.6,CLE:.6,OFF:.6,ART:0,CLK:0,CRA:0,FAR:0,LAB:0,SOL
  {ARI:1,CAP:1,BUR:1,CLE:1,OFF:1,ART:1,CLK:1,CRA:1,FAR:1,LAB:1,SOL:.5,SLA:0},{ARI:1,CAP:1,BUR:1,CLE:1,OFF:1,ART:1,CLK:1,CRA:1,FAR:1,LAB:1,SOL:1,SLA:0}];
 const ideoOK=k=>IDEOS[k].y<=yearOf(G.t);
 function setRuling(c,k){c.ideo=k;const pp=PARTY_OF[k];c.econ=pp.econ;c.trade=pp.trade;c.cit=pp.cit;if(c.tariff>TRADE[c.trade].max)c.tariff=TRADE[c.trade].max;}
-function votes(c){const lv=c.reforms.vote||0,W=VOTEW[lv],v={};for(const k of IK)v[k]=0;for(const p of provsOf(c.tag)){if(!p.col)continue;for(const q of p.pops){if(!accepted(c,q.c)&&c.cit!=="res")continue;const w=q.n*(W[q.t]||0);if(!w)continue;for(const k of IK)if(ideoOK(k))v[k]+=(q.id[k]||0)*w;}}return v;}
+function votes(c){const lv=c.reforms.vote||0,W=VOTEW[lv],v={};for(const k of IK)v[k]=0;for(const p of provsOf(c.tag)){if(!p.col)continue;for(const q of p.pops){if(!accepted(c,q.c)&&c.cit!=="res")continue;const w=q.n*(W[q.t]||0);if(!w)continue;
+  for(const k of IK)if(ideoOK(k))v[k]+=(q.id[k]||0)*w;}}return v;}
 function upperHouse(c){const v={};for(const k of IK)v[k]=0;for(const p of provsOf(c.tag))for(const q of p.pops){const s=PTYPES[q.t].s;if(s===0)continue;const w=q.n*(s===2?3:1);for(const k of IK)v[k]+=(q.id[k]||0)*w;}let t=0;for(const k in v)t+=v[k];for(const k in v)v[k]=t?v[k]/t:0;return v;}
 function election(c){const v=votes(c);let t=0,best=c.ideo,bv=-1;for(const k in v){t+=v[k];if(v[k]>bv){bv=v[k];best=k;}}if(!t)return;
  const old=c.ideo;c.lastVote={};for(const k in v)c.lastVote[k]=r2(v[k]/t);if(c.reforms.parties<2&&rng()<.5)best=old;setRuling(c,best);

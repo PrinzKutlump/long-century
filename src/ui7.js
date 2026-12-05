@@ -51,29 +51,10 @@ function showCabinetReport(offset=0){
  </div></div>`);
 }
 
-function showAdvance(){
- openModal(`<div class="msheet" tabindex="-1"><div class="sh-h"><h2>Advance time</h2><button class="x" data-a="close" aria-label="Close">×</button></div>
- <div class="row">${[3,6,12,0].map(n=>`<button class="btn sm" data-a="advance" data-n="${n}">${n?n+" months":"Until interrupted"}</button>`).join("")}</div>
- <p class="small muted">Always pauses for decisions, attacks on your country, and lost or occupied provinces.</p>
- ${swHTML("stopWar","Pause when joining a war",OPT("stopWar",1)!==0)}
- ${swHTML("stopDefault","Pause on a sovereign default",OPT("stopDefault",1)!==0)}
- ${swHTML("stopProjects","Pause on project or agenda completion",OPT("stopProjects",0)!==0)}
- ${swHTML("stopReport","Open annual cabinet reports and pause auto-advance",OPT("stopReport",0)!==0)}</div>`);
-}
-
 Object.assign(ACT,{
  cabinetreport:d=>showCabinetReport(Number(d.o)||0),
- play:()=>{if(UI.play)setPlay(0);else showAdvance();},
- advance:d=>{closeModal();UI.advanceTo=Number(d.n)?G.t+Number(d.n):null;setPlay(1);}
+ play:()=>setPlay(UI.play?0:1)
 });
-
-const previousCampaignOption=ACT.opt;
-ACT.opt=d=>{
- if(!["stopWar","stopDefault","stopProjects","stopReport"].includes(d.k))return previousCampaignOption(d);
- const fallback=d.k==="stopWar"||d.k==="stopDefault"?1:0;
- OPTS(d.k,OPT(d.k,fallback)===0?1:0);
- showAdvance();
-};
 
 function punjabChallengeHTML(c){
  if(c.tag!=="PUN")return "";

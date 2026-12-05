@@ -85,10 +85,7 @@ function unpack(z){
  g.plist=WORLD.provs.map(w=>g.prov[w.id]);
  if(g.plist.some(p=>!p||!Array.isArray(p.pops)||!Array.isArray(p.build)||!Array.isArray(p.factories)))
   throw new Error("bad provinces");
- if(g.saveSchema!==undefined&&(![2,SAVE_SCHEMA].includes(g.saveSchema)||g.ruleset!==SAVE_RULESET))
-  throw new Error("unsupported save rules");
- if(g.modelRev!==undefined&&(!Number.isSafeInteger(g.modelRev)||g.modelRev<1||g.modelRev>MODEL_REV))throw new Error("save from a newer model revision");
- const savedRev=g.modelRev===undefined?null:g.modelRev;
+ const savedRev=validateSaveVersion(g);
  delete g.saveSchema;
  delete g.modelRev;
  delete g.ruleset;
@@ -289,7 +286,7 @@ ally:d=>{const r=allyDo(me(),d.t);toast(r.txt||r.why);render();},
 influence:d=>{const r=influenceDo(me(),d.t);toast(r.txt||r.why);render();},
  cheat:()=>{if(!LC_TEST_BUILD)return;me().tr+=1e8;G.cheat=(G.cheat||0)+1;toast("£100 million added to the treasury.");render();openSettings();},
  bld:d=>{const p=P(d.p),r=d.b==="rail"?(railCan(me(),p).ok?(startRail(me(),p),{ok:true,txt:"Railway works begin in "+p.n+"."}):{ok:false,txt:railCan(me(),p).why}):startBld(me(),p,d.b);toast(r.txt||r.why);openSheet(provHTML(p));},
- gw:d=>{const r=startGW(me(),d.id);toast(r.txt);render();},dec:d=>{const r=takeDecision(me(),d.id);toast(r.txt);if(r.ok&&window.AUD)AUD.sfx&&AUD.sfx("seal");render();},
+ gw:d=>{const r=startGW(me(),d.id);toast(r.txt);render();},dec:d=>{const r=takeDecision(me(),d.id);toast(r.txt);if(r.ok&&typeof SND!=="undefined")SND.play("seal");render();},
  save:()=>{SAVES.set("vic.slot",pack()).then(()=>toast("Saved."),()=>toast("This browser will not let us save."));},load:()=>{let z=null;try{z=SAVES.get("vic.slot");}catch(e){}if(!z){toast("No save.");return;}try{unpack(z);buildMap();render();toast("Loaded.");}catch(e){toast("That save could not be read.");}},
  export:()=>{const z=pack();navigator.clipboard&&navigator.clipboard.writeText(z).then(()=>toast("Copied the save to the clipboard ("+Math.round(z.length/1024)+" KB)."),()=>prompt("Copy this save:",z));},
  import:()=>{const z=prompt("Paste a save:");if(!z)return;try{unpack(z.trim());buildMap();render();toast("Loaded.");}catch(e){toast("That save could not be read.");}},
@@ -319,7 +316,6 @@ function toast(t){const e=$("#ticker");if(!e)return;UI.tk=t;e.className="flash";
  if(UI.tab==="map"&&$("#app").classList.contains("atlas")){let f=$("#tkf");if(!f){f=document.createElement("div");f.id="tkf";f.setAttribute("role","status");$("header.top").appendChild(f);}f.textContent=t;f.hidden=false;clearTimeout(UI._tkt);UI._tkt=setTimeout(()=>{f.hidden=true;},4500);const l=$("#stats .tkl");if(l)l.textContent=t;}}
 function hdrX(v){UI.hx=v;if(v){const f=$("#tkf");if(f)f.hidden=true;}const a=$("#app");if(a)a.classList.toggle("hx",!!v);const b=$("#hdr .xp");if(b)b.setAttribute("aria-expanded",String(!!v));}
 ACT.hdrx=()=>hdrX(!UI.hx);
-function unreadN(){if(UI.readM===undefined)return 0;let n=0;for(const m of G.msgs){if(m===UI.readM)break;if(m.txt.includes(me().n)&&++n>=9)break;}return n;}
 function drawTop(){const c=me(),st=c.stat,war=c.war.length,rank=G.rank.indexOf(c.tag)+1,N=st.N||{},nf=natFig(c),net=st.net||0,atlas=UI.tab==="map",app=$("#app");
  if(app.classList.contains("atlas")!==atlas){app.classList.toggle("atlas",atlas);UI.mr=null;}if(!atlas&&UI.hx)UI.hx=false;app.classList.toggle("hx",!!UI.hx);
  if(atlas)$("#hdr").innerHTML=`<span class="crest">${flagSVG(c.formed||c.tag,"cf")}</span><button class="when xp" data-a="hdrx" aria-expanded="${!!UI.hx}" aria-label="National figures: treasury ${esc(moneyS(c.tr))}${war?", at war":""}. Tap to ${UI.hx?"fold":"unfold"}."><span class="month">${MONTHS[monthOf(G.t)].slice(0,3)} ${yearOf(G.t)}</span><span class="hsum"><span class="st">${esc(moneyS(c.tr))}</span>${war?'<span class="wr">at war</span>':""}${CHEV}</span></button><div class="acts"><button class="hb ${UI.play?"on":""}" data-a="play" aria-label="${UI.play?"Pause":"Advance time"}">${UI.play?"❚❚":"»"}</button><button class="hb" data-a="more" aria-label="More pages and settings">${ic("disp")}${UI.autosaveFailed?'<span class="bdg" aria-label="Autosave failed">!</span>':""}</button><button class="end" data-a="end" data-month="${G.t}">End month</button></div>`;
