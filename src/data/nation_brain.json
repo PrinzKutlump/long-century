@@ -1,0 +1,865 @@
+{
+ "version": 1,
+ "note": "Data only. One evaluator (AI1) reads this for every nation; no nation has its own rule (rule 1). Weights 0-10; temper values 0-1; years bound when a goal is active.",
+ "goal_vocabulary": [
+  "expand_land",
+  "unify_nation",
+  "hold_empire",
+  "protect_trade",
+  "modernise",
+  "retake_lost",
+  "buffer_state",
+  "balance_power",
+  "stay_neutral",
+  "reform_state",
+  "industrialise",
+  "colonise"
+ ],
+ "nations": [
+  {
+   "tag": "GBR",
+   "name": "Britain",
+   "goals": [
+    {
+     "goal": "protect_trade",
+     "weight": 5,
+     "from_year": 1836,
+     "to_year": 1936
+    },
+    {
+     "goal": "balance_power",
+     "weight": 5,
+     "from_year": 1836,
+     "to_year": 1936
+    },
+    {
+     "goal": "hold_empire",
+     "weight": 4,
+     "from_year": 1836,
+     "to_year": 1936
+    },
+    {
+     "goal": "colonise",
+     "weight": 3,
+     "from_year": 1836,
+     "to_year": 1936
+    }
+   ],
+   "rivals": [
+    "RUS",
+    "FRA"
+   ],
+   "friends": [
+    "NED",
+    "POR"
+   ],
+   "temper": {
+    "ambition": 0.5,
+    "caution": 0.7,
+    "trade": 0.95,
+    "prestige": 0.7,
+    "ideology": 0.4
+   },
+   "note": "Navy first; no continental land wars unless the balance breaks."
+  },
+  {
+   "tag": "FRA",
+   "name": "France",
+   "goals": [
+    {
+     "goal": "expand_land",
+     "weight": 4,
+     "from_year": 1836,
+     "to_year": 1936
+    },
+    {
+     "goal": "retake_lost",
+     "weight": 3,
+     "from_year": 1815,
+     "to_year": 1936
+    },
+    {
+     "goal": "colonise",
+     "weight": 3,
+     "from_year": 1836,
+     "to_year": 1936
+    },
+    {
+     "goal": "balance_power",
+     "weight": 2,
+     "from_year": 1836,
+     "to_year": 1936
+    }
+   ],
+   "rivals": [
+    "PRU",
+    "GBR"
+   ],
+   "friends": [
+    "SPA"
+   ],
+   "temper": {
+    "ambition": 0.7,
+    "caution": 0.5,
+    "trade": 0.6,
+    "prestige": 0.9,
+    "ideology": 0.5
+   },
+   "note": "Wants glory and the Rhine; checks itself against Britain."
+  },
+  {
+   "tag": "PRU",
+   "name": "Prussia",
+   "goals": [
+    {
+     "goal": "unify_nation",
+     "weight": 6,
+     "from_year": 1836,
+     "to_year": 1871
+    },
+    {
+     "goal": "expand_land",
+     "weight": 3,
+     "from_year": 1836,
+     "to_year": 1936
+    },
+    {
+     "goal": "balance_power",
+     "weight": 3,
+     "from_year": 1836,
+     "to_year": 1936
+    }
+   ],
+   "rivals": [
+    "AUS",
+    "FRA"
+   ],
+   "friends": [
+    "RUS"
+   ],
+   "temper": {
+    "ambition": 0.8,
+    "caution": 0.6,
+    "trade": 0.5,
+    "prestige": 0.6,
+    "ideology": 0.4
+   },
+   "note": "Customs union first, then leadership of the German states."
+  },
+  {
+   "tag": "AUS",
+   "name": "Austria",
+   "goals": [
+    {
+     "goal": "hold_empire",
+     "weight": 6,
+     "from_year": 1836,
+     "to_year": 1936
+    },
+    {
+     "goal": "balance_power",
+     "weight": 4,
+     "from_year": 1836,
+     "to_year": 1936
+    },
+    {
+     "goal": "buffer_state",
+     "weight": 3,
+     "from_year": 1836,
+     "to_year": 1936
+    }
+   ],
+   "rivals": [
+    "PRU",
+    "SAR",
+    "RUS"
+   ],
+   "friends": [],
+   "temper": {
+    "ambition": 0.4,
+    "caution": 0.8,
+    "trade": 0.4,
+    "prestige": 0.7,
+    "ideology": 0.2
+   },
+   "note": "Defends a patchwork empire; fears nationalism more than any rival."
+  },
+  {
+   "tag": "RUS",
+   "name": "Russia",
+   "goals": [
+    {
+     "goal": "expand_land",
+     "weight": 5,
+     "from_year": 1836,
+     "to_year": 1936
+    },
+    {
+     "goal": "retake_lost",
+     "weight": 2,
+     "from_year": 1836,
+     "to_year": 1936
+    },
+    {
+     "goal": "hold_empire",
+     "weight": 4,
+     "from_year": 1836,
+     "to_year": 1936
+    },
+    {
+     "goal": "modernise",
+     "weight": 3,
+     "from_year": 1855,
+     "to_year": 1936
+    }
+   ],
+   "rivals": [
+    "OTT",
+    "GBR"
+   ],
+   "friends": [
+    "PRU"
+   ],
+   "temper": {
+    "ambition": 0.8,
+    "caution": 0.5,
+    "trade": 0.3,
+    "prestige": 0.8,
+    "ideology": 0.2
+   },
+   "note": "Wants the Straits and warm-water ports; reform after defeats."
+  },
+  {
+   "tag": "OTT",
+   "name": "Ottoman Empire",
+   "goals": [
+    {
+     "goal": "hold_empire",
+     "weight": 6,
+     "from_year": 1836,
+     "to_year": 1936
+    },
+    {
+     "goal": "reform_state",
+     "weight": 5,
+     "from_year": 1836,
+     "to_year": 1936
+    },
+    {
+     "goal": "balance_power",
+     "weight": 3,
+     "from_year": 1836,
+     "to_year": 1936
+    }
+   ],
+   "rivals": [
+    "RUS"
+   ],
+   "friends": [
+    "GBR"
+   ],
+   "temper": {
+    "ambition": 0.3,
+    "caution": 0.8,
+    "trade": 0.4,
+    "prestige": 0.6,
+    "ideology": 0.3
+   },
+   "note": "Survival through reform and playing the powers against each other."
+  },
+  {
+   "tag": "USA",
+   "name": "United States",
+   "goals": [
+    {
+     "goal": "expand_land",
+     "weight": 5,
+     "from_year": 1836,
+     "to_year": 1900
+    },
+    {
+     "goal": "industrialise",
+     "weight": 5,
+     "from_year": 1836,
+     "to_year": 1936
+    },
+    {
+     "goal": "stay_neutral",
+     "weight": 3,
+     "from_year": 1836,
+     "to_year": 1914
+    }
+   ],
+   "rivals": [
+    "GBR",
+    "MEX"
+   ],
+   "friends": [],
+   "temper": {
+    "ambition": 0.7,
+    "caution": 0.5,
+    "trade": 0.7,
+    "prestige": 0.5,
+    "ideology": 0.6
+   },
+   "note": "Continental growth, then industry; avoids foreign entanglements."
+  },
+  {
+   "tag": "JAP",
+   "name": "Japan",
+   "goals": [
+    {
+     "goal": "modernise",
+     "weight": 6,
+     "from_year": 1853,
+     "to_year": 1936
+    },
+    {
+     "goal": "stay_neutral",
+     "weight": 5,
+     "from_year": 1836,
+     "to_year": 1853
+    },
+    {
+     "goal": "expand_land",
+     "weight": 4,
+     "from_year": 1890,
+     "to_year": 1936
+    }
+   ],
+   "rivals": [
+    "RUS",
+    "CHI"
+   ],
+   "friends": [
+    "GBR"
+   ],
+   "temper": {
+    "ambition": 0.6,
+    "caution": 0.6,
+    "trade": 0.6,
+    "prestige": 0.8,
+    "ideology": 0.3
+   },
+   "note": "Closed until forced open; then copies the powers fast."
+  },
+  {
+   "tag": "SAR",
+   "name": "Sardinia and Italy",
+   "goals": [
+    {
+     "goal": "unify_nation",
+     "weight": 6,
+     "from_year": 1836,
+     "to_year": 1871
+    },
+    {
+     "goal": "expand_land",
+     "weight": 3,
+     "from_year": 1836,
+     "to_year": 1936
+    },
+    {
+     "goal": "modernise",
+     "weight": 3,
+     "from_year": 1836,
+     "to_year": 1936
+    }
+   ],
+   "rivals": [
+    "AUS"
+   ],
+   "friends": [
+    "FRA"
+   ],
+   "temper": {
+    "ambition": 0.7,
+    "caution": 0.5,
+    "trade": 0.5,
+    "prestige": 0.6,
+    "ideology": 0.6
+   },
+   "note": "Leads Italian unification; needs a great-power friend."
+  },
+  {
+   "tag": "SPA",
+   "name": "Spain",
+   "goals": [
+    {
+     "goal": "hold_empire",
+     "weight": 4,
+     "from_year": 1836,
+     "to_year": 1936
+    },
+    {
+     "goal": "reform_state",
+     "weight": 3,
+     "from_year": 1836,
+     "to_year": 1936
+    },
+    {
+     "goal": "retake_lost",
+     "weight": 2,
+     "from_year": 1836,
+     "to_year": 1936
+    }
+   ],
+   "rivals": [
+    "FRA"
+   ],
+   "friends": [],
+   "temper": {
+    "ambition": 0.3,
+    "caution": 0.6,
+    "trade": 0.4,
+    "prestige": 0.7,
+    "ideology": 0.3
+   },
+   "note": "Civil strife at home; keeps what is left of the overseas empire."
+  },
+  {
+   "tag": "NED",
+   "name": "Netherlands",
+   "goals": [
+    {
+     "goal": "protect_trade",
+     "weight": 6,
+     "from_year": 1836,
+     "to_year": 1936
+    },
+    {
+     "goal": "stay_neutral",
+     "weight": 5,
+     "from_year": 1836,
+     "to_year": 1936
+    },
+    {
+     "goal": "hold_empire",
+     "weight": 3,
+     "from_year": 1836,
+     "to_year": 1936
+    }
+   ],
+   "rivals": [],
+   "friends": [
+    "GBR"
+   ],
+   "temper": {
+    "ambition": 0.2,
+    "caution": 0.9,
+    "trade": 0.9,
+    "prestige": 0.3,
+    "ideology": 0.2
+   },
+   "note": "Trade and colonies in the East Indies; avoids wars."
+  },
+  {
+   "tag": "BEL",
+   "name": "Belgium",
+   "goals": [
+    {
+     "goal": "stay_neutral",
+     "weight": 7,
+     "from_year": 1836,
+     "to_year": 1936
+    },
+    {
+     "goal": "protect_trade",
+     "weight": 4,
+     "from_year": 1836,
+     "to_year": 1936
+    },
+    {
+     "goal": "industrialise",
+     "weight": 4,
+     "from_year": 1836,
+     "to_year": 1936
+    }
+   ],
+   "rivals": [],
+   "friends": [
+    "GBR"
+   ],
+   "temper": {
+    "ambition": 0.1,
+    "caution": 0.9,
+    "trade": 0.8,
+    "prestige": 0.2,
+    "ideology": 0.5
+   },
+   "note": "Neutrality guaranteed by the powers; heavy industry."
+  },
+  {
+   "tag": "SWE",
+   "name": "Sweden",
+   "goals": [
+    {
+     "goal": "stay_neutral",
+     "weight": 6,
+     "from_year": 1836,
+     "to_year": 1936
+    },
+    {
+     "goal": "modernise",
+     "weight": 3,
+     "from_year": 1836,
+     "to_year": 1936
+    },
+    {
+     "goal": "buffer_state",
+     "weight": 2,
+     "from_year": 1836,
+     "to_year": 1936
+    }
+   ],
+   "rivals": [
+    "RUS"
+   ],
+   "friends": [],
+   "temper": {
+    "ambition": 0.1,
+    "caution": 0.9,
+    "trade": 0.5,
+    "prestige": 0.3,
+    "ideology": 0.3
+   },
+   "note": "Neutral, cautious, wary of Russia."
+  },
+  {
+   "tag": "DEN",
+   "name": "Denmark",
+   "goals": [
+    {
+     "goal": "stay_neutral",
+     "weight": 5,
+     "from_year": 1836,
+     "to_year": 1936
+    },
+    {
+     "goal": "retake_lost",
+     "weight": 3,
+     "from_year": 1864,
+     "to_year": 1936
+    },
+    {
+     "goal": "protect_trade",
+     "weight": 3,
+     "from_year": 1836,
+     "to_year": 1936
+    }
+   ],
+   "rivals": [
+    "PRU"
+   ],
+   "friends": [],
+   "temper": {
+    "ambition": 0.2,
+    "caution": 0.8,
+    "trade": 0.6,
+    "prestige": 0.3,
+    "ideology": 0.4
+   },
+   "note": "Small, trade-minded, nervous about Schleswig."
+  },
+  {
+   "tag": "POR",
+   "name": "Portugal",
+   "goals": [
+    {
+     "goal": "hold_empire",
+     "weight": 5,
+     "from_year": 1836,
+     "to_year": 1936
+    },
+    {
+     "goal": "colonise",
+     "weight": 3,
+     "from_year": 1836,
+     "to_year": 1936
+    },
+    {
+     "goal": "stay_neutral",
+     "weight": 4,
+     "from_year": 1836,
+     "to_year": 1936
+    }
+   ],
+   "rivals": [],
+   "friends": [
+    "GBR"
+   ],
+   "temper": {
+    "ambition": 0.2,
+    "caution": 0.8,
+    "trade": 0.4,
+    "prestige": 0.4,
+    "ideology": 0.3
+   },
+   "note": "Old ally of Britain; keeps Africa and the coasts."
+  },
+  {
+   "tag": "SWI",
+   "name": "Switzerland",
+   "goals": [
+    {
+     "goal": "stay_neutral",
+     "weight": 8,
+     "from_year": 1836,
+     "to_year": 1936
+    },
+    {
+     "goal": "industrialise",
+     "weight": 3,
+     "from_year": 1836,
+     "to_year": 1936
+    },
+    {
+     "goal": "protect_trade",
+     "weight": 3,
+     "from_year": 1836,
+     "to_year": 1936
+    }
+   ],
+   "rivals": [],
+   "friends": [],
+   "temper": {
+    "ambition": 0.0,
+    "caution": 1,
+    "trade": 0.6,
+    "prestige": 0.1,
+    "ideology": 0.5
+   },
+   "note": "Armed neutrality; no expansion."
+  },
+  {
+   "tag": "CHI",
+   "name": "China",
+   "goals": [
+    {
+     "goal": "hold_empire",
+     "weight": 6,
+     "from_year": 1836,
+     "to_year": 1936
+    },
+    {
+     "goal": "reform_state",
+     "weight": 4,
+     "from_year": 1860,
+     "to_year": 1936
+    },
+    {
+     "goal": "modernise",
+     "weight": 4,
+     "from_year": 1895,
+     "to_year": 1936
+    }
+   ],
+   "rivals": [
+    "JAP",
+    "GBR",
+    "RUS"
+   ],
+   "friends": [],
+   "temper": {
+    "ambition": 0.2,
+    "caution": 0.7,
+    "trade": 0.3,
+    "prestige": 0.7,
+    "ideology": 0.2
+   },
+   "note": "Defends its borders; reforms come late and under pressure."
+  },
+  {
+   "tag": "EGY",
+   "name": "Egypt",
+   "goals": [
+    {
+     "goal": "modernise",
+     "weight": 5,
+     "from_year": 1836,
+     "to_year": 1936
+    },
+    {
+     "goal": "expand_land",
+     "weight": 3,
+     "from_year": 1836,
+     "to_year": 1880
+    },
+    {
+     "goal": "reform_state",
+     "weight": 3,
+     "from_year": 1836,
+     "to_year": 1936
+    }
+   ],
+   "rivals": [
+    "OTT"
+   ],
+   "friends": [
+    "FRA",
+    "GBR"
+   ],
+   "temper": {
+    "ambition": 0.5,
+    "caution": 0.5,
+    "trade": 0.5,
+    "prestige": 0.5,
+    "ideology": 0.3
+   },
+   "note": "Muhammad Ali's heirs: modernise, loosen the Ottoman tie."
+  },
+  {
+   "tag": "BRA",
+   "name": "Brazil",
+   "goals": [
+    {
+     "goal": "hold_empire",
+     "weight": 4,
+     "from_year": 1836,
+     "to_year": 1936
+    },
+    {
+     "goal": "modernise",
+     "weight": 3,
+     "from_year": 1836,
+     "to_year": 1936
+    },
+    {
+     "goal": "expand_land",
+     "weight": 2,
+     "from_year": 1836,
+     "to_year": 1936
+    }
+   ],
+   "rivals": [
+    "ARG"
+   ],
+   "friends": [
+    "GBR"
+   ],
+   "temper": {
+    "ambition": 0.4,
+    "caution": 0.6,
+    "trade": 0.6,
+    "prestige": 0.4,
+    "ideology": 0.3
+   },
+   "note": "Keeps a huge country together; river-basin rivalry with Argentina."
+  },
+  {
+   "tag": "MEX",
+   "name": "Mexico",
+   "goals": [
+    {
+     "goal": "hold_empire",
+     "weight": 4,
+     "from_year": 1836,
+     "to_year": 1936
+    },
+    {
+     "goal": "reform_state",
+     "weight": 4,
+     "from_year": 1836,
+     "to_year": 1936
+    },
+    {
+     "goal": "retake_lost",
+     "weight": 3,
+     "from_year": 1836,
+     "to_year": 1860
+    }
+   ],
+   "rivals": [
+    "USA"
+   ],
+   "friends": [
+    "FRA"
+   ],
+   "temper": {
+    "ambition": 0.3,
+    "caution": 0.5,
+    "trade": 0.3,
+    "prestige": 0.5,
+    "ideology": 0.4
+   },
+   "note": "Unstable; defends against the northern neighbour."
+  },
+  {
+   "tag": "GRE",
+   "name": "Greece",
+   "goals": [
+    {
+     "goal": "expand_land",
+     "weight": 5,
+     "from_year": 1836,
+     "to_year": 1936
+    },
+    {
+     "goal": "unify_nation",
+     "weight": 4,
+     "from_year": 1836,
+     "to_year": 1936
+    },
+    {
+     "goal": "modernise",
+     "weight": 2,
+     "from_year": 1836,
+     "to_year": 1936
+    }
+   ],
+   "rivals": [
+    "OTT"
+   ],
+   "friends": [
+    "GBR",
+    "FRA"
+   ],
+   "temper": {
+    "ambition": 0.6,
+    "caution": 0.5,
+    "trade": 0.5,
+    "prestige": 0.5,
+    "ideology": 0.5
+   },
+   "note": "The Great Idea: bring Greeks under one flag."
+  },
+  {
+   "tag": "ARG",
+   "name": "Argentina",
+   "goals": [
+    {
+     "goal": "unify_nation",
+     "weight": 4,
+     "from_year": 1836,
+     "to_year": 1880
+    },
+    {
+     "goal": "modernise",
+     "weight": 3,
+     "from_year": 1836,
+     "to_year": 1936
+    },
+    {
+     "goal": "protect_trade",
+     "weight": 3,
+     "from_year": 1836,
+     "to_year": 1936
+    }
+   ],
+   "rivals": [
+    "BRA"
+   ],
+   "friends": [
+    "GBR"
+   ],
+   "temper": {
+    "ambition": 0.4,
+    "caution": 0.5,
+    "trade": 0.6,
+    "prestige": 0.4,
+    "ideology": 0.4
+   },
+   "note": "Federal strife first; later beef, wheat and railways."
+  }
+ ]
+}

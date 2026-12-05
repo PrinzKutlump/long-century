@@ -19,11 +19,15 @@ def main():
         if type(value) not in (int, float) or not math.isfinite(value) or not 0 < value <= limit:
             sys.exit(f"FAIL 1936 {metric}: {value!r}, limit {limit}")
 
-    expected = Path(__file__).with_name("state_hash.txt").read_text().strip()
-    actual = last.get("stateHash")
-    if actual != expected:
-        sys.exit(f"FAIL 1936 stateHash: {actual!r}, expected {expected}")
-    print(f"1936: {last['msPerMonth']} ms/month, {last['saveBytes']} bytes, stateHash {actual}")
+    for field, pin in (("stateHash", "state_hash.txt"), ("stateCoreHash", "state_core_hash.txt")):
+        expected = Path(__file__).with_name(pin).read_text().strip()
+        actual = last.get(field)
+        if actual != expected:
+            sys.exit(f"FAIL 1936 {field}: {actual!r}, expected {expected}")
+    print(
+        f"1936: {last['msPerMonth']} ms/month, {last['saveBytes']} bytes, "
+        f"stateHash {last['stateHash']}, stateCoreHash {last['stateCoreHash']}"
+    )
 
 
 if __name__ == "__main__":

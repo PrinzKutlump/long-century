@@ -1,17 +1,16 @@
+import "./styles/tokens.css";
 import "./ui.css";
 import "./ui3.css";
 import "./styles/modern.css";
 
 import { ASSET_MANIFEST, getProvinceSceneMeta } from "./platform/assetManifest.js";
 import { createStorageAdapter } from "./platform/storage.js";
-import { createAudioEngine } from "./platform/audio.js";
 import { setupPWAAndCapacitor } from "./platform/pwa.js";
 import { createSimClient } from "./platform/simClient.js";
 import { createPixiMapController } from "./ui/pixiMap.js";
 import { createInitialEngineState, getPlayerEngineState, syncInitialEngineState, advanceGameMonth } from "./engine/state.ts";
 
 const storage = createStorageAdapter();
-const audio = createAudioEngine();
 const simClient = createSimClient();
 const pixiMap = createPixiMapController();
 const pwa = setupPWAAndCapacitor({
@@ -26,7 +25,6 @@ const pwa = setupPWAAndCapacitor({
 window.LC_ASSETS = ASSET_MANIFEST;
 window.LC_ASSET_FN = { getProvinceSceneMeta };
 window.SAVES_V2 = storage;
-window.AUD = audio;
 window.LC_SIM = simClient;
 window.LC_PWA = pwa;
 window.LC_PIXIMAP = pixiMap;
@@ -81,10 +79,6 @@ function loadClassicRuntime() {
   });
 }
 
-// Unlock audio on first pointer or key interaction
-window.addEventListener("pointerdown", () => audio.unlock(), { once: true, passive: true });
-window.addEventListener("keydown", () => audio.unlock(), { once: true });
-
 // Periodic DOM synchronization with engine state changes
 setInterval(() => {
   if (typeof window !== "undefined" && window.G) {
@@ -99,7 +93,6 @@ storage
   .then(() => {
     const splash = document.getElementById("lc-boot-splash");
     if (splash) splash.remove();
-    audio.syncBadges();
     pwa.renderInstallButtons();
     updateGameDOM();
   })

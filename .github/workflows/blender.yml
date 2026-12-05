@@ -1,0 +1,78 @@
+name: Blender asset sample
+on:
+  schedule:
+    - cron: '37 1 * * *'
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - tools/blender/**
+      - .github/workflows/blender.yml
+
+permissions:
+  contents: read
+
+concurrency:
+  group: blender-sample-${{ github.event_name == 'pull_request' && github.ref || 'publish' }}
+  cancel-in-progress: false
+
+jobs:
+  render:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - run: |
+          sudo apt-get update
+          sudo apt-get install -y blender python3-pil
+      - run: |
+          blender -b -t 2 --python-exit-code 1 --python tools/blender/sample_unit.py -- "$RUNNER_TEMP/infantry.png"
+          /usr/bin/python3 tools/blender/package_unit.py "$RUNNER_TEMP/infantry.png"
+          python3 tools/assets_check.py
+      - uses: actions/upload-artifact@v7
+        with:
+          name: blender-unit-sample
+          path: |
+            public/assets/units/blender-sample.webp
+            docs/assets.json
+  propose:
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    needs: render
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - uses: actions/download-artifact@v8
+        with:
+          name: blender-unit-sample
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          REPOSITORY: ${{ github.repository }}
+        run: |
+          set -eu
+          branch=t/bln1-generated-unit
+          git add public/assets/units/blender-sample.webp docs/assets.json
+          if git diff --cached --quiet; then exit 0; fi
+          if git ls-remote --exit-code --heads origin "refs/heads/$branch"; then
+            if [ "$(gh pr list --repo "$REPOSITORY" --head "$branch" --state all --json number --jq 'length')" -gt 0 ]; then
+              exit 0
+            fi
+          else
+            git switch -c "$branch"
+            git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Render the Blender infantry sample'
+            git push origin "HEAD:refs/heads/$branch"
+          fi
+          gh pr create --repo "$REPOSITORY" --base main --head "$branch" --title 'Add rendered Blender infantry sample' --body-file - <<'BODY'
+          Closes #561
+          Ledger: B94
+          Agent: owner
+
+          Original procedural sample validated by the render job. Changes only the WebP and its asset manifest.
+          Seed-7 state hash pins are unchanged.
+          BODY

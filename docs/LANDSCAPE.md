@@ -13,7 +13,7 @@ The game is played with the phone held sideways, like grand strategy on a PC. Po
 | Foldable, inner screen | about 1100 x 920 | nearly square; uses the tablet layout |
 | Tablet | 1024 x 768 to 1366 x 1024 | 2048 x 1536 to 2732 x 2048 physical; panels keep their maximum widths, the map gets the rest |
 
-Text at 125% must fit at 640 x 360. Touch targets stay at least 44 px.
+Text at 125% must fit at 640 x 360. Settings also offers 150% text. Touch targets stay at least 44 px.
 
 ## 1440p and up (owner, 28 Nov 2026, B68)
 
@@ -33,19 +33,19 @@ The game must look sharp on 1440p phones, iPhones, foldables and tablets, not on
 ```
 +------+----------------------------------------------+-----------------+
 | rail | top strip: flag  date  treasury  >>  End day  (44 px)          |
-| 64px +----------------------------------------------+-----------------+
+| 48px +----------------------------------------------+-----------------+
 |  C   |                                              |                 |
 |  A   |              MAP (always behind)             |  side panel     |
 |  E   |                                              |  (province,     |
 |  R   |                                              |  army, build,   |
 |  W   |                                              |  review)        |
-|  G   |                                              |  40%, max 420px |
+|  G   |                                              |  max 420px      |
 +------+----------------------------------------------+-----------------+
 ```
 
-- **Left rail (64 px)** replaces the bottom bar: Cabinet, Atlas, Economy, Research, Works, Government, with icon and short label. It sits on the side your left thumb reaches.
+- **Left rail (48 px)** has icons for Cabinet, Atlas, Economy, Research, Works and Government. Each icon has an accessible name and a 44 px touch target.
 - **Top strip (44 px)** holds the flag, date, treasury, speed and End day. End day is at the top right, under the right thumb.
-- **Side panel (right)** replaces the bottom sheet for provinces, armies, building and reviews. It is 40% of the width, at most 420 px, at least 300 px. It has two sizes: panel (40%) and wide (65%); there is no full-screen sheet. Its action buttons (Build, Confirm, Close) sit in a footer inside the panel.
+- **Side panel (right)** replaces the bottom sheet for provinces, armies, building and reviews. Both sheet sizes cap their width at 420 px and leave 55% of the screen for the map after the rail. Panel content scrolls vertically if it exceeds the available height. Its action buttons (Build, Confirm, Close) sit in a footer inside the panel.
 - **Pages** (Economy, Research, Government and others) open to the right of the rail, leaving a strip of map visible on the left edge, or full width on screens under 760 px wide.
 - **Pop-ups** (events, decisions) are centred, at most 92% of the height, and scroll inside.
 - **The map** fills the screen behind everything. When a province is selected, the map moves it into the free area left of the panel.
