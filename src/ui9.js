@@ -15,7 +15,7 @@ const wbAllKeys=()=>["rail",...Object.keys(BLD)];
 const wbMax=(c,k)=>k==="rail"?railMax(c):BLD[k].max;
 
 /* ---------- the basket ---------- */
-function wbStore(){try{localStorage.setItem(WB_KEY,JSON.stringify(UI.wb.bk.map(x=>x.why?[x.k,x.p,x.why]:[x.k,x.p])));}catch(e){}}
+function wbStore(){try{localStorage.setItem(WB_KEY,JSON.stringify(UI.wb.bk.map(x=>x.why?[x.k,x.p,x.why]:[x.k,x.p])));}catch(e){recordUIError("Save Works basket",e);}}
 const wbHas=(k,p)=>UI.wb.bk.some(x=>x.k===k&&x.p===p);
 const wbIds=k=>UI.wb.bk.filter(x=>x.k===k).map(x=>x.p);
 function wbAdd(k,p,why){if(wbHas(k,p))return false;UI.wb.bk.push({k,p,why:why||""});UI.wb.ver++;wbStore();return true;}
@@ -179,7 +179,8 @@ function wbPost(sl,fk){
   if(!cr._b){cr._b=1;cr.addEventListener("scroll",()=>{UI.wb.cs=cr.scrollLeft;},{passive:true});}}
  const gs=el.querySelector(".wb-gscroll");
  if(gs){const pg=+gs.dataset.pg||0;gs.scrollLeft=sl!=null&&sl>0?sl:pg*gs.clientWidth;if(!gs._b){gs._b=1;gs.addEventListener("scroll",()=>{const w=gs.clientWidth||1,i=Math.round(gs.scrollLeft/w);if(i!==UI.wb.page){UI.wb.page=i;el.querySelectorAll(".wb-dots .btn").forEach((b,j)=>{b.classList.toggle("on",j===i);b.setAttribute("aria-pressed",String(j===i));});}},{passive:true});}}
- if(fk){const sel=[fk.a?`[data-a="${fk.a}"]`:"",fk.k?`[data-k="${fk.k}"]`:"",fk.p?`[data-p="${fk.p}"]`:"",fk.v?`[data-v="${fk.v}"]`:"",fk.i?`[data-i="${fk.i}"]`:"",fk.w?`[data-wb="${fk.w}"]`:""].join("");if(sel){const n=el.querySelector(sel);if(n&&!n.disabled&&n!==document.activeElement)try{n.focus({preventScroll:true});}catch(e){}}}}
+ if(fk){const sel=[fk.a?`[data-a="${fk.a}"]`:"",fk.k?`[data-k="${fk.k}"]`:"",fk.p?`[data-p="${fk.p}"]`:"",fk.v?`[data-v="${fk.v}"]`:"",fk.i?`[data-i="${fk.i}"]`:"",fk.w?`[data-wb="${fk.w}"]`:""].join("");
+  if(sel){const n=el.querySelector(sel);if(n&&!n.disabled&&n!==document.activeElement)try{n.focus({preventScroll:true});}catch(e){recordUIError("Restore Works focus",e);}}}}
 const _wbRender=render;
 render=function(){_wbRender();if(UI.tab==="works")wbPost();};
 /* the map's Build bar and the board show the same basket */

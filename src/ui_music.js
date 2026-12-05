@@ -9,14 +9,15 @@ const MUSIC={bus:null,mix:{},era:0,mood:"peace",timer:0,next:0,step:0,fade:0,
  vol(){return SND.level();},
  eraOf(t){const y=yearOf(t);return y<1848?1836:y<1871?1848:y<1914?1871:1914;},
  moodOf(){const c=me();if(c.tr<0)return "crisis";if(c.war&&c.war.length)return "war";if((c.infamy||0)>=15)return "tension";
-  try{const m=movements(c);if(m.length&&m[0].n>2000)return "tension";}catch(e){}return "peace";},
+  try{const m=movements(c);if(m.length&&m[0].n>2000)return "tension";}catch(e){recordUIError("Choose music mood",e);}return "peace";},
  ctx(){return typeof SND!=="undefined"?SND.ensure():null;},
  ensure(){const c=this.ctx();if(!c)return null;if(!this.bus){this.bus=c.createGain();this.bus.gain.value=0;this.bus.connect(SND.master);
   for(const k of ["mel","har","rhy"]){const g=c.createGain();g.gain.value=0;g.connect(this.bus);this.mix[k]=g;}}return c;},
  stemFor(k){const s=this.stems[this.era+"."+this.mood];return s&&s[k]||null;},
  // Real-file layer: fetch, decode and loop. Falls back to synth if anything fails.
  loadStem(k,path){const c=this.ctx();this.files=this.files||{};if(this.files[path]||!c||typeof fetch==="undefined")return;this.files[path]={ok:false};
-  fetch(path).then(r=>r.arrayBuffer()).then(b=>c.decodeAudioData(b)).then(buf=>{const s=c.createBufferSource();s.buffer=buf;s.loop=true;s.connect(this.mix[k]);s.start();this.files[path]={ok:true,src:s};}).catch(()=>{});},
+  fetch(path).then(r=>r.arrayBuffer()).then(b=>c.decodeAudioData(b)).then(buf=>{const s=c.createBufferSource();s.buffer=buf;s.loop=true;s.connect(this.mix[k]);s.start();this.files[path]={ok:true,src:s};})
+   .catch(e=>recordUIError("Load music layer",e));},
  live(k){const p=this.stemFor(k);if(!p)return false;this.loadStem(k,p);const f=this.files&&this.files[p];return !!(f&&f.ok);},
  note(k,m,t,d,type,g){const c=this.ctx(),o=c.createOscillator(),e=c.createGain();o.type=type;o.frequency.value=440*Math.pow(2,(m-69)/12);
   e.gain.setValueAtTime(0.0001,t);e.gain.exponentialRampToValueAtTime(g,t+0.04);e.gain.exponentialRampToValueAtTime(0.0001,t+d);o.connect(e);e.connect(this.mix[k]);o.start(t);o.stop(t+d+0.05);},
@@ -42,4 +43,4 @@ const MUSIC={bus:null,mix:{},era:0,mood:"peace",timer:0,next:0,step:0,fade:0,
   if(era!==this.era){for(const k in this.mix)this.ramp(k,0,1);setTimeout(()=>{MUSIC.era=era;MUSIC.mood=mood;MUSIC.apply(1);},1000);}else{this.mood=mood;this.apply(1.5);}},
  state(){return{on:!!this.timer,era:this.era,mood:this.mood,layers:this.bus?Object.keys(this.mix).length:0,vol:this.vol()};}
 };
-{const f=endMonth;endMonth=function(){const r=f.apply(this,arguments);try{MUSIC.check();}catch(e){}return r;};}
+{const f=endMonth;endMonth=function(){const r=f.apply(this,arguments);try{MUSIC.check();}catch(e){recordUIError("Update campaign music",e);}return r;};}
