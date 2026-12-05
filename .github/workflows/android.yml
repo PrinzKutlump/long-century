@@ -2,6 +2,9 @@ name: android
 on:
   push:
     branches: [main, 't/**']
+  pull_request:
+    branches: [main]
+    paths: ['.github/workflows/android.yml', 'android/app/build.gradle']
 
 permissions:
   contents: read
@@ -14,6 +17,8 @@ jobs:
   apk:
     runs-on: ubuntu-latest
     timeout-minutes: 30
+    env:
+      LC_BUILD_NUMBER: ${{ github.run_number }}
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
@@ -41,6 +46,20 @@ jobs:
           npx --no-install cap sync android
           (cd android && bash gradlew --no-daemon assembleDebug)
           cp android/app/build/outputs/apk/debug/app-debug.apk long-century-debug.apk
+      - name: Verify the APK version matches the in-game build
+        run: |
+          badging=$("$ANDROID_HOME/build-tools/36.0.0/aapt" dump badging long-century-debug.apk)
+          grep -F "versionCode='$LC_BUILD_NUMBER' versionName='1.0.$LC_BUILD_NUMBER'" <<< "$badging"
+          python3 - <<'PYTHON'
+          import os
+          from zipfile import ZipFile
+
+          expected = f'const LC_BUILD_NUMBER = "{os.environ["LC_BUILD_NUMBER"]}";'.encode()
+          with ZipFile("long-century-debug.apk") as apk:
+              with apk.open("assets/public/lc-app-bundle.js") as bundle:
+                  if expected not in bundle.read(512):
+                      raise SystemExit("The in-game build number does not match the APK")
+          PYTHON
       - uses: actions/upload-artifact@v7
         with:
           name: long-century-debug-apk
