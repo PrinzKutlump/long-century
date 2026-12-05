@@ -1,6 +1,7 @@
 import { Application, Container, Graphics, Text } from "pixi.js"; import { createMapViewport } from "./pixiViewport.js"; import { loadAtlasGeometry, withGeometry } from "./atlasGeometry.js";
 import { applyFills, buildStaticLayers, createFillLookup, toneOf } from "./pixiPalette.js";
 import { createUnitBadges, drawCanvas2DFallback, parseColorCss } from "./pixiMapLayers.js";
+import { fleetBadgePositions } from "./fleetBadgePositions.js";
 
 function hexToInt(hex) {
   if (!hex || typeof hex !== "string") return 0xcccccc;
@@ -61,7 +62,8 @@ export function createPixiMapController() {
   let labelCacheKey = "";
   let visibleLabels = 0;
   const labelNodes = [];
-  let badges;
+  let badges, fleetPosition;
+  let fleetLabelKey = "";
 
   function ensureCanvas(host) {
     hostEl = host;
@@ -127,12 +129,13 @@ export function createPixiMapController() {
   }
 
   let viewportCtl = null, viewportHost = null;
-
   function ensureViewport() {
     if (!usePixi || !app || !hostEl || (viewportCtl && viewportHost === hostEl)) return;
-    viewportCtl?.destroy(); viewportHost = hostEl; viewportCtl = createMapViewport(app, hostEl, runtime);
+    viewportCtl?.destroy();
+    viewportHost = hostEl;
+    const interactions = Object.create(runtime, {onMapTap: {value: tapPixiMap}});
+    viewportCtl = createMapViewport(app, hostEl, interactions);
   }
-
   function mapVisible() {
     return !document.hidden && hostEl?.isConnected && canvasEl?.isConnected && runtime?.UI?.tab === "map";
   }
@@ -285,7 +288,6 @@ export function createPixiMapController() {
       moving = true;
     }
   }
-
   function drawDynamicMovesAndUnits(sc) {
     if (!moveGfx || !unitLayer) return;
     const G = runtime.G;
@@ -378,16 +380,29 @@ export function createPixiMapController() {
       entry.count += a.u.length;
     }
 
-    badges.begin(seenLocs);
-    const byProvCount = {};
+    const byProvCount = {}, fleetsByPort = {}, fleetAnchors = [];
     for (const [key, entry] of seenLocs) {
-      if (entry.naval) moving = true;
-      const idx = (byProvCount[entry.p.id] = (byProvCount[entry.p.id] || 0) + 1) - 1;
-      const angle = idx * 2.1;
-      const offsetR = idx === 0 ? 0 : 18 * invSc;
-      const bob = entry.naval ? Math.sin(animPhase + entry.p.x) * 1.4 * invSc : (entry.moving ? Math.sin(animPhase * 2) * 1.3 * invSc : 0);
-      const wx = entry.p.x + Math.cos(angle) * offsetR;
-      const wy = entry.p.y + Math.sin(angle) * offsetR + (entry.naval ? 14 * invSc : -12 * invSc) + bob;
+      if (!entry.naval) continue;
+      fleetPosition ??= fleetBadgePositions(runtime.WORLD, runtime.provPts, pointInRing);
+      const slot = fleetsByPort[entry.p.id] ?? 0;
+      fleetsByPort[entry.p.id] = slot + 1;
+      entry.anchor = fleetPosition(entry.p, slot, invSc);
+      if (!entry.anchor) seenLocs.delete(key);
+    }
+    badges.begin(seenLocs);
+    for (const [key, entry] of seenLocs) {
+      let wx, wy;
+      if (entry.naval) {
+        ({ x: wx, y: wy } = entry.anchor);
+        fleetAnchors.push([wx, wy]);
+      } else {
+        const idx = (byProvCount[entry.p.id] = (byProvCount[entry.p.id] || 0) + 1) - 1;
+        const angle = idx * 2.1;
+        const offsetR = idx === 0 ? 0 : 18 * invSc;
+        const bob = entry.moving ? Math.sin(animPhase * 2) * 1.3 * invSc : 0;
+        wx = entry.p.x + Math.cos(angle) * offsetR;
+        wy = entry.p.y + Math.sin(angle) * offsetR - 12 * invSc + bob;
+      }
 
       const fillCol = entry.reb ? 0x222222 : hexToInt(G.c[entry.o]?.col || "#7e1928");
       const strokeCol = entry.o === meTag ? 0xf6e6b8 : 0x1d150a;
@@ -395,7 +410,7 @@ export function createPixiMapController() {
 
       const sx = (wx - UI.view.x) * sc;
       const sy = (wy - UI.view.y) * sc;
-      const rHit = 15;
+      const rHit = entry.naval ? 22 : 15;
       hitMarkers.push({
         x: sx,
         y: sy,
@@ -406,11 +421,12 @@ export function createPixiMapController() {
         th: entry.th,
         ns: entry.ns
       });
-      tokenPlacements.push([sx - 18, sy - 14, sx + 18, sy + 14]);
+      const padding = entry.naval ? 8 : 0;
+      tokenPlacements.push([sx - 18 - padding, sy - 14 - padding, sx + 18 + padding, sy + 14 + padding]);
     }
     UI._mkbPixi = tokenPlacements;
+    fleetLabelKey = fleetAnchors.join("|");
   }
-
   function updatePixiLabels(sc) {
     if (!labelLayer || !runtime.G || !runtime.UI) return;
     const UI = runtime.UI;
@@ -419,7 +435,7 @@ export function createPixiMapController() {
     const band = Math.round(Math.log(Math.max(0.1, sc)) / Math.log(1.18));
     const dark = document.documentElement.dataset.theme === "dark" ||
       (!document.documentElement.dataset.theme && matchMedia?.("(prefers-color-scheme: dark)")?.matches);
-    const key = `${nat ? "N" : "P"}|${band}|${G.player || ""}|${dark}`;
+    const key = `${nat ? "N" : "P"}|${band}|${G.player || ""}|${dark}|${fleetLabelKey}`;
 
     const invSc = 1 / Math.max(0.25, sc);
 
@@ -476,7 +492,15 @@ export function createPixiMapController() {
     }
     for (let i = 0; i < visibleLabels; i++) labelNodes[i].scale.set(invSc, invSc);
   }
-
+  function tapPixiMap(cx, cy) {
+    if (!runtime.bmOn?.()) {
+      const {left, top} = hostEl.getBoundingClientRect();
+      const fleet = hitMarkers.find(m => m.naval && m.ns && m.o === runtime.G.player
+        && Math.hypot(cx - left - m.x, cy - top - m.y) <= m.r);
+      if (fleet) return runtime.navSheet(fleet.ns);
+    }
+    return runtime.onMapTap?.(cx, cy);
+  }
   function pickAtScreen(cx, cy) {
     const r = hostEl?.getBoundingClientRect();
     const UI = runtime.UI;
