@@ -6,7 +6,7 @@
   "AI",
   "OFL"
  ],
- "budget_kb": 400,
+ "budget_kb": 1500,
  "items": [
   {
    "path": "assets/samples/era1_army_token.webp",
@@ -40,6 +40,16 @@
    "reviewed_by": "aistudio (owner review pending)",
    "sha256": "055b1d28d2e8461fcf344042855d7ba94047376db27a69cdcb81b29b03cd89d7",
    "note": "Era 1 copper-plate map style sample frame (#158 B45b)"
+  },
+  {
+   "path": "assets/map/land.geojson",
+   "kind": "PD",
+   "license": "PD",
+   "source_url": "https://github.com/nvkelso/natural-earth-vector/tree/ca96624a56bd078437bca8184e78163e5039ad19/geojson",
+   "author": "Natural Earth contributors",
+   "retrieved": "2026-11-28",
+   "sha256": "9ee0e4c614bf6ada0db4a5567683f62fbb0fd97d58fd35f0e8187c364683f459",
+   "note": "GIS1a land mask: ne_10m_land minus large ne_10m_lakes, Miller km, simplified; made by tools/gis_land.py (#631 B101)"
   },
   {
    "path": "public/assets/units/blender-sample.webp",

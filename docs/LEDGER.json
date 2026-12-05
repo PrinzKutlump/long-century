@@ -546,8 +546,10 @@
   {
    "id": "B46",
    "ask": "Re-plan every earlier feature for the new scope (living 2.5D map, daily clock, Android app, online, AI art) and the move from the 1 MB single HTML file to a full game",
-   "status": "unverified",
-   "note": "from owner, Claude chat 27 Nov 2026"
+   "status": "done",
+   "note": "from owner, Claude chat 27 Nov 2026; re-plan = plan v3 (B58), PLAN_1_0, PLAN_1_1 and docs/README.md (DOC2 #664); marked done by Claude 5 Dec 2026, owner may reopen",
+   "done": "2026-12-05",
+   "nosrc": true
   },
   {
    "id": "B47",
@@ -880,8 +882,10 @@
   {
    "id": "B103",
    "ask": "Gemini automatic review of every pull request, free tier, pinned and owner-safe (owner, 4 Dec 2026)",
-   "status": "unverified",
-   "note": "from owner, Claude chat, 2026-12-04, #627"
+   "status": "done",
+   "note": "from owner, Claude chat, 2026-12-04, #627; Gemini review workflow merged (GEM1, pinned, no tools, skips without a key)",
+   "done": "2026-12-05",
+   "nosrc": true
   },
   {
    "id": "B104",
@@ -940,6 +944,60 @@
    "ask": "Audit the whole repo and clear the dead code and obsolete data; check for old data not needed; strategize the board and plans to streamline the work flow (owner's words, 4 Dec 2026)",
    "status": "unverified",
    "note": "from from owner, Claude chat, 2026-12-04, #654; ticket #655 (CLEAN1)"
+  },
+  {
+   "id": "B110",
+   "ask": "Set up Blender for the project; all asset types (units, ships, buildings, flags, icons) connect to it (owner's words: 'how to setup blender for project', 'all of them connect to it')",
+   "status": "unverified",
+   "note": "from owner, Claude chat 4 Dec 2026; issue #659; tickets #561-#565, #660"
+  },
+  {
+   "id": "B111",
+   "ask": "Start clearing our tickets through the Luna and Sol agents, but complete #561 first (owner's words: 'Start clearing our tickets through luna and sol agents. But complete 561 first')",
+   "status": "unverified",
+   "note": "from owner, GitHub issue #663, 4 Dec 2026; #561 merged in PR #584"
+  },
+  {
+   "id": "B112",
+   "ask": "Remove the End day button and the Advance time options; pause on major events and war moves to Settings; remove, replace or move month-era leftovers (owner's words: 'Remove end date button as it's not needed and Remove all advance options in here, as they are not needed. Pause on major events, war should be moved to settings. Also check for any assumptions that were for previous build but are now obsolete')",
+   "status": "unverified",
+   "note": "from owner, Claude chat 5 Dec 2026; issue #681; ticket #682"
+  },
+  {
+   "id": "B113",
+   "ask": "Assign agents by model, Sonnet or lower by type of work, for best quality and lower token use; schedule automation so agents keep working where owner input is not needed (owner's words: 'How to assign Agents, should be sonnet or lower based on type of work' and 'schedule automation so agents keep working where my input is not needed')",
+   "status": "done",
+   "note": "from from owner, Claude chat 5 Dec 2026; issue #691; done 5 Dec 2026: AGENT_OPS sections 6, 7, 9 merged (PR #693, #715); scheduled tasks live",
+   "done": "2026-12-05",
+   "nosrc": true
+  },
+  {
+   "id": "B114",
+   "ask": "Efficiency, quality and workflow techniques for agents, all approved (owner's words: 'Approve all these'): acceptance scripts, repo map, label audit, test-first bugs and second reader, rework tracker, CI skip, regression canary, needs-owner queue and digest, event triggers, wider auto-merge",
+   "status": "unverified",
+   "note": "from from owner, Claude chat 5 Dec 2026; issue #694; tickets #696-#705"
+  },
+  {
+   "id": "B115",
+   "ask": "Further agent workflow techniques, all approved (owner's words: 'Approve all, check if other techniques to improve token efficiency, quality and better workflow'): finish PRs in review first, one representative map scene, review only the new diff, replayable bug saves, escalation after two failures, cost per accepted change, review round cap, phone-check packet, ledger conflict fix, repo agent definitions and read guard, shorter CLAUDE.md, file-overlap warning",
+   "status": "unverified",
+   "note": "from from owner, Claude chat 5 Dec 2026; issue #707; tickets #708-#714"
+  },
+  {
+   "id": "B116",
+   "ask": "AI Studio instruction set: how to work, tokens, model ladder from Gemini 4 Hydrogen to Flash and lower, scheduling and automation (owner's words: 'Prepare a detailed instruction set for aistudio to how to work and how to use token and scheduling and automation. How should it go from hydrogen to flash and lower to keep working.')",
+   "status": "done",
+   "note": "from from owner, Claude chat 5 Dec 2026; #718; ticket #719; AI Studio instruction set merged (AISOPS1, #719)",
+   "done": "2026-12-05",
+   "nosrc": true
+  },
+  {
+   "id": "B117",
+   "ask": "Coordination bug: /claim and /blocked comments dropped when events queue in one concurrency group (found 5 Dec 2026 on #377)",
+   "status": "done",
+   "note": "from agent finding, Claude chat 5 Dec 2026; ticket #716; PR #717 merged: comment commands get their own concurrency group",
+   "done": "2026-12-05",
+   "nosrc": true
   }
  ]
 }

@@ -15,8 +15,8 @@ permissions:
   issues: write
   pull-requests: read
 concurrency:
-  # Pull-request runs get their own group so a queued run for one PR cannot cancel another PR's check.
-  group: ${{ github.event_name == 'pull_request' && format('coord-pr-{0}', github.run_id) || 'coord-board' }}
+  # Pull-request and comment-command runs get their own group: GitHub keeps one pending run per group, so a shared group drops queued /claim and /blocked commands.
+  group: ${{ (github.event_name == 'pull_request' && format('coord-pr-{0}', github.run_id)) || (github.event_name == 'issue_comment' && format('coord-cmd-{0}', github.run_id)) || 'coord-board' }}
   cancel-in-progress: false
 jobs:
   command:

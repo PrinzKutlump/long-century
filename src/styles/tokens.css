@@ -1,0 +1,58 @@
+/* ===== Design tokens (FE1): Day and Night ===== */
+
+:root {
+  --lc-paper: #f4ecd8;
+  --lc-glass: #efe4c8;
+  --lc-ink: #2c221e;
+  --lc-gold: #d4af37;
+  --lc-brass-deep: #9b7820;
+  --lc-crimson: #9c2a22;
+  --lc-sea: #d8e0db;
+  --lc-good: #3f6b3a;
+  --lc-muted: #6b5d52;
+  --lc-on-gold: #2c221e;
+  --lc-baize: #2f4a3a;
+  --lc-walnut: #4a3426;
+  --lc-brass-light: #e8cf7a;
+  --lc-paper-deep: #e6d9b8;
+
+  --lc-grad-brass: linear-gradient(180deg,#f6e49a 0%,#d9b445 45%,#8f6c1c 100%);
+  --lc-grad-parch: linear-gradient(180deg,#fbf5e4,#efe2c0);
+  --lc-grad-parch2: linear-gradient(180deg,#efe3c1,#dccaa0);
+  --lc-grad-crimson: linear-gradient(180deg,#c9544a,#9c2a22 50%,#6a1812);
+  --lc-grad-walnut: linear-gradient(180deg,#5a4030,#3a281c);
+  --lc-grad-baize: linear-gradient(180deg,#3d5e4a,#233d2f);
+
+  --lc-space-xs: 4px;
+  --lc-space-sm: 8px;
+  --lc-space-md: 12px;
+  --lc-space-lg: 16px;
+  --lc-radius-sm: 4px;
+  --lc-radius-md: 8px;
+  --lc-radius-sheet: 14px;
+  --lc-radius-pill: 22px;
+  --lc-rail-w: 56px;
+  --lc-strip-h: 44px;
+  --lc-tap-min: 44px;
+
+  --lc-font-head: "Old Standard TT", Georgia, serif;
+  --lc-font-body: "Libre Caslon Text", Georgia, serif;
+  --lc-font-caps: "Cinzel", Georgia, serif;
+}
+
+html[data-theme="dark"]:root {
+  --lc-paper: #1c222d;
+  --lc-glass: #141b26;
+  --lc-ink: #efe6d0;
+  --lc-gold: #e0be53;
+  --lc-brass-deep: #e0be53;
+  --lc-crimson: #d45b52;
+  --lc-sea: #141b26;
+  --lc-good: #7fb676;
+  --lc-muted: #a89c88;
+  --lc-on-gold: #141b26;
+  --lc-baize: #223a2d;
+  --lc-walnut: #2b1f17;
+  --lc-brass-light: #f0dc8c;
+  --lc-paper-deep: #242c3a;
+}

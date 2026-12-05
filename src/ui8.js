@@ -35,13 +35,13 @@ function bmRoute(c,a,b){
  const ok=id=>heldBy(c,P(id));
  if(!ok(a))return{ok:false,why:"The line must start in a province we hold.",path:[],gap:[],segs:[]};
  const prev={[a]:null},q=[a];let found=a===b;
- for(let i=0;i<q.length&&!found;i++){const x=q[i];for(const n of ADJ[x]){if(n in prev||!ok(n))continue;prev[n]=x;if(n===b){found=true;break;}q.push(n);}}
+ for(let i=0;i<q.length&&!found;i++){const x=q[i];for(const n of RAIL_ADJ[x]){if(n in prev||!ok(n))continue;prev[n]=x;if(n===b){found=true;break;}q.push(n);}}
  if(found){const path=[];for(let x=b;x!==null;x=prev[x])path.push(x);path.reverse();return{ok:true,path,gap:[],segs:path.map(id=>bmSeg(c,P(id)))};}
  /* no all-land route we control: find the shortest land line at all, to show where it breaks */
  const dist={[a]:0},pv2={[a]:null},todo=[a];
  while(todo.length){let bi=0;for(let i=1;i<todo.length;i++)if(dist[todo[i]]<dist[todo[bi]])bi=i;const x=todo.splice(bi,1)[0];if(x===b)break;
-  for(const n of ADJ[x]){const pn=P(n);if(pn.waste)continue;const d=dist[x]+(ok(n)?.01:1);if(!(n in dist)||d<dist[n]-1e-9){dist[n]=d;pv2[n]=x;if(!todo.includes(n))todo.push(n);}}}
- if(!(b in dist))return{ok:false,why:"These provinces are not joined by land, and railways do not cross the sea.",path:[],gap:[],segs:[]};
+  for(const n of RAIL_ADJ[x]){const pn=P(n);if(pn.waste)continue;const d=dist[x]+(ok(n)?.01:1);if(!(n in dist)||d<dist[n]-1e-9){dist[n]=d;pv2[n]=x;if(!todo.includes(n))todo.push(n);}}}
+ if(!(b in dist))return{ok:false,why:RAIL_NO_LAND,path:[],gap:[],segs:[]};
  const path=[];for(let x=b;x!==null;x=pv2[x])path.push(x);path.reverse();
  const gap=path.filter(id=>!ok(id)),first=P(gap[0]);
  const holder=first.o?(first.o===c.tag?"occupied by an enemy":"held by "+G.c[first.o].n):"held by nobody";

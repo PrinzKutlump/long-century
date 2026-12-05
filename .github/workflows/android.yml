@@ -2,6 +2,9 @@ name: android
 on:
   push:
     branches: [main, 't/**']
+  pull_request:
+    branches: [main]
+    paths: ['.github/workflows/android.yml', 'android/app/build.gradle']
 
 permissions:
   contents: read
@@ -14,6 +17,8 @@ jobs:
   apk:
     runs-on: ubuntu-latest
     timeout-minutes: 30
+    env:
+      LC_BUILD_NUMBER: ${{ github.run_number }}
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
@@ -41,6 +46,20 @@ jobs:
           npx --no-install cap sync android
           (cd android && bash gradlew --no-daemon assembleDebug)
           cp android/app/build/outputs/apk/debug/app-debug.apk long-century-debug.apk
+      - name: Verify the APK version matches the in-game build
+        run: |
+          badging=$("$ANDROID_HOME/build-tools/36.0.0/aapt" dump badging long-century-debug.apk)
+          grep -F "versionCode='$LC_BUILD_NUMBER' versionName='1.0.$LC_BUILD_NUMBER'" <<< "$badging"
+          python3 - <<'PYTHON'
+          import os
+          from zipfile import ZipFile
+
+          expected = f'const LC_BUILD_NUMBER = "{os.environ["LC_BUILD_NUMBER"]}";'.encode()
+          with ZipFile("long-century-debug.apk") as apk:
+              with apk.open("assets/public/lc-app-bundle.js") as bundle:
+                  if expected not in bundle.read(512):
+                      raise SystemExit("The in-game build number does not match the APK")
+          PYTHON
       - uses: actions/upload-artifact@v7
         with:
           name: long-century-debug-apk
@@ -57,10 +76,32 @@ jobs:
           api-level: 35
           target: google_apis
           arch: x86_64
-          script: |
-            adb install -t long-century-debug.apk
-            adb shell am start -W -n com.longcentury.strategy/.MainActivity
+          script: >
+            set -e;
+            trap 'adb exec-out screencap -p > android-title-screen.png || true' EXIT;
+            adb logcat -c;
+            adb install -t long-century-debug.apk;
+            adb shell am start -W -n com.longcentury.strategy/.MainActivity;
+            ready=0;
+            for second in $(seq 1 60); do
+            log="$(adb logcat -d)";
+            if printf '%s\n' "$log" | grep -Eiq 'Uncaught|LC_JS_ERROR'; then
+            printf '%s\n' "$log" | grep -Ei 'Uncaught|LC_JS_ERROR';
+            exit 1;
+            fi;
+            case "$log" in *LC_GAME_READY*) ready=1; break;; esac;
+            sleep 1;
+            done;
+            if [ "$ready" -ne 1 ]; then echo "Timed out waiting 60 seconds for LC_GAME_READY" >&2; exit 1; fi;
             node tools/android_save_test.mjs
+
+      - name: Save Android title page screenshot
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: android-title-page
+          path: android-title-screen.png
+          if-no-files-found: warn
 
   publish:
     if: github.ref == 'refs/heads/main'
