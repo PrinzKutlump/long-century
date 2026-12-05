@@ -110,3 +110,9 @@ Owner words: "from now on add a rule for music to be stereo and have high bitrat
 ## Blender sample unit
 
 The nightly Blender job renders an original 144 × 144 infantry counter from `tools/blender/sample_unit.py`. The design is a brass base, navy uniform and shako, modeled with simple shapes and lit against a transparent background. The source is procedural and uses no external models or prompts. The output is dedicated CC0 under the repository's `original` asset rule.
+
+## Naming rule and Blender render path (BLN6, #660, ledger B110)
+
+Every sprite-like picture lives in `public/assets/<folder>/` and is named `<type>_<name>[_<era>].<webp|png|svg>` in lowercase letters and digits. Folders and types: `ships/ship_`, `units/unit_`, `buildings/bld_`, `flags/flag_`, `icons/icon_`, `terrain/terrain_`. Ships, units and buildings end with an era: `_1836`, `_1870` or `_1914` (for example `unit_infantry_1836`). `tools/assets_check.py` fails any other name. The list of record stays `docs/assets.json` (one row per file: path, kind, licence, sha256); there is no second manifest.
+
+Blender path: `python3 tools/blender/build_master.py` (or `blender -b -P ...`) builds `art/blender/master.blend` (camera, two lights, collections `ships`, `units`, `buildings`, `icons`; the file is generated and git-ignored). Model scripts add objects to the collections with these names; `blender -b art/blender/master.blend -P tools/blender/render_collections.py -- /tmp/renders` writes one transparent PNG each; `python3 tools/assets_register.py /tmp/renders` makes the WebP and the `docs/assets.json` row (licence `original`, tool Blender). Flags and Figma icons skip Blender and use the same names and rows. Tested with the `bpy` module (Blender 5.3 Python): two cube test objects rendered to transparent 144 px and 192 px PNGs and registered; real models still need framing checked by eye (`VIEW` in `render_collections.py`).
