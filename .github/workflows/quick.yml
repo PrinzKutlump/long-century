@@ -80,6 +80,7 @@ jobs:
         # Month 0 must match the JS dump byte for byte; later months report the first differing field until the
         # modules are ported (GD9-GD17 raise --require as they land).
         run: |
+          mkdir -p /tmp/logs
           if dotnet test sim/LongCentury.Tests/LongCentury.Tests.csproj --configuration Release > /tmp/logs/dotnet-test.log 2>&1; then
             echo "- PASS dotnet test" >> "$GITHUB_STEP_SUMMARY"
           else
