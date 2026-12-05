@@ -197,7 +197,7 @@ function bmConfirm(){
   orders.push({p:r.p.id,k:r.k,kind,C:r.C,orderId:G.commandSerial});}
  const last={t:G.t,proj:pl.k,started,queued,skipped:skipped.length,reasons:skipped,qids,orders,est:pl.est,mats:pl.mats};
  b.last=last;b.batches.push(last);wbClear();b.rail={a:null,b:null};b.msg="";
- try{autosave();}catch(e){}
+ try{autosave();}catch(e){recordUIError("Autosave build orders",e);}
  openSheet(bmResultHTML(last));shSet("half",1);drawMap();if(UI.tab!=="map")render();
  if(qids.length)bmUndoShow(qids);}
 function bmResultHTML(l){

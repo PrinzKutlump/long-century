@@ -1,18 +1,18 @@
 "use strict";
 /* ================= U7 (title page), U8 (the map) and U9 (comfort) ================= */
 /* ---------- options kept in the browser ---------- */
-let OPT_=null;const OPT=(k,d)=>{if(!OPT_){try{OPT_=JSON.parse(localStorage.getItem("vic.opt")||"{}")||{};}catch(e){OPT_={};}}return OPT_[k]===undefined?d:OPT_[k];};
-const OPTS=(k,v)=>{OPT(k);OPT_[k]=v;try{localStorage.setItem("vic.opt",JSON.stringify(OPT_));}catch(e){}};
+let OPT_=null;const OPT=(k,d)=>{if(!OPT_){try{OPT_=JSON.parse(localStorage.getItem("vic.opt")||"{}")||{};}catch(e){recordUIError("Read game options",e);OPT_={};}}return OPT_[k]===undefined?d:OPT_[k];};
+const OPTS=(k,v)=>{OPT(k);OPT_[k]=v;try{localStorage.setItem("vic.opt",JSON.stringify(OPT_));}catch(e){recordUIError("Save game options",e);}};
 /* ================= THE TITLE PAGE ================= */
 const SITU={GBR:"The workshop of the world, with the strongest fleet afloat. Keep the empire fed and the new towns quiet.",FRA:"A liberal kingdom with a big army, a restless Paris and old quarrels with Britain.",RUS:"A vast empire with the largest army and hardly any industry: serfs, snow and distance.",AUS:"The old heart of Europe, a patchwork of peoples held together by the throne.",PRU:"A drilled and ambitious kingdom at the head of a customs union, and the likely maker of a united Germany.",USA:"A young republic with endless land and fast growth, and a quarrel over slavery that will not go away.",CHI:"The largest nation on earth: rich in people, poor in guns, and the foreign merchants are coming.",OTT:"A great empire in slow decline, pressed by Russia and by its own provinces. Reform or fall.",NED:"A rich trading kingdom with an eastern empire and a small army.",SPA:"An old empire in civil war and debt, with colonies still across the sea.",BEL:"A new, small, industrial kingdom: coal, iron, and a guarantee from the Powers.",EGY:"Muhammad Ali's strong, modernizing state, ready to quarrel with the Sultan.",SWE:"A quiet northern kingdom with a long coast, a thin purse and a wish to be left alone.",POR:"A faded seafaring kingdom with colonies in Africa and Asia and a weak home economy.",PUN:"The Sikh kingdom: a fine army, a rich land, and the British closing in.",SAR:"The Italian kingdom with the best army and a free spirit: the seed of unification.",BRA:"A vast young empire of coffee and slaves, ruled in a boy emperor's name.",JAP:"A closed island country under the shogun. Foreign ships will soon arrive.",DEN:"A small kingdom with an old empire and a quarrel with the Germans in the south.",SIC:"A large, poor southern kingdom with a harsh government, ripe for revolution.",PAP:"The Pope's own state, held up by foreign bayonets.",MEX:"A republic in turmoil, with Texas restless and the northern frontier undefended.",GRE:"A tiny new kingdom that dreams of gathering all the Greeks.",SWI:"A neutral league of cantons: no empire, but good defences and a free press.",TEX:"A frontier republic of settlers, newly independent and very small.",TRN:"Farmers on the high veld, outnumbered and free.",ETH:"A mountain empire of ancient faith, split among regional lords.",PER:"An old empire between Russia and Britain, weak at the centre.",KOR:"The hermit kingdom, closed to all but China.",DAI:"A strong southern empire with a proud army and a closed door.",SIA:"A balanced, clever kingdom between the British and the French.",TUS:"A mild, cultured grand duchy among the Italian states.",SER:"A principality on the Ottoman border, half free and half bound."};
 const GERMAN=new Set(["BAV","WUR","SAX","HAN"]),LATIN=new Set(["CHL","ARG","PEU","CLM","UCA","VNZ","ECU","PRG","URU","BOL"]);
 function situation(t){const c=G.c[t];if(SITU[t])return SITU[t];if(GERMAN.has(t))return"A German kingdom in the customs union, which Prussia and Austria both want to lead.";if(LATIN.has(t))return"A young republic, short of money and quarrelling over its borders.";if(!c.civ)return"Not yet recognized as civilized: modernize fast, or the Powers will carve it up.";const p=popOf(t);return p<3000?"A small state among larger neighbours: guard it with treaties and clever diplomacy.":"A middling state with room to grow: build industry and choose your friends with care.";}
 const DIFFO={RUS:"Medium",AUS:"Medium",OTT:"Hard",CHI:"Hard",JAP:"Medium",EGY:"Hard"};
 function difficulty(t){const i=G.rank.indexOf(t)+1,c=G.c[t];return DIFFO[t]||(i<=6?"Easy":i<=31&&(c.civ||i<=10)?"Medium":"Hard");}
-function saveMeta(k){try{return JSON.parse(SAVES.get(k)||"null");}catch(e){return null;}}
+function saveMeta(k){try{return JSON.parse(SAVES.get(k)||"null");}catch(e){recordUIError("Read save metadata",e);return null;}}
 function showStart(){setPlay(0);const old=$("#start");if(old)old.remove();newGame(null,Date.now()%100000);const d=document.createElement("div");d.id="start";
  const L=G.rank.filter(t=>G.c[t].alive),grp=[["The Great Powers",L.filter(isGP)],["Secondary powers",L.filter(t=>G.sec.includes(t))],["The rest of the world",L.filter(t=>!isGP(t)&&!G.sec.includes(t))]];
- const am=saveMeta("vic.autoM"),has=(()=>{try{return!!SAVES.get("vic.auto");}catch(e){return false;}})(),slots=[1,2,3].map(i=>[i,saveMeta("vic.s"+i+"m")]).filter(x=>x[1]);
+ const am=saveMeta("vic.autoM"),has=(()=>{try{return!!SAVES.get("vic.auto");}catch(e){recordUIError("Check for autosave",e);return false;}})(),slots=[1,2,3].map(i=>[i,saveMeta("vic.s"+i+"m")]).filter(x=>x[1]);
  d.innerHTML=`<div class="band" aria-hidden="true"></div><div class="titlepage">${skyline()}<div class="tkicker">A chronicle of the long nineteenth century</div><h1>The Long Century</h1>
  ${typeof LC_BUILD_NUMBER !== "undefined" && LC_BUILD_NUMBER ? `<p class="tdates">Build ${LC_BUILD_NUMBER}</p>` : ""}<div class="tsub">A hundred years of change</div>${HEADORN}<p class="etext">January 1836. The railways are only beginning, the great empires are old, and the factory is a new thing. Within a century the world will be unrecognizable. Lead one of sixty-two nations through industry, reform and war, and try to leave yours stronger than you found it.</p><p class="small muted">Each month, read the dispatches, set your policy, and press End month.</p>
  ${has?`<div class="tbtns"><button class="btn pri" data-a="cont">Continue${am?": "+esc(am.n)+", "+esc(am.d):""}</button></div>`:""}${slots.length?`<h3 style="margin:.6rem 0 0">Saved games</h3>${slots.map(([i,m])=>`<div class="slot"><div class="lm"><b>Slot ${i}: ${esc(m.n)}</b><small>${esc(m.d)}</small></div><button class="btn sm" data-a="slotload" data-s="${i}">Load</button></div>`).join("")}`:""}
@@ -103,7 +103,8 @@ function syncPixiAtlas(){
   if(!OPT("pixiAtlas",1)||!host.isConnected)return;
   if(active){host.classList.add("has-pixi");return;}
   throw new Error("Pixi renderer unavailable");
- }).catch(()=>{
+ }).catch(error=>{
+  recordUIError("Start Pixi map",error);
   pixi.unmount();OPTS("pixiAtlas",0);toast("The new map could not start on this device. The classic map is active.");
   if($("#modal [data-k=pixiAtlas]"))openSettings();
  });
@@ -158,22 +159,26 @@ ACT.goprov=d=>{const p=P(d.p);closeModal();UI.tab="map";closeSheet();render();ce
 const dnm=()=>{const c=me();return{n:c.n,d:dateStr(G.t),t:G.t,tag:c.tag};};
 /* SV1: saves live in IndexedDB. A copy in memory keeps reads synchronous; writes report failure. */
 const SAVES=(typeof window!=="undefined"&&window.SAVES_V2?.stats().native?window.SAVES_V2:null)||(()=>{const m={};let db=null;
- const open=()=>new Promise(res=>{try{const r=indexedDB.open("vic",1);r.onupgradeneeded=()=>r.result.createObjectStore("s");r.onsuccess=()=>{db=r.result;res(db);};r.onerror=r.onblocked=()=>res(null);}catch(e){res(null);}});
+ const open=()=>new Promise(res=>{try{const r=indexedDB.open("vic",1);r.onupgradeneeded=()=>r.result.createObjectStore("s");r.onsuccess=()=>{db=r.result;res(db);};r.onerror=()=>{recordUIError("Open save database",r.error);res(null);};
+  r.onblocked=()=>{recordUIError("Open save database blocked");res(null);};
+ }catch(e){recordUIError("Open save database",e);res(null);}});
  const tx=(mode,f)=>new Promise((ok,no)=>{if(!db)return no(new Error("no store"));try{const t=db.transaction("s",mode);f(t.objectStore("s"));t.oncomplete=()=>ok();t.onerror=t.onabort=()=>no(t.error||new Error("write failed"));}catch(e){no(e);}});
  const legacy=()=>{try{const o={};for(const k of["vic.auto","vic.autoM","vic.slot","vic.s1","vic.s2","vic.s3","vic.s1m","vic.s2m","vic.s3m"]){const v=localStorage.getItem(k);if(v!=null)o[k]=v;}
   if(!Object.keys(o).length)return;
-  if(o["vic.auto"]||o["vic.slot"]||o["vic.s1"]||o["vic.s2"]||o["vic.s3"]){let yes=false;try{yes=confirm("Saves from an older version are stored in this browser and will be removed. Download them as a file first?");}catch(e){}
+  if(o["vic.auto"]||o["vic.slot"]||o["vic.s1"]||o["vic.s2"]||o["vic.s3"]){let yes=false;try{yes=confirm("Saves from an older version are stored in this browser and will be removed. Download them as a file first?");}
+   catch(e){recordUIError("Ask to export old saves",e);}
    if(yes)saveFile("long-century-old-saves.json",JSON.stringify(o));}
-  for(const k in o)localStorage.removeItem(k);}catch(e){}};
+  for(const k in o)localStorage.removeItem(k);}catch(e){recordUIError("Migrate old save storage",e);}};
  return{m,
   async init(){await open();
    if(db)await new Promise(res=>{const q=db.transaction("s").objectStore("s").openCursor();
     q.onsuccess=()=>{const c=q.result;if(c){m[c.key]=c.value;c.continue();}else res();};q.onerror=()=>res();});
-   try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persist();}catch(e){}
+   try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(e=>recordUIError("Request persistent save storage",e));}
+   catch(e){recordUIError("Request persistent save storage",e);}
    legacy();},
   get:k=>m[k]===undefined?null:m[k],
   set(k,v){const old=m[k];m[k]=v;return tx("readwrite",s=>s.put(v,k)).catch(e=>{if(old===undefined)delete m[k];else m[k]=old;throw e;});},
-  del(k){delete m[k];return tx("readwrite",s=>s.delete(k)).catch(()=>{});}};})();
+  del(k){delete m[k];return tx("readwrite",s=>s.delete(k)).catch(e=>recordUIError("Delete saved game",e));}};})();
 let saveStorageError=null;
 function reportSaveError(error){
  saveStorageError=error;
@@ -206,7 +211,7 @@ function packAsync(){
    const w=SAVE_WORKER;w.onmessage=e=>res(e.data);w.onerror=()=>{w.terminate();SAVE_WORKER=null;fallback();};w.postMessage(json);
   }catch(e){fallback();}
  }));
- SAVE_PACK_QUEUE=operation.catch(()=>{});
+ SAVE_PACK_QUEUE=operation.catch(e=>recordUIError("Compress save",e));
  return operation;
 }
 let pendingAutosave=null;
@@ -284,8 +289,10 @@ async function slotSave(i){
  }catch(error){reportSaveError(error);toast(saveFailureText(error)+" Open Settings to export a file.");}
  openSettings();
 }
-function slotLoad(i){let z=null;try{z=SAVES.get("vic.s"+i)||(i===1?SAVES.get("vic.slot"):null);}catch(e){}if(!z){toast("Slot "+i+" is empty.");return;}loadText(z,"Loaded slot "+i);}
-function slotRow(i){let hasSave=false;try{hasSave=!!(SAVES.get("vic.s"+i)||(i===1&&SAVES.get("vic.slot")));}catch{}let m=saveMeta("vic.s"+i+"m");if(!m){try{if(i===1&&SAVES.get("vic.slot"))m={n:"An older save",d:"saved with an earlier version"};}catch(e){}}
+function slotLoad(i){let z=null;try{z=SAVES.get("vic.s"+i)||(i===1?SAVES.get("vic.slot"):null);}catch(e){recordUIError("Read save slot",e);}
+ if(!z){toast("Slot "+i+" is empty.");return;}loadText(z,"Loaded slot "+i);}
+function slotRow(i){let hasSave=false;try{hasSave=!!(SAVES.get("vic.s"+i)||(i===1&&SAVES.get("vic.slot")));}catch(e){recordUIError("Check save slot",e);}
+ let m=saveMeta("vic.s"+i+"m");if(!m){try{if(i===1&&SAVES.get("vic.slot"))m={n:"An older save",d:"saved with an earlier version"};}catch(e){recordUIError("Read old save metadata",e);}}
  return`<div class="slot"><div class="lm"><b>Slot ${i}${m?": "+esc(m.n):""}</b><small>${hasSave?(m?esc(m.d):"Saved campaign"):"Empty"}</small></div><button class="btn sm" data-a="slotsave" data-s="${i}">Save</button><button class="btn sm" data-a="slotload" data-s="${i}"${hasSave?"":" disabled"}>Load</button></div>`;}
 const swHTML=(k,l,on)=>`<button class="switch" role="switch" aria-checked="${on}" data-a="opt" data-k="${k}"><span class="tr"></span><span>${l}</span></button>`;
 // Test-only frame telemetry measures delivered frames, including the PixiJS map.
@@ -368,8 +375,40 @@ function performanceSettings(){
   <button class="btn sm" data-a="copyperformance">Copy report</button></div>
   <label class="performance-report" hidden>Performance report <textarea id="performance-report" readonly></textarea></label>`;
 }
+const ERROR_LIST_TEXT = {
+ title: "Diagnostics",
+ count: "Errors recorded this session",
+ copy: "Copy error list",
+ copied: "Error list copied.",
+ manual: "The error list is selected. Copy it to include it in a Phone check.",
+ empty: "No errors recorded this session."
+};
+function errorListSettings() {
+ const {title, count, copy} = ERROR_LIST_TEXT;
+ return `<h3>${title}</h3><div class="setrow">
+  <span class="small">${count} (<span id="ui-error-count">${UI_ERRORS.length}</span>)</span>
+  <button class="btn sm" type="button" data-a="copyerrors">${copy}</button>
+ </div><textarea class="svtxt" id="ui-error-text" rows="4" aria-label="${copy}" readonly hidden></textarea>`;
+}
+async function copyUIErrors() {
+ const report = UI_ERRORS.join("\n") || ERROR_LIST_TEXT.empty;
+ const field = $("#ui-error-text");
+ try {
+  await navigator.clipboard.writeText(report);
+  toast(ERROR_LIST_TEXT.copied);
+ } catch (error) {
+  recordUIError("Copy error list", error);
+  if (!field?.isConnected) return;
+  field.value = report;
+  field.hidden = false;
+  field.focus();
+  field.select();
+  toast(ERROR_LIST_TEXT.manual);
+ }
+}
 function openSettings(){const dark=(document.documentElement.dataset.theme||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"))==="dark",tz=UI.tz||1;
  openModal(`<div class="msheet" tabindex="-1"><div class="sh-h"><h2>Settings</h2><button class="x" data-a="close" aria-label="Close">×</button></div>
+ ${errorListSettings()}
  <h3>Saved games</h3>${autosaveStatus()}${saveDiagnostics()}
  <p class="small muted">The game saves itself every month. Use a slot to keep a game you can come back to.</p>
  ${[1,2,3].map(slotRow).join("")}
@@ -388,13 +427,14 @@ ${LC_TEST_BUILD ? `${performanceSettings()}
  <h3>Cheats</h3><div class="setrow"><button class="btn sm" data-a="cheat">Add £100 million to the treasury</button></div><p class="small muted">${G.cheat?"Used "+G.cheat+" time"+(G.cheat>1?"s":"")+": £"+G.cheat*100+" million added.":"Each press adds £100 million."}</p>` : ""}
 </div>`);}
 Object.assign(ACT,{
- performance:togglePerformance,copyperformance:copyPerformanceReport,
+ performance:togglePerformance,copyperformance:copyPerformanceReport,copyerrors:copyUIErrors,
  slotsave:d=>slotSave(+d.s),savefile:exportCampaign,slotload:d=>slotLoad(+d.s),save:()=>slotSave(1),load:()=>slotLoad(1),
 
  copysave:()=>{const z=pack(),ta=$("#svtxt"),n=Math.round(z.length/1024)+" KB";if(ta){ta.value=z;ta.scrollTop=0;}const fb=()=>{try{if(ta){ta.focus();ta.select();ta.setSelectionRange(0,z.length);}const ok=document.execCommand&&document.execCommand("copy");toast(ok?"Copied the save ("+n+").":"The save is selected: press and hold, then Copy.");}catch(e){toast("The save is in the box: select it all and copy.");}};try{if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(z).then(()=>toast("Copied the save ("+n+")."),fb);else fb();}catch(e){fb();}},
  importfile:()=>{const f=$("#impf");if(!f)return;f.onchange=()=>{const r=new FileReader();r.onload=()=>loadText(String(r.result).trim(),"Imported");r.readAsText(f.files[0]);};f.click();},
- import:()=>{const ta=$("#svtxt");let z=ta&&ta.value.trim();if(!z){try{z=prompt("Paste a save:");}catch(e){}}if(!z){toast("Paste the save text into the box first.");return;}if(loadText(z.trim(),"Imported"))closeModal();},
- cont:()=>{let z=null;try{z=SAVES.get("vic.auto");}catch(e){}if(!z){toast("There is no autosave.");return;}if(loadText(z,"Continued")){UI.lastAutosave=G.t;drawTop();}},
+ import:()=>{const ta=$("#svtxt");let z=ta&&ta.value.trim();if(!z){try{z=prompt("Paste a save:");}catch(e){recordUIError("Open paste-save prompt",e);}}if(!z){toast("Paste the save text into the box first.");return;}if(loadText(z.trim(),"Imported"))closeModal();},
+ cont:()=>{let z=null;try{z=SAVES.get("vic.auto");}catch(e){recordUIError("Read autosave",e);}
+  if(!z){toast("There is no autosave.");return;}if(loadText(z,"Continued")){UI.lastAutosave=G.t;drawTop();}},
  opt:d=>{
   if(d.k==="pixiAtlas"){OPTS(d.k,OPT(d.k,1)?0:1);syncPixiAtlas();}
   else if(d.k==="eraMap"){OPTS(d.k,OPT(d.k,1)?0:1);UI.eraK=null;if(UI.tab==="map")drawMap();}
@@ -406,7 +446,8 @@ Object.assign(ACT,{
  chronicle:()=>{closeModal();showChronicle(false);},
  newgame:()=>{closeModal();askSheet({ti:"Start a new game?",danger:1,lab:"New game",body:"You return to the title page. The autosave is replaced when you begin again; saves in the slots are kept.",go:["newgo",{}]});},
  newgo:()=>showStart(),
- theme:d=>{const r=document.documentElement,cur=r.dataset.theme||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"),nx=d.v||(cur==="dark"?"light":"dark");r.dataset.theme=nx;try{localStorage.setItem("vic.theme",nx);}catch(e){}openSettings();}});
+ theme:d=>{const r=document.documentElement,cur=r.dataset.theme||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"),nx=d.v||(cur==="dark"?"light":"dark");r.dataset.theme=nx;try{localStorage.setItem("vic.theme",nx);}catch(e){recordUIError("Save colour theme",e);}
+  openSettings();}});
 ACT.findprovince=()=>{
  openModal(`<div class="msheet" tabindex="-1"><div class="sh-h"><h2>Find a province</h2><button class="x" data-a="close" aria-label="Close">×</button></div>
  <label>Province name <input id="findprovince-query" type="search"></label><div id="findprovince-results"></div></div>`);
