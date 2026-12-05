@@ -1,4 +1,5 @@
-import { Application, Container, Graphics, Text } from "pixi.js"; import { createMapViewport } from "./pixiViewport.js";
+import { Application, Container, Graphics, Text } from "pixi.js"; import { createMapViewport } from "./pixiViewport.js"; import { loadAtlasGeometry, withGeometry } from "./atlasGeometry.js";
+import { applyFills, buildStaticLayers, createFillLookup, toneOf } from "./pixiPalette.js";
 import { createUnitBadges, drawCanvas2DFallback, parseColorCss } from "./pixiMapLayers.js";
 
 function hexToInt(hex) {
@@ -40,7 +41,9 @@ export function createPixiMapController() {
 
   let worldRoot = null;
   let oceanGfx = null;
-  let provGfx = null;
+  let coastGfx = null, landLayer = null, borderGfx = null, staticDark = null, lastFillMs = 0;
+  const landNodes = new Map();
+  const fillOf = createFillLookup(parseColorCss, hexToInt);
   let overlayGfx = null;
   let railGfx = null;
   let moveGfx = null;
@@ -78,8 +81,8 @@ export function createPixiMapController() {
     ensureCanvas(host);
     if (app || usePixi) return true;
     if (initializing) return initializing;
-
     initializing = (async () => {
+      await loadAtlasGeometry();
       const rect = host.getBoundingClientRect();
       const w = Math.max(320, Math.round(rect.width || 800));
       const h = Math.max(240, Math.round(rect.height || 600));
@@ -99,7 +102,9 @@ export function createPixiMapController() {
         app = instance;
         worldRoot = new Container();
         oceanGfx = new Graphics();
-        provGfx = new Graphics();
+        coastGfx = new Graphics();
+        landLayer = new Container();
+        borderGfx = new Graphics();
         overlayGfx = new Graphics();
         railGfx = new Graphics();
         moveGfx = new Graphics();
@@ -107,7 +112,7 @@ export function createPixiMapController() {
         labelLayer = new Container();
         badges = createUnitBadges(unitLayer);
 
-        worldRoot.addChild(oceanGfx, provGfx, overlayGfx, railGfx, moveGfx, unitLayer, labelLayer);
+        worldRoot.addChild(oceanGfx, coastGfx, landLayer, borderGfx, overlayGfx, railGfx, moveGfx, unitLayer, labelLayer);
         app.stage.addChild(worldRoot);
         usePixi = true;
         return true;
@@ -182,67 +187,37 @@ export function createPixiMapController() {
   }
 
   function buildProvinceGeometry() {
-    if (!usePixi || !provGfx || !overlayGfx || !railGfx) return;
+    if (!usePixi || !overlayGfx || !railGfx) return;
     const G = runtime.G;
     const UI = runtime.UI;
     const WORLD = runtime.WORLD;
     if (!G || !WORLD) return;
 
-    provGfx.clear();
-    overlayGfx.clear();
-    railGfx.clear();
-
-    // Ocean cartographic graticule
-    oceanGfx.clear();
     const dark = document.documentElement.dataset.theme === "dark" ||
       (!document.documentElement.dataset.theme && matchMedia?.("(prefers-color-scheme: dark)")?.matches);
-    const gridColor = dark ? 0x3b4d52 : 0x8ea4a0;
-    for (let x = 0; x <= WORLD.w; x += 180) {
-      oceanGfx.moveTo(x, 0).lineTo(x, WORLD.h);
+    const tone = toneOf(dark);
+    if (staticDark !== dark || !landNodes.size) {
+      buildStaticLayers({ Graphics, WORLD, dark, ringsOf: (w) => (runtime.provPts ? runtime.provPts(w) : []), oceanGfx, coastGfx, landLayer, borderGfx, landNodes });
+      staticDark = dark;
     }
-    for (let y = 0; y <= WORLD.h; y += 140) {
-      oceanGfx.moveTo(0, y).lineTo(WORLD.w, y);
-    }
-    oceanGfx.stroke({ width: 0.7, color: gridColor, alpha: 0.28 });
-
-    // Province polygons
+    overlayGfx.clear();
+    railGfx.clear();
     const bmOn = typeof runtime.bmOn === "function" && runtime.bmOn();
     const bmSel = new Set(UI?.bm?.sel || []);
-    const borderCol = dark ? 0x16110b : 0x362816;
+    // Mode change: tint writes only (FE11). Meshes stay as built.
+    lastFillMs = applyFills({ landNodes, WORLD, G, P: runtime.P, provColor: runtime.provColor, fillOf, bmOn });
 
     for (const w of WORLD.provs) {
       const p = runtime.P ? runtime.P(w.id) : G.prov?.[w.id];
       if (!p) continue;
+      if (!(UI?.sel === p.id || (!!p.ctl && p.ctl !== p.o) || bmSel.has(p.id))) continue;
       const rings = runtime.provPts ? runtime.provPts(w) : [];
-      if (!rings.length) continue;
-
-      const fillHex = parseColorCss(runtime.provColor ? runtime.provColor(p) : "#ece4cf");
-      const fillInt = hexToInt(fillHex);
-      let alpha = 1;
-      if (bmOn && p.o !== G.player) alpha = 0.42;
-
-      for (const pts of rings) {
-        if (pts.length < 3) continue;
-        const flat = [];
-        for (let i = 0; i < pts.length; i++) {
-          flat.push(pts[i][0], pts[i][1]);
-        }
-        provGfx.poly(flat, true);
-      }
-      provGfx.fill({ color: fillInt, alpha });
-      provGfx.stroke({ width: 0.65, color: borderCol, alpha: 0.5 });
-
       // Occupied or selected or build-mode highlights
       const isSel = UI?.sel === p.id;
       const isOcc = !!p.ctl && p.ctl !== p.o;
       const isBm = bmSel.has(p.id);
       if (isSel || isOcc || isBm) {
-        for (const pts of rings) {
-          if (pts.length < 3) continue;
-          const flat = [];
-          for (let i = 0; i < pts.length; i++) flat.push(pts[i][0], pts[i][1]);
-          overlayGfx.poly(flat, true);
-        }
+        for (const pts of rings) if (pts.length >= 3) overlayGfx.poly(pts.flat(), true);
         if (isBm) {
           overlayGfx.fill({ color: 0x9c2a22, alpha: 0.35 });
           overlayGfx.stroke({ width: 2.2, color: 0x1d150a, alpha: 0.95 });
@@ -270,7 +245,7 @@ export function createPixiMapController() {
         railGfx.moveTo(p.x, p.y).lineTo(q.x, q.y);
       }
     }
-    railGfx.stroke({ width: 1.1, color: dark ? 0xc9b48a : 0x3a2a18, alpha: 0.4 }); // WOW1: railways drawn as fine dark lines, not bold blue
+    railGfx.stroke({ width: 1.1, color: tone.rail, alpha: 0.4 }); // WOW1: railways drawn as fine dark lines, not bold blue
 
     // Little building/factory indicators on provinces with industry/forts
     for (const p of G.plist) {
@@ -555,7 +530,7 @@ export function createPixiMapController() {
 
   return {
     mount(host, bindings) {
-      runtime = bindings;
+      runtime = withGeometry(bindings);
       ensureCanvas(host);
       if (!mounting) {
         mounting = initRenderer(host).then(ready => {
@@ -589,7 +564,7 @@ export function createPixiMapController() {
       syncView();
     },
     syncView,
-    frameStats: () => ({ frames: frameCount, textCreated: frameTextCreated, badges: badges?.size() || 0 }),
+    frameStats: () => ({ fillMs: lastFillMs, frames: frameCount, textCreated: frameTextCreated, badges: badges?.size() || 0 }),
     invalidateLabels() {
       labelCacheKey = "";
       syncView();

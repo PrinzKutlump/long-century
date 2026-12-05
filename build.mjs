@@ -30,7 +30,7 @@ const jsFiles = [
   "ui_motion.js",
 ];
 
-const css = ["ui.css", "ui3.css"]
+const css = ["styles/tokens.css", "ui.css", "ui3.css"]
   .map((f) => readUtf8(path.join("src", f)))
   .join("\n");
 

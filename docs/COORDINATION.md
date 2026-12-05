@@ -62,6 +62,8 @@ Release a claim you cannot finish: `/release <what is done, what is left>`. A ti
 | Google AI Studio | `docs/AI_STUDIO.md` (paste into its system instructions) | its own branch only; asks go in `docs/inbox/` | If its GitHub sync can only push to `main`, branch protection refuses it; then download the zip and give it to Claude or Codex, who open the PR |
 | Owner | the board | decisions, merges, `owner-ask` issues | Can type `/release`, `/blocked`, set priority labels |
 
+Model routing per ticket (`model:haiku|sonnet|opus` label) and the unattended loop are in `docs/AGENT_OPS.md` sections 6 and 7.
+
 ## 7. Owner settings (one time)
 
 1. Settings → Branches → rule for `main`: require a pull request before merging; require status checks `quick` and `coord`; tick "Do not allow bypassing the above settings" and remove any bypass list (otherwise AI Studio, which pushes as the owner, gets through).

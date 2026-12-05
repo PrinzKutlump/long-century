@@ -954,6 +954,44 @@
    "ask": "Start clearing our tickets through the Luna and Sol agents, but complete #561 first (owner's words: 'Start clearing our tickets through luna and sol agents. But complete 561 first')",
    "status": "unverified",
    "note": "from owner, GitHub issue #663, 4 Dec 2026; #561 merged in PR #584"
+  },
+  {
+   "id": "B112",
+   "ask": "Remove the End day button and the Advance time options; pause on major events and war moves to Settings; remove, replace or move month-era leftovers (owner's words: 'Remove end date button as it's not needed and Remove all advance options in here, as they are not needed. Pause on major events, war should be moved to settings. Also check for any assumptions that were for previous build but are now obsolete')",
+   "status": "unverified",
+   "note": "from owner, Claude chat 5 Dec 2026; issue #681; ticket #682"
+  },
+  {
+   "id": "B113",
+   "ask": "Assign agents by model, Sonnet or lower by type of work, for best quality and lower token use; schedule automation so agents keep working where owner input is not needed (owner's words: 'How to assign Agents, should be sonnet or lower based on type of work' and 'schedule automation so agents keep working where my input is not needed')",
+   "status": "done",
+   "note": "from from owner, Claude chat 5 Dec 2026; issue #691; done 5 Dec 2026: AGENT_OPS sections 6, 7, 9 merged (PR #693, #715); scheduled tasks live",
+   "done": "2026-12-05",
+   "nosrc": true
+  },
+  {
+   "id": "B114",
+   "ask": "Efficiency, quality and workflow techniques for agents, all approved (owner's words: 'Approve all these'): acceptance scripts, repo map, label audit, test-first bugs and second reader, rework tracker, CI skip, regression canary, needs-owner queue and digest, event triggers, wider auto-merge",
+   "status": "unverified",
+   "note": "from from owner, Claude chat 5 Dec 2026; issue #694; tickets #696-#705"
+  },
+  {
+   "id": "B115",
+   "ask": "Further agent workflow techniques, all approved (owner's words: 'Approve all, check if other techniques to improve token efficiency, quality and better workflow'): finish PRs in review first, one representative map scene, review only the new diff, replayable bug saves, escalation after two failures, cost per accepted change, review round cap, phone-check packet, ledger conflict fix, repo agent definitions and read guard, shorter CLAUDE.md, file-overlap warning",
+   "status": "unverified",
+   "note": "from from owner, Claude chat 5 Dec 2026; issue #707; tickets #708-#714"
+  },
+  {
+   "id": "B116",
+   "ask": "AI Studio instruction set: how to work, tokens, model ladder from Gemini 4 Hydrogen to Flash and lower, scheduling and automation (owner's words: 'Prepare a detailed instruction set for aistudio to how to work and how to use token and scheduling and automation. How should it go from hydrogen to flash and lower to keep working.')",
+   "status": "unverified",
+   "note": "from from owner, Claude chat 5 Dec 2026; #718; ticket #719"
+  },
+  {
+   "id": "B117",
+   "ask": "Coordination bug: /claim and /blocked comments dropped when events queue in one concurrency group (found 5 Dec 2026 on #377)",
+   "status": "unverified",
+   "note": "from agent finding, Claude chat 5 Dec 2026; ticket #716"
   }
  ]
 }
