@@ -14,7 +14,7 @@ BOARD = 1
 LEDGER = "docs/LEDGER.json"
 INBOX = "docs/inbox"
 OPEN = {"partial", "missing", "unverified"}
-AGENTS = {"claude", "codex", "gpt", "aistudio", "owner"}
+AGENTS = {"claude", "codex", "gpt", "kimi", "aistudio", "owner"}
 STALE_DAYS = 3
 # `Ledger: A5` in a body, or the issue form's "### Ledger" heading followed by its answer
 LEDGER_RE = re.compile(r"^\s*(?:\**Ledger\**\s*:|###\s*Ledger\s*\n+)\s*(?:Ledger\s*:\s*)?(.+)$", re.I | re.M)
@@ -214,7 +214,7 @@ def render(ledger, issues, prs, tickets, asks):
             ". Full list: [docs/LEDGER.md](https://github.com/" + REPO + "/blob/main/docs/LEDGER.md).", "",
             "## Commands (comment on a ticket)", "",
             "`/claim <agent> <branch>` · `/release <what is done, what is left>` · `/blocked <reason>` · `/unblock`  ",
-            "Agents: claude, codex, aistudio, owner. History of claims before 27 Nov 2026 is in the comments below."]
+            "Agents: claude, codex, kimi, aistudio, owner. History of claims before 27 Nov 2026 is in the comments below."]
     return "\n".join(out) + "\n"
 
 
@@ -321,8 +321,8 @@ def cmd_pr_check(pr_no):
             problems.append(f"#{n} is not an issue labelled `ticket`")
     if not ledger_ids(body) and not re.search(r"^\s*\**Ledger\**\s*:\s*plan\b", body, re.I | re.M):
         problems.append("the body has no `Ledger: <id>` (or `Ledger: plan <PLAN-ID>`) line")
-    if not re.search(r"^\s*\**Agent\**\s*:\s*(codex|claude|aistudio|owner)\b", body, re.I | re.M):
-        problems.append("the body has no `Agent: codex|claude|aistudio|owner` line")
+    if not re.search(r"^\s*\**Agent\**\s*:\s*(codex|claude|kimi|aistudio|owner)\b", body, re.I | re.M):
+        problems.append("the body has no `Agent: codex|claude|kimi|aistudio|owner` line")
     base = subprocess.run(["git", "show", f"origin/{pr['base']['ref']}:{LEDGER}"], capture_output=True, text=True)
     if base.returncode == 0 and "Owner-approved ledger change" not in body:
         problems += removed_or_weakened(json.loads(base.stdout)["items"], load_ledger())

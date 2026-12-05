@@ -998,6 +998,12 @@
    "note": "from agent finding, Claude chat 5 Dec 2026; ticket #716; PR #717 merged: comment commands get their own concurrency group",
    "done": "2026-12-05",
    "nosrc": true
+  },
+  {
+   "id": "B119",
+   "ask": "Add Kimi (Moonshot) as a fourth implementing agent through its GitHub connection: instructions and start file in the repo so tasks can be given. Owner, 2 Dec 2026.",
+   "status": "unverified",
+   "note": "from owner, Claude chat 2 Dec 2026"
   }
  ]
 }
