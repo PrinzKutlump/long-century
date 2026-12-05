@@ -25,7 +25,7 @@ The JS code stays in the repo, unchanged, until Godot reaches parity (gate G6). 
 
 ## 3. Choices made in this plan, with pros and cons
 
-### 3.1 Language for the simulation port: C# (recommended, owner to confirm)
+### 3.1 Language for the simulation port: C# (owner chose it, 5 Dec 2026)
 
 | | C# (recommended) | GDScript | Keep JS inside Godot (GodotJS) |
 |---|---|---|---|
