@@ -49,6 +49,32 @@ Rule: pick the cheapest agent that can finish the ticket. Reviewing is cheaper t
 
 Proposed, needs the owner's yes (it changes how agents run): a scheduled Claude task each morning that runs triage and audit and comments the result on #1; auto-rerun of a cancelled `coord` check.
 
+## 6. Model routing (owner ask 5 Dec 2026, ledger B113)
+
+Rule: the cheapest model that can finish the ticket does it. Nothing above Sonnet runs unattended. Every ticket carries one `model:` label; the planner sets it at triage.
+
+| Label | Work | Examples |
+|---|---|---|
+| `model:haiku` | Mechanical, checkable by a script | Repo search, listing, running one test file and reporting pass or fail, ledger rows, labels, renames, formatting, log summaries, regenerating generated files |
+| `model:sonnet` | Well-specified building with acceptance checks | Ticket implementation (UI, data tables, events, tests), PR review against the ticket, docs, bulk JSON with a 10% human sample |
+| `model:opus` | Judgement the owner would otherwise make | Engine determinism and hash reasoning, game-theory and balance design, architecture, a ticket that failed twice at Sonnet. Attended only |
+
+Briefs: about 300 words. Ticket number, files, acceptance checks, "run only tests for touched files", report in 100 to 150 words. Read-only searches go to the Explore agent. Run agents in parallel only when their ticket Files do not overlap. A failed ticket is retried once with a sharper brief, then moved up one label; never looped.
+
+## 7. Unattended loop (works without the owner)
+
+Scheduled Claude tasks run the loop; each run is a fresh session and reads only the board, the ledger and its own ticket.
+
+| Task | Model | Does |
+|---|---|---|
+| Morning triage | sonnet | `coord.py audit`, turns `owner-ask` issues and inbox files into ledger rows and tickets with a `model:` label, refreshes the board |
+| Ticket worker | sonnet | Claims the first Ready ticket labelled `for:claude` and `model:sonnet` or `model:haiku` that passes the safe-lane test, one ticket per run, opens the PR |
+| PR audit | sonnet | Audits each open PR against its ticket's acceptance checks and comments the result |
+
+Safe-lane test (all must hold): the ticket changes no game rule or balance, needs no owner look-and-feel choice, has no `ui`, `balance` or `blocked` label, and both state hash pins stay unchanged. Anything else waits for the owner.
+
+Stop conditions: a red `quick` or `coord` check after one fix attempt, a hash pin change, a ticket touching `.github/`, an irreversible step, or a design question. The run then comments what it found on the ticket, adds `blocked`, and moves to the next ticket. Agents never merge and never push to `main`; the owner (or the owner-approved merge workflow) merges.
+
 ## 5. Where each agent starts
 
 Claude: `CLAUDE.md`. Codex: `AGENTS.md`. Claude Code: `CLAUDE.md` (same file). AI Studio: `docs/AI_STUDIO.md`. All four then follow `docs/COORDINATION.md` section 5.
