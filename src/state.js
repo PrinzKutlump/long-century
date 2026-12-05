@@ -12,10 +12,18 @@ const MONTHS=["January","February","March","April","May","June","July","August",
 const dateStr=t=>MONTHS[monthOf(t)]+" "+yearOf(t);
 const provsOf=tag=>G.plist.filter(p=>p.o===tag);
 function popOf(tag){let s=0;for(const p of G.plist)if(p.o===tag)s+=p.pop;return s;}
-const isCiv=tag=>!!C(tag).civ;
 /* ---------- world adjacency ---------- */
-let ADJ=null,SEAADJ=null;
-function buildAdj(){ADJ={};SEAADJ={};for(const p of WORLD.provs){ADJ[p.id]=p.adj.slice();SEAADJ[p.id]=[];}for(const[a,b,m]of WORLD.sea){SEAADJ[a].push([b,m]);SEAADJ[b].push([a,m]);}fillLanes();}
+let ADJ=null,SEAADJ=null,RAIL_ADJ=null;
+function buildAdj(){
+ ADJ={};SEAADJ={};RAIL_ADJ={};
+ for(const p of WORLD.provs){
+  ADJ[p.id]=p.adj.slice();
+  SEAADJ[p.id]=[];
+  RAIL_ADJ[p.id]=p.adj.filter(id=>!RAIL_GAPS.has(p.id<id?p.id+"|"+id:id+"|"+p.id));
+ }
+ for(const[a,b,m]of WORLD.sea){SEAADJ[a].push([b,m]);SEAADJ[b].push([a,m]);}
+ fillLanes();
+}
 /* the drawn sea lanes leave many ports unreachable: link every thinly connected port to its nearest ports, at the same speed as the drawn lanes */
 function fillLanes(){const pv={};for(const p of WORLD.provs)pv[p.id]=p;const D=(a,b)=>Math.hypot(pv[a].x-pv[b].x,pv[a].y-pv[b].y),r=WORLD.sea.map(([a,b,m])=>D(a,b)/m).sort((x,y)=>x-y),K=r[r.length>>1]||60,ports=WORLD.provs.filter(p=>p.sea).map(p=>p.id);
  for(const a of ports){let need=3-SEAADJ[a].length;if(need<=0)continue;const near=ports.filter(b=>b!==a&&!SEAADJ[a].some(e=>e[0]===b)).sort((x,y)=>D(a,x)-D(a,y));for(const b of near){if(need<=0)break;const d=D(a,b);if(d>K*4.5)break;const m=Math.max(1,Math.round(d/K));

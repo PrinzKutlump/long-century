@@ -36,7 +36,7 @@ const fontCss = readUtf8(path.join("src", "styles", "fonts.css")).replace(
   (_m, name) =>
     `url("data:font/woff2;base64,${fs.readFileSync(path.join(rootDir, "public", "fonts", name)).toString("base64")}")`,
 );
-const css = [...["ui.css", "ui3.css"].map((f) => readUtf8(path.join("src", f))), fontCss].join("\n");
+const css = [...["styles/tokens.css", "ui.css", "ui3.css"].map((f) => readUtf8(path.join("src", f))), fontCss].join("\n");
 
 const compression = readUtf8("src/vendor/pako.js");
 const licenseText = readUtf8("src/vendor/pako-LICENSE.txt");

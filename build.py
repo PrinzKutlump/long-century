@@ -16,7 +16,7 @@ def inline_font(match):
     with open("public/fonts/"+match.group(1), "rb") as font:
         return 'url("data:font/woff2;base64,'+base64.b64encode(font.read()).decode()+'")'
 font_css=re.sub(r'url\("/fonts/([^"]+)"\)', inline_font, open("src/styles/fonts.css",encoding="utf8").read())
-css="\n".join([open("src/"+f,encoding="utf8").read() for f in ["ui.css","ui3.css"]]+[font_css])
+css="\n".join([open("src/"+f,encoding="utf8").read() for f in ["styles/tokens.css","ui.css","ui3.css"]]+[font_css])
 with open("src/vendor/pako.js", encoding="utf8") as source:
     compression = source.read()
 with open("src/vendor/pako-LICENSE.txt", encoding="utf8") as source:
