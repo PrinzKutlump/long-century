@@ -1,0 +1,1199 @@
+{
+ "tanzimat": {
+  "id": "tanzimat",
+  "n": "The Tanzimat",
+  "auto": 1,
+  "ok": {
+   "$fn": "c=>o.tags.includes(c.tag)&&c.alive"
+  },
+  "groups": {
+   "ulema": 60,
+   "ayan": 35,
+   "army": 45,
+   "bureaucrats": 65,
+   "greek": 50,
+   "bulgarian": 40,
+   "southslav": 40,
+   "armenian": 55,
+   "albanian": 35,
+   "arab": 40,
+   "maghrebi": 40
+  },
+  "lean": {
+   "OTT": 10
+  },
+  "stallMax": 4,
+  "template": 1,
+  "patrons": {
+   "greek": "RUS",
+   "bulgarian": "RUS",
+   "southslav": "RUS",
+   "armenian": "RUS",
+   "albanian": "AUS",
+   "arab": "GBR",
+   "maghrebi": "FRA"
+  },
+  "phases": [
+   {
+    "id": "p1",
+    "n": "Gulhane Edict",
+    "d": "Legal equality and fixed taxes. Winners: officials and the communities. Losers: tax-farmers and notables. Gain: administration, calmer minorities.",
+    "from": 1839,
+    "choices": [
+     {
+      "id": "full",
+      "n": "Proclaim the edict in full",
+      "cost": {
+       "tr": 12000,
+       "rp": 60
+      },
+      "odds": {
+       "$fn": "(c,s)=>clamp(base+.05+(tzAvg(s,pro)-tzAvg(s,con))/250+(s.momentum-50)/250-.05*s.stall+(s.flags.loan?.05:0),.08,.92)"
+      },
+      "gain": 45,
+      "loss": 12,
+      "mom": 10,
+      "sup": {
+       "bureaucrats": 10,
+       "ayan": -12,
+       "ulema": -5,
+       "greek": 8,
+       "bulgarian": 8,
+       "southslav": 8,
+       "armenian": 8,
+       "albanian": 8,
+       "arab": 8,
+       "maghrebi": 8
+      },
+      "win": {
+       "$fn": "c=>{c.gwx=c.gwx||{};c.gwx.admin=(c.gwx.admin||0)+.1;progMilitancy(c,-1.5,tzNon(c));tzMod(c,3);}"
+      },
+      "fail": {
+       "$fn": "c=>{progMilitancy(c,.5,tzNon(c));}"
+      }
+     },
+     {
+      "id": "slow",
+      "n": "Phase it in, province by province",
+      "cost": {
+       "tr": 6000,
+       "rp": 30
+      },
+      "odds": {
+       "$fn": "(c,s)=>clamp(base+.05+(tzAvg(s,pro)-tzAvg(s,con))/250+(s.momentum-50)/250-.05*s.stall+(s.flags.loan?.05:0),.08,.92)"
+      },
+      "gain": 28,
+      "loss": 6,
+      "mom": 6,
+      "sup": {
+       "bureaucrats": 5,
+       "ayan": -5,
+       "greek": 4,
+       "bulgarian": 4,
+       "southslav": 4,
+       "armenian": 4,
+       "albanian": 4,
+       "arab": 4,
+       "maghrebi": 4
+      },
+      "win": {
+       "$fn": "c=>{c.gwx=c.gwx||{};c.gwx.admin=(c.gwx.admin||0)+.05;progMilitancy(c,-.8,tzNon(c));}"
+      },
+      "fail": {
+       "$fn": "()=>{}"
+      }
+     }
+    ],
+    "cond": {
+     "$fn": "(c,s)=>{const h=s.hist[s.hist.length-1];if(h&&!h.win&&G.t-h.t<12)return\"The court needs a year after the last failed attempt.\";return cond(c,s);}"
+    }
+   },
+   {
+    "id": "p2",
+    "n": "New army and conscription",
+    "d": "A conscript army after the old corps. The notables resent local levies. Feeds the modernisation Army track.",
+    "from": 1841,
+    "choices": [
+     {
+      "id": "conscript",
+      "n": "Conscription and a standing army",
+      "cost": {
+       "tr": 40000,
+       "rp": 80
+      },
+      "odds": {
+       "$fn": "(c,s)=>clamp(base+.05+(tzAvg(s,pro)-tzAvg(s,con))/250+(s.momentum-50)/250-.05*s.stall+(s.flags.loan?.05:0),.08,.92)"
+      },
+      "gain": 50,
+      "loss": 18,
+      "mom": 10,
+      "sup": {
+       "army": 12,
+       "ayan": -15,
+       "ulema": -5
+      },
+      "win": {
+       "$fn": "c=>{c.gwx=c.gwx||{};c.gwx.mil=(c.gwx.mil||0)+.05;progMilitancy(c,.4,q=>accepted(c,q.c)&&q.t===\"FAR\");tzMod(c,4);}"
+      },
+      "fail": {
+       "$fn": "c=>{tzUn(c,3);}"
+      }
+     },
+     {
+      "id": "levy",
+      "n": "Levies raised through the notables",
+      "cost": {
+       "tr": 15000,
+       "rp": 30
+      },
+      "odds": {
+       "$fn": "(c,s)=>clamp(base+.05+(tzAvg(s,pro)-tzAvg(s,con))/250+(s.momentum-50)/250-.05*s.stall+(s.flags.loan?.05:0),.08,.92)"
+      },
+      "gain": 25,
+      "loss": 5,
+      "mom": 6,
+      "sup": {
+       "army": 4,
+       "ayan": 5
+      },
+      "win": {
+       "$fn": "c=>{tzMod(c,2);}"
+      },
+      "fail": {
+       "$fn": "()=>{}"
+      }
+     }
+    ],
+    "cond": {
+     "$fn": "(c,s)=>{const h=s.hist[s.hist.length-1];if(h&&!h.win&&G.t-h.t<12)return\"The court needs a year after the last failed attempt.\";return cond(c,s);}"
+    }
+   },
+   {
+    "id": "p3",
+    "n": "Provincial reform (vilayet law)",
+    "d": "Salaried collectors replace tax-farming. Revenue dips for two or three years, then rises.",
+    "from": 1845,
+    "choices": [
+     {
+      "id": "centralise",
+      "n": "Centralise now",
+      "cost": {
+       "tr": 50000,
+       "rp": 60
+      },
+      "odds": {
+       "$fn": "(c,s)=>clamp(base+.05+(tzAvg(s,pro)-tzAvg(s,con))/250+(s.momentum-50)/250-.05*s.stall+(s.flags.loan?.05:0),.08,.92)"
+      },
+      "gain": 55,
+      "loss": 25,
+      "mom": 10,
+      "sup": {
+       "ayan": -25,
+       "bureaucrats": 10
+      },
+      "win": {
+       "$fn": "(c,s)=>{s.flags.dip={until:G.t+30,rate:.06};s.flags.taxGain=.08;tzMod(c,4);}"
+      },
+      "fail": {
+       "$fn": "c=>{progMilitancy(c,.8,()=>true);tzUn(c,4);}"
+      }
+     },
+     {
+      "id": "notables",
+      "n": "Deal with the notables first",
+      "cost": {
+       "tr": 20000,
+       "rp": 40
+      },
+      "odds": {
+       "$fn": "(c,s)=>clamp(base+.05+(tzAvg(s,pro)-tzAvg(s,con))/250+(s.momentum-50)/250-.05*s.stall+(s.flags.loan?.05:0),.08,.92)"
+      },
+      "gain": 30,
+      "loss": 6,
+      "mom": 6,
+      "sup": {
+       "ayan": 10,
+       "bureaucrats": -3
+      },
+      "win": {
+       "$fn": "(c,s)=>{s.flags.dip={until:G.t+12,rate:.03};s.flags.taxGain=.04;tzMod(c,2);}"
+      },
+      "fail": {
+       "$fn": "()=>{}"
+      }
+     }
+    ],
+    "cond": {
+     "$fn": "(c,s)=>{const h=s.hist[s.hist.length-1];if(h&&!h.win&&G.t-h.t<12)return\"The court needs a year after the last failed attempt.\";return cond(c,s);}"
+    }
+   },
+   {
+    "id": "p4",
+    "n": "Reform Edict",
+    "d": "Equality of non-Muslims, pressed by the Great Powers after the Crimean settlement. Gain: Great Power goodwill and less pretext for intervention. Cost: the clergy.",
+    "from": 1856,
+    "choices": [
+     {
+      "id": "equal",
+      "n": "Declare full equality",
+      "cost": {
+       "tr": 20000,
+       "rp": 80
+      },
+      "odds": {
+       "$fn": "(c,s)=>clamp(base+.05+(tzAvg(s,pro)-tzAvg(s,con))/250+(s.momentum-50)/250-.05*s.stall+(s.flags.loan?.05:0),.08,.92)"
+      },
+      "gain": 50,
+      "loss": 15,
+      "mom": 10,
+      "sup": {
+       "ulema": -20,
+       "greek": 12,
+       "bulgarian": 12,
+       "southslav": 12,
+       "armenian": 12,
+       "albanian": 12,
+       "arab": 12,
+       "maghrebi": 12
+      },
+      "win": {
+       "$fn": "c=>{progMilitancy(c,-2,tzNon(c));progMilitancy(c,.5,q=>accepted(c,q.c));for(const t of [\"GBR\",\"FRA\",\"RUS\"])tzRel(c,t,10);tzMod(c,3);}"
+      },
+      "fail": {
+       "$fn": "c=>{progMilitancy(c,.5,()=>true);}"
+      }
+     },
+     {
+      "id": "limited",
+      "n": "Equality on paper, enforced locally",
+      "cost": {
+       "tr": 8000,
+       "rp": 30
+      },
+      "odds": {
+       "$fn": "(c,s)=>clamp(base+.05+(tzAvg(s,pro)-tzAvg(s,con))/250+(s.momentum-50)/250-.05*s.stall+(s.flags.loan?.05:0),.08,.92)"
+      },
+      "gain": 25,
+      "loss": 5,
+      "mom": 6,
+      "sup": {
+       "ulema": -5,
+       "greek": 4,
+       "bulgarian": 4,
+       "southslav": 4,
+       "armenian": 4,
+       "albanian": 4,
+       "arab": 4,
+       "maghrebi": 4
+      },
+      "win": {
+       "$fn": "c=>{progMilitancy(c,-.7,tzNon(c));for(const t of [\"GBR\",\"FRA\",\"RUS\"])tzRel(c,t,4);}"
+      },
+      "fail": {
+       "$fn": "()=>{}"
+      }
+     }
+    ],
+    "cond": {
+     "$fn": "(c,s)=>{const h=s.hist[s.hist.length-1];if(h&&!h.win&&G.t-h.t<12)return\"The court needs a year after the last failed attempt.\";return cond(c,s);}"
+    }
+   },
+   {
+    "id": "p5",
+    "n": "Loans and the Bank",
+    "d": "Loans and the Bank. Borrowing speeds reform but every loan adds debt service; a default lets the creditors take a share of customs. The treasury route is slower and safe.",
+    "from": 1854,
+    "choices": [
+     {
+      "id": "borrow",
+      "n": "Borrow abroad to fund the reforms",
+      "cost": {
+       "tr": 0,
+       "rp": 40
+      },
+      "odds": {
+       "$fn": "(c,s)=>{const inc=Math.max(1,c.stat.inc||1);if(c.tr>inc*6)return .1;return clamp(.75-1.2*(c.debt||0)/(inc*12)+(s.momentum-50)/250,.1,.85);}"
+      },
+      "gain": 40,
+      "loss": 8,
+      "mom": 15,
+      "sup": {
+       "bureaucrats": 5
+      },
+      "win": {
+       "$fn": "(c,s)=>{const L=Math.round(Math.max(1,c.stat.inc||1)*18);c.debt=(c.debt||0)+L;c.tr+=L;s.flags.loan=(s.flags.loan||0)+L;s.flags.loanT=G.t;for(const t of [\"GBR\",\"FRA\"])tzRel(c,t,6);}"
+      },
+      "fail": {
+       "$fn": "c=>{tzRel(c,\"GBR\",-3);}"
+      }
+     },
+     {
+      "id": "treasury",
+      "n": "Fund the reforms from the treasury and customs",
+      "cost": {
+       "tr": 25000,
+       "rp": 20
+      },
+      "odds": {
+       "$fn": "(c,s)=>clamp(base+.05+(tzAvg(s,pro)-tzAvg(s,con))/250+(s.momentum-50)/250-.05*s.stall+(s.flags.loan?.05:0),.08,.92)"
+      },
+      "gain": 25,
+      "loss": 4,
+      "mom": 6,
+      "sup": {
+       "bureaucrats": 3
+      },
+      "win": {
+       "$fn": "()=>{}"
+      },
+      "fail": {
+       "$fn": "()=>{}"
+      }
+     }
+    ],
+    "cond": {
+     "$fn": "(c,s)=>{const h=s.hist[s.hist.length-1];if(h&&!h.win&&G.t-h.t<12)return\"The court needs a year after the last failed attempt.\";return cond(c,s);}"
+    }
+   },
+   {
+    "id": "p6",
+    "n": "Constitution",
+    "d": "A constitution. Parliament brings long-run legitimacy and the risk of a nationalist split; autocratic reform keeps control but the minorities' and liberals' militancy persists.",
+    "from": 1876,
+    "choices": [
+     {
+      "id": "parliament",
+      "n": "Parliament",
+      "cost": {
+       "tr": 30000,
+       "rp": 100
+      },
+      "odds": {
+       "$fn": "(c,s)=>clamp(base+.05+(tzAvg(s,pro)-tzAvg(s,con))/250+(s.momentum-50)/250-.05*s.stall+(s.flags.loan?.05:0),.08,.92)"
+      },
+      "gain": 60,
+      "loss": 20,
+      "mom": 10,
+      "sup": {
+       "ulema": -10,
+       "ayan": -8,
+       "bureaucrats": 5,
+       "greek": 8,
+       "bulgarian": 8,
+       "southslav": 8,
+       "armenian": 8,
+       "albanian": 8,
+       "arab": 8,
+       "maghrebi": 8
+      },
+      "win": {
+       "$fn": "c=>{if(c.gov===\"abs\"){c.gov=\"const\";}c.reforms.parties=Math.max(2,c.reforms.parties||0);progMilitancy(c,-2,tzNon(c));progMilitancy(c,1,q=>!accepted(c,q.c)&&q.mil>=4);tzUn(c,-4);}"
+      },
+      "fail": {
+       "$fn": "c=>{tzUn(c,4);}"
+      }
+     },
+     {
+      "id": "autocratic",
+      "n": "Autocratic reform, no parliament",
+      "cost": {
+       "tr": 15000,
+       "rp": 40
+      },
+      "odds": {
+       "$fn": "(c,s)=>clamp(base+.05+(tzAvg(s,pro)-tzAvg(s,con))/250+(s.momentum-50)/250-.05*s.stall+(s.flags.loan?.05:0),.08,.92)"
+      },
+      "gain": 30,
+      "loss": 5,
+      "mom": 6,
+      "sup": {
+       "army": 4
+      },
+      "win": {
+       "$fn": "c=>{c.gwx=c.gwx||{};c.gwx.admin=(c.gwx.admin||0)+.05;tzUn(c,-3);}"
+      },
+      "fail": {
+       "$fn": "()=>{}"
+      }
+     }
+    ],
+    "cond": {
+     "$fn": "(c,s)=>{const h=s.hist[s.hist.length-1];if(h&&!h.win&&G.t-h.t<12)return\"The court needs a year after the last failed attempt.\";return cond(c,s);}"
+    }
+   }
+  ],
+  "tick": {
+   "$fn": "(c,s)=>{const f=s.flags;\n  /* a Great Power patron takes up a community's cause when its movement is broad and the patron is hostile to us; it lets go once the community is calm */\n  f.guar=f.guar||{};for(const g of comm){const pa=o.comm[g];if(!pa||!G.c[pa]||!G.c[pa].alive||!(G.gp||[]).includes(pa))continue;let m=0;for(const p of provsOf(c.tag))for(const q of p.pops)if(q.c===g&&q.mil>m)m=q.mil;\n   if(!f.guar[g]&&m>=7&&(G.c[pa].rel[c.tag]||0)<-20){f.guar[g]=pa;msg(\"diplomacy\",G.c[pa].n+\" takes up the cause of the \"+g+\" community in \"+c.n+\".\");}else if(f.guar[g]&&m<4)delete f.guar[g];}\n  if(f.dip){if(G.t<f.dip.until){c.tr-=Math.min(Math.max(0,c.tr),f.dip.rate*Math.max(0,c.stat.inc||0));}else{c.gwx=c.gwx||{};c.gwx.tax=(c.gwx.tax||0)+(f.taxGain||0);f.dip=0;f.taxGain=0;}}\n  if(f.loanT!=null&&!f.admin&&c.dflt&&c.dflt.t>=f.loanT){f.admin=G.t;msg(\"diplomacy\",\"Creditors take a share of \"+c.n+\"'s customs: a debt administration is set up.\");}\n  if(f.admin&&G.t-f.admin<240)c.tr-=Math.min(Math.max(0,c.tr),.3*Math.max(0,c.stat.tariffs||0));}"
+  }
+ },
+ "tanzimat_egy": {
+  "id": "tanzimat_egy",
+  "n": "Egyptian reform",
+  "auto": 1,
+  "ok": {
+   "$fn": "c=>o.tags.includes(c.tag)&&c.alive"
+  },
+  "groups": {
+   "ulema": 55,
+   "ayan": 35,
+   "army": 60,
+   "bureaucrats": 65,
+   "sudanese": 30
+  },
+  "lean": {
+   "EGY": 6
+  },
+  "stallMax": 4,
+  "template": 1,
+  "patrons": {
+   "sudanese": "GBR"
+  },
+  "phases": [
+   {
+    "id": "p1",
+    "n": "Fixed taxes and equal justice",
+    "d": "Legal equality and fixed taxes. Winners: officials and the communities. Losers: tax-farmers and notables. Gain: administration, calmer minorities.",
+    "from": 1840,
+    "choices": [
+     {
+      "id": "full",
+      "n": "Proclaim the edict in full",
+      "cost": {
+       "tr": 4200,
+       "rp": 60
+      },
+      "odds": {
+       "$fn": "(c,s)=>clamp(base+.05+(tzAvg(s,pro)-tzAvg(s,con))/250+(s.momentum-50)/250-.05*s.stall+(s.flags.loan?.05:0),.08,.92)"
+      },
+      "gain": 45,
+      "loss": 12,
+      "mom": 10,
+      "sup": {
+       "bureaucrats": 10,
+       "ayan": -12,
+       "ulema": -5,
+       "sudanese": 8
+      },
+      "win": {
+       "$fn": "c=>{c.gwx=c.gwx||{};c.gwx.admin=(c.gwx.admin||0)+.1;progMilitancy(c,-1.5,tzNon(c));tzMod(c,3);}"
+      },
+      "fail": {
+       "$fn": "c=>{progMilitancy(c,.5,tzNon(c));}"
+      }
+     },
+     {
+      "id": "slow",
+      "n": "Phase it in, province by province",
+      "cost": {
+       "tr": 2100,
+       "rp": 30
+      },
+      "odds": {
+       "$fn": "(c,s)=>clamp(base+.05+(tzAvg(s,pro)-tzAvg(s,con))/250+(s.momentum-50)/250-.05*s.stall+(s.flags.loan?.05:0),.08,.92)"
+      },
+      "gain": 28,
+      "loss": 6,
+      "mom": 6,
+      "sup": {
+       "bureaucrats": 5,
+       "ayan": -5,
+       "sudanese": 4
+      },
+      "win": {
+       "$fn": "c=>{c.gwx=c.gwx||{};c.gwx.admin=(c.gwx.admin||0)+.05;progMilitancy(c,-.8,tzNon(c));}"
+      },
+      "fail": {
+       "$fn": "()=>{}"
+      }
+     }
+    ],
+    "cond": {
+     "$fn": "(c,s)=>{const h=s.hist[s.hist.length-1];if(h&&!h.win&&G.t-h.t<12)return\"The court needs a year after the last failed attempt.\";return cond(c,s);}"
+    }
+   },
+   {
+    "id": "p2",
+    "n": "Conscript army",
+    "d": "A conscript army after the old corps. The notables resent local levies. Feeds the modernisation Army track.",
+    "from": 1842,
+    "choices": [
+     {
+      "id": "conscript",
+      "n": "Conscription and a standing army",
+      "cost": {
+       "tr": 14000,
+       "rp": 80
+      },
+      "odds": {
+       "$fn": "(c,s)=>clamp(base+.05+(tzAvg(s,pro)-tzAvg(s,con))/250+(s.momentum-50)/250-.05*s.stall+(s.flags.loan?.05:0),.08,.92)"
+      },
+      "gain": 50,
+      "loss": 18,
+      "mom": 10,
+      "sup": {
+       "army": 12,
+       "ayan": -15,
+       "ulema": -5
+      },
+      "win": {
+       "$fn": "c=>{c.gwx=c.gwx||{};c.gwx.mil=(c.gwx.mil||0)+.05;progMilitancy(c,.4,q=>accepted(c,q.c)&&q.t===\"FAR\");tzMod(c,4);}"
+      },
+      "fail": {
+       "$fn": "c=>{tzUn(c,3);}"
+      }
+     },
+     {
+      "id": "levy",
+      "n": "Levies raised through the notables",
+      "cost": {
+       "tr": 5250,
+       "rp": 30
+      },
+      "odds": {
+       "$fn": "(c,s)=>clamp(base+.05+(tzAvg(s,pro)-tzAvg(s,con))/250+(s.momentum-50)/250-.05*s.stall+(s.flags.loan?.05:0),.08,.92)"
+      },
+      "gain": 25,
+      "loss": 5,
+      "mom": 6,
+      "sup": {
+       "army": 4,
+       "ayan": 5
+      },
+      "win": {
+       "$fn": "c=>{tzMod(c,2);}"
+      },
+      "fail": {
+       "$fn": "()=>{}"
+      }
+     }
+    ],
+    "cond": {
+     "$fn": "(c,s)=>{const h=s.hist[s.hist.length-1];if(h&&!h.win&&G.t-h.t<12)return\"The court needs a year after the last failed attempt.\";return cond(c,s);}"
+    }
+   },
+   {
+    "id": "p3",
+    "n": "Provincial reform",
+    "d": "Salaried collectors replace tax-farming. Revenue dips for two or three years, then rises.",
+    "from": 1850,
+    "choices": [
+     {
+      "id": "centralise",
+      "n": "Centralise now",
+      "cost": {
+       "tr": 17500,
+       "rp": 60
+      },
+      "odds": {
+       "$fn": "(c,s)=>clamp(base+.05+(tzAvg(s,pro)-tzAvg(s,con))/250+(s.momentum-50)/250-.05*s.stall+(s.flags.loan?.05:0),.08,.92)"
+      },
+      "gain": 55,
+      "loss": 25,
+      "mom": 10,
+      "sup": {
+       "ayan": -25,
+       "bureaucrats": 10
+      },
+      "win": {
+       "$fn": "(c,s)=>{s.flags.dip={until:G.t+30,rate:.06};s.flags.taxGain=.08;tzMod(c,4);}"
+      },
+      "fail": {
+       "$fn": "c=>{progMilitancy(c,.8,()=>true);tzUn(c,4);}"
+      }
+     },
+     {
+      "id": "notables",
+      "n": "Deal with the notables first",
+      "cost": {
+       "tr": 7000,
+       "rp": 40
+      },
+      "odds": {
+       "$fn": "(c,s)=>clamp(base+.05+(tzAvg(s,pro)-tzAvg(s,con))/250+(s.momentum-50)/250-.05*s.stall+(s.flags.loan?.05:0),.08,.92)"
+      },
+      "gain": 30,
+      "loss": 6,
+      "mom": 6,
+      "sup": {
+       "ayan": 10,
+       "bureaucrats": -3
+      },
+      "win": {
+       "$fn": "(c,s)=>{s.flags.dip={until:G.t+12,rate:.03};s.flags.taxGain=.04;tzMod(c,2);}"
+      },
+      "fail": {
+       "$fn": "()=>{}"
+      }
+     }
+    ],
+    "cond": {
+     "$fn": "(c,s)=>{const h=s.hist[s.hist.length-1];if(h&&!h.win&&G.t-h.t<12)return\"The court needs a year after the last failed attempt.\";return cond(c,s);}"
+    }
+   },
+   {
+    "id": "p4",
+    "n": "Equality edict",
+    "d": "Equality of non-Muslims, pressed by the Great Powers after the Crimean settlement. Gain: Great Power goodwill and less pretext for intervention. Cost: the clergy.",
+    "from": 1856,
+    "choices": [
+     {
+      "id": "equal",
+      "n": "Declare full equality",
+      "cost": {
+       "tr": 7000,
+       "rp": 80
+      },
+      "odds": {
+       "$fn": "(c,s)=>clamp(base+.05+(tzAvg(s,pro)-tzAvg(s,con))/250+(s.momentum-50)/250-.05*s.stall+(s.flags.loan?.05:0),.08,.92)"
+      },
+      "gain": 50,
+      "loss": 15,
+      "mom": 10,
+      "sup": {
+       "ulema": -20,
+       "sudanese": 12
+      },
+      "win": {
+       "$fn": "c=>{progMilitancy(c,-2,tzNon(c));progMilitancy(c,.5,q=>accepted(c,q.c));for(const t of [\"GBR\",\"FRA\",\"RUS\"])tzRel(c,t,10);tzMod(c,3);}"
+      },
+      "fail": {
+       "$fn": "c=>{progMilitancy(c,.5,()=>true);}"
+      }
+     },
+     {
+      "id": "limited",
+      "n": "Equality on paper, enforced locally",
+      "cost": {
+       "tr": 2800,
+       "rp": 30
+      },
+      "odds": {
+       "$fn": "(c,s)=>clamp(base+.05+(tzAvg(s,pro)-tzAvg(s,con))/250+(s.momentum-50)/250-.05*s.stall+(s.flags.loan?.05:0),.08,.92)"
+      },
+      "gain": 25,
+      "loss": 5,
+      "mom": 6,
+      "sup": {
+       "ulema": -5,
+       "sudanese": 4
+      },
+      "win": {
+       "$fn": "c=>{progMilitancy(c,-.7,tzNon(c));for(const t of [\"GBR\",\"FRA\",\"RUS\"])tzRel(c,t,4);}"
+      },
+      "fail": {
+       "$fn": "()=>{}"
+      }
+     }
+    ],
+    "cond": {
+     "$fn": "(c,s)=>{const h=s.hist[s.hist.length-1];if(h&&!h.win&&G.t-h.t<12)return\"The court needs a year after the last failed attempt.\";return cond(c,s);}"
+    }
+   },
+   {
+    "id": "p5",
+    "n": "Loans and the Bank",
+    "d": "Loans and the Bank. Borrowing speeds reform but every loan adds debt service; a default lets the creditors take a share of customs. The treasury route is slower and safe.",
+    "from": 1860,
+    "choices": [
+     {
+      "id": "borrow",
+      "n": "Borrow abroad to fund the reforms",
+      "cost": {
+       "tr": 0,
+       "rp": 40
+      },
+      "odds": {
+       "$fn": "(c,s)=>{const inc=Math.max(1,c.stat.inc||1);if(c.tr>inc*6)return .1;return clamp(.75-1.2*(c.debt||0)/(inc*12)+(s.momentum-50)/250,.1,.85);}"
+      },
+      "gain": 40,
+      "loss": 8,
+      "mom": 15,
+      "sup": {
+       "bureaucrats": 5
+      },
+      "win": {
+       "$fn": "(c,s)=>{const L=Math.round(Math.max(1,c.stat.inc||1)*18);c.debt=(c.debt||0)+L;c.tr+=L;s.flags.loan=(s.flags.loan||0)+L;s.flags.loanT=G.t;for(const t of [\"GBR\",\"FRA\"])tzRel(c,t,6);}"
+      },
+      "fail": {
+       "$fn": "c=>{tzRel(c,\"GBR\",-3);}"
+      }
+     },
+     {
+      "id": "treasury",
+      "n": "Fund the reforms from the treasury and customs",
+      "cost": {
+       "tr": 8750,
+       "rp": 20
+      },
+      "odds": {
+       "$fn": "(c,s)=>clamp(base+.05+(tzAvg(s,pro)-tzAvg(s,con))/250+(s.momentum-50)/250-.05*s.stall+(s.flags.loan?.05:0),.08,.92)"
+      },
+      "gain": 25,
+      "loss": 4,
+      "mom": 6,
+      "sup": {
+       "bureaucrats": 3
+      },
+      "win": {
+       "$fn": "()=>{}"
+      },
+      "fail": {
+       "$fn": "()=>{}"
+      }
+     }
+    ],
+    "cond": {
+     "$fn": "(c,s)=>{const h=s.hist[s.hist.length-1];if(h&&!h.win&&G.t-h.t<12)return\"The court needs a year after the last failed attempt.\";return cond(c,s);}"
+    }
+   },
+   {
+    "id": "p6",
+    "n": "Constitution",
+    "d": "A constitution. Parliament brings long-run legitimacy and the risk of a nationalist split; autocratic reform keeps control but the minorities' and liberals' militancy persists.",
+    "from": 1876,
+    "choices": [
+     {
+      "id": "parliament",
+      "n": "Parliament",
+      "cost": {
+       "tr": 10500,
+       "rp": 100
+      },
+      "odds": {
+       "$fn": "(c,s)=>clamp(base+.05+(tzAvg(s,pro)-tzAvg(s,con))/250+(s.momentum-50)/250-.05*s.stall+(s.flags.loan?.05:0),.08,.92)"
+      },
+      "gain": 60,
+      "loss": 20,
+      "mom": 10,
+      "sup": {
+       "ulema": -10,
+       "ayan": -8,
+       "bureaucrats": 5,
+       "sudanese": 8
+      },
+      "win": {
+       "$fn": "c=>{if(c.gov===\"abs\"){c.gov=\"const\";}c.reforms.parties=Math.max(2,c.reforms.parties||0);progMilitancy(c,-2,tzNon(c));progMilitancy(c,1,q=>!accepted(c,q.c)&&q.mil>=4);tzUn(c,-4);}"
+      },
+      "fail": {
+       "$fn": "c=>{tzUn(c,4);}"
+      }
+     },
+     {
+      "id": "autocratic",
+      "n": "Autocratic reform, no parliament",
+      "cost": {
+       "tr": 5250,
+       "rp": 40
+      },
+      "odds": {
+       "$fn": "(c,s)=>clamp(base+.05+(tzAvg(s,pro)-tzAvg(s,con))/250+(s.momentum-50)/250-.05*s.stall+(s.flags.loan?.05:0),.08,.92)"
+      },
+      "gain": 30,
+      "loss": 5,
+      "mom": 6,
+      "sup": {
+       "army": 4
+      },
+      "win": {
+       "$fn": "c=>{c.gwx=c.gwx||{};c.gwx.admin=(c.gwx.admin||0)+.05;tzUn(c,-3);}"
+      },
+      "fail": {
+       "$fn": "()=>{}"
+      }
+     }
+    ],
+    "cond": {
+     "$fn": "(c,s)=>{const h=s.hist[s.hist.length-1];if(h&&!h.win&&G.t-h.t<12)return\"The court needs a year after the last failed attempt.\";return cond(c,s);}"
+    }
+   }
+  ],
+  "tick": {
+   "$fn": "(c,s)=>{const f=s.flags;\n  /* a Great Power patron takes up a community's cause when its movement is broad and the patron is hostile to us; it lets go once the community is calm */\n  f.guar=f.guar||{};for(const g of comm){const pa=o.comm[g];if(!pa||!G.c[pa]||!G.c[pa].alive||!(G.gp||[]).includes(pa))continue;let m=0;for(const p of provsOf(c.tag))for(const q of p.pops)if(q.c===g&&q.mil>m)m=q.mil;\n   if(!f.guar[g]&&m>=7&&(G.c[pa].rel[c.tag]||0)<-20){f.guar[g]=pa;msg(\"diplomacy\",G.c[pa].n+\" takes up the cause of the \"+g+\" community in \"+c.n+\".\");}else if(f.guar[g]&&m<4)delete f.guar[g];}\n  if(f.dip){if(G.t<f.dip.until){c.tr-=Math.min(Math.max(0,c.tr),f.dip.rate*Math.max(0,c.stat.inc||0));}else{c.gwx=c.gwx||{};c.gwx.tax=(c.gwx.tax||0)+(f.taxGain||0);f.dip=0;f.taxGain=0;}}\n  if(f.loanT!=null&&!f.admin&&c.dflt&&c.dflt.t>=f.loanT){f.admin=G.t;msg(\"diplomacy\",\"Creditors take a share of \"+c.n+\"'s customs: a debt administration is set up.\");}\n  if(f.admin&&G.t-f.admin<240)c.tr-=Math.min(Math.max(0,c.tr),.3*Math.max(0,c.stat.tariffs||0));}"
+  }
+ },
+ "tanzimat_per": {
+  "id": "tanzimat_per",
+  "n": "Persian reform",
+  "auto": 1,
+  "ok": {
+   "$fn": "c=>o.tags.includes(c.tag)&&c.alive"
+  },
+  "groups": {
+   "ulema": 70,
+   "ayan": 45,
+   "army": 40,
+   "bureaucrats": 65,
+   "azeri": 45
+  },
+  "lean": {
+   "PER": 3
+  },
+  "stallMax": 4,
+  "template": 1,
+  "patrons": {
+   "azeri": "RUS"
+  },
+  "phases": [
+   {
+    "id": "p1",
+    "n": "Reform of the court and taxes",
+    "d": "Legal equality and fixed taxes. Winners: officials and the communities. Losers: tax-farmers and notables. Gain: administration, calmer minorities.",
+    "from": 1848,
+    "choices": [
+     {
+      "id": "full",
+      "n": "Proclaim the edict in full",
+      "cost": {
+       "tr": 1800,
+       "rp": 60
+      },
+      "odds": {
+       "$fn": "(c,s)=>clamp(base+.05+(tzAvg(s,pro)-tzAvg(s,con))/250+(s.momentum-50)/250-.05*s.stall+(s.flags.loan?.05:0),.08,.92)"
+      },
+      "gain": 45,
+      "loss": 12,
+      "mom": 10,
+      "sup": {
+       "bureaucrats": 10,
+       "ayan": -12,
+       "ulema": -5,
+       "azeri": 8
+      },
+      "win": {
+       "$fn": "c=>{c.gwx=c.gwx||{};c.gwx.admin=(c.gwx.admin||0)+.1;progMilitancy(c,-1.5,tzNon(c));tzMod(c,3);}"
+      },
+      "fail": {
+       "$fn": "c=>{progMilitancy(c,.5,tzNon(c));}"
+      }
+     },
+     {
+      "id": "slow",
+      "n": "Phase it in, province by province",
+      "cost": {
+       "tr": 900,
+       "rp": 30
+      },
+      "odds": {
+       "$fn": "(c,s)=>clamp(base+.05+(tzAvg(s,pro)-tzAvg(s,con))/250+(s.momentum-50)/250-.05*s.stall+(s.flags.loan?.05:0),.08,.92)"
+      },
+      "gain": 28,
+      "loss": 6,
+      "mom": 6,
+      "sup": {
+       "bureaucrats": 5,
+       "ayan": -5,
+       "azeri": 4
+      },
+      "win": {
+       "$fn": "c=>{c.gwx=c.gwx||{};c.gwx.admin=(c.gwx.admin||0)+.05;progMilitancy(c,-.8,tzNon(c));}"
+      },
+      "fail": {
+       "$fn": "()=>{}"
+      }
+     }
+    ],
+    "cond": {
+     "$fn": "(c,s)=>{const h=s.hist[s.hist.length-1];if(h&&!h.win&&G.t-h.t<12)return\"The court needs a year after the last failed attempt.\";return cond(c,s);}"
+    }
+   },
+   {
+    "id": "p2",
+    "n": "New army",
+    "d": "A conscript army after the old corps. The notables resent local levies. Feeds the modernisation Army track.",
+    "from": 1850,
+    "choices": [
+     {
+      "id": "conscript",
+      "n": "Conscription and a standing army",
+      "cost": {
+       "tr": 6000,
+       "rp": 80
+      },
+      "odds": {
+       "$fn": "(c,s)=>clamp(base+.05+(tzAvg(s,pro)-tzAvg(s,con))/250+(s.momentum-50)/250-.05*s.stall+(s.flags.loan?.05:0),.08,.92)"
+      },
+      "gain": 50,
+      "loss": 18,
+      "mom": 10,
+      "sup": {
+       "army": 12,
+       "ayan": -15,
+       "ulema": -5
+      },
+      "win": {
+       "$fn": "c=>{c.gwx=c.gwx||{};c.gwx.mil=(c.gwx.mil||0)+.05;progMilitancy(c,.4,q=>accepted(c,q.c)&&q.t===\"FAR\");tzMod(c,4);}"
+      },
+      "fail": {
+       "$fn": "c=>{tzUn(c,3);}"
+      }
+     },
+     {
+      "id": "levy",
+      "n": "Levies raised through the notables",
+      "cost": {
+       "tr": 2250,
+       "rp": 30
+      },
+      "odds": {
+       "$fn": "(c,s)=>clamp(base+.05+(tzAvg(s,pro)-tzAvg(s,con))/250+(s.momentum-50)/250-.05*s.stall+(s.flags.loan?.05:0),.08,.92)"
+      },
+      "gain": 25,
+      "loss": 5,
+      "mom": 6,
+      "sup": {
+       "army": 4,
+       "ayan": 5
+      },
+      "win": {
+       "$fn": "c=>{tzMod(c,2);}"
+      },
+      "fail": {
+       "$fn": "()=>{}"
+      }
+     }
+    ],
+    "cond": {
+     "$fn": "(c,s)=>{const h=s.hist[s.hist.length-1];if(h&&!h.win&&G.t-h.t<12)return\"The court needs a year after the last failed attempt.\";return cond(c,s);}"
+    }
+   },
+   {
+    "id": "p3",
+    "n": "Provincial reform",
+    "d": "Salaried collectors replace tax-farming. Revenue dips for two or three years, then rises.",
+    "from": 1858,
+    "choices": [
+     {
+      "id": "centralise",
+      "n": "Centralise now",
+      "cost": {
+       "tr": 7500,
+       "rp": 60
+      },
+      "odds": {
+       "$fn": "(c,s)=>clamp(base+.05+(tzAvg(s,pro)-tzAvg(s,con))/250+(s.momentum-50)/250-.05*s.stall+(s.flags.loan?.05:0),.08,.92)"
+      },
+      "gain": 55,
+      "loss": 25,
+      "mom": 10,
+      "sup": {
+       "ayan": -25,
+       "bureaucrats": 10
+      },
+      "win": {
+       "$fn": "(c,s)=>{s.flags.dip={until:G.t+30,rate:.06};s.flags.taxGain=.08;tzMod(c,4);}"
+      },
+      "fail": {
+       "$fn": "c=>{progMilitancy(c,.8,()=>true);tzUn(c,4);}"
+      }
+     },
+     {
+      "id": "notables",
+      "n": "Deal with the notables first",
+      "cost": {
+       "tr": 3000,
+       "rp": 40
+      },
+      "odds": {
+       "$fn": "(c,s)=>clamp(base+.05+(tzAvg(s,pro)-tzAvg(s,con))/250+(s.momentum-50)/250-.05*s.stall+(s.flags.loan?.05:0),.08,.92)"
+      },
+      "gain": 30,
+      "loss": 6,
+      "mom": 6,
+      "sup": {
+       "ayan": 10,
+       "bureaucrats": -3
+      },
+      "win": {
+       "$fn": "(c,s)=>{s.flags.dip={until:G.t+12,rate:.03};s.flags.taxGain=.04;tzMod(c,2);}"
+      },
+      "fail": {
+       "$fn": "()=>{}"
+      }
+     }
+    ],
+    "cond": {
+     "$fn": "(c,s)=>{const h=s.hist[s.hist.length-1];if(h&&!h.win&&G.t-h.t<12)return\"The court needs a year after the last failed attempt.\";return cond(c,s);}"
+    }
+   },
+   {
+    "id": "p4",
+    "n": "Equality edict",
+    "d": "Equality of non-Muslims, pressed by the Great Powers after the Crimean settlement. Gain: Great Power goodwill and less pretext for intervention. Cost: the clergy.",
+    "from": 1870,
+    "choices": [
+     {
+      "id": "equal",
+      "n": "Declare full equality",
+      "cost": {
+       "tr": 3000,
+       "rp": 80
+      },
+      "odds": {
+       "$fn": "(c,s)=>clamp(base+.05+(tzAvg(s,pro)-tzAvg(s,con))/250+(s.momentum-50)/250-.05*s.stall+(s.flags.loan?.05:0),.08,.92)"
+      },
+      "gain": 50,
+      "loss": 15,
+      "mom": 10,
+      "sup": {
+       "ulema": -20,
+       "azeri": 12
+      },
+      "win": {
+       "$fn": "c=>{progMilitancy(c,-2,tzNon(c));progMilitancy(c,.5,q=>accepted(c,q.c));for(const t of [\"GBR\",\"FRA\",\"RUS\"])tzRel(c,t,10);tzMod(c,3);}"
+      },
+      "fail": {
+       "$fn": "c=>{progMilitancy(c,.5,()=>true);}"
+      }
+     },
+     {
+      "id": "limited",
+      "n": "Equality on paper, enforced locally",
+      "cost": {
+       "tr": 1200,
+       "rp": 30
+      },
+      "odds": {
+       "$fn": "(c,s)=>clamp(base+.05+(tzAvg(s,pro)-tzAvg(s,con))/250+(s.momentum-50)/250-.05*s.stall+(s.flags.loan?.05:0),.08,.92)"
+      },
+      "gain": 25,
+      "loss": 5,
+      "mom": 6,
+      "sup": {
+       "ulema": -5,
+       "azeri": 4
+      },
+      "win": {
+       "$fn": "c=>{progMilitancy(c,-.7,tzNon(c));for(const t of [\"GBR\",\"FRA\",\"RUS\"])tzRel(c,t,4);}"
+      },
+      "fail": {
+       "$fn": "()=>{}"
+      }
+     }
+    ],
+    "cond": {
+     "$fn": "(c,s)=>{const h=s.hist[s.hist.length-1];if(h&&!h.win&&G.t-h.t<12)return\"The court needs a year after the last failed attempt.\";return cond(c,s);}"
+    }
+   },
+   {
+    "id": "p5",
+    "n": "Loans and the Bank",
+    "d": "Loans and the Bank. Borrowing speeds reform but every loan adds debt service; a default lets the creditors take a share of customs. The treasury route is slower and safe.",
+    "from": 1872,
+    "choices": [
+     {
+      "id": "borrow",
+      "n": "Borrow abroad to fund the reforms",
+      "cost": {
+       "tr": 0,
+       "rp": 40
+      },
+      "odds": {
+       "$fn": "(c,s)=>{const inc=Math.max(1,c.stat.inc||1);if(c.tr>inc*6)return .1;return clamp(.75-1.2*(c.debt||0)/(inc*12)+(s.momentum-50)/250,.1,.85);}"
+      },
+      "gain": 40,
+      "loss": 8,
+      "mom": 15,
+      "sup": {
+       "bureaucrats": 5
+      },
+      "win": {
+       "$fn": "(c,s)=>{const L=Math.round(Math.max(1,c.stat.inc||1)*18);c.debt=(c.debt||0)+L;c.tr+=L;s.flags.loan=(s.flags.loan||0)+L;s.flags.loanT=G.t;for(const t of [\"GBR\",\"FRA\"])tzRel(c,t,6);}"
+      },
+      "fail": {
+       "$fn": "c=>{tzRel(c,\"GBR\",-3);}"
+      }
+     },
+     {
+      "id": "treasury",
+      "n": "Fund the reforms from the treasury and customs",
+      "cost": {
+       "tr": 3750,
+       "rp": 20
+      },
+      "odds": {
+       "$fn": "(c,s)=>clamp(base+.05+(tzAvg(s,pro)-tzAvg(s,con))/250+(s.momentum-50)/250-.05*s.stall+(s.flags.loan?.05:0),.08,.92)"
+      },
+      "gain": 25,
+      "loss": 4,
+      "mom": 6,
+      "sup": {
+       "bureaucrats": 3
+      },
+      "win": {
+       "$fn": "()=>{}"
+      },
+      "fail": {
+       "$fn": "()=>{}"
+      }
+     }
+    ],
+    "cond": {
+     "$fn": "(c,s)=>{const h=s.hist[s.hist.length-1];if(h&&!h.win&&G.t-h.t<12)return\"The court needs a year after the last failed attempt.\";return cond(c,s);}"
+    }
+   },
+   {
+    "id": "p6",
+    "n": "Constitution",
+    "d": "A constitution. Parliament brings long-run legitimacy and the risk of a nationalist split; autocratic reform keeps control but the minorities' and liberals' militancy persists.",
+    "from": 1906,
+    "choices": [
+     {
+      "id": "parliament",
+      "n": "Parliament",
+      "cost": {
+       "tr": 4500,
+       "rp": 100
+      },
+      "odds": {
+       "$fn": "(c,s)=>clamp(base+.05+(tzAvg(s,pro)-tzAvg(s,con))/250+(s.momentum-50)/250-.05*s.stall+(s.flags.loan?.05:0),.08,.92)"
+      },
+      "gain": 60,
+      "loss": 20,
+      "mom": 10,
+      "sup": {
+       "ulema": -10,
+       "ayan": -8,
+       "bureaucrats": 5,
+       "azeri": 8
+      },
+      "win": {
+       "$fn": "c=>{if(c.gov===\"abs\"){c.gov=\"const\";}c.reforms.parties=Math.max(2,c.reforms.parties||0);progMilitancy(c,-2,tzNon(c));progMilitancy(c,1,q=>!accepted(c,q.c)&&q.mil>=4);tzUn(c,-4);}"
+      },
+      "fail": {
+       "$fn": "c=>{tzUn(c,4);}"
+      }
+     },
+     {
+      "id": "autocratic",
+      "n": "Autocratic reform, no parliament",
+      "cost": {
+       "tr": 2250,
+       "rp": 40
+      },
+      "odds": {
+       "$fn": "(c,s)=>clamp(base+.05+(tzAvg(s,pro)-tzAvg(s,con))/250+(s.momentum-50)/250-.05*s.stall+(s.flags.loan?.05:0),.08,.92)"
+      },
+      "gain": 30,
+      "loss": 5,
+      "mom": 6,
+      "sup": {
+       "army": 4
+      },
+      "win": {
+       "$fn": "c=>{c.gwx=c.gwx||{};c.gwx.admin=(c.gwx.admin||0)+.05;tzUn(c,-3);}"
+      },
+      "fail": {
+       "$fn": "()=>{}"
+      }
+     }
+    ],
+    "cond": {
+     "$fn": "(c,s)=>{const h=s.hist[s.hist.length-1];if(h&&!h.win&&G.t-h.t<12)return\"The court needs a year after the last failed attempt.\";return cond(c,s);}"
+    }
+   }
+  ],
+  "tick": {
+   "$fn": "(c,s)=>{const f=s.flags;\n  /* a Great Power patron takes up a community's cause when its movement is broad and the patron is hostile to us; it lets go once the community is calm */\n  f.guar=f.guar||{};for(const g of comm){const pa=o.comm[g];if(!pa||!G.c[pa]||!G.c[pa].alive||!(G.gp||[]).includes(pa))continue;let m=0;for(const p of provsOf(c.tag))for(const q of p.pops)if(q.c===g&&q.mil>m)m=q.mil;\n   if(!f.guar[g]&&m>=7&&(G.c[pa].rel[c.tag]||0)<-20){f.guar[g]=pa;msg(\"diplomacy\",G.c[pa].n+\" takes up the cause of the \"+g+\" community in \"+c.n+\".\");}else if(f.guar[g]&&m<4)delete f.guar[g];}\n  if(f.dip){if(G.t<f.dip.until){c.tr-=Math.min(Math.max(0,c.tr),f.dip.rate*Math.max(0,c.stat.inc||0));}else{c.gwx=c.gwx||{};c.gwx.tax=(c.gwx.tax||0)+(f.taxGain||0);f.dip=0;f.taxGain=0;}}\n  if(f.loanT!=null&&!f.admin&&c.dflt&&c.dflt.t>=f.loanT){f.admin=G.t;msg(\"diplomacy\",\"Creditors take a share of \"+c.n+\"'s customs: a debt administration is set up.\");}\n  if(f.admin&&G.t-f.admin<240)c.tr-=Math.min(Math.max(0,c.tr),.3*Math.max(0,c.stat.tariffs||0));}"
+  }
+ }
+}

@@ -1,0 +1,20 @@
+{
+ "attack": {
+  "$ref": "STANCES/0"
+ },
+ "probe": {
+  "$ref": "STANCES/1"
+ },
+ "hold": {
+  "$ref": "STANCES/2"
+ },
+ "dig": {
+  "$ref": "STANCES/3"
+ },
+ "fall": {
+  "$ref": "STANCES/4"
+ },
+ "garr": {
+  "$ref": "STANCES/5"
+ }
+}

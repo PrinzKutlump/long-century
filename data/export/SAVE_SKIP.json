@@ -1,0 +1,22 @@
+{
+ "$set": [
+  "grainFreight",
+  "plist",
+  "_n",
+  "_craUn",
+  "_a",
+  "_gross",
+  "_art",
+  "_im",
+  "_inc",
+  "_ari",
+  "_cap",
+  "_gdp",
+  "_govPay",
+  "_works",
+  "employerAccount",
+  "_causes",
+  "_bqDoneMonth",
+  "_playerState"
+ ]
+}

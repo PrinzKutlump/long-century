@@ -1,0 +1,17 @@
+{
+ "grain": 7,
+ "fruit": 7,
+ "livestock": 4.7,
+ "fish": 5.6,
+ "wool": 5.6,
+ "cotton": 5.6,
+ "tobacco": 4.7,
+ "coffee": 3.5,
+ "sugar": 4.7,
+ "timber": 9.3,
+ "rubber": 2.3,
+ "coal": 7,
+ "iron": 4.7,
+ "oil": 3.5,
+ "gold": 1.4
+}

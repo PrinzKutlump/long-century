@@ -1,0 +1,109 @@
+{
+ "rail": {
+  "label": "Railway levels",
+  "step": 1,
+  "tab": "eco",
+  "why": "Railways support provincial output and movement.",
+  "value": {
+   "$fn": "(c,p)=>sum(p,x=>x.rail||0)"
+  }
+ },
+ "factories": {
+  "label": "Factory levels",
+  "step": 1,
+  "tab": "eco",
+  "why": "A larger industrial base broadens the goods your country produces.",
+  "value": {
+   "$fn": "(c,p)=>sum(p,x=>sum(x.factories,f=>Math.floor(f.lv)))"
+  }
+ },
+ "schools": {
+  "label": "Schools",
+  "step": 1,
+  "tab": "map",
+  "why": "Schools raise literacy, which supports skilled work and research.",
+  "value": {
+   "$fn": "(c,p)=>sum(p,x=>bxl(x,\"school\"))"
+  }
+ },
+ "universities": {
+  "label": "University levels",
+  "step": 1,
+  "tab": "map",
+  "why": "Universities expand research capacity.",
+  "value": {
+   "$fn": "(c,p)=>sum(p,x=>x.uni||0)"
+  }
+ },
+ "irrigation": {
+  "label": "Irrigation levels",
+  "step": 1,
+  "tab": "map",
+  "why": "Irrigation raises provincial farm output.",
+  "value": {
+   "$fn": "(c,p)=>sum(p,x=>x.irr||0)"
+  }
+ },
+ "research": {
+  "label": "Technologies learned",
+  "step": 1,
+  "tab": "tech",
+  "why": "Choose a technology whose benefits fit your plans.",
+  "value": {
+   "$fn": "c=>Object.keys(c.tech).length"
+  }
+ },
+ "fleet": {
+  "label": "Warships at 80% strength",
+  "step": 1,
+  "tab": "mil",
+  "why": "A ready fleet protects trade and gives you more options at sea.",
+  "value": {
+   "$fn": "c=>sum(G.armies.filter(a=>a.naval&&a.o===c.tag),a=>a.u.filter(u=>isWarship(u)&&u.str>=.8).length)"
+  }
+ },
+ "reserve": {
+  "label": "Treasury reserves",
+  "step": {
+   "$fn": "c=>Math.max(100,Math.round((c.stat.inc||1000)*.5))"
+  },
+  "tab": "nat",
+  "why": "Cash reserves help cover expensive reforms and bad months.",
+  "value": {
+   "$fn": "c=>Math.round(c.tr)"
+  },
+  "format": {
+   "$fn": "v=>moneyS(v)"
+  }
+ },
+ "friendly": {
+  "label": "Friendly governments",
+  "step": 1,
+  "tab": "dip",
+  "why": "Build a relationship with at least one additional government.",
+  "value": {
+   "$fn": "c=>Object.values(G.c).filter(other=>other.alive&&other.tag!==c.tag&&(c.rel[other.tag]||0)>=50).length"
+  }
+ },
+ "balanced": {
+  "label": "Months with a surplus",
+  "step": 3,
+  "tab": "nat",
+  "why": "A monthly surplus lets you finance new projects.",
+  "value": {
+   "$fn": "()=>0"
+  }
+ },
+ "welfare": {
+  "label": "Basic needs met by poorer households",
+  "step": 3,
+  "tab": "eco",
+  "why": "Better access to basic goods makes the population less vulnerable to shortages.",
+  "value": {
+   "$fn": "(c,p)=>{\n  let met=0,people=0;\n  for(const x of p)for(const q of x.pops)if(PTYPES[q.t].s===0){met+=q.n*q.ld;people+=q.n;}\n  return Math.round(100*met/Math.max(1,people));\n }"
+  },
+  "format": {
+   "$fn": "v=>v+\"%\""
+  }
+ }
+}

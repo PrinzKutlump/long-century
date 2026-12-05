@@ -1,12 +1,12 @@
 # The Long Century 1.0: final plan
 
-> **Engine switch (owner, 5 Dec 2026, ledger B122 and B123, #730):** the game moves to Godot and work on the JavaScript game has stopped. [GODOT_PLAN.md](GODOT_PLAN.md) is now the top plan and wins wherever this file talks about the JS engine, PixiJS, Vite, Capacitor, the web build or old saves. The game design, history and balance targets here still apply. Detailed rework: ticket GD31.
+> **Godot (owner, 5 Dec 2026, ledger B122 and B123, #730; reworked by GD31 #733).** 1.0 is built in Godot: simulation in C#, map and screens in GDScript. What 1.0 is (§1), the roles (§2), the night shift (§3), the rhythm (§4), done (§6) and the province count (§7a) still hold, read in Godot terms below. The milestones M0–M4 in §5 were the JS plan and are kept as a **JS reference** record; the Godot milestones are §5G. Top plan: [GODOT_PLAN.md](GODOT_PLAN.md).
 
-Status: approved direction (plan v3, B58) turned into a work plan on 27 Nov 2026 (Claude, ledger B59). Launch target: **Google Play, about September 2027 on Godot** (was 12 April 2027 on the JS engine; see GODOT_PLAN.md §6). What comes after 1.0 is in `docs/PLAN_1_1.md`. Every open ticket carries a milestone label (`M0` to `M4` or `v1.1`) and one agent label (`for:codex`, `for:aistudio`, `for:owner`, `for:claude`).
+Status: approved direction (plan v3, B58) turned into a work plan on 27 Nov 2026 (Claude, ledger B59). Launch target: **Google Play on Godot, when the gates hold (no fixed date; estimate about September 2027)** (was 12 April 2027 on the JS engine; see GODOT_PLAN.md §6). What comes after 1.0 is in `docs/PLAN_1_1.md`. Every open ticket carries a milestone label (`M0` to `M4` or `v1.1`) and one agent label (`for:codex`, `for:aistudio`, `for:owner`, `for:claude`).
 
 ## 1. What 1.0 is
 
-A 19th-century grand strategy game for Android phones, fully offline, 1836 to 1936, every nation under the same rules. Daily clock (option B): days pass for armies, fleets, construction and the date; economy and society settle monthly. A 2.5D PixiJS map where armies march, fleets sail and railways grow. About 400 provinces drawn from historical regions, up from 184 (owner, B61): enough to feel full, still easy to tap on a phone. Five polished hero nations (Britain, Ottoman Empire, Sikh Empire, Prussia, United States), all 62 nations playable. Modern UI, newspaper, loading screen with history, era music, achievements. Free download with opt-in rewarded ads and one Full Edition unlock. Scope details: `docs/PLAN_V3.md` section 3.
+A 19th-century grand strategy game for Android phones, fully offline, 1836 to 1936, every nation under the same rules. Daily clock (option B, built in Godot after parity as GD101): days pass for armies, fleets, construction and the date; economy and society settle monthly. A 2.5D Godot map (province-ID shader, gentle tilt up close) where armies march, fleets sail and railways grow. About 400 provinces drawn from historical regions, up from 184 (owner, B61): enough to feel full, still easy to tap on a phone. Five polished hero nations (Britain, Ottoman Empire, Sikh Empire, Prussia, United States), all 62 nations playable. Modern UI, newspaper, loading screen with history, era music, achievements. Free download with opt-in rewarded ads and one Full Edition unlock. Scope details: `docs/PLAN_V3.md` section 3.
 
 ## 2. Who does what (revised 29 Nov 2026, owner request #261, audit `docs/AUDIT_2026-11-28.md`)
 
@@ -17,6 +17,8 @@ A 19th-century grand strategy game for Android phones, fully offline, 1836 to 19
 | **Claude** | Reviews every Codex PR against its acceptance checks; weekly review (#166) and gates; ledger; stability tickets FX2 #99 and FX3 #100, then one blocking ticket at a time. | New feature (WOW) work while a p1 stability ticket is open |
 | **Owner** | Merges green PRs in a daily 15-minute window; plays the nightly APK on the A56 on Fridays; decides open questions. | Coding |
 | **GitHub (automation)** | Night shift (#162), CI gates, board refresh, claims, ledger and coord checks. | — |
+
+In Godot (5 Dec 2026): Codex and Claude write C# (`sim/`) and GDScript (`godot/`) on `t/gd<n>-` branches; AI Studio keeps research, writing and media, and its files go into `data/` and `art/` unchanged by the engine switch. Claude reviews every port PR against its lockstep parity result (`tools/parity.py`).
 
 Review rule (owner, 29 Nov 2026): a PR merges when (1) CI is green, including `coord`, (2) the reviewer has left an APPROVE comment against the ticket's acceptance checks (Claude reviews Codex PRs; Codex reviews Claude's code PRs; AI Studio approves nothing), and (3) UI or media PRs carry one screenshot from the nightly build. Green docs-only and data-only PRs with an APPROVE may auto-merge; game code waits for the owner.
 
@@ -30,10 +32,10 @@ The repository is public, so standard GitHub Actions runners cost nothing. Heavy
 
 | Free resource | Used for |
 |---|---|
-| Actions, scheduled (night) | NIGHT1 (#162): nightly APK and web build, stress tier with resume checks, 8-seed calibration, layout and tap probes, phone bench with CPU throttle, ledger and coord audit, morning report |
+| Actions, scheduled (night) | NIGHT1 (#162): nightly Godot APK (export from CI, GD1), `dotnet test` and the lockstep parity diff against the JS reference (GD8), stress and 8-seed calibration on the C# engine, Godot scene tests for layout and taps (GD18), ledger and coord audit, morning report. JS reference note: until G6 the JS quick tier also runs, unchanged |
 | Actions, on push and PR (day) | quick tier on pushes; full tier, coord and browser checks on PRs only (PL2 #7 keeps the day light) |
 | Releases | `nightly` APK every night; numbered test APKs for the closed test; 1.0 build artifacts |
-| Pages | the web build (`/nightly/` and the latest release) for quick checks and the itch.io demo source |
+| Pages | reports only (parity and stress trends, GD102). JS reference note: the old web build is no longer a player channel; a Godot web demo is not possible with C# (GODOT_PLAN §3.1) |
 | Issues and issue forms | tickets, owner requests, tester feedback form (TEST1 #165), the Night report issue (#167) |
 | Discussions | tester community during the closed test (owner turns it on in Settings) |
 | Labels and the board (issue #1) | milestones M0 to M4 and v1.1, agent labels, generated board |
@@ -54,6 +56,24 @@ The repository is public, so standard GitHub Actions runners cost nothing. Heavy
 Work limits: at most 3 tickets in progress at once (Codex 2, AI Studio 1). Ready is the `ready` label, about 12 tickets in milestone and dependency order, set by the owner or the weekly review; everything else is backlog.
 
 ## 5. Milestones and tickets
+
+### 5G. Milestones in Godot (5 Dec 2026)
+
+Progress gates, not dates (owner, B75; confirmed for Godot 5 Dec 2026: "progress gates", no fixed launch date); the dates are estimates from GODOT_PLAN §6. Ticket list: GODOT_PLAN §8.
+
+| Milestone | Godot phase | What the owner can check | Tickets | Estimate |
+|---|---|---|---|---|
+| M0 Phone proof | G1 | A Godot APK installs on the A56 and shows the province map: pan, pinch, tap, borders, labels, relief; at least 30 fps panning (Gate 1) | GD1–GD5 | to about 10 Jan 2027 |
+| M1 Same game, new engine | G2, G3 | The C# simulation plays the same century as the JS game for seed 7 (Gate 2) and stays under 130 ms a month | GD6–GD17 | to about mid April 2027 |
+| M1b Playable in Godot | G4, G5 | Every screen, saves, sound, Android pause and back button; the game plays end to end on the A56 | GD18–GD28 | to about end of May 2027 |
+| M1c Switch | G6 | Every done ledger row works in Godot; owner plays and says go; JS moves to `legacy/` (Gate 3) | GD29, GD30 | June 2027 |
+| M2 Vertical slice | G7 | The §M2 gate below, on Godot: five hero nations polished, daily clock (GD101), newspaper, pictures and music | GD101, GD103–GD109 | July 2027 |
+| M3 Closed test | G7 | The §M3 gate below on Godot (RL7, 12 testers, 14 days) | GD110, GD111, GD112 | August 2027 |
+| M4 Launch | G7 | 1.0 on Google Play | release tickets | about September 2027 |
+
+Every JS ticket listed in M0–M4 below reaches Godot through [GODOT_TICKET_MAP.md](GODOT_TICKET_MAP.md).
+
+> **JS reference note.** M0 to M4 below are the milestones planned for the JavaScript build (dates, PixiJS map, Vite, Capacitor, worker, IndexedDB). Their **gates** (what the player must get) carry to the matching Godot milestone above; their build steps are reference only.
 
 ### M0 Phone proof (30 Nov to 13 Dec 2026)
 
@@ -281,7 +301,8 @@ Tickets per milestone and agent:
 ## 6. Definition of done (every ticket)
 
 1. Acceptance checks in the ticket are ticked with evidence (numbers, screenshot or night-report link).
-2. Works in the nightly APK on the A56 (UI, map and Android tickets).
+2. Works in the nightly Godot APK on the A56 (UI, map and Android tickets).
+2a. Port tickets: the lockstep parity diff matches (or the first differing month and field are stated and accepted), and the JS hash pins are unchanged.
 3. Save, reload and continue gives the same state; the state-hash change is named and explained.
 4. Ledger row updated (`done` with date and probe, or `partial` with the follow-up ticket).
 5. Assets: licence or AI prompt logged in `docs/ASSETS.md`.
@@ -290,12 +311,15 @@ Tickets per milestone and agent:
 
 | Risk | Sign | Fallback |
 |---|---|---|
-| PixiJS map too slow on the A56 | under 30 fps after fixes in M0 | lower detail levels first; Godot only as a last resort (owner decision) |
-| Five hero nations too much for M2 | M2 gate missed by more than a week | Prussia and the USA finish in M3; launch date holds |
+| Godot map too slow on the A56 | under 30 fps at Gate 1 (GD5) | fix the renderer before anything else: fewer layers far out, smaller textures, simpler shader (GODOT_PLAN §6) |
+| C# does not run well on the A56 | GD2 fails in week one | GDScript for everything, phase G3 slower (GODOT_PLAN §3.1) |
+| Port drifts from the JS game | lockstep diff differs in a module | shared maths helpers; 8-seed bands as the fallback test (GODOT_PLAN §4) |
+| A long port with nothing new for the owner | no visible change for weeks | map prototype in G1; screens start in February on ported parts |
+| Five hero nations too much for M2 | M2 gate missed by more than a week | Prussia and the USA finish in M3; launch follows the gates (no fixed date) |
 | Codex or AI Studio limits run out | no PRs for 3 days | the night shift keeps testing; owner reorders Ready; Claude covers one blocking ticket |
 | About 400 provinces too slow or too small to tap on the A56 | HP2 #148 scale test at 450 misses budgets in M1 | settle the count lower (350) before the data tickets start; map level of detail; quarterly updates for small provinces |
 | Closed-test dropouts | fewer than 12 testers active | recruit 25 to 30; the 14-day clock restarts only if under 12 |
-| Save size grows with daily state | night bench over budget | compact save (SV2/SV3) moves from 1.1 into M3 |
+| Save size grows with daily state | night bench over budget | the Godot save format (GD25) is compact from the start |
 
 ## 7a. Province count (owner, 28 Nov 2026, B61)
 
@@ -341,3 +365,4 @@ Full historical unit census (2,164 first-level units, 1836–1936) and grouping 
 - Approve the province list from HP1 #147 (about 400).
 - Check the government service conduct rules before any revenue.
 - Add `ottoman1911.html` to the repository (#83).
+- ~~Close the paused JS tickets marked "owner to close"~~: done 5 Dec 2026 (owner: "close if needed").

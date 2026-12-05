@@ -1,0 +1,10 @@
+{
+ "$set": [
+  "coal",
+  "iron",
+  "oil",
+  "gold",
+  "timber",
+  "rubber"
+ ]
+}

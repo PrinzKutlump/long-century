@@ -1,0 +1,49 @@
+# Parity dump: the canonical core state (GD7, #740)
+
+Ledger B122, B123. Plan: [GODOT_PLAN.md](GODOT_PLAN.md) §6 step 3 and §8 rule 5.
+
+The C# simulation (`sim/`) is correct when, for the same seed and player, it writes the same text as the frozen JS game after every month. This file says exactly what that text is, so the C# writer can reproduce it byte for byte.
+
+## Making the reference dumps
+
+```
+npx vite build                      # once; the tool reads dist/lc-app-bundle.js like century.js
+node tools/state_dump.mjs 7 120     # seed 7, months 1 to 120, player SWI
+node tools/state_dump.mjs 7 1200 --hashes-only --out /tmp/seed7
+```
+
+- Output: `month-NNNN.json` per month (NNNN = `G.t`, the months since 1 Jan 1836, four digits) and `hashes.txt` in `sha256sum` format (`<sha256>  month-NNNN.json`). `cd DIR && sha256sum -c hashes.txt` checks the files.
+- Options: `--player TAG` (default `SWI`, as `century.js`) or `--player AI` (no player); `--out DIR` (default `/tmp/lc_state_dump/seed-<seed>`); `--start` also writes month 0, the state `newGame` makes; `--hashes-only` skips the JSON files.
+- Size and time (seed 7): about 1.2 MB per month early on; 120 months take about 10 s and 145 MB; 1200 months with `--hashes-only` take about 2 minutes.
+- Month loop: the same as `century.js`. Each month, a pending card takes its default (`cardDefault`), then `advanceCampaign` runs for a living player, otherwise `monthTick`. The dump is taken after the month.
+- Taking it changes nothing (`saveJSON` only reads), so the month-1200 hash equals the pinned `stateCoreHash` in `tools/state_core_hash.txt` (`b6c8020c…`, checked 5 Dec 2026).
+
+## What the text is
+
+```
+core = JSON.stringify(JSON.parse(saveJSON() without "modelRev":N,), drop every key named "ext")
+```
+
+1. **Source object.** `saveJSON()` in `src/state.js`: the global `G` plus `nextArmyId` (the id counter `UID`), `saveSchema`, `modelRev` and `ruleset`.
+2. **Left out.**
+   - Every key in `SAVE_SKIP` (`src/state.js`): caches and derived fields such as `plist`, `_n`, `grainFreight`. Read that set from the JS source when porting; it is the list.
+   - Keys in `SAVE_OWN_ONLY` (`localMarket`, `landUse`) on any object whose `o` is not the player.
+   - The `modelRev` field (it moves with code revisions, not with game outcomes).
+   - Every key named `ext` at any depth (room for extensions that do not count towards parity).
+   - Values that `JSON.stringify` drops: `undefined` and functions in objects (in arrays they become `null`).
+3. **Key order.** The order the JS object holds its keys, which the C# side must copy, not sort:
+   - Keys that look like array indexes (`0`, `7`, `120`: digits with no leading zero, below 2^32 - 1) come first, in rising numeric order. Then every other key in the order it was first added. Today only `constructionLedger` has such keys.
+   - Re-adding a deleted key moves it to the end. The C# writer needs insertion-ordered dictionaries and the same order of creation as the JS code.
+4. **Numbers.** As JavaScript `Number.prototype.toString` (ECMAScript Number::toString): the shortest digits that read back to the same double.
+   - Plain notation from 1e-6 up to below 1e21 (`0.000001`, `123.45`, `100000000000000000000`); exponent notation outside it with a sign and no leading zeros (`1e-7`, `1.5e+21`). Seed 7 month 120 has 1,593 numbers in exponent form.
+   - Whole numbers have no `.0`. `-0` is written `0`. `NaN` and `Infinity` are written `null`.
+   - In .NET, `double.ToString("R")` is not the same; use a shortest round-trip formatter and then apply the rules above (for example `1E-07` must become `1e-7`).
+5. **Strings.** JSON.stringify escaping: `\"`, `\\`, `\b`, `\f`, `\n`, `\r`, `\t`; other characters below U+0020 as `\u00XX` with lower-case hex; lone surrogates as `\udXXX`; everything else, `/` and non-ASCII letters included, as raw UTF-8. Files are UTF-8 with no byte-order mark.
+6. **Layout.** No spaces or new lines anywhere, no new line at the end of the file. `true`, `false`, `null` in lower case.
+
+The hash is SHA-256 of the UTF-8 bytes of that text, written as 64 lower-case hex digits.
+
+## Rules for port PRs
+
+- The JS hashes never change. A port PR states its parity result from `tools/parity.py` (GD8): the month up to which it matches, or the first differing month and field.
+- Where the maths library gives a different last digit (`Math.pow`, `Math.exp`), the port uses one shared helper and the ticket says so (GODOT_PLAN.md §8 rule 5).

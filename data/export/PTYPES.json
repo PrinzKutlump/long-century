@@ -1,0 +1,50 @@
+{
+ "ARI": {
+  "n": "Aristocrats",
+  "s": 2
+ },
+ "CAP": {
+  "n": "Capitalists",
+  "s": 2
+ },
+ "CLE": {
+  "n": "Clergy",
+  "s": 1
+ },
+ "BUR": {
+  "n": "Bureaucrats",
+  "s": 1
+ },
+ "OFF": {
+  "n": "Officers",
+  "s": 1
+ },
+ "ART": {
+  "n": "Artisans",
+  "s": 1
+ },
+ "CLK": {
+  "n": "Clerks",
+  "s": 1
+ },
+ "CRA": {
+  "n": "Craftsmen",
+  "s": 0
+ },
+ "FAR": {
+  "n": "Farmers",
+  "s": 0
+ },
+ "LAB": {
+  "n": "Labourers",
+  "s": 0
+ },
+ "SOL": {
+  "n": "Soldiers",
+  "s": 0
+ },
+ "SLA": {
+  "n": "Slaves",
+  "s": 0
+ }
+}
