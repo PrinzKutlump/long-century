@@ -21,6 +21,17 @@ android {
             ignoreAssetsPattern = '!.svn:!.git:!.ds_store:!*.scc:.*:!CVS:!thumbs.db:!picasa.ini:!*~'
         }
     }
+    signingConfigs {
+        debug {
+            def debugKeystore = System.getenv('LC_ANDROID_DEBUG_KEYSTORE')
+            if (debugKeystore) {
+                storeFile = file(debugKeystore)
+                storePassword = System.getenv('LC_ANDROID_DEBUG_PASSWORD')
+                keyAlias = 'long-century-debug'
+                keyPassword = storePassword
+            }
+        }
+    }
     buildTypes {
         release {
             minifyEnabled false

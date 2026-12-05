@@ -41,11 +41,24 @@ jobs:
       - uses: android-actions/setup-android@v3
         with:
           packages: platforms;android-36 platform-tools build-tools;36.0.0
+      - name: Sync Android web assets
+        run: npx --no-install cap sync android
       - name: Build Android debug APK
+        env:
+          LC_ANDROID_DEBUG_KEYSTORE_B64: ${{ secrets.LC_ANDROID_DEBUG_KEYSTORE_B64 }}
+          LC_ANDROID_DEBUG_PASSWORD: ${{ secrets.LC_ANDROID_DEBUG_PASSWORD }}
         run: |
-          npx --no-install cap sync android
+          if [[ -z "$LC_ANDROID_DEBUG_KEYSTORE_B64" || -z "$LC_ANDROID_DEBUG_PASSWORD" ]]; then
+            echo "::error::Configure LC_ANDROID_DEBUG_KEYSTORE_B64 and LC_ANDROID_DEBUG_PASSWORD in repository Actions secrets"
+            exit 1
+          fi
+          export LC_ANDROID_DEBUG_KEYSTORE="$(mktemp)"
+          trap 'rm -f "$LC_ANDROID_DEBUG_KEYSTORE"' EXIT
+          printf '%s' "$LC_ANDROID_DEBUG_KEYSTORE_B64" | base64 --decode > "$LC_ANDROID_DEBUG_KEYSTORE"
+          unset LC_ANDROID_DEBUG_KEYSTORE_B64
           (cd android && bash gradlew --no-daemon assembleDebug)
           cp android/app/build/outputs/apk/debug/app-debug.apk long-century-debug.apk
+          "$ANDROID_HOME/build-tools/36.0.0/apksigner" verify --print-certs long-century-debug.apk
       - name: Verify the APK version matches the in-game build
         run: |
           badging=$("$ANDROID_HOME/build-tools/36.0.0/aapt" dump badging long-century-debug.apk)
