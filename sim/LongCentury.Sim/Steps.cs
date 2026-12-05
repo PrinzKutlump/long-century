@@ -1,0 +1,15 @@
+#nullable enable
+using System;
+using System.Collections.Generic;
+
+namespace LongCentury.Sim;
+
+/// <summary>
+/// The month functions ported so far, by their JS name (for example "econMonth"), for the step parity check
+/// (tools/parity.py --step, GD9a #773). Each receives the state and the arguments the JS call got. A module ticket adds
+/// its function here when its port is ready to be compared.
+/// </summary>
+public static class Steps
+{
+    public static readonly Dictionary<string, Action<State, List<object?>>> Ported = new(StringComparer.Ordinal);
+}

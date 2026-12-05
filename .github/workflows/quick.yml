@@ -91,6 +91,12 @@ jobs:
           else
             echo "- FAIL parity" >> "$GITHUB_STEP_SUMMARY"; tail -20 /tmp/logs/parity.log | tee -a "$GITHUB_STEP_SUMMARY"; exit 1
           fi
+          # GD9a: every function in Steps.Ported must match the JS reference on its own (raise the list as ports land).
+          if python3 tools/parity.py --step roundHouseholdState --at 12 > /tmp/logs/step.log 2>&1; then
+            echo "- PASS $(tail -1 /tmp/logs/step.log)" >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "- FAIL step parity" >> "$GITHUB_STEP_SUMMARY"; tail -20 /tmp/logs/step.log | tee -a "$GITHUB_STEP_SUMMARY"; exit 1
+          fi
       - uses: actions/upload-artifact@v4
         if: always()
         with:

@@ -8,6 +8,11 @@ month-NNNN.json files month by month. Prints 'matches to month N', or the first 
 Usage:
   python3 tools/parity.py [--seed 7] [--months 12] [--player SWI] [--require N]
   python3 tools/parity.py --js DIR --cs DIR      (compare two existing dump folders, nothing is run)
+  python3 tools/parity.py --step econMonth --at 12 [--seed 7] [--player SWI]   (GD9a #773: one month function)
+
+--step NAME --at M checks one ported function on its own: the JS game writes the full state just before and after
+NAME runs in month M; C# loads the "before" state, runs only its port (sim/LongCentury.Sim/Steps.cs) and the two
+"after" states are compared. Prints 'step NAME at month M matches' or the first differing field.
 
 --require N: exit 0 only if every month up to N matches (default: all months). CI uses --require 0 while the C#
 world is empty: month 0 must match byte for byte, and the first differing month is reported.
@@ -72,6 +77,17 @@ def first_difference(a, b, path=""):
     return None if a == b else (path or "(root)", a, b)
 
 
+def compare_bytes(a, b):
+    """None if equal, else a message naming the first differing field (or byte)."""
+    if a == b:
+        return None
+    found = first_difference(json.loads(a), json.loads(b))
+    if found is None:
+        return f"same values but different bytes (number or string format), first byte {first_byte(a, b)}"
+    field, x, y = found
+    return f"{field}: {show(x)} vs {show(y)}"
+
+
 def compare(js_dir, cs_dir, out=print):
     """Returns (last matching month or -1, message)."""
     js, cs = months_in(js_dir), months_in(cs_dir)
@@ -84,14 +100,11 @@ def compare(js_dir, cs_dir, out=print):
             a = f.read()
         with open(cs[month], "rb") as f:
             b = f.read()
-        if a == b:
+        diff = compare_bytes(a, b)
+        if diff is None:
             last = month
             continue
-        found = first_difference(json.loads(a), json.loads(b))
-        if found is None:
-            return last, f"month {month}: same values but different bytes (number or string format), first byte {first_byte(a, b)}"
-        field, x, y = found
-        return last, f"month {month}, {field}: {show(x)} vs {show(y)}"
+        return last, f"month {month}, {diff}"
     return last, f"matches to month {last}"
 
 
@@ -100,11 +113,31 @@ def first_byte(a, b):
     return f"{i}: {a[max(0, i - 30):i + 30]!r} vs {b[max(0, i - 30):i + 30]!r}"
 
 
-def run(cmd):
+def run(cmd, allow=()):
     result = subprocess.run(cmd, cwd=ROOT, capture_output=True, text=True)
-    if result.returncode != 0:
+    if result.returncode != 0 and result.returncode not in allow:
         sys.stderr.write(result.stdout[-2000:] + result.stderr[-2000:])
         raise SystemExit(f"parity: command failed: {' '.join(cmd[:4])} ...")
+    return result
+
+
+def step_parity(args):
+    work = args.work or tempfile.mkdtemp(prefix="lc_step_")
+    js_dir, cs_dir = os.path.join(work, "js"), os.path.join(work, "cs")
+    run(["node", "tools/state_dump.mjs", str(args.seed), str(args.at + 1), "--hashes-only", "--player", args.player,
+         "--step", args.step, "--at", str(args.at), "--out", js_dir])
+    result = run(["dotnet", "run", "--project", DUMP_PROJECT, "-c", "Release", "--", "--step-from", js_dir, "--out", cs_dir], allow=(3,))
+    label = f"parity seed {args.seed} {args.player}: step {args.step} at month {args.at}"
+    if result.returncode == 3:
+        print(f"{label}: not ported yet in C# (add it to Steps.Ported)")
+        return 1
+    with open(os.path.join(js_dir, "step-after.json"), "rb") as f:
+        a = f.read()
+    with open(os.path.join(cs_dir, "step-after.json"), "rb") as f:
+        b = f.read()
+    diff = compare_bytes(a, b)
+    print(f"{label}: " + ("matches" if diff is None else diff))
+    return 0 if diff is None else 1
 
 
 def main(argv=None):
@@ -116,7 +149,11 @@ def main(argv=None):
     ap.add_argument("--js", help="existing JS dump folder (skips running)")
     ap.add_argument("--cs", help="existing C# dump folder (skips running)")
     ap.add_argument("--work", help="folder for the dumps (default: a temporary folder)")
+    ap.add_argument("--step", help="check one JS month function on its own, for example econMonth")
+    ap.add_argument("--at", type=int, default=12, help="month of the --step check (default 12)")
     args = ap.parse_args(argv)
+    if args.step:
+        return step_parity(args)
     if args.months < 1:
         ap.error("--months must be at least 1")
 

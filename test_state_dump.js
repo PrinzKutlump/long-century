@@ -38,6 +38,17 @@ const { join } = require("node:path");
   assert.equal(lastA.hash, lastB.hash);
   assert.notEqual(hashes[0].split(" ")[0], hashes[1].split(" ")[0], "a month must change the state");
 
+  // GD9a (#773): --step writes the full state around one function call and changes nothing in the game.
+  const stepped = join(directory, "step");
+  const lastStep = dump.main(["7", String(months), "--start", "--step", "roundHouseholdState", "--at", "2", "--hashes-only", "--out", stepped]);
+  assert.equal(lastStep.hash, lastA.hash, "wrapping a step must not change the game");
+  assert.deepEqual(JSON.parse(readFileSync(join(stepped, "step.json"), "utf8")), { name: "roundHouseholdState", month: 2, args: [] });
+  const before = readFileSync(join(stepped, "step-before.json"), "utf8"), after = readFileSync(join(stepped, "step-after.json"), "utf8");
+  assert.ok(!/"plist":/.test(before) && /"_popD":/.test(before), "full state keeps caches, not plist");
+  assert.notEqual(before, after, "the step must change the state");
+  assert.throws(() => dump.parseArgs(["7", "3", "--step", "bad-name", "--at", "1"]), /function name/);
+  assert.throws(() => dump.parseArgs(["7", "3", "--step", "econMonth", "--at", "3"]), /before the last month/);
+
   if (process.env.LC_FULL === "1") {
    const pin = readFileSync(join(__dirname, "tools/state_core_hash.txt"), "utf8").trim();
    assert.equal(dump.main(["7", "1200", "--hashes-only", "--out", join(directory, "full")]).hash, pin, "month 1200 must equal the pinned stateCoreHash");

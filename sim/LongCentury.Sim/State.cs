@@ -56,7 +56,7 @@ public sealed class State
             foreach (var (_, p) in prov) PList.Add((JsObject)p!);
     }
 
-    /// <summary>Reads a core dump (month-NNNN.json): G plus the trailing nextArmyId, saveSchema and ruleset.</summary>
+    /// <summary>Reads a core or full dump (month-NNNN.json, step-*.json): G plus the trailing nextArmyId, saveSchema and ruleset.</summary>
     public static State FromCore(string coreText)
     {
         var root = Canon.Parse(coreText) as JsObject ?? throw new FormatException("core dump is not an object");
@@ -79,6 +79,20 @@ public sealed class State
         save["saveSchema"] = (double)SaveSchema;
         save["ruleset"] = SaveRuleset;
         return Canon.Write(save, SkipKey);
+    }
+
+    /// <summary>
+    /// The full state of a step dump (tools/state_dump.mjs --step): the save fields plus the caches in SAVE_SKIP and every
+    /// "ext", with only plist left out (it repeats G.prov and is rebuilt). Same layout as <see cref="CoreText"/>.
+    /// </summary>
+    public string FullText()
+    {
+        var save = new JsObject();
+        foreach (var (key, value) in G) save[key] = value;
+        save["nextArmyId"] = Uid;
+        save["saveSchema"] = (double)SaveSchema;
+        save["ruleset"] = SaveRuleset;
+        return Canon.Write(save, static (_, key) => key == "plist");
     }
 
     private bool SkipKey(JsObject holder, string key)
