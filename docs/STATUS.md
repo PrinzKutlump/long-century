@@ -80,6 +80,9 @@ Workflow `stress.yml` on branch `t/stress-harness`: 24 shards × 4 parallel cent
 ### Root cause of the divergence (FX1)
 `econMonth` production skips a factory with `if(f.lv<=0||!goodOK(c,f.g))continue;` before recomputing `_out`, `_e` and `_im`. Settlement then pays revenue on last month's `_out` (seed 3: 64 level-0 factories with output at 1856, 104 at 1896: phantom income every month). `_im` is in the save's `SKIP` set, so after a load the stale input multiplier is 1 instead of last month's value and input costs differ. Bisection: copying only the factories' `_im` from the uninterrupted engine into the loaded one removes the divergence. Fix: zero `_out`, `_e` and `_im` when a factory is skipped, and compute `im` where it is used.
 
+### 5.1 Play payouts (REV0, ledger B89, owner 2 Dec 2026)
+Owner confirmed in Play Console that the owner's country offers merchant payouts, so REV1 and REV2 (ads and purchases) can be planned. Stated by the owner; not checked by an agent.
+
 ## 6. Decisions for the owner
 
 1. **Roles:** keep "Codex implements, Claude audits", or let Claude implement small fixes such as FX1 directly?

@@ -66,23 +66,7 @@ function render(){if(UI.tab!=="map"){const f=document.getElementById("tkf");if(f
 /* ---------- turns ---------- */
 function setPlay(v){if(v&&G&&G.card){UI.cardHide=0;drawCard();toast("A decree awaits your seal.");v=0;}UI.play=v;if(!v)UI.advanceTo=null;clearInterval(UI.timer);if(v)UI.timer=setInterval(()=>{if(document.hidden)return;endMonth();},700);if(G&&G.player)drawTop();}
 /* ---------- saves ---------- */
-// These values are produced and consumed within the economy pass.
-const SKIP=new Set(["grainFreight","plist","_n","_craUn","_a","_gross","_art","_im","_inc",
- "_ari","_cap","_gdp","_govPay","_works",
- /* A3: the household market runs in every province, so its per-month report rows are rebuilt each month. They are saved only for the
-    provinces of the nation being played (the Economy page shows them straight after a load); everyone else's are not saved. */
- "employerAccount"]);
-const SAVE_OWN_ONLY=new Set(["localMarket","landUse"]);
-const SAVE_SCHEMA=3;
-const SAVE_RULESET="classic";
-/* A4: SAVE_SCHEMA is the codec (how the text is written); MODEL_REV (src/state.js) is the revision of the rules that produced the state.
-   They change independently: a schema change never alters outcomes, a model revision never alters the text format. A save that carries no
-   modelRev was written before A4 and its revision is unknown (LOADED_REV null); a save from a newer revision is refused. */
 let LOADED_REV=MODEL_REV;
-function saveJSON(){
- return JSON.stringify({...G,nextArmyId:UID,saveSchema:SAVE_SCHEMA,modelRev:MODEL_REV,ruleset:SAVE_RULESET},
-  function(key,value){return SKIP.has(key)||(SAVE_OWN_ONLY.has(key)&&this.o!==G.player)?undefined:value;});
-}
 function compressSave(json){
  return "V2:"+encodeSaveBytes(SAVE_COMPRESSION.deflate(json,{level:2}));
 }
@@ -101,10 +85,7 @@ function unpack(z){
  g.plist=WORLD.provs.map(w=>g.prov[w.id]);
  if(g.plist.some(p=>!p||!Array.isArray(p.pops)||!Array.isArray(p.build)||!Array.isArray(p.factories)))
   throw new Error("bad provinces");
- if(g.saveSchema!==undefined&&(![2,SAVE_SCHEMA].includes(g.saveSchema)||g.ruleset!==SAVE_RULESET))
-  throw new Error("unsupported save rules");
- if(g.modelRev!==undefined&&(!Number.isSafeInteger(g.modelRev)||g.modelRev<1||g.modelRev>MODEL_REV))throw new Error("save from a newer model revision");
- const savedRev=g.modelRev===undefined?null:g.modelRev;
+ const savedRev=validateSaveVersion(g);
  delete g.saveSchema;
  delete g.modelRev;
  delete g.ruleset;
@@ -265,6 +246,7 @@ function applySaveDefaults(g){
    if(w.unspent===undefined)w.unspent=null;
   }
  }
+ if(typeof ensureExt==="function")ensureExt(g);
  return report;
 }
 
@@ -304,7 +286,7 @@ ally:d=>{const r=allyDo(me(),d.t);toast(r.txt||r.why);render();},
 influence:d=>{const r=influenceDo(me(),d.t);toast(r.txt||r.why);render();},
  cheat:()=>{if(!LC_TEST_BUILD)return;me().tr+=1e8;G.cheat=(G.cheat||0)+1;toast("£100 million added to the treasury.");render();openSettings();},
  bld:d=>{const p=P(d.p),r=d.b==="rail"?(railCan(me(),p).ok?(startRail(me(),p),{ok:true,txt:"Railway works begin in "+p.n+"."}):{ok:false,txt:railCan(me(),p).why}):startBld(me(),p,d.b);toast(r.txt||r.why);openSheet(provHTML(p));},
- gw:d=>{const r=startGW(me(),d.id);toast(r.txt);render();},dec:d=>{const r=takeDecision(me(),d.id);toast(r.txt);if(r.ok&&window.AUD)AUD.sfx&&AUD.sfx("seal");render();},
+ gw:d=>{const r=startGW(me(),d.id);toast(r.txt);render();},dec:d=>{const r=takeDecision(me(),d.id);toast(r.txt);if(r.ok&&typeof SND!=="undefined")SND.play("seal");render();},
  save:()=>{SAVES.set("vic.slot",pack()).then(()=>toast("Saved."),()=>toast("This browser will not let us save."));},load:()=>{let z=null;try{z=SAVES.get("vic.slot");}catch(e){}if(!z){toast("No save.");return;}try{unpack(z);buildMap();render();toast("Loaded.");}catch(e){toast("That save could not be read.");}},
  export:()=>{const z=pack();navigator.clipboard&&navigator.clipboard.writeText(z).then(()=>toast("Copied the save to the clipboard ("+Math.round(z.length/1024)+" KB)."),()=>prompt("Copy this save:",z));},
  import:()=>{const z=prompt("Paste a save:");if(!z)return;try{unpack(z.trim());buildMap();render();toast("Loaded.");}catch(e){toast("That save could not be read.");}},
@@ -334,7 +316,6 @@ function toast(t){const e=$("#ticker");if(!e)return;UI.tk=t;e.className="flash";
  if(UI.tab==="map"&&$("#app").classList.contains("atlas")){let f=$("#tkf");if(!f){f=document.createElement("div");f.id="tkf";f.setAttribute("role","status");$("header.top").appendChild(f);}f.textContent=t;f.hidden=false;clearTimeout(UI._tkt);UI._tkt=setTimeout(()=>{f.hidden=true;},4500);const l=$("#stats .tkl");if(l)l.textContent=t;}}
 function hdrX(v){UI.hx=v;if(v){const f=$("#tkf");if(f)f.hidden=true;}const a=$("#app");if(a)a.classList.toggle("hx",!!v);const b=$("#hdr .xp");if(b)b.setAttribute("aria-expanded",String(!!v));}
 ACT.hdrx=()=>hdrX(!UI.hx);
-function unreadN(){if(UI.readM===undefined)return 0;let n=0;for(const m of G.msgs){if(m===UI.readM)break;if(m.txt.includes(me().n)&&++n>=9)break;}return n;}
 function drawTop(){const c=me(),st=c.stat,war=c.war.length,rank=G.rank.indexOf(c.tag)+1,N=st.N||{},nf=natFig(c),net=st.net||0,atlas=UI.tab==="map",app=$("#app");
  if(app.classList.contains("atlas")!==atlas){app.classList.toggle("atlas",atlas);UI.mr=null;}if(!atlas&&UI.hx)UI.hx=false;app.classList.toggle("hx",!!UI.hx);
  if(atlas)$("#hdr").innerHTML=`<span class="crest">${flagSVG(c.formed||c.tag,"cf")}</span><button class="when xp" data-a="hdrx" aria-expanded="${!!UI.hx}" aria-label="National figures: treasury ${esc(moneyS(c.tr))}${war?", at war":""}. Tap to ${UI.hx?"fold":"unfold"}."><span class="month">${MONTHS[monthOf(G.t)].slice(0,3)} ${yearOf(G.t)}</span><span class="hsum"><span class="st">${esc(moneyS(c.tr))}</span>${war?'<span class="wr">at war</span>':""}${CHEV}</span></button><div class="acts"><button class="hb ${UI.play?"on":""}" data-a="play" aria-label="${UI.play?"Pause":"Advance time"}">${UI.play?"❚❚":"»"}</button><button class="hb" data-a="more" aria-label="More pages and settings">${ic("disp")}${UI.autosaveFailed?'<span class="bdg" aria-label="Autosave failed">!</span>':""}</button><button class="end" data-a="end" data-month="${G.t}">End month</button></div>`;
@@ -342,13 +323,12 @@ function drawTop(){const c=me(),st=c.stat,war=c.war.length,rank=G.rank.indexOf(c
  const tiles=[["nat","Treasury",moneyS(c.tr),(net>=0?"+":"−")+money(Math.abs(net))+" a month",c.tr<0||(net<0&&c.tr<-net*6),net<0],["dip","Rank",ord(rank),isGP(c.tag)?"Great Power":"",0,0],["dip","Prestige",Math.round(c.pres),"",0,0],["pol","Militancy",nf.mil.toFixed(1),"of 10",nf.mil>=4,0],["mil","Army",ppl(N.SOL||0),"men",0,0],["dip","Infamy",c.infamy.toFixed(1),"limit "+COAL_AT,c.infamy>COAL_AT-6,0],["mil","War",war?war+" war"+(war>1?"s":""):"Peace","exhaustion "+Math.round(c.we),c.we>=40,0]];
  const sc=$("#stats"),sl=sc.scrollLeft;sc.innerHTML=tiles.map(([t,k,v,s,bad,sneg])=>`${exTile(k,t,bad)}<span>${k}</span><b>${esc(v)}</b>${s?`<small class="${sneg?"neg":""}">${esc(s)}</small>`:""}</button>`).join("");sc.scrollLeft=sl;if(atlas)sc.insertAdjacentHTML("beforeend",`<button class="rc" data-a="settings"><span>Game</span><b>Settings and saves</b></button>`+(UI.tk?`<p class="tkl">${esc(UI.tk)}</p>`:""));
  {const sm=$("#hdr .hsum"),w=sm&&sm.querySelector(".wr");if(w&&sm.scrollWidth>sm.clientWidth+1)w.remove();}
- const bd=dispUnread();
  const current=["over","map","eco","tech","pol","works"].includes(UI.tab)?UI.tab:UI.tab==="news"?"over":"pol";
  const month=$("#hdr .month");
  if(month&&month.scrollWidth>month.clientWidth+1)month.textContent=MONTHS[monthOf(G.t)].slice(0,3)+" "+yearOf(G.t);
- const idle=!c.res;
  $(".bnav").innerHTML=[["over","Cabinet"],["map","Atlas"],["eco","Economy"],["tech","Research"],["works","Works"],["pol","Government"]].map(([key,label])=>
-  `<button class="bn" ${current===key?'aria-current="page"':""} data-a="tab" data-t="${key}"${key==="tech"&&idle?' aria-label="Research: no study under way"':""}>${ic(key)}<span class="l">${label}</span>${key==="over"&&bd?`<span class="badge">${bd}</span>`:""}${key==="tech"&&idle?'<span class="badge">!</span>':""}</button>`
+  `<button class="bn" ${current===key?'aria-current="page"':""} data-a="tab" data-t="${key}" aria-label="${label}" title="${label}">${ic(key)}
+    <span class="l">${label}</span>${key==="over"&&G.card?'<span class="badge" aria-hidden="true">!</span>':""}</button>`
  ).join("");}
 
 /* ---------- alerts: each one plain sentence, tap to go where it is fixed ---------- */
@@ -473,7 +453,7 @@ document.addEventListener("keydown",event=>{
 });
 /* Back is the on-screen arrow (and Escape). The History API is not used: inside the claude.ai wrapper a pushed entry could navigate the host page. */
 function armCampaignBack(){}
-function boot(){try{const th=localStorage.getItem("vic.theme");if(th)document.documentElement.dataset.theme=th;const z=+localStorage.getItem("vic.tz");if(z>=.8&&z<=1.3){UI.tz=z;document.documentElement.style.setProperty("--tz",z);}}catch(e){}(function(h){const o=document.getElementById("app");if(o){let n=o;while(n){const x=n.nextSibling;if(n.nodeType!==1||!/^(STYLE|SCRIPT|META|TITLE|LINK)$/.test(n.tagName))n.remove();n=x;}}document.body.insertAdjacentHTML("beforeend",h);})(`<div id="app"><header class="top"><div class="band" aria-hidden="true"></div><div class="hdr" id="hdr"></div><div id="stats"></div></header><div id="ticker" role="status" aria-live="polite"><i></i><span>Welcome to The Long Century.</span></div><main><div id="map"></div><div id="page"></div><div id="sheet"></div></main><nav class="bnav" aria-label="Sections"></nav></div><div id="modal" hidden></div>`);showStart();}
+function boot(){try{const th=localStorage.getItem("vic.theme");if(th)document.documentElement.dataset.theme=th;const z=+localStorage.getItem("vic.tz");if(z>=.8&&z<=1.5){UI.tz=z;document.documentElement.style.setProperty("--tz",z);}}catch(e){}(function(h){const o=document.getElementById("app");if(o){let n=o;while(n){const x=n.nextSibling;if(n.nodeType!==1||!/^(STYLE|SCRIPT|META|TITLE|LINK)$/.test(n.tagName))n.remove();n=x;}}document.body.insertAdjacentHTML("beforeend",h);})(`<div id="app"><header class="top"><div class="band" aria-hidden="true"></div><div class="hdr" id="hdr"></div><div id="stats"></div></header><div id="ticker" role="status" aria-live="polite"><i></i><span>Welcome to The Long Century.</span></div><main><div id="map"></div><div id="page"></div><div id="sheet"></div></main><nav class="bnav" aria-label="Sections"></nav></div><div id="modal" hidden></div>`);showStart();}
 {const start=()=>SAVES.init().catch(reportSaveError).then(boot);if(document.readyState==="complete")setTimeout(start,0);else window.addEventListener("load",start);} /* the Vite build loads this script after the page has loaded; wait until the later files have run */
 /* LAND1 #215: landscape only (B67). A phone browser held upright gets a card asking to turn the phone. */
 (()=>{if(typeof document==="undefined"||!document.body||typeof document.body.insertAdjacentHTML!=="function"||$("#turnph")||(typeof navigator!=="undefined"&&navigator.webdriver))return;/* test browsers run upright until LAND5 #219 */document.body.insertAdjacentHTML("beforeend",`<div id="turnph" role="alert"><div class="tp-card"><svg viewBox="0 0 48 48" width="64" height="64" aria-hidden="true"><rect x="8" y="14" width="32" height="20" rx="3" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M14 8a14 14 0 0 1 20 0M34 8l1-5M34 8l-5-1" fill="none" stroke="currentColor" stroke-width="2.5"/></svg><b>Turn your phone sideways</b><span>The Long Century is played in landscape.</span></div></div>`);})();

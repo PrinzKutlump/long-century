@@ -1,8 +1,37 @@
-# The Long Century: master plan v2 (rules, stages, tickets, targets)
+# The Long Century: master plan v3.1 (rules, waves, tickets, targets)
+
+Status: v3.2, 2 Dec 2026 (ledger B89: lessons from an external audit, additive); v3.1 1 Dec 2026 (owner approved; ledger B88). Re-sequences v2 into four waves with checkpoints; no ticket cut. What changed: §0.
 
 Status: plan, 24 Nov 2026 (Claude), after a full audit, a cleanup of all plans and a 316-century stress run. **Supersedes** master plan v1 and every plan now in `docs/archive/` (GPT plan, engine plan, UI/art plan, civilising plan, PLAN.md, checkpoint plans, the 24 Nov review). Detail that still applies is cited as "[archive: file §]". Game design: `docs/DESIGN.md`. Verified state and stress results: `docs/STATUS.md`. Map detail: `docs/MAP_PROVINCES_PLAN.md`, `docs/ART_MAP_GPT_PLAN.md` (their rules sections yield to §1 below).
 
 Roles (owner, 27 Nov 2026, ledger B21): Codex, Claude and Google AI Studio may all implement tickets; Claude also plans, writes ticket issues, audits PRs and maintains docs and the stress tier; the owner decides, plays and merges. **Order of work: plan v3 (`docs/PLAN_V3.md`, approved 27 Nov 2026, ledger B58) governs milestones and 1.0 scope; this file remains the ticket catalogue and targets.**
+
+## 0. What changed in v3.1 (owner approved, 1 Dec 2026, ledger B88)
+
+The work is re-sequenced into four waves with checkpoints; **no ticket is cut**. §2, §4, §T, §R, §6 and §7 carry over from v2 word for word (§6 and §4 gain lines, nothing is removed). Rules 14 and 15 are extended and rules 16–19 added.
+
+| # | Change | Reason |
+|---|---|---|
+| 1 | Stages S0–S8 become Waves 0–4 (§3); the old stage list maps onto them | Daily clock (DAY), worker (AND7) and map contract (VM1) land before the deep systems, so those are written once |
+| 2 | Clock-agnostic systems (rule 16) | Wave 3 design and fixtures can start during Wave 2 without being rewritten for the daily clock |
+| 3 | PF0 tests the speed of the daily clock first, with a fallback chosen in advance | 4 ms per day is about 120 ms per month, and Wave 3 adds systems on top; the risk is measured before DAY3–DAY7 are built |
+| 4 | Alpha at the end of Wave 2; releases in steps (Alpha, 1.0, 1.1–1.3) | Testers and the owner play early; nothing is dropped, it ships in order |
+| 5 | Wave 3 split into 3A, 3B, 3C, each with a gate and a time limit (§3.4) | One gate over ~90 tickets hides which system broke calibration and can stall for months |
+| 6 | An owner play session at every gate (§3.5) | The gates measure correctness; this measures whether the game is good to play |
+| 7 | Simulation in the worker, map from a fixed summary (VM1), map engine trial (MAP0) | Smooth map while a turn runs; the renderer can be swapped (PixiJS, MapLibre GL, Godot fallback) without touching the simulation |
+| 8 | New tickets QA6, QA7, SV6, PF0, VM1, MAP0, PO7, RS10, UIR2, UIR3; H6 gets a row (§4, last section) | Step 0 audit findings (no finite-number guard, two save skip lists, hash for additive work) and the owner's Phase 1–4 ask (#462) |
+| 9 | Owner tickets #464–#470 mapped onto plan tickets (§3.6) | One name per job |
+| 10 | Design principle "deep simulation, few levers" (rule 19, DESIGN §11) | Owner, 1 Dec 2026: budget and top bar in the cost → lever → effect style |
+| 11 | Automation notes move to `docs/AUTOMATION.md` | A plan of work, not a setup guide; DeepSeek is not adopted (roles per B21 unchanged) |
+| 12 | `src/engine/types.ts` stays (the live `state.ts` imports it); only `simulation.ts` and `migrate.ts` are deleted (PL2) | Deleting `types.ts` breaks the Vite build |
+
+### 0.1 v3.2 (2 Dec 2026, ledger B89): lessons from the external audit
+
+The owner asked for the review to sharpen the plan, not to order changes. Nothing is cut and no scope moves. The review and what was done with each point are in `docs/REVIEW_2026-12-02_external_audit.md`. New tickets are in §4 (V3.2 new tickets): AND9, AND10, SV7, MAP6, RL7, REV0, GIT1, CI1. Habits adopted:
+- **Check the plan against the tree.** Before a wave starts, `tools/coord.py audit` and the board are read, so a ticket already merged is not planned twice.
+- **Platform rules are tickets, not surprises.** Play deadlines, WebView limits and GPU memory have an owner and a gate (AND9, AND10, SV7, MAP6, RL7).
+- **Repository weight is watched, never rewritten without the owner** (GIT1).
+- **Facts from outside are verified at the source before they enter the plan** (the Play target level was checked on Google's page; one date in the review, 1 Feb 2027 for 16 KB, was not confirmed).
 
 ## 1. Rules (one list; the archived plans' rule lists are retired)
 
@@ -19,8 +48,12 @@ Roles (owner, 27 Nov 2026, ledger B21): Codex, Claude and Google AI Studio may a
 11. **Art from allowed sources only**: our own, AI-made with prompt on record (owner 27 Nov, B42), PD, CC0, OFL, MIT, ISC, Apache-2.0 or BSD, each in `docs/ASSETS.md`. No raw Correlates of War files in the public repository.
 12. **Plain English** on screen; a disabled button says why.
 13. **Owner's standing wishes**: nation flags; a Settings cheat adding £100 million per press in **test builds only**, removed from the public release (B51, CHEAT1); Android first (B20, replaces "web only, no APK"); a modern UI with the Devlet-i Âliyye old-book look as an optional theme (A18).
-14. **Budgets** (until PL8 measures a phone; rewritten for the daily clock by DAY0/DAY9): simulation ≤ 4 ms per day in Node at 1926–36 (today ≤ 90 ms per month median on CI, browser ≤ 130 ms); map frame ≤ 17 ms median, ≤ 25 ms p95 on the A56; app package within Google Play's limits (base module ≤ 200 MB compressed; large media in asset packs or loaded on demand; owner 27 Nov, B50: no 3 MB cap), kept as small as practical because big installs lose players; save ≤ 300 ms blocked screen and load ≤ 3 s (the old 1 MB save cap retires with SV1/SV3).
-15. **Process**: one ticket, one branch `t/<id>-<slug>`, one PR; a ticket names its state-hash change and why; CI decides pass or fail; no merge with a red stress run on the same base (from QA1).
+14. **Budgets** (until PL8 measures a phone; rewritten for the daily clock by DAY0/DAY9): simulation ≤ 4 ms per day in Node at 1926–36 (today ≤ 90 ms per month median on CI, browser ≤ 130 ms); map frame ≤ 17 ms median, ≤ 25 ms p95 on the A56; app package within Google Play's limits (base module ≤ 200 MB compressed; large media in asset packs or loaded on demand; owner 27 Nov, B50: no 3 MB cap), kept as small as practical because big installs lose players; save ≤ 300 ms blocked screen and load ≤ 3 s (the old 1 MB save cap retires with SV1/SV3). Baseline 1 Dec 2026, seed 7 SWI: worst month 87 ms, largest save 955,898 B. If PF0 chooses the monthly fallback, the per-day budget is replaced by ≤ 130 ms worst month.
+15. **Process**: one ticket, one branch `t/<id>-<slug>`, one PR; a ticket names its state-hash change and why; CI decides pass or fail; no merge with a red stress run on the same base (from QA1). Engine PRs also state `stateCoreHash` before and after; an additive ticket leaves it unchanged with its flag off (QA7).
+16. **Clock-agnostic systems** (v3.1): a system written or rewritten from now on is a step `step(state, dt)`, `dt` being the fraction of a month (1 today, 1/30 after DAY1). Rates are per month times `dt`; thresholds use accumulators, never `t%n`. A fixture runs each new system at `dt=1` and at thirty steps of `dt=1/30`; totals agree within 1%.
+17. **Additive state** (v3.1): new state lives under `ext` (`G.ext`, `c.ext`, `p.ext`; `p.x` is the map coordinate), gets its default in `ensureExt`, and is switched on by a flag in `G.ext.rules`. No field is renamed, retyped or removed except by a ticket that says so and migrates saves.
+18. **Finite numbers** (v3.1): no non-finite number enters the saved state; the stress tier walks the state every 12 months and fails on the first one, naming field and month (QA6).
+19. **Deep simulation, few levers** (owner, 1 Dec 2026): every page opens on a few controls, each showing cost → lever → effect, with the adviser's suggestion marked; the depth is one tap below, every effect number opens its causes (DESIGN §11).
 
 ## 2. Re-evaluation of the previous plan
 
@@ -35,21 +68,89 @@ Roles (owner, 27 Nov 2026, ledger B21): Codex, Claude and Google AI Studio may a
 | Milestones M0–M8 | **Renamed Stages S0–S8** | "M" clashed with the old art tickets M0–M7 and the military tests `test_m*.js` |
 | Review four times a day with merges by Claude | **At risk** | This session's merge attempt was refused by the permission classifier; the owner merges, or allows Claude's merges for the scheduled review |
 
-## 3. Stages and gates
+## 3. Waves and gates (v3.1; replaces stages S0–S8)
 
-> **Order from 27 Nov 2026:** Android first. Two stages, A (stable base on a phone) and B (dynamic map and modern UI), now come before the alpha; the stage order with every ticket is in [ROADMAP.md](ROADMAP.md) §2. The gates below still apply.
+> Ticket-by-ticket order: `docs/ROADMAP.md` §2, to be regenerated from this section (ticket on the plan PR). Every gate also needs §3.5 (owner play session).
 
-| Stage | Contents | Gate (all must hold) |
+| Old stage | Now |
+|---|---|
+| S0 | Wave 0 and Wave 1 |
+| S1 | Wave 2 (map) |
+| S2 | Wave 2 alpha |
+| S3 | Wave 3, performance first |
+| S4 / S5 / S6 | Wave 3A / 3B / 3C |
+| S7 | Wave 3 batches (MP11–MP13), Wave 4 (art, scenarios) |
+| S8 | Wave 4 release |
+
+### 3.0 Presentation reset (owner approved 4 Dec 2026, ledger B94; runs before and beside Wave 1 leftovers)
+
+Goal: the game looks and feels like a modern grand strategy game on the Galaxy A56 before anything else grows. Detail: `docs/retro/DIRECTION_2026-12-04.md`.
+
+1. **Map first:** MAPDATA1 #144, MAP1 #114, MAPLOOK1 #374, MAPFEEL1 #373, MAPPERF2 #350, then MAP2 #115 and MAP3 #116 with real unit and building art.
+2. **Figma first for screens:** FIG1 (tokens and frame set), FIG2, FIG3. The owner approves a screen in Figma before Codex builds it.
+3. **Blender night job:** BLN1 scaffold, BLN2 terrain relief, BLN3 land units, BLN4 ships, BLN5 buildings; era looks 1836, 1870, 1914; nation colour masks.
+4. **Nation brain in parallel (rule 1: same rules for every nation):** AI1 evaluator, NB1 goals and character data, AI2, NB2 war warning meter.
+5. **Less owner work:** AUTO1 auto-merge for green hash-neutral PRs the owner approved, AUTO2 start agents from GitHub, AUTO3 daily digest.
+Ticket numbers: FIG1 #558, FIG2 #559, FIG3 #560, BLN1 #561 to BLN5 #565, UNIT1 #566, NB1 #567, AI1 #568, AI2 #569, NB2 #570, AUTO1 #571, AUTO2 #572, AUTO3 #573.
+6. **Process freeze:** until the owner signs off the presentation on the A56 (30-minute session), no new CI, process or documentation tickets are opened, except for fixes to what exists. Engine feature tickets wait unless they are in items 1 to 5.
+7. **Gate P:** map at 915x412 shows relief, borders, units and buildings; pan and zoom feel smooth on the A56; three screens built from approved Figma frames; owner says yes.
+8. **Map and look owner (owner, 4 Dec 2026, B104–B107):** Claude owns every map and look ticket, with full briefs for Claude Sonnet and Haiku agents; the Figma map frame is redesigned as a real atlas first; armies are tabletop pieces; map option B, a gentle tilt up close (B108, #647); until Fri 11 Dec 2026 at least 7 of every 10 merged changes are visible on the phone. Order: `docs/MAP_LOOK_ORDER.md`.
+
+### 3.1 Wave 0: unblock (days)
+Merge or close every open PR with green CI (first #471, the `ext` scaffold). Owner settings: PB2 branch protection, Pages on.
+
+### 3.2 Wave 1: foundations, fixes, file split, Android baseline
+- **CI and repo:** PB2–PB5, PL1, PL2 (delete `simulation.ts`, `migrate.ts`; keep `types.ts`), PL6, PL7, SEC1, QA1–QA4, **QA6**, **QA7**.
+- **Engine fixes:** FX1 (#27) first (blocks SV4 and every resume claim), FX2–FX4, CA1.
+- **File split:** PL3a, PL3b, PL4, PL5, WD1, NF0, FX5, NF1. `econMonth` is split into named steps in its present order (first step of rule 16). Splits are done by a script that moves whole functions and checks both hashes (`docs/AUTOMATION.md`).
+- **Saves and UI:** SV1–SV4, **SV6**, FX6, UI10, UI11, AUD3.
+- **Simulation off the screen thread:** **VM1**, then AND7 (#91) once SV6 has merged.
+- **Android gate:** AND3 (#80) in week 1 so the owner tests on the Galaxy A56 throughout, AND4 (#81), AND5 (#86), AND6 (#90), PL8, PL9 (#141), DEP1 (#142), **MAP0**.
+- **Android and Play hardening (v3.2):** AND9 (API 36, safe areas, back), AND10 (16 KB check), SV7 (native save backup, after SV1), CI1, GIT1. MAP6 follows MAP0; RL7 and REV0 start early because they have waiting time (14 days, owner's console check).
+
+**Gate:** stress tier green (0 crashes, 0 invariant breaks including QA6, 0 resume divergences, 0 phantom income); `ui_sweep.py` 0 violations; AND4 and PL8 pass on the A56; owner picks the map engine (MAP0).
+
+### 3.3 Wave 2: daily clock, true map, evaluator, alpha
+- **Speed test first:** **PF0** before DAY3–DAY7.
+- **Daily clock:** DEC1 (#89), DAY0 (#104), DAY1 (#105, with a save epoch; `G.t` stays derived from `G.day` until RL1), DAY2–DAY7 (DAY5 ports the rule-16 steps from PL3), DAY8 (#112), DAY9 (removes writes to `G.t`), BAL1.
+- **True map:** MP1a/b/c, MP2–MP5, MAPDATA1 (#144), SEA1 (#149).
+- **Living map and UI shell:** MAP1 (with a map-mode picker), MAP2–MAP5 (#136), AND8 (#92), UIR1 (#145), **UIR2**, **UIR3**, UI2, UI4, UI5, MP14.
+- **Evaluator:** AI1–AI6, UI3.
+- **Alpha (end of the wave):** FD2, FD3a/b, FD4, FD5, UI1a, UI9, SC1 (Punjab grain tutorial), RL1, RL3, QA5.
+
+**Gate:** DAY9 stress green at ≤ 4 ms per day (or PF0's fallback budget); A56 pan and zoom p95 ≤ 25 ms; owner approves the 184-province map (MP2), the modern UI (AND8) and the alpha (five testers' pass marks; owner has played three Pages builds).
+
+### 3.4 Wave 3: deep systems and calibration
+Performance first, then province batches: PF1–PF3, SO4, MP6–MP13, HP1 (#147, its own gate: ≤ 4 ms per day at the full count), HP2 (#148).
+
+| Sub-wave | Tickets | Gate (§T) |
 |---|---|---|
-| **S0 Foundations and stability** | Open PRs (#22 FD1, #23 PL1, #25 PB5), QA1, FX1–FX6, PB2 owner settings, PB3–PB4, PL2, PL3a/b, PL4, PL7, SV1–SV4, CA1 | Stress tier green: 0 crashes, 0 invariant breaks, 0 resume divergences, 0 phantom income; saves in IndexedDB; no line over 300 chars; ids in data |
-| **S1 True map** | MP1–MP5, FD2, WD1, NF0–NF1 | Owner approves the 184 historical map; 186 pilot plays; no tag tests in core |
-| **S2 Alpha** | FD3–FD5, AI1, UI1a, UI3, UI9, UI11, SC1, RL1, RL3, QA5 | Five testers' pass marks [archive: DEV_WORKFLOW §7b]; owner has played three Pages builds |
-| **S3 Performance and provinces** | PF1–PF3, SO4, MP6–MP10, WD2–WD4, MI6, HI5 | Node p95 ≤ 90 ms at 1926–36 on every stress seat; calibration not worse by > 10% per batch |
-| **S4 Economy, demography and society** | DM1–DM6, EC1–EC6, FI1–FI3, TR1–TR3, SO1–SO3, FD6–FD7 | §T targets for population, literacy, factories, prices, defaults |
-| **S5 Politics, programmes and flavour** | PO1–PO6, RS1–RS9, NF2–NF5, HI1–HI4 | Japan, Ottoman, Germany, Italy targets on 6 of 8 seeds; every priority pack loaded |
-| **S6 Diplomacy, war, navy and AI** | DP1–DP7, MI1–MI11, NV1–NV3, AI2–AI6, HI6 | War counts by kind and decade inside COW bands; war length p90 ≤ 48 months |
-| **S7 Whole world and art** | MP11–MP14, AR1–AR8, UI2, UI4–UI8, UI10, UI12–UI13, SC2–SC4, CA2–CA5 | Art budgets; every nation playable under the same rules |
-| **S8 Release** | RL2, RL4–RL6, SC5, release gate | Phone gate, licences, PWA |
+| **3A Economy, food, demography** | WD2–WD5 (#11), CA2–CA4, FD6, FD7, EC1–EC6, TR1–TR3, FI1–FI3, DM1–DM6, SO1a, SO3, CA5 | Population within 15% of Maddison; literacy bands; famines and defaults per century; price index 0.6–1.8 |
+| **3B Politics and programmes** | PO1–PO6, **PO7**, SOC2, RS1–RS9, **RS10** | ≥ 10 reforms per century; Japan, Ottoman, Germany, Italy windows on ≥ 6 of 8 seeds |
+| **3C Diplomacy, navy, war** | DP1–DP7, NV1–NV3, MI1–MI4, MI6–MI11 | War counts by kind and decade in COW bands; war length p90 ≤ 48 months; CHI ≤ 15% GP by 1900 |
+| Dashboards (alongside) | UI1b, UI6, UI7, UI8, UI12, UI13, CAUSE1, PROG2 | EC6 drill-down sums match |
+
+3A, 3B and 3C run in parallel lanes as their dependencies merge. **Time limit:** each sub-wave gets a calendar budget set at its start (first estimate from the measured merge rate). When it runs out, any target still outside its band is logged in `docs/STATUS.md` as a known gap with its numbers and a ticket, and the wave closes; the band is not widened. The full 316-century stress run closes Wave 3.
+
+### 3.5 Owner play session (every gate)
+The owner plays one campaign of at least 30 minutes on the A56 build of the gate and writes three to ten lines on what felt wrong or slow. Claude turns each line into a ledger row and a ticket. A gate is not passed without it.
+
+### 3.6 Owner Phase 1–4 tickets (#462) on plan tickets
+| Ticket | Owner wording | Plan ticket |
+|---|---|---|
+| #463 P1a | `ext` namespace, core hash | Kept (PR #471); rules 15 and 17 |
+| #464 P1b | Production methods | EC1 |
+| #465 P1c | Infrastructure and market-access penalties | FD2, FD6 |
+| #466 P1d | Local vs market price | FD6 (all 31 goods) |
+| #467 P1e | Construction sector queue, private investment pool | EC2, with DAY4 |
+| #468 Phase 2 | Interest groups, clout, approval, bureaucracy, institutions, probabilistic laws | PO1–PO3, PO7 |
+| #469 Phase 3 | Innovation spread, tech modifiers, trade routes, tariffs, convoys, diplomacy, infamy | RS1, RS10, TR1, NV1, DP1–DP3 |
+| #470 Phase 4 | Frontline warfare and mobilization | MI3, MI9, MI10, MI11, with DAY3 |
+
+### 3.7 Releases in steps (scope unchanged)
+- **Alpha:** end of Wave 2 (Pages build and test APK).
+- **1.0 (Play Store):** Wave 3A done, plus the war and politics already in the game, Wave 4 release tickets (RL2, RL4–RL6, REL1, REV1–REV3, CHEAT1, SC5).
+- **1.1, 1.2, 1.3:** Wave 3B, Wave 3C, then the Wave 4 flavour, media and online extras, as updates. Saves of the same release line load (SV5).
 
 ## 4. Tickets
 
@@ -364,6 +465,33 @@ Size: S under 60k tokens; M one day; L split first. "After": tickets that must m
 | REV2 (#134) | Ads and in-app purchases in the Android app | M | REV1, AND3 | Test ad and purchase on the A56; offline unaffected |
 | REV3 (#135) | Consent screen, privacy policy, Play forms | S | REV1 | Consent shown in the EU test region |
 
+### V3.1 New tickets (owner, 1 Dec 2026, ledger B88)
+| Id | Ticket | Size | After | Acceptance |
+|---|---|---|---|---|
+| QA6 | Finite-state invariant: stress tier walks the state every 12 months and fails on a non-finite number (rule 18) | S | QA1 | A planted NaN fails with field and month |
+| QA7 | `stateCoreHash` (save without `ext` and `modelRev`) pinned and checked by `tools/check_century.py` | S | #471 | An additive PR with its flag off leaves it unchanged |
+| SV6 | One save skip list shared by `ui.js` and `sim.worker.js` | S | — | Same state saves byte-identical from either thread |
+| VM1 | Map summary contract: typed arrays per province (owner, controller, colour key, unrest), army and front lists, sent as changes after each tick; the map reads only this | M | SV6 | Map renders from the summary alone; transfer ≤ 1 ms per tick on the A56 |
+| MAP0 | Map engine trial on the A56: PixiJS vs MapLibre GL (offline, our own province shapes), frame time, labels, taps | M | VM1, AND4 | Owner picks one; numbers in STATUS.md |
+| PF0 | Daily clock speed test: DAY2 scheduler with today's systems at `dt=1/30`, measured in Node and on the A56. Fallback chosen now: if it misses 4 ms per day, the simulation stays monthly with smooth daily playback (DAY1 calendar, DAY8 controls) | M | DAY2 | Measured ms per day; owner confirms the path |
+| PO7 | Bureaucratic capacity and institutions (levels, upkeep, effects) from administration spending and literacy (#468) | M | PO1 | Capacity limits reforms and services; fixture |
+| RS10 | Innovation spread: techs known abroad get cheaper with trade and literacy (#469) | S | RS1 | Spread order follows trade ties in 6 of 8 seeds |
+| UIR2 | Budget sheet in the cost → lever → effect style: spending sliders with money in, projected effect out (no `rng()` draw), adviser's mark, Apply and Cancel only; effect numbers open CAUSE1 | M | UIR1 | Preview equals the applied result next month; 44 px; fits 640x360 |
+| UIR3 | Top bar: five headline numbers with trends, each one tap to its page, inside the 15% strip limit | S | UIR1 | Layout audit 0 violations at 915x412 and 640x360 |
+| H6 | Events for Europe, the Americas and Asia built from scratch (see §R) | L | HI1 | Count and spread by region and decade in §T bands; audited by HI7 |
+
+### V3.2 New tickets (2 Dec 2026, ledger B89)
+| Id | Ticket | Size | After | Acceptance |
+|---|---|---|---|---|
+| AND9 (#500) | Play target API 36, edge-to-edge safe areas, predictive back | S | AND3 | HUD not clipped on the A56 at 915x412; back works |
+| AND10 (#501) | 16 KB native-library alignment check in CI | S | AND3 | CI fails on a misaligned library; plugins pass |
+| SV7 (#502) | Native save backup ring (3 generations, survives WebView eviction) | M | SV1 | IndexedDB wiped in a test, last save restored; empty state never replaces a backup |
+| MAP6 (#503) | Map texture and GPU memory budget (compressed textures, labels, context loss) | M | MAP0 | 30-minute soak on the A56, no context loss |
+| RL7 (#504) | Closed test with 12 or more testers for 14 days | S | RL1 | Play Console shows the requirement met; RL4 waits for it |
+| REV0 (#505) | Owner check of Play merchant and payments eligibility | S | — | Written answer in STATUS.md before REV1 |
+| GIT1 (#506) | Stop repository weight growing (raw data, screenshots) | S | — | Size report; no history rewrite without the owner |
+| CI1 (#507) | Map the 16 workflows to the four tiers | S | — | Table merged; nothing deleted without a replacement |
+
 ## T. Targets (one table; measured by the seeds and stress tiers)
 
 | Measure | Now (stress, 256 unfuzzed runs) | Target | Source |
@@ -395,15 +523,15 @@ Size: S under 60k tokens; M one day; L split first. "After": tickets that must m
 - Assets: only `original`, CC0 or public-domain items; rules, sources and the manifest check are in docs/ASSETS.md. The owner or a networked agent downloads; the checker admits.
 - DeepSeek files are set aside and not integrated. The missing events (Europe, Americas, Asia) are built from scratch under the H6 ticket; the determinism tool and roadmap it was to deliver already exist here as `tools/stress/`, `tools/state_hash.txt` and this plan.
 
-## 5. Order and pace
+## 5. Order and pace (v3.1)
 
-1. **Now (S0):** owner settings (PB2 branch protection, Pages on); merge PL1 #23, then FD1 #22 after a full run through the gate, QA1 (stress tier), PB5 #25; FX1 (#27) first among engine tickets (it blocks SV4, QA3 and every resume claim); then SV1 (#4), FX2, FX3, PL2, CA1, PL3a, PL4, PL7, SV2, PL3b, FX6, SV3, PL8, SV4.
-2. **S1 → S2:** map at 184, FD2–FD5, AI1, dashboard, decision sheet, tutorial, alpha. The owner plays every Pages build meanwhile.
-3. **S3:** performance before more provinces.
-4. **S4–S6** in parallel lanes (engine, map/data, interface), three tickets at a time.
-5. **S7–S8.**
+1. **Now (Wave 0):** merge #471 and every green PR; PB2 settings.
+2. **Wave 1:** FX1 (#27) and SV6 in the engine lane, FX6 in the interface lane, QA6 and QA7 so every later PR is gated, AND3 (first APK to the A56), the split script, then PL3a/PL3b; VM1, AND7, MAP0.
+3. **Wave 2:** PF0 before DAY3–DAY7; map and evaluator in parallel lanes; alpha.
+4. **Wave 3:** performance first, then 3A, 3B, 3C in parallel lanes under their time limits.
+5. **Wave 4** and the 1.x releases (§3.7).
 
-Estimate at 4–6 merged tickets a day: S0 in 5–7 days, the alpha in about 3 weeks, the whole plan (about 150 tickets) in 7–9 weeks. Re-estimated at each review.
+Pace: estimated from the merge rate measured over the previous two weeks, re-estimated at each review (§7). The v2 figure (7–9 weeks for ~150 tickets) is withdrawn as unmeasured.
 
 ## 6. Lanes
 
@@ -413,6 +541,8 @@ Estimate at 4–6 merged tickets a day: S0 in 5–7 days, the alpha in about 3 w
 | M map and data | `art/geo/`, `data/`, `tools/` (data and calibration), generated tables | other engine logic |
 | U interface and art | `src/ui*.js`, `src/*.css`, `src/flags.js`, `art/` (not `art/geo`) | engine files |
 | Q quality (Claude) | `tools/stress/`, `.github/workflows/stress.yml`, docs | game code |
+
+A ticket that needs two lanes is split into two PRs (engine first, interface second). Automation and agent routing: `docs/AUTOMATION.md`.
 
 ## 7. Review routine (Claude, once a day and on PR events, per plan v3; scheduled task "Long Century plan review")
 

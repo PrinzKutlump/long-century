@@ -51,3 +51,13 @@ Status: **Approved** by the owner on 29 Nov 2026 after Claude review. Author: AI
 - [x] Claude review (29 Nov 2026)
 - [x] Child tickets: existing #112, #91, #98, #85, #122, #119, #143; new #289 (M1d) and #290 (M2a)
 - [x] Owner approval (29 Nov 2026)
+
+## 6. AND5d confirmation review
+
+| Action | Current route | Remaining acceptance |
+|---|---|---|
+| Settings → New game | `src/ui5.js` routes `newgame` through `askSheet`. Only confirming dispatches `newgo` and opens the title page. The sheet explains when autosave is replaced and that slot saves are kept. | Covered by the existing Settings route. |
+| Declare war | `src/ui4.js` routes `declareask` through `declareSheet`. It shows the projected infamy, coalition risk, and military comparison. Closing the modal does not dispatch `declare`. | [#290](https://github.com/PrinzKutlump/long-century/issues/290) owns cancellation-state and compact landscape verification. |
+| Default, mobilization, and Great Works | `src/ui4.js` routes `dfltask`, `mobask`, and `gwask` through confirmation sheets before dispatching the corresponding order. | The same [#290](https://github.com/PrinzKutlump/long-century/issues/290) checks cover these orders. |
+
+The earlier native confirmation handlers in `src/ui.js` are superseded by the later action registrations when the game loads. The old-save download prompt and the platform back/exit prompt serve separate flows. This review changes documentation only and records existing coverage for [AND5d #531](https://github.com/PrinzKutlump/long-century/issues/531).
