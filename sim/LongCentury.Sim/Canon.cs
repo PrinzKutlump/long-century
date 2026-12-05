@@ -32,7 +32,7 @@ public static class Canon
     {
         switch (value)
         {
-            case null: text.Append("null"); break;
+            case null or JsUndefined: text.Append("null"); break;   // undefined in an array is written null
             case bool b: text.Append(b ? "true" : "false"); break;
             case double d: text.Append(double.IsFinite(d) ? Number(d) : "null"); break;
             case string s: WriteString(text, s); break;
@@ -41,7 +41,7 @@ public static class Canon
                 var first = true;
                 foreach (var (key, item) in o)
                 {
-                    if (skip != null && skip(o, key)) continue;
+                    if (item is JsUndefined || (skip != null && skip(o, key))) continue;   // JSON.stringify drops undefined
                     if (!first) text.Append(',');
                     first = false;
                     WriteString(text, key);

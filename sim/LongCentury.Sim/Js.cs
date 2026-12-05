@@ -51,6 +51,9 @@ public static class Js
     /// <summary>Math.max of two numbers: NaN if either is NaN (as .NET Core 3.0+ Math.Max).</summary>
     public static double Max(double a, double b) => Math.Max(a, b);
 
+    /// <summary>Math.pow as V8 computes it (<see cref="JsMath.Pow"/>), the one shared power helper (GODOT_PLAN §8 rule 5).</summary>
+    public static double Pow(double x, double y) => JsMath.Pow(x, y);
+
     /// <summary>Math.min of two numbers: NaN if either is NaN.</summary>
     public static double Min(double a, double b) => Math.Min(a, b);
 }
