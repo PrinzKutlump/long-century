@@ -972,6 +972,12 @@
    "ask": "Efficiency, quality and workflow techniques for agents, all approved (owner's words: 'Approve all these'): acceptance scripts, repo map, label audit, test-first bugs and second reader, rework tracker, CI skip, regression canary, needs-owner queue and digest, event triggers, wider auto-merge",
    "status": "unverified",
    "note": "from from owner, Claude chat 5 Dec 2026; issue #694; tickets #696-#705"
+  },
+  {
+   "id": "B115",
+   "ask": "Further agent workflow techniques, all approved (owner's words: 'Approve all, check if other techniques to improve token efficiency, quality and better workflow'): finish PRs in review first, one representative map scene, review only the new diff, replayable bug saves, escalation after two failures, cost per accepted change, review round cap, phone-check packet, ledger conflict fix, repo agent definitions and read guard, shorter CLAUDE.md, file-overlap warning",
+   "status": "unverified",
+   "note": "from from owner, Claude chat 5 Dec 2026; issue #707; tickets #708-#714"
   }
  ]
 }
