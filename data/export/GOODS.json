@@ -1,0 +1,161 @@
+{
+ "grain": {
+  "n": "Grain",
+  "k": "raw",
+  "p": 2
+ },
+ "fruit": {
+  "n": "Fruit",
+  "k": "raw",
+  "p": 2
+ },
+ "livestock": {
+  "n": "Livestock",
+  "k": "raw",
+  "p": 3
+ },
+ "fish": {
+  "n": "Fish",
+  "k": "raw",
+  "p": 2.5
+ },
+ "wool": {
+  "n": "Wool",
+  "k": "raw",
+  "p": 2.5
+ },
+ "cotton": {
+  "n": "Cotton",
+  "k": "raw",
+  "p": 2.5
+ },
+ "tobacco": {
+  "n": "Tobacco",
+  "k": "raw",
+  "p": 3
+ },
+ "coffee": {
+  "n": "Coffee and tea",
+  "k": "raw",
+  "p": 4
+ },
+ "sugar": {
+  "n": "Sugar",
+  "k": "raw",
+  "p": 3
+ },
+ "timber": {
+  "n": "Timber",
+  "k": "raw",
+  "p": 1.5
+ },
+ "rubber": {
+  "n": "Rubber",
+  "k": "raw",
+  "p": 6
+ },
+ "coal": {
+  "n": "Coal",
+  "k": "raw",
+  "p": 2
+ },
+ "iron": {
+  "n": "Iron",
+  "k": "raw",
+  "p": 3
+ },
+ "oil": {
+  "n": "Oil",
+  "k": "raw",
+  "p": 4
+ },
+ "gold": {
+  "n": "Precious metal",
+  "k": "raw",
+  "p": 10
+ },
+ "fabric": {
+  "n": "Fabric",
+  "k": "man",
+  "p": 7
+ },
+ "clothes": {
+  "n": "Clothes",
+  "k": "man",
+  "p": 10
+ },
+ "liquor": {
+  "n": "Liquor",
+  "k": "man",
+  "p": 8.5
+ },
+ "canned": {
+  "n": "Canned food",
+  "k": "man",
+  "p": 14,
+  "y": 1845
+ },
+ "furniture": {
+  "n": "Furniture",
+  "k": "man",
+  "p": 6.5
+ },
+ "paper": {
+  "n": "Paper",
+  "k": "man",
+  "p": 6.5
+ },
+ "cement": {
+  "n": "Cement",
+  "k": "man",
+  "p": 7
+ },
+ "luxuries": {
+  "n": "Luxuries",
+  "k": "man",
+  "p": 17
+ },
+ "steel": {
+  "n": "Steel",
+  "k": "man",
+  "p": 11.5
+ },
+ "machinery": {
+  "n": "Machine parts",
+  "k": "man",
+  "p": 19
+ },
+ "arms": {
+  "n": "Arms",
+  "k": "man",
+  "p": 29
+ },
+ "ammo": {
+  "n": "Ammunition",
+  "k": "man",
+  "p": 11
+ },
+ "ships": {
+  "n": "Ships",
+  "k": "man",
+  "p": 32
+ },
+ "fuel": {
+  "n": "Fuel",
+  "k": "man",
+  "p": 11.5,
+  "y": 1870
+ },
+ "electric": {
+  "n": "Electric gear",
+  "k": "man",
+  "p": 25,
+  "y": 1885
+ },
+ "cars": {
+  "n": "Automobiles",
+  "k": "man",
+  "p": 60,
+  "y": 1900
+ }
+}

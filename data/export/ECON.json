@@ -1,0 +1,22 @@
+{
+ "laissez": {
+  "n": "Laissez-faire",
+  "build": 0,
+  "cap": 1.2
+ },
+ "inter": {
+  "n": "Interventionism",
+  "build": 0.5,
+  "cap": 1
+ },
+ "state": {
+  "n": "State capitalism",
+  "build": 1,
+  "cap": 0.7
+ },
+ "planned": {
+  "n": "Planned economy",
+  "build": 1,
+  "cap": 0
+ }
+}

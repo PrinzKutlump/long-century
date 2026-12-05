@@ -1,0 +1,2125 @@
+[
+ {
+  "id": "famine",
+  "y": 1845,
+  "run": {
+   "$fn": "run(){if(!owns(\"GBR\",\"IRE\"))return;G.famine={p:\"IRE\",until:G.t+60};msg(\"politics\",\"Potato blight: famine grips Ireland. Hundreds of thousands will die or leave.\");}"
+  },
+  "ch": {
+   "who": {
+    "$fn": "()=>[\"GBR\"]"
+   },
+   "build": {
+    "$fn": "()=>({title:\"Potato blight in Ireland, 1845\",txt:\"The potato crop has failed across Ireland. Landlords are evicting tenants who cannot pay, and grain is leaving the ports.\",def:\"market\",opts:[{k:\"market\",\n  label:\"Leave it to the market\",txt:\"The famine lasts about five years. Hundreds of thousands die or leave. No cost to the treasury.\",run(){ev(\"famine\").run();}},{k:\"relief\",label:\"Open the ports and fund relief\",\n  txt:\"It costs six months of income, but the famine lasts about two years and many fewer die.\",run(){const c=G.c.GBR;pay(c,incOf(c)*6);G.famine={p:\"IRE\",until:G.t+24};msg(\"politics\",\"Potato blight: famine in Ireland. Relief works and open ports ease it.\");}}]})"
+   }
+  }
+ },
+ {
+  "id": "y1848",
+  "y": 1848,
+  "run": {
+   "$fn": "run(){for(const t in G.c){const c=G.c[t];if(!c.alive||!c.civ||c.gov!==\"abs\")continue;const eu=P(c.cap).x>1250&&P(c.cap).x<1700&&P(c.cap).y<520;if(!eu)continue;for(const p of provsOf(t))for(const q of p.pops)if(PTYPES[q.t].s>0||\n   q.t===\"CRA\")q.mil=Math.min(10,q.mil+2.5);}msg(\"politics\",\"1848: revolution sweeps Europe's capitals.\");}"
+  },
+  "ch": {
+   "who": {
+    "$fn": "()=>Object.keys(G.c).filter(t=>{const c=G.c[t];return c.alive&&c.civ&&c.gov===\"abs\"&&P(c.cap).x>1250&&P(c.cap).x<1700&&P(c.cap).y<520;})"
+   },
+   "build": {
+    "$fn": "pt=>({title:\"1848: revolution in the capitals\",\n  txt:\"Crowds fill the streets of the cities of Europe. Students, workers and liberals demand a constitution.\",def:\"ride\",opts:[{k:\"ride\",label:\"Ride it out\",txt:\"The unrest spreads: workers and the middle class become more militant for a while.\",run(){ev(\"y1848\").run();}},{\n  k:\"const\",label:\"Grant a constitution\",txt:\"We become a constitutional monarchy; unrest fades, but the old nobles are angry and we lose 3 prestige.\",run(){const c=G.c[pt];c.gov=\"const\";c.pres=Math.max(0,c.pres-3);\n  for(const p of provsOf(pt))for(const q of p.pops)q.mil=Math.max(0,q.mil-1);msg(\"politics\",\"1848: \"+c.n+\" grants a constitution.\");}},{k:\"crush\",label:\"Send in the troops\",\n  txt:\"The revolt is crushed, but militancy rises sharply in the cities and we gain 3 prestige with the other crowns.\",run(){const c=G.c[pt];ev(\"y1848\").run();for(const p of provsOf(pt))for(const q of p.pops)if(PTYPES[q.t].s>0||q.t===\"CRA\")q.mil=Math.min(10,q.mil+1);c.pres+=3;}}]})"
+   }
+  }
+ },
+ {
+  "id": "taiping",
+  "y": 1850,
+  "run": {
+   "$fn": "run(){if(!alive(\"CHI\")||!owns(\"CHI\",\"NAN\"))return;const a=mkArmy(\"REB\",\"NAN\",{inf:30,cav:6});a.reb={key:\"I:REA\",vs:\"CHI\"};G.armies.push(a);const b=mkArmy(\"REB\",\"WUH\",{inf:16,cav:3});b.reb={key:\"I:REA\",vs:\"CHI\"};G.armies.push(b);msg(\"war\",\n   \"The Taiping Heavenly Kingdom rises in the south of China.\");}"
+  },
+  "ch": {
+   "who": {
+    "$fn": "()=>[\"CHI\"]"
+   },
+   "build": {
+    "$fn": "()=>({title:\"The Taiping rising, 1850\",txt:\"A prophet who says he is Christ's younger brother has raised a huge army in the south, and the land is hungry.\",def:\"fight\",opts:[{k:\"fight\",label:\"Raise the banner armies\",\n  txt:\"A very large rebel army takes the south. We must beat it in the field.\",run(){ev(\"taiping\").run();}},{k:\"relief\",label:\"Cut taxes and feed the south\",txt:\"It costs six months of income, but the rebellion is half the size.\",run(){const c=G.c.CHI;pay(c,incOf(c)*6);\n  rebelsIn(\"NAN\",\"CHI\",15,3);rebelsIn(\"WUH\",\"CHI\",8,1);msg(\"war\",\"The Taiping Heavenly Kingdom rises in the south of China; tax relief weakens it.\");}},{k:\"west\",label:\"Hire Western drill\",\n  txt:\"We pay four months of income for 8 trained regiments, but the Great Powers gain a foothold: the rebellion stays large.\",run(){const c=G.c.CHI;pay(c,incOf(c)*4);G.armies.push(mkArmy(\"CHI\",\"NAN\",{inf:8}));ev(\"taiping\").run();}}]})"
+   }
+  }
+ },
+ {
+  "id": "italy1",
+  "y": 1859,
+  "cond": {
+   "$fn": "()=>alive(\"SAR\")&&alive(\"AUS\")&&owns(\"AUS\",\"LOM\")&&!G.c.SAR.war.length&&G.c.SAR.civ&&(G.c.SAR.truce.AUS||0)<=G.t&&(G.c.AUS.truce.SAR||0)<=G.t"
+  },
+  "run": {
+   "$fn": "run(){const w=declareWar(\"SAR\",\"AUS\",{k:\"conquer\",tag:\"AUS\",prov:\"LOM\",hist:1});if(w){w.unify=\"ITA\";\n   stayOut(w,[\"RUS\",\"PRU\"]);}if(w&&alive(\"FRA\")&&!G.c.FRA.ally.includes(\"AUS\"))pullIn(w,\"FRA\",1);}"
+  },
+  "ch": {
+   "who": {
+    "$fn": "()=>[\"SAR\",\"AUS\"]"
+   },
+   "build": {
+    "$fn": "pt=>pt===\"SAR\"?{title:\"Italy and Austria, 1859\",txt:\"Cavour has French promises at Plombieres. War against Austria would free Lombardy.\",def:\"france\",opts:[{k:\"france\",label:\"Go to war with French help\",\n  txt:\"War with Austria; France joins us in most cases. Russia and Prussia stay out.\",run(){ev(\"italy1\").run();}},{k:\"alone\",label:\"Strike alone\",txt:\"War with Austria without France; Russia and Prussia stay out. We gain 3 prestige for boldness if we survive.\",run(){\n  G.c.SAR.pres+=3;const w=declareWar(\"SAR\",\"AUS\",{k:\"conquer\",tag:\"AUS\",prov:\"LOM\",hist:1});if(w){w.unify=\"ITA\";stayOut(w,[\"RUS\",\"PRU\"]);}}},{k:\"wait\",label:\"Wait two more years\",txt:\"No war now. Relations with Austria improve slightly.\",run(){evAt(\"italy1\",24);\n  G.c.SAR.rel.AUS=(G.c.SAR.rel.AUS||0)+10;}}]}:{title:\"Piedmont threatens Lombardy, 1859\",txt:\"Sardinia, backed by France, will attack us unless we give way.\",def:\"fight\",opts:[{k:\"fight\",label:\"Fight for Lombardy\",txt:\"War with Sardinia-Piedmont, and probably France.\",\n  run(){ev(\"italy1\").run();}},{k:\"cede\",label:\"Cede Lombardy\",txt:\"No war. Lombardy goes to Sardinia; we lose 5 prestige.\",run(){transferProv(P(\"LOM\"),\"SAR\");G.unif=G.unif||{};G.unif.ITA=\"SAR\";G.c.AUS.pres=Math.max(0,G.c.AUS.pres-5);G.c.SAR.pres+=5;}}]}"
+   }
+  }
+ },
+ {
+  "id": "italy3",
+  "y": 1866,
+  "cond": {
+   "$fn": "()=>alive(\"SAR\")&&alive(\"AUS\")&&G.ev.italy1!=null&&!(G.unif&&G.unif.ITA)&&!formedAlive(\"ITA\")&&!G.c.SAR.formed&&owns(\"AUS\",\"LOM\")&&!G.c.SAR.war.length&&G.c.SAR.civ&&(G.c.SAR.truce.AUS||0)<=G.t&&(G.c.AUS.truce.SAR||0)<=G.t"
+  },
+  "run": {
+   "$fn": "run(){ev(\"italy1\").run();}"
+  },
+  "ch": {
+   "who": {
+    "$fn": "()=>[\"SAR\",\"AUS\"]"
+   },
+   "build": {
+    "$fn": "pt=>pt===\"SAR\"?{title:\"Italy and Austria, 1866\",txt:\"The war of 1859 did not free Lombardy. Austria is at peace and the truce is over; Sardinia can renew the war.\",def:\"renew\",opts:[{k:\"renew\",label:\"Renew the war with Austria\",\n  txt:\"War with Austria for Lombardy; France joins us in most cases. Russia and Prussia stay out.\",run(){ev(\"italy1\").run();}},{k:\"wait\",label:\"Wait two more years\",txt:\"No war now. We are asked again in two years; relations with Austria improve slightly.\",run(){\n  evAt(\"italy3\",24);G.c.SAR.rel.AUS=(G.c.SAR.rel.AUS||0)+10;}}]}:{title:\"Piedmont renews its claim on Lombardy, 1866\",txt:\"Sardinia, backed by France, will attack us again unless we give way.\",def:\"fight\",opts:[{k:\"fight\",label:\"Fight for Lombardy\",\n  txt:\"War with Sardinia-Piedmont, and probably France.\",run(){ev(\"italy1\").run();}},{k:\"cede\",label:\"Cede Lombardy\",txt:\"No war. Lombardy goes to Sardinia; we lose 5 prestige.\",run(){transferProv(P(\"LOM\"),\"SAR\");G.unif=G.unif||{};G.unif.ITA=\"SAR\";G.c.AUS.pres=Math.max(0,\n  G.c.AUS.pres-5);G.c.SAR.pres+=5;}}]}"
+   }
+  }
+ },
+ {
+  "id": "italy2",
+  "y": 1860,
+  "repeat": 1,
+  "cond": {
+   "$fn": "()=>alive(\"SAR\")&&(owns(\"SAR\",\"LOM\")||yearOf(G.t)>=1866)"
+  },
+  "run": {
+   "$fn": "run(){let n=0;for(const id of[\"TUS\",\"ROM\",\"NAP\",\"PAL\"])if(rng()<.35&&P(id).c===\"italian\"&&!isGP(P(id).o||\"\"))n+=plebiscite(\"SAR\",id)?1:0;return[\"TUS\",\"ROM\",\"NAP\",\"PAL\",\n   \"LOM\"].every(id=>owns(\"SAR\",id)||yearOf(G.t)>1875);}"
+  }
+ },
+ {
+  "id": "germany1",
+  "y": 1864,
+  "cond": {
+   "$fn": "()=>alive(\"PRU\")&&alive(\"DEN\")&&owns(\"DEN\",\"SLH\")&&!G.c.PRU.war.length"
+  },
+  "run": {
+   "$fn": "run(){const w=declareWar(\"PRU\",\"DEN\",{k:\"conquer\",tag:\"DEN\",prov:\"SLH\",hist:1});if(w&&alive(\"AUS\")&&G.c.AUS.ally.includes(\"PRU\"))pullIn(w,\"AUS\",1);}"
+  },
+  "ch": {
+   "who": {
+    "$fn": "()=>[\"PRU\",\"DEN\"]"
+   },
+   "build": {
+    "$fn": "pt=>pt===\"PRU\"?{title:\"Schleswig and Holstein, 1864\",txt:\"The King of Denmark has tied Schleswig to his crown. Prussia and Austria can take it.\",def:\"both\",opts:[{k:\"both\",label:\"Take it with Austria\",\n  txt:\"War with Denmark, Austria beside us.\",run(){ev(\"germany1\").run();}},{k:\"alone\",label:\"Take it alone\",txt:\"War with Denmark with no Austrian help; the gains are ours alone.\",run(){declareWar(\"PRU\",\"DEN\",{k:\"conquer\",tag:\"DEN\",prov:\"SLH\",hist:1});}},{k:\"drop\",\n  label:\"Let it be\",txt:\"No war. Relations with Denmark improve; German nationalists are angry (we lose 3 prestige).\",run(){G.c.PRU.pres=Math.max(0,G.c.PRU.pres-3);G.c.PRU.rel.DEN=(G.c.PRU.rel.DEN||0)+20;}}]}:{title:\"Prussia and Austria march on Schleswig, 1864\",\n  txt:\"Our crown is tied to Schleswig and the German states want it.\",def:\"fight\",opts:[{k:\"fight\",label:\"Fight on\",txt:\"War with Prussia, probably Austria too.\",run(){ev(\"germany1\").run();}},{k:\"cede\",label:\"Give up Schleswig\",\n  txt:\"No war. We lose Schleswig and 5 prestige.\",run(){transferProv(P(\"SLH\"),\"PRU\");G.c.DEN.pres=Math.max(0,G.c.DEN.pres-5);}},{k:\"help\",label:\"Ask Britain to stand with us\",txt:\"War, but Britain joins us half the time.\",run(){const w=ev(\"germany1\").run();\n  const g=G.wars[G.wars.length-1];if(g&&g.def.includes(\"DEN\")&&alive(\"GBR\")&&rng()<.5)pullIn(g,\"GBR\",2);}}]}"
+   }
+  }
+ },
+ {
+  "id": "germany2",
+  "y": 1866,
+  "cond": {
+   "$fn": "()=>alive(\"PRU\")&&alive(\"AUS\")&&!G.c.PRU.war.length&&!G.c.AUS.war.length&&(G.c.PRU.truce.AUS||0)<=G.t&&(G.c.AUS.truce.PRU||0)<=G.t&&(landPow(\"PRU\")>=.8*landPow(\"AUS\")||yearOf(G.t)>=1869)"
+  },
+  "run": {
+   "$fn": "run(){G.c.PRU.ally=G.c.PRU.ally.filter(t=>t!==\"AUS\");\n   G.c.AUS.ally=G.c.AUS.ally.filter(t=>t!==\"PRU\");const w=declareWar(\"PRU\",\"AUS\",{k:\"humble\",tag:\"AUS\",hist:1});if(!w)return;for(const t of[\"HAN\",\"SAX\",\"BAV\",\"WUR\"])if(alive(t)&&rng()<.5)pullIn(w,t,2);if(alive(\"SAR\")&&!G.c.SAR.war.length)pullIn(w,\"SAR\",1);w.german=1;\n   w.unify=\"GER\";w.ws=15;stayOut(w,[\"RUS\",\"FRA\",\"GBR\"]);}"
+  },
+  "ch": {
+   "who": {
+    "$fn": "()=>[\"PRU\",\"AUS\"]"
+   },
+   "build": {
+    "$fn": "pt=>pt===\"PRU\"?{title:\"Who leads Germany? 1866\",txt:\"Bismarck says the question of German leadership can only be settled by war with Austria.\",def:\"war\",opts:[{k:\"war\",label:\"War with Austria\",\n  txt:\"A short, hard war for leadership of Germany. Some German states fight for Austria, and Italy joins us if it is free to. Russia, France and Britain stay out. Prussia mobilises first by rail and starts with 15 war score.\",run(){ev(\"germany2\").run();}},{k:\"wait\",\n  label:\"Settle quietly\",txt:\"No war for three years. Austria stays our ally, but German unification waits.\",run(){evAt(\"germany2\",36);}}]}:{title:\"Prussia wants the leadership of Germany, 1866\",txt:\"Bismarck is stirring up the German question and has Italy as a friend.\",\n  def:\"war\",opts:[{k:\"war\",label:\"Fight for our place in Germany\",txt:\"War with Prussia and Italy; Saxony, Hanover and Bavaria are each about even odds to stand with us. Russia, France and Britain stay out. Prussia mobilises first by rail and starts with 15 war score.\",\n  run(){ev(\"germany2\").run();}},{k:\"yield\",label:\"Accept Prussian leadership\",txt:\"No war. The German states go into Prussia's sphere; we lose 10 prestige and Prussia gains 6.\",run(){const c=G.c.AUS;c.pres=Math.max(0,c.pres-10);G.c.PRU.pres+=6;G.unif=G.unif||{};\n  G.unif.GER=\"PRU\";for(const t of[\"HAN\",\"SAX\",\"BAV\",\"WUR\"])toSphere(t,\"PRU\");G.c.PRU.ally=G.c.PRU.ally.filter(t=>t!==\"AUS\");G.c.AUS.ally=G.c.AUS.ally.filter(t=>t!==\"PRU\");G.c.AUS.truce.PRU=G.t+60;G.c.PRU.truce.AUS=G.t+60;}}]}"
+   }
+  }
+ },
+ {
+  "id": "germany4",
+  "y": 1868,
+  "cond": {
+   "$fn": "()=>alive(\"PRU\")&&alive(\"AUS\")&&G.ev.germany2!=null&&!(G.unif&&G.unif.GER)&&!formedAlive(\"GER\")&&!G.c.PRU.formed&&!G.c.PRU.war.length&&!G.c.AUS.war.length&&(G.c.PRU.truce.AUS||0)<=G.t&&(G.c.AUS.truce.PRU||0)<=G.t&&\n   (landPow(\"PRU\")>=.8*landPow(\"AUS\")||yearOf(G.t)>=1872)"
+  },
+  "run": {
+   "$fn": "run(){ev(\"germany2\").run();}"
+  },
+  "ch": {
+   "who": {
+    "$fn": "()=>[\"PRU\",\"AUS\"]"
+   },
+   "build": {
+    "$fn": "pt=>pt===\"PRU\"?{title:\"Who leads Germany? 1868\",txt:\"The war of 1866 did not settle the leadership of Germany. Austria is at peace and the truce is over; Prussia can renew the war.\",def:\"war\",opts:[{k:\"war\",\n  label:\"Renew the war with Austria\",txt:\"A second war for leadership of Germany. Some German states fight for Austria, and Italy joins us if it is free to. Russia, France and Britain stay out. Prussia mobilises first by rail and starts with 15 war score.\",run(){\n  ev(\"germany2\").run();}},{k:\"wait\",label:\"Wait three more years\",txt:\"No war for three years. German unification waits.\",run(){evAt(\"germany4\",36);}}]}:{title:\"Prussia renews its claim to lead Germany, 1868\",txt:\"Bismarck is stirring up the German question again.\",\n  def:\"war\",opts:[{k:\"war\",label:\"Fight for our place in Germany\",txt:\"War with Prussia and Italy; Saxony, Hanover and Bavaria are each about even odds to stand with us. Russia, France and Britain stay out. Prussia mobilises first by rail and starts with 15 war score.\",\n  run(){ev(\"germany2\").run();}},{k:\"yield\",label:\"Accept Prussian leadership\",txt:\"No war. The German states go into Prussia's sphere; we lose 10 prestige and Prussia gains 6.\",run(){const c=G.c.AUS;c.pres=Math.max(0,c.pres-10);G.c.PRU.pres+=6;G.unif=G.unif||{};\n  G.unif.GER=\"PRU\";for(const t of[\"HAN\",\"SAX\",\"BAV\",\"WUR\"])toSphere(t,\"PRU\");G.c.PRU.ally=G.c.PRU.ally.filter(t=>t!==\"AUS\");G.c.AUS.ally=G.c.AUS.ally.filter(t=>t!==\"PRU\");G.c.AUS.truce.PRU=G.t+60;G.c.PRU.truce.AUS=G.t+60;}}]}"
+   }
+  }
+ },
+ {
+  "id": "germany3",
+  "y": 1870,
+  "cond": {
+   "$fn": "()=>alive(\"PRU\")&&alive(\"FRA\")&&owns(\"FRA\",\"LOR\")&&!G.c.PRU.war.length&&!G.c.FRA.war.length&&G.ev.germany2"
+  },
+  "run": {
+   "$fn": "run(){const w=declareWar(\"PRU\",\"FRA\",{k:\"conquer\",tag:\"FRA\",prov:\"LOR\",hist:1});if(w)for(const t of[\"BAV\",\"WUR\",\"SAX\"])if(alive(t)&&\n   G.c[t].sphere===\"PRU\")pullIn(w,t,1);}"
+  },
+  "ch": {
+   "who": {
+    "$fn": "()=>[\"PRU\",\"FRA\"]"
+   },
+   "build": {
+    "$fn": "pt=>pt===\"PRU\"?{title:\"The Ems telegram, 1870\",txt:\"France demands that no Hohenzollern ever sit on the Spanish throne. A short edit of the king's telegram could goad Paris into war.\",def:\"war\",opts:[{k:\"war\",\n  label:\"Publish the telegram\",txt:\"War with France. The southern German states follow us.\",run(){ev(\"germany3\").run();}},{k:\"peace\",label:\"Soothe France\",txt:\"No war for two years. French relations improve; German nationalists mutter.\",run(){evAt(\"germany3\",24);\n  G.c.PRU.rel.FRA=(G.c.PRU.rel.FRA||0)+20;}}]}:{title:\"Prussia and the Spanish throne, 1870\",txt:\"A German prince is offered the Spanish crown. The Chamber wants war.\",def:\"war\",opts:[{k:\"war\",label:\"Declare war on Prussia\",\n  txt:\"War with Prussia and the south German states. Our army is strong but Prussia's is better led.\",run(){ev(\"germany3\").run();}},{k:\"back\",label:\"Accept the prince's withdrawal\",txt:\"No war. We lose 5 prestige and Prussia gains 5.\",run(){G.c.FRA.pres=Math.max(0,\n  G.c.FRA.pres-5);G.c.PRU.pres+=5;}}]}"
+   }
+  }
+ },
+ {
+  "id": "civilwar",
+  "y": 1861,
+  "cond": {
+   "$fn": "()=>alive(\"USA\")&&G.c.USA.reforms.slavery<2&&owns(\"USA\",\"RIC\")&&owns(\"USA\",\"NOL\")"
+  },
+  "run": {
+   "$fn": "run(){const south=[\"RIC\",\"NOL\"].concat(owns(\"USA\",\"TEX\")?[\"TEX\"]:[]);const c=spawnNation(\"CSA\",\"Confederate States\",\"Confederate\",\"#8b8b6b\",\"american\",\"dem\",\"CON\",south,\"USA\");\n  /* the South takes the share of the Union's standing army that its people are of the nation; the rest stays loyal and the Union calls up its reserves. A2: conscript brigades (u.mob) belong to the Union's mobilisation plan and are not split: on seed 3 the secession came\n    in the middle of the 1860 great-power war and the South walked off with a third of ~45 conscripts, an army that no mobilisation of its own would ever release, while the Union demobilised the rest (Confederate troops 26-32 against the usual 10; the Union lost). */\n  {const U=G.c.USA,sh=popOf(\"CSA\")/Math.max(1,popOf(\"CSA\")+popOf(\"USA\")),pool=[];for(const a of G.armies)if(a.o===\"USA\"&&!a.naval&&!a.reb)for(const u of a.u)if(!u.mob)pool.push([a,u]);const take=new Set();let n=Math.round(pool.length*sh);while(n>0&&\n    take.size<pool.length){const i=Math.floor(rng()*pool.length);if(!take.has(i)){take.add(i);n--;}}\n   const give=pool.filter((x,i)=>take.has(i)).map(x=>x[1]);for(const a of G.armies)if(a.o===\"USA\")a.u=a.u.filter(u=>!give.includes(u));G.armies=G.armies.filter(a=>a.u.length||a.o!==\"USA\"||a.naval);\n   const half=Math.ceil(give.length/2),A1=mkArmy(\"CSA\",\"RIC\",{}),A2=mkArmy(\"CSA\",provsOf(\"CSA\").some(p=>p.id===\"NOL\")?\"NOL\":\"RIC\",{});A1.u=give.slice(0,half);A2.u=give.slice(half);for(const a of [A1,A2])if(a.u.length)G.armies.push(a);\n   const w=declareWar(\"USA\",\"CSA\",{k:\"annex\",tag:\"CSA\",hist:1});if(w)w.civil=1;if(U.ai&&typeof mobilize===\"function\")mobilize(U);}msg(\"war\",\"The Southern states secede: civil war in America.\");}"
+  },
+  "ch": {
+   "who": {
+    "$fn": "()=>[\"USA\"]"
+   },
+   "build": {
+    "$fn": "()=>({title:\"Secession, 1861\",txt:\"Lincoln's election has led the cotton states to leave the Union. Rebel guns have fired on a federal fort.\",def:\"mob\",opts:[{k:\"mob\",label:\"Fight and call up everyone\",\n  txt:\"War against the Confederacy. The Union mobilizes fully: more troops, but workers leave farms and mills.\",run(){ev(\"civilwar\").run();if(G.c.USA.alive&&typeof mobilize===\"function\")mobilize(G.c.USA);}},{k:\"fight\",label:\"Fight with the regular army\",\n  txt:\"War against the Confederacy with no mass call-up. The economy is spared but the war may be longer.\",run(){ev(\"civilwar\").run();}},{k:\"go\",label:\"Let the South go\",\n  txt:\"A Confederate state is born and the war ends at once. We lose 10 prestige. Slavery stays legal there.\",run(){ev(\"civilwar\").run();const w=G.wars.find(x=>x.civil);if(w)endWar(w,\"white\");G.c.USA.pres=Math.max(0,G.c.USA.pres-10);}}]})"
+   }
+  }
+ },
+ {
+  "id": "crimea",
+  "y": 1853,
+  "cond": {
+   "$fn": "()=>alive(\"RUS\")&&alive(\"OTT\")&&!G.c.RUS.war.length&&!G.c.OTT.war.length&&G.c.OTT.sphere!==\"RUS\"&&G.c.RUS.rel.OTT<20"
+  },
+  "run": {
+   "$fn": "run(){if(rng()<.6)crimea();else msg(\"diplomacy\",\"Russia presses the Sultan over the Holy Places and the Straits, but a settlement is found.\");}"
+  },
+  "ch": {
+   "who": {
+    "$fn": "()=>[\"RUS\",\"OTT\",\"GBR\",\"FRA\"]"
+   },
+   "build": {
+    "$fn": "pt=>{const base=\"Russia demands a protectorate over the Sultan's Christian subjects and a say over the Straits.\";\n   if(pt===\"RUS\")return{title:\"The Eastern Question, 1853\",txt:base+\" Britain and France may side with the Sultan.\",def:\"war\",opts:[{k:\"war\",label:\"Send the army across the Danube\",\n     txt:\"War with the Ottomans, who will probably have British and French help. Prestige to be won, and lost.\",run(){crimea();}},{k:\"talk\",label:\"Settle by treaty\",txt:\"No war. Relations with the Ottomans improve; we lose 2 prestige for backing away.\",run(){\n     G.c.RUS.pres=Math.max(0,G.c.RUS.pres-2);G.c.RUS.rel.OTT=(G.c.RUS.rel.OTT||0)+25;G.c.OTT.rel.RUS=(G.c.OTT.rel.RUS||0)+25;}}]};\n   if(pt===\"OTT\")return{title:\"The Eastern Question, 1853\",txt:base+\" Britain and France say they will stand by us if we refuse.\",def:\"war\",opts:[{k:\"war\",label:\"Refuse and fight\",txt:\"War with Russia. British and French help is likely (about 8 in 10 each).\",run(){\n     crimea();}},{k:\"yield\",label:\"Accept the Russian terms\",txt:\"No war. We lose 8 prestige and pay Russia a share of our income for three years.\",run(){const c=G.c.OTT;c.pres=Math.max(0,c.pres-8);G.c.RUS.pres+=5;c.owes=(c.owes||[]).concat([{to:\"RUS\",share:.15,until:G.t+36}]);}}]};\n   return{title:\"Russia moves on the Ottomans, 1853\",txt:base+\" Russia may go to war to get it.\",def:\"stay\",opts:[{k:\"join\",label:\"Stand with the Sultan\",txt:\"If war comes we fight beside the Ottomans against Russia.\",run(){const w=evWar(\"RUS\",\"OTT\",{k:\"humble\",\n     tag:\"OTT\",hist:1},[\"GBR\",\"FRA\"].filter(t=>t!==G.player));if(w&&!w.def.includes(G.player))joinWar(w,G.player,2);}},{k:\"stay\",label:\"Stay out of it\",txt:\"The war starts without us. Our relations with Russia stay as they are.\",run(){evWar(\"RUS\",\"OTT\",{k:\"humble\",tag:\"OTT\",\n     hist:1},[\"GBR\",\"FRA\"].filter(t=>t!==G.player));}}]};}"
+   }
+  }
+ },
+ {
+  "id": "mutiny",
+  "y": 1857,
+  "cond": {
+   "$fn": "()=>alive(\"GBR\")&&owns(\"GBR\",\"DEL\")&&owns(\"GBR\",\"CAL\")"
+  },
+  "run": {
+   "$fn": "run(){mutiny(18);msg(\"war\",\"The Indian Mutiny: the Company's sepoys rise in Hindustan and Bengal.\");}"
+  },
+  "ch": {
+   "who": {
+    "$fn": "()=>[\"GBR\"]"
+   },
+   "build": {
+    "$fn": "()=>({title:\"The Indian Mutiny, 1857\",txt:\"The sepoys have risen across the north of India. Garrisons are cut off and a quarrel over greased cartridges has become a rebellion.\",def:\"crush\",opts:[{k:\"crush\",label:\"Crush it with force\",\n    txt:\"A large revolt breaks out in Hindustan and Bengal. Our armies must retake the towns.\",run(){mutiny(18);msg(\"war\",\"The Indian Mutiny: the sepoys rise in Hindustan and Bengal.\");}},{k:\"reform\",label:\"Pardon and reform\",\n    txt:\"A smaller revolt. We pay three months of income and lose 2 prestige, but India settles sooner.\",run(){const c=G.c.GBR;pay(c,incOf(c)*3);c.pres=Math.max(0,c.pres-2);mutiny(8);msg(\"war\",\"The Indian Mutiny: a smaller rising in Hindustan; pardons are offered.\");}},{\n    k:\"troops\",label:\"Rush troops from home\",txt:\"Ten extra regiments arrive at once (two months of income), but the revolt is still large.\",run(){const c=G.c.GBR;pay(c,incOf(c)*2);mutiny(15);G.armies.push(mkArmy(\"GBR\",\"DEL\",{inf:10}));msg(\"war\",\n    \"The Indian Mutiny: reinforcements sail for Calcutta.\");}}]})"
+   }
+  }
+ },
+ {
+  "id": "meiji",
+  "y": 1868,
+  "cond": {
+   "$fn": "()=>alive(\"JAP\")&&!G.c.JAP.civ&&!(G.c.JAP.hold>G.t)&&G.ev.meijiChoice==null"
+  },
+  "run": {
+   "$fn": "run(){if(takeDecision(G.c.JAP,\"meiji\").ok)msg(\"politics\",\"The Meiji Restoration begins in Japan.\");}"
+  },
+  "ch": {
+   "who": {
+    "$fn": "()=>[\"JAP\"]"
+   },
+   "build": {
+    "$fn": "()=>({title:\"The Meiji Restoration, 1868\",txt:\"The shogun has fallen and the young Emperor's circle holds power. They look at the steamships of the West.\",def:\"west\",opts:[{k:\"west\",label:\"Copy the West at once\",\n    txt:\"Japan is counted among the civilized nations now, with a constitutional government. Mills come slowly at first.\",run(){takeDecision(G.c.JAP,\"meiji\");}},{k:\"old\",label:\"Keep the old order\",\n    txt:\"No reform for ten years. We gain 4 prestige at home, but the West will call us backward and our mills wait.\",run(){const c=G.c.JAP;if(c.civ||c.hold>G.t)return;c.hold=G.t+120;c.pres+=4;msg(\"politics\",\"Japan restores the old order and puts off reform.\");}}]})"
+   }
+  }
+ },
+ {
+  "id": "berlin",
+  "y": 1884,
+  "cond": {
+   "$fn": "()=>(G.gp||[]).length>0&&freeAfrica().length>=2"
+  },
+  "run": {
+   "$fn": "run(){let n=0;for(const t of G.gp||[]){const c=G.c[t];if(c&&c.alive&&c.ai&&claimAfrica(c,1))n++;}msg(\"diplomacy\",\"The Berlin Conference: the powers carve up Africa among themselves.\");}"
+  },
+  "ch": {
+   "who": {
+    "$fn": "()=>G.gp||[]"
+   },
+   "build": {
+    "$fn": "pt=>({title:\"The Berlin Conference, 1884\",txt:\"The powers meet to divide the last free land in Africa. Each wants a share without a war over it.\",def:\"fair\",opts:[{k:\"big\",label:\"Claim all we can\",\n    txt:\"Two colonies start at once. Every other Great Power thinks less of us (relations down by 8).\",run(){const c=G.c[pt];claimAfrica(c,2);for(const x of G.gp)if(x!==pt){G.c[x].rel[pt]=(G.c[x].rel[pt]||0)-8;c.rel[x]=(c.rel[x]||0)-8;}for(const t of G.gp||[]){\n    const o=G.c[t];if(t!==pt&&o.ai)claimAfrica(o,1);}}},{k:\"fair\",label:\"Back a fair division\",txt:\"One colony starts at once, relations with the other powers improve by 6, and we gain 3 prestige.\",run(){const c=G.c[pt];claimAfrica(c,1);c.pres+=3;\n    for(const x of G.gp)if(x!==pt){G.c[x].rel[pt]=(G.c[x].rel[pt]||0)+6;c.rel[x]=(c.rel[x]||0)+6;}for(const t of G.gp||[]){const o=G.c[t];if(t!==pt&&o.ai)claimAfrica(o,1);}}},{k:\"out\",label:\"Stay out of Africa\",\n    txt:\"No colonies, no quarrels. We save two months of income and lose 1 prestige.\",run(){const c=G.c[pt];c.tr+=incOf(c)*2;c.pres=Math.max(0,c.pres-1);for(const t of G.gp||[]){const o=G.c[t];if(t!==pt&&o.ai)claimAfrica(o,1);}}}]})"
+   }
+  }
+ },
+ {
+  "id": "rjwar",
+  "y": 1904,
+  "cond": {
+   "$fn": "()=>alive(\"RUS\")&&alive(\"JAP\")&&!G.c.RUS.war.length&&!G.c.JAP.war.length&&G.c.JAP.civ"
+  },
+  "run": {
+   "$fn": "run(){if(rng()<.4&&(G.c.JAP.score?G.c.JAP.score.mil:0)>(G.c.RUS.score?G.c.RUS.score.mil:0)*.4)declareWar(\"JAP\",\"RUS\",{k:\"humble\",tag:\"RUS\"});else{\n   G.c.JAP.rel.RUS=(G.c.JAP.rel.RUS||0)-15;G.c.RUS.rel.JAP=(G.c.RUS.rel.JAP||0)-15;msg(\"diplomacy\",\"Russia and Japan quarrel over Manchuria and Korea.\");}}"
+  },
+  "ch": {
+   "who": {
+    "$fn": "()=>[\"RUS\",\"JAP\"]"
+   },
+   "build": {
+    "$fn": "pt=>{const t=pt===\"RUS\"?\"Japan\":\"Russia\";const R=()=>{const a=G.c.JAP,b=G.c.RUS;a.rel.RUS=(a.rel.RUS||0)+25;b.rel.JAP=(b.rel.JAP||0)+25;};\n   if(pt===\"JAP\")return{title:\"Manchuria and Korea, 1904\",txt:\"Russia's railway and fleet at Port Arthur threaten our hold on Korea. The army and navy want to strike before Russia grows stronger.\",def:\"talk\",opts:[{k:\"strike\",label:\"Strike first at Port Arthur\",\n     txt:\"War with Russia, which is much larger. Great Powers may call a congress first. A win would raise our standing for good.\",run(){declareWar(\"JAP\",\"RUS\",{k:\"humble\",tag:\"RUS\"});}},{k:\"talk\",label:\"Offer a treaty on spheres\",\n     txt:\"Russia holds Manchuria, we hold Korea. Relations improve by 25; no war.\",run:R}]};\n   return{title:\"Manchuria and Korea, 1904\",txt:\"Japan wants us out of Korea and says it will fight for it. Our railway runs deep into Manchuria.\",def:\"hold\",opts:[{k:\"hold\",label:\"Hold firm\",\n     txt:\"Relations with Japan fall by 30 and Japan may declare war. We gain 2 prestige at home.\",run(){const c=G.c.RUS;c.pres+=2;G.c.JAP.rel.RUS=(G.c.JAP.rel.RUS||0)-30;c.rel.JAP=(c.rel.JAP||0)-30;if(G.c.JAP.ai&&rng()<.6)declareWar(\"JAP\",\"RUS\",{k:\"humble\",tag:\"RUS\"});}},{\n     k:\"talk\",label:\"Divide spheres by treaty\",txt:\"We leave Korea to Japan. Relations improve by 25; we lose 2 prestige.\",run(){G.c.RUS.pres=Math.max(0,G.c.RUS.pres-2);R();}}]};}"
+   }
+  }
+ },
+ {
+  "id": "balkan",
+  "y": 1912,
+  "cond": {
+   "$fn": "()=>alive(\"AUS\")&&alive(\"RUS\")&&alive(\"OTT\")&&!G.c.AUS.war.length&&!G.c.RUS.war.length&&isGP(\"AUS\")&&isGP(\"RUS\")"
+  },
+  "run": {
+   "$fn": "run(){for(const[a,b]of[[\"AUS\",\"RUS\"],[\"RUS\",\"AUS\"]])G.c[a].rel[b]=(G.c[a].rel[b]||0)-30;if(rng()<.25)declareWar(\"AUS\",\"RUS\",{\n   k:\"humble\",tag:\"RUS\"});else msg(\"diplomacy\",\"The Balkan states defeat the Ottomans; Austria and Russia glare at each other across the new borders.\");}"
+  },
+  "ch": {
+   "who": {
+    "$fn": "()=>[\"AUS\",\"RUS\"]"
+   },
+   "build": {
+    "$fn": "pt=>{const o=pt===\"AUS\"?\"RUS\":\"AUS\",on=G.c[o].n,me=pt,conf={k:\"conf\",label:\"Call a conference of the powers\",txt:\"Both sides back off. Relations with \"+on+\" improve by 15; we lose 3 prestige.\",run(){const c=G.c[me];c.pres=Math.max(0,\n    c.pres-3);c.rel[o]=(c.rel[o]||0)+15;G.c[o].rel[me]=(G.c[o].rel[me]||0)+15;}};\n   return{title:\"The Balkan crisis, 1912\",txt:\"The Balkan states have beaten the Ottomans and fallen out over the spoils. \"+(pt===\"AUS\"?\n     \"Serbia, backed by Russia, wants an Adriatic port that we cannot accept.\":\"Serbia is our client, and Austria threatens to crush it.\")+\" Both our armies are on alert.\",def:\"conf\",opts:[{k:\"firm\",label:pt===\"AUS\"?\"Mobilize and send an ultimatum\":\"Back the Slavs\",\n     txt:\"Relations with \"+on+\" fall by 40. War is declared on \"+on+\"; the other powers may call a congress first. We gain 3 prestige.\",run(){const c=G.c[me];c.pres+=3;c.rel[o]=(c.rel[o]||0)-40;G.c[o].rel[me]=(G.c[o].rel[me]||0)-40;declareWar(me,o,{k:\"humble\",tag:o});}},conf]};}"
+   }
+  }
+ },
+ {
+  "id": "boxers",
+  "y": 1900,
+  "cond": {
+   "$fn": "()=>alive(\"CHI\")&&owns(\"CHI\",\"PEK\")"
+  },
+  "run": {
+   "$fn": "run(){rebelsIn(\"PEK\",\"CHI\",8,1);msg(\"war\",\"The Boxers rise in northern China against foreigners and Christians.\");}"
+  },
+  "ch": {
+   "who": {
+    "$fn": "()=>[\"CHI\"]"
+   },
+   "build": {
+    "$fn": "()=>({title:\"The Boxers, 1900\",txt:\"A secret society blames foreigners for the nation's ills and its bands are marching on Peking. The court is split.\",def:\"crush\",opts:[{k:\"crush\",label:\"Put them down\",\n    txt:\"A small revolt near Peking. It costs one month of income and the court loses 1 prestige.\",run(){const c=G.c.CHI;pay(c,incOf(c));c.pres=Math.max(0,c.pres-1);rebelsIn(\"PEK\",\"CHI\",5,1);}},{k:\"back\",label:\"Back the Boxers\",\n    txt:\"No revolt and 5 prestige at home, but every Great Power's relations with us fall by 30.\",run(){const c=G.c.CHI;c.pres+=5;for(const x of G.gp||[]){G.c[x].rel.CHI=(G.c[x].rel.CHI||0)-30;c.rel[x]=(c.rel[x]||0)-30;}}},{k:\"help\",label:\"Ask the powers for troops\",\n    txt:\"The powers restore order. Relations with them improve by 10 but we lose 5 prestige.\",run(){const c=G.c.CHI;c.pres=Math.max(0,c.pres-5);for(const x of G.gp||[]){G.c[x].rel.CHI=(G.c[x].rel.CHI||0)+10;c.rel[x]=(c.rel[x]||0)+10;}}}]})"
+   }
+  }
+ },
+ {
+  "id": "zollverein",
+  "y": 1836,
+  "date": 0,
+  "until": 24,
+  "history": "The Zollverein began in 1834 under Prussian leadership and added members over the following decades.",
+  "title": "Extend the Zollverein",
+  "cond": {
+   "$fn": "() => alive(tag) && eligible(G.c[tag])"
+  },
+  "ch": {
+   "who": {
+    "$fn": "() => [tag]"
+   },
+   "build": {
+    "$fn": "() => ({title, txt:situation, history, opts:options.map(([label, txt, effect], i) => ({\n  k:String(i), label, txt,\n  run() {\n   const c = G.c[tag];\n   if (c?.alive && eligible(c)) {\n    effect(c);\n    msg(\"politics\", c.n + \" · \" + title + \": \" + label + \".\");\n   } else {\n    msg(\"politics\", title + \": circumstances have changed and the decision no longer applies.\");\n   }\n  }\n }))})"
+   }
+  },
+  "run": {
+   "$fn": "run() {\n   const c = G.c[tag], decision = build();\n   const advice=historicalAdvice[id]?.(c);\n   const option=decision.opts[advice?.option??(c.tr<0?decision.opts.length-1:0)];\n   option.run();\n   if(advice)G.log.unshift({t:G.t,txt:c.n+\" · \"+option.label+\". \"+advice.reason});\n  }"
+  }
+ },
+ {
+  "id": "panic1837",
+  "y": 1837,
+  "date": 16,
+  "until": 27,
+  "title": "Panic of 1837",
+  "history": "Bank suspensions and a prolonged downturn followed the 1837 panic.",
+  "run": {
+   "$fn": "run(){\n  G.creditShock={until:G.t+duration, rate, worldwide};\n  msg(\"economy\", title + \". Private investment slows; central banks cushion the shock.\");\n }"
+  }
+ },
+ {
+  "id": "panic1837Relief",
+  "y": 1837,
+  "date": 16,
+  "until": 27,
+  "history": "Bank suspensions and a prolonged downturn followed the 1837 panic.",
+  "title": "Panic of 1837: Emergency Credit",
+  "cond": {
+   "$fn": "() => alive(tag) && eligible(G.c[tag])"
+  },
+  "ch": {
+   "who": {
+    "$fn": "() => [tag]"
+   },
+   "build": {
+    "$fn": "() => ({title, txt:situation, history, opts:options.map(([label, txt, effect], i) => ({\n  k:String(i), label, txt,\n  run() {\n   const c = G.c[tag];\n   if (c?.alive && eligible(c)) {\n    effect(c);\n    msg(\"politics\", c.n + \" · \" + title + \": \" + label + \".\");\n   } else {\n    msg(\"politics\", title + \": circumstances have changed and the decision no longer applies.\");\n   }\n  }\n }))})"
+   }
+  },
+  "run": {
+   "$fn": "run() {\n   const c = G.c[tag], decision = build();\n   const advice=historicalAdvice[id]?.(c);\n   const option=decision.opts[advice?.option??(c.tr<0?decision.opts.length-1:0)];\n   option.run();\n   if(advice)G.log.unshift({t:G.t,txt:c.n+\" · \"+option.label+\". \"+advice.reason});\n  }"
+  }
+ },
+ {
+  "id": "chartism",
+  "y": 1838,
+  "date": 28,
+  "until": 52,
+  "history": "The Charter was published in 1838. Parliament rejected the major Chartist petitions.",
+  "title": "The People's Charter",
+  "cond": {
+   "$fn": "() => alive(tag) && eligible(G.c[tag])"
+  },
+  "ch": {
+   "who": {
+    "$fn": "() => [tag]"
+   },
+   "build": {
+    "$fn": "() => ({title, txt:situation, history, opts:options.map(([label, txt, effect], i) => ({\n  k:String(i), label, txt,\n  run() {\n   const c = G.c[tag];\n   if (c?.alive && eligible(c)) {\n    effect(c);\n    msg(\"politics\", c.n + \" · \" + title + \": \" + label + \".\");\n   } else {\n    msg(\"politics\", title + \": circumstances have changed and the decision no longer applies.\");\n   }\n  }\n }))})"
+   }
+  },
+  "run": {
+   "$fn": "run() {\n   const c = G.c[tag], decision = build();\n   const advice=historicalAdvice[id]?.(c);\n   const option=decision.opts[advice?.option??(c.tr<0?decision.opts.length-1:0)];\n   option.run();\n   if(advice)G.log.unshift({t:G.t,txt:c.n+\" · \"+option.label+\". \"+advice.reason});\n  }"
+  }
+ },
+ {
+  "id": "belgianNeutrality",
+  "y": 1839,
+  "date": 39,
+  "until": 63,
+  "history": "The 1839 treaty recognized Belgian independence and neutrality.",
+  "title": "The Treaty of London",
+  "cond": {
+   "$fn": "() => alive(tag) && eligible(G.c[tag])"
+  },
+  "ch": {
+   "who": {
+    "$fn": "() => [tag]"
+   },
+   "build": {
+    "$fn": "() => ({title, txt:situation, history, opts:options.map(([label, txt, effect], i) => ({\n  k:String(i), label, txt,\n  run() {\n   const c = G.c[tag];\n   if (c?.alive && eligible(c)) {\n    effect(c);\n    msg(\"politics\", c.n + \" · \" + title + \": \" + label + \".\");\n   } else {\n    msg(\"politics\", title + \": circumstances have changed and the decision no longer applies.\");\n   }\n  }\n }))})"
+   }
+  },
+  "run": {
+   "$fn": "run() {\n   const c = G.c[tag], decision = build();\n   const advice=historicalAdvice[id]?.(c);\n   const option=decision.opts[advice?.option??(c.tr<0?decision.opts.length-1:0)];\n   option.run();\n   if(advice)G.log.unshift({t:G.t,txt:c.n+\" · \"+option.label+\". \"+advice.reason});\n  }"
+  }
+ },
+ {
+  "id": "opiumCrisis",
+  "y": 1839,
+  "date": 41,
+  "until": 65,
+  "history": "The seizure and destruction of opium in 1839 preceded the First Opium War.",
+  "title": "The Canton Trade Crisis",
+  "cond": {
+   "$fn": "() => alive(tag) && eligible(G.c[tag])"
+  },
+  "ch": {
+   "who": {
+    "$fn": "() => [tag]"
+   },
+   "build": {
+    "$fn": "() => ({title, txt:situation, history, opts:options.map(([label, txt, effect], i) => ({\n  k:String(i), label, txt,\n  run() {\n   const c = G.c[tag];\n   if (c?.alive && eligible(c)) {\n    effect(c);\n    msg(\"politics\", c.n + \" · \" + title + \": \" + label + \".\");\n   } else {\n    msg(\"politics\", title + \": circumstances have changed and the decision no longer applies.\");\n   }\n  }\n }))})"
+   }
+  },
+  "run": {
+   "$fn": "run() {\n   const c = G.c[tag], decision = build();\n   const advice=historicalAdvice[id]?.(c);\n   const option=decision.opts[advice?.option??(c.tr<0?decision.opts.length-1:0)];\n   option.run();\n   if(advice)G.log.unshift({t:G.t,txt:c.n+\" · \"+option.label+\". \"+advice.reason});\n  }"
+  }
+ },
+ {
+  "id": "tanzimatEdict",
+  "y": 1839,
+  "date": 46,
+  "until": 70,
+  "history": "The 1839 edict inaugurated the Tanzimat reform era.",
+  "title": "The Edict of Gülhane",
+  "cond": {
+   "$fn": "() => alive(tag) && eligible(G.c[tag])"
+  },
+  "ch": {
+   "who": {
+    "$fn": "() => [tag]"
+   },
+   "build": {
+    "$fn": "() => ({title, txt:situation, history, opts:options.map(([label, txt, effect], i) => ({\n  k:String(i), label, txt,\n  run() {\n   const c = G.c[tag];\n   if (c?.alive && eligible(c)) {\n    effect(c);\n    msg(\"politics\", c.n + \" · \" + title + \": \" + label + \".\");\n   } else {\n    msg(\"politics\", title + \": circumstances have changed and the decision no longer applies.\");\n   }\n  }\n }))})"
+   }
+  },
+  "run": {
+   "$fn": "run() {\n   const c = G.c[tag], decision = build();\n   const advice=historicalAdvice[id]?.(c);\n   const option=decision.opts[advice?.option??(c.tr<0?decision.opts.length-1:0)];\n   option.run();\n   if(advice)G.log.unshift({t:G.t,txt:c.n+\" · \"+option.label+\". \"+advice.reason});\n  }"
+  }
+ },
+ {
+  "id": "texasAdmission",
+  "y": 1845,
+  "date": 110,
+  "until": 134,
+  "history": "Texas entered the Union in December 1845. Mexico disputed the annexation and the border.",
+  "title": "Admission of Texas",
+  "cond": {
+   "$fn": "() => alive(tag) && eligible(G.c[tag])"
+  },
+  "ch": {
+   "who": {
+    "$fn": "() => [tag]"
+   },
+   "build": {
+    "$fn": "() => ({title, txt:situation, history, opts:options.map(([label, txt, effect], i) => ({\n  k:String(i), label, txt,\n  run() {\n   const c = G.c[tag];\n   if (c?.alive && eligible(c)) {\n    effect(c);\n    msg(\"politics\", c.n + \" · \" + title + \": \" + label + \".\");\n   } else {\n    msg(\"politics\", title + \": circumstances have changed and the decision no longer applies.\");\n   }\n  }\n }))})"
+   }
+  },
+  "run": {
+   "$fn": "run() {\n   const c = G.c[tag], decision = build();\n   const advice=historicalAdvice[id]?.(c);\n   const option=decision.opts[advice?.option??(c.tr<0?decision.opts.length-1:0)];\n   option.run();\n   if(advice)G.log.unshift({t:G.t,txt:c.n+\" · \"+option.label+\". \"+advice.reason});\n  }"
+  }
+ },
+ {
+  "id": "punjabTrade",
+  "y": 1846,
+  "date": 122,
+  "until": 146,
+  "history": "The Treaty of Lahore ended the First Anglo-Sikh War in 1846. Another war ended with British annexation of Punjab in 1849.",
+  "title": "The Lahore Settlement",
+  "cond": {
+   "$fn": "() => alive(tag) && eligible(G.c[tag])"
+  },
+  "ch": {
+   "who": {
+    "$fn": "() => [tag]"
+   },
+   "build": {
+    "$fn": "() => ({title, txt:situation, history, opts:options.map(([label, txt, effect], i) => ({\n  k:String(i), label, txt,\n  run() {\n   const c = G.c[tag];\n   if (c?.alive && eligible(c)) {\n    effect(c);\n    msg(\"politics\", c.n + \" · \" + title + \": \" + label + \".\");\n   } else {\n    msg(\"politics\", title + \": circumstances have changed and the decision no longer applies.\");\n   }\n  }\n }))})"
+   }
+  },
+  "run": {
+   "$fn": "run() {\n   const c = G.c[tag], decision = build();\n   const advice=historicalAdvice[id]?.(c);\n   const option=decision.opts[advice?.option??(c.tr<0?decision.opts.length-1:0)];\n   option.run();\n   if(advice)G.log.unshift({t:G.t,txt:c.n+\" · \"+option.label+\". \"+advice.reason});\n  }"
+  }
+ },
+ {
+  "id": "mexicanSettlement",
+  "y": 1846,
+  "date": 124,
+  "until": 148,
+  "history": "War began in 1846. Mexico ceded California and New Mexico under the 1848 peace treaty.",
+  "title": "The Disputed Border",
+  "cond": {
+   "$fn": "() => alive(tag) && eligible(G.c[tag])"
+  },
+  "ch": {
+   "who": {
+    "$fn": "() => [tag]"
+   },
+   "build": {
+    "$fn": "() => ({title, txt:situation, history, opts:options.map(([label, txt, effect], i) => ({\n  k:String(i), label, txt,\n  run() {\n   const c = G.c[tag];\n   if (c?.alive && eligible(c)) {\n    effect(c);\n    msg(\"politics\", c.n + \" · \" + title + \": \" + label + \".\");\n   } else {\n    msg(\"politics\", title + \": circumstances have changed and the decision no longer applies.\");\n   }\n  }\n }))})"
+   }
+  },
+  "run": {
+   "$fn": "run() {\n   const c = G.c[tag], decision = build();\n   const advice=historicalAdvice[id]?.(c);\n   const option=decision.opts[advice?.option??(c.tr<0?decision.opts.length-1:0)];\n   option.run();\n   if(advice)G.log.unshift({t:G.t,txt:c.n+\" · \"+option.label+\". \"+advice.reason});\n  }"
+  }
+ },
+ {
+  "id": "oregon",
+  "y": 1846,
+  "date": 125,
+  "until": 149,
+  "history": "The 1846 Oregon Treaty extended the boundary along the 49th parallel to the Pacific region, with an exception for Vancouver Island.",
+  "title": "The Oregon Boundary",
+  "cond": {
+   "$fn": "() => alive(tag) && eligible(G.c[tag])"
+  },
+  "ch": {
+   "who": {
+    "$fn": "() => [tag]"
+   },
+   "build": {
+    "$fn": "() => ({title, txt:situation, history, opts:options.map(([label, txt, effect], i) => ({\n  k:String(i), label, txt,\n  run() {\n   const c = G.c[tag];\n   if (c?.alive && eligible(c)) {\n    effect(c);\n    msg(\"politics\", c.n + \" · \" + title + \": \" + label + \".\");\n   } else {\n    msg(\"politics\", title + \": circumstances have changed and the decision no longer applies.\");\n   }\n  }\n }))})"
+   }
+  },
+  "run": {
+   "$fn": "run() {\n   const c = G.c[tag], decision = build();\n   const advice=historicalAdvice[id]?.(c);\n   const option=decision.opts[advice?.option??(c.tr<0?decision.opts.length-1:0)];\n   option.run();\n   if(advice)G.log.unshift({t:G.t,txt:c.n+\" · \"+option.label+\". \"+advice.reason});\n  }"
+  }
+ },
+ {
+  "id": "cornLawsDispatch",
+  "y": 1846,
+  "date": 125,
+  "until": 149,
+  "history": "Parliament enacted repeal in 1846, with duties phased out.",
+  "title": "The Corn Laws",
+  "cond": {
+   "$fn": "() => alive(tag) && eligible(G.c[tag])"
+  },
+  "ch": {
+   "who": {
+    "$fn": "() => [tag]"
+   },
+   "build": {
+    "$fn": "() => ({title, txt:situation, history, opts:options.map(([label, txt, effect], i) => ({\n  k:String(i), label, txt,\n  run() {\n   const c = G.c[tag];\n   if (c?.alive && eligible(c)) {\n    effect(c);\n    msg(\"politics\", c.n + \" · \" + title + \": \" + label + \".\");\n   } else {\n    msg(\"politics\", title + \": circumstances have changed and the decision no longer applies.\");\n   }\n  }\n }))})"
+   }
+  },
+  "run": {
+   "$fn": "run() {\n   const c = G.c[tag], decision = build();\n   const advice=historicalAdvice[id]?.(c);\n   const option=decision.opts[advice?.option??(c.tr<0?decision.opts.length-1:0)];\n   option.run();\n   if(advice)G.log.unshift({t:G.t,txt:c.n+\" · \"+option.label+\". \"+advice.reason});\n  }"
+  }
+ },
+ {
+  "id": "sonderbund",
+  "y": 1847,
+  "date": 142,
+  "until": 166,
+  "history": "The short Sonderbund War in 1847 preceded the Swiss federal constitution of 1848.",
+  "title": "After the Sonderbund",
+  "cond": {
+   "$fn": "() => alive(tag) && eligible(G.c[tag])"
+  },
+  "ch": {
+   "who": {
+    "$fn": "() => [tag]"
+   },
+   "build": {
+    "$fn": "() => ({title, txt:situation, history, opts:options.map(([label, txt, effect], i) => ({\n  k:String(i), label, txt,\n  run() {\n   const c = G.c[tag];\n   if (c?.alive && eligible(c)) {\n    effect(c);\n    msg(\"politics\", c.n + \" · \" + title + \": \" + label + \".\");\n   } else {\n    msg(\"politics\", title + \": circumstances have changed and the decision no longer applies.\");\n   }\n  }\n }))})"
+   }
+  },
+  "run": {
+   "$fn": "run() {\n   const c = G.c[tag], decision = build();\n   const advice=historicalAdvice[id]?.(c);\n   const option=decision.opts[advice?.option??(c.tr<0?decision.opts.length-1:0)];\n   option.run();\n   if(advice)G.log.unshift({t:G.t,txt:c.n+\" · \"+option.label+\". \"+advice.reason});\n  }"
+  }
+ },
+ {
+  "id": "secondRepublic",
+  "y": 1848,
+  "date": 145,
+  "until": 169,
+  "history": "Louis-Philippe abdicated in February 1848 and the Second Republic was proclaimed.",
+  "title": "The February Revolution",
+  "cond": {
+   "$fn": "() => alive(tag) && eligible(G.c[tag])"
+  },
+  "ch": {
+   "who": {
+    "$fn": "() => [tag]"
+   },
+   "build": {
+    "$fn": "() => ({title, txt:situation, history, opts:options.map(([label, txt, effect], i) => ({\n  k:String(i), label, txt,\n  run() {\n   const c = G.c[tag];\n   if (c?.alive && eligible(c)) {\n    effect(c);\n    msg(\"politics\", c.n + \" · \" + title + \": \" + label + \".\");\n   } else {\n    msg(\"politics\", title + \": circumstances have changed and the decision no longer applies.\");\n   }\n  }\n }))})"
+   }
+  },
+  "run": {
+   "$fn": "run() {\n   const c = G.c[tag], decision = build();\n   const advice=historicalAdvice[id]?.(c);\n   const option=decision.opts[advice?.option??(c.tr<0?decision.opts.length-1:0)];\n   option.run();\n   if(advice)G.log.unshift({t:G.t,txt:c.n+\" · \"+option.label+\". \"+advice.reason});\n  }"
+  }
+ },
+ {
+  "id": "californiaGold",
+  "y": 1849,
+  "date": 156,
+  "until": 180,
+  "history": "Gold was discovered at Sutter’s Mill in 1848. Large-scale migration followed in 1849.",
+  "title": "California Gold Rush",
+  "cond": {
+   "$fn": "() => alive(tag) && eligible(G.c[tag])"
+  },
+  "ch": {
+   "who": {
+    "$fn": "() => [tag]"
+   },
+   "build": {
+    "$fn": "() => ({title, txt:situation, history, opts:options.map(([label, txt, effect], i) => ({\n  k:String(i), label, txt,\n  run() {\n   const c = G.c[tag];\n   if (c?.alive && eligible(c)) {\n    effect(c);\n    msg(\"politics\", c.n + \" · \" + title + \": \" + label + \".\");\n   } else {\n    msg(\"politics\", title + \": circumstances have changed and the decision no longer applies.\");\n   }\n  }\n }))})"
+   }
+  },
+  "run": {
+   "$fn": "run() {\n   const c = G.c[tag], decision = build();\n   const advice=historicalAdvice[id]?.(c);\n   const option=decision.opts[advice?.option??(c.tr<0?decision.opts.length-1:0)];\n   option.run();\n   if(advice)G.log.unshift({t:G.t,txt:c.n+\" · \"+option.label+\". \"+advice.reason});\n  }"
+  }
+ },
+ {
+  "id": "punjab1849",
+  "y": 1849,
+  "date": 158,
+  "until": 182,
+  "history": "In actual history the British annexed the Punjab in March 1849. This settlement is a counterfactual.",
+  "title": "Revenue and Sovereignty",
+  "cond": {
+   "$fn": "() => alive(tag) && eligible(G.c[tag])"
+  },
+  "ch": {
+   "who": {
+    "$fn": "() => [tag]"
+   },
+   "build": {
+    "$fn": "() => ({title, txt:situation, history, opts:options.map(([label, txt, effect], i) => ({\n  k:String(i), label, txt,\n  run() {\n   const c = G.c[tag];\n   if (c?.alive && eligible(c)) {\n    effect(c);\n    msg(\"politics\", c.n + \" · \" + title + \": \" + label + \".\");\n   } else {\n    msg(\"politics\", title + \": circumstances have changed and the decision no longer applies.\");\n   }\n  }\n }))})"
+   }
+  },
+  "run": {
+   "$fn": "run() {\n   const c = G.c[tag], decision = build();\n   const advice=historicalAdvice[id]?.(c);\n   const option=decision.opts[advice?.option??(c.tr<0?decision.opts.length-1:0)];\n   option.run();\n   if(advice)G.log.unshift({t:G.t,txt:c.n+\" · \"+option.label+\". \"+advice.reason});\n  }"
+  }
+ },
+ {
+  "id": "punjab1849Independent",
+  "y": 1849,
+  "date": 158,
+  "until": 182,
+  "history": "British annexation ended the independent Sikh state in 1849. This dispatch applies only if the state survives in your campaign.",
+  "title": "Independent Finances",
+  "cond": {
+   "$fn": "() => alive(tag) && eligible(G.c[tag])"
+  },
+  "ch": {
+   "who": {
+    "$fn": "() => [tag]"
+   },
+   "build": {
+    "$fn": "() => ({title, txt:situation, history, opts:options.map(([label, txt, effect], i) => ({\n  k:String(i), label, txt,\n  run() {\n   const c = G.c[tag];\n   if (c?.alive && eligible(c)) {\n    effect(c);\n    msg(\"politics\", c.n + \" · \" + title + \": \" + label + \".\");\n   } else {\n    msg(\"politics\", title + \": circumstances have changed and the decision no longer applies.\");\n   }\n  }\n }))})"
+   }
+  },
+  "run": {
+   "$fn": "run() {\n   const c = G.c[tag], decision = build();\n   const advice=historicalAdvice[id]?.(c);\n   const option=decision.opts[advice?.option??(c.tr<0?decision.opts.length-1:0)];\n   option.run();\n   if(advice)G.log.unshift({t:G.t,txt:c.n+\" · \"+option.label+\". \"+advice.reason});\n  }"
+  }
+ },
+ {
+  "id": "bombayRailway",
+  "y": 1853,
+  "date": 207,
+  "until": 231,
+  "history": "The first passenger train in India ran between Bombay and Thane in April 1853.",
+  "title": "The Bombay Railway",
+  "cond": {
+   "$fn": "() => alive(tag) && eligible(G.c[tag])"
+  },
+  "ch": {
+   "who": {
+    "$fn": "() => [tag]"
+   },
+   "build": {
+    "$fn": "() => ({title, txt:situation, history, opts:options.map(([label, txt, effect], i) => ({\n  k:String(i), label, txt,\n  run() {\n   const c = G.c[tag];\n   if (c?.alive && eligible(c)) {\n    effect(c);\n    msg(\"politics\", c.n + \" · \" + title + \": \" + label + \".\");\n   } else {\n    msg(\"politics\", title + \": circumstances have changed and the decision no longer applies.\");\n   }\n  }\n }))})"
+   }
+  },
+  "run": {
+   "$fn": "run() {\n   const c = G.c[tag], decision = build();\n   const advice=historicalAdvice[id]?.(c);\n   const option=decision.opts[advice?.option??(c.tr<0?decision.opts.length-1:0)];\n   option.run();\n   if(advice)G.log.unshift({t:G.t,txt:c.n+\" · \"+option.label+\". \"+advice.reason});\n  }"
+  }
+ },
+ {
+  "id": "perry",
+  "y": 1853,
+  "date": 210,
+  "until": 234,
+  "history": "Perry arrived in 1853. The Convention of Kanagawa followed in 1854.",
+  "title": "Perry's Expedition",
+  "cond": {
+   "$fn": "() => alive(tag) && eligible(G.c[tag])"
+  },
+  "ch": {
+   "who": {
+    "$fn": "() => [tag]"
+   },
+   "build": {
+    "$fn": "() => ({title, txt:situation, history, opts:options.map(([label, txt, effect], i) => ({\n  k:String(i), label, txt,\n  run() {\n   const c = G.c[tag];\n   if (c?.alive && eligible(c)) {\n    effect(c);\n    msg(\"politics\", c.n + \" · \" + title + \": \" + label + \".\");\n   } else {\n    msg(\"politics\", title + \": circumstances have changed and the decision no longer applies.\");\n   }\n  }\n }))})"
+   }
+  },
+  "run": {
+   "$fn": "run() {\n   const c = G.c[tag], decision = build();\n   const advice=historicalAdvice[id]?.(c);\n   const option=decision.opts[advice?.option??(c.tr<0?decision.opts.length-1:0)];\n   option.run();\n   if(advice)G.log.unshift({t:G.t,txt:c.n+\" · \"+option.label+\". \"+advice.reason});\n  }"
+  }
+ },
+ {
+  "id": "perryReturn",
+  "y": 1854,
+  "date": 217,
+  "until": 247,
+  "history": "Perry returned in 1854 and secured the Convention of Kanagawa.",
+  "title": "The Return to Edo Bay",
+  "cond": {
+   "$fn": "() => alive(tag) && eligible(G.c[tag])"
+  },
+  "ch": {
+   "who": {
+    "$fn": "() => [tag]"
+   },
+   "build": {
+    "$fn": "() => ({title, txt:situation, history, opts:options.map(([label, txt, effect], i) => ({\n  k:String(i), label, txt,\n  run() {\n   const c = G.c[tag];\n   if (c?.alive && eligible(c)) {\n    effect(c);\n    msg(\"politics\", c.n + \" · \" + title + \": \" + label + \".\");\n   } else {\n    msg(\"politics\", title + \": circumstances have changed and the decision no longer applies.\");\n   }\n  }\n }))})"
+   }
+  },
+  "run": {
+   "$fn": "run() {\n   const c = G.c[tag], decision = build();\n   const advice=historicalAdvice[id]?.(c);\n   const option=decision.opts[advice?.option??(c.tr<0?decision.opts.length-1:0)];\n   option.run();\n   if(advice)G.log.unshift({t:G.t,txt:c.n+\" · \"+option.label+\". \"+advice.reason});\n  }"
+  }
+ },
+ {
+  "id": "kansasNebraska",
+  "y": 1854,
+  "date": 220,
+  "until": 244,
+  "history": "The 1854 act repealed the Missouri Compromise restriction and intensified the sectional crisis.",
+  "title": "Kansas and Nebraska",
+  "cond": {
+   "$fn": "() => alive(tag) && eligible(G.c[tag])"
+  },
+  "ch": {
+   "who": {
+    "$fn": "() => [tag]"
+   },
+   "build": {
+    "$fn": "() => ({title, txt:situation, history, opts:options.map(([label, txt, effect], i) => ({\n  k:String(i), label, txt,\n  run() {\n   const c = G.c[tag];\n   if (c?.alive && eligible(c)) {\n    effect(c);\n    msg(\"politics\", c.n + \" · \" + title + \": \" + label + \".\");\n   } else {\n    msg(\"politics\", title + \": circumstances have changed and the decision no longer applies.\");\n   }\n  }\n }))})"
+   }
+  },
+  "run": {
+   "$fn": "run() {\n   const c = G.c[tag], decision = build();\n   const advice=historicalAdvice[id]?.(c);\n   const option=decision.opts[advice?.option??(c.tr<0?decision.opts.length-1:0)];\n   option.run();\n   if(advice)G.log.unshift({t:G.t,txt:c.n+\" · \"+option.label+\". \"+advice.reason});\n  }"
+  }
+ },
+ {
+  "id": "bowring1855",
+  "y": 1855,
+  "date": 231,
+  "until": 255,
+  "history": "The Bowring Treaty of 1855 opened Siamese trade under new terms and constrained its tariff policy.",
+  "title": "The Bowring Treaty",
+  "cond": {
+   "$fn": "() => alive(tag) && eligible(G.c[tag])"
+  },
+  "ch": {
+   "who": {
+    "$fn": "() => [tag]"
+   },
+   "build": {
+    "$fn": "() => ({title, txt:situation, history, opts:options.map(([label, txt, effect], i) => ({\n  k:String(i), label, txt,\n  run() {\n   const c = G.c[tag];\n   if (c?.alive && eligible(c)) {\n    effect(c);\n    msg(\"politics\", c.n + \" · \" + title + \": \" + label + \".\");\n   } else {\n    msg(\"politics\", title + \": circumstances have changed and the decision no longer applies.\");\n   }\n  }\n }))})"
+   }
+  },
+  "run": {
+   "$fn": "run() {\n   const c = G.c[tag], decision = build();\n   const advice=historicalAdvice[id]?.(c);\n   const option=decision.opts[advice?.option??(c.tr<0?decision.opts.length-1:0)];\n   option.run();\n   if(advice)G.log.unshift({t:G.t,txt:c.n+\" · \"+option.label+\". \"+advice.reason});\n  }"
+  }
+ },
+ {
+  "id": "siam1856",
+  "y": 1856,
+  "date": 244,
+  "until": 268,
+  "history": "Siam negotiated another commercial agreement with the United States in 1856.",
+  "title": "New Commercial Envoys",
+  "cond": {
+   "$fn": "() => alive(tag) && eligible(G.c[tag])"
+  },
+  "ch": {
+   "who": {
+    "$fn": "() => [tag]"
+   },
+   "build": {
+    "$fn": "() => ({title, txt:situation, history, opts:options.map(([label, txt, effect], i) => ({\n  k:String(i), label, txt,\n  run() {\n   const c = G.c[tag];\n   if (c?.alive && eligible(c)) {\n    effect(c);\n    msg(\"politics\", c.n + \" · \" + title + \": \" + label + \".\");\n   } else {\n    msg(\"politics\", title + \": circumstances have changed and the decision no longer applies.\");\n   }\n  }\n }))})"
+   }
+  },
+  "run": {
+   "$fn": "run() {\n   const c = G.c[tag], decision = build();\n   const advice=historicalAdvice[id]?.(c);\n   const option=decision.opts[advice?.option??(c.tr<0?decision.opts.length-1:0)];\n   option.run();\n   if(advice)G.log.unshift({t:G.t,txt:c.n+\" · \"+option.label+\". \"+advice.reason});\n  }"
+  }
+ },
+ {
+  "id": "panic1857",
+  "y": 1857,
+  "date": 259,
+  "until": 270,
+  "title": "Panic of 1857",
+  "history": "The 1857 financial crisis spread across the Atlantic.",
+  "run": {
+   "$fn": "run(){\n  G.creditShock={until:G.t+duration, rate, worldwide};\n  msg(\"economy\", title + \". Private investment slows; central banks cushion the shock.\");\n }"
+  }
+ },
+ {
+  "id": "panic1857Relief",
+  "y": 1857,
+  "date": 259,
+  "until": 268,
+  "history": "The 1857 financial crisis spread across the Atlantic.",
+  "title": "Panic of 1857: Emergency Credit",
+  "cond": {
+   "$fn": "() => alive(tag) && eligible(G.c[tag])"
+  },
+  "ch": {
+   "who": {
+    "$fn": "() => [tag]"
+   },
+   "build": {
+    "$fn": "() => ({title, txt:situation, history, opts:options.map(([label, txt, effect], i) => ({\n  k:String(i), label, txt,\n  run() {\n   const c = G.c[tag];\n   if (c?.alive && eligible(c)) {\n    effect(c);\n    msg(\"politics\", c.n + \" · \" + title + \": \" + label + \".\");\n   } else {\n    msg(\"politics\", title + \": circumstances have changed and the decision no longer applies.\");\n   }\n  }\n }))})"
+   }
+  },
+  "run": {
+   "$fn": "run() {\n   const c = G.c[tag], decision = build();\n   const advice=historicalAdvice[id]?.(c);\n   const option=decision.opts[advice?.option??(c.tr<0?decision.opts.length-1:0)];\n   option.run();\n   if(advice)G.log.unshift({t:G.t,txt:c.n+\" · \"+option.label+\". \"+advice.reason});\n  }"
+  }
+ },
+ {
+  "id": "india1858",
+  "y": 1858,
+  "date": 274,
+  "until": 298,
+  "history": "The Government of India Act 1858 transferred the East India Company's governing powers to the Crown.",
+  "title": "The Government of India",
+  "cond": {
+   "$fn": "() => alive(tag) && eligible(G.c[tag])"
+  },
+  "ch": {
+   "who": {
+    "$fn": "() => [tag]"
+   },
+   "build": {
+    "$fn": "() => ({title, txt:situation, history, opts:options.map(([label, txt, effect], i) => ({\n  k:String(i), label, txt,\n  run() {\n   const c = G.c[tag];\n   if (c?.alive && eligible(c)) {\n    effect(c);\n    msg(\"politics\", c.n + \" · \" + title + \": \" + label + \".\");\n   } else {\n    msg(\"politics\", title + \": circumstances have changed and the decision no longer applies.\");\n   }\n  }\n }))})"
+   }
+  },
+  "run": {
+   "$fn": "run() {\n   const c = G.c[tag], decision = build();\n   const advice=historicalAdvice[id]?.(c);\n   const option=decision.opts[advice?.option??(c.tr<0?decision.opts.length-1:0)];\n   option.run();\n   if(advice)G.log.unshift({t:G.t,txt:c.n+\" · \"+option.label+\". \"+advice.reason});\n  }"
+  }
+ },
+ {
+  "id": "india1858Rail",
+  "y": 1858,
+  "date": 274,
+  "until": 298,
+  "history": "The 1858 transfer to Crown rule changed the government overseeing India's developing railway network.",
+  "title": "Railways and Crown Oversight",
+  "cond": {
+   "$fn": "() => alive(tag) && eligible(G.c[tag])"
+  },
+  "ch": {
+   "who": {
+    "$fn": "() => [tag]"
+   },
+   "build": {
+    "$fn": "() => ({title, txt:situation, history, opts:options.map(([label, txt, effect], i) => ({\n  k:String(i), label, txt,\n  run() {\n   const c = G.c[tag];\n   if (c?.alive && eligible(c)) {\n    effect(c);\n    msg(\"politics\", c.n + \" · \" + title + \": \" + label + \".\");\n   } else {\n    msg(\"politics\", title + \": circumstances have changed and the decision no longer applies.\");\n   }\n  }\n }))})"
+   }
+  },
+  "run": {
+   "$fn": "run() {\n   const c = G.c[tag], decision = build();\n   const advice=historicalAdvice[id]?.(c);\n   const option=decision.opts[advice?.option??(c.tr<0?decision.opts.length-1:0)];\n   option.run();\n   if(advice)G.log.unshift({t:G.t,txt:c.n+\" · \"+option.label+\". \"+advice.reason});\n  }"
+  }
+ },
+ {
+  "id": "serfEmancipation",
+  "y": 1861,
+  "date": 302,
+  "until": 326,
+  "history": "Alexander II promulgated emancipation in 1861. The terms imposed redemption payments and left many peasants with limited land.",
+  "title": "Emancipation of the Serfs",
+  "cond": {
+   "$fn": "() => alive(tag) && eligible(G.c[tag])"
+  },
+  "ch": {
+   "who": {
+    "$fn": "() => [tag]"
+   },
+   "build": {
+    "$fn": "() => ({title, txt:situation, history, opts:options.map(([label, txt, effect], i) => ({\n  k:String(i), label, txt,\n  run() {\n   const c = G.c[tag];\n   if (c?.alive && eligible(c)) {\n    effect(c);\n    msg(\"politics\", c.n + \" · \" + title + \": \" + label + \".\");\n   } else {\n    msg(\"politics\", title + \": circumstances have changed and the decision no longer applies.\");\n   }\n  }\n }))})"
+   }
+  },
+  "run": {
+   "$fn": "run() {\n   const c = G.c[tag], decision = build();\n   const advice=historicalAdvice[id]?.(c);\n   const option=decision.opts[advice?.option??(c.tr<0?decision.opts.length-1:0)];\n   option.run();\n   if(advice)G.log.unshift({t:G.t,txt:c.n+\" · \"+option.label+\". \"+advice.reason});\n  }"
+  }
+ },
+ {
+  "id": "selfStrengthening",
+  "y": 1861,
+  "date": 307,
+  "until": 331,
+  "history": "The Self-Strengthening Movement began in the 1860s and pursued selective technological and industrial modernization.",
+  "title": "Self-Strengthening",
+  "cond": {
+   "$fn": "() => alive(tag) && eligible(G.c[tag])"
+  },
+  "ch": {
+   "who": {
+    "$fn": "() => [tag]"
+   },
+   "build": {
+    "$fn": "() => ({title, txt:situation, history, opts:options.map(([label, txt, effect], i) => ({\n  k:String(i), label, txt,\n  run() {\n   const c = G.c[tag];\n   if (c?.alive && eligible(c)) {\n    effect(c);\n    msg(\"politics\", c.n + \" · \" + title + \": \" + label + \".\");\n   } else {\n    msg(\"politics\", title + \": circumstances have changed and the decision no longer applies.\");\n   }\n  }\n }))})"
+   }
+  },
+  "run": {
+   "$fn": "run() {\n   const c = G.c[tag], decision = build();\n   const advice=historicalAdvice[id]?.(c);\n   const option=decision.opts[advice?.option??(c.tr<0?decision.opts.length-1:0)];\n   option.run();\n   if(advice)G.log.unshift({t:G.t,txt:c.n+\" · \"+option.label+\". \"+advice.reason});\n  }"
+  }
+ },
+ {
+  "id": "polish1863",
+  "y": 1863,
+  "date": 324,
+  "until": 348,
+  "history": "The January Uprising in Russian-ruled Poland began in 1863 and was defeated in 1864.",
+  "title": "The January Uprising",
+  "cond": {
+   "$fn": "() => alive(tag) && eligible(G.c[tag])"
+  },
+  "ch": {
+   "who": {
+    "$fn": "() => [tag]"
+   },
+   "build": {
+    "$fn": "() => ({title, txt:situation, history, opts:options.map(([label, txt, effect], i) => ({\n  k:String(i), label, txt,\n  run() {\n   const c = G.c[tag];\n   if (c?.alive && eligible(c)) {\n    effect(c);\n    msg(\"politics\", c.n + \" · \" + title + \": \" + label + \".\");\n   } else {\n    msg(\"politics\", title + \": circumstances have changed and the decision no longer applies.\");\n   }\n  }\n }))})"
+   }
+  },
+  "run": {
+   "$fn": "run() {\n   const c = G.c[tag], decision = build();\n   const advice=historicalAdvice[id]?.(c);\n   const option=decision.opts[advice?.option??(c.tr<0?decision.opts.length-1:0)];\n   option.run();\n   if(advice)G.log.unshift({t:G.t,txt:c.n+\" · \"+option.label+\". \"+advice.reason});\n  }"
+  }
+ },
+ {
+  "id": "reconstruction",
+  "y": 1865,
+  "date": 351,
+  "until": 471,
+  "history": "After the Civil War, constitutional amendments abolished slavery and established citizenship and voting protections. Enforcement faced sustained opposition.",
+  "title": "Reconstruction",
+  "cond": {
+   "$fn": "() => alive(tag) && eligible(G.c[tag])"
+  },
+  "ch": {
+   "who": {
+    "$fn": "() => [tag]"
+   },
+   "build": {
+    "$fn": "() => ({title, txt:situation, history, opts:options.map(([label, txt, effect], i) => ({\n  k:String(i), label, txt,\n  run() {\n   const c = G.c[tag];\n   if (c?.alive && eligible(c)) {\n    effect(c);\n    msg(\"politics\", c.n + \" · \" + title + \": \" + label + \".\");\n   } else {\n    msg(\"politics\", title + \": circumstances have changed and the decision no longer applies.\");\n   }\n  }\n }))})"
+   }
+  },
+  "run": {
+   "$fn": "run() {\n   const c = G.c[tag], decision = build();\n   const advice=historicalAdvice[id]?.(c);\n   const option=decision.opts[advice?.option??(c.tr<0?decision.opts.length-1:0)];\n   option.run();\n   if(advice)G.log.unshift({t:G.t,txt:c.n+\" · \"+option.label+\". \"+advice.reason});\n  }"
+  }
+ },
+ {
+  "id": "ausgleich",
+  "y": 1867,
+  "date": 373,
+  "until": 397,
+  "history": "The 1867 Compromise created the Dual Monarchy of Austria-Hungary.",
+  "title": "The Austro-Hungarian Compromise",
+  "cond": {
+   "$fn": "() => alive(tag) && eligible(G.c[tag])"
+  },
+  "ch": {
+   "who": {
+    "$fn": "() => [tag]"
+   },
+   "build": {
+    "$fn": "() => ({title, txt:situation, history, opts:options.map(([label, txt, effect], i) => ({\n  k:String(i), label, txt,\n  run() {\n   const c = G.c[tag];\n   if (c?.alive && eligible(c)) {\n    effect(c);\n    msg(\"politics\", c.n + \" · \" + title + \": \" + label + \".\");\n   } else {\n    msg(\"politics\", title + \": circumstances have changed and the decision no longer applies.\");\n   }\n  }\n }))})"
+   }
+  },
+  "run": {
+   "$fn": "run() {\n   const c = G.c[tag], decision = build();\n   const advice=historicalAdvice[id]?.(c);\n   const option=decision.opts[advice?.option??(c.tr<0?decision.opts.length-1:0)];\n   option.run();\n   if(advice)G.log.unshift({t:G.t,txt:c.n+\" · \"+option.label+\". \"+advice.reason});\n  }"
+  }
+ },
+ {
+  "id": "meijiChoice",
+  "y": 1868,
+  "date": 384,
+  "until": 408,
+  "history": "The Restoration returned governing authority to the emperor in 1868. The Meiji Constitution came later, in 1889.",
+  "title": "The Meiji Restoration",
+  "cond": {
+   "$fn": "() => alive(tag) && eligible(G.c[tag])"
+  },
+  "ch": {
+   "who": {
+    "$fn": "() => [tag]"
+   },
+   "build": {
+    "$fn": "() => ({title, txt:situation, history, opts:options.map(([label, txt, effect], i) => ({\n  k:String(i), label, txt,\n  run() {\n   const c = G.c[tag];\n   if (c?.alive && eligible(c)) {\n    effect(c);\n    msg(\"politics\", c.n + \" · \" + title + \": \" + label + \".\");\n   } else {\n    msg(\"politics\", title + \": circumstances have changed and the decision no longer applies.\");\n   }\n  }\n }))})"
+   }
+  },
+  "run": {
+   "$fn": "run() {\n   const c = G.c[tag], decision = build();\n   const advice=historicalAdvice[id]?.(c);\n   const option=decision.opts[advice?.option??(c.tr<0?decision.opts.length-1:0)];\n   option.run();\n   if(advice)G.log.unshift({t:G.t,txt:c.n+\" · \"+option.label+\". \"+advice.reason});\n  }"
+  }
+ },
+ {
+  "id": "parisCommune",
+  "y": 1871,
+  "date": 422,
+  "until": 446,
+  "history": "The Paris Commune governed the capital for about two months in 1871 before being suppressed.",
+  "title": "The Paris Commune",
+  "cond": {
+   "$fn": "() => alive(tag) && eligible(G.c[tag])"
+  },
+  "ch": {
+   "who": {
+    "$fn": "() => [tag]"
+   },
+   "build": {
+    "$fn": "() => ({title, txt:situation, history, opts:options.map(([label, txt, effect], i) => ({\n  k:String(i), label, txt,\n  run() {\n   const c = G.c[tag];\n   if (c?.alive && eligible(c)) {\n    effect(c);\n    msg(\"politics\", c.n + \" · \" + title + \": \" + label + \".\");\n   } else {\n    msg(\"politics\", title + \": circumstances have changed and the decision no longer applies.\");\n   }\n  }\n }))})"
+   }
+  },
+  "run": {
+   "$fn": "run() {\n   const c = G.c[tag], decision = build();\n   const advice=historicalAdvice[id]?.(c);\n   const option=decision.opts[advice?.option??(c.tr<0?decision.opts.length-1:0)];\n   option.run();\n   if(advice)G.log.unshift({t:G.t,txt:c.n+\" · \"+option.label+\". \"+advice.reason});\n  }"
+  }
+ },
+ {
+  "id": "iwakura",
+  "y": 1871,
+  "date": 431,
+  "until": 455,
+  "history": "The Iwakura Mission travelled to the United States and Europe between 1871 and 1873.",
+  "title": "The Iwakura Mission",
+  "cond": {
+   "$fn": "() => alive(tag) && eligible(G.c[tag])"
+  },
+  "ch": {
+   "who": {
+    "$fn": "() => [tag]"
+   },
+   "build": {
+    "$fn": "() => ({title, txt:situation, history, opts:options.map(([label, txt, effect], i) => ({\n  k:String(i), label, txt,\n  run() {\n   const c = G.c[tag];\n   if (c?.alive && eligible(c)) {\n    effect(c);\n    msg(\"politics\", c.n + \" · \" + title + \": \" + label + \".\");\n   } else {\n    msg(\"politics\", title + \": circumstances have changed and the decision no longer applies.\");\n   }\n  }\n }))})"
+   }
+  },
+  "run": {
+   "$fn": "run() {\n   const c = G.c[tag], decision = build();\n   const advice=historicalAdvice[id]?.(c);\n   const option=decision.opts[advice?.option??(c.tr<0?decision.opts.length-1:0)];\n   option.run();\n   if(advice)G.log.unshift({t:G.t,txt:c.n+\" · \"+option.label+\". \"+advice.reason});\n  }"
+  }
+ },
+ {
+  "id": "panic1873",
+  "y": 1873,
+  "date": 452,
+  "until": 463,
+  "title": "Panic of 1873",
+  "history": "The crises of 1873 affected European and American markets and railway finance.",
+  "run": {
+   "$fn": "run(){\n  G.creditShock={until:G.t+duration, rate, worldwide};\n  msg(\"economy\", title + \". Private investment slows; central banks cushion the shock.\");\n }"
+  }
+ },
+ {
+  "id": "panic1873Relief",
+  "y": 1873,
+  "date": 452,
+  "until": 469,
+  "history": "The crises of 1873 affected European and American markets and railway finance.",
+  "title": "Panic of 1873: Emergency Credit",
+  "cond": {
+   "$fn": "() => alive(tag) && eligible(G.c[tag])"
+  },
+  "ch": {
+   "who": {
+    "$fn": "() => [tag]"
+   },
+   "build": {
+    "$fn": "() => ({title, txt:situation, history, opts:options.map(([label, txt, effect], i) => ({\n  k:String(i), label, txt,\n  run() {\n   const c = G.c[tag];\n   if (c?.alive && eligible(c)) {\n    effect(c);\n    msg(\"politics\", c.n + \" · \" + title + \": \" + label + \".\");\n   } else {\n    msg(\"politics\", title + \": circumstances have changed and the decision no longer applies.\");\n   }\n  }\n }))})"
+   }
+  },
+  "run": {
+   "$fn": "run() {\n   const c = G.c[tag], decision = build();\n   const advice=historicalAdvice[id]?.(c);\n   const option=decision.opts[advice?.option??(c.tr<0?decision.opts.length-1:0)];\n   option.run();\n   if(advice)G.log.unshift({t:G.t,txt:c.n+\" · \"+option.label+\". \"+advice.reason});\n  }"
+  }
+ },
+ {
+  "id": "ottomanDebt",
+  "y": 1875,
+  "date": 477,
+  "until": 501,
+  "history": "The Ottoman government suspended full debt payments in 1875. The Public Debt Administration followed in 1881.",
+  "title": "The Ottoman Debt Crisis",
+  "cond": {
+   "$fn": "() => alive(tag) && eligible(G.c[tag])"
+  },
+  "ch": {
+   "who": {
+    "$fn": "() => [tag]"
+   },
+   "build": {
+    "$fn": "() => ({title, txt:situation, history, opts:options.map(([label, txt, effect], i) => ({\n  k:String(i), label, txt,\n  run() {\n   const c = G.c[tag];\n   if (c?.alive && eligible(c)) {\n    effect(c);\n    msg(\"politics\", c.n + \" · \" + title + \": \" + label + \".\");\n   } else {\n    msg(\"politics\", title + \": circumstances have changed and the decision no longer applies.\");\n   }\n  }\n }))})"
+   }
+  },
+  "run": {
+   "$fn": "run() {\n   const c = G.c[tag], decision = build();\n   const advice=historicalAdvice[id]?.(c);\n   const option=decision.opts[advice?.option??(c.tr<0?decision.opts.length-1:0)];\n   option.run();\n   if(advice)G.log.unshift({t:G.t,txt:c.n+\" · \"+option.label+\". \"+advice.reason});\n  }"
+  }
+ },
+ {
+  "id": "suezShares",
+  "y": 1875,
+  "date": 478,
+  "until": 502,
+  "history": "Britain bought the Khedive's Suez Canal shares in 1875.",
+  "title": "Shares in the Suez Canal",
+  "cond": {
+   "$fn": "() => alive(tag) && eligible(G.c[tag])"
+  },
+  "ch": {
+   "who": {
+    "$fn": "() => [tag]"
+   },
+   "build": {
+    "$fn": "() => ({title, txt:situation, history, opts:options.map(([label, txt, effect], i) => ({\n  k:String(i), label, txt,\n  run() {\n   const c = G.c[tag];\n   if (c?.alive && eligible(c)) {\n    effect(c);\n    msg(\"politics\", c.n + \" · \" + title + \": \" + label + \".\");\n   } else {\n    msg(\"politics\", title + \": circumstances have changed and the decision no longer applies.\");\n   }\n  }\n }))})"
+   }
+  },
+  "run": {
+   "$fn": "run() {\n   const c = G.c[tag], decision = build();\n   const advice=historicalAdvice[id]?.(c);\n   const option=decision.opts[advice?.option??(c.tr<0?decision.opts.length-1:0)];\n   option.run();\n   if(advice)G.log.unshift({t:G.t,txt:c.n+\" · \"+option.label+\". \"+advice.reason});\n  }"
+  }
+ },
+ {
+  "id": "egyptDebt",
+  "y": 1876,
+  "date": 484,
+  "until": 508,
+  "history": "International debt supervision was established in 1876.",
+  "title": "Egypt's Public Debt",
+  "cond": {
+   "$fn": "() => alive(tag) && eligible(G.c[tag])"
+  },
+  "ch": {
+   "who": {
+    "$fn": "() => [tag]"
+   },
+   "build": {
+    "$fn": "() => ({title, txt:situation, history, opts:options.map(([label, txt, effect], i) => ({\n  k:String(i), label, txt,\n  run() {\n   const c = G.c[tag];\n   if (c?.alive && eligible(c)) {\n    effect(c);\n    msg(\"politics\", c.n + \" · \" + title + \": \" + label + \".\");\n   } else {\n    msg(\"politics\", title + \": circumstances have changed and the decision no longer applies.\");\n   }\n  }\n }))})"
+   }
+  },
+  "run": {
+   "$fn": "run() {\n   const c = G.c[tag], decision = build();\n   const advice=historicalAdvice[id]?.(c);\n   const option=decision.opts[advice?.option??(c.tr<0?decision.opts.length-1:0)];\n   option.run();\n   if(advice)G.log.unshift({t:G.t,txt:c.n+\" · \"+option.label+\". \"+advice.reason});\n  }"
+  }
+ },
+ {
+  "id": "ottomanConstitution",
+  "y": 1876,
+  "date": 491,
+  "until": 515,
+  "history": "The constitution was promulgated in 1876. Parliament was suspended in 1878.",
+  "title": "The First Ottoman Constitution",
+  "cond": {
+   "$fn": "() => alive(tag) && eligible(G.c[tag])"
+  },
+  "ch": {
+   "who": {
+    "$fn": "() => [tag]"
+   },
+   "build": {
+    "$fn": "() => ({title, txt:situation, history, opts:options.map(([label, txt, effect], i) => ({\n  k:String(i), label, txt,\n  run() {\n   const c = G.c[tag];\n   if (c?.alive && eligible(c)) {\n    effect(c);\n    msg(\"politics\", c.n + \" · \" + title + \": \" + label + \".\");\n   } else {\n    msg(\"politics\", title + \": circumstances have changed and the decision no longer applies.\");\n   }\n  }\n }))})"
+   }
+  },
+  "run": {
+   "$fn": "run() {\n   const c = G.c[tag], decision = build();\n   const advice=historicalAdvice[id]?.(c);\n   const option=decision.opts[advice?.option??(c.tr<0?decision.opts.length-1:0)];\n   option.run();\n   if(advice)G.log.unshift({t:G.t,txt:c.n+\" · \"+option.label+\". \"+advice.reason});\n  }"
+  }
+ },
+ {
+  "id": "pacific1879",
+  "y": 1879,
+  "date": 517,
+  "until": 541,
+  "history": "The dispute over Antofagasta and nitrate interests preceded the War of the Pacific between Chile and Bolivia and Peru.",
+  "title": "The Pacific Dispute",
+  "cond": {
+   "$fn": "() => alive(tag) && eligible(G.c[tag])"
+  },
+  "ch": {
+   "who": {
+    "$fn": "() => [tag]"
+   },
+   "build": {
+    "$fn": "() => ({title, txt:situation, history, opts:options.map(([label, txt, effect], i) => ({\n  k:String(i), label, txt,\n  run() {\n   const c = G.c[tag];\n   if (c?.alive && eligible(c)) {\n    effect(c);\n    msg(\"politics\", c.n + \" · \" + title + \": \" + label + \".\");\n   } else {\n    msg(\"politics\", title + \": circumstances have changed and the decision no longer applies.\");\n   }\n  }\n }))})"
+   }
+  },
+  "run": {
+   "$fn": "run() {\n   const c = G.c[tag], decision = build();\n   const advice=historicalAdvice[id]?.(c);\n   const option=decision.opts[advice?.option??(c.tr<0?decision.opts.length-1:0)];\n   option.run();\n   if(advice)G.log.unshift({t:G.t,txt:c.n+\" · \"+option.label+\". \"+advice.reason});\n  }"
+  }
+ },
+ {
+  "id": "pacific1883",
+  "y": 1883,
+  "date": 573,
+  "until": 597,
+  "history": "Chile and Peru signed the Treaty of Ancón in 1883. The coarse campaign map treats this choice as a diplomatic settlement.",
+  "title": "A Pacific Settlement",
+  "cond": {
+   "$fn": "() => alive(tag) && eligible(G.c[tag])"
+  },
+  "ch": {
+   "who": {
+    "$fn": "() => [tag]"
+   },
+   "build": {
+    "$fn": "() => ({title, txt:situation, history, opts:options.map(([label, txt, effect], i) => ({\n  k:String(i), label, txt,\n  run() {\n   const c = G.c[tag];\n   if (c?.alive && eligible(c)) {\n    effect(c);\n    msg(\"politics\", c.n + \" · \" + title + \": \" + label + \".\");\n   } else {\n    msg(\"politics\", title + \": circumstances have changed and the decision no longer applies.\");\n   }\n  }\n }))})"
+   }
+  },
+  "run": {
+   "$fn": "run() {\n   const c = G.c[tag], decision = build();\n   const advice=historicalAdvice[id]?.(c);\n   const option=decision.opts[advice?.option??(c.tr<0?decision.opts.length-1:0)];\n   option.run();\n   if(advice)G.log.unshift({t:G.t,txt:c.n+\" · \"+option.label+\". \"+advice.reason});\n  }"
+  }
+ },
+ {
+  "id": "pacific1883Claims",
+  "y": 1883,
+  "date": 573,
+  "until": 597,
+  "history": "The nitrate economy became a major source of export revenue in Chile after the War of the Pacific.",
+  "title": "The Cost of the Dispute",
+  "cond": {
+   "$fn": "() => alive(tag) && eligible(G.c[tag])"
+  },
+  "ch": {
+   "who": {
+    "$fn": "() => [tag]"
+   },
+   "build": {
+    "$fn": "() => ({title, txt:situation, history, opts:options.map(([label, txt, effect], i) => ({\n  k:String(i), label, txt,\n  run() {\n   const c = G.c[tag];\n   if (c?.alive && eligible(c)) {\n    effect(c);\n    msg(\"politics\", c.n + \" · \" + title + \": \" + label + \".\");\n   } else {\n    msg(\"politics\", title + \": circumstances have changed and the decision no longer applies.\");\n   }\n  }\n }))})"
+   }
+  },
+  "run": {
+   "$fn": "run() {\n   const c = G.c[tag], decision = build();\n   const advice=historicalAdvice[id]?.(c);\n   const option=decision.opts[advice?.option??(c.tr<0?decision.opts.length-1:0)];\n   option.run();\n   if(advice)G.log.unshift({t:G.t,txt:c.n+\" · \"+option.label+\". \"+advice.reason});\n  }"
+  }
+ },
+ {
+  "id": "brazilAbolition",
+  "y": 1888,
+  "date": 628,
+  "until": 652,
+  "history": "Brazil abolished slavery in May 1888 with the Lei Áurea.",
+  "title": "The Golden Law",
+  "cond": {
+   "$fn": "() => alive(tag) && eligible(G.c[tag])"
+  },
+  "ch": {
+   "who": {
+    "$fn": "() => [tag]"
+   },
+   "build": {
+    "$fn": "() => ({title, txt:situation, history, opts:options.map(([label, txt, effect], i) => ({\n  k:String(i), label, txt,\n  run() {\n   const c = G.c[tag];\n   if (c?.alive && eligible(c)) {\n    effect(c);\n    msg(\"politics\", c.n + \" · \" + title + \": \" + label + \".\");\n   } else {\n    msg(\"politics\", title + \": circumstances have changed and the decision no longer applies.\");\n   }\n  }\n }))})"
+   }
+  },
+  "run": {
+   "$fn": "run() {\n   const c = G.c[tag], decision = build();\n   const advice=historicalAdvice[id]?.(c);\n   const option=decision.opts[advice?.option??(c.tr<0?decision.opts.length-1:0)];\n   option.run();\n   if(advice)G.log.unshift({t:G.t,txt:c.n+\" · \"+option.label+\". \"+advice.reason});\n  }"
+  }
+ },
+ {
+  "id": "wichale",
+  "y": 1889,
+  "date": 640,
+  "until": 664,
+  "history": "The 1889 treaty's Amharic and Italian texts differed over the role of Italy in Ethiopian foreign relations.",
+  "title": "The Treaty of Wichalē",
+  "cond": {
+   "$fn": "() => alive(tag) && eligible(G.c[tag])"
+  },
+  "ch": {
+   "who": {
+    "$fn": "() => [tag]"
+   },
+   "build": {
+    "$fn": "() => ({title, txt:situation, history, opts:options.map(([label, txt, effect], i) => ({\n  k:String(i), label, txt,\n  run() {\n   const c = G.c[tag];\n   if (c?.alive && eligible(c)) {\n    effect(c);\n    msg(\"politics\", c.n + \" · \" + title + \": \" + label + \".\");\n   } else {\n    msg(\"politics\", title + \": circumstances have changed and the decision no longer applies.\");\n   }\n  }\n }))})"
+   }
+  },
+  "run": {
+   "$fn": "run() {\n   const c = G.c[tag], decision = build();\n   const advice=historicalAdvice[id]?.(c);\n   const option=decision.opts[advice?.option??(c.tr<0?decision.opts.length-1:0)];\n   option.run();\n   if(advice)G.log.unshift({t:G.t,txt:c.n+\" · \"+option.label+\". \"+advice.reason});\n  }"
+  }
+ },
+ {
+  "id": "brazilRepublic",
+  "y": 1889,
+  "date": 646,
+  "until": 670,
+  "history": "The Brazilian monarchy fell in November 1889, and a republic was proclaimed.",
+  "title": "Empire or Republic",
+  "cond": {
+   "$fn": "() => alive(tag) && eligible(G.c[tag])"
+  },
+  "ch": {
+   "who": {
+    "$fn": "() => [tag]"
+   },
+   "build": {
+    "$fn": "() => ({title, txt:situation, history, opts:options.map(([label, txt, effect], i) => ({\n  k:String(i), label, txt,\n  run() {\n   const c = G.c[tag];\n   if (c?.alive && eligible(c)) {\n    effect(c);\n    msg(\"politics\", c.n + \" · \" + title + \": \" + label + \".\");\n   } else {\n    msg(\"politics\", title + \": circumstances have changed and the decision no longer applies.\");\n   }\n  }\n }))})"
+   }
+  },
+  "run": {
+   "$fn": "run() {\n   const c = G.c[tag], decision = build();\n   const advice=historicalAdvice[id]?.(c);\n   const option=decision.opts[advice?.option??(c.tr<0?decision.opts.length-1:0)];\n   option.run();\n   if(advice)G.log.unshift({t:G.t,txt:c.n+\" · \"+option.label+\". \"+advice.reason});\n  }"
+  }
+ },
+ {
+  "id": "brazilTransition",
+  "y": 1891,
+  "date": 661,
+  "until": 685,
+  "history": "Brazil abolished slavery in 1888 and adopted its first republican constitution in 1891. Formal citizenship left large exclusions in practice.",
+  "title": "Citizenship After Abolition",
+  "cond": {
+   "$fn": "() => alive(tag) && eligible(G.c[tag])"
+  },
+  "ch": {
+   "who": {
+    "$fn": "() => [tag]"
+   },
+   "build": {
+    "$fn": "() => ({title, txt:situation, history, opts:options.map(([label, txt, effect], i) => ({\n  k:String(i), label, txt,\n  run() {\n   const c = G.c[tag];\n   if (c?.alive && eligible(c)) {\n    effect(c);\n    msg(\"politics\", c.n + \" · \" + title + \": \" + label + \".\");\n   } else {\n    msg(\"politics\", title + \": circumstances have changed and the decision no longer applies.\");\n   }\n  }\n }))})"
+   }
+  },
+  "run": {
+   "$fn": "run() {\n   const c = G.c[tag], decision = build();\n   const advice=historicalAdvice[id]?.(c);\n   const option=decision.opts[advice?.option??(c.tr<0?decision.opts.length-1:0)];\n   option.run();\n   if(advice)G.log.unshift({t:G.t,txt:c.n+\" · \"+option.label+\". \"+advice.reason});\n  }"
+  }
+ },
+ {
+  "id": "wichaleDenounced",
+  "y": 1893,
+  "date": 685,
+  "until": 709,
+  "history": "Menelik II rejected Italy's claim to a protectorate. The dispute preceded the Battle of Adwa in 1896.",
+  "title": "The Protectorate Dispute",
+  "cond": {
+   "$fn": "() => alive(tag) && eligible(G.c[tag])"
+  },
+  "ch": {
+   "who": {
+    "$fn": "() => [tag]"
+   },
+   "build": {
+    "$fn": "() => ({title, txt:situation, history, opts:options.map(([label, txt, effect], i) => ({\n  k:String(i), label, txt,\n  run() {\n   const c = G.c[tag];\n   if (c?.alive && eligible(c)) {\n    effect(c);\n    msg(\"politics\", c.n + \" · \" + title + \": \" + label + \".\");\n   } else {\n    msg(\"politics\", title + \": circumstances have changed and the decision no longer applies.\");\n   }\n  }\n }))})"
+   }
+  },
+  "run": {
+   "$fn": "run() {\n   const c = G.c[tag], decision = build();\n   const advice=historicalAdvice[id]?.(c);\n   const option=decision.opts[advice?.option??(c.tr<0?decision.opts.length-1:0)];\n   option.run();\n   if(advice)G.log.unshift({t:G.t,txt:c.n+\" · \"+option.label+\". \"+advice.reason});\n  }"
+  }
+ },
+ {
+  "id": "wichaleUnsigned",
+  "y": 1893,
+  "date": 685,
+  "until": 709,
+  "history": "This dispatch represents a counterfactual in which the 1889 treaty was never signed.",
+  "title": "Diplomacy Without a Treaty",
+  "cond": {
+   "$fn": "() => alive(tag) && eligible(G.c[tag])"
+  },
+  "ch": {
+   "who": {
+    "$fn": "() => [tag]"
+   },
+   "build": {
+    "$fn": "() => ({title, txt:situation, history, opts:options.map(([label, txt, effect], i) => ({\n  k:String(i), label, txt,\n  run() {\n   const c = G.c[tag];\n   if (c?.alive && eligible(c)) {\n    effect(c);\n    msg(\"politics\", c.n + \" · \" + title + \": \" + label + \".\");\n   } else {\n    msg(\"politics\", title + \": circumstances have changed and the decision no longer applies.\");\n   }\n  }\n }))})"
+   }
+  },
+  "run": {
+   "$fn": "run() {\n   const c = G.c[tag], decision = build();\n   const advice=historicalAdvice[id]?.(c);\n   const option=decision.opts[advice?.option??(c.tr<0?decision.opts.length-1:0)];\n   option.run();\n   if(advice)G.log.unshift({t:G.t,txt:c.n+\" · \"+option.label+\". \"+advice.reason});\n  }"
+  }
+ },
+ {
+  "id": "panic1893",
+  "y": 1893,
+  "date": 688,
+  "until": 699,
+  "title": "Panic of 1893",
+  "history": "American railway and banking failures contributed to a severe downturn.",
+  "run": {
+   "$fn": "run(){\n  G.creditShock={until:G.t+duration, rate, worldwide};\n  msg(\"economy\", title + \". Private investment slows; central banks cushion the shock.\");\n }"
+  }
+ },
+ {
+  "id": "panic1893Relief",
+  "y": 1893,
+  "date": 688,
+  "until": 701,
+  "history": "American railway and banking failures contributed to a severe downturn.",
+  "title": "Panic of 1893: Emergency Credit",
+  "cond": {
+   "$fn": "() => alive(tag) && eligible(G.c[tag])"
+  },
+  "ch": {
+   "who": {
+    "$fn": "() => [tag]"
+   },
+   "build": {
+    "$fn": "() => ({title, txt:situation, history, opts:options.map(([label, txt, effect], i) => ({\n  k:String(i), label, txt,\n  run() {\n   const c = G.c[tag];\n   if (c?.alive && eligible(c)) {\n    effect(c);\n    msg(\"politics\", c.n + \" · \" + title + \": \" + label + \".\");\n   } else {\n    msg(\"politics\", title + \": circumstances have changed and the decision no longer applies.\");\n   }\n  }\n }))})"
+   }
+  },
+  "run": {
+   "$fn": "run() {\n   const c = G.c[tag], decision = build();\n   const advice=historicalAdvice[id]?.(c);\n   const option=decision.opts[advice?.option??(c.tr<0?decision.opts.length-1:0)];\n   option.run();\n   if(advice)G.log.unshift({t:G.t,txt:c.n+\" · \"+option.label+\". \"+advice.reason});\n  }"
+  }
+ },
+ {
+  "id": "siam1893",
+  "y": 1893,
+  "date": 690,
+  "until": 714,
+  "history": "A crisis in 1893 ended with Siam conceding claims east of the Mekong.",
+  "title": "The Mekong Crisis",
+  "cond": {
+   "$fn": "() => alive(tag) && eligible(G.c[tag])"
+  },
+  "ch": {
+   "who": {
+    "$fn": "() => [tag]"
+   },
+   "build": {
+    "$fn": "() => ({title, txt:situation, history, opts:options.map(([label, txt, effect], i) => ({\n  k:String(i), label, txt,\n  run() {\n   const c = G.c[tag];\n   if (c?.alive && eligible(c)) {\n    effect(c);\n    msg(\"politics\", c.n + \" · \" + title + \": \" + label + \".\");\n   } else {\n    msg(\"politics\", title + \": circumstances have changed and the decision no longer applies.\");\n   }\n  }\n }))})"
+   }
+  },
+  "run": {
+   "$fn": "run() {\n   const c = G.c[tag], decision = build();\n   const advice=historicalAdvice[id]?.(c);\n   const option=decision.opts[advice?.option??(c.tr<0?decision.opts.length-1:0)];\n   option.run();\n   if(advice)G.log.unshift({t:G.t,txt:c.n+\" · \"+option.label+\". \"+advice.reason});\n  }"
+  }
+ },
+ {
+  "id": "korea1894",
+  "y": 1894,
+  "date": 702,
+  "until": 726,
+  "history": "The First Sino-Japanese War began in 1894, and the Treaty of Shimonoseki ended it in 1895.",
+  "title": "The Korean Question",
+  "cond": {
+   "$fn": "() => alive(tag) && eligible(G.c[tag])"
+  },
+  "ch": {
+   "who": {
+    "$fn": "() => [tag]"
+   },
+   "build": {
+    "$fn": "() => ({title, txt:situation, history, opts:options.map(([label, txt, effect], i) => ({\n  k:String(i), label, txt,\n  run() {\n   const c = G.c[tag];\n   if (c?.alive && eligible(c)) {\n    effect(c);\n    msg(\"politics\", c.n + \" · \" + title + \": \" + label + \".\");\n   } else {\n    msg(\"politics\", title + \": circumstances have changed and the decision no longer applies.\");\n   }\n  }\n }))})"
+   }
+  },
+  "run": {
+   "$fn": "run() {\n   const c = G.c[tag], decision = build();\n   const advice=historicalAdvice[id]?.(c);\n   const option=decision.opts[advice?.option??(c.tr<0?decision.opts.length-1:0)];\n   option.run();\n   if(advice)G.log.unshift({t:G.t,txt:c.n+\" · \"+option.label+\". \"+advice.reason});\n  }"
+  }
+ },
+ {
+  "id": "dreyfus",
+  "y": 1894,
+  "date": 707,
+  "until": 731,
+  "history": "Alfred Dreyfus was convicted in 1894. His conviction was overturned in 1906.",
+  "title": "The Dreyfus Affair",
+  "cond": {
+   "$fn": "() => alive(tag) && eligible(G.c[tag])"
+  },
+  "ch": {
+   "who": {
+    "$fn": "() => [tag]"
+   },
+   "build": {
+    "$fn": "() => ({title, txt:situation, history, opts:options.map(([label, txt, effect], i) => ({\n  k:String(i), label, txt,\n  run() {\n   const c = G.c[tag];\n   if (c?.alive && eligible(c)) {\n    effect(c);\n    msg(\"politics\", c.n + \" · \" + title + \": \" + label + \".\");\n   } else {\n    msg(\"politics\", title + \": circumstances have changed and the decision no longer applies.\");\n   }\n  }\n }))})"
+   }
+  },
+  "run": {
+   "$fn": "run() {\n   const c = G.c[tag], decision = build();\n   const advice=historicalAdvice[id]?.(c);\n   const option=decision.opts[advice?.option??(c.tr<0?decision.opts.length-1:0)];\n   option.run();\n   if(advice)G.log.unshift({t:G.t,txt:c.n+\" · \"+option.label+\". \"+advice.reason});\n  }"
+  }
+ },
+ {
+  "id": "siam1896",
+  "y": 1896,
+  "date": 720,
+  "until": 744,
+  "history": "Britain and France reached an agreement concerning Siam in January 1896.",
+  "title": "An International Understanding",
+  "cond": {
+   "$fn": "() => alive(tag) && eligible(G.c[tag])"
+  },
+  "ch": {
+   "who": {
+    "$fn": "() => [tag]"
+   },
+   "build": {
+    "$fn": "() => ({title, txt:situation, history, opts:options.map(([label, txt, effect], i) => ({\n  k:String(i), label, txt,\n  run() {\n   const c = G.c[tag];\n   if (c?.alive && eligible(c)) {\n    effect(c);\n    msg(\"politics\", c.n + \" · \" + title + \": \" + label + \".\");\n   } else {\n    msg(\"politics\", title + \": circumstances have changed and the decision no longer applies.\");\n   }\n  }\n }))})"
+   }
+  },
+  "run": {
+   "$fn": "run() {\n   const c = G.c[tag], decision = build();\n   const advice=historicalAdvice[id]?.(c);\n   const option=decision.opts[advice?.option??(c.tr<0?decision.opts.length-1:0)];\n   option.run();\n   if(advice)G.log.unshift({t:G.t,txt:c.n+\" · \"+option.label+\". \"+advice.reason});\n  }"
+  }
+ },
+ {
+  "id": "adwa",
+  "y": 1896,
+  "date": 722,
+  "until": 746,
+  "history": "Ethiopia defeated Italy at Adwa in 1896 and secured international recognition of its independence.",
+  "title": "Ethiopian Sovereignty",
+  "cond": {
+   "$fn": "() => alive(tag) && eligible(G.c[tag])"
+  },
+  "ch": {
+   "who": {
+    "$fn": "() => [tag]"
+   },
+   "build": {
+    "$fn": "() => ({title, txt:situation, history, opts:options.map(([label, txt, effect], i) => ({\n  k:String(i), label, txt,\n  run() {\n   const c = G.c[tag];\n   if (c?.alive && eligible(c)) {\n    effect(c);\n    msg(\"politics\", c.n + \" · \" + title + \": \" + label + \".\");\n   } else {\n    msg(\"politics\", title + \": circumstances have changed and the decision no longer applies.\");\n   }\n  }\n }))})"
+   }
+  },
+  "run": {
+   "$fn": "run() {\n   const c = G.c[tag], decision = build();\n   const advice=historicalAdvice[id]?.(c);\n   const option=decision.opts[advice?.option??(c.tr<0?decision.opts.length-1:0)];\n   option.run();\n   if(advice)G.log.unshift({t:G.t,txt:c.n+\" · \"+option.label+\". \"+advice.reason});\n  }"
+  }
+ },
+ {
+  "id": "fashoda",
+  "y": 1898,
+  "date": 752,
+  "until": 776,
+  "history": "France withdrew from Fashoda rather than risk a war with Britain.",
+  "title": "The Fashoda Crisis",
+  "cond": {
+   "$fn": "() => alive(tag) && eligible(G.c[tag])"
+  },
+  "ch": {
+   "who": {
+    "$fn": "() => [tag]"
+   },
+   "build": {
+    "$fn": "() => ({title, txt:situation, history, opts:options.map(([label, txt, effect], i) => ({\n  k:String(i), label, txt,\n  run() {\n   const c = G.c[tag];\n   if (c?.alive && eligible(c)) {\n    effect(c);\n    msg(\"politics\", c.n + \" · \" + title + \": \" + label + \".\");\n   } else {\n    msg(\"politics\", title + \": circumstances have changed and the decision no longer applies.\");\n   }\n  }\n }))})"
+   }
+  },
+  "run": {
+   "$fn": "run() {\n   const c = G.c[tag], decision = build();\n   const advice=historicalAdvice[id]?.(c);\n   const option=decision.opts[advice?.option??(c.tr<0?decision.opts.length-1:0)];\n   option.run();\n   if(advice)G.log.unshift({t:G.t,txt:c.n+\" · \"+option.label+\". \"+advice.reason});\n  }"
+  }
+ },
+ {
+  "id": "hague1899",
+  "y": 1899,
+  "date": 760,
+  "until": 784,
+  "history": "The 1899 conference created the Permanent Court of Arbitration. It did not secure general disarmament.",
+  "title": "The Hague Peace Conference",
+  "cond": {
+   "$fn": "() => alive(tag) && eligible(G.c[tag])"
+  },
+  "ch": {
+   "who": {
+    "$fn": "() => [tag]"
+   },
+   "build": {
+    "$fn": "() => ({title, txt:situation, history, opts:options.map(([label, txt, effect], i) => ({\n  k:String(i), label, txt,\n  run() {\n   const c = G.c[tag];\n   if (c?.alive && eligible(c)) {\n    effect(c);\n    msg(\"politics\", c.n + \" · \" + title + \": \" + label + \".\");\n   } else {\n    msg(\"politics\", title + \": circumstances have changed and the decision no longer applies.\");\n   }\n  }\n }))})"
+   }
+  },
+  "run": {
+   "$fn": "run() {\n   const c = G.c[tag], decision = build();\n   const advice=historicalAdvice[id]?.(c);\n   const option=decision.opts[advice?.option??(c.tr<0?decision.opts.length-1:0)];\n   option.run();\n   if(advice)G.log.unshift({t:G.t,txt:c.n+\" · \"+option.label+\". \"+advice.reason});\n  }"
+  }
+ },
+ {
+  "id": "norway1905",
+  "y": 1905,
+  "date": 833,
+  "until": 857,
+  "history": "In 1905 Sweden accepted the dissolution after a Norwegian referendum and negotiations.",
+  "title": "The Norwegian Union",
+  "cond": {
+   "$fn": "() => alive(tag) && eligible(G.c[tag])"
+  },
+  "ch": {
+   "who": {
+    "$fn": "() => [tag]"
+   },
+   "build": {
+    "$fn": "() => ({title, txt:situation, history, opts:options.map(([label, txt, effect], i) => ({\n  k:String(i), label, txt,\n  run() {\n   const c = G.c[tag];\n   if (c?.alive && eligible(c)) {\n    effect(c);\n    msg(\"politics\", c.n + \" · \" + title + \": \" + label + \".\");\n   } else {\n    msg(\"politics\", title + \": circumstances have changed and the decision no longer applies.\");\n   }\n  }\n }))})"
+   }
+  },
+  "run": {
+   "$fn": "run() {\n   const c = G.c[tag], decision = build();\n   const advice=historicalAdvice[id]?.(c);\n   const option=decision.opts[advice?.option??(c.tr<0?decision.opts.length-1:0)];\n   option.run();\n   if(advice)G.log.unshift({t:G.t,txt:c.n+\" · \"+option.label+\". \"+advice.reason});\n  }"
+  }
+ },
+ {
+  "id": "russian1905",
+  "y": 1905,
+  "date": 837,
+  "until": 861,
+  "history": "Nicholas II issued the October Manifesto in 1905, promising civil liberties and a legislative Duma.",
+  "title": "The October Manifesto",
+  "cond": {
+   "$fn": "() => alive(tag) && eligible(G.c[tag])"
+  },
+  "ch": {
+   "who": {
+    "$fn": "() => [tag]"
+   },
+   "build": {
+    "$fn": "() => ({title, txt:situation, history, opts:options.map(([label, txt, effect], i) => ({\n  k:String(i), label, txt,\n  run() {\n   const c = G.c[tag];\n   if (c?.alive && eligible(c)) {\n    effect(c);\n    msg(\"politics\", c.n + \" · \" + title + \": \" + label + \".\");\n   } else {\n    msg(\"politics\", title + \": circumstances have changed and the decision no longer applies.\");\n   }\n  }\n }))})"
+   }
+  },
+  "run": {
+   "$fn": "run() {\n   const c = G.c[tag], decision = build();\n   const advice=historicalAdvice[id]?.(c);\n   const option=decision.opts[advice?.option??(c.tr<0?decision.opts.length-1:0)];\n   option.run();\n   if(advice)G.log.unshift({t:G.t,txt:c.n+\" · \"+option.label+\". \"+advice.reason});\n  }"
+  }
+ },
+ {
+  "id": "persianConstitution",
+  "y": 1906,
+  "date": 847,
+  "until": 871,
+  "history": "The shah granted a constitution in 1906, and the first Majles convened that year.",
+  "title": "The Persian Constitution",
+  "cond": {
+   "$fn": "() => alive(tag) && eligible(G.c[tag])"
+  },
+  "ch": {
+   "who": {
+    "$fn": "() => [tag]"
+   },
+   "build": {
+    "$fn": "() => ({title, txt:situation, history, opts:options.map(([label, txt, effect], i) => ({\n  k:String(i), label, txt,\n  run() {\n   const c = G.c[tag];\n   if (c?.alive && eligible(c)) {\n    effect(c);\n    msg(\"politics\", c.n + \" · \" + title + \": \" + label + \".\");\n   } else {\n    msg(\"politics\", title + \": circumstances have changed and the decision no longer applies.\");\n   }\n  }\n }))})"
+   }
+  },
+  "run": {
+   "$fn": "run() {\n   const c = G.c[tag], decision = build();\n   const advice=historicalAdvice[id]?.(c);\n   const option=decision.opts[advice?.option??(c.tr<0?decision.opts.length-1:0)];\n   option.run();\n   if(advice)G.log.unshift({t:G.t,txt:c.n+\" · \"+option.label+\". \"+advice.reason});\n  }"
+  }
+ },
+ {
+  "id": "panic1907",
+  "y": 1907,
+  "date": 861,
+  "until": 872,
+  "title": "Panic of 1907",
+  "history": "Runs on American trust companies disrupted the financial system.",
+  "run": {
+   "$fn": "run(){\n  G.creditShock={until:G.t+duration, rate, worldwide};\n  msg(\"economy\", title + \". Private investment slows; central banks cushion the shock.\");\n }"
+  }
+ },
+ {
+  "id": "panic1907Relief",
+  "y": 1907,
+  "date": 861,
+  "until": 868,
+  "history": "Runs on American trust companies disrupted the financial system.",
+  "title": "Panic of 1907: Emergency Credit",
+  "cond": {
+   "$fn": "() => alive(tag) && eligible(G.c[tag])"
+  },
+  "ch": {
+   "who": {
+    "$fn": "() => [tag]"
+   },
+   "build": {
+    "$fn": "() => ({title, txt:situation, history, opts:options.map(([label, txt, effect], i) => ({\n  k:String(i), label, txt,\n  run() {\n   const c = G.c[tag];\n   if (c?.alive && eligible(c)) {\n    effect(c);\n    msg(\"politics\", c.n + \" · \" + title + \": \" + label + \".\");\n   } else {\n    msg(\"politics\", title + \": circumstances have changed and the decision no longer applies.\");\n   }\n  }\n }))})"
+   }
+  },
+  "run": {
+   "$fn": "run() {\n   const c = G.c[tag], decision = build();\n   const advice=historicalAdvice[id]?.(c);\n   const option=decision.opts[advice?.option??(c.tr<0?decision.opts.length-1:0)];\n   option.run();\n   if(advice)G.log.unshift({t:G.t,txt:c.n+\" · \"+option.label+\". \"+advice.reason});\n  }"
+  }
+ },
+ {
+  "id": "youngTurks",
+  "y": 1908,
+  "date": 870,
+  "until": 894,
+  "history": "The Young Turk Revolution restored the Ottoman constitution in 1908.",
+  "title": "The Young Turk Revolution",
+  "cond": {
+   "$fn": "() => alive(tag) && eligible(G.c[tag])"
+  },
+  "ch": {
+   "who": {
+    "$fn": "() => [tag]"
+   },
+   "build": {
+    "$fn": "() => ({title, txt:situation, history, opts:options.map(([label, txt, effect], i) => ({\n  k:String(i), label, txt,\n  run() {\n   const c = G.c[tag];\n   if (c?.alive && eligible(c)) {\n    effect(c);\n    msg(\"politics\", c.n + \" · \" + title + \": \" + label + \".\");\n   } else {\n    msg(\"politics\", title + \": circumstances have changed and the decision no longer applies.\");\n   }\n  }\n }))})"
+   }
+  },
+  "run": {
+   "$fn": "run() {\n   const c = G.c[tag], decision = build();\n   const advice=historicalAdvice[id]?.(c);\n   const option=decision.opts[advice?.option??(c.tr<0?decision.opts.length-1:0)];\n   option.run();\n   if(advice)G.log.unshift({t:G.t,txt:c.n+\" · \"+option.label+\". \"+advice.reason});\n  }"
+  }
+ },
+ {
+  "id": "congoReform",
+  "y": 1908,
+  "date": 874,
+  "until": 898,
+  "history": "Belgium annexed the Congo Free State in 1908 following international criticism of its administration and abuses.",
+  "title": "Responsibility for the Congo",
+  "cond": {
+   "$fn": "() => alive(tag) && eligible(G.c[tag])"
+  },
+  "ch": {
+   "who": {
+    "$fn": "() => [tag]"
+   },
+   "build": {
+    "$fn": "() => ({title, txt:situation, history, opts:options.map(([label, txt, effect], i) => ({\n  k:String(i), label, txt,\n  run() {\n   const c = G.c[tag];\n   if (c?.alive && eligible(c)) {\n    effect(c);\n    msg(\"politics\", c.n + \" · \" + title + \": \" + label + \".\");\n   } else {\n    msg(\"politics\", title + \": circumstances have changed and the decision no longer applies.\");\n   }\n  }\n }))})"
+   }
+  },
+  "run": {
+   "$fn": "run() {\n   const c = G.c[tag], decision = build();\n   const advice=historicalAdvice[id]?.(c);\n   const option=decision.opts[advice?.option??(c.tr<0?decision.opts.length-1:0)];\n   option.run();\n   if(advice)G.log.unshift({t:G.t,txt:c.n+\" · \"+option.label+\". \"+advice.reason});\n  }"
+  }
+ },
+ {
+  "id": "mexicanRevolution",
+  "y": 1910,
+  "date": 898,
+  "until": 922,
+  "history": "The 1910 revolt against Porfirio Díaz began a long revolutionary struggle.",
+  "title": "The Mexican Revolution",
+  "cond": {
+   "$fn": "() => alive(tag) && eligible(G.c[tag])"
+  },
+  "ch": {
+   "who": {
+    "$fn": "() => [tag]"
+   },
+   "build": {
+    "$fn": "() => ({title, txt:situation, history, opts:options.map(([label, txt, effect], i) => ({\n  k:String(i), label, txt,\n  run() {\n   const c = G.c[tag];\n   if (c?.alive && eligible(c)) {\n    effect(c);\n    msg(\"politics\", c.n + \" · \" + title + \": \" + label + \".\");\n   } else {\n    msg(\"politics\", title + \": circumstances have changed and the decision no longer applies.\");\n   }\n  }\n }))})"
+   }
+  },
+  "run": {
+   "$fn": "run() {\n   const c = G.c[tag], decision = build();\n   const advice=historicalAdvice[id]?.(c);\n   const option=decision.opts[advice?.option??(c.tr<0?decision.opts.length-1:0)];\n   option.run();\n   if(advice)G.log.unshift({t:G.t,txt:c.n+\" · \"+option.label+\". \"+advice.reason});\n  }"
+  }
+ },
+ {
+  "id": "tripoli1911",
+  "y": 1911,
+  "date": 908,
+  "until": 932,
+  "history": "Italy declared war in 1911 and took control of Libya under the 1912 peace settlement.",
+  "title": "The Italian Ultimatum",
+  "cond": {
+   "$fn": "() => alive(tag) && eligible(G.c[tag])"
+  },
+  "ch": {
+   "who": {
+    "$fn": "() => [tag]"
+   },
+   "build": {
+    "$fn": "() => ({title, txt:situation, history, opts:options.map(([label, txt, effect], i) => ({\n  k:String(i), label, txt,\n  run() {\n   const c = G.c[tag];\n   if (c?.alive && eligible(c)) {\n    effect(c);\n    msg(\"politics\", c.n + \" · \" + title + \": \" + label + \".\");\n   } else {\n    msg(\"politics\", title + \": circumstances have changed and the decision no longer applies.\");\n   }\n  }\n }))})"
+   }
+  },
+  "run": {
+   "$fn": "run() {\n   const c = G.c[tag], decision = build();\n   const advice=historicalAdvice[id]?.(c);\n   const option=decision.opts[advice?.option??(c.tr<0?decision.opts.length-1:0)];\n   option.run();\n   if(advice)G.log.unshift({t:G.t,txt:c.n+\" · \"+option.label+\". \"+advice.reason});\n  }"
+  }
+ },
+ {
+  "id": "xinhai",
+  "y": 1911,
+  "date": 909,
+  "until": 933,
+  "history": "The revolution began in 1911. The Qing emperor abdicated in February 1912.",
+  "title": "The Xinhai Revolution",
+  "cond": {
+   "$fn": "() => alive(tag) && eligible(G.c[tag])"
+  },
+  "ch": {
+   "who": {
+    "$fn": "() => [tag]"
+   },
+   "build": {
+    "$fn": "() => ({title, txt:situation, history, opts:options.map(([label, txt, effect], i) => ({\n  k:String(i), label, txt,\n  run() {\n   const c = G.c[tag];\n   if (c?.alive && eligible(c)) {\n    effect(c);\n    msg(\"politics\", c.n + \" · \" + title + \": \" + label + \".\");\n   } else {\n    msg(\"politics\", title + \": circumstances have changed and the decision no longer applies.\");\n   }\n  }\n }))})"
+   }
+  },
+  "run": {
+   "$fn": "run() {\n   const c = G.c[tag], decision = build();\n   const advice=historicalAdvice[id]?.(c);\n   const option=decision.opts[advice?.option??(c.tr<0?decision.opts.length-1:0)];\n   option.run();\n   if(advice)G.log.unshift({t:G.t,txt:c.n+\" · \"+option.label+\". \"+advice.reason});\n  }"
+  }
+ },
+ {
+  "id": "july1914",
+  "y": 1914,
+  "date": 942,
+  "until": 953,
+  "history": "In 1914 Austria-Hungary's ultimatum to Serbia and the failure of diplomacy led to a wider war.",
+  "title": "The July Crisis",
+  "cond": {
+   "$fn": "() => alive(tag) && eligible(G.c[tag])"
+  },
+  "ch": {
+   "who": {
+    "$fn": "() => [tag]"
+   },
+   "build": {
+    "$fn": "() => ({title, txt:situation, history, opts:options.map(([label, txt, effect], i) => ({\n  k:String(i), label, txt,\n  run() {\n   const c = G.c[tag];\n   if (c?.alive && eligible(c)) {\n    effect(c);\n    msg(\"politics\", c.n + \" · \" + title + \": \" + label + \".\");\n   } else {\n    msg(\"politics\", title + \": circumstances have changed and the decision no longer applies.\");\n   }\n  }\n }))})"
+   }
+  },
+  "run": {
+   "$fn": "()=>{\n const c=G.c.AUS,ser=G.c.SER;\n const involved=Object.values(G.c).filter(n=>isGP(n.tag));\n const rivalBlocs=involved.some(n=>julyTies(n,[c.tag],[\"SER\"])>=4)&&involved.some(n=>julyTies(n,[\"SER\"],[c.tag])>=4);\n if((c.rel.SER||0)<-25&&rivalBlocs)startJulyWar(c);\n else {\n  hr(\"SER\",20)(c);hr(\"RUS\",20)(c);\n  msg(\"diplomacy\",c.n+\" seeks mediation with \"+ser.n+\".\");\n }\n}"
+  }
+ },
+ {
+  "id": "suffrage",
+  "y": 1918,
+  "date": 985,
+  "until": 1009,
+  "history": "The Representation of the People Act 1918 enfranchised most adult men and some women. Equal voting terms followed in 1928.",
+  "title": "A Wider Franchise",
+  "cond": {
+   "$fn": "() => alive(tag) && eligible(G.c[tag])"
+  },
+  "ch": {
+   "who": {
+    "$fn": "() => [tag]"
+   },
+   "build": {
+    "$fn": "() => ({title, txt:situation, history, opts:options.map(([label, txt, effect], i) => ({\n  k:String(i), label, txt,\n  run() {\n   const c = G.c[tag];\n   if (c?.alive && eligible(c)) {\n    effect(c);\n    msg(\"politics\", c.n + \" · \" + title + \": \" + label + \".\");\n   } else {\n    msg(\"politics\", title + \": circumstances have changed and the decision no longer applies.\");\n   }\n  }\n }))})"
+   }
+  },
+  "run": {
+   "$fn": "run() {\n   const c = G.c[tag], decision = build();\n   const advice=historicalAdvice[id]?.(c);\n   const option=decision.opts[advice?.option??(c.tr<0?decision.opts.length-1:0)];\n   option.run();\n   if(advice)G.log.unshift({t:G.t,txt:c.n+\" · \"+option.label+\". \"+advice.reason});\n  }"
+  }
+ },
+ {
+  "id": "influenza1918",
+  "y": 1918,
+  "date": 992,
+  "until": 1003,
+  "title": "Influenza Pandemic",
+  "history": "The 1918–19 influenza pandemic spread around the world in several waves.",
+  "run": {
+   "$fn": "run(){G.influenzaUntil=G.t+12;msg(\"politics\",\"Influenza pandemic: population growth falls for twelve months. Hospitals reduce the demographic penalty.\");}"
+  }
+ },
+ {
+  "id": "washingtonNaval",
+  "y": 1922,
+  "date": 1033,
+  "until": 1057,
+  "history": "The Five-Power Treaty signed in 1922 set limits on capital-ship tonnage for Britain, the United States, Japan, France and Italy.",
+  "title": "The Washington Naval Treaty",
+  "cond": {
+   "$fn": "() => alive(tag) && eligible(G.c[tag])"
+  },
+  "ch": {
+   "who": {
+    "$fn": "() => [tag]"
+   },
+   "build": {
+    "$fn": "() => ({title, txt:situation, history, opts:options.map(([label, txt, effect], i) => ({\n  k:String(i), label, txt,\n  run() {\n   const c = G.c[tag];\n   if (c?.alive && eligible(c)) {\n    effect(c);\n    msg(\"politics\", c.n + \" · \" + title + \": \" + label + \".\");\n   } else {\n    msg(\"politics\", title + \": circumstances have changed and the decision no longer applies.\");\n   }\n  }\n }))})"
+   }
+  },
+  "run": {
+   "$fn": "run() {\n   const c = G.c[tag], decision = build();\n   const advice=historicalAdvice[id]?.(c);\n   const option=decision.opts[advice?.option??(c.tr<0?decision.opts.length-1:0)];\n   option.run();\n   if(advice)G.log.unshift({t:G.t,txt:c.n+\" · \"+option.label+\". \"+advice.reason});\n  }"
+  }
+ },
+ {
+  "id": "crash1929",
+  "y": 1929,
+  "date": 1125,
+  "until": 1136,
+  "title": "Stock Market Crash of 1929",
+  "history": "The Wall Street crash accompanied the onset of a prolonged international depression.",
+  "run": {
+   "$fn": "run(){\n  G.creditShock={until:G.t+duration, rate, worldwide};\n  msg(\"economy\", title + \". Private investment slows; central banks cushion the shock.\");\n }"
+  }
+ },
+ {
+  "id": "crash1929Relief",
+  "y": 1929,
+  "date": 1125,
+  "until": 1154,
+  "history": "The Wall Street crash accompanied the onset of a prolonged international depression.",
+  "title": "Stock Market Crash of 1929: Emergency Credit",
+  "cond": {
+   "$fn": "() => alive(tag) && eligible(G.c[tag])"
+  },
+  "ch": {
+   "who": {
+    "$fn": "() => [tag]"
+   },
+   "build": {
+    "$fn": "() => ({title, txt:situation, history, opts:options.map(([label, txt, effect], i) => ({\n  k:String(i), label, txt,\n  run() {\n   const c = G.c[tag];\n   if (c?.alive && eligible(c)) {\n    effect(c);\n    msg(\"politics\", c.n + \" · \" + title + \": \" + label + \".\");\n   } else {\n    msg(\"politics\", title + \": circumstances have changed and the decision no longer applies.\");\n   }\n  }\n }))})"
+   }
+  },
+  "run": {
+   "$fn": "run() {\n   const c = G.c[tag], decision = build();\n   const advice=historicalAdvice[id]?.(c);\n   const option=decision.opts[advice?.option??(c.tr<0?decision.opts.length-1:0)];\n   option.run();\n   if(advice)G.log.unshift({t:G.t,txt:c.n+\" · \"+option.label+\". \"+advice.reason});\n  }"
+  }
+ },
+ {
+  "id": "gold1931",
+  "y": 1931,
+  "date": 1148,
+  "until": 1172,
+  "history": "Britain suspended gold convertibility in September 1931.",
+  "title": "Sterling Under Pressure",
+  "cond": {
+   "$fn": "() => alive(tag) && eligible(G.c[tag])"
+  },
+  "ch": {
+   "who": {
+    "$fn": "() => [tag]"
+   },
+   "build": {
+    "$fn": "() => ({title, txt:situation, history, opts:options.map(([label, txt, effect], i) => ({\n  k:String(i), label, txt,\n  run() {\n   const c = G.c[tag];\n   if (c?.alive && eligible(c)) {\n    effect(c);\n    msg(\"politics\", c.n + \" · \" + title + \": \" + label + \".\");\n   } else {\n    msg(\"politics\", title + \": circumstances have changed and the decision no longer applies.\");\n   }\n  }\n }))})"
+   }
+  },
+  "run": {
+   "$fn": "run() {\n   const c = G.c[tag], decision = build();\n   const advice=historicalAdvice[id]?.(c);\n   const option=decision.opts[advice?.option??(c.tr<0?decision.opts.length-1:0)];\n   option.run();\n   if(advice)G.log.unshift({t:G.t,txt:c.n+\" · \"+option.label+\". \"+advice.reason});\n  }"
+  }
+ },
+ {
+  "id": "newDeal",
+  "y": 1933,
+  "date": 1166,
+  "until": 1190,
+  "history": "The Roosevelt administration passed a series of banking, relief and recovery measures in 1933.",
+  "title": "The First Hundred Days",
+  "cond": {
+   "$fn": "() => alive(tag) && eligible(G.c[tag])"
+  },
+  "ch": {
+   "who": {
+    "$fn": "() => [tag]"
+   },
+   "build": {
+    "$fn": "() => ({title, txt:situation, history, opts:options.map(([label, txt, effect], i) => ({\n  k:String(i), label, txt,\n  run() {\n   const c = G.c[tag];\n   if (c?.alive && eligible(c)) {\n    effect(c);\n    msg(\"politics\", c.n + \" · \" + title + \": \" + label + \".\");\n   } else {\n    msg(\"politics\", title + \": circumstances have changed and the decision no longer applies.\");\n   }\n  }\n }))})"
+   }
+  },
+  "run": {
+   "$fn": "run() {\n   const c = G.c[tag], decision = build();\n   const advice=historicalAdvice[id]?.(c);\n   const option=decision.opts[advice?.option??(c.tr<0?decision.opts.length-1:0)];\n   option.run();\n   if(advice)G.log.unshift({t:G.t,txt:c.n+\" · \"+option.label+\". \"+advice.reason});\n  }"
+  }
+ },
+ {
+  "id": "persianBudget",
+  "y": 1907,
+  "date": 861,
+  "until": 885,
+  "history": "In the constitutional period, the Majles asserted authority over state expenditure.",
+  "title": "Who approves the budget?",
+  "cond": {
+   "$fn": "() => alive(tag) && eligible(G.c[tag])"
+  },
+  "ch": {
+   "who": {
+    "$fn": "() => [tag]"
+   },
+   "build": {
+    "$fn": "() => ({title, txt:situation, history, opts:options.map(([label, txt, effect], i) => ({\n  k:String(i), label, txt,\n  run() {\n   const c = G.c[tag];\n   if (c?.alive && eligible(c)) {\n    effect(c);\n    msg(\"politics\", c.n + \" · \" + title + \": \" + label + \".\");\n   } else {\n    msg(\"politics\", title + \": circumstances have changed and the decision no longer applies.\");\n   }\n  }\n }))})"
+   }
+  },
+  "run": {
+   "$fn": "run() {\n   const c = G.c[tag], decision = build();\n   const advice=historicalAdvice[id]?.(c);\n   const option=decision.opts[advice?.option??(c.tr<0?decision.opts.length-1:0)];\n   option.run();\n   if(advice)G.log.unshift({t:G.t,txt:c.n+\" · \"+option.label+\". \"+advice.reason});\n  }"
+  }
+ },
+ {
+  "id": "persianPetition",
+  "y": 1908,
+  "date": 869,
+  "until": 893,
+  "history": "The conflict over constitutional authority intensified in 1908. This petition represents an alternative course.",
+  "title": "An accounting petition",
+  "cond": {
+   "$fn": "() => alive(tag) && eligible(G.c[tag])"
+  },
+  "ch": {
+   "who": {
+    "$fn": "() => [tag]"
+   },
+   "build": {
+    "$fn": "() => ({title, txt:situation, history, opts:options.map(([label, txt, effect], i) => ({\n  k:String(i), label, txt,\n  run() {\n   const c = G.c[tag];\n   if (c?.alive && eligible(c)) {\n    effect(c);\n    msg(\"politics\", c.n + \" · \" + title + \": \" + label + \".\");\n   } else {\n    msg(\"politics\", title + \": circumstances have changed and the decision no longer applies.\");\n   }\n  }\n }))})"
+   }
+  },
+  "run": {
+   "$fn": "run() {\n   const c = G.c[tag], decision = build();\n   const advice=historicalAdvice[id]?.(c);\n   const option=decision.opts[advice?.option??(c.tr<0?decision.opts.length-1:0)];\n   option.run();\n   if(advice)G.log.unshift({t:G.t,txt:c.n+\" · \"+option.label+\". \"+advice.reason});\n  }"
+  }
+ },
+ {
+  "id": "koreanNeutrality",
+  "y": 1894,
+  "date": 703,
+  "until": 727,
+  "history": "Japan and Qing China went to war in 1894 amid competition over Korea.",
+  "title": "Korea between two powers",
+  "cond": {
+   "$fn": "() => alive(tag) && eligible(G.c[tag])"
+  },
+  "ch": {
+   "who": {
+    "$fn": "() => [tag]"
+   },
+   "build": {
+    "$fn": "() => ({title, txt:situation, history, opts:options.map(([label, txt, effect], i) => ({\n  k:String(i), label, txt,\n  run() {\n   const c = G.c[tag];\n   if (c?.alive && eligible(c)) {\n    effect(c);\n    msg(\"politics\", c.n + \" · \" + title + \": \" + label + \".\");\n   } else {\n    msg(\"politics\", title + \": circumstances have changed and the decision no longer applies.\");\n   }\n  }\n }))})"
+   }
+  },
+  "run": {
+   "$fn": "run() {\n   const c = G.c[tag], decision = build();\n   const advice=historicalAdvice[id]?.(c);\n   const option=decision.opts[advice?.option??(c.tr<0?decision.opts.length-1:0)];\n   option.run();\n   if(advice)G.log.unshift({t:G.t,txt:c.n+\" · \"+option.label+\". \"+advice.reason});\n  }"
+  }
+ },
+ {
+  "id": "koreanMovement",
+  "y": 1919,
+  "date": 998,
+  "until": 1022,
+  "history": "The March First movement publicly demanded Korean independence from Japanese colonial rule in 1919.",
+  "title": "Petitions for Korean independence",
+  "cond": {
+   "$fn": "() => alive(tag) && eligible(G.c[tag])"
+  },
+  "ch": {
+   "who": {
+    "$fn": "() => [tag]"
+   },
+   "build": {
+    "$fn": "() => ({title, txt:situation, history, opts:options.map(([label, txt, effect], i) => ({\n  k:String(i), label, txt,\n  run() {\n   const c = G.c[tag];\n   if (c?.alive && eligible(c)) {\n    effect(c);\n    msg(\"politics\", c.n + \" · \" + title + \": \" + label + \".\");\n   } else {\n    msg(\"politics\", title + \": circumstances have changed and the decision no longer applies.\");\n   }\n  }\n }))})"
+   }
+  },
+  "run": {
+   "$fn": "run() {\n   const c = G.c[tag], decision = build();\n   const advice=historicalAdvice[id]?.(c);\n   const option=decision.opts[advice?.option??(c.tr<0?decision.opts.length-1:0)];\n   option.run();\n   if(advice)G.log.unshift({t:G.t,txt:c.n+\" · \"+option.label+\". \"+advice.reason});\n  }"
+  }
+ },
+ {
+  "id": "ethiopianMissions",
+  "y": 1896,
+  "date": 722,
+  "until": 746,
+  "history": "Ethiopia pursued international recognition of its sovereignty in the 1890s. This choice represents diplomacy without a live Italian treaty dispute.",
+  "title": "Ethiopia’s foreign missions",
+  "cond": {
+   "$fn": "() => alive(tag) && eligible(G.c[tag])"
+  },
+  "ch": {
+   "who": {
+    "$fn": "() => [tag]"
+   },
+   "build": {
+    "$fn": "() => ({title, txt:situation, history, opts:options.map(([label, txt, effect], i) => ({\n  k:String(i), label, txt,\n  run() {\n   const c = G.c[tag];\n   if (c?.alive && eligible(c)) {\n    effect(c);\n    msg(\"politics\", c.n + \" · \" + title + \": \" + label + \".\");\n   } else {\n    msg(\"politics\", title + \": circumstances have changed and the decision no longer applies.\");\n   }\n  }\n }))})"
+   }
+  },
+  "run": {
+   "$fn": "run() {\n   const c = G.c[tag], decision = build();\n   const advice=historicalAdvice[id]?.(c);\n   const option=decision.opts[advice?.option??(c.tr<0?decision.opts.length-1:0)];\n   option.run();\n   if(advice)G.log.unshift({t:G.t,txt:c.n+\" · \"+option.label+\". \"+advice.reason});\n  }"
+  }
+ },
+ {
+  "id": "saltProtests",
+  "y": 1930,
+  "date": 1130,
+  "until": 1154,
+  "history": "The Salt March of 1930 challenged the British monopoly and tax on salt.",
+  "title": "Civil disobedience in India",
+  "cond": {
+   "$fn": "() => alive(tag) && eligible(G.c[tag])"
+  },
+  "ch": {
+   "who": {
+    "$fn": "() => [tag]"
+   },
+   "build": {
+    "$fn": "() => ({title, txt:situation, history, opts:options.map(([label, txt, effect], i) => ({\n  k:String(i), label, txt,\n  run() {\n   const c = G.c[tag];\n   if (c?.alive && eligible(c)) {\n    effect(c);\n    msg(\"politics\", c.n + \" · \" + title + \": \" + label + \".\");\n   } else {\n    msg(\"politics\", title + \": circumstances have changed and the decision no longer applies.\");\n   }\n  }\n }))})"
+   }
+  },
+  "run": {
+   "$fn": "run() {\n   const c = G.c[tag], decision = build();\n   const advice=historicalAdvice[id]?.(c);\n   const option=decision.opts[advice?.option??(c.tr<0?decision.opts.length-1:0)];\n   option.run();\n   if(advice)G.log.unshift({t:G.t,txt:c.n+\" · \"+option.label+\". \"+advice.reason});\n  }"
+  }
+ },
+ {
+  "id": "indiaTalks",
+  "y": 1931,
+  "date": 1142,
+  "until": 1166,
+  "history": "The Gandhi–Irwin Pact of 1931 allowed negotiations to proceed after the civil disobedience campaign.",
+  "title": "The terms of negotiation",
+  "cond": {
+   "$fn": "() => alive(tag) && eligible(G.c[tag])"
+  },
+  "ch": {
+   "who": {
+    "$fn": "() => [tag]"
+   },
+   "build": {
+    "$fn": "() => ({title, txt:situation, history, opts:options.map(([label, txt, effect], i) => ({\n  k:String(i), label, txt,\n  run() {\n   const c = G.c[tag];\n   if (c?.alive && eligible(c)) {\n    effect(c);\n    msg(\"politics\", c.n + \" · \" + title + \": \" + label + \".\");\n   } else {\n    msg(\"politics\", title + \": circumstances have changed and the decision no longer applies.\");\n   }\n  }\n }))})"
+   }
+  },
+  "run": {
+   "$fn": "run() {\n   const c = G.c[tag], decision = build();\n   const advice=historicalAdvice[id]?.(c);\n   const option=decision.opts[advice?.option??(c.tr<0?decision.opts.length-1:0)];\n   option.run();\n   if(advice)G.log.unshift({t:G.t,txt:c.n+\" · \"+option.label+\". \"+advice.reason});\n  }"
+  }
+ },
+ {
+  "id": "chileDepression",
+  "y": 1930,
+  "date": 1128,
+  "until": 1152,
+  "history": "The Depression severely affected Chile's export industries and employment.",
+  "title": "Relief during the export downturn",
+  "cond": {
+   "$fn": "() => alive(tag) && eligible(G.c[tag])"
+  },
+  "ch": {
+   "who": {
+    "$fn": "() => [tag]"
+   },
+   "build": {
+    "$fn": "() => ({title, txt:situation, history, opts:options.map(([label, txt, effect], i) => ({\n  k:String(i), label, txt,\n  run() {\n   const c = G.c[tag];\n   if (c?.alive && eligible(c)) {\n    effect(c);\n    msg(\"politics\", c.n + \" · \" + title + \": \" + label + \".\");\n   } else {\n    msg(\"politics\", title + \": circumstances have changed and the decision no longer applies.\");\n   }\n  }\n }))})"
+   }
+  },
+  "run": {
+   "$fn": "run() {\n   const c = G.c[tag], decision = build();\n   const advice=historicalAdvice[id]?.(c);\n   const option=decision.opts[advice?.option??(c.tr<0?decision.opts.length-1:0)];\n   option.run();\n   if(advice)G.log.unshift({t:G.t,txt:c.n+\" · \"+option.label+\". \"+advice.reason});\n  }"
+  }
+ },
+ {
+  "id": "companyLahore",
+  "y": 1846,
+  "date": 122,
+  "until": 146,
+  "history": "This is an alternate-history decision. It uses the Lahore settlement already modelled in the Punjab campaign.",
+  "title": "The Company and Lahore",
+  "cond": {
+   "$fn": "() => alive(tag) && eligible(G.c[tag])"
+  },
+  "ch": {
+   "who": {
+    "$fn": "() => [tag]"
+   },
+   "build": {
+    "$fn": "() => ({title, txt:situation, history, opts:options.map(([label, txt, effect], i) => ({\n  k:String(i), label, txt,\n  run() {\n   const c = G.c[tag];\n   if (c?.alive && eligible(c)) {\n    effect(c);\n    msg(\"politics\", c.n + \" · \" + title + \": \" + label + \".\");\n   } else {\n    msg(\"politics\", title + \": circumstances have changed and the decision no longer applies.\");\n   }\n  }\n }))})"
+   }
+  },
+  "run": {
+   "$fn": "run() {\n   const c = G.c[tag], decision = build();\n   const advice=historicalAdvice[id]?.(c);\n   const option=decision.opts[advice?.option??(c.tr<0?decision.opts.length-1:0)];\n   option.run();\n   if(advice)G.log.unshift({t:G.t,txt:c.n+\" · \"+option.label+\". \"+advice.reason});\n  }"
+  }
+ }
+]

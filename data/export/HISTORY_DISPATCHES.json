@@ -1,0 +1,2214 @@
+[
+ {
+  "id": "zollverein",
+  "year": 1836,
+  "tag": "PRU",
+  "title": "Extend the Zollverein",
+  "history": "The Zollverein began in 1834 under Prussian leadership and added members over the following decades.",
+  "date": 0,
+  "span": 24,
+  "eligible": {
+   "$fn": "c=>!decisionTaken(c,\"zoll\")"
+  },
+  "options": [
+   [
+    "Strengthen the union",
+    "Enact the Zollverein decision, adding influence and improving relations among the eligible German states.",
+    {
+     "$fn": "c=>takeDecision(c,\"zoll\")"
+    }
+   ],
+   [
+    "Leave membership as it stands",
+    "Make no change to influence or relations.",
+    {
+     "$fn": "c => {\n  c.tr -= Math.round(incOf(c) * months);\n  c.pres = Math.max(0, c.pres + prestige);\n  c.rp += research;\n  const capital = P(c.cap);\n  if (capital?.o === c.tag) for (const q of capital.pops) q.mil = clamp(q.mil + militancy, 0, 10);\n }"
+    }
+   ]
+  ]
+ },
+ {
+  "id": "panic1837Relief",
+  "year": 1837,
+  "tag": "USA",
+  "title": "Panic of 1837: Emergency Credit",
+  "history": "Bank suspensions and a prolonged downturn followed the 1837 panic.",
+  "date": 16,
+  "span": 11,
+  "eligible": {
+   "$fn": "()=>G.creditShock?.until>G.t"
+  },
+  "options": [
+   [
+    "Back emergency lending",
+    "Spend one month’s revenue and halve the domestic investment penalty during this panic.",
+    {
+     "$fn": "c=>{\n   pp(1,0,0,0)(c);c.creditRelief=G.creditShock.until;\n  }"
+    }
+   ],
+   [
+    "Leave recovery to the banks",
+    "Keep the treasury intact and take the full investment penalty.",
+    {
+     "$fn": "c => {\n  c.tr -= Math.round(incOf(c) * months);\n  c.pres = Math.max(0, c.pres + prestige);\n  c.rp += research;\n  const capital = P(c.cap);\n  if (capital?.o === c.tag) for (const q of capital.pops) q.mil = clamp(q.mil + militancy, 0, 10);\n }"
+    }
+   ]
+  ]
+ },
+ {
+  "id": "chartism",
+  "year": 1838,
+  "tag": "GBR",
+  "title": "The People's Charter",
+  "history": "The Charter was published in 1838. Parliament rejected the major Chartist petitions.",
+  "date": 28,
+  "span": 24,
+  "eligible": {
+   "$fn": "() => true"
+  },
+  "options": [
+   [
+    "Hear the petitioners",
+    "Spend half a month’s revenue. Capital militancy falls by 1.",
+    {
+     "$fn": "c => {\n  c.tr -= Math.round(incOf(c) * months);\n  c.pres = Math.max(0, c.pres + prestige);\n  c.rp += research;\n  const capital = P(c.cap);\n  if (capital?.o === c.tag) for (const q of capital.pops) q.mil = clamp(q.mil + militancy, 0, 10);\n }"
+    }
+   ],
+   [
+    "Reject the petition",
+    "Save the money. Capital militancy rises by 1.",
+    {
+     "$fn": "c => {\n  c.tr -= Math.round(incOf(c) * months);\n  c.pres = Math.max(0, c.pres + prestige);\n  c.rp += research;\n  const capital = P(c.cap);\n  if (capital?.o === c.tag) for (const q of capital.pops) q.mil = clamp(q.mil + militancy, 0, 10);\n }"
+    }
+   ]
+  ]
+ },
+ {
+  "id": "belgianNeutrality",
+  "year": 1839,
+  "tag": "GBR",
+  "title": "The Treaty of London",
+  "history": "The 1839 treaty recognized Belgian independence and neutrality.",
+  "date": 39,
+  "span": 24,
+  "eligible": {
+   "$fn": "()=>alive(\"BEL\")"
+  },
+  "options": [
+   [
+    "Guarantee Belgium",
+    "Guarantee Belgian independence. Relations improve by 25.",
+    {
+     "$fn": "c=>{\n   c.guar = [...new Set([...(c.guar || []), \"BEL\"])];\n   hr(\"BEL\",25)(c);\n  }"
+    }
+   ],
+   [
+    "Recognize without a guarantee",
+    "Improve relations by 10 with no guarantee.",
+    {
+     "$fn": "c => {\n  if (!alive(other)) return;\n  c.rel[other] = clamp((c.rel[other] || 0) + change, -200, 200);\n  G.c[other].rel[c.tag] = clamp((G.c[other].rel[c.tag] || 0) + change, -200, 200);\n }"
+    }
+   ]
+  ]
+ },
+ {
+  "id": "opiumCrisis",
+  "year": 1839,
+  "tag": "CHI",
+  "title": "The Canton Trade Crisis",
+  "history": "The seizure and destruction of opium in 1839 preceded the First Opium War.",
+  "date": 41,
+  "span": 24,
+  "eligible": {
+   "$fn": "()=>alive(\"GBR\")"
+  },
+  "options": [
+   [
+    "Hold to the prohibition",
+    "Relations with Britain fall by 30.",
+    {
+     "$fn": "c => {\n  if (!alive(other)) return;\n  c.rel[other] = clamp((c.rel[other] || 0) + change, -200, 200);\n  G.c[other].rel[c.tag] = clamp((G.c[other].rel[c.tag] || 0) + change, -200, 200);\n }"
+    }
+   ],
+   [
+    "Open trade talks",
+    "Relations with Britain rise by 15 at a cost of 2 prestige.",
+    {
+     "$fn": "c=>{pp(0,-2,0,0)(c);hr(\"GBR\",15)(c);}"
+    }
+   ]
+  ]
+ },
+ {
+  "id": "tanzimatEdict",
+  "year": 1839,
+  "tag": "OTT",
+  "title": "The Edict of Gülhane",
+  "history": "The 1839 edict inaugurated the Tanzimat reform era.",
+  "date": 46,
+  "span": 24,
+  "eligible": {
+   "$fn": "c=>!!(c.prog&&c.prog.tanzimat&&c.prog.tanzimat.phase===0&&!c.prog.tanzimat.done)"
+  },
+  "options": [
+   [
+    "Back the reformers",
+    "Open the Tanzimat programme with momentum and the officials' support (the edict itself is a programme card on the Government page).",
+    {
+     "$fn": "c=>{const s=c.prog&&c.prog.tanzimat;if(!s||s.done)return{ok:false,txt:\"No programme to back.\"};\n   s.momentum=clamp(s.momentum+10,0,100);s.support.bureaucrats=clamp((s.support.bureaucrats||50)+8,0,100);return{ok:true,txt:\"The reformers have the Sultan's ear.\"};}"
+    }
+   ],
+   [
+    "Defer implementation",
+    "Save the money. Lose 2 prestige.",
+    {
+     "$fn": "c => {\n  c.tr -= Math.round(incOf(c) * months);\n  c.pres = Math.max(0, c.pres + prestige);\n  c.rp += research;\n  const capital = P(c.cap);\n  if (capital?.o === c.tag) for (const q of capital.pops) q.mil = clamp(q.mil + militancy, 0, 10);\n }"
+    }
+   ]
+  ]
+ },
+ {
+  "id": "texasAdmission",
+  "year": 1845,
+  "tag": "USA",
+  "title": "Admission of Texas",
+  "history": "Texas entered the Union in December 1845. Mexico disputed the annexation and the border.",
+  "date": 110,
+  "span": 24,
+  "eligible": {
+   "$fn": "()=>alive(\"TEX\")&&P(\"TEX\")?.o===\"TEX\"&&provsOf(\"TEX\").length===1&&!G.c.TEX.war.length"
+  },
+  "options": [
+   [
+    "Offer statehood",
+    "Admit Texas and worsen relations with Mexico by 30.",
+    {
+     "$fn": "c=>{transferProv(P(\"TEX\"),c.tag);hr(\"MEX\",-30)(c);}"
+    }
+   ],
+   [
+    "Recognize an independent Texas",
+    "Improve Texan relations by 20.",
+    {
+     "$fn": "c => {\n  if (!alive(other)) return;\n  c.rel[other] = clamp((c.rel[other] || 0) + change, -200, 200);\n  G.c[other].rel[c.tag] = clamp((G.c[other].rel[c.tag] || 0) + change, -200, 200);\n }"
+    }
+   ]
+  ]
+ },
+ {
+  "id": "punjabTrade",
+  "year": 1846,
+  "tag": "PUN",
+  "title": "The Lahore Settlement",
+  "history": "The Treaty of Lahore ended the First Anglo-Sikh War in 1846. Another war ended with British annexation of Punjab in 1849.",
+  "date": 122,
+  "span": 24,
+  "eligible": {
+   "$fn": "()=>alive(\"GBR\")&&owns(\"PUN\",\"LAH\")"
+  },
+  "options": [
+   [
+    "Negotiate with the Company",
+    "Improve British relations by 20. This opens a later option for fiscal concessions.",
+    {
+     "$fn": "c=>{hr(\"GBR\",20)(c);rememberRegional(\"lahore\",\"talk\");}"
+    }
+   ],
+   [
+    "Insist on independence",
+    "Gain 2 prestige and reduce British relations by 20.",
+    {
+     "$fn": "c=>{pp(0,2,0,0)(c);hr(\"GBR\",-20)(c);rememberRegional(\"lahore\",\"hold\");}"
+    }
+   ]
+  ]
+ },
+ {
+  "id": "mexicanSettlement",
+  "year": 1846,
+  "tag": "USA",
+  "title": "The Disputed Border",
+  "history": "War began in 1846. Mexico ceded California and New Mexico under the 1848 peace treaty.",
+  "date": 124,
+  "span": 24,
+  "eligible": {
+   "$fn": "c=>alive(\"MEX\")&&owns(\"USA\",\"TEX\")&&owns(\"MEX\",\"SFO\")&&!c.war.length&&!(c.truce.MEX>G.t)"
+  },
+  "options": [
+   [
+    "Press the western claim",
+    "Declare war with California and New Mexico as the war goal.",
+    {
+     "$fn": "c=>{if(!declareWar(c.tag,\"MEX\",{k:\"conquer\",tag:\"MEX\",prov:\"SFO\",hist:1}))msg(\"diplomacy\",\"The dispute remains unresolved.\");}"
+    }
+   ],
+   [
+    "Seek a border agreement",
+    "Improve Mexican relations by 25.",
+    {
+     "$fn": "c => {\n  if (!alive(other)) return;\n  c.rel[other] = clamp((c.rel[other] || 0) + change, -200, 200);\n  G.c[other].rel[c.tag] = clamp((G.c[other].rel[c.tag] || 0) + change, -200, 200);\n }"
+    }
+   ]
+  ]
+ },
+ {
+  "id": "oregon",
+  "year": 1846,
+  "tag": "USA",
+  "title": "The Oregon Boundary",
+  "history": "The 1846 Oregon Treaty extended the boundary along the 49th parallel to the Pacific region, with an exception for Vancouver Island.",
+  "date": 125,
+  "span": 24,
+  "eligible": {
+   "$fn": "()=>alive(\"GBR\")"
+  },
+  "options": [
+   [
+    "Sign the compromise",
+    "British relations rise by 30.",
+    {
+     "$fn": "c => {\n  if (!alive(other)) return;\n  c.rel[other] = clamp((c.rel[other] || 0) + change, -200, 200);\n  G.c[other].rel[c.tag] = clamp((G.c[other].rel[c.tag] || 0) + change, -200, 200);\n }"
+    }
+   ],
+   [
+    "Maintain the wider claim",
+    "Gain 2 prestige. British relations fall by 25.",
+    {
+     "$fn": "c=>{pp(0,2,0,0)(c);hr(\"GBR\",-25)(c);}"
+    }
+   ]
+  ]
+ },
+ {
+  "id": "cornLawsDispatch",
+  "year": 1846,
+  "tag": "GBR",
+  "title": "The Corn Laws",
+  "history": "Parliament enacted repeal in 1846, with duties phased out.",
+  "date": 125,
+  "span": 24,
+  "eligible": {
+   "$fn": "c=>!decisionTaken(c,\"corn\")"
+  },
+  "options": [
+   [
+    "Repeal the Corn Laws",
+    "Switch to free trade and a 5% tariff. Workers are calmer and landowners more militant.",
+    {
+     "$fn": "c=>takeDecision(c,\"corn\")"
+    }
+   ],
+   [
+    "Keep tariff protection",
+    "Capital militancy rises by 0.5.",
+    {
+     "$fn": "c => {\n  c.tr -= Math.round(incOf(c) * months);\n  c.pres = Math.max(0, c.pres + prestige);\n  c.rp += research;\n  const capital = P(c.cap);\n  if (capital?.o === c.tag) for (const q of capital.pops) q.mil = clamp(q.mil + militancy, 0, 10);\n }"
+    }
+   ]
+  ]
+ },
+ {
+  "id": "sonderbund",
+  "year": 1847,
+  "tag": "SWI",
+  "title": "After the Sonderbund",
+  "history": "The short Sonderbund War in 1847 preceded the Swiss federal constitution of 1848.",
+  "date": 142,
+  "span": 24,
+  "eligible": {
+   "$fn": "() => true"
+  },
+  "options": [
+   [
+    "Fund federal institutions",
+    "Spend one month’s revenue. Gain 3 prestige and reduce capital militancy by 0.8.",
+    {
+     "$fn": "c => {\n  c.tr -= Math.round(incOf(c) * months);\n  c.pres = Math.max(0, c.pres + prestige);\n  c.rp += research;\n  const capital = P(c.cap);\n  if (capital?.o === c.tag) for (const q of capital.pops) q.mil = clamp(q.mil + militancy, 0, 10);\n }"
+    }
+   ],
+   [
+    "Keep authority with the cantons",
+    "Preserve the treasury. Capital militancy rises by 0.5.",
+    {
+     "$fn": "c => {\n  c.tr -= Math.round(incOf(c) * months);\n  c.pres = Math.max(0, c.pres + prestige);\n  c.rp += research;\n  const capital = P(c.cap);\n  if (capital?.o === c.tag) for (const q of capital.pops) q.mil = clamp(q.mil + militancy, 0, 10);\n }"
+    }
+   ]
+  ]
+ },
+ {
+  "id": "secondRepublic",
+  "year": 1848,
+  "tag": "FRA",
+  "title": "The February Revolution",
+  "history": "Louis-Philippe abdicated in February 1848 and the Second Republic was proclaimed.",
+  "date": 145,
+  "span": 24,
+  "eligible": {
+   "$fn": "c=>c.gov!==\"dem\""
+  },
+  "options": [
+   [
+    "Proclaim a republic",
+    "Change government to a republic and reduce capital militancy by 1.",
+    {
+     "$fn": "c=>{c.gov=\"dem\";pp(0,0,0,-1)(c);}"
+    }
+   ],
+   [
+    "Retain the crown",
+    "Keep the present government. Capital militancy rises by 1.5.",
+    {
+     "$fn": "c => {\n  c.tr -= Math.round(incOf(c) * months);\n  c.pres = Math.max(0, c.pres + prestige);\n  c.rp += research;\n  const capital = P(c.cap);\n  if (capital?.o === c.tag) for (const q of capital.pops) q.mil = clamp(q.mil + militancy, 0, 10);\n }"
+    }
+   ]
+  ]
+ },
+ {
+  "id": "californiaGold",
+  "year": 1849,
+  "tag": "USA",
+  "title": "California Gold Rush",
+  "history": "Gold was discovered at Sutter’s Mill in 1848. Large-scale migration followed in 1849.",
+  "date": 156,
+  "span": 24,
+  "eligible": {
+   "$fn": "c=>provsOf(c.tag).some(p=>/California/i.test(p.n))"
+  },
+  "options": [
+   [
+    "Fund the new settlements",
+    "Spend one month’s revenue. Improve California's gold works where the map supports gold extraction.",
+    {
+     "$fn": "c=>{\n   pp(1,2,0,0)(c);const p=P(\"SFO\");\n   if(p?.o===c.tag && p.mine===\"gold\")p.minew=Math.min(3,(p.minew||0)+1);\n  }"
+    }
+   ],
+   [
+    "Leave development to the prospectors",
+    "Keep the treasury intact.",
+    {
+     "$fn": "c => {\n  c.tr -= Math.round(incOf(c) * months);\n  c.pres = Math.max(0, c.pres + prestige);\n  c.rp += research;\n  const capital = P(c.cap);\n  if (capital?.o === c.tag) for (const q of capital.pops) q.mil = clamp(q.mil + militancy, 0, 10);\n }"
+    }
+   ]
+  ]
+ },
+ {
+  "id": "punjab1849",
+  "year": 1849,
+  "tag": "PUN",
+  "title": "Revenue and Sovereignty",
+  "history": "In actual history the British annexed the Punjab in March 1849. This settlement is a counterfactual.",
+  "date": 158,
+  "span": 24,
+  "eligible": {
+   "$fn": "()=>alive(\"GBR\")&&owns(\"PUN\",\"LAH\")&&G.regionalChoices?.lahore===\"talk\""
+  },
+  "options": [
+   [
+    "Reduce duties",
+    "Lower tariffs by 10 percentage points and improve British relations by 20.",
+    {
+     "$fn": "c=>{c.tariff=Math.max(0,c.tariff-.1);hr(\"GBR\",20)(c);}"
+    }
+   ],
+   [
+    "Reject further concessions",
+    "Keep the current tariff. British relations fall by 20.",
+    {
+     "$fn": "c => {\n  if (!alive(other)) return;\n  c.rel[other] = clamp((c.rel[other] || 0) + change, -200, 200);\n  G.c[other].rel[c.tag] = clamp((G.c[other].rel[c.tag] || 0) + change, -200, 200);\n }"
+    }
+   ]
+  ]
+ },
+ {
+  "id": "punjab1849Independent",
+  "year": 1849,
+  "tag": "PUN",
+  "title": "Independent Finances",
+  "history": "British annexation ended the independent Sikh state in 1849. This dispatch applies only if the state survives in your campaign.",
+  "date": 158,
+  "span": 24,
+  "eligible": {
+   "$fn": "c=>owns(c.tag,\"LAH\")&&G.regionalChoices?.lahore===\"hold\"&&bldCan(c,P(\"LAH\"),\"school\").ok"
+  },
+  "options": [
+   [
+    "Expand education",
+    "Queue a school in Lahore at normal construction cost.",
+    {
+     "$fn": "c=>orderRegionalBuilding(c,P(\"LAH\"),\"school\")"
+    }
+   ],
+   [
+    "Hold funds in reserve",
+    "Preserve the treasury.",
+    {
+     "$fn": "c => {\n  c.tr -= Math.round(incOf(c) * months);\n  c.pres = Math.max(0, c.pres + prestige);\n  c.rp += research;\n  const capital = P(c.cap);\n  if (capital?.o === c.tag) for (const q of capital.pops) q.mil = clamp(q.mil + militancy, 0, 10);\n }"
+    }
+   ]
+  ]
+ },
+ {
+  "id": "bombayRailway",
+  "year": 1853,
+  "tag": "GBR",
+  "title": "The Bombay Railway",
+  "history": "The first passenger train in India ran between Bombay and Thane in April 1853.",
+  "date": 207,
+  "span": 24,
+  "eligible": {
+   "$fn": "c=>railCan(c,P(\"BOM\")).ok"
+  },
+  "options": [
+   [
+    "Order a railway extension",
+    "Start one railway project in Bombay. Construction draws materials and funds through the normal budget.",
+    {
+     "$fn": "c=>{\n  startRail(c,P(\"BOM\"));\n  rememberRegional(\"bombay\",\"rail\");\n }"
+    }
+   ],
+   [
+    "Reserve the funds for local services",
+    "Keep the railway out of the national construction queue.",
+    {
+     "$fn": "()=>rememberRegional(\"bombay\",\"local\")"
+    }
+   ]
+  ]
+ },
+ {
+  "id": "perry",
+  "year": 1853,
+  "tag": "JAP",
+  "title": "Perry's Expedition",
+  "history": "Perry arrived in 1853. The Convention of Kanagawa followed in 1854.",
+  "date": 210,
+  "span": 24,
+  "eligible": {
+   "$fn": "()=>alive(\"USA\")"
+  },
+  "options": [
+   [
+    "Negotiate limited access",
+    "Improve American relations by 25 and gain 60 research progress.",
+    {
+     "$fn": "c=>{hr(\"USA\",25)(c);pp(0,0,60,0)(c);}"
+    }
+   ],
+   [
+    "Refuse the demands",
+    "American relations fall by 25. Record the refusal for the next dispatch.",
+    {
+     "$fn": "c=>{hr(\"USA\",-25)(c);G.perryRefused=true;}"
+    }
+   ]
+  ]
+ },
+ {
+  "id": "perryReturn",
+  "year": 1854,
+  "tag": "JAP",
+  "title": "The Return to Edo Bay",
+  "history": "Perry returned in 1854 and secured the Convention of Kanagawa.",
+  "date": 217,
+  "span": 30,
+  "eligible": {
+   "$fn": "()=>alive(\"USA\")&&G.perryRefused"
+  },
+  "options": [
+   [
+    "Accept limited access",
+    "Improve American relations by 25. Lose 2 prestige.",
+    {
+     "$fn": "c=>{hr(\"USA\",25)(c);pp(0,-2,0,0)(c);}"
+    }
+   ],
+   [
+    "Maintain the closed ports",
+    "American relations fall by a further 20.",
+    {
+     "$fn": "c => {\n  if (!alive(other)) return;\n  c.rel[other] = clamp((c.rel[other] || 0) + change, -200, 200);\n  G.c[other].rel[c.tag] = clamp((G.c[other].rel[c.tag] || 0) + change, -200, 200);\n }"
+    }
+   ]
+  ]
+ },
+ {
+  "id": "kansasNebraska",
+  "year": 1854,
+  "tag": "USA",
+  "title": "Kansas and Nebraska",
+  "history": "The 1854 act repealed the Missouri Compromise restriction and intensified the sectional crisis.",
+  "date": 220,
+  "span": 24,
+  "eligible": {
+   "$fn": "c=>c.reforms.slavery<2"
+  },
+  "options": [
+   [
+    "Accept popular sovereignty",
+    "Capital militancy rises by 0.6.",
+    {
+     "$fn": "c => {\n  c.tr -= Math.round(incOf(c) * months);\n  c.pres = Math.max(0, c.pres + prestige);\n  c.rp += research;\n  const capital = P(c.cap);\n  if (capital?.o === c.tag) for (const q of capital.pops) q.mil = clamp(q.mil + militancy, 0, 10);\n }"
+    }
+   ],
+   [
+    "Oppose the bill",
+    "Lose 2 prestige. Capital militancy falls by 0.2.",
+    {
+     "$fn": "c => {\n  c.tr -= Math.round(incOf(c) * months);\n  c.pres = Math.max(0, c.pres + prestige);\n  c.rp += research;\n  const capital = P(c.cap);\n  if (capital?.o === c.tag) for (const q of capital.pops) q.mil = clamp(q.mil + militancy, 0, 10);\n }"
+    }
+   ]
+  ]
+ },
+ {
+  "id": "bowring1855",
+  "year": 1855,
+  "tag": "SIA",
+  "title": "The Bowring Treaty",
+  "history": "The Bowring Treaty of 1855 opened Siamese trade under new terms and constrained its tariff policy.",
+  "date": 231,
+  "span": 24,
+  "eligible": {
+   "$fn": "()=>alive(\"GBR\")&&owns(\"SIA\",\"BKK\")"
+  },
+  "options": [
+   [
+    "Accept the trade agreement",
+    "Lower the tariff by 8 percentage points and improve British relations by 25.",
+    {
+     "$fn": "c=>{\n  c.tariff=Math.max(0,c.tariff-.08);hr(\"GBR\",25)(c);rememberRegional(\"bowring\",\"open\");\n }"
+    }
+   ],
+   [
+    "Keep control over duties",
+    "Retain the current tariff and lose 15 British relations.",
+    {
+     "$fn": "c=>{\n  hr(\"GBR\",-15)(c);rememberRegional(\"bowring\",\"declined\");\n }"
+    }
+   ]
+  ]
+ },
+ {
+  "id": "siam1856",
+  "year": 1856,
+  "tag": "SIA",
+  "title": "New Commercial Envoys",
+  "history": "Siam negotiated another commercial agreement with the United States in 1856.",
+  "date": 244,
+  "span": 24,
+  "eligible": {
+   "$fn": "()=>alive(\"USA\")&&owns(\"SIA\",\"BKK\")&&G.regionalChoices?.bowring===\"open\""
+  },
+  "options": [
+   [
+    "Extend negotiations to the United States",
+    "Gain 20 American relations and 40 research progress.",
+    {
+     "$fn": "c=>{hr(\"USA\",20)(c);pp(0,0,40,0)(c);}"
+    }
+   ],
+   [
+    "Consolidate the British agreement",
+    "Keep American relations unchanged and gain 5 British relations.",
+    {
+     "$fn": "c => {\n  if (!alive(other)) return;\n  c.rel[other] = clamp((c.rel[other] || 0) + change, -200, 200);\n  G.c[other].rel[c.tag] = clamp((G.c[other].rel[c.tag] || 0) + change, -200, 200);\n }"
+    }
+   ]
+  ]
+ },
+ {
+  "id": "panic1857Relief",
+  "year": 1857,
+  "tag": "USA",
+  "title": "Panic of 1857: Emergency Credit",
+  "history": "The 1857 financial crisis spread across the Atlantic.",
+  "date": 259,
+  "span": 9,
+  "eligible": {
+   "$fn": "()=>G.creditShock?.until>G.t"
+  },
+  "options": [
+   [
+    "Back emergency lending",
+    "Spend one month’s revenue and halve the domestic investment penalty during this panic.",
+    {
+     "$fn": "c=>{\n   pp(1,0,0,0)(c);c.creditRelief=G.creditShock.until;\n  }"
+    }
+   ],
+   [
+    "Leave recovery to the banks",
+    "Keep the treasury intact and take the full investment penalty.",
+    {
+     "$fn": "c => {\n  c.tr -= Math.round(incOf(c) * months);\n  c.pres = Math.max(0, c.pres + prestige);\n  c.rp += research;\n  const capital = P(c.cap);\n  if (capital?.o === c.tag) for (const q of capital.pops) q.mil = clamp(q.mil + militancy, 0, 10);\n }"
+    }
+   ]
+  ]
+ },
+ {
+  "id": "india1858",
+  "year": 1858,
+  "tag": "GBR",
+  "title": "The Government of India",
+  "history": "The Government of India Act 1858 transferred the East India Company's governing powers to the Crown.",
+  "date": 274,
+  "span": 24,
+  "eligible": {
+   "$fn": "c=>owns(c.tag,\"DEL\")&&G.regionalChoices?.bombay!==\"rail\""
+  },
+  "options": [
+   [
+    "Fund a civilian administration",
+    "Spend one month of national revenue and reduce militancy by 1 in British-held Delhi and Bombay.",
+    {
+     "$fn": "c=>{\n  pp(1,0,0,0)(c);\n  for(const id of [\"DEL\",\"BOM\"])if(owns(c.tag,id))for(const q of P(id).pops)q.mil=Math.max(0,q.mil-1);\n }"
+    }
+   ],
+   [
+    "Keep the existing arrangements",
+    "Save the money and leave provincial militancy unchanged.",
+    {
+     "$fn": "c => {\n  c.tr -= Math.round(incOf(c) * months);\n  c.pres = Math.max(0, c.pres + prestige);\n  c.rp += research;\n  const capital = P(c.cap);\n  if (capital?.o === c.tag) for (const q of capital.pops) q.mil = clamp(q.mil + militancy, 0, 10);\n }"
+    }
+   ]
+  ]
+ },
+ {
+  "id": "india1858Rail",
+  "year": 1858,
+  "tag": "GBR",
+  "title": "Railways and Crown Oversight",
+  "history": "The 1858 transfer to Crown rule changed the government overseeing India's developing railway network.",
+  "date": 274,
+  "span": 24,
+  "eligible": {
+   "$fn": "c=>owns(c.tag,\"BOM\")&&G.regionalChoices?.bombay===\"rail\"&&P(\"BOM\").ctl===c.tag&&bldCan(c,P(\"BOM\"),\"depot\").ok"
+  },
+  "options": [
+   [
+    "Commission a Bombay rail depot",
+    "Queue a depot in Bombay at normal material and construction cost.",
+    {
+     "$fn": "c=>orderRegionalBuilding(c,P(\"BOM\"),\"depot\")"
+    }
+   ],
+   [
+    "Keep the existing network",
+    "Leave the current railway in operation without adding a depot.",
+    {
+     "$fn": "c => {\n  c.tr -= Math.round(incOf(c) * months);\n  c.pres = Math.max(0, c.pres + prestige);\n  c.rp += research;\n  const capital = P(c.cap);\n  if (capital?.o === c.tag) for (const q of capital.pops) q.mil = clamp(q.mil + militancy, 0, 10);\n }"
+    }
+   ]
+  ]
+ },
+ {
+  "id": "serfEmancipation",
+  "year": 1861,
+  "tag": "RUS",
+  "title": "Emancipation of the Serfs",
+  "history": "Alexander II promulgated emancipation in 1861. The terms imposed redemption payments and left many peasants with limited land.",
+  "date": 302,
+  "span": 24,
+  "eligible": {
+   "$fn": "c=>!decisionTaken(c,\"serfs\")"
+  },
+  "options": [
+   [
+    "Enact emancipation",
+    "Increase agricultural capacity by 10%. Peasants are calmer and nobles more militant.",
+    {
+     "$fn": "c=>takeDecision(c,\"serfs\")"
+    }
+   ],
+   [
+    "Leave settlement to landowners",
+    "Capital militancy rises by 0.8.",
+    {
+     "$fn": "c => {\n  c.tr -= Math.round(incOf(c) * months);\n  c.pres = Math.max(0, c.pres + prestige);\n  c.rp += research;\n  const capital = P(c.cap);\n  if (capital?.o === c.tag) for (const q of capital.pops) q.mil = clamp(q.mil + militancy, 0, 10);\n }"
+    }
+   ]
+  ]
+ },
+ {
+  "id": "selfStrengthening",
+  "year": 1861,
+  "tag": "CHI",
+  "title": "Self-Strengthening",
+  "history": "The Self-Strengthening Movement began in the 1860s and pursued selective technological and industrial modernization.",
+  "date": 307,
+  "span": 24,
+  "eligible": {
+   "$fn": "() => true"
+  },
+  "options": [
+   [
+    "Fund technical missions",
+    "Spend two months’ revenue for 160 research progress.",
+    {
+     "$fn": "c => {\n  c.tr -= Math.round(incOf(c) * months);\n  c.pres = Math.max(0, c.pres + prestige);\n  c.rp += research;\n  const capital = P(c.cap);\n  if (capital?.o === c.tag) for (const q of capital.pops) q.mil = clamp(q.mil + militancy, 0, 10);\n }"
+    }
+   ],
+   [
+    "Keep funds in the provinces",
+    "Gain no research progress or expense.",
+    {
+     "$fn": "c => {\n  c.tr -= Math.round(incOf(c) * months);\n  c.pres = Math.max(0, c.pres + prestige);\n  c.rp += research;\n  const capital = P(c.cap);\n  if (capital?.o === c.tag) for (const q of capital.pops) q.mil = clamp(q.mil + militancy, 0, 10);\n }"
+    }
+   ]
+  ]
+ },
+ {
+  "id": "polish1863",
+  "year": 1863,
+  "tag": "RUS",
+  "title": "The January Uprising",
+  "history": "The January Uprising in Russian-ruled Poland began in 1863 and was defeated in 1864.",
+  "date": 324,
+  "span": 24,
+  "eligible": {
+   "$fn": "c=>owns(c.tag,\"WAR\")"
+  },
+  "options": [
+   [
+    "Offer local concessions",
+    "Spend one month’s revenue and reduce Polish militancy by 1.",
+    {
+     "$fn": "c=>{\n  pp(1,0,0,0)(c);\n  for(const p of provsOf(c.tag))for(const q of p.pops)if(q.c===\"polish\")q.mil=Math.max(0,q.mil-1);\n }"
+    }
+   ],
+   [
+    "Refuse autonomy",
+    "Spend nothing. Polish militancy rises by 1.",
+    {
+     "$fn": "c=>{\n  for(const p of provsOf(c.tag))for(const q of p.pops)if(q.c===\"polish\")q.mil=Math.min(10,q.mil+1);\n }"
+    }
+   ]
+  ]
+ },
+ {
+  "id": "reconstruction",
+  "year": 1865,
+  "tag": "USA",
+  "title": "Reconstruction",
+  "history": "After the Civil War, constitutional amendments abolished slavery and established citizenship and voting protections. Enforcement faced sustained opposition.",
+  "date": 351,
+  "span": 120,
+  "eligible": {
+   "$fn": "c=>!!G.ev.civilwar&&!alive(\"CSA\")&&c.reforms.slavery===2&&owns(\"USA\",\"RIC\")"
+  },
+  "options": [
+   [
+    "Fund federal enforcement",
+    "Spend two months’ revenue and reduce militancy by 1 in the former Confederate core.",
+    {
+     "$fn": "c=>{\n  pp(2,3,0,0)(c);\n  for(const id of [\"RIC\",\"NOL\"])if(owns(\"USA\",id))for(const q of P(id).pops)q.mil=Math.max(0,q.mil-1);\n }"
+    }
+   ],
+   [
+    "Restore local control quickly",
+    "Preserve the treasury. Militancy rises by 0.6 in the former Confederate core.",
+    {
+     "$fn": "()=>{\n  for(const id of [\"RIC\",\"NOL\"])if(owns(\"USA\",id))for(const q of P(id).pops)q.mil=Math.min(10,q.mil+.6);\n }"
+    }
+   ]
+  ]
+ },
+ {
+  "id": "ausgleich",
+  "year": 1867,
+  "tag": "AUS",
+  "title": "The Austro-Hungarian Compromise",
+  "history": "The 1867 Compromise created the Dual Monarchy of Austria-Hungary.",
+  "date": 373,
+  "span": 24,
+  "eligible": {
+   "$fn": "c=>provsOf(c.tag).some(p=>p.pops.some(q=>q.c===\"hungarian\"))"
+  },
+  "options": [
+   [
+    "Accept the Compromise",
+    "Accept Hungarian culture and reduce the militancy of Hungarian people by 1.",
+    {
+     "$fn": "c=>{\n  if(!c.acc.includes(\"hungarian\"))c.acc.push(\"hungarian\");\n  for(const p of provsOf(c.tag))for(const q of p.pops)if(q.c===\"hungarian\")q.mil=Math.max(0,q.mil-1);\n }"
+    }
+   ],
+   [
+    "Retain central government",
+    "Gain 2 prestige. Capital militancy rises by 1.",
+    {
+     "$fn": "c => {\n  c.tr -= Math.round(incOf(c) * months);\n  c.pres = Math.max(0, c.pres + prestige);\n  c.rp += research;\n  const capital = P(c.cap);\n  if (capital?.o === c.tag) for (const q of capital.pops) q.mil = clamp(q.mil + militancy, 0, 10);\n }"
+    }
+   ]
+  ]
+ },
+ {
+  "id": "meijiChoice",
+  "year": 1868,
+  "tag": "JAP",
+  "title": "The Meiji Restoration",
+  "history": "The Restoration returned governing authority to the emperor in 1868. The Meiji Constitution came later, in 1889.",
+  "date": 384,
+  "span": 24,
+  "eligible": {
+   "$fn": "c=>!c.civ&&G.ev.meiji==null&&!(c.hold>G.t)&&!decisionTaken(c,\"meiji\")"
+  },
+  "options": [
+   [
+    "Back the Restoration",
+    "Enact the existing Restoration decision and begin modernization.",
+    {
+     "$fn": "c=>takeDecision(c,\"meiji\")"
+    }
+   ],
+   [
+    "Retain the shogunate",
+    "Keep the current institutions and reduce capital militancy by 0.4.",
+    {
+     "$fn": "c=>{c.hold=G.t+120;pp(0,0,0,-.4)(c);}"
+    }
+   ]
+  ]
+ },
+ {
+  "id": "parisCommune",
+  "year": 1871,
+  "tag": "FRA",
+  "title": "The Paris Commune",
+  "history": "The Paris Commune governed the capital for about two months in 1871 before being suppressed.",
+  "date": 422,
+  "span": 24,
+  "eligible": {
+   "$fn": "c=>c.gov===\"dem\" || !!c.lastWar?.PRU"
+  },
+  "options": [
+   [
+    "Negotiate with municipal leaders",
+    "Spend one month’s revenue. Capital militancy falls by 1.2.",
+    {
+     "$fn": "c => {\n  c.tr -= Math.round(incOf(c) * months);\n  c.pres = Math.max(0, c.pres + prestige);\n  c.rp += research;\n  const capital = P(c.cap);\n  if (capital?.o === c.tag) for (const q of capital.pops) q.mil = clamp(q.mil + militancy, 0, 10);\n }"
+    }
+   ],
+   [
+    "Refuse concessions",
+    "Lose 2 prestige. Capital militancy rises by 1.2.",
+    {
+     "$fn": "c => {\n  c.tr -= Math.round(incOf(c) * months);\n  c.pres = Math.max(0, c.pres + prestige);\n  c.rp += research;\n  const capital = P(c.cap);\n  if (capital?.o === c.tag) for (const q of capital.pops) q.mil = clamp(q.mil + militancy, 0, 10);\n }"
+    }
+   ]
+  ]
+ },
+ {
+  "id": "iwakura",
+  "year": 1871,
+  "tag": "JAP",
+  "title": "The Iwakura Mission",
+  "history": "The Iwakura Mission travelled to the United States and Europe between 1871 and 1873.",
+  "date": 431,
+  "span": 24,
+  "eligible": {
+   "$fn": "() => true"
+  },
+  "options": [
+   [
+    "Send the delegation",
+    "Spend two months’ revenue. Gain 180 research progress and 3 prestige.",
+    {
+     "$fn": "c => {\n  c.tr -= Math.round(incOf(c) * months);\n  c.pres = Math.max(0, c.pres + prestige);\n  c.rp += research;\n  const capital = P(c.cap);\n  if (capital?.o === c.tag) for (const q of capital.pops) q.mil = clamp(q.mil + militancy, 0, 10);\n }"
+    }
+   ],
+   [
+    "Focus on domestic reform",
+    "Reduce capital militancy by 0.3 without spending.",
+    {
+     "$fn": "c => {\n  c.tr -= Math.round(incOf(c) * months);\n  c.pres = Math.max(0, c.pres + prestige);\n  c.rp += research;\n  const capital = P(c.cap);\n  if (capital?.o === c.tag) for (const q of capital.pops) q.mil = clamp(q.mil + militancy, 0, 10);\n }"
+    }
+   ]
+  ]
+ },
+ {
+  "id": "panic1873Relief",
+  "year": 1873,
+  "tag": "USA",
+  "title": "Panic of 1873: Emergency Credit",
+  "history": "The crises of 1873 affected European and American markets and railway finance.",
+  "date": 452,
+  "span": 17,
+  "eligible": {
+   "$fn": "()=>G.creditShock?.until>G.t"
+  },
+  "options": [
+   [
+    "Back emergency lending",
+    "Spend one month’s revenue and halve the domestic investment penalty during this panic.",
+    {
+     "$fn": "c=>{\n   pp(1,0,0,0)(c);c.creditRelief=G.creditShock.until;\n  }"
+    }
+   ],
+   [
+    "Leave recovery to the banks",
+    "Keep the treasury intact and take the full investment penalty.",
+    {
+     "$fn": "c => {\n  c.tr -= Math.round(incOf(c) * months);\n  c.pres = Math.max(0, c.pres + prestige);\n  c.rp += research;\n  const capital = P(c.cap);\n  if (capital?.o === c.tag) for (const q of capital.pops) q.mil = clamp(q.mil + militancy, 0, 10);\n }"
+    }
+   ]
+  ]
+ },
+ {
+  "id": "ottomanDebt",
+  "year": 1875,
+  "tag": "OTT",
+  "title": "The Ottoman Debt Crisis",
+  "history": "The Ottoman government suspended full debt payments in 1875. The Public Debt Administration followed in 1881.",
+  "date": 477,
+  "span": 24,
+  "eligible": {
+   "$fn": "c=>c.debt>incOf(c)*3"
+  },
+  "options": [
+   [
+    "Fund a settlement",
+    "Spend two months’ revenue. Gain 3 prestige.",
+    {
+     "$fn": "c => {\n  c.tr -= Math.round(incOf(c) * months);\n  c.pres = Math.max(0, c.pres + prestige);\n  c.rp += research;\n  const capital = P(c.cap);\n  if (capital?.o === c.tag) for (const q of capital.pops) q.mil = clamp(q.mil + militancy, 0, 10);\n }"
+    }
+   ],
+   [
+    "Suspend payments",
+    "Use the existing sovereign default rules.",
+    {
+     "$fn": "c=>defaultDebt(c,true)"
+    }
+   ]
+  ]
+ },
+ {
+  "id": "suezShares",
+  "year": 1875,
+  "tag": "GBR",
+  "title": "Shares in the Suez Canal",
+  "history": "Britain bought the Khedive's Suez Canal shares in 1875.",
+  "date": 478,
+  "span": 24,
+  "eligible": {
+   "$fn": "()=>alive(\"EGY\")&&!!G.gwDone?.suez"
+  },
+  "options": [
+   [
+    "Buy the shares",
+    "Spend three months’ revenue for 8 prestige and 15 Egyptian relations. Canal ownership stays with its current owner.",
+    {
+     "$fn": "c=>{pp(3,8,0,0)(c);hr(\"EGY\",15)(c);}"
+    }
+   ],
+   [
+    "Keep the funds",
+    "Preserve the treasury.",
+    {
+     "$fn": "c => {\n  c.tr -= Math.round(incOf(c) * months);\n  c.pres = Math.max(0, c.pres + prestige);\n  c.rp += research;\n  const capital = P(c.cap);\n  if (capital?.o === c.tag) for (const q of capital.pops) q.mil = clamp(q.mil + militancy, 0, 10);\n }"
+    }
+   ]
+  ]
+ },
+ {
+  "id": "egyptDebt",
+  "year": 1876,
+  "tag": "EGY",
+  "title": "Egypt's Public Debt",
+  "history": "International debt supervision was established in 1876.",
+  "date": 484,
+  "span": 24,
+  "eligible": {
+   "$fn": "() => true"
+  },
+  "options": [
+   [
+    "Negotiate supervision",
+    "Improve British and French relations by 20 at a cost of 3 prestige.",
+    {
+     "$fn": "c=>{hr(\"GBR\",20)(c);hr(\"FRA\",20)(c);pp(0,-3,0,0)(c);}"
+    }
+   ],
+   [
+    "Resist supervision",
+    "Relations with both creditors fall by 20.",
+    {
+     "$fn": "c=>{hr(\"GBR\",-20)(c);hr(\"FRA\",-20)(c);}"
+    }
+   ]
+  ]
+ },
+ {
+  "id": "ottomanConstitution",
+  "year": 1876,
+  "tag": "OTT",
+  "title": "The First Ottoman Constitution",
+  "history": "The constitution was promulgated in 1876. Parliament was suspended in 1878.",
+  "date": 491,
+  "span": 24,
+  "eligible": {
+   "$fn": "c=>c.gov===\"abs\""
+  },
+  "options": [
+   [
+    "Promulgate the constitution",
+    "Move to constitutional monarchy and reduce capital militancy by 1.",
+    {
+     "$fn": "c=>{c.gov=\"const\";pp(0,2,0,-1)(c);}"
+    }
+   ],
+   [
+    "Retain absolute rule",
+    "Capital militancy rises by 1.",
+    {
+     "$fn": "c => {\n  c.tr -= Math.round(incOf(c) * months);\n  c.pres = Math.max(0, c.pres + prestige);\n  c.rp += research;\n  const capital = P(c.cap);\n  if (capital?.o === c.tag) for (const q of capital.pops) q.mil = clamp(q.mil + militancy, 0, 10);\n }"
+    }
+   ]
+  ]
+ },
+ {
+  "id": "pacific1879",
+  "year": 1879,
+  "tag": "CHL",
+  "title": "The Pacific Dispute",
+  "history": "The dispute over Antofagasta and nitrate interests preceded the War of the Pacific between Chile and Bolivia and Peru.",
+  "date": 517,
+  "span": 24,
+  "eligible": {
+   "$fn": "()=>alive(\"BOL\")&&owns(\"CHL\",\"SCL\")"
+  },
+  "options": [
+   [
+    "Keep negotiations open",
+    "Improve Bolivian relations by 20 and retain access to the later settlement talks.",
+    {
+     "$fn": "c=>{\n  hr(\"BOL\",20)(c);rememberRegional(\"pacific\",\"talks\");\n }"
+    }
+   ],
+   [
+    "Press the disputed claims",
+    "Lose 30 Bolivian relations and gain 2 prestige. Update the planned investment response.",
+    {
+     "$fn": "c=>{\n  hr(\"BOL\",-30)(c);pp(0,2,0,0)(c);rememberRegional(\"pacific\",\"claims\");\n }"
+    }
+   ]
+  ]
+ },
+ {
+  "id": "pacific1883",
+  "year": 1883,
+  "tag": "CHL",
+  "title": "A Pacific Settlement",
+  "history": "Chile and Peru signed the Treaty of Ancón in 1883. The coarse campaign map treats this choice as a diplomatic settlement.",
+  "date": 573,
+  "span": 24,
+  "eligible": {
+   "$fn": "c=>G.regionalChoices?.pacific===\"talks\"&&alive(\"PEU\")&&alive(\"BOL\")&&!atWarWith(c,G.c.PEU)&&!atWarWith(c,G.c.BOL)"
+  },
+  "options": [
+   [
+    "Sign a commercial settlement",
+    "Improve Peruvian and Bolivian relations by 15.",
+    {
+     "$fn": "c=>{hr(\"PEU\",15)(c);hr(\"BOL\",15)(c);}"
+    }
+   ],
+   [
+    "Prioritize domestic works",
+    "Spend half a month of revenue and gain 60 research progress.",
+    {
+     "$fn": "c => {\n  c.tr -= Math.round(incOf(c) * months);\n  c.pres = Math.max(0, c.pres + prestige);\n  c.rp += research;\n  const capital = P(c.cap);\n  if (capital?.o === c.tag) for (const q of capital.pops) q.mil = clamp(q.mil + militancy, 0, 10);\n }"
+    }
+   ]
+  ]
+ },
+ {
+  "id": "pacific1883Claims",
+  "year": 1883,
+  "tag": "CHL",
+  "title": "The Cost of the Dispute",
+  "history": "The nitrate economy became a major source of export revenue in Chile after the War of the Pacific.",
+  "date": 573,
+  "span": 24,
+  "eligible": {
+   "$fn": "c=>G.regionalChoices?.pacific===\"claims\"&&bldCan(c,P(\"SCL\"),\"minew\").ok"
+  },
+  "options": [
+   [
+    "Expand mine works",
+    "Commission mine works in Chile at normal construction costs.",
+    {
+     "$fn": "c=>orderRegionalBuilding(c,P(\"SCL\"),\"minew\")"
+    }
+   ],
+   [
+    "Keep the reserve",
+    "Save the treasury funds for future negotiations.",
+    {
+     "$fn": "c => {\n  c.tr -= Math.round(incOf(c) * months);\n  c.pres = Math.max(0, c.pres + prestige);\n  c.rp += research;\n  const capital = P(c.cap);\n  if (capital?.o === c.tag) for (const q of capital.pops) q.mil = clamp(q.mil + militancy, 0, 10);\n }"
+    }
+   ]
+  ]
+ },
+ {
+  "id": "brazilAbolition",
+  "year": 1888,
+  "tag": "BRA",
+  "title": "The Golden Law",
+  "history": "Brazil abolished slavery in May 1888 with the Lei Áurea.",
+  "date": 628,
+  "span": 24,
+  "eligible": {
+   "$fn": "c=>c.reforms.slavery<2"
+  },
+  "options": [
+   [
+    "Abolish slavery",
+    "Set the slavery reform to full abolition and gain 5 prestige.",
+    {
+     "$fn": "c=>{c.reforms.slavery=2;pp(0,5,0,0)(c);}"
+    }
+   ],
+   [
+    "Delay the law",
+    "Capital militancy rises by 1.",
+    {
+     "$fn": "c => {\n  c.tr -= Math.round(incOf(c) * months);\n  c.pres = Math.max(0, c.pres + prestige);\n  c.rp += research;\n  const capital = P(c.cap);\n  if (capital?.o === c.tag) for (const q of capital.pops) q.mil = clamp(q.mil + militancy, 0, 10);\n }"
+    }
+   ]
+  ]
+ },
+ {
+  "id": "wichale",
+  "year": 1889,
+  "tag": "ETH",
+  "title": "The Treaty of Wichalē",
+  "history": "The 1889 treaty's Amharic and Italian texts differed over the role of Italy in Ethiopian foreign relations.",
+  "date": 640,
+  "span": 24,
+  "eligible": {
+   "$fn": "()=>alive(\"SAR\")&&G.c.SAR.formed===\"ITA\""
+  },
+  "options": [
+   [
+    "Sign the treaty",
+    "Improve Italian relations by 20. A later dispute over its interpretation may follow.",
+    {
+     "$fn": "c=>{hr(\"SAR\",20)(c);rememberRegional(\"wichale\",\"signed\");}"
+    }
+   ],
+   [
+    "Leave the treaty unsigned",
+    "Lose 5 Italian relations and retain full freedom of action.",
+    {
+     "$fn": "c=>{hr(\"SAR\",-5)(c);rememberRegional(\"wichale\",\"unsigned\");}"
+    }
+   ]
+  ]
+ },
+ {
+  "id": "brazilRepublic",
+  "year": 1889,
+  "tag": "BRA",
+  "title": "Empire or Republic",
+  "history": "The Brazilian monarchy fell in November 1889, and a republic was proclaimed.",
+  "date": 646,
+  "span": 24,
+  "eligible": {
+   "$fn": "c=>c.gov!==\"dem\""
+  },
+  "options": [
+   [
+    "Accept the republic",
+    "Change to republican government and reduce capital militancy by 0.6.",
+    {
+     "$fn": "c=>{c.gov=\"dem\";pp(0,0,0,-.6)(c);}"
+    }
+   ],
+   [
+    "Defend the monarchy",
+    "Keep the present government. Capital militancy rises by 1.",
+    {
+     "$fn": "c => {\n  c.tr -= Math.round(incOf(c) * months);\n  c.pres = Math.max(0, c.pres + prestige);\n  c.rp += research;\n  const capital = P(c.cap);\n  if (capital?.o === c.tag) for (const q of capital.pops) q.mil = clamp(q.mil + militancy, 0, 10);\n }"
+    }
+   ]
+  ]
+ },
+ {
+  "id": "brazilTransition",
+  "year": 1891,
+  "tag": "BRA",
+  "title": "Citizenship After Abolition",
+  "history": "Brazil abolished slavery in 1888 and adopted its first republican constitution in 1891. Formal citizenship left large exclusions in practice.",
+  "date": 661,
+  "span": 24,
+  "eligible": {
+   "$fn": "c=>c.reforms.slavery===2&&bldCan(c,P(c.cap),\"school\").ok"
+  },
+  "options": [
+   [
+    "Fund schooling",
+    "Queue a school in the capital at the normal construction cost.",
+    {
+     "$fn": "c=>orderRegionalBuilding(c,P(c.cap),\"school\")"
+    }
+   ],
+   [
+    "Leave provision to local authorities",
+    "Keep the national treasury intact.",
+    {
+     "$fn": "c => {\n  c.tr -= Math.round(incOf(c) * months);\n  c.pres = Math.max(0, c.pres + prestige);\n  c.rp += research;\n  const capital = P(c.cap);\n  if (capital?.o === c.tag) for (const q of capital.pops) q.mil = clamp(q.mil + militancy, 0, 10);\n }"
+    }
+   ]
+  ]
+ },
+ {
+  "id": "wichaleDenounced",
+  "year": 1893,
+  "tag": "ETH",
+  "title": "The Protectorate Dispute",
+  "history": "Menelik II rejected Italy's claim to a protectorate. The dispute preceded the Battle of Adwa in 1896.",
+  "date": 685,
+  "span": 24,
+  "eligible": {
+   "$fn": "()=>alive(\"SAR\")&&G.regionalChoices?.wichale===\"signed\""
+  },
+  "options": [
+   [
+    "Repudiate the disputed clause",
+    "Gain 4 prestige. Italian relations fall by 30.",
+    {
+     "$fn": "c=>{pp(0,4,0,0)(c);hr(\"SAR\",-30)(c);}"
+    }
+   ],
+   [
+    "Offer arbitration",
+    "Spend half a month of revenue and gain 10 Italian relations.",
+    {
+     "$fn": "c=>{pp(.5,0,0,0)(c);hr(\"SAR\",10)(c);}"
+    }
+   ]
+  ]
+ },
+ {
+  "id": "wichaleUnsigned",
+  "year": 1893,
+  "tag": "ETH",
+  "title": "Diplomacy Without a Treaty",
+  "history": "This dispatch represents a counterfactual in which the 1889 treaty was never signed.",
+  "date": 685,
+  "span": 24,
+  "eligible": {
+   "$fn": "()=>G.regionalChoices?.wichale===\"unsigned\""
+  },
+  "options": [
+   [
+    "Fund overseas missions",
+    "Spend one month of revenue. Gain 4 prestige and 10 French relations.",
+    {
+     "$fn": "c=>{pp(1,4,0,0)(c);hr(\"FRA\",10)(c);}"
+    }
+   ],
+   [
+    "Concentrate on domestic affairs",
+    "Preserve the treasury.",
+    {
+     "$fn": "c => {\n  c.tr -= Math.round(incOf(c) * months);\n  c.pres = Math.max(0, c.pres + prestige);\n  c.rp += research;\n  const capital = P(c.cap);\n  if (capital?.o === c.tag) for (const q of capital.pops) q.mil = clamp(q.mil + militancy, 0, 10);\n }"
+    }
+   ]
+  ]
+ },
+ {
+  "id": "panic1893Relief",
+  "year": 1893,
+  "tag": "USA",
+  "title": "Panic of 1893: Emergency Credit",
+  "history": "American railway and banking failures contributed to a severe downturn.",
+  "date": 688,
+  "span": 13,
+  "eligible": {
+   "$fn": "()=>G.creditShock?.until>G.t"
+  },
+  "options": [
+   [
+    "Back emergency lending",
+    "Spend one month’s revenue and halve the domestic investment penalty during this panic.",
+    {
+     "$fn": "c=>{\n   pp(1,0,0,0)(c);c.creditRelief=G.creditShock.until;\n  }"
+    }
+   ],
+   [
+    "Leave recovery to the banks",
+    "Keep the treasury intact and take the full investment penalty.",
+    {
+     "$fn": "c => {\n  c.tr -= Math.round(incOf(c) * months);\n  c.pres = Math.max(0, c.pres + prestige);\n  c.rp += research;\n  const capital = P(c.cap);\n  if (capital?.o === c.tag) for (const q of capital.pops) q.mil = clamp(q.mil + militancy, 0, 10);\n }"
+    }
+   ]
+  ]
+ },
+ {
+  "id": "siam1893",
+  "year": 1893,
+  "tag": "SIA",
+  "title": "The Mekong Crisis",
+  "history": "A crisis in 1893 ended with Siam conceding claims east of the Mekong.",
+  "date": 690,
+  "span": 24,
+  "eligible": {
+   "$fn": "()=>alive(\"GBR\")&&alive(\"FRA\")&&owns(\"SIA\",\"BKK\")"
+  },
+  "options": [
+   [
+    "Seek British mediation",
+    "Improve British relations by 20. A later guarantee can be pursued if Britain is still friendly.",
+    {
+     "$fn": "c=>{\n  hr(\"GBR\",20)(c);rememberRegional(\"mekong\",\"mediation\");\n }"
+    }
+   ],
+   [
+    "Offer a bilateral settlement",
+    "Improve French relations by 20 at the cost of 3 prestige.",
+    {
+     "$fn": "c=>{\n  hr(\"FRA\",20)(c);pp(0,-3,0,0)(c);rememberRegional(\"mekong\",\"bilateral\");\n }"
+    }
+   ]
+  ]
+ },
+ {
+  "id": "korea1894",
+  "year": 1894,
+  "tag": "JAP",
+  "title": "The Korean Question",
+  "history": "The First Sino-Japanese War began in 1894, and the Treaty of Shimonoseki ended it in 1895.",
+  "date": 702,
+  "span": 24,
+  "eligible": {
+   "$fn": "()=>alive(\"KOR\")&&alive(\"CHI\")"
+  },
+  "options": [
+   [
+    "Contest Qing influence",
+    "Chinese relations fall by 30 and Korean relations rise by 15.",
+    {
+     "$fn": "c=>{hr(\"CHI\",-30)(c);hr(\"KOR\",15)(c);}"
+    }
+   ],
+   [
+    "Seek a joint settlement",
+    "Chinese relations rise by 20.",
+    {
+     "$fn": "c => {\n  if (!alive(other)) return;\n  c.rel[other] = clamp((c.rel[other] || 0) + change, -200, 200);\n  G.c[other].rel[c.tag] = clamp((G.c[other].rel[c.tag] || 0) + change, -200, 200);\n }"
+    }
+   ]
+  ]
+ },
+ {
+  "id": "dreyfus",
+  "year": 1894,
+  "tag": "FRA",
+  "title": "The Dreyfus Affair",
+  "history": "Alfred Dreyfus was convicted in 1894. His conviction was overturned in 1906.",
+  "date": 707,
+  "span": 24,
+  "eligible": {
+   "$fn": "() => true"
+  },
+  "options": [
+   [
+    "Open an independent review",
+    "Spend half a month’s revenue and reduce capital militancy by 0.6.",
+    {
+     "$fn": "c => {\n  c.tr -= Math.round(incOf(c) * months);\n  c.pres = Math.max(0, c.pres + prestige);\n  c.rp += research;\n  const capital = P(c.cap);\n  if (capital?.o === c.tag) for (const q of capital.pops) q.mil = clamp(q.mil + militancy, 0, 10);\n }"
+    }
+   ],
+   [
+    "Uphold the military verdict",
+    "Lose 3 prestige and raise capital militancy by 0.6.",
+    {
+     "$fn": "c => {\n  c.tr -= Math.round(incOf(c) * months);\n  c.pres = Math.max(0, c.pres + prestige);\n  c.rp += research;\n  const capital = P(c.cap);\n  if (capital?.o === c.tag) for (const q of capital.pops) q.mil = clamp(q.mil + militancy, 0, 10);\n }"
+    }
+   ]
+  ]
+ },
+ {
+  "id": "siam1896",
+  "year": 1896,
+  "tag": "SIA",
+  "title": "An International Understanding",
+  "history": "Britain and France reached an agreement concerning Siam in January 1896.",
+  "date": 720,
+  "span": 24,
+  "eligible": {
+   "$fn": "c=>G.regionalChoices?.mekong===\"mediation\"&&alive(\"GBR\")&&alive(\"FRA\")&&(c.rel.GBR||0)>=10&&!atWarWith(c,G.c.GBR)"
+  },
+  "options": [
+   [
+    "Seek a British guarantee",
+    "Britain guarantees Siam. Improve French relations by 10.",
+    {
+     "$fn": "c=>{\n  const uk=G.c.GBR;uk.guar=[...new Set([...(uk.guar||[]),c.tag])];hr(\"FRA\",10)(c);\n }"
+    }
+   ],
+   [
+    "Seek assurances from both powers",
+    "Improve relations with Britain and France by 10.",
+    {
+     "$fn": "c=>{hr(\"GBR\",10)(c);hr(\"FRA\",10)(c);}"
+    }
+   ]
+  ]
+ },
+ {
+  "id": "adwa",
+  "year": 1896,
+  "tag": "ETH",
+  "title": "Ethiopian Sovereignty",
+  "history": "Ethiopia defeated Italy at Adwa in 1896 and secured international recognition of its independence.",
+  "date": 722,
+  "span": 24,
+  "eligible": {
+   "$fn": "()=>alive(\"SAR\")&&G.c.SAR.formed===\"ITA\"&&G.regionalChoices?.wichale===\"signed\""
+  },
+  "options": [
+   [
+    "Fund diplomatic missions",
+    "Spend one month’s revenue. Gain 6 prestige.",
+    {
+     "$fn": "c => {\n  c.tr -= Math.round(incOf(c) * months);\n  c.pres = Math.max(0, c.pres + prestige);\n  c.rp += research;\n  const capital = P(c.cap);\n  if (capital?.o === c.tag) for (const q of capital.pops) q.mil = clamp(q.mil + militancy, 0, 10);\n }"
+    }
+   ],
+   [
+    "Conserve resources",
+    "Preserve the treasury.",
+    {
+     "$fn": "c => {\n  c.tr -= Math.round(incOf(c) * months);\n  c.pres = Math.max(0, c.pres + prestige);\n  c.rp += research;\n  const capital = P(c.cap);\n  if (capital?.o === c.tag) for (const q of capital.pops) q.mil = clamp(q.mil + militancy, 0, 10);\n }"
+    }
+   ]
+  ]
+ },
+ {
+  "id": "fashoda",
+  "year": 1898,
+  "tag": "FRA",
+  "title": "The Fashoda Crisis",
+  "history": "France withdrew from Fashoda rather than risk a war with Britain.",
+  "date": 752,
+  "span": 24,
+  "eligible": {
+   "$fn": "()=>alive(\"GBR\") && !atWarWith(G.c.GBR,G.c.FRA)"
+  },
+  "options": [
+   [
+    "Seek a settlement",
+    "Improve British relations by 25 at a cost of 2 prestige.",
+    {
+     "$fn": "c=>{hr(\"GBR\",25)(c);pp(0,-2,0,0)(c);}"
+    }
+   ],
+   [
+    "Maintain the claim",
+    "Gain 2 prestige. British relations fall by 30.",
+    {
+     "$fn": "c=>{hr(\"GBR\",-30)(c);pp(0,2,0,0)(c);}"
+    }
+   ]
+  ]
+ },
+ {
+  "id": "hague1899",
+  "year": 1899,
+  "tag": "RUS",
+  "title": "The Hague Peace Conference",
+  "history": "The 1899 conference created the Permanent Court of Arbitration. It did not secure general disarmament.",
+  "date": 760,
+  "span": 24,
+  "eligible": {
+   "$fn": "() => true"
+  },
+  "options": [
+   [
+    "Sponsor arbitration",
+    "Spend half a month’s revenue for 5 prestige.",
+    {
+     "$fn": "c => {\n  c.tr -= Math.round(incOf(c) * months);\n  c.pres = Math.max(0, c.pres + prestige);\n  c.rp += research;\n  const capital = P(c.cap);\n  if (capital?.o === c.tag) for (const q of capital.pops) q.mil = clamp(q.mil + militancy, 0, 10);\n }"
+    }
+   ],
+   [
+    "Send observers",
+    "Spend nothing and gain 1 prestige.",
+    {
+     "$fn": "c => {\n  c.tr -= Math.round(incOf(c) * months);\n  c.pres = Math.max(0, c.pres + prestige);\n  c.rp += research;\n  const capital = P(c.cap);\n  if (capital?.o === c.tag) for (const q of capital.pops) q.mil = clamp(q.mil + militancy, 0, 10);\n }"
+    }
+   ]
+  ]
+ },
+ {
+  "id": "norway1905",
+  "year": 1905,
+  "tag": "SWE",
+  "title": "The Norwegian Union",
+  "history": "In 1905 Sweden accepted the dissolution after a Norwegian referendum and negotiations.",
+  "date": 833,
+  "span": 24,
+  "eligible": {
+   "$fn": "()=>!alive(\"NOR\")&&owns(\"SWE\",\"NOR\")"
+  },
+  "options": [
+   [
+    "Recognize Norway",
+    "Release Norway as an independent constitutional monarchy. Gain 3 prestige.",
+    {
+     "$fn": "c=>{\n  spawnNation(\"NOR\",\"Norway\",\"Norwegian\",\"#bf3956\",\"norwegian\",\"const\",\"LIB\",[\"NOR\"],c.tag);\n  pp(0,3,0,0)(c);\n }"
+    }
+   ],
+   [
+    "Maintain the union",
+    "Retain Norway and increase militancy there by 1.",
+    {
+     "$fn": "()=>{\n  for(const q of P(\"NOR\").pops)q.mil=Math.min(10,q.mil+1);\n }"
+    }
+   ]
+  ]
+ },
+ {
+  "id": "russian1905",
+  "year": 1905,
+  "tag": "RUS",
+  "title": "The October Manifesto",
+  "history": "Nicholas II issued the October Manifesto in 1905, promising civil liberties and a legislative Duma.",
+  "date": 837,
+  "span": 24,
+  "eligible": {
+   "$fn": "c=>c.gov===\"abs\""
+  },
+  "options": [
+   [
+    "Promise a legislature",
+    "Move to constitutional monarchy. Capital militancy falls by 1.",
+    {
+     "$fn": "c=>{c.gov=\"const\";pp(0,0,0,-1)(c);}"
+    }
+   ],
+   [
+    "Retain absolute rule",
+    "Capital militancy rises by 1.4.",
+    {
+     "$fn": "c => {\n  c.tr -= Math.round(incOf(c) * months);\n  c.pres = Math.max(0, c.pres + prestige);\n  c.rp += research;\n  const capital = P(c.cap);\n  if (capital?.o === c.tag) for (const q of capital.pops) q.mil = clamp(q.mil + militancy, 0, 10);\n }"
+    }
+   ]
+  ]
+ },
+ {
+  "id": "persianConstitution",
+  "year": 1906,
+  "tag": "PER",
+  "title": "The Persian Constitution",
+  "history": "The shah granted a constitution in 1906, and the first Majles convened that year.",
+  "date": 847,
+  "span": 24,
+  "eligible": {
+   "$fn": "c=>c.gov===\"abs\""
+  },
+  "options": [
+   [
+    "Recognize the assembly",
+    "Move to constitutional monarchy and reduce capital militancy by 0.8.",
+    {
+     "$fn": "c=>{c.gov=\"const\";pp(0,0,0,-.8)(c);}"
+    }
+   ],
+   [
+    "Refuse the petition",
+    "Capital militancy rises by 1.2.",
+    {
+     "$fn": "c=>{c.assemblyRefused=true;pp(0,0,0,1.2)(c);}"
+    }
+   ]
+  ]
+ },
+ {
+  "id": "panic1907Relief",
+  "year": 1907,
+  "tag": "USA",
+  "title": "Panic of 1907: Emergency Credit",
+  "history": "Runs on American trust companies disrupted the financial system.",
+  "date": 861,
+  "span": 7,
+  "eligible": {
+   "$fn": "()=>G.creditShock?.until>G.t"
+  },
+  "options": [
+   [
+    "Back emergency lending",
+    "Spend one month’s revenue and halve the domestic investment penalty during this panic.",
+    {
+     "$fn": "c=>{\n   pp(1,0,0,0)(c);c.creditRelief=G.creditShock.until;\n  }"
+    }
+   ],
+   [
+    "Leave recovery to the banks",
+    "Keep the treasury intact and take the full investment penalty.",
+    {
+     "$fn": "c => {\n  c.tr -= Math.round(incOf(c) * months);\n  c.pres = Math.max(0, c.pres + prestige);\n  c.rp += research;\n  const capital = P(c.cap);\n  if (capital?.o === c.tag) for (const q of capital.pops) q.mil = clamp(q.mil + militancy, 0, 10);\n }"
+    }
+   ]
+  ]
+ },
+ {
+  "id": "youngTurks",
+  "year": 1908,
+  "tag": "OTT",
+  "title": "The Young Turk Revolution",
+  "history": "The Young Turk Revolution restored the Ottoman constitution in 1908.",
+  "date": 870,
+  "span": 24,
+  "eligible": {
+   "$fn": "c=>c.gov===\"abs\""
+  },
+  "options": [
+   [
+    "Restore parliamentary government",
+    "Move to constitutional monarchy and reduce capital militancy by 1.2.",
+    {
+     "$fn": "c=>{c.gov=\"const\";pp(0,0,0,-1.2)(c);}"
+    }
+   ],
+   [
+    "Reject the demand",
+    "Capital militancy rises by 1.5.",
+    {
+     "$fn": "c => {\n  c.tr -= Math.round(incOf(c) * months);\n  c.pres = Math.max(0, c.pres + prestige);\n  c.rp += research;\n  const capital = P(c.cap);\n  if (capital?.o === c.tag) for (const q of capital.pops) q.mil = clamp(q.mil + militancy, 0, 10);\n }"
+    }
+   ]
+  ]
+ },
+ {
+  "id": "congoReform",
+  "year": 1908,
+  "tag": "BEL",
+  "title": "Responsibility for the Congo",
+  "history": "Belgium annexed the Congo Free State in 1908 following international criticism of its administration and abuses.",
+  "date": 874,
+  "span": 24,
+  "eligible": {
+   "$fn": "c=>provsOf(c.tag).some(p=>/Congo/i.test(p.n))"
+  },
+  "options": [
+   [
+    "Fund civilian oversight",
+    "Spend two months’ revenue and reduce militancy in Belgian-held Congo by 1.",
+    {
+     "$fn": "c=>{\n  pp(2,0,0,0)(c);\n  for(const p of provsOf(c.tag))if(/Congo/i.test(p.n))for(const q of p.pops)q.mil=Math.max(0,q.mil-1);\n }"
+    }
+   ],
+   [
+    "Decline funding",
+    "Keep the treasury intact and lose 4 prestige.",
+    {
+     "$fn": "c => {\n  c.tr -= Math.round(incOf(c) * months);\n  c.pres = Math.max(0, c.pres + prestige);\n  c.rp += research;\n  const capital = P(c.cap);\n  if (capital?.o === c.tag) for (const q of capital.pops) q.mil = clamp(q.mil + militancy, 0, 10);\n }"
+    }
+   ]
+  ]
+ },
+ {
+  "id": "mexicanRevolution",
+  "year": 1910,
+  "tag": "MEX",
+  "title": "The Mexican Revolution",
+  "history": "The 1910 revolt against Porfirio Díaz began a long revolutionary struggle.",
+  "date": 898,
+  "span": 24,
+  "eligible": {
+   "$fn": "() => true"
+  },
+  "options": [
+   [
+    "Concede electoral reform",
+    "Increase franchise reform by one step, up to full reform. Capital militancy falls by 1.",
+    {
+     "$fn": "c=>{c.reforms.vote=Math.min(3,(c.reforms.vote||0)+1);pp(0,0,0,-1)(c);}"
+    }
+   ],
+   [
+    "Refuse concessions",
+    "Capital militancy rises by 1.5.",
+    {
+     "$fn": "c => {\n  c.tr -= Math.round(incOf(c) * months);\n  c.pres = Math.max(0, c.pres + prestige);\n  c.rp += research;\n  const capital = P(c.cap);\n  if (capital?.o === c.tag) for (const q of capital.pops) q.mil = clamp(q.mil + militancy, 0, 10);\n }"
+    }
+   ]
+  ]
+ },
+ {
+  "id": "tripoli1911",
+  "year": 1911,
+  "tag": "OTT",
+  "title": "The Italian Ultimatum",
+  "history": "Italy declared war in 1911 and took control of Libya under the 1912 peace settlement.",
+  "date": 908,
+  "span": 24,
+  "eligible": {
+   "$fn": "c=>owns(\"OTT\",\"TRP\")&&alive(\"SAR\")&&G.c.SAR.formed===\"ITA\"&&!c.war.length&&!G.c.SAR.war.length&&!(G.c.SAR.truce.OTT>G.t)"
+  },
+  "options": [
+   [
+    "Refuse the ultimatum",
+    "Italy declares war for Tripolitania if the existing diplomacy permits it.",
+    {
+     "$fn": "()=>{\n  if(!declareWar(\"SAR\",\"OTT\",{k:\"conquer\",tag:\"OTT\",prov:\"TRP\",hist:1}))msg(\"diplomacy\",\"The ultimatum expires without a declaration of war.\");\n }"
+    }
+   ],
+   [
+    "Cede Tripolitania",
+    "Transfer Tripolitania to Italy in exchange for peace.",
+    {
+     "$fn": "()=>transferProv(P(\"TRP\"),\"SAR\")"
+    }
+   ]
+  ]
+ },
+ {
+  "id": "xinhai",
+  "year": 1911,
+  "tag": "CHI",
+  "title": "The Xinhai Revolution",
+  "history": "The revolution began in 1911. The Qing emperor abdicated in February 1912.",
+  "date": 909,
+  "span": 24,
+  "eligible": {
+   "$fn": "c=>c.gov===\"abs\""
+  },
+  "options": [
+   [
+    "Accept a republic",
+    "Change to republican government. Capital militancy falls by 1.",
+    {
+     "$fn": "c=>{c.gov=\"dem\";pp(0,0,0,-1)(c);}"
+    }
+   ],
+   [
+    "Defend the dynasty",
+    "Keep the present government. Capital militancy rises by 1.5.",
+    {
+     "$fn": "c => {\n  c.tr -= Math.round(incOf(c) * months);\n  c.pres = Math.max(0, c.pres + prestige);\n  c.rp += research;\n  const capital = P(c.cap);\n  if (capital?.o === c.tag) for (const q of capital.pops) q.mil = clamp(q.mil + militancy, 0, 10);\n }"
+    }
+   ]
+  ]
+ },
+ {
+  "id": "july1914",
+  "year": 1914,
+  "tag": "AUS",
+  "title": "The July Crisis",
+  "history": "In 1914 Austria-Hungary's ultimatum to Serbia and the failure of diplomacy led to a wider war.",
+  "date": 942,
+  "span": 11,
+  "eligible": {
+   "$fn": "c=>alive(\"SER\")&&!c.war.length&&!(c.truce.SER>G.t)"
+  },
+  "options": [
+   [
+    "Seek mediation",
+    "Improve Serbian and Russian relations by 20.",
+    {
+     "$fn": "c=>{hr(\"SER\",20)(c);hr(\"RUS\",20)(c);}"
+    }
+   ],
+   [
+    "Issue the ultimatum",
+    "Declare war for prestige. Treaty partners will make separate decisions about joining.",
+    {
+     "$fn": "c=>{\n   startJulyWar(c);\n  }"
+    }
+   ]
+  ]
+ },
+ {
+  "id": "suffrage",
+  "year": 1918,
+  "tag": "GBR",
+  "title": "A Wider Franchise",
+  "history": "The Representation of the People Act 1918 enfranchised most adult men and some women. Equal voting terms followed in 1928.",
+  "date": 985,
+  "span": 24,
+  "eligible": {
+   "$fn": "c=>c.reforms.vote<3"
+  },
+  "options": [
+   [
+    "Broaden the franchise",
+    "Advance the franchise by one step and reduce capital militancy by 0.5.",
+    {
+     "$fn": "c=>{c.reforms.vote++;pp(0,0,0,-.5)(c);}"
+    }
+   ],
+   [
+    "Delay the bill",
+    "Capital militancy rises by 0.8.",
+    {
+     "$fn": "c => {\n  c.tr -= Math.round(incOf(c) * months);\n  c.pres = Math.max(0, c.pres + prestige);\n  c.rp += research;\n  const capital = P(c.cap);\n  if (capital?.o === c.tag) for (const q of capital.pops) q.mil = clamp(q.mil + militancy, 0, 10);\n }"
+    }
+   ]
+  ]
+ },
+ {
+  "id": "washingtonNaval",
+  "year": 1922,
+  "tag": "JAP",
+  "title": "The Washington Naval Treaty",
+  "history": "The Five-Power Treaty signed in 1922 set limits on capital-ship tonnage for Britain, the United States, Japan, France and Italy.",
+  "date": 1033,
+  "span": 24,
+  "eligible": {
+   "$fn": "c=>c.civ&&alive(\"USA\")&&alive(\"GBR\")"
+  },
+  "options": [
+   [
+    "Support the agreement",
+    "Improve American and British relations by 15. Fleet capacity stays the same.",
+    {
+     "$fn": "c=>{hr(\"USA\",15)(c);hr(\"GBR\",15)(c);}"
+    }
+   ],
+   [
+    "Stay outside the agreement",
+    "Gain 2 prestige domestically but lose 15 American relations.",
+    {
+     "$fn": "c=>{pp(0,2,0,0)(c);hr(\"USA\",-15)(c);}"
+    }
+   ]
+  ]
+ },
+ {
+  "id": "crash1929Relief",
+  "year": 1929,
+  "tag": "USA",
+  "title": "Stock Market Crash of 1929: Emergency Credit",
+  "history": "The Wall Street crash accompanied the onset of a prolonged international depression.",
+  "date": 1125,
+  "span": 29,
+  "eligible": {
+   "$fn": "()=>G.creditShock?.until>G.t"
+  },
+  "options": [
+   [
+    "Back emergency lending",
+    "Spend one month’s revenue and halve the domestic investment penalty during this panic.",
+    {
+     "$fn": "c=>{\n   pp(1,0,0,0)(c);c.creditRelief=G.creditShock.until;\n  }"
+    }
+   ],
+   [
+    "Leave recovery to the banks",
+    "Keep the treasury intact and take the full investment penalty.",
+    {
+     "$fn": "c => {\n  c.tr -= Math.round(incOf(c) * months);\n  c.pres = Math.max(0, c.pres + prestige);\n  c.rp += research;\n  const capital = P(c.cap);\n  if (capital?.o === c.tag) for (const q of capital.pops) q.mil = clamp(q.mil + militancy, 0, 10);\n }"
+    }
+   ]
+  ]
+ },
+ {
+  "id": "gold1931",
+  "year": 1931,
+  "tag": "GBR",
+  "title": "Sterling Under Pressure",
+  "history": "Britain suspended gold convertibility in September 1931.",
+  "date": 1148,
+  "span": 24,
+  "eligible": {
+   "$fn": "()=>G.creditShock?.worldwide&&G.creditShock.until>G.t"
+  },
+  "options": [
+   [
+    "Ease credit",
+    "Spend one month’s revenue to halve the remaining worldwide credit penalty at home.",
+    {
+     "$fn": "c=>{pp(1,0,0,0)(c);c.creditRelief=G.creditShock.until;}"
+    }
+   ],
+   [
+    "Defend sterling",
+    "Keep the treasury intact and gain 2 prestige.",
+    {
+     "$fn": "c => {\n  c.tr -= Math.round(incOf(c) * months);\n  c.pres = Math.max(0, c.pres + prestige);\n  c.rp += research;\n  const capital = P(c.cap);\n  if (capital?.o === c.tag) for (const q of capital.pops) q.mil = clamp(q.mil + militancy, 0, 10);\n }"
+    }
+   ]
+  ]
+ },
+ {
+  "id": "newDeal",
+  "year": 1933,
+  "tag": "USA",
+  "title": "The First Hundred Days",
+  "history": "The Roosevelt administration passed a series of banking, relief and recovery measures in 1933.",
+  "date": 1166,
+  "span": 24,
+  "eligible": {
+   "$fn": "()=>!!G.ev.crash1929"
+  },
+  "options": [
+   [
+    "Fund emergency relief",
+    "Spend two months’ revenue and lower capital militancy by 1.5.",
+    {
+     "$fn": "c => {\n  c.tr -= Math.round(incOf(c) * months);\n  c.pres = Math.max(0, c.pres + prestige);\n  c.rp += research;\n  const capital = P(c.cap);\n  if (capital?.o === c.tag) for (const q of capital.pops) q.mil = clamp(q.mil + militancy, 0, 10);\n }"
+    }
+   ],
+   [
+    "Prioritize the budget",
+    "Preserve treasury funds. Capital militancy rises by 1.",
+    {
+     "$fn": "c => {\n  c.tr -= Math.round(incOf(c) * months);\n  c.pres = Math.max(0, c.pres + prestige);\n  c.rp += research;\n  const capital = P(c.cap);\n  if (capital?.o === c.tag) for (const q of capital.pops) q.mil = clamp(q.mil + militancy, 0, 10);\n }"
+    }
+   ]
+  ]
+ },
+ {
+  "id": "persianBudget",
+  "year": 1907,
+  "tag": "PER",
+  "title": "Who approves the budget?",
+  "history": "In the constitutional period, the Majles asserted authority over state expenditure.",
+  "date": 861,
+  "span": 24,
+  "eligible": {
+   "$fn": "c=>c.gov===\"const\""
+  },
+  "options": [
+   [
+    "Submit the accounts",
+    "Spend half a month’s revenue on oversight and ease unrest in the capital.",
+    {
+     "$fn": "c=>{pp(.5,0,0,-1)(c);c.parliamentaryAccounts=true;}"
+    }
+   ],
+   [
+    "Keep spending under the crown",
+    "Preserve funds and increase unrest in the capital.",
+    {
+     "$fn": "c => {\n  c.tr -= Math.round(incOf(c) * months);\n  c.pres = Math.max(0, c.pres + prestige);\n  c.rp += research;\n  const capital = P(c.cap);\n  if (capital?.o === c.tag) for (const q of capital.pops) q.mil = clamp(q.mil + militancy, 0, 10);\n }"
+    }
+   ]
+  ]
+ },
+ {
+  "id": "persianPetition",
+  "year": 1908,
+  "tag": "PER",
+  "title": "An accounting petition",
+  "history": "The conflict over constitutional authority intensified in 1908. This petition represents an alternative course.",
+  "date": 869,
+  "span": 24,
+  "eligible": {
+   "$fn": "c=>c.gov===\"abs\"&&(c.assemblyRefused||G.choices?.some(choice=>choice.id===\"persianConstitution\"&&choice.k===\"1\"))"
+  },
+  "options": [
+   [
+    "Publish the accounts",
+    "Spend a quarter of one month’s revenue to ease unrest.",
+    {
+     "$fn": "c => {\n  c.tr -= Math.round(incOf(c) * months);\n  c.pres = Math.max(0, c.pres + prestige);\n  c.rp += research;\n  const capital = P(c.cap);\n  if (capital?.o === c.tag) for (const q of capital.pops) q.mil = clamp(q.mil + militancy, 0, 10);\n }"
+    }
+   ],
+   [
+    "Reject the petition",
+    "Preserve funds and increase unrest.",
+    {
+     "$fn": "c => {\n  c.tr -= Math.round(incOf(c) * months);\n  c.pres = Math.max(0, c.pres + prestige);\n  c.rp += research;\n  const capital = P(c.cap);\n  if (capital?.o === c.tag) for (const q of capital.pops) q.mil = clamp(q.mil + militancy, 0, 10);\n }"
+    }
+   ]
+  ]
+ },
+ {
+  "id": "koreanNeutrality",
+  "year": 1894,
+  "tag": "KOR",
+  "title": "Korea between two powers",
+  "history": "Japan and Qing China went to war in 1894 amid competition over Korea.",
+  "date": 703,
+  "span": 24,
+  "eligible": {
+   "$fn": "c=>!c.overlord&&owns(\"KOR\",c.cap)&&alive(\"JAP\")&&alive(\"CHI\")"
+  },
+  "options": [
+   [
+    "Seek recognition of neutrality",
+    "Spend half a month’s revenue and improve relations with both neighbors.",
+    {
+     "$fn": "c=>{pp(.5,0,0,0)(c);hr(\"JAP\",12)(c);hr(\"CHI\",12)(c);}"
+    }
+   ],
+   [
+    "Seek Chinese diplomatic backing",
+    "Improve relations with China and worsen relations with Japan.",
+    {
+     "$fn": "c=>{hr(\"CHI\",20)(c);hr(\"JAP\",-15)(c);}"
+    }
+   ]
+  ]
+ },
+ {
+  "id": "koreanMovement",
+  "year": 1919,
+  "tag": "JAP",
+  "title": "Petitions for Korean independence",
+  "history": "The March First movement publicly demanded Korean independence from Japanese colonial rule in 1919.",
+  "date": 998,
+  "span": 24,
+  "eligible": {
+   "$fn": "c=>provsOf(c.tag).some(p=>p.c===\"korean\")"
+  },
+  "options": [
+   [
+    "Hear local representatives",
+    "Spend one month’s revenue and reduce militancy in Japanese-governed Korea.",
+    {
+     "$fn": "c=>{pp(1,0,0,0)(c);for(const p of provsOf(c.tag))if(p.c===\"korean\")for(const group of p.pops)group.mil=Math.max(0,group.mil-1);}"
+    }
+   ],
+   [
+    "Refuse talks",
+    "Keep the funds. Militancy in Japanese-governed Korea rises.",
+    {
+     "$fn": "c=>{for(const p of provsOf(c.tag))if(p.c===\"korean\")for(const group of p.pops)group.mil=Math.min(10,group.mil+1);}"
+    }
+   ]
+  ]
+ },
+ {
+  "id": "ethiopianMissions",
+  "year": 1896,
+  "tag": "ETH",
+  "title": "Ethiopia’s foreign missions",
+  "history": "Ethiopia pursued international recognition of its sovereignty in the 1890s. This choice represents diplomacy without a live Italian treaty dispute.",
+  "date": 722,
+  "span": 24,
+  "eligible": {
+   "$fn": "()=>alive(\"FRA\")&&!(alive(\"SAR\")&&G.c.SAR.formed===\"ITA\"&&G.regionalChoices?.wichale===\"signed\")"
+  },
+  "options": [
+   [
+    "Fund a French mission",
+    "Spend half a month’s revenue and gain 15 French relations.",
+    {
+     "$fn": "c=>{pp(.5,0,0,0)(c);hr(\"FRA\",15)(c);}"
+    }
+   ],
+   [
+    "Keep funds at home",
+    "Retain the treasury reserve.",
+    {
+     "$fn": "c => {\n  c.tr -= Math.round(incOf(c) * months);\n  c.pres = Math.max(0, c.pres + prestige);\n  c.rp += research;\n  const capital = P(c.cap);\n  if (capital?.o === c.tag) for (const q of capital.pops) q.mil = clamp(q.mil + militancy, 0, 10);\n }"
+    }
+   ]
+  ]
+ },
+ {
+  "id": "saltProtests",
+  "year": 1930,
+  "tag": "GBR",
+  "title": "Civil disobedience in India",
+  "history": "The Salt March of 1930 challenged the British monopoly and tax on salt.",
+  "date": 1130,
+  "span": 24,
+  "eligible": {
+   "$fn": "c=>governedIndia(c).length>0"
+  },
+  "options": [
+   [
+    "Open negotiations",
+    "Spend half a month’s revenue to open talks.",
+    {
+     "$fn": "c=>{pp(.5,0,0,0)(c);rememberRegional(\"salt\",\"talk\");}"
+    }
+   ],
+   [
+    "Keep the present arrangements",
+    "Preserve funds. Militancy rises in the affected provinces.",
+    {
+     "$fn": "c=>{\n   rememberRegional(\"salt\",\"refuse\");\n   for(const p of governedIndia(c))for(const group of p.pops)group.mil=Math.min(10,group.mil+.7);\n  }"
+    }
+   ]
+  ]
+ },
+ {
+  "id": "indiaTalks",
+  "year": 1931,
+  "tag": "GBR",
+  "title": "The terms of negotiation",
+  "history": "The Gandhi–Irwin Pact of 1931 allowed negotiations to proceed after the civil disobedience campaign.",
+  "date": 1142,
+  "span": 24,
+  "eligible": {
+   "$fn": "c=>governedIndia(c).length>0&&G.regionalChoices?.salt===\"talk\""
+  },
+  "options": [
+   [
+    "Fund a local concession",
+    "Spend one month’s revenue and reduce militancy in British-administered Delhi and Bombay over the next year.",
+    {
+     "$fn": "c=>{\n   pp(1,0,0,0)(c);c.indiaConcessionUntil=G.t+12;\n  }"
+    }
+   ],
+   [
+    "End the talks",
+    "Preserve funds and accept continuing unrest.",
+    {
+     "$fn": "c => {\n  c.tr -= Math.round(incOf(c) * months);\n  c.pres = Math.max(0, c.pres + prestige);\n  c.rp += research;\n  const capital = P(c.cap);\n  if (capital?.o === c.tag) for (const q of capital.pops) q.mil = clamp(q.mil + militancy, 0, 10);\n }"
+    }
+   ]
+  ]
+ },
+ {
+  "id": "chileDepression",
+  "year": 1930,
+  "tag": "CHL",
+  "title": "Relief during the export downturn",
+  "history": "The Depression severely affected Chile's export industries and employment.",
+  "date": 1128,
+  "span": 24,
+  "eligible": {
+   "$fn": "()=>G.creditShock?.worldwide&&G.creditShock.until>G.t"
+  },
+  "options": [
+   [
+    "Fund temporary relief",
+    "Spend one month’s revenue. Support household purchasing power for twelve months, with larger payments in a more export-dependent economy.",
+    {
+     "$fn": "c=>{\n   pp(1,0,0,0)(c);c.exportRelief={until:G.t+12,exposure:clamp((c.exportValue||0)/Math.max(1,c.stat.gdp||0),0,1)};\n  }"
+    }
+   ],
+   [
+    "Preserve the treasury",
+    "Spend nothing and leave households to absorb the downturn.",
+    {
+     "$fn": "c => {\n  c.tr -= Math.round(incOf(c) * months);\n  c.pres = Math.max(0, c.pres + prestige);\n  c.rp += research;\n  const capital = P(c.cap);\n  if (capital?.o === c.tag) for (const q of capital.pops) q.mil = clamp(q.mil + militancy, 0, 10);\n }"
+    }
+   ]
+  ]
+ },
+ {
+  "id": "companyLahore",
+  "year": 1846,
+  "tag": "GBR",
+  "title": "The Company and Lahore",
+  "history": "This is an alternate-history decision. It uses the Lahore settlement already modelled in the Punjab campaign.",
+  "date": 122,
+  "span": 24,
+  "eligible": {
+   "$fn": "()=>alive(\"PUN\")&&owns(\"PUN\",\"LAH\")&&COMPANY_DISTRICTS.some(id=>indiaAdministrator(P(id))===\"East India Company\")"
+  },
+  "options": [
+   [
+    "Authorise a commercial offer",
+    "Request access to Punjab grain without acquiring Punjab's territory or tax powers.",
+    {
+     "$fn": "c=>{\n  const punjab=G.c.PUN;\n  if((punjab.rel.GBR||0)<0||atWarWith(c,punjab)){\n   msg(\"diplomacy\",\"Punjab refuses the Company's commercial proposal.\");\n   return;\n  }\n  /* A3: a human Punjab is asked; the AI accepts */\n  if(askHuman(\"PUN\",{a:\"companyLahore\"},\"The Company's commercial proposal\",\"The Company asks for access to Punjab grain, without territory or tax powers.\",[\"Accept the offer\",\"Punjab sells grain to the Company under a two-year commercial route.\"],[\"Refuse the offer\",\"Nothing changes.\"]))return;\n  companyLahoreDo();\n }"
+    }
+   ],
+   [
+    "Keep existing terms",
+    "Leave territory, taxation and commercial rights as they stand.",
+    {
+     "$fn": "()=>{\n  rememberRegional(\"companyLahore\",\"hold\");\n }"
+    }
+   ]
+  ]
+ }
+]

@@ -1,0 +1,29 @@
+{
+ "a1": {
+  "$ref": "MOD_REFORMS/0"
+ },
+ "a2": {
+  "$ref": "MOD_REFORMS/1"
+ },
+ "a3": {
+  "$ref": "MOD_REFORMS/2"
+ },
+ "e1": {
+  "$ref": "MOD_REFORMS/3"
+ },
+ "e2": {
+  "$ref": "MOD_REFORMS/4"
+ },
+ "e3": {
+  "$ref": "MOD_REFORMS/5"
+ },
+ "d1": {
+  "$ref": "MOD_REFORMS/6"
+ },
+ "d2": {
+  "$ref": "MOD_REFORMS/7"
+ },
+ "d3": {
+  "$ref": "MOD_REFORMS/8"
+ }
+}

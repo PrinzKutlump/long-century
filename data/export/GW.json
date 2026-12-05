@@ -1,0 +1,574 @@
+[
+ {
+  "id": "exhib",
+  "n": "The Great Exhibition",
+  "y": 1850,
+  "cost": 60000,
+  "m": 18,
+  "uniq": 1,
+  "d": "A palace of glass to show the world our industry. Prestige +15, research +10%.",
+  "ok": {
+   "$fn": "c=>c.civ&&capPop(c)>2000&&(isGP(c.tag)||!c.ai)"
+  },
+  "fx": {
+   "$fn": "c=>{c.pres+=15;c.gwx.research=(c.gwx.research||0)+.1;}"
+  }
+ },
+ {
+  "id": "telegraph",
+  "n": "The transatlantic telegraph",
+  "y": 1857,
+  "cost": 120000,
+  "m": 30,
+  "uniq": 1,
+  "d": "A cable under the ocean joins two continents. Prestige +10, administration +5%.",
+  "ok": {
+   "$fn": "c=>c.civ&&(ownsAny(c,[\"LON\",\"NYC\",\"QUE\"]))"
+  },
+  "fx": {
+   "$fn": "c=>{c.pres+=10;c.gwx.admin=(c.gwx.admin||0)+.05;}"
+  }
+ },
+ {
+  "id": "suez",
+  "n": "The Suez Canal",
+  "y": 1859,
+  "cost": 400000,
+  "m": 96,
+  "uniq": 1,
+  "d": "Opens a sea route from the Mediterranean to the Indian Ocean; tolls of £3k a month to its owner. Prestige +25.",
+  "ok": {
+   "$fn": "c=>c.civ&&(P(\"CAI\").o===c.tag||(P(\"CAI\").o&&G.c[P(\"CAI\").o].sphere===c.tag)||([\"GBR\",\n   \"FRA\"].includes(c.tag)&&P(\"CAI\").o&&(G.c[P(\"CAI\").o].rel[c.tag]||0)>-20))"
+  },
+  "fx": {
+   "$fn": "c=>{c.pres+=25;addLane(\"CAI\",\"YEM\",1);addLane(\"CAI\",\"BOM\",2);addLane(\"CAI\",\"MUS\",2);G.canal=G.canal||{};G.canal.suez=c.tag;}"
+  }
+ },
+ {
+  "id": "transcon",
+  "n": "The Transcontinental Railroad",
+  "y": 1860,
+  "first": 10,
+  "cost": 250000,
+  "m": 72,
+  "d": "Railways across the plains and mountains to the Pacific. Railways +2 along the way, prestige +10; the first to finish gets 10 more.",
+  "ok": {
+   "$fn": "c=>c.civ&&ownsAll(c,[\"STL\"])&&ownsAny(c,[\"SFO\",\n   \"ORG\",\"PLN\"])"
+  },
+  "fx": {
+   "$fn": "c=>{for(const id of[\"STL\",\"PLN\",\"SFO\",\"ORG\",\"CIN\"])if(P(id).o===c.tag)P(id).rail+=2;c.pres+=10;}"
+  }
+ },
+ {
+  "id": "capital",
+  "n": "A rebuilt capital",
+  "y": 1853,
+  "cost": 90000,
+  "m": 48,
+  "d": "Boulevards, sewers and squares, as in Haussmann's Paris. The capital grows faster and calmer; prestige +8.",
+  "ok": {
+   "$fn": "c=>c.civ"
+  },
+  "fx": {
+   "$fn": "c=>{const p=P(c.cap);p.hosp=(p.hosp||0)+1;p.un=Math.max(0,p.un-20);c.pres+=8;}"
+  }
+ },
+ {
+  "id": "metro",
+  "n": "A metropolitan railway",
+  "y": 1863,
+  "cost": 70000,
+  "m": 36,
+  "d": "An underground railway beneath the capital. Capital railway +1, factory output there +10%.",
+  "ok": {
+   "$fn": "c=>c.civ&&capPop(c)>4000"
+  },
+  "fx": {
+   "$fn": "c=>{const p=P(c.cap);p.rail+=1;c.gwx.capfac=(c.gwx.capfac||0)+.1;c.pres+=5;}"
+  }
+ },
+ {
+  "id": "gotthard",
+  "n": "The Gotthard Tunnel",
+  "y": 1872,
+  "cost": 110000,
+  "m": 84,
+  "uniq": 1,
+  "d": "A railway under the Alps. Railways +2 in Switzerland and northern Italy, prestige +8.",
+  "ok": {
+   "$fn": "c=>c.civ&&ownsAny(c,[\"ZUR\",\"PIE\",\"LOM\"])"
+  },
+  "fx": {
+   "$fn": "c=>{for(const id of[\"ZUR\",\"PIE\",\"LOM\",\n   \"STU\"])if(P(id).o===c.tag)P(id).rail+=2;c.pres+=8;}"
+  }
+ },
+ {
+  "id": "kiel",
+  "n": "The Kiel Canal",
+  "y": 1887,
+  "cost": 120000,
+  "m": 72,
+  "uniq": 1,
+  "d": "Joins the Baltic to the North Sea. Fleets move faster; prestige +8.",
+  "ok": {
+   "$fn": "c=>c.civ&&P(\"SLH\").o===c.tag"
+  },
+  "fx": {
+   "$fn": "c=>{addLane(\"SLH\",\"HNV\",1);addLane(\"SLH\",\"LON\",1);c.pres+=8;}"
+  }
+ },
+ {
+  "id": "eiffel",
+  "n": "A tower for the world's fair",
+  "y": 1887,
+  "cost": 80000,
+  "m": 24,
+  "uniq": 1,
+  "d": "The tallest structure on earth, in iron. Prestige +20.",
+  "ok": {
+   "$fn": "c=>c.civ&&capPop(c)>3000&&(isGP(c.tag)||!c.ai)"
+  },
+  "fx": {
+   "$fn": "c=>{c.pres+=20;}"
+  }
+ },
+ {
+  "id": "baghdad",
+  "n": "The Berlin–Baghdad Railway",
+  "y": 1888,
+  "cost": 260000,
+  "m": 96,
+  "d": "Rails from the Bosphorus to Mesopotamia. Railways +2 along the line, prestige +10.",
+  "ok": {
+   "$fn": "c=>c.civ&&ownsAll(c,[\"IST\",\"BAG\"])"
+  },
+  "fx": {
+   "$fn": "c=>{for(const id of[\"IST\",\"ANK\",\"ERZ\",\"BAG\",\"SMY\"])if(P(id).o===c.tag)P(id).rail+=2;c.pres+=10;}"
+  }
+ },
+ {
+  "id": "transsib",
+  "n": "The Trans-Siberian Railway",
+  "y": 1890,
+  "cost": 350000,
+  "m": 120,
+  "uniq": 1,
+  "d": "Rails across Asia to the Pacific. Railways +2 across Siberia, prestige +15.",
+  "ok": {
+   "$fn": "c=>c.civ&&ownsAll(c,[\"URA\",\"OMS\",\"IRK\"])"
+  },
+  "fx": {
+   "$fn": "c=>{for(const id of[\"URA\",\"OMS\",\"IRK\",\"KAZ\"])if(P(id).o===c.tag)P(id).rail+=2;c.pres+=15;}"
+  }
+ },
+ {
+  "id": "panama",
+  "n": "The Panama Canal",
+  "y": 1880,
+  "cost": 600000,
+  "m": 120,
+  "uniq": 1,
+  "d": "Joins the Atlantic and the Pacific; tolls of £4k a month. Prestige +30.",
+  "ok": {
+   "$fn": "c=>c.civ&&(P(\"BOG\").o===c.tag||P(\"GUA\").o===c.tag||(P(\"BOG\").o&&G.c[P(\"BOG\").o].sphere===c.tag))"
+  },
+  "fx": {
+   "$fn": "c=>{c.pres+=30;\n   addLane(\"JAM\",\"LIM\",2);addLane(\"JAM\",\"SFO\",3);addLane(\"JAM\",\"SCL\",3);G.canal=G.canal||{};G.canal.panama=c.tag;}"
+  }
+ },
+ {
+  "id": "univ",
+  "n": "A national university",
+  "y": 1836,
+  "cost": 50000,
+  "m": 30,
+  "d": "A great university in the capital. Research +15%, literacy rises faster.",
+  "ok": {
+   "$fn": "c=>true"
+  },
+  "fx": {
+   "$fn": "c=>{c.gwx.research=(c.gwx.research||0)+.15;P(c.cap).uni=(P(c.cap).uni||0)+1;}"
+  }
+ },
+ {
+  "id": "mtcenis",
+  "n": "The Mont Cenis Tunnel",
+  "y": 1857,
+  "cost": 100000,
+  "m": 96,
+  "uniq": 1,
+  "d": "The first great railway tunnel under the Alps. Railways +2 in Piedmont and Burgundy, prestige +8.",
+  "ok": {
+   "$fn": "c=>c.civ&&!!c.tech.rail1&&ownsAny(c,[\"PIE\",\"LYO\"])"
+  },
+  "why": {
+   "$fn": "c=>gwNeed(c,\"rail1\")||\n   \"We must hold Piedmont or Lyon.\""
+  },
+  "fx": {
+   "$fn": "c=>{gwRail(c,[\"PIE\",\"LYO\"],2);c.pres+=8;}"
+  }
+ },
+ {
+  "id": "ring",
+  "n": "The Ringstrasse",
+  "y": 1860,
+  "cost": 80000,
+  "m": 60,
+  "uniq": 1,
+  "d": "The old walls of Vienna come down for a ring of boulevards and public buildings. Vienna calmer and healthier, administration +3%, prestige +8.",
+  "ok": {
+   "$fn": "c=>c.civ&&!!c.tech.realism&&P(\"VIE\").o===c.tag"
+  },
+  "why": {
+   "$fn": "c=>gwNeed(c,\"realism\",[\"VIE\"])"
+  },
+  "fx": {
+   "$fn": "c=>{const p=P(\"VIE\");p.un=Math.max(0,p.un-25);p.hosp=(p.hosp||0)+1;c.gwx.admin=(c.gwx.admin||0)+.03;c.pres+=8;}"
+  }
+ },
+ {
+  "id": "tokyo",
+  "n": "The Tokyo–Yokohama railway",
+  "y": 1870,
+  "cost": 60000,
+  "m": 30,
+  "d": "The first line of a modern railway network. Railways +2 in Kanto and +1 in Kansai, prestige +5.",
+  "ok": {
+   "$fn": "c=>c.civ&&!!c.tech.rail1&&P(\"EDO\").o===c.tag"
+  },
+  "why": {
+   "$fn": "c=>gwNeed(c,\"rail1\",[\"EDO\"])"
+  },
+  "fx": {
+   "$fn": "c=>{gwRail(c,[\"EDO\"],\n   2);gwRail(c,[\"OSA\"],1);c.pres+=5;}"
+  }
+ },
+ {
+  "id": "india",
+  "n": "The Indian railways",
+  "y": 1853,
+  "cost": 250000,
+  "m": 96,
+  "d": "A trunk network joining Calcutta, Delhi and Bombay. Railways +2 across the plains, +1 in the Deccan and the centre; prestige +10.",
+  "ok": {
+   "$fn": "c=>c.civ&&!!c.tech.rail1&&ownsAll(c,[\"CAL\",\"DEL\",\"BOM\"])"
+  },
+  "why": {
+   "$fn": "c=>gwNeed(c,\n   \"rail1\",[\"CAL\",\"DEL\",\"BOM\"])"
+  },
+  "fx": {
+   "$fn": "c=>{gwRail(c,[\"CAL\",\"DEL\",\"BOM\",\"MDR\"],2);gwRail(c,[\"NAG\",\"HYD\"],1);c.pres+=10;}"
+  }
+ },
+ {
+  "id": "brooklyn",
+  "n": "The Brooklyn Bridge",
+  "y": 1883,
+  "cost": 100000,
+  "m": 40,
+  "d": "A steel suspension bridge over the East River. Railway +1 in New York, prestige +6.",
+  "ok": {
+   "$fn": "c=>c.civ&&!!c.tech.bessemer&&P(\"NYC\").o===c.tag"
+  },
+  "why": {
+   "$fn": "c=>gwNeed(c,\"bessemer\",[\"NYC\"])"
+  },
+  "fx": {
+   "$fn": "c=>{gwRail(c,[\"NYC\"],1);c.pres+=6;}"
+  }
+ },
+ {
+  "id": "liberty",
+  "n": "The Statue of Liberty",
+  "y": 1886,
+  "cost": 60000,
+  "m": 30,
+  "uniq": 1,
+  "d": "A gift to the harbour of New York. Migrants from the old world choose New York more often; prestige +10.",
+  "ok": {
+   "$fn": "c=>c.civ&&!!c.tech.bessemer&&P(\"NYC\").o===c.tag"
+  },
+  "why": {
+   "$fn": "c=>gwNeed(c,\"bessemer\",[\"NYC\"])"
+  },
+  "fx": {
+   "$fn": "c=>{c.pres+=10;}"
+  }
+ },
+ {
+  "id": "cpr",
+  "n": "The Canadian Pacific Railway",
+  "y": 1881,
+  "cost": 300000,
+  "m": 96,
+  "first": 6,
+  "d": "Rails from the St Lawrence to the Pacific. Railways +2 in Upper Canada, Rupert's Land and Oregon, +1 in Lower Canada; the prairie farms grow 8% more; prestige +12. The first to finish gets 6 more.",
+  "ok": {
+   "$fn": "c=>c.civ&&!!c.tech.rail2&&ownsAll(c,[\"TOR\",\"RUP\",\"ORG\"])"
+  },
+  "why": {
+   "$fn": "c=>gwNeed(c,\"rail2\",[\"TOR\",\"RUP\",\"ORG\"])"
+  },
+  "fx": {
+   "$fn": "c=>{gwRail(c,[\"TOR\",\"RUP\",\"ORG\"],2);gwRail(c,[\"QUE\"],1);P(\"RUP\").farmCap*=1.08;c.pres+=12;}"
+  }
+ },
+ {
+  "id": "aswan",
+  "n": "The Aswan Low Dam",
+  "y": 1898,
+  "cost": 120000,
+  "m": 60,
+  "uniq": 1,
+  "d": "A great dam on the Nile. Irrigation +2 in Upper Egypt and +1 in Lower Egypt; the valley's farmland grows 10%; prestige +8.",
+  "ok": {
+   "$fn": "c=>c.civ&&!!c.tech.bessemer&&P(\"ASW\").o===c.tag"
+  },
+  "why": {
+   "$fn": "c=>gwNeed(c,\"bessemer\",\n   [\"ASW\"])"
+  },
+  "fx": {
+   "$fn": "c=>{const a=P(\"ASW\");a.irr=Math.min(3,(a.irr||0)+2);a.farmCap*=1.1;if(P(\"CAI\").o===c.tag)P(\"CAI\").irr=Math.min(3,(P(\"CAI\").irr||0)+1);c.pres+=8;}"
+  }
+ },
+ {
+  "id": "nobel",
+  "n": "The Nobel prizes",
+  "y": 1901,
+  "cost": 70000,
+  "m": 24,
+  "uniq": 1,
+  "d": "Prizes for science and letters, awarded from Stockholm. Research +10%, prestige +15.",
+  "ok": {
+   "$fn": "c=>c.civ&&!!c.tech.darwin&&P(\"STO\").o===c.tag"
+  },
+  "why": {
+   "$fn": "c=>gwNeed(c,\"darwin\",[\"STO\"])"
+  },
+  "fx": {
+   "$fn": "c=>{c.gwx.research=(c.gwx.research||0)+.1;c.pres+=15;}"
+  }
+ },
+ {
+  "id": "hejaz",
+  "n": "The Hejaz Railway",
+  "y": 1900,
+  "cost": 200000,
+  "m": 96,
+  "uniq": 1,
+  "d": "A pilgrim railway from Damascus to the holy cities. Railways +2 in Syria and the Hejaz, a depot at the end of the line; prestige +8.",
+  "ok": {
+   "$fn": "c=>c.civ&&!!c.tech.rail3&&ownsAll(c,[\"DAM\",\"MEC\"])"
+  },
+  "why": {
+   "$fn": "c=>gwNeed(c,\"rail3\",[\"DAM\",\"MEC\"])"
+  },
+  "fx": {
+   "$fn": "c=>{gwRail(c,[\"DAM\",\"MEC\"],2);bxUp(P(\"MEC\"),\"depot\");c.pres+=8;}"
+  }
+ },
+ {
+  "id": "cape",
+  "n": "The Cape to Cairo railway",
+  "y": 1890,
+  "cost": 450000,
+  "m": 120,
+  "uniq": 1,
+  "d": "A line the length of Africa. Needs the Cape, the Highveld, the Great Lakes, the Sudan and both Egypts, ours or in our sphere. Railways +2 along it, prestige +20.",
+  "ok": {
+   "$fn": "c=>c.civ&&!!c.tech.rail3&&\n   gwOwn(c,[\"CPT\",\"TRV\",\"KEN\",\"KHA\",\"ASW\",\"CAI\"]).length===6"
+  },
+  "why": {
+   "$fn": "c=>gwNeed(c,\"rail3\")||\"We need a chain of our own or sphere land: \"+[\"CPT\",\"TRV\",\"KEN\",\"KHA\",\"ASW\",\"CAI\"].filter(id=>!gwOwn(c,[id]).length).map(id=>P(id).n).join(\", \")+\".\""
+  },
+  "fx": {
+   "$fn": "c=>{gwRail(c,[\"CPT\",\"TRV\",\"KEN\",\n   \"KHA\",\"ASW\",\"CAI\"],2);c.pres+=20;}"
+  }
+ },
+ {
+  "id": "austral",
+  "n": "The Trans-Australian Railway",
+  "y": 1910,
+  "cost": 150000,
+  "m": 72,
+  "d": "Rails across the desert from east to west. Railways +2 in New South Wales and Western Australia, prestige +6.",
+  "ok": {
+   "$fn": "c=>c.civ&&!!c.tech.rail3&&ownsAll(c,[\"SYD\",\"WAU\"])"
+  },
+  "why": {
+   "$fn": "c=>gwNeed(c,\"rail3\",[\"SYD\",\n   \"WAU\"])"
+  },
+  "fx": {
+   "$fn": "c=>{gwRail(c,[\"SYD\",\"WAU\"],2);c.pres+=6;}"
+  }
+ },
+ {
+  "id": "natbank",
+  "n": "A national bank headquarters",
+  "y": 1860,
+  "cost": 100000,
+  "m": 36,
+  "d": "A great bank in the capital, trusted at home and abroad. Taxes +4%, the reserve of private capital for new factories +30%, prestige +4.",
+  "ok": {
+   "$fn": "c=>c.civ&&!!c.tech.central"
+  },
+  "why": {
+   "$fn": "c=>gwNeed(c,\"central\")"
+  },
+  "fx": {
+   "$fn": "c=>{c.gwx.tax=(c.gwx.tax||0)+.04;c.gwx.inv=(c.gwx.inv||0)+.1;c.pres+=4;}"
+  }
+ },
+ {
+  "id": "fair1860",
+  "n": "The world's fair of the 1860s",
+  "y": 1860,
+  "cost": 70000,
+  "m": 24,
+  "uniq": 1,
+  "fair": 1,
+  "d": "A fair in the capital for the whole world, once each decade and never twice in one capital. Prestige +12, research +3%.",
+  "ok": {
+   "$fn": "c=>c.civ&&capPop(c)>2000&&\n  !gwHost(c)&&(isGP(c.tag)||!c.ai)"
+  },
+  "why": {
+   "$fn": "c=>!c.civ?\"We must be a westernized state.\":capPop(c)<=2000?\"Our capital is too small.\":gwHost(c)?\"We have held a world's fair already; another capital must have its turn.\":\"Only a Great Power or the player may host.\""
+  },
+  "fx": {
+   "$fn": "c=>{c.pres+=12;\n  c.gwx.research=(c.gwx.research||0)+.03;}"
+  }
+ },
+ {
+  "id": "fair1870",
+  "n": "The world's fair of the 1870s",
+  "y": 1870,
+  "cost": 70000,
+  "m": 24,
+  "uniq": 1,
+  "fair": 1,
+  "d": "A fair in the capital for the whole world, once each decade and never twice in one capital. Prestige +12, research +3%.",
+  "ok": {
+   "$fn": "c=>c.civ&&capPop(c)>2000&&\n  !gwHost(c)&&(isGP(c.tag)||!c.ai)"
+  },
+  "why": {
+   "$fn": "c=>!c.civ?\"We must be a westernized state.\":capPop(c)<=2000?\"Our capital is too small.\":gwHost(c)?\"We have held a world's fair already; another capital must have its turn.\":\"Only a Great Power or the player may host.\""
+  },
+  "fx": {
+   "$fn": "c=>{c.pres+=12;\n  c.gwx.research=(c.gwx.research||0)+.03;}"
+  }
+ },
+ {
+  "id": "fair1880",
+  "n": "The world's fair of the 1880s",
+  "y": 1880,
+  "cost": 70000,
+  "m": 24,
+  "uniq": 1,
+  "fair": 1,
+  "d": "A fair in the capital for the whole world, once each decade and never twice in one capital. Prestige +12, research +3%.",
+  "ok": {
+   "$fn": "c=>c.civ&&capPop(c)>2000&&\n  !gwHost(c)&&(isGP(c.tag)||!c.ai)"
+  },
+  "why": {
+   "$fn": "c=>!c.civ?\"We must be a westernized state.\":capPop(c)<=2000?\"Our capital is too small.\":gwHost(c)?\"We have held a world's fair already; another capital must have its turn.\":\"Only a Great Power or the player may host.\""
+  },
+  "fx": {
+   "$fn": "c=>{c.pres+=12;\n  c.gwx.research=(c.gwx.research||0)+.03;}"
+  }
+ },
+ {
+  "id": "fair1890",
+  "n": "The world's fair of the 1890s",
+  "y": 1890,
+  "cost": 70000,
+  "m": 24,
+  "uniq": 1,
+  "fair": 1,
+  "d": "A fair in the capital for the whole world, once each decade and never twice in one capital. Prestige +12, research +3%.",
+  "ok": {
+   "$fn": "c=>c.civ&&capPop(c)>2000&&\n  !gwHost(c)&&(isGP(c.tag)||!c.ai)"
+  },
+  "why": {
+   "$fn": "c=>!c.civ?\"We must be a westernized state.\":capPop(c)<=2000?\"Our capital is too small.\":gwHost(c)?\"We have held a world's fair already; another capital must have its turn.\":\"Only a Great Power or the player may host.\""
+  },
+  "fx": {
+   "$fn": "c=>{c.pres+=12;\n  c.gwx.research=(c.gwx.research||0)+.03;}"
+  }
+ },
+ {
+  "id": "fair1900",
+  "n": "The world's fair of the 1900s",
+  "y": 1900,
+  "cost": 70000,
+  "m": 24,
+  "uniq": 1,
+  "fair": 1,
+  "d": "A fair in the capital for the whole world, once each decade and never twice in one capital. Prestige +12, research +3%.",
+  "ok": {
+   "$fn": "c=>c.civ&&capPop(c)>2000&&\n  !gwHost(c)&&(isGP(c.tag)||!c.ai)"
+  },
+  "why": {
+   "$fn": "c=>!c.civ?\"We must be a westernized state.\":capPop(c)<=2000?\"Our capital is too small.\":gwHost(c)?\"We have held a world's fair already; another capital must have its turn.\":\"Only a Great Power or the player may host.\""
+  },
+  "fx": {
+   "$fn": "c=>{c.pres+=12;\n  c.gwx.research=(c.gwx.research||0)+.03;}"
+  }
+ },
+ {
+  "id": "fair1910",
+  "n": "The world's fair of the 1910s",
+  "y": 1910,
+  "cost": 70000,
+  "m": 24,
+  "uniq": 1,
+  "fair": 1,
+  "d": "A fair in the capital for the whole world, once each decade and never twice in one capital. Prestige +12, research +3%.",
+  "ok": {
+   "$fn": "c=>c.civ&&capPop(c)>2000&&\n  !gwHost(c)&&(isGP(c.tag)||!c.ai)"
+  },
+  "why": {
+   "$fn": "c=>!c.civ?\"We must be a westernized state.\":capPop(c)<=2000?\"Our capital is too small.\":gwHost(c)?\"We have held a world's fair already; another capital must have its turn.\":\"Only a Great Power or the player may host.\""
+  },
+  "fx": {
+   "$fn": "c=>{c.pres+=12;\n  c.gwx.research=(c.gwx.research||0)+.03;}"
+  }
+ },
+ {
+  "id": "fair1920",
+  "n": "The world's fair of the 1920s",
+  "y": 1920,
+  "cost": 70000,
+  "m": 24,
+  "uniq": 1,
+  "fair": 1,
+  "d": "A fair in the capital for the whole world, once each decade and never twice in one capital. Prestige +12, research +3%.",
+  "ok": {
+   "$fn": "c=>c.civ&&capPop(c)>2000&&\n  !gwHost(c)&&(isGP(c.tag)||!c.ai)"
+  },
+  "why": {
+   "$fn": "c=>!c.civ?\"We must be a westernized state.\":capPop(c)<=2000?\"Our capital is too small.\":gwHost(c)?\"We have held a world's fair already; another capital must have its turn.\":\"Only a Great Power or the player may host.\""
+  },
+  "fx": {
+   "$fn": "c=>{c.pres+=12;\n  c.gwx.research=(c.gwx.research||0)+.03;}"
+  }
+ },
+ {
+  "id": "fair1930",
+  "n": "The world's fair of the 1930s",
+  "y": 1930,
+  "cost": 70000,
+  "m": 24,
+  "uniq": 1,
+  "fair": 1,
+  "d": "A fair in the capital for the whole world, once each decade and never twice in one capital. Prestige +12, research +3%.",
+  "ok": {
+   "$fn": "c=>c.civ&&capPop(c)>2000&&\n  !gwHost(c)&&(isGP(c.tag)||!c.ai)"
+  },
+  "why": {
+   "$fn": "c=>!c.civ?\"We must be a westernized state.\":capPop(c)<=2000?\"Our capital is too small.\":gwHost(c)?\"We have held a world's fair already; another capital must have its turn.\":\"Only a Great Power or the player may host.\""
+  },
+  "fx": {
+   "$fn": "c=>{c.pres+=12;\n  c.gwx.research=(c.gwx.research||0)+.03;}"
+  }
+ }
+]

@@ -9,6 +9,7 @@ test_d1.js
 test_d4.js
 test_e4.js
 test_e6.js
+test_export_data.js
 test_m0.js
 test_m1.js
 test_rail_links.js

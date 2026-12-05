@@ -1,0 +1,5 @@
+{
+ "wichale": {
+  "$fn": "wichale(country){\n  const relations=country.rel.SAR||0;\n  return relations>=10&&country.tr>=incOf(country)\n   ? {option:0, reason:\"Italy is a valued partner and the treasury has a reserve.\"}\n   : {option:1, reason:\"The cabinet values freedom of action more than closer ties on these terms.\"};\n }"
+ }
+}
