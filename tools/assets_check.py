@@ -130,7 +130,8 @@ for it in man["items"]:
             bad.append(f"{p}: approved Era 1 sample must be marked style_sample")
         if it.get("style_sample") and not approved_sample:
             bad.append(f"{p}: only the three approved Era 1 samples may be exempt")
-        if it.get("kind") == "picture" and not approved_sample:
+        image_file = p.lower().endswith((".webp", ".png", ".svg", ".jpg", ".jpeg"))
+        if (image_file or it.get("kind") == "picture") and not approved_sample:
             try:
                 is_svg = p.lower().endswith(".svg") and it.get("asset_class") == "icon"
                 if is_svg:

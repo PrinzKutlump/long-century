@@ -1,8 +1,10 @@
 #!/usr/bin/env python3
 """Focused tests for the asset quality parser and quick-tier manifest policy."""
 import ast
+import hashlib
 import json
 import os
+import shutil
 import struct
 import subprocess
 import tempfile
@@ -67,6 +69,30 @@ class AssetQualityTests(unittest.TestCase):
         rules = manifest["quality_rules"]
         self.assertEqual(rules["pictures"]["minimum_lossy_quality"], 90)
         self.assertEqual(rules["music"]["minimum_stems"], 3)
+
+    def test_registered_picture_cannot_skip_checks_by_omitting_picture_kind(self):
+        with tempfile.TemporaryDirectory() as directory:
+            repo = Path(directory)
+            (repo / "tools").mkdir()
+            (repo / "assets").mkdir()
+            (repo / "docs").mkdir()
+            shutil.copyfile(ROOT / "tools/assets_check.py", repo / "tools/assets_check.py")
+            image = webp_vp8(80, 45)
+            (repo / "assets/small.webp").write_bytes(image)
+            manifest = json.loads((ROOT / "docs/assets.json").read_text(encoding="utf-8"))
+            manifest["items"] = [{
+                "path": "assets/small.webp",
+                "license": "original",
+                "asset_class": "event",
+                "webp_quality": 92,
+                "sha256": hashlib.sha256(image).hexdigest(),
+            }]
+            (repo / "docs/assets.json").write_text(json.dumps(manifest), encoding="utf-8")
+            result = subprocess.run(
+                ["python3", "tools/assets_check.py"], cwd=repo, capture_output=True, text=True,
+            )
+            self.assertEqual(result.returncode, 1)
+            self.assertIn("assets/small.webp: 80x45 below minimum", result.stdout)
 
     def test_quick_checker_accepts_current_manifest(self):
         result = subprocess.run(["python3", "tools/assets_check.py"], cwd=ROOT,
