@@ -1,0 +1,71 @@
+name: Dispatch ready ticket
+on:
+  issues:
+    types: [labeled, opened]
+  workflow_dispatch:
+    inputs:
+      issue_number:
+        description: Ticket number to evaluate
+        required: true
+        type: number
+
+permissions:
+  issues: write
+
+concurrency:
+  group: dispatch-ticket-${{ github.event.issue.number || inputs.issue_number }}
+  cancel-in-progress: false
+
+jobs:
+  dispatch:
+    if: >-
+      github.ref == 'refs/heads/main' &&
+      (github.event_name == 'workflow_dispatch' || github.event.action == 'opened' ||
+      contains(fromJSON('["ready","for:codex","for:jules"]'), github.event.label.name))
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      GH_TOKEN: ${{ github.token }}
+      REPO: ${{ github.repository }}
+    steps:
+      - name: Route a Ready ticket
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import json
+          import os
+          import subprocess
+
+          repo = os.environ["REPO"]
+          with open(os.environ["GITHUB_EVENT_PATH"]) as source:
+              event = json.load(source)
+          number = int(event.get("issue", {}).get("number") or event["inputs"]["issue_number"])
+
+          def api(path, *args):
+              result = subprocess.check_output(["gh", "api", f"repos/{repo}/{path}", *args], text=True)
+              return json.loads(result)
+
+          issue = api(f"issues/{number}")
+          labels = {label["name"] for label in issue["labels"]}
+          if (issue["state"] != "open" or "pull_request" in issue or not {"ticket", "ready"} <= labels
+                  or {"blocked", "claimed"} & labels):
+              raise SystemExit(0)
+
+          targets = {label for label in labels if label.startswith("for:")}
+          if targets == {"for:jules"}:
+              print("Jules is read-only. This ticket needs a supported agent label.")
+              raise SystemExit(0)
+          if targets != {"for:codex"}:
+              print("Select one supported agent for this ticket.")
+              raise SystemExit(0)
+
+          marker = "<!-- long-century-agent-dispatch:codex -->"
+          pages = api(f"issues/{number}/comments?per_page=100", "--paginate", "--slurp")
+          if any(marker in comment["body"] and comment["user"]["login"] == "github-actions[bot]"
+                 for page in pages for comment in page):
+              raise SystemExit(0)
+          comment = (f"{marker}\n@codex implement this ticket in {repo}. Read AGENTS.md, CLAUDE.md and "
+                     "docs/COORDINATION.md, claim the ticket and use a t/ branch from main. "
+                     "Open a pull request with the ticket, ledger IDs and verification evidence.")
+          api(f"issues/{number}/comments", "-X", "POST", "-f", f"body={comment}")
+          PY
