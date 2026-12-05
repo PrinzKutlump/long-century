@@ -101,7 +101,7 @@ jobs:
           mkdir -p _site/nightly
           cp -r dist/. _site/
           tar -xzf long-century-nightly-web.tar.gz -C _site/nightly
-      - uses: actions/upload-pages-artifact@v3
+      - uses: actions/upload-pages-artifact@v5
         with:
           path: _site
       - name: Publish stable download URLs
