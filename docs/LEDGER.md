@@ -3,7 +3,7 @@
 Generated from docs/LEDGER.json by tools/ledger.py. Do not edit by hand.
 Rules: docs/DEV_WORKFLOW.md section 'Feature ledger'. Done rows stay forever for later audits.
 
-Totals: done 41, partial 23, missing 9, unverified 70, closed 2  (audited 2026-11-25)
+Totals: done 41, partial 23, missing 9, unverified 71, closed 2  (audited 2026-11-25)
 
 ## A. Devlet-i Aliyye asks (Ottoman 1911+ game) as carried into the Long Century
 
@@ -158,4 +158,5 @@ Totals: done 41, partial 23, missing 9, unverified 70, closed 2  (audited 2026-1
 | B113 | Assign agents by model, Sonnet or lower by type of work, for best quality and lower token use; schedule automation so agents keep working where owner input is not needed (owner's words: 'How to assign Agents, should be sonnet or lower based on type of work' and 'schedule automation so agents keep working where my input is not needed') | done | from from owner, Claude chat 5 Dec 2026; issue #691; done 5 Dec 2026: AGENT_OPS sections 6, 7, 9 merged (PR #693, #715); scheduled tasks live | 2026-12-05 |
 | B114 | Efficiency, quality and workflow techniques for agents, all approved (owner's words: 'Approve all these'): acceptance scripts, repo map, label audit, test-first bugs and second reader, rework tracker, CI skip, regression canary, needs-owner queue and digest, event triggers, wider auto-merge | unverified | from from owner, Claude chat 5 Dec 2026; issue #694; tickets #696-#705 |  |
 | B115 | Further agent workflow techniques, all approved (owner's words: 'Approve all, check if other techniques to improve token efficiency, quality and better workflow'): finish PRs in review first, one representative map scene, review only the new diff, replayable bug saves, escalation after two failures, cost per accepted change, review round cap, phone-check packet, ledger conflict fix, repo agent definitions and read guard, shorter CLAUDE.md, file-overlap warning | unverified | from from owner, Claude chat 5 Dec 2026; issue #707; tickets #708-#714 |  |
+| B116 | AI Studio instruction set: how to work, tokens, model ladder from Gemini 4 Hydrogen to Flash and lower, scheduling and automation (owner's words: 'Prepare a detailed instruction set for aistudio to how to work and how to use token and scheduling and automation. How should it go from hydrogen to flash and lower to keep working.') | unverified | from from owner, Claude chat 5 Dec 2026; #718; ticket #719 |  |
 | B116 | Coordination bug: /claim and /blocked comments dropped when events queue in one concurrency group (found 5 Dec 2026 on #377) | unverified | from agent finding, Claude chat 5 Dec 2026; ticket #716 |  |

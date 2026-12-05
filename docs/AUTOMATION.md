@@ -56,3 +56,8 @@ Check the `tests-quick.txt` format before first use (one test file per line is a
 | Interface sweeps (FX6, UI11, UIR1) | Codex in its own worktree, gated by `ui_sweep.py` | Parallel lane |
 | Bulk JSON (AIS2 templates, NF packs, GW2) | A standalone script calling a model in JSON mode (Gemini through AI Studio by default), then a schema test and a human read of a 10% sample | Cheap volume; the sample catches tone and history errors a schema cannot |
 | Historical data (AIS1, WD2–WD5, HP1) | Gemini Deep Research for sources; numbers checked by `tools/test_ais1_research.mjs` and against Maddison/HYDE | Every figure needs a source link; raw COW files never enter the repo |
+
+## E. Gemini automatic review (GEM1 #638, ledger B103)
+`.github/workflows/gemini-review.yml` asks Gemini to review each pull request from this repository when it opens, against CLAUDE.md, AGENTS.md and GEMINI.md, and posts one comment. The review is advisory: Claude's review and the owner's merge still decide.
+- Safety: the pull request's code is never checked out or run; Gemini gets no tools and no GitHub token; fork pull requests are ignored; the action is pinned to a commit that includes the fix for CVE-2026-85259 (the floating `v0` tag does not).
+- Owner step (once): make a free key at aistudio.google.com (Get API key), then in GitHub: Settings → Secrets and variables → Actions → New repository secret, name `GEMINI_API_KEY`. Never paste the key in a chat or an issue. Until the secret exists the workflow skips itself.
