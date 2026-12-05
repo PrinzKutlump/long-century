@@ -988,7 +988,7 @@
    "note": "from from owner, Claude chat 5 Dec 2026; #718; ticket #719"
   },
   {
-   "id": "B116",
+   "id": "B117",
    "ask": "Coordination bug: /claim and /blocked comments dropped when events queue in one concurrency group (found 5 Dec 2026 on #377)",
    "status": "unverified",
    "note": "from agent finding, Claude chat 5 Dec 2026; ticket #716"
