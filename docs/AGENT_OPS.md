@@ -68,10 +68,12 @@ Scheduled Claude tasks run the loop; each run is a fresh session and reads only 
 | Task | Model | Does |
 |---|---|---|
 | Morning triage | sonnet (judgement), Haiku subagents for lookups | `coord.py audit`, turns `owner-ask` issues and inbox files into ledger rows and tickets with a `model:` label, refreshes the board |
-| Ticket worker | haiku, Sonnet subagent for `model:sonnet` tickets | Claims the first Ready ticket labelled `for:claude` that passes the safe-lane test, one ticket per run, opens the PR |
+| Ticket worker | sonnet orchestrator; Haiku subagents do searches, test runs, `model:haiku` tickets | Claims the first Ready ticket labelled `for:claude` that passes the safe-lane test, one ticket per run, opens the PR |
 | PR audit | sonnet (Haiku gathers CI status) | Audits each open PR against its ticket's acceptance checks and comments the result |
 
 Safe-lane test (all must hold): the ticket changes no game rule or balance, needs no owner look-and-feel choice, has no `ui`, `balance` or `blocked` label, and both state hash pins stay unchanged. Anything else waits for the owner.
+
+Quality and tokens (owner, 5 Dec 2026: no compromise on quality, fewer tokens): the Sonnet orchestrator reviews every cheap-model diff against the acceptance checks before a PR opens, and redoes at Sonnet any result that is not clearly correct. Tokens are saved by early exit (one batched `gh api --jq` call; no safe ticket means stop with one line), shallow clones, 300-word briefs, 100-word reports and one ticket per run.
 
 Stop conditions: a red `quick` or `coord` check after one fix attempt, a hash pin change, a ticket touching `.github/`, an irreversible step, or a design question. The run then comments what it found on the ticket, adds `blocked`, and moves to the next ticket. Agents never merge and never push to `main`; the owner (or the owner-approved merge workflow) merges.
 
