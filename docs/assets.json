@@ -17,7 +17,8 @@
    "created": "2026-11-28",
    "reviewed_by": "aistudio (owner review pending)",
    "sha256": "0469c1094da7b6bdec89cff937a9aa0e2aa64a2418d9a6c5bc94e5e7b91be9fd",
-   "note": "Era 1 army unit token sample frame (#158 B45b)"
+   "note": "Era 1 army unit token sample frame (#158 B45b)",
+   "style_sample": true
   },
   {
    "path": "assets/samples/era1_event_picture.webp",
@@ -28,7 +29,8 @@
    "created": "2026-11-28",
    "reviewed_by": "aistudio (owner review pending)",
    "sha256": "790b5045e8662aba87af833c6db6a37e253945f0893d51844fecd08614163907",
-   "note": "Era 1 event picture sample frame (#158 B45b)"
+   "note": "Era 1 event picture sample frame (#158 B45b)",
+   "style_sample": true
   },
   {
    "path": "assets/samples/era1_map_frame.webp",
@@ -39,7 +41,8 @@
    "created": "2026-11-28",
    "reviewed_by": "aistudio (owner review pending)",
    "sha256": "055b1d28d2e8461fcf344042855d7ba94047376db27a69cdcb81b29b03cd89d7",
-   "note": "Era 1 copper-plate map style sample frame (#158 B45b)"
+   "note": "Era 1 copper-plate map style sample frame (#158 B45b)",
+   "style_sample": true
   },
   {
    "path": "assets/map/land.geojson",
@@ -131,5 +134,44 @@
    "retrieved": "2026-12-04",
    "note": "woff2 copy of Cinzel 700; licence public/fonts/OFL-cinzel.txt (FE2, #597, B99)"
   }
- ]
+ ],
+ "quality_rules": {
+  "pictures": {
+   "minimum_lossy_quality": 90,
+   "minimum_pixels": {
+    "background": [
+     2560,
+     1440
+    ],
+    "map_texture": [
+     2560,
+     1440
+    ],
+    "event": [
+     1600,
+     900
+    ],
+    "portrait": [
+     768,
+     1024
+    ],
+    "token": [
+     78,
+     54
+    ],
+    "icon": [
+     72,
+     72
+    ]
+   }
+  },
+  "music": {
+   "channels": 2,
+   "sample_rate_hz": 48000,
+   "minimum_bitrate": 160000,
+   "minimum_stems": 3,
+   "minimum_loop_seconds": 60,
+   "maximum_loop_seconds": 90
+  }
+ }
 }
