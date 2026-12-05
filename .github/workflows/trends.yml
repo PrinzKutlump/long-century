@@ -40,7 +40,7 @@ jobs:
             tar -xzf long-century-nightly-web.tar.gz -C _site/nightly
           fi
           python tools/ci/trends/build.py _site/trends
-      - uses: actions/upload-pages-artifact@v3
+      - uses: actions/upload-pages-artifact@v5
         with:
           path: _site
   deploy:
@@ -51,4 +51,4 @@ jobs:
       id-token: write
     environment: github-pages
     steps:
-      - uses: actions/deploy-pages@v4
+      - uses: actions/deploy-pages@v5

@@ -7,6 +7,7 @@ import subprocess
 import sys
 import tempfile
 
+# Crash and flake artifacts arrive when the upstream producers #439 and #440 land.
 SOURCES = [
     ("night.yml", "measurements-bench", "bench.json", "Hosted x64 · 4× throttle",
      {"monthMs": "month", "saveBytes": "save"}),
@@ -57,7 +58,7 @@ def rows():
     for workflow, artifact, file, runner, fields in SOURCES:
         for run, data in load(workflow, artifact, file):
             if file == "bisect.json":
-                yield dict(run, runner=runner, metric="crash", value=len(data))
+                yield dict(run, runner=runner, metric="crash", value=len(data), samples=len(data))
             elif file == "retries.json":
                 yield dict(run, runner=runner, metric="flaky", value=sum("pass" in a for a in data.values()), samples=len(data))
             else:
@@ -91,20 +92,25 @@ def chart(metric, all_rows):
         latest = series[-1]
         url = escape(latest["url"], quote=True)
         samples = latest.get("samples")
-        count = f" · {samples} samples" if samples else ""
+        count = f" · {samples} samples" if samples is not None else ""
         data.append(f'<li><a href="{url}">{escape(runner)}</a> · {latest["value"]:,.2f} {unit} · {latest["createdAt"][:10]} · {latest["headSha"][:7]}{count}</li>')
     return f"<section><h2>{title}</h2>{''.join(svg)}</svg><ul>{''.join(data)}</ul></section>"
 
 
-out = Path(sys.argv[1])
-out.mkdir(parents=True, exist_ok=True)
-data = list(rows())
-(out/"data.json").write_text(json.dumps(data))
-head = """<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width">
-<title>The Long Century · CI trends</title>
-<style>body{background:#121820;color:#edf2f7;font:16px system-ui;margin:32px auto;padding:0 20px;max-width:970px}
-a{color:#8bdde7}main{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr))}
-section{border:1px solid #425166;border-radius:12px;padding:18px}svg{width:100%;background:#1a2430}li{margin:.4em 0}</style>
-<h1>The Long Century CI trends</h1>
-<p>Recent scheduled results grouped by runner. Missing samples appear as gaps. <a href="data.json">Download data</a>.</p><main>"""
-(out/"index.html").write_text(head + "".join(chart(name, data) for name in METRICS) + "</main></html>")
+def build(out):
+    out = Path(out)
+    out.mkdir(parents=True, exist_ok=True)
+    data = list(rows())
+    (out/"data.json").write_text(json.dumps(data))
+    head = """<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width">
+    <title>The Long Century · CI trends</title>
+    <style>body{background:#121820;color:#edf2f7;font:16px system-ui;margin:32px auto;padding:0 20px;max-width:970px}
+    a{color:#8bdde7}main{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr))}
+    section{border:1px solid #425166;border-radius:12px;padding:18px}svg{width:100%;background:#1a2430}li{margin:.4em 0}</style>
+    <h1>The Long Century CI trends</h1>
+    <p>Recent scheduled results grouped by runner. Missing samples appear as gaps. <a href="data.json">Download data</a>.</p><main>"""
+    (out/"index.html").write_text(head + "".join(chart(name, data) for name in METRICS) + "</main></html>")
+
+
+if __name__ == "__main__":
+    build(sys.argv[1])
