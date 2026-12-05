@@ -1,0 +1,124 @@
+name: Owner-approved merge
+on:
+  workflow_run:
+    workflows: [quick, full, coord]
+    types: [completed]
+  schedule:
+    - cron: '13,28,43,58 * * * *'
+  workflow_dispatch:
+    inputs:
+      pull_request:
+        description: Pull request number to evaluate
+        required: true
+        type: number
+
+permissions:
+  actions: read
+  contents: read
+  pull-requests: read
+
+concurrency:
+  group: owner-approved-merge
+  cancel-in-progress: false
+
+jobs:
+  merge:
+    if: >-
+      github.ref == 'refs/heads/main' && vars.AUTO_MERGE_APP_CLIENT_ID != '' &&
+      (github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success')
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      GH_TOKEN: ${{ github.token }}
+      REPO: ${{ github.repository }}
+      OWNER: ${{ github.repository_owner }}
+    steps:
+      - id: merge-token
+        uses: actions/create-github-app-token@v3
+        with:
+          client-id: ${{ vars.AUTO_MERGE_APP_CLIENT_ID }}
+          private-key: ${{ secrets.AUTO_MERGE_APP_PRIVATE_KEY }}
+          permission-contents: write
+          permission-pull-requests: read
+      - name: Verify approval, CI and simulation pins
+        shell: bash
+        env:
+          MERGE_TOKEN: ${{ steps.merge-token.outputs.token }}
+        run: |
+          python3 - <<'PY'
+          import json
+          import os
+          import re
+          import subprocess
+
+          repo = os.environ["REPO"]
+          owner = os.environ["OWNER"].casefold()
+          with open(os.environ["GITHUB_EVENT_PATH"]) as file:
+              event = json.load(file)
+
+          def api(path, *args, token=None):
+              env = dict(os.environ, GH_TOKEN=token) if token else os.environ
+              output = subprocess.check_output(["gh", "api", f"repos/{repo}/{path}", *args], text=True, env=env)
+              return json.loads(output)
+
+          def list_api(path):
+              return [item for page in api(path, "--paginate", "--slurp") for item in page]
+
+          def eligible(pr):
+              return (pr["state"] == "open" and not pr["draft"] and pr["base"]["ref"] == "main"
+                      and pr["head"]["ref"].startswith("t/")
+                      and (pr["head"].get("repo") or {}).get("full_name", "").casefold() == repo.casefold()
+                      and not {"ui", "balance"}.intersection(label["name"].casefold() for label in pr["labels"]))
+
+          def approval_for_head(number, head):
+              reviews = list_api(f"pulls/{number}/reviews?per_page=100")
+              decisions = [review for review in reviews if (review.get("user") or {}).get("login", "").casefold() == owner
+                           and review["state"] in {"APPROVED", "CHANGES_REQUESTED", "DISMISSED"}]
+              latest = max(decisions, key=lambda review: review["id"], default={})
+              return latest.get("state") == "APPROVED" and latest.get("commit_id") == head
+
+          def passed_ci(number, head):
+              for filename in ("quick.yml", "full.yml", "coord.yml"):
+                  runs = api(f"actions/workflows/{filename}/runs?event=pull_request&head_sha={head}&per_page=100")
+                  candidates = [run for run in runs["workflow_runs"]
+                                if any(pr["number"] == number for pr in run["pull_requests"])]
+                  if not candidates or max(candidates, key=lambda run: run["id"])["conclusion"] != "success":
+                      return False
+              return True
+
+          run = event.get("workflow_run")
+          if run:
+              numbers = [pr["number"] for pr in run["pull_requests"] if run["event"] == "pull_request"]
+          elif "inputs" in event:
+              numbers = [int(event["inputs"]["pull_request"])]
+          else:
+              numbers = [pr["number"] for pr in list_api("pulls?state=open&base=main&per_page=100") if eligible(pr)]
+
+          for number in numbers:
+              pr = api(f"pulls/{number}")
+              if not eligible(pr) or pr["changed_files"] > 3000:
+                  continue
+              head, base = pr["head"]["sha"], pr["base"]["sha"]
+              if not re.fullmatch(r"[0-9a-f]{40}", head) or not re.fullmatch(r"[0-9a-f]{40}", base):
+                  continue
+              if not approval_for_head(number, head) or not passed_ci(number, head):
+                  continue
+              files = list_api(f"pulls/{number}/files?per_page=100")
+              protected = {".github", "tools/state_hash.txt", "tools/state_core_hash.txt"}
+              paths = {path for item in files for path in (item["filename"], item.get("previous_filename", ""))}
+              if any(path in protected or path.startswith(".github/") for path in paths):
+                  continue
+              if any(api(f"contents/tools/{pin}?ref={head}")["sha"] != api(f"contents/tools/{pin}?ref={base}")["sha"]
+                     for pin in ("state_hash.txt", "state_core_hash.txt")):
+                  continue
+              current = api(f"pulls/{number}")
+              if not eligible(current) or current["head"]["sha"] != head or current["base"]["sha"] != base:
+                  continue
+              if not approval_for_head(number, head):
+                  continue
+              result = api(f"pulls/{number}/merge", "-X", "PUT", "-f", f"sha={head}",
+                           "-f", "merge_method=merge", token=os.environ["MERGE_TOKEN"])
+              if not result["merged"]:
+                  raise SystemExit(result["message"])
+              print(f"Merged owner-approved PR #{number} at {head}")
+          PY

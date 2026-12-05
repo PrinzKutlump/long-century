@@ -32,7 +32,6 @@ function progStart(c,id){
  if(d.ok&&!d.ok(c))return{ok:false,why:"This nation cannot begin it."};
  const sup={};for(const g of Object.keys(d.groups||{}))sup[g]=d.groups[g];
  pr[id]={phase:0,start:G.t,momentum:50,support:sup,flags:{},stall:0,done:"",hist:[]};return{ok:true};}
-function progPhase(c,id){const d=PROGRAMMES[id],s=c.prog&&c.prog[id];return d&&s&&!s.done?d.phases[s.phase]||null:null;}
 function progCost(ch){const k=ch.cost||{};return{tr:k.tr||0,rp:k.rp||0};}
 function progAfford(c,ch){const k=progCost(ch);return c.tr>=k.tr&&(c.rp||0)>=k.rp;}
 /* the open phase of a programme for a nation: why not, or the choices with their payoff (the same table for every nation) */
@@ -53,7 +52,6 @@ function progBest(c,id){
  const o=progOpenPhase(c,id);if(!o.ok)return null;const lean=((PROGRAMMES[id].lean||{})[c.tag]||0);
  let best=null;for(const x of o.choices)if(x.pay&&x.ev.ev>PROG_EV_MARGIN-lean&&(!best||x.ev.ev>best.ev.ev))best=x;
  return best;}
-function progSupportMean(s){const v=Object.values(s.support);return v.length?v.reduce((a,b)=>a+b,0)/v.length:50;}
 function progAdvance(c,id,s,ph){const d=PROGRAMMES[id];s.phase++;s.stall=0;if(s.phase>=d.phases.length){s.done="complete";if(c.tag===G.player||c.stat.pop>20000)msg("politics",c.n+": "+d.n+" is complete.");}}
 /* one order. Success is rolled from odds(c,st); there is no scripted outcome. Failure applies fail(), costs momentum, and may stall the programme for good. */
 function progCommand(c,command){

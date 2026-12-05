@@ -41,6 +41,14 @@ The lettered stages below are kept as the ticket lists and now sit inside the wa
 | 3B | PO7 bureaucratic capacity and institutions, RS10 innovation spread |
 | 4 | H6 events for Europe, the Americas and Asia |
 
+### 2.2 Plan v3.2 additions (2 Dec 2026, B89, from the external review)
+
+| Wave | New tickets |
+|---|---|
+| 1 | AND9 Play target API 36 and safe areas, AND10 16 KB native check, SV7 native save backup ring, GIT1 repository weight, CI1 workflows to tiers |
+| 2 | MAP6 map texture and GPU budget |
+| 4 | RL7 closed test (12 testers, 14 days; start early), REV0 owner check of Play merchant eligibility (any time) |
+
 ### Wave 1 status register (2 Dec 2026)
 
 Use MASTER_PLAN §3.2 for Wave 1 membership and the table below for acceptance and dependencies. The lettered stage rows retain the historical work breakdown. GitHub ticket labels are used for scheduling and can differ from the foundation work listed here.

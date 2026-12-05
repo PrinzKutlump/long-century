@@ -105,8 +105,15 @@ function bldPay(c,p,k){const C=bldCost(p,k),cost=bldMoney(C),w=bldVal(c,p,k),net
 /* the best province for one kind of building, or the best (province, kind) pair overall */
 function bldBest(c,k){let best=null;for(const p of provsOf(c.tag)){if(!bldCan(c,p,k).ok)continue;const y=bldPay(c,p,k);if(y.net>0&&(!best||y.score>best.y.score))best={p,k,y};}return best;}
 function bldBestAll(c,lim){const L=[];for(const k in BLD){const b=bldBest(c,k);if(b)L.push(b);}L.sort((a,b)=>b.y.score-a.y.score);return lim?L.slice(0,lim):L;}
-function railCan(c,p){if(p.o!==c.tag||p.ctl!==p.o)return{ok:false,why:"Only in provinces we hold."};if(p.rail>=railMax(c))return{ok:false,why:railMax(c)?"Our technology allows railways up to level "+railMax(c)+".":"We need railway technology."};
-  if(p.build.some(b=>b.k==="rail"))return{ok:false,why:"Already under construction."};return{ok:true};}
+const RAIL_NO_LAND = "These provinces are not joined by land, and railways do not cross the sea.";
+function railCan(c,p,destination){
+ if(destination!==undefined&&!RAIL_ADJ?.[p.id]?.includes(destination))return {ok:false,why:RAIL_NO_LAND};
+ if(p.o!==c.tag||p.ctl!==p.o)return {ok:false,why:"Only in provinces we hold."};
+ const max=railMax(c);
+ if(p.rail>=max)return {ok:false,why:max?"Our technology allows railways up to level "+max+".":"We need railway technology."};
+ if(p.build.some(b=>b.k==="rail"))return {ok:false,why:"Already under construction."};
+ return {ok:true};
+}
 const projProgress=b=>{const C=costOf(b);let t=0,l=0;for(const x in C){t+=C[x];l+=Math.max(0,b.left[x]||0);}return t?1-l/t:1;};
 /* ================= GREAT WORKS ================= */
 const buildPercent=ratio=>Math.min(99,Math.floor(clamp(ratio,0,1)*100))+"%";

@@ -1,0 +1,7 @@
+{
+  "ticket": "example",
+  "checks": [
+    {"name": "accept.py runs", "cmd": "python3 tools/accept.py", "exit": 2, "contains": ["usage"]},
+    {"name": "no engine file mentions a nation tag test", "cmd": "grep -c '=== \"GBR\"' src/state.js", "exit": 1}
+  ]
+}
