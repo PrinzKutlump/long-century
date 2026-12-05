@@ -1,0 +1,7 @@
+{
+  "ticket": "broken-example",
+  "checks": [
+    {"name": "passes first", "cmd": "true"},
+    {"name": "deliberately wrong output", "cmd": "echo hello", "contains": ["goodbye"]}
+  ]
+}

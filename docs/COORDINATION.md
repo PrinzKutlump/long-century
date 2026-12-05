@@ -17,6 +17,8 @@ Work was lost or duplicated because each AI worked from its own chat: AI Studio 
 
 Every open ledger row must have a ticket (or a stated reason it waits). Every ticket names its ledger row in a line `Ledger: A5` (several: `Ledger: A1, B5`). `tools/coord.py audit` checks both directions every night and on every board refresh; gaps are listed at the top of the board until someone fixes them.
 
+For M1, each step closes only after the owner check is complete and a filled Phone check issue is linked to the step; include the night-report link when it provides gate evidence.
+
 ## 3. The life of a request
 
 1. **The owner asks for something in any tool** (Claude chat, Codex, AI Studio).
@@ -59,6 +61,8 @@ Release a claim you cannot finish: `/release <what is done, what is left>`. A ti
 | Codex/GPT | `AGENTS.md`, board | issues, branches, PRs | Same claim commands |
 | Google AI Studio | `docs/AI_STUDIO.md` (paste into its system instructions) | its own branch only; asks go in `docs/inbox/` | If its GitHub sync can only push to `main`, branch protection refuses it; then download the zip and give it to Claude or Codex, who open the PR |
 | Owner | the board | decisions, merges, `owner-ask` issues | Can type `/release`, `/blocked`, set priority labels |
+
+Model routing per ticket (`model:haiku|sonnet|opus` label) and the unattended loop are in `docs/AGENT_OPS.md` sections 6 and 7.
 
 ## 7. Owner settings (one time)
 
