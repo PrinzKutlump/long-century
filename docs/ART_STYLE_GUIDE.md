@@ -1,8 +1,8 @@
-# Art style guide (B45b, #158)
+# Art style guide (B45b, #158; updated for ART1440, #228)
 
-Status: **Draft**, not approved. Completed with Era-1 sample frames, PixiJS (`#81`) 3-zoom map audit, and the 40-picture hero-nation manifest for owner review.
+Status: **Draft**, not approved. Completed with Era-1 sample frames, PixiJS (`#81`) 3-zoom map audit, the 40-picture hero-nation manifest, and `ART1440` (`#228`) 1440p dimensions, WebP export settings, and AI prompt templates for owner review.
 
-This guide binds the look of the map, interface, unit tokens, buildings, portraits, and event pictures to [WOW_PLAN.md](WOW_PLAN.md) §§3–4, [ART_MAP_GPT_PLAN.md](ART_MAP_GPT_PLAN.md), [LANDSCAPE.md](LANDSCAPE.md) (`B67`/`B68`), and [ASSETS.md](ASSETS.md).
+This guide binds the look of the map, interface, unit tokens, buildings, portraits, and event pictures to [WOW_PLAN.md](WOW_PLAN.md) §§3–4, [ART_MAP_GPT_PLAN.md](ART_MAP_GPT_PLAN.md), [LANDSCAPE.md](LANDSCAPE.md) (`B67`/`B68`), and [ASSETS.md](ASSETS.md) (`B68`/`B72`).
 
 ## 1. Three asset rules (match `docs/ASSETS.md`)
 
@@ -37,15 +37,38 @@ This guide binds the look of the map, interface, unit tokens, buildings, portrai
 | **3. Age of Empire** | `1871–1913` | Rich chromolithograph, bold national tints, ornamental corner cartouches | Gilt trim & tinted frosted glass | Full-colour historical lithograph posters |
 | **4. Age of Crisis** | `1914–1936` | Modernist chart, flat tonal contrast, crisp geometric markers | Art-deco chrome hairlines | Photogravure sepia plates & Constructivist/Art-Deco posters |
 
-## 3. Era 1 sample frames (generated & verified under 60 KB WebP)
+## 3. Era 1 sample frames (approved style references)
 
-Three real Era-1 reference frames sit in `assets/samples/` (logged in `docs/ASSETS.md` and `docs/assets.json`, passing `tools/assets_check.py`):
+Three Era-1 reference frames sit in `assets/samples/` (logged in `docs/ASSETS.md` and `docs/assets.json`, passing `tools/assets_check.py`):
 
 1. **Map sample frame (`assets/samples/era1_map_frame.webp`, `854x480`, `46 KB`, AI):** demonstrates 1836 copper-plate coastlines (`#2c221e`), hachured alpine ridges, faint ocean graticules, stippled water-lining, thin dotted transport lines, and hand-tinted coastal washes (`#8b2635`, `#2d5a7b`, `#4a6b53`). *Implementation rule:* live cartographic text is always drawn by `pixiMap.js` `labelLayer` vectors — raster background/relief textures must never bake text.
 2. **Army token sample (`assets/samples/era1_army_token.webp`, `512x512`, `17 KB`, AI):** antique burnished brass shield (`#d4af37`) + navy enamel rim (`#141b26`) framing an 1836–48 shako line infantry figure with clean silhouette clarity at `26x18 px` screen scale (`unitLayer`).
-3. **Event picture sample (`assets/samples/era1_event_picture.webp`, `854x480`, `57 KB`, AI):** wide `16:9` 1840s steel engraving of a reform/treaty hall with warm ivory rag paper (`#f4ecd8`), sepia ink hatching (`#2c221e`), and faint amber/slate washes. Matches `1600x900` production framing (`B68`).
+3. **Event picture sample (`assets/samples/era1_event_picture.webp`, `854x480`, `57 KB`, AI):** wide `16:9` 1840s steel engraving of a reform/treaty hall with warm ivory rag paper (`#f4ecd8`), sepia ink hatching (`#2c221e`), and faint amber/slate washes.
 
-*Production target (`B68`, `docs/ASSETS.md`):* when shipping M2 art packs, scale backgrounds to `3200x1440`, event cards to `1600x900` (`<= 60 KB` WebP or on-demand pack), portraits to `768x1024`, and tokens at `3x` display size (`78x54 px` for `26x18 px` counters).
+These three files remain as historic pre-`B72` style samples; final production assets follow `ART1440` (`B68`) and `B72` below rather than the retired `60 KB` limit.
+
+### Production 1440p sizes, safe crops & WebP export (`ART1440`, #228, `B68` + `B72`)
+
+Every raster image is built for `1440p` phones (`3120x1440` @ `3.5x`), iPhone Pro Max (`2796x1290` @ `3x`), foldables (`1100x920` @ `2.5x`), and tablets (`2732x2048` @ `2x`). Keep layout in CSS px (`docs/LANDSCAPE.md`); export rasters to **WebP** (`sRGB`, EXIF/XMP metadata stripped):
+
+| Asset class | Pixel size | Safe crop / aspect | WebP export & depth (`B72`) | Tickets |
+|---|---|---|---|---|
+| **Backgrounds & era map textures** | `3200 x 1440` (optional `2732 x 2048` tablet variant) | `20:9` landscape; keep focal art in centered `60%` safe zone | Lossy WebP `q >= 90` (`92` target); RGBA layers if parallax applies | `#130`, `#187` |
+| **Event pictures** | `1600 x 900` (`16:9`); or `1920 x 1080` 3-layer + `2560 x 1440` back | Centered plate inside modal (`<= 92%` viewport height) | Lossy WebP `q >= 90` (`90–92`); 3D foreground/midground/back depth | `#130`, `#192`, `#56`, `#299` |
+| **Portraits** | `768 x 1024` (`3:4`) | `12%` headroom; face centered in upper `60%` for circle/card crops | Lossy WebP `q >= 90` (or lossless cutout on parchment) | `#192`, `#130` |
+| **Unit tokens & building icons** | **SVG** preferred, or **`3x` CSS px** (details below) | Transparent RGBA (`1 px` margin); readable at `1x` on `640x360` | **Lossless WebP** (`-lossless -z 9`) or crisp **SVG** | `#130`, `#187`, `#93` |
+
+**Token & icon `3x` raster dimensions (`3x` on-screen CSS px):**
+- Corps map token (`26 x 18` CSS px): `78 x 54` px WebP (or `96 x 66` padded).
+- Building / landmark icon (`48 x 48` CSS px): `144 x 144` px WebP or SVG.
+- Tactical diorama unit sprite (`64 x 64` CSS px): `192 x 192` px WebP.
+- Rail / panel UI glyph (`24 x 24` CSS px): **SVG** (`original`) or `72 x 72` px WebP fallback.
+
+**Repeatable WebP export settings (`cwebp` / `ffmpeg` / `sharp`):**
+- Downscale masters (`>= 1x–2x` target) with Lanczos3 in `sRGB` and strip EXIF/XMP metadata.
+- Plates, backgrounds, portraits: `cwebp -q 92 -m 6 -mt -sharp_yuv -metadata none master.png -o out.webp`.
+- Parallax RGBA layers & `3x` tokens/icons: `cwebp -lossless -z 9 -metadata none master.png -o out.webp`.
+- Keep vectors (`flags`, `rails`, `borders`, `map labels`, `seals`) as SVG or PixiJS geometry (`pixiMap.js` resolution cap `3` High Detail, `2` Low).
 
 ## 4. Map art plan across three zoom levels (checked against `#81` `src/ui/pixiMap.js`)
 
@@ -69,9 +92,30 @@ Checked line-by-line against `src/ui/pixiMap.js` (`worldRoot` layers: `oceanGfx`
    - *Battle:* crimson pulse halo (`9 + pulse*4 px`, `pixiMap.js:338`) + tiny drifting cannon-smoke puffs in `Z2/Z3`.
    - *Build:* 300 ms scale-in pop on new factory/railway/fort sprites (`WOW7`).
 
-## 5. List of 40 event pictures for the five hero nations (1.0)
+## 5. AI prompt templates (`ART1440`) and the 40 event pictures (1.0)
 
-Eight scenes per hero nation (`8 × 5 = 40`: **Britain `GBR`**, **Ottoman Empire `OTT`**, **Sikh Empire `PUN`**, **Prussia `PRU`**, **United States `USA`**). Every picture matches its era's engraving/lithograph/poster look (`16:9` `1600x900` target, **no living people, no text overlays, no watermarks**). Source is either a `PD/CC0` museum search target to fetch & verify SHA-256, or an explicit `AI` prompt (tool: Gemini image generation):
+### Reusable AI prompt templates (`B42`, `B68`, `B72`, `#228`)
+
+Every generated image uses Gemini image generation in AI Studio, obeys `docs/ASSETS.md` rules (commercial terms, human review, no living people/brands/watermarks/named living artists/fake photographs), and logs `tool`, `prompt`, `created`, and `reviewed_by` in `docs/assets.json`.
+
+**Global quality & negative rules (apply to every prompt):**
+- Depth (`B72`): distinct foreground, midground, and background; atmospheric perspective; directional lighting/shading.
+- Exclusions: zero baked text, letters, numbers, watermarks, brands, modern objects, living people, named living artists, or fake photos.
+
+1. **Backgrounds (`3200 x 1440`, WebP `q >= 90`; `2732 x 2048` tablet crop safe):**
+   - *Scene / loading plate:* "Wide 20:9 panoramic [YEAR] [ERA_MEDIUM] of [SUBJECT], `#f4ecd8` paper & `#2c221e` ink with [ACCENT] wash; focal architecture centered inside inner 60% safe frame for 16:9 and 4:3 crops, atmospheric shadowed margins, 3D depth."
+   - *Map texture (`#187`):* "Seamless 20:9 top-down [ERA_MEDIUM] cartographic paper & shaded relief texture, subtle `#f4ecd8` grain and fine hachured mountains/bathymetry, low-contrast center for vector borders and pins, zero map labels or coastlines baked in."
+2. **Event pictures (`1600 x 900` `16:9`; or `1920 x 1080` 3-layer + `2560 x 1440` back):**
+   - *Standard card:* "Wide 16:9 [YEAR] [ERA_MEDIUM] historical scene of [EVENT], dark foreground framing, lit architectural midground, hazy distant horizon, `#f4ecd8` paper & `#2c221e` sepia ink with [ERA_WASH], 3D shading."
+   - *3-layer parallax (`#299`):* Generate matched plates on one camera horizon: `(a)` `2560x1440` sky/horizon backdrop (`q >= 90`), `(b)` `1920x1080` midground structure RGBA WebP, `(c)` `1920x1080` foreground silhouette RGBA WebP.
+3. **Portraits (`768 x 1024`, `3:4` upright, WebP `q >= 90`):**
+   - "Vertical 3:4 [DECADE] [ERA_MEDIUM] painterly historical bust portrait of [OFFICEHOLDER, role, period dress], warm directional studio light over muted [TONE] backdrop, 12% clean headroom above hat/turban, upper-middle centered framing, museum painted style."
+4. **Unit tokens & building icons (`3x` lossless WebP — `78x54`, `144x144`, `192x192` — or SVG):**
+   - "Isolated centered [ERA] [UNIT_OR_BUILDING] game counter in burnished brass (`#d4af37`) and navy (`#141b26`) trim, 2.5D bevel relief and crisp dark ink contour readable at 26x18 to 48x48 CSS px on flat `#f4ecd8` or clean alpha ground."
+
+### List of 40 event pictures for the five hero nations (1.0)
+
+Eight scenes per hero nation (`8 × 5 = 40`: **Britain `GBR`**, **Ottoman Empire `OTT`**, **Sikh Empire `PUN`**, **Prussia `PRU`**, **United States `USA`**). Each matches its era style (`1600x900` WebP `q >= 90`, or `1920x1080` + `2560x1440` parallax; no living people/text/watermarks):
 
 ### A. Britain (`GBR` — 8 pictures)
 1. **`gbr_01_chartism` (1838, Era 1):** *AI prompt:* "1838 English steel engraving illustration, Kennington Common / Manchester rain-swept square with thousands of nineteenth-century workers carrying rolled parchment petitions in frock coats and top hats, sepia cross-hatching on cream rag paper `#f4ecd8`, faint slate wash, no text."
@@ -123,11 +167,15 @@ Eight scenes per hero nation (`8 × 5 = 40`: **Britain `GBR`**, **Ottoman Empire
 39. **`usa_07_panama_canal` (1914, Era 4):** *AI prompt:* "1914 editorial photogravure-tinted lithograph of giant concrete lock gates and electric towing mules guiding an ocean steamer through jungle-rimmed hills, crisp art-deco linework, no text."
 40. **`usa_08_new_deal` (1933, Era 4):** *PD source (LOC WPA/FSA PD murals/prints, 1933–36) or AI prompt:* "1933 American WPA-style lithograph poster of a monumental curved concrete hydroelectric dam rising across a stone river canyon with transmission pylons against golden clouds, flat geometric warmth, no text."
 
-## 6. M2 & M3 delivery tickets (split for Codex and AI Studio)
+## 6. M1–M3 art tickets & exact size assignments (`ART1440`, #228)
 
-1. **`#187 WOW1` (Codex):** Upgrade `src/ui/pixiMap.js` for DPR `3`, pooled `unitLayer` textures, zoom-tiered `landmarkLayer`, and `Z1`/`Z2`/`Z3` style switching.
-2. **`#192 WOW6` (AI Studio):** Leader & minister portraits (`768x1024`, decade ageing) + core 40 hero-nation event WebP generation (`1600x900`), logged in `docs/ASSETS.md` & `docs/assets.json`.
-3. **`ART1440` (`LANDSCAPE.md`):** Update `sharp`/`vite` export sizes for `3200x1440` and tablet crops.
+Every downstream art ticket names its exact output sizes and export rules from section 3:
+
+1. **`#228 ART1440` (`M1`, AI Studio):** Define `1440p` sizes (`3200x1440` backgrounds/map textures, `2732x2048` tablet crop, `1600x900` events, `768x1024` portraits, `3x`/SVG tokens), WebP `q >= 90`/lossless settings, and AI prompt templates in `docs/ART_STYLE_GUIDE.md` & `docs/ASSETS.md`.
+2. **`#130 AIS6` (`M2`, AI Studio):** Backgrounds (`3200x1440`, `q >= 90`), events (`1600x900`, `q >= 90`), portraits (`768x1024`, `q >= 90`), unit sprites (`78x54` / `192x192` `3x` lossless WebP), building icons (`144x144` `3x` lossless WebP or SVG).
+3. **`#187 WOW1` (`M2`, Codex):** Update `src/ui/pixiMap.js` for DPR `3` (Low `2`), pooled `unitLayer` (`78x54` / `192x192` `3x`), `landmarkLayer` (`144x144` `3x` or SVG), and 4 era textures (`3200x1440`, WebP `q >= 90`).
+4. **`#192 WOW6` (`M2`, AI Studio):** Portraits for 5 roles × 5 hero nations × 4 decades (`768x1024`, `3:4`, WebP `q >= 90`) + 40 hero-nation event cards (`1600x900`, `16:9`, WebP `q >= 90`), logged in `docs/ASSETS.md` & `docs/assets.json`.
+5. **`#299 AQ2` (`M2`, phone test):** Galaxy A56 check of one 3-layer scene (`1920x1080` transparent foreground/mid/back over `2560x1440` backdrop, WebP `q >= 90`).
 
 ## 7. Still open for #158
 

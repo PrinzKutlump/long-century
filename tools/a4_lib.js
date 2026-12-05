@@ -1,12 +1,11 @@
 "use strict";
 /* A4 helpers: the built game in a fresh vm context (the page's own pack/unpack), with the A0 digest functions added. */
-const fs = require("node:fs");
 const path = require("node:path");
 const vm = require("node:vm");
 const L = require("./a0_lib");
 const ROOT = path.join(__dirname, "..");
-const html = fs.readFileSync(path.join(ROOT, "dist/long-century.html"), "utf8");
-const script = html.match(/<script>([\s\S]*)<\/script>/)[1];
+const { readBuiltSource } = require("./build_source");
+const script = readBuiltSource();
 
 function engine() {
  const nodes = new Map();

@@ -1,6 +1,6 @@
 // W1: regions cover every province once, each is connected, armies belong to theatres, transfers arrive
-const fs=require('fs'),vm=require('vm');
-const source=fs.readFileSync('dist/long-century.html','utf8').split('<script>')[1].split('</script>')[0];
+const vm=require('vm');
+const source=require("./tools/build_source").readBuiltSource();
 const ctx={window:{addEventListener(){}},document:{addEventListener(){}},console,Math,JSON,Object,Array,Number,String,Date,Set,Map,isFinite};vm.createContext(ctx);
 vm.runInContext(source+'\n;globalThis.A={newGame,monthTick,G:()=>G,REGIONS,REGION,REG_OF,ADJ:()=>ADJ,SEA:()=>SEAADJ,thSync,thBrig,thTransfer,thGet,thHub,thList};',ctx);
 const A=ctx.A;A.newGame(null,7);let G=A.G(),bad=0;const ok=(c,m)=>{if(!c){bad++;console.log("FAIL",m);}};

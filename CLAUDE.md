@@ -9,9 +9,11 @@ Session start: run `python3 tools/ledger.py --open` and read the open rows of `d
 Coordination: follow [docs/COORDINATION.md](docs/COORDINATION.md). Session start: read the board (issue #1, generated), `python3 tools/ledger.py --open`, record any new owner ask (Owner request issue, or `docs/inbox/`), then resume your claim or claim the first Ready ticket you can do by commenting `/claim <agent> t/<id>-<slug>` on it. A PR needs `Closes #<ticket>` and `Ledger: <id>` (CI job `coord`). At session end, comment on the ticket what is done and what is left.
 
 Plain JS game with a few TypeScript engine files (`src/engine/*.ts`, stripped to JS at build time by `scripts/transpile-engine.cjs`, Node 22.13 or later). Two builds read the same sources:
-- `python3 build.py` (or `node build.mjs`): one file, `dist/long-century.html`. Used by CI, `century.js`, the tests and GitHub Pages.
-- `npx vite build`: the multi-file app in `dist/` (installable web app and the Capacitor Android app). Its file list is in `vite.config.js`; a new `ui*.js` file must be added there, in `build.mjs` and in `build.py`. Check it with `python3 tools/vite_smoke.py`.
+- `python3 build.py` (or `node build.mjs`): one file, `dist/long-century.html`. Available for standalone play and as a legacy release asset.
+- `npx vite build`: the multi-file app in `dist/` (installable web app and the Capacitor Android app). CI, tests and `century.js` use this build. Its file list is in `vite.config.js`; a new `ui*.js` file must be added there, in `build.mjs` and in `build.py`. Check it with `python3 tools/vite_smoke.py`.
 `dist/`, `dev-dist/` and the Android copies (`android/app/src/main/assets/public`) are generated and not tracked. Read this file first.
+
+For outcome validation, a behavior-preserving refactor keeps both state hash pins unchanged. An intentional feature or balance change explains new pins in its PR and includes the eight-seed outcome comparison from the `seeds` workflow. Mark the PR `balance` to run it or dispatch it manually. The deterministic hash checks still apply.
 
 ## Ticket flow
 - One ticket, one branch: `t/<id>-<slug>`, for example `t/a5-research-balance`. One agent per ticket.
@@ -84,6 +86,16 @@ Then the flags and interface files (build.py appends these after the engine list
 - Landscape only (owner, 28 Nov 2026, B67): layout rules in docs/LANDSCAPE.md. Test at 915x412 and 640x360.
 - Map at least 55% of the screen width when a panel is open.
 - Rail plus top strip at most 15% of the screen.
+
+## Shared rules for every agent (owner, 4 Dec 2026, ledger B102, #627)
+Claude, Codex and Gemini follow the same rules: this file, read through AGENTS.md (Codex) and GEMINI.md (Gemini). Work is shared through the claims board, not by folder ownership.
+- Change code step by step; never rewrite a working part in one pass. Commit `d80b29e` is the baseline before the presentation reset (to be tagged `v0-baseline` by the owner).
+- New code never tests a nation tag (`=== "GBR"`); nation differences come from data (rule 1).
+- Province map (MAPID1 #630): province id = R + G*256 (16-bit, ocean 0), read with integer `texelFetch`; owner compared as an integer byte, never a float epsilon; the tap picker is a `Uint16Array`, decoded once, canvas freed. Static map memory at most 80.25 MiB at 4096 wide, 20.25 MiB at 2048 wide.
+- The PixiJS renderer handles `webglcontextlost` and `webglcontextrestored` (Android drops GPU memory when the player switches apps).
+- Geodata only from Natural Earth (public domain), OpenHistoricalMap (CC0) and Cliopatria (CC BY 4.0, credited in NOTICE.md). Never GPL data such as `aourednik/historical-basemaps`.
+- No public chat and no in-game browser of other players' content in 1.0 (store rules). Custom scenarios, if any, are local files.
+- New screen text goes through the string table (UIB1 #632, competitive review R1).
 
 ## Report format (end of every ticket)
 100–150 words: commit, observed result with numbers, tests run, first remaining risk. Full logs stay in GitHub artifacts; quote only the first failing test, seed, month and state difference.

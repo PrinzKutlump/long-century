@@ -135,6 +135,7 @@ test("Sim worker handler runs ping, newGame, advance, pack, and unpack identical
     btoa: s => Buffer.from(s, "binary").toString("base64"),
     atob: s => Buffer.from(s, "base64").toString("binary"),
     performance: { now: () => Date.now() },
+    setTimeout: () => 0,
     localStorage: { getItem: () => null, setItem: () => {}, removeItem: () => {} },
     document: {
       readyState: "complete",
@@ -180,6 +181,41 @@ test("Sim worker handler runs ping, newGame, advance, pack, and unpack identical
   const unpacked = JSON.parse(sent[3].stateJson);
   assert.equal(unpacked.t, 1);
   assert.equal(unpacked.player, "PRU");
+
+  vm.runInContext(readEngineFile(ROOT, "ui.js"), sandbox, { filename: "ui.js" });
+  vm.runInContext(`
+    G._bqDoneMonth = G.t;
+    G._playerState = { marker: true };
+    G.plist[0]._causes = ["fixture"];
+  `, sandbox);
+  const provinceId = vm.runInContext("G.plist[0].id", sandbox);
+  const mainSave = vm.runInContext("pack()", sandbox);
+  sandbox.self.onmessage({ data: { id: 5, type: "pack" } });
+  assert.equal(sent[4].ok, true, sent[4].error);
+  assert.equal(sent[4].packedSave, mainSave);
+  const saved = JSON.parse(vm.runInContext("readSaveJSON(pack())", sandbox));
+  assert.equal(saved._bqDoneMonth, undefined);
+  assert.equal(saved._playerState, undefined);
+  assert.equal(saved.prov[provinceId]._causes, undefined);
+  for (const [metadata, message] of [
+    [{ saveSchema: saved.saveSchema + 1 }, "unsupported save rules"],
+    [{ ruleset: "unknown" }, "unsupported save rules"],
+    [{ modelRev: saved.modelRev + 1 }, "save from a newer model revision"]
+  ]) {
+    sandbox.editedSave = JSON.stringify({ ...saved, ...metadata });
+    assert.throws(() => vm.runInContext("unpack(editedSave)", sandbox), { message });
+    sandbox.self.onmessage({ data: { type: "unpack", saveText: sandbox.editedSave } });
+    assert.equal(sent.at(-1).ok, false);
+    assert.equal(sent.at(-1).error, message);
+    assert.equal(vm.runInContext("pack()", sandbox), mainSave);
+  }
+
+  const legacySave = fs.readFileSync(path.join(ROOT, "testdata/prev_build_save.txt"), "utf8").trim();
+  sandbox.legacySave = legacySave;
+  assert.doesNotThrow(() => vm.runInContext("unpack(legacySave)", sandbox));
+  sandbox.self.onmessage({ data: { type: "unpack", saveText: legacySave } });
+  assert.equal(sent.at(-1).ok, true, sent.at(-1).error);
+
 });
 
 test("Android copies browser saves once and keeps native saves across restart", async t => {
@@ -201,6 +237,7 @@ test("Android copies browser saves once and keeps native saves across restart", 
   Object.defineProperty(globalThis, "indexedDB", {
     configurable: true,
     value: { open() {
+      if (browserStoreBlocked) throw new DOMException("WebView blocked IndexedDB", "SecurityError");
       const request = { result: { transaction() {
         const transaction = { objectStore: () => ({ openCursor() {
           const cursorRequest = {};
@@ -226,22 +263,35 @@ test("Android copies browser saves once and keeps native saves across restart", 
   });
 
   let failRename = true;
+  let browserStoreBlocked = false;
   const filesystem = {
     async mkdir() {},
     async readdir() { return { files: [...files.keys()].map(path => ({ name: path.slice(6) })) }; },
     async readFile({ path }) { return { data: files.get(path) }; },
     async writeFile({ path, data }) { files.set(path, data); },
-    async rename({ path, to }) {
+    async rename({ from, to }) {
+      if (!files.has(from)) throw new Error("Android Filesystem requires a valid from path");
       if (failRename) throw new Error("disk unavailable");
-      files.set(to, files.get(path));
-      files.delete(path);
+      files.set(to, files.get(from));
+      files.delete(from);
     },
   };
   const open = () => createStorageAdapter({ filesystem, isNative: () => true });
 
-  await assert.rejects(open().init(), /disk unavailable/);
+  const failed = open();
+  await failed.init();
+  assert.match(failed.stats().migrationError.message, /disk unavailable/);
+  await assert.rejects(failed.set("vic.s1", "failed save"), /disk unavailable/);
   assert.equal(browser.get("vic.s2"), "legacy slot");
   failRename = false;
+  browserStoreBlocked = true;
+  const blocked = open();
+  await blocked.init();
+  assert.equal(blocked.stats().migrationError.name, "SecurityError");
+  const largeSave = "x".repeat(1_000_000);
+  await blocked.set("vic.s3", largeSave);
+  assert.equal(files.has("saves/.browser-imported"), false);
+  browserStoreBlocked = false;
   const adapter = open();
   await adapter.init();
   assert.equal(adapter.get("vic.s1"), "native slot");
@@ -262,4 +312,5 @@ test("Android copies browser saves once and keeps native saves across restart", 
   assert.equal(restarted.get("vic.s1"), "latest update");
   assert.equal(restarted.get("vic.s2"), null);
   assert.equal(restarted.get("vic.auto"), "IndexedDB autosave");
+  assert.equal(restarted.get("vic.s3"), largeSave);
 });

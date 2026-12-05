@@ -1,10 +1,10 @@
 "use strict";
 // Calibration harness (read-only): replays century.js's loop for an AI-only world and writes per-war and
 // per-snapshot data as JSON. It does not change the engine. Usage: node tools/cal_harness.js <seed> <out.json>
-const fs = require("node:fs"), vm = require("node:vm"), path = require("node:path");
+const fs = require("node:fs"), vm = require("node:vm");
+const { readBuiltSource } = require("./build_source");
 const seed = +(process.argv[2] || 7), out = process.argv[3] || `/tmp/cal_seed_${seed}.json`;
-const build = process.env.LC_BUILD || path.join(__dirname, "..", "dist", "long-century.html");
-const source = fs.readFileSync(build, "utf8").match(/<script>([\s\S]*)<\/script>/)[1];
+const source = readBuiltSource();
 const nodes = new Map();
 const context = {
  console: { log() {} }, performance, digest: () => "", memory: () => 0, writeSave() {}, saveAt: new Set(), emit: json => fs.writeFileSync(out, json),

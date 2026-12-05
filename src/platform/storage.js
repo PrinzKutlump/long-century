@@ -28,6 +28,7 @@ export function createStorageAdapter({
   let initialization;
   let nativeWrites = Promise.resolve();
   let migratedLegacyCount = 0;
+  let migrationError = null;
 
   const openIdb = () =>
     new Promise((resolve, reject) => {
@@ -87,7 +88,7 @@ export function createStorageAdapter({
   async function writeNativeFile(name, data) {
     const temp = `${name}.tmp`;
     await filesystem.writeFile({ ...nativePath(temp), data, encoding: Encoding.UTF8 });
-    await filesystem.rename({ ...nativePath(temp), to: nativePath(name).path });
+    await filesystem.rename({ from: nativePath(temp).path, to: nativePath(name).path, directory: Directory.Data });
   }
 
   function nativeFileName(key, version) {
@@ -110,12 +111,22 @@ export function createStorageAdapter({
 
   async function migrateNativeBrowserSaves() {
     const browserSaves = {};
-    if (db) await readBrowserSaves(browserSaves);
-    for (const key of LEGACY_KEYS) {
-      if (browserSaves[key] === undefined) {
-        const value = globalThis.localStorage?.getItem(key);
-        if (value != null) browserSaves[key] = value;
+    // Browser storage may be disabled in the WebView. Native saving must still work.
+    try {
+      await openIdb();
+      if (db) await readBrowserSaves(browserSaves);
+    } catch (error) {
+      migrationError = error;
+    }
+    try {
+      for (const key of LEGACY_KEYS) {
+        if (browserSaves[key] === undefined) {
+          const value = globalThis.localStorage?.getItem(key);
+          if (value != null) browserSaves[key] = value;
+        }
       }
+    } catch (error) {
+      migrationError ??= error;
     }
     for (const key of LEGACY_KEYS) {
       if (nativeVersions.has(key) || browserSaves[key] === undefined) continue;
@@ -123,7 +134,7 @@ export function createStorageAdapter({
       mem[key] = browserSaves[key];
       migratedLegacyCount++;
     }
-    await writeNativeFile(migrationMarker, "1");
+    if (!migrationError) await writeNativeFile(migrationMarker, "1");
   }
 
   function readBrowserSaves(target) {
@@ -169,8 +180,7 @@ export function createStorageAdapter({
   async function initialize() {
     if (isNative()) {
       if (await readNativeDir()) return;
-      await openIdb();
-      await migrateNativeBrowserSaves();
+      await migrateNativeBrowserSaves().catch(error => { migrationError ??= error; });
       return;
     }
     await openIdb().catch(() => {});
@@ -186,7 +196,10 @@ export function createStorageAdapter({
   }
 
   function init() {
-    initialization ??= initialize();
+    initialization ??= initialize().catch(error => {
+      initialization = undefined;
+      throw error;
+    });
     return initialization;
   }
 
@@ -217,8 +230,14 @@ export function createStorageAdapter({
       if (db) await txIdb("readwrite", s => s.delete(k)).catch(() => {});
       delete mem[k];
     },
+    async exportFile(name, text) {
+      await filesystem.writeFile({
+        path: name, data: text, directory: Directory.Documents, encoding: Encoding.UTF8, recursive: true
+      });
+    },
     stats() {
       return {
+        migrationError,
         native: isNative(),
         hasIdb: !!db,
         migratedLegacyCount,

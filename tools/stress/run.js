@@ -2,9 +2,10 @@
 /* Stress run: one full century on the built game with invariant checks, outcome records,
  * optional command fuzzing for the played nation and optional save/resume checks.
  * Usage: node tools/stress/run.js --seed 7 --player SWI [--fuzz N] [--resume 120,480] [--span 24] [--out f.json]
- * --player AI runs with no human seat. Reads dist/long-century.html (python3 build.py first).
+ * --player AI runs with no human seat. Reads dist/lc-app-bundle.js (npm run build first).
  * Test tooling only: it reads game state and issues orders through execCommand; it changes no game code. */
 const fs = require("node:fs");
+const { readBuiltSource } = require("../build_source");
 const vm = require("node:vm");
 const crypto = require("node:crypto");
 const { performance } = require("node:perf_hooks");
@@ -15,8 +16,7 @@ const SEED = +opt("seed", 7), PLAYER = opt("player", "SWI") === "AI" ? null : op
 const FUZZ = +opt("fuzz", 0), SPAN = +opt("span", 24), END = +opt("months", 1200);
 const RESUME = (opt("resume", "") || "").split(",").filter(Boolean).map(Number);
 const OUT = opt("out", null);
-const BUILD = opt("build", __dirname + "/../../dist/long-century.html");
-const SRC = fs.readFileSync(BUILD, "utf8").match(/<script>([\s\S]*)<\/script>/)[1];
+const SRC = readBuiltSource(opt("build", process.env.LC_BUILD));
 
 /* Keys that are not material state (same list as tools/a0_lib.js EXCLUDE) plus "_" scratch keys. */
 const { EXCLUDE } = require("../a0_lib");
@@ -75,6 +75,27 @@ const violate = (kind, month, detail) => {
  out.violations[kind] = (out.violations[kind] || 0) + 1;
  if (!out.firstViolation[kind]) out.firstViolation[kind] = { month, detail: String(detail).slice(0, 300) };
 };
+
+function checkFiniteState(root, month) {
+ const seen = new WeakSet();
+ function visit(value, path) {
+  if (typeof value === "number" && !Number.isFinite(value)) {
+   throw new Error(`Non-finite state at month ${month}: ${path} = ${value}`);
+  }
+  if (!value || typeof value !== "object" || seen.has(value)) return;
+  seen.add(value);
+  for (const key of Object.keys(value)) {
+   const field = /^[a-zA-Z_$][\w$]*$/.test(key) ? "." + key : "[" + JSON.stringify(key) + "]";
+   visit(value[key], path + field);
+  }
+ }
+ visit(root, "G");
+}
+
+function checkFiniteCheckpoint(A) {
+ const state = A.G();
+ if (state.t % 12 === 0) checkFiniteState(state, state.t);
+}
 
 function checkInvariants(A, month) {
  const G = A.G();
@@ -191,6 +212,8 @@ function resumeCheck(A, at) {
  if (a0 !== b0) { rec.ok = false; rec.firstDiff = { month: at, keys: diffTop(a0, b0) }; return rec; }
  for (let m = 1; m <= SPAN; m++) {
   step(A); step(B);
+  checkFiniteCheckpoint(A);
+  checkFiniteCheckpoint(B);
   if (m % 12 === 0 || m === SPAN) {
    const a = A.full(), b = B.full();
    if (a !== b) { rec.ok = false; rec.firstDiff = { month: A.G().t, keys: diffTop(a, b) }; break; }
@@ -219,6 +242,7 @@ function main() {
  const A = engine();
  A.newGame(PLAYER, SEED);
  const G0 = A.G();
+ checkFiniteCheckpoint(A);
  if (PLAYER && !G0.c[PLAYER]?.alive) throw new Error("Unknown playable nation " + PLAYER);
  let alive = new Set(Object.keys(G0.c).filter(t => G0.c[t].alive));
  let civ = new Set(Object.keys(G0.c).filter(t => G0.c[t].civ));
@@ -237,6 +261,7 @@ function main() {
   const dt = performance.now() - t0; spent += dt; worst = Math.max(worst, dt);
   const G2 = A.G(), month = G2.t;
   out.lastMonth = month;
+  checkFiniteCheckpoint(A);
   checkInvariants(A, month);
   for (const w of G2.wars) if (!seen.has(w.id)) { seen.set(w.id, w); out.wars.push(warRec(w)); }
   const live = new Set(G2.wars.map(w => w.id));

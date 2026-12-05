@@ -4,15 +4,15 @@
 
 At 390x800 the Settings sheet is scrolled to its maximum, then the cheat button and one option
 toggle are pressed. Each press re-renders the sheet through openModal; the sheet's scrollTop must
-change by at most 24 px across that press. Needs dist/long-century.html (run LC_TEST_BUILD=1 python3 build.py first).
+change by at most 24 px across that press. Needs Vite build (run LC_TEST_BUILD=1 npm run build first).
 Exit status 1 on any failure.
 """
 import json, sys
 from pathlib import Path
 from playwright.sync_api import sync_playwright
+from game_preview import chrome_path, game_url
 
 ROOT = Path(__file__).resolve().parents[1]
-GAME = (ROOT / "dist/long-century.html").as_uri()
 FIX1866 = (ROOT / "testdata/seed7_1866.txt").read_text().strip()
 SCROLL = "(v) => { const s = document.querySelector('#modal .msheet'); if (s) s.scrollTop = v; return s ? s.scrollTop : -1; }"
 TOP = "() => { const s = document.querySelector('#modal .msheet'); return s ? s.scrollTop : -1; }"
@@ -23,11 +23,11 @@ LIMIT = 24
 def main():
     fails = []
     with sync_playwright() as p:
-        b = p.chromium.launch(executable_path="/usr/bin/google-chrome", args=["--no-sandbox"])
+        b = p.chromium.launch(executable_path=chrome_path(), args=["--no-sandbox"])
         ctx = b.new_context(viewport={"width": 390, "height": 800}, device_scale_factor=1, has_touch=True)
         pg = ctx.new_page(); pg.errs = []
         pg.on("pageerror", lambda e: pg.errs.append(str(e)))
-        pg.goto(GAME); pg.locator("#start h1").wait_for()
+        pg.goto(game_url()); pg.locator("#start h1").wait_for()
         assert pg.evaluate("(t) => loadText(t, 'Loaded')", FIX1866)
         pg.wait_for_timeout(300)
         pg.evaluate("() => openSettings()")

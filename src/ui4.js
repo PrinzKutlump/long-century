@@ -114,12 +114,6 @@ function provHTML(p){const c=p.o&&G.c[p.o],pl=me(),mine=p.o===G.player,n=p.pops.
  if(p.o&&p.o!==G.player)foot+=`<button class="btn" data-a="dipnat" data-t="${p.o}">${esc(c.adj||c.n)} page</button>`;
  return h+`<div class="sfoot">${foot}<button class="btn" data-a="close">Close</button></div>`;}
 /* ---------- the army sheet ---------- */
-function batHTML(a){if(a.naval)return"";const t=armyTag(a),r=(G.bt||[]).find(x=>x.p===a.loc&&!x.nv&&(x.a.includes(t)||x.d.includes(t))),dg=Math.floor(a.dig||0),w=Math.max(2,Math.round(10*TERRAIN[P(a.loc).t].width));
- return(r?`<div class="al bad" style="pointer-events:none">Battle in progress, ${r.m} month${r.m>1?"s":""} fought.</div>`:"")+gz("Dug in",dg,3,"level "+dg+" of 3",{c:"green"})+`<p class="small muted">The front here is ${w} brigades wide; the rest wait in reserve. A battle ends when one side cannot hold its front (four months at most). An army that stays put gains a level each month, up to 3, each making it 10% harder to hit; marching loses them.</p>`;}
-function genHTML(a){if(a.naval||a.reb)return"";const c=G.c[a.o],g=a.gen,mine=a.o===G.player,L=c.leaders||[];
- let h=g?lr({t:esc(g.n),s:"General, age "+Math.floor(g.age),v:GEN_PILL(g),btn:mine&&!a.bt?["Relieve","ungen",{}]:null}):lr({t:"No general",s:"The army fights without a commander."});
- if(!mine||g||a.bt)return a.bt&&mine?h+note("Generals cannot be changed while a battle is being fought."):h;
- return h+(L.length?L.map(x=>lr({t:esc(x.n),s:"age "+Math.floor(x.age),v:GEN_PILL(x),btn:["Assign","setgen",{g:x.id}]})).join(""):note("No general is free. Leadership grows with our officers and military spending: "+Math.floor((c.lead||0)/GEN_AT*100)+"% of the way to the next one."));}
 /* ---------- the peace screen ---------- */
 function dealHTML(){const d=UI.deal,w=d&&G.wars.find(x=>x.id===d.w);if(!w)return`<div class="msheet" tabindex="-1"><div class="sh-h"><h2>Peace terms</h2><button class="x" data-a="close" aria-label="Close">×</button></div><p class="calm">That war is over.</p></div>`;
  const c=me(),side=w.att.includes(c.tag)?1:2,menu=dealMenu(w,side),v=dealVerdict(w,side,d.sel),foes=side===1?w.def:w.att,mine=side===1?w.att:w.def;

@@ -1,7 +1,7 @@
 "use strict";
-const assert=require("node:assert/strict"), fs=require("node:fs"), vm=require("node:vm");
-const html=fs.readFileSync("dist/long-century.html","utf8");
-vm.runInNewContext(html.match(/<script>([\s\S]*)<\/script>/)[1]+`
+const assert=require("node:assert/strict"), vm=require("node:vm");
+const { readBuiltSource } = require("./tools/build_source");
+vm.runInNewContext(readBuiltSource()+`
 newGame("FRA",7);
 render=()=>{}; autosave=()=>{}; toast=()=>{};
 UI.tab="works";

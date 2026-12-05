@@ -42,14 +42,15 @@ function centerOn(p,w,fy){const v=UI.view;if(w)v.w=w;applyView();v.x=p.x-v.w/2;v
 function bindMap(){const el=$("#map");if(el._bound)return;el._bound=1;const pts=new Map();let start=null,moved=false,raf=0,lpT=0,lpDone=false;
  const flush=()=>{raf=0;applyView();},qv=()=>{if(!raf)raf=requestAnimationFrame(flush);};
  const at=(v,cx,cy)=>{const r=UI.mr,s=v.w/r.width;return[v.x+(cx-r.left)*s,v.y+(cy-r.top)*s];};
- el.addEventListener("pointerdown",e=>{if(e.target.closest("#pickc"))return;closeChooser();if(!e.target.closest("#lens"))closeLens();if(e.target.closest("button,#legend,#bmtop,#bmbot,#bmundo"))return;if(UI.hx)hdrX(false);mapRect();el.setPointerCapture(e.pointerId);pts.set(e.pointerId,[e.clientX,e.clientY]);if(pts.size===1)moved=false;clearTimeout(lpT);lpDone=false;if(pts.size===1&&G.player&&UI.tab==="map"){const lx=e.clientX,ly=e.clientY;lpT=setTimeout(()=>{if(pts.size!==1||moved)return;const pe=document.elementsFromPoint(lx,ly).map(q=>q.closest("[data-p]")).find(Boolean);if(pe){lpDone=true;bmLong(pe.dataset.p);}},550);}start={v:Object.assign({},UI.view),pts:new Map(pts)};});
- el.addEventListener("pointermove",e=>{if(!pts.has(e.pointerId)||!start)return;pts.set(e.pointerId,[e.clientX,e.clientY]);const P0=[...start.pts.values()],P1=[...pts.values()],r=UI.mr,sv=start.v;
+ el.addEventListener("pointerdown",e=>{const px=el.classList.contains("has-pixi");if(e.target.closest("#pickc")){if(px)e.stopImmediatePropagation();return;}closeChooser();if(!e.target.closest("#lens"))closeLens();if(e.target.closest("button,#legend,#bmtop,#bmbot,#bmundo")){if(px)e.stopImmediatePropagation();return;}if(UI.hx)hdrX(false);mapRect();if(!px)el.setPointerCapture(e.pointerId);pts.set(e.pointerId,[e.clientX,e.clientY]);if(pts.size===1)moved=false;clearTimeout(lpT);lpDone=false;if(pts.size===1&&G.player&&UI.tab==="map"){const lx=e.clientX,ly=e.clientY;lpT=setTimeout(()=>{if(pts.size!==1||moved)return;const pe=document.elementsFromPoint(lx,ly).map(q=>q.closest("[data-p]")).find(Boolean);if(pe){lpDone=true;bmLong(pe.dataset.p);}},550);}start={v:Object.assign({},UI.view),pts:new Map(pts)};},true);
+ el.addEventListener("pointermove",e=>{if(el.classList.contains("has-pixi")||!pts.has(e.pointerId)||!start)return;pts.set(e.pointerId,[e.clientX,e.clientY]);const P0=[...start.pts.values()],P1=[...pts.values()],r=UI.mr,sv=start.v;
   if(P1.length===1){const dx=P1[0][0]-P0[0][0],dy=P1[0][1]-P0[0][1];if(Math.hypot(dx,dy)>8){moved=true;clearTimeout(lpT);}if(!moved&&Math.hypot(dx,dy)<=8)return;const s=sv.w/r.width;UI.view.x=sv.x-dx*s;UI.view.y=sv.y-dy*s;qv();}
   else if(P1.length>=2&&P0.length>=2){moved=true;const d0=Math.hypot(P0[0][0]-P0[1][0],P0[0][1]-P0[1][1])||1,d1=Math.hypot(P1[0][0]-P1[1][0],P1[0][1]-P1[1][1])||1,k=clamp(d0/d1,.05,20),m0x=(P0[0][0]+P0[1][0])/2,m0y=(P0[0][1]+P0[1][1])/2,m1x=(P1[0][0]+P1[1][0])/2,m1y=(P1[0][1]+P1[1][1])/2,[sx,sy]=at(sv,m0x,m0y),nw=clamp(sv.w*k,140,WORLD.w*1.1),s=nw/r.width;
    UI.view.w=nw;UI.view.x=sx-(m1x-r.left)*s;UI.view.y=sy-(m1y-r.top)*s;qv();}});
- const up=e=>{const had=pts.delete(e.pointerId);if(!had)return;clearTimeout(lpT);if(lpDone){lpDone=false;if(!pts.size)return;}else if(!pts.size&&!moved)tapAt(e.clientX,e.clientY);if(pts.size)start={v:Object.assign({},UI.view),pts:new Map(pts)};};
+ const up=e=>{const had=pts.delete(e.pointerId);if(!had)return;clearTimeout(lpT);if(el.classList.contains("has-pixi"))return;if(lpDone){lpDone=false;if(!pts.size)return;}else if(!pts.size&&!moved)tapAt(e.clientX,e.clientY);if(pts.size)start={v:Object.assign({},UI.view),pts:new Map(pts)};};
  el.addEventListener("pointerup",up);el.addEventListener("pointercancel",e=>{pts.delete(e.pointerId);clearTimeout(lpT);});
- el.addEventListener("wheel",e=>{e.preventDefault();mapRect();const k=e.deltaY>0?1.18:1/1.18,[sx,sy]=at(UI.view,e.clientX,e.clientY),v=UI.view,nw=clamp(v.w*k,140,WORLD.w*1.1),s=nw/UI.mr.width;v.w=nw;v.x=sx-(e.clientX-UI.mr.left)*s;v.y=sy-(e.clientY-UI.mr.top)*s;qv();},{passive:false});
+ el.addEventListener("wheel",e=>{if(el.classList.contains("has-pixi"))return;e.preventDefault();mapRect();const k=e.deltaY>0?1.18:1/1.18,[sx,sy]=at(UI.view,e.clientX,e.clientY),v=UI.view,nw=clamp(v.w*k,140,WORLD.w*1.1),s=nw/UI.mr.width;v.w=nw;v.x=sx-(e.clientX-UI.mr.left)*s;v.y=sy-(e.clientY-UI.mr.top)*s;qv();},{passive:false});
+ UI._mapTap=(x,y)=>{if(!lpDone)tapAt(x,y);};UI._mapGesture=()=>{moved=true;clearTimeout(lpT);};
  window.addEventListener("resize",()=>{mapRect();applyView();UI._llk="";UI._lf=null;placeLabels(UI._sc);});}
 function zoom(z){const v=UI.view,k=z>0?1/1.4:1.4,cx=v.x+v.w/2,cy=v.y+v.h/2;v.w*=k;applyView();v.x=cx-v.w/2;v.y=cy-v.h/2;applyView();}
 /* ---------- V1.1 labels: one layout pass per zoom band, greedy on measured boxes ---------- */
@@ -86,11 +87,11 @@ function placeLabels(sc){const l=$("#lbls"),pg=$("#plbl");if(!l||!pg||!G||!G.pli
 function legendHTML(){const m=UI.mode,c=me(),sw=(col,l)=>`<span><i class="sw" style="background:${col}"></i>${l}</span>`,H=heat;
  const S={pol:[sw(c.col,"Our land"),sw(hexMix(c.col,"#ffffff",.35),"A colony"),sw(hexMix(c.col,"#c0413a",.5),"Occupied"),sw("#ece4cf","Unclaimed")],dip:[sw("#5e9b5e","Us"),sw("#4f7fbf","Allies"),sw("#8fb8de","Our sphere"),sw("#c0413a","At war with us"),sw("#b9d4b0","Friendly"),sw("#e4b2a6","Cool")],pop:[sw(H(.15),"Few people"),sw(H(.9),"Crowded")],mil:[sw(H(.05),"Calm"),sw(H(.9),"Angry")],ind:[sw("#f0e2c0","No factories"),sw("#5a3d1e","Many factories")],rail:[sw("#f0e2c0","No railway"),sw("#24476b","Best railway")],ter:Object.keys(TERRAIN).map(k=>sw(TERC[k]||"#ccc",TERRAIN[k].n))};
  return`<button class="lgh" data-a="lg" aria-expanded="${!UI.lgmin}"><span>Key</span>${CHEV}</button><div class="lgb">${(S[m]||[]).join("")}<span class="muted">${esc(LEG[m])}</span></div>`;}
-function ensureFlags(tags){const k=[...tags].sort().join();if(UI._fl===k)return;UI._fl=k;setH($("#fdefs"),[...tags].map(t=>{const m=flagSVG(t,"").match(/<svg[^>]*>([\s\S]*)<\/svg>/);return m?`<symbol id="fl-${t}" viewBox="0 0 30 20" preserveAspectRatio="none">${m[1]}</symbol>`:"";}).join(""));}
+// The Pixi Atlas uses this adjacency only to draw rail links.
 const atlasPixiBindings = {
- get G(){return G;}, get ADJ(){return ADJ;}, get SEAR_OF(){return SEAR_OF;},
+ get G(){return G;}, get ADJ(){return RAIL_ADJ;}, get SEAR_OF(){return SEAR_OF;},
  UI, WORLD, ACT, P, seenSet, friendly, navSheet, provColor,
- get bmOn(){return bmOn;},
+ get bmOn(){return bmOn;}, onViewChange:()=>applyView(), onMapTap:(x,y)=>UI._mapTap&&UI._mapTap(x,y), onMapGesture:()=>UI._mapGesture&&UI._mapGesture(),
  labelLayout, provLabelItems,
  get provPts(){return provPts;}, get bbOf(){return bbOf;}, get edgeDist(){return edgeDist;}
 };
@@ -174,18 +175,40 @@ const SAVES=(typeof window!=="undefined"&&window.SAVES_V2?.stats().native?window
   get:k=>m[k]===undefined?null:m[k],
   set(k,v){const old=m[k];m[k]=v;return tx("readwrite",s=>s.put(v,k)).catch(e=>{if(old===undefined)delete m[k];else m[k]=old;throw e;});},
   del(k){delete m[k];return tx("readwrite",s=>s.delete(k)).catch(()=>{});}};})();
+let saveStorageError=null;
+function reportSaveError(error){
+ saveStorageError=error;
+ console.error("Save storage:",error?.name,error?.message);
+}
+function saveFailureText(error){
+ if(error?.name==="QuotaExceededError"||error?.message==="full")return "There is no room in save storage.";
+ if(error?.name==="SecurityError"||error?.name==="NotAllowedError")return "The app could not access save storage.";
+ return "The app could not write to save storage.";
+}
+async function exportCampaign(){
+ try{
+  const name="long-century-"+dateStr(G.t).replace(/\W+/g,"-")+".txt",text=await packAsync();
+  if(SAVES.exportFile){
+   await SAVES.exportFile(name,text);
+   toast("Exported "+name+" to Documents.");
+  }else saveFile(name,text);
+ }catch(error){reportSaveError(error);toast("The save file could not be exported. Try Copy save.");}
+}
 function saveFile(name,text){try{const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([text],{type:"text/plain"}));a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove();},500);}catch(e){toast("The file could not be made.");}}
 /* Compression runs in a Worker built from the page's own codec text, so a save does not freeze the screen. */
-let SAVE_WORKER=null;
+let SAVE_WORKER=null,SAVE_PACK_QUEUE=Promise.resolve();
 function packAsync(){
  const json=saveJSON();
- return new Promise(res=>{
+ const operation=SAVE_PACK_QUEUE.then(()=>new Promise((res,rej)=>{
+  const fallback=()=>{try{res(compressSave(json));}catch(error){rej(error);}};
   try{
    if(!SAVE_WORKER){const el=document.getElementById("codec-src");if(!el||typeof Worker!=="function")throw 0;
     SAVE_WORKER=new Worker(URL.createObjectURL(new Blob([el.textContent+";const LZC="+JSON.stringify(LZC)+";"+encodeSaveBytes.toString()+";onmessage=e=>postMessage('V2:'+encodeSaveBytes(SAVE_COMPRESSION.deflate(e.data,{level:2})));"],{type:"text/javascript"})));}
-   const w=SAVE_WORKER;w.onmessage=e=>res(e.data);w.onerror=()=>{SAVE_WORKER=null;res(compressSave(json));};w.postMessage(json);
-  }catch(e){res(compressSave(json));}
- });
+   const w=SAVE_WORKER;w.onmessage=e=>res(e.data);w.onerror=()=>{w.terminate();SAVE_WORKER=null;fallback();};w.postMessage(json);
+  }catch(e){fallback();}
+ }));
+ SAVE_PACK_QUEUE=operation.catch(()=>{});
+ return operation;
 }
 let pendingAutosave=null;
 function writeAutosave(request,text){
@@ -195,8 +218,8 @@ function writeAutosave(request,text){
  UI.autosaveFailed=false;
  UI.lastAutosave=request.meta.t;
  return SAVES.set("vic.auto",text).then(
-  ()=>{SAVES.set("vic.autoM",JSON.stringify(request.meta)).catch(()=>{});},
-  ()=>{UI.autosaveFailed=true;if(UI.lastAutosave===request.meta.t)UI.lastAutosave=prev;});
+  ()=>SAVES.set("vic.autoM",JSON.stringify(request.meta)).catch(reportSaveError),
+  error=>{reportSaveError(error);UI.autosaveFailed=true;if(UI.lastAutosave===request.meta.t)UI.lastAutosave=prev;});
 }
 function flushAutosave(request){
  if(!request||pendingAutosave!==request||G!==request.game)return;
@@ -204,7 +227,7 @@ function flushAutosave(request){
   if(request.json===null){request.meta=dnm();request.json=saveJSON();}
   writeAutosave(request,compressSave(request.json));
  }
- catch{pendingAutosave=null;UI.autosaveFailed=true;}
+ catch(error){reportSaveError(error);pendingAutosave=null;UI.autosaveFailed=true;}
 }
 function autosave(){
  const request={game:G,meta:dnm(),json:null};
@@ -218,8 +241,9 @@ function autosave(){
     ()=>flushAutosave(request)
    );
   }
- }catch{
+ }catch(error){
   if(request.json===null){
+   reportSaveError(error);
    pendingAutosave=null;
    UI.autosaveFailed=true;
    return;
@@ -227,7 +251,7 @@ function autosave(){
  }
  flushAutosave(request);
 }
-/* End month paints first and serializes the autosave after that frame, which takes
+/* Closing a month paints first and serializes the autosave after that frame, which takes
    about 40 ms off the tap in a late campaign. Hiding or leaving the page writes it at once. */
 function autosaveSoon(){
  if(typeof setTimeout!=="function")return autosave();
@@ -243,28 +267,138 @@ function autosaveStatus(){
  const last=UI.lastAutosave;
  const saved=last==null?"":"Last autosave: "+dateStr(last)+".";
  return UI.autosaveFailed
-  ? `<p role="status" class="note">Autosave failed. ${esc(saved)} Copy your current save below.</p>`
+  ? `<p role="status" class="note">Autosave failed. ${saveFailureText(saveStorageError)} Export your current save below. ${esc(saved)}</p>`
   : saved?`<p class="small muted">${esc(saved)}</p>`:"";
+}
+function saveDiagnostics(){
+ const error=saveStorageError||SAVES.stats?.().migrationError;
+ return error?`<p class="small muted">Last save diagnostic: ${esc(error.name||"Error")}: ${esc(error.message||String(error))}</p>`:"";
 }
 function afterLoad(){pendingAutosave=null;UI.resumedAt=G.t;UI.previousTabs=[];UI.lastAutosave=null;UI.autosaveFailed=false;UI.lastProvince=null;setPlay(0);thSync();UI.tab="over";UI.thsheet=null;UI.nsheet=null;UI.sel=null;UI.dipT=null;UI.rtp=null;UI._br=null;UI.deal=null;UI.cardHide=0;UI.cardSel=null;UI.readM=G.msgs[0];UI._dm=G.msgs[0];UI._dmOn=1;closeModal();closeSheet();const s=$("#start");if(s)s.remove();buildMap();UI.tab="map";bmRestore();render();atlasHome();}
 function loadText(z,what){try{unpack(z);}catch(e){toast("That save could not be read.");return false;}afterLoad();toast((what||"Loaded")+": "+me().n+", "+dateStr(G.t)+".");return true;}
-function slotSave(i){return packAsync().then(z=>SAVES.set("vic.s"+i,z)).then(()=>SAVES.set("vic.s"+i+"m",JSON.stringify(dnm()))).then(()=>{toast("Saved in slot "+i+".");openSettings();},()=>toast("This browser has no room to save. Try another slot or export a file."));}
+async function slotSave(i){
+ try{
+  const meta=dnm(),text=await packAsync();
+  await SAVES.set("vic.s"+i,text);
+  await SAVES.set("vic.s"+i+"m",JSON.stringify(meta));
+  toast("Saved in slot "+i+".");
+ }catch(error){reportSaveError(error);toast(saveFailureText(error)+" Open Settings to export a file.");}
+ openSettings();
+}
 function slotLoad(i){let z=null;try{z=SAVES.get("vic.s"+i)||(i===1?SAVES.get("vic.slot"):null);}catch(e){}if(!z){toast("Slot "+i+" is empty.");return;}loadText(z,"Loaded slot "+i);}
 function slotRow(i){let hasSave=false;try{hasSave=!!(SAVES.get("vic.s"+i)||(i===1&&SAVES.get("vic.slot")));}catch{}let m=saveMeta("vic.s"+i+"m");if(!m){try{if(i===1&&SAVES.get("vic.slot"))m={n:"An older save",d:"saved with an earlier version"};}catch(e){}}
  return`<div class="slot"><div class="lm"><b>Slot ${i}${m?": "+esc(m.n):""}</b><small>${hasSave?(m?esc(m.d):"Saved campaign"):"Empty"}</small></div><button class="btn sm" data-a="slotsave" data-s="${i}">Save</button><button class="btn sm" data-a="slotload" data-s="${i}"${hasSave?"":" disabled"}>Load</button></div>`;}
 const swHTML=(k,l,on)=>`<button class="switch" role="switch" aria-checked="${on}" data-a="opt" data-k="${k}"><span class="tr"></span><span>${l}</span></button>`;
+// Test-only frame telemetry measures delivered frames, including the PixiJS map.
+let performanceOverlay=null,lastMonthMs=null;
+function performanceSample(overlay,now){
+ if(overlay.previous!==null)overlay.frames.push([now,now-overlay.previous]);
+ overlay.previous=now;
+ while(overlay.frames[0]?.[0]<=now-5000)overlay.frames.shift();
+ if(now-overlay.updated>=250){
+  const recent=overlay.frames.filter(([time])=>time>now-1000);
+  overlay.fps=recent.length?1000*recent.length/recent.reduce((total,[,ms])=>total+ms,0):null;
+  overlay.worst=overlay.frames.reduce((worst,[,ms])=>Math.max(worst,ms),0)||null;
+  overlay.node.textContent=performanceNumbers(overlay);
+  overlay.updated=now;
+ }
+ overlay.request=requestAnimationFrame(next=>performanceSample(overlay,next));
+}
+function performanceNumbers(overlay){
+ const reading=(value,unit)=>value==null?"—":value.toFixed(1)+unit;
+ return "FPS "+reading(overlay?.fps,"")+" · Worst frame "+reading(overlay?.worst," ms")
+  +" · Last month "+reading(lastMonthMs," ms");
+}
+function performanceVisibility(){
+ const overlay=performanceOverlay;
+ if(!overlay)return;
+ cancelAnimationFrame(overlay.request);
+ overlay.previous=null;
+ overlay.frames.length=0;
+ overlay.fps=overlay.worst=null;
+ overlay.updated=-Infinity;
+ if(!document.hidden)overlay.request=requestAnimationFrame(now=>performanceSample(overlay,now));
+}
+function togglePerformance(){
+ if(!LC_TEST_BUILD)return;
+ if(performanceOverlay){
+  cancelAnimationFrame(performanceOverlay.request);
+  performanceOverlay.node.remove();
+  performanceOverlay=null;
+  document.removeEventListener("visibilitychange",performanceVisibility);
+ }else{
+  const node=document.createElement("output");
+  node.id="performance-overlay";
+  node.setAttribute("aria-label","Performance");
+  node.setAttribute("aria-live","off");
+  node.style.cssText="position:fixed;right:6px;bottom:6px;z-index:100;pointer-events:none;"
+   +"background:#161a20f2;color:#fff;padding:4px 7px;border-radius:4px;font:12px system-ui";
+  node.textContent=performanceNumbers(null);
+  document.body.append(node);
+  performanceOverlay={node,frames:[]};
+  document.addEventListener("visibilitychange",performanceVisibility);
+  performanceVisibility();
+ }
+ openSettings();
+}
+async function copyPerformanceReport(){
+ if(!LC_TEST_BUILD)return;
+ const errors=window.LC_ERRORS?.count;
+ const report=[
+  "The Long Century · Build "+(typeof LC_BUILD_NUMBER!=="undefined"&&LC_BUILD_NUMBER||"local"),
+  navigator.userAgent,
+  "Screen "+screen.width+" × "+screen.height+" · Viewport "+innerWidth+" × "+innerHeight,
+  performanceNumbers(performanceOverlay),
+  ...(Number.isFinite(errors)?["Errors "+errors]:[])
+ ].join("\n");
+ try{
+  await navigator.clipboard.writeText(report);
+  toast("Performance report copied.");
+ }catch{
+  $(".performance-report").hidden=false;
+  const field=$("#performance-report");
+  field.value=report;
+  field.focus();
+  field.select();
+  toast("Select and copy the performance report.");
+ }
+}
+function performanceSettings(){
+ return `<h3>Performance</h3><div class="setrow">
+  <button class="btn sm" data-a="performance" aria-pressed="${!!performanceOverlay}">Show performance</button>
+  <button class="btn sm" data-a="copyperformance">Copy report</button></div>
+  <label class="performance-report" hidden>Performance report <textarea id="performance-report" readonly></textarea></label>`;
+}
+const PAUSE_OPTS={stopWar:1,stopDefault:1,stopProjects:0,stopReport:0,stopMajor:1};
+const PAUSE_ROWS=[["stopWar","Your country joins a war"],["stopDefault","The government defaults on its debt"],["stopProjects","A project or agenda goal is completed"],["stopReport","The annual cabinet report opens"],
+ ["stopMajor","A major event happens (new ruler or government, great power war or peace, nation born or annexed, great work, first railway, new era)"]];
+function pauseSettings(){
+ return `<h3>Pause the clock when</h3>${PAUSE_ROWS.map(([k,l])=>swHTML(k,l,OPT(k,PAUSE_OPTS[k])!==0)).join("")}
+ <p class="small muted" style="margin:0 0 .3rem">Decisions, attacks on your country and lost or occupied provinces always pause the clock.</p>`;
+}
 function openSettings(){const dark=(document.documentElement.dataset.theme||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"))==="dark",tz=UI.tz||1;
  openModal(`<div class="msheet" tabindex="-1"><div class="sh-h"><h2>Settings</h2><button class="x" data-a="close" aria-label="Close">×</button></div>
- <h3>Saved games</h3>${autosaveStatus()}<p class="small muted">The game saves itself every month. Use a slot to keep a game you can come back to.</p>${[1,2,3].map(slotRow).join("")}<div class="setrow"><button class="btn sm pri" data-a="savefile">Save to file</button><button class="btn sm" data-a="copysave">Copy save</button><button class="btn sm" data-a="import">Load pasted save</button></div><textarea id="svtxt" class="svtxt" rows="3" spellcheck="false" aria-label="Save text" placeholder="Press Copy save and the text appears here. To load a save, paste its text here and press Load pasted save."></textarea><div class="setrow"><button class="btn sm" data-a="importfile">Import a file</button></div><p class="small muted">Some sites block downloads, so copying the text is the sure way. Keep it in a note on your phone.</p><input type="file" id="impf" accept=".txt,text/plain" hidden>
- <h3>Play</h3>${swHTML("sum","Show a summary after each month",OPT("sum",1)!==0)}<p class="small muted" style="margin:0 0 .3rem">Fast-forward stops by itself for a decree that needs an answer, a war declared on us, or a lost province.</p>${sndRow()}
+ <h3>Saved games</h3>${autosaveStatus()}${saveDiagnostics()}
+ <p class="small muted">The game saves itself at the end of every month and when you leave the page. Use a slot to keep a game you can come back to.</p>
+ ${[1,2,3].map(slotRow).join("")}
+ <div class="setrow"><button class="btn sm pri" data-a="savefile">Export file</button>
+ <button class="btn sm" data-a="copysave">Copy save</button><button class="btn sm" data-a="import">Load pasted save</button></div>
+ <textarea id="svtxt" class="svtxt" rows="3" spellcheck="false" aria-label="Save text"
+ placeholder="Press Copy save and the text appears here. To load a save, paste its text here and press Load pasted save."></textarea>
+ <div class="setrow"><button class="btn sm" data-a="importfile">Import a file</button></div>
+ <p class="small muted">Some sites block downloads, so copying the text is the sure way. Keep it in a note on your phone.</p>
+ <input type="file" id="impf" accept=".txt,text/plain" hidden>
+ <h3>Play</h3>${swHTML("sum","Show a summary after each month",OPT("sum",1)!==0)}${sndRow()}
+ ${pauseSettings()}
  <h3>Look</h3>${swHTML("moments","Signature moments (first railway, war, new nations, great works)",!!OPT("moments",1))}${swHTML("opening","Opening guide for new games",OPT("opening",1)!==0)}${swHTML("eraMap","Map ages with the era (engraving, lithograph, poster, modern)",!!OPT("eraMap",1))}${swHTML("haptic","Vibration (End day, war, buildings finished)",!!OPT("haptic",1))}${swHTML("anim","Animations (rolling numbers, grow-in, slides)",!!OPT("anim",1))}${window.LC_PIXIMAP?swHTML("pixiAtlas","New map (switch off for the classic map)",!!OPT("pixiAtlas",1)):""}
-<div class="setrow"><div class="seg">${[["Light",0],["Dark",1]].map(([l,v])=>`<button class="btn sm ${dark===!!v?"on":""}" data-a="theme" data-v="${v?"dark":"light"}">${l}</button>`).join("")}</div></div><div class="setrow"><span class="small" style="align-self:center">Text size</span><div class="seg">${[["Small",.9],["Medium",1],["Large",1.12],["Largest",1.25]].map(([l,v])=>`<button class="btn sm ${tz===v?"on":""}" data-a="tz" data-v="${v}">${l}</button>`).join("")}</div></div>
+<div class="setrow"><div class="seg">${[["Light",0],["Dark",1]].map(([l,v])=>`<button class="btn sm ${dark===!!v?"on":""}" data-a="theme" data-v="${v?"dark":"light"}">${l}</button>`).join("")}</div></div><div class="setrow"><span class="small" style="align-self:center">Text size</span><div class="seg">${[["Small",.9],["Medium",1],["Large",1.12],["125%",1.25],["150%",1.5]].map(([l,v])=>`<button class="btn sm ${tz===v?"on":""}" data-a="tz" data-v="${v}">${l}</button>`).join("")}</div></div>
  <h3>The game</h3><div class="setrow"><button class="btn sm" data-a="chronicle">The chronicle so far</button><button class="btn sm" data-a="cabinetreport">Cabinet reports</button><button class="btn sm" data-a="newgame">New game</button></div>
-${LC_TEST_BUILD ? `
+${LC_TEST_BUILD ? `${performanceSettings()}
  <h3>Cheats</h3><div class="setrow"><button class="btn sm" data-a="cheat">Add £100 million to the treasury</button></div><p class="small muted">${G.cheat?"Used "+G.cheat+" time"+(G.cheat>1?"s":"")+": £"+G.cheat*100+" million added.":"Each press adds £100 million."}</p>` : ""}
 </div>`);}
 Object.assign(ACT,{
- slotsave:d=>slotSave(+d.s),savefile:()=>{packAsync().then(z=>{saveFile("long-century-"+dateStr(G.t).replace(/\W+/g,"-")+".txt",z);toast("Saved to a file.");});},slotload:d=>slotLoad(+d.s),save:()=>slotSave(1),load:()=>slotLoad(1),
+ performance:togglePerformance,copyperformance:copyPerformanceReport,
+ slotsave:d=>slotSave(+d.s),savefile:exportCampaign,slotload:d=>slotLoad(+d.s),save:()=>slotSave(1),load:()=>slotLoad(1),
 
  copysave:()=>{const z=pack(),ta=$("#svtxt"),n=Math.round(z.length/1024)+" KB";if(ta){ta.value=z;ta.scrollTop=0;}const fb=()=>{try{if(ta){ta.focus();ta.select();ta.setSelectionRange(0,z.length);}const ok=document.execCommand&&document.execCommand("copy");toast(ok?"Copied the save ("+n+").":"The save is selected: press and hold, then Copy.");}catch(e){toast("The save is in the box: select it all and copy.");}};try{if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(z).then(()=>toast("Copied the save ("+n+")."),fb);else fb();}catch(e){fb();}},
  importfile:()=>{const f=$("#impf");if(!f)return;f.onchange=()=>{const r=new FileReader();r.onload=()=>loadText(String(r.result).trim(),"Imported");r.readAsText(f.files[0]);};f.click();},
@@ -275,7 +409,7 @@ Object.assign(ACT,{
   else if(d.k==="eraMap"){OPTS(d.k,OPT(d.k,1)?0:1);UI.eraK=null;if(UI.tab==="map")drawMap();}
   else if(d.k==="haptic"){OPTS(d.k,OPT(d.k,1)?0:1);haptic("tick");}
   else if(d.k==="moments")OPTS(d.k,OPT(d.k,1)?0:1);
-  else OPTS(d.k,OPT(d.k,1)===0?1:0);
+  else OPTS(d.k,OPT(d.k,PAUSE_OPTS[d.k]??1)===0?1:0);
   openSettings();
  },
  chronicle:()=>{closeModal();showChronicle(false);},
@@ -296,6 +430,15 @@ ACT.findprovince=()=>{
 };
 /* ---------- the month's summary and the stop rules for fast-forward ---------- */
 function snap(){const c=me(),tag=c.tag;return{t:G.t,tr:c.tr,net:(c.stat||{}).net||0,pop:(c.stat||{}).pop||0,rank:G.rank.indexOf(tag)+1,pres:c.pres,inf:c.infamy,own:new Set(G.plist.filter(p=>p.o===tag).map(p=>p.id)),occ:new Set(G.plist.filter(p=>p.o===tag&&p.ctl&&p.ctl!==p.o).map(p=>p.id)),wars:new Map(G.wars.filter(w=>w.att.includes(tag)||w.def.includes(tag)).map(w=>[w.id,w])),dmax:G.dseq||0};}
+function majorSnap(){const c=me();return{gov:c.gov,ideo:c.ideo,wars:new Map(G.wars.map(w=>[w.id,w])),alive:new Set(Object.keys(G.c).filter(t=>G.c[t].alive)),gw:new Set(Object.keys(G.gwDone||{})),rail:provsOf(c.tag).some(p=>p.rail>0),era:eraOf(G.t).k};}
+function majorEvent(m){const c=me(),gp=t=>typeof isGP==="function"&&isGP(t);
+ if(c.gov!==m.gov||c.ideo!==m.ideo)return "Your government changed.";
+ for(const w of G.wars)if(!m.wars.has(w.id)&&gp(w.att[0]))return nameOf(w.att[0])+" declared war.";
+ for(const[id,w]of m.wars)if(!G.wars.some(x=>x.id===id)&&[...w.att,...w.def].some(gp))return "A great power peace was signed.";
+ for(const t of Object.keys(G.c)){if(G.c[t].alive&&!m.alive.has(t))return nameOf(t)+" appeared as a nation.";if(!G.c[t].alive&&m.alive.has(t))return nameOf(t)+" was annexed.";}
+ if(Object.keys(G.gwDone||{}).some(id=>!m.gw.has(id)))return "A great work was completed.";
+ if(!m.rail&&provsOf(c.tag).some(p=>p.rail>0))return "Your first railway opened.";
+ return eraOf(G.t).k!==m.era?"A new era began.":null;}
 function monthDiff(s){const c=me(),tag=c.tag,d={lost:[],gained:[],occ:[],newWars:[],ended:[],onUs:[],stop:null};
  for(const id of s.own)if(P(id).o!==tag)d.lost.push(P(id).n);
  for(const p of G.plist){if(p.o===tag&&!s.own.has(p.id))d.gained.push(p.n);if(p.o===tag&&p.ctl&&p.ctl!==p.o&&!s.occ.has(p.id))d.occ.push(p.n);}
@@ -318,16 +461,18 @@ ACT.sumoff=()=>{OPTS("sum",0);closeModal();toast("The summary is off. Settings c
 ACT.cfgo=d=>{closeModal();ACT.tab({t:d.t});};
 function endMonth(expectedMonth=G.t){if(G.card){setPlay(0);UI.cardHide=0;drawCard();toast("A decree awaits your seal.");return;}
  if(expectedMonth!==G.t||!G.player||!me()?.alive)return;
- dispSweep();const sn=snap(),before=G.msgs.length?G.msgs[0]:null,was=UI.play,until=UI.advanceTo,defaultAt=me().dflt?.t;
+ dispSweep();const sn=snap(),ms=majorSnap(),before=G.msgs.length?G.msgs[0]:null,was=UI.play,until=UI.advanceTo,defaultAt=me().dflt?.t;
+ const started=LC_TEST_BUILD?performance.now():null;
  const {challengeEnded,reportDone}=advanceCampaign(expectedMonth);
+ if(started!==null)lastMonthMs=performance.now()-started;
  {const f0=[];for(const m of G.msgs){if(m===before||m.t<G.t-1)break;f0.push(m);}dispMonth(f0,true);}UI._br=null;
  if(G.card){setPlay(0);UI.cardHide=0;UI.cardSel=null;if(UI.tab!=="news"){UI.tab="news";UI.dipT=null;closeSheet();}}
  mhPush();autosaveSoon();render();if(UI.tab==="map"&&UI.sel&&$("#sheet").classList.contains("open")){const p=P(UI.sel);if(p)openSheet(provHTML(p)+thProvLink(UI.sel));}if(UI.tab==="map"&&UI.thsheet&&$("#sheet").classList.contains("open"))openSheet(thSheetHTML(UI.thsheet));if(UI.tab==="map"&&UI.nsheet&&$("#sheet").classList.contains("open"))openSheet(navSheetHTML(UI.nsheet));
  const fresh=[];for(const m of G.msgs){if(m===before)break;fresh.push(m);}const mine=fresh.filter(m=>/war|politics/.test(m.cat)&&m.txt.includes(me().n));if(fresh.length)toast((mine[0]||fresh[0]).txt);
  const d=monthDiff(sn);
  const projectDone=G.agenda.goals.some(g=>g.done===G.t)||me().projectDoneAt===G.t-1;
- d.stop=advanceStop({...sn,defaultAt},d,{t:G.t,defaultAt:me().dflt?.t,projectDone,reportDone},{
-  until,war:OPT("stopWar",1)!==0,default:OPT("stopDefault",1)!==0,projects:OPT("stopProjects",0)!==0,report:OPT("stopReport",0)!==0
+ d.stop=advanceStop({...sn,defaultAt},d,{t:G.t,defaultAt:me().dflt?.t,projectDone,reportDone,major:majorEvent(ms)},{
+  until,major:OPT("stopMajor",1)!==0,war:OPT("stopWar",1)!==0,default:OPT("stopDefault",1)!==0,projects:OPT("stopProjects",0)!==0,report:OPT("stopReport",0)!==0
  });
  if(!G.fin&&(G.t>=OBJ_END||!me().alive)){G.fin={t:G.t,r:me().alive?"end":"fall"};setPlay(0);autosave();showChronicle(true);return;}
  if(challengeEnded&&me().alive&&!G.card){

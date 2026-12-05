@@ -27,7 +27,7 @@ jobs:
         with:
           node-version: 22
       - name: Build
-        run: python3 build.py
+        run: npm ci && npm run build
       - name: Engine tests for this shard (one line each)
         run: |
           fail=0
@@ -64,7 +64,7 @@ jobs:
         with:
           node-version: 22
       - name: Build
-        run: python3 build.py
+        run: npm ci && npm run build
       - name: Century run, seed 7
         run: |
           if node century.js 7 SWI --quiet > /tmp/century.out 2>&1 &&
@@ -76,13 +76,23 @@ jobs:
             exit 1
           fi
           cat /tmp/century.out | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: Seed 7 save/resume at months 240 and 720
+        run: |
+          node tools/stress/run.js --seed 7 --player SWI --months 744 --resume 240,720 --out /tmp/full-resume.json
+          node <<'NODE'
+          const assert = require('node:assert/strict');
+          const result = require('/tmp/full-resume.json');
+          assert.equal(result.ok, true, result.error);
+          assert.deepEqual(result.resume.map(({ at, span, ok }) => [at, span, ok]), [[240, 24, true], [720, 24, true]]);
+          NODE
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: century-7
           path: |
             /tmp/lc_last_run.txt
-            dist/long-century.html
+            /tmp/full-resume.json
+            dist/lc-app-bundle.js
           if-no-files-found: ignore
   full:
     needs: [engine, century]

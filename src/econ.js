@@ -76,14 +76,16 @@ function econMonth(warm){
    const r=RECIPE[f.g];let fi=1;f._limitingInput=null;
    for(const x in r.I){const fill=c.fill[x]??1;if(fill<fi){fi=fill;f._limitingInput=x;}}
    f._inputFill=fi;
-   const e=staff*Math.max(.05,fi)*om*un,mult=1+c.fx.fac+rail*.5+(p.id===c.cap&&c.gwx&&c.gwx.capfac||0)+.08*bxl(p,"power");f._e=e;const method=f.activeMethod??f.m??0,mm=1+.2*method,im=mm*(1-.1*method);f._im=im;f._out=r.O*f.lv*e*mult*mm*methodOperation(f,c.fill);s[f.g]+=f._out;for(const x in r.I)D[p.o][x]+=r.I[x]*f.lv*e*im;}
+   const e=staff*Math.max(.05,fi)*om*un,mult=1+c.fx.fac+rail*.5+(p.id===c.cap&&c.gwx&&c.gwx.capfac||0)+.08*bxl(p,"power");f._e=e;const method=f.activeMethod??f.m??0,mm=1+.2*method,im=mm*(1-.1*method);f._im=im;f._out=r.O*f.lv*e*mult*mm*methodOperation(f,c.fill);
+     s[f.g]+=f._out;for(const x in r.I)D[p.o][x]+=r.I[x]*f.lv*e*im;}
   p._art={};if(n.ART>0){const W=p.artW||G.artW;for(const g in W){const w=W[g];if(w<=0||!goodOK(c,g))continue;const r=RECIPE[g],k=n.ART*w*G.artK/FAC_WORK*om;const o=r.O*k;p._art[g]=o;s[g]+=o;for(const x in r.I)D[p.o][x]+=r.I[x]*k*1.1;}}
   if(previous)for(const g of PILOT_GOODS)pilotSupply[p.id][g]=s[g]-previous[g];}
  /* demand: needs, bought with last month's money */
  G._popD={};for(const g of GK)G._popD[g]=0;
  for(const p of G.plist){if(!p.o||!G.c[p.o].alive)continue;const c=G.c[p.o],d=D[p.o];
   for(const q of p.pops){const s=PTYPES[q.t].s,tc=c.tc[s];let B=Math.max(0,q.cash)+Math.max(0,q.inc-(q._tax||0))*.85;q._a=[0,0,0];
-   for(let i=0;i<3;i++){const cost=tc[i]*q.n;if(cost<=0){q._a[i]=1;continue;}let a=Math.min(1,B/cost);B-=a*cost;if(i===2&&s>0&&B>0&&a>=1){const ex=Math.min(s===2?3:1,B*.35/cost);a+=ex;B-=ex*cost;}q._a[i]=a;if(a<=0)continue;const nd=NEEDS[s][TIER[i]];for(const g in nd)if(goodOK(c,g)){const v=nd[g]*q.n*a;d[g]+=v;G._popD[g]+=v;if(pilotDemand[p.id]&&Object.hasOwn(pilotDemand[p.id],g))pilotDemand[p.id][g]+=v;}if(a<1)break;}}}
+   for(let i=0;i<3;i++){const cost=tc[i]*q.n;if(cost<=0){q._a[i]=1;continue;}let a=Math.min(1,B/cost);B-=a*cost;if(i===2&&s>0&&B>0&&a>=1){const ex=Math.min(s===2?3:1,B*.35/cost);a+=ex;B-=ex*cost;}q._a[i]=a;if(a<=0)continue;const nd=NEEDS[s][TIER[i]];
+     for(const g in nd)if(goodOK(c,g)){const v=nd[g]*q.n*a;d[g]+=v;G._popD[g]+=v;if(pilotDemand[p.id]&&Object.hasOwn(pilotDemand[p.id],g))pilotDemand[p.id][g]+=v;}if(a<1)break;}}}
  for(const tag in G.c){const c=G.c[tag];if(!c.alive)continue;const gd=govDemand(c,provinces(tag));for(const g in gd){GOV[tag][g]+=gd[g];D[tag][g]+=gd[g];}}
  /* the market: home supply first, then the world */
  const SPH_CALL=1; // first call, not a monopoly: a sphere partner may draw up to this many times its pro-rata share of the other's surplus before the world market sees it
@@ -100,10 +102,12 @@ function econMonth(warm){
  const wf={},ws={};for(const g of GK){wf[g]=WD[g]>0?Math.min(1,WS[g]/WD[g]):1;ws[g]=WS[g]>0?Math.min(1,WD[g]/WS[g]):1;}
  for(const tag in S){const c=G.c[tag];c.fill={};c.sold={};c.impSh={};c.home={};c.sphI={};if(tag===G.player){c._tIm={};c._tEx={};}let imp=0,exp=0,impS=0;const acc=c.access==null?1:c.access;
   for(const g of GK){const s=S[tag][g],sa=s*acc,d=D[tag][g],ex=EXs[tag][g]||0,im=IMs[tag][g]||0,home=Math.min(sa,d),got=home+im+Math.max(0,d-sa-im)*wf[g]*acc*importOrderShare(c,g);c.fill[g]=d>0?got/d:1;
-   const soldQ=home+ex+Math.max(0,sa-d-ex)*ws[g];c.sold[g]=s>0?soldQ/s:1;c.home[g]=soldQ>0?home/soldQ:1;const mq=Math.max(0,got-home),xq=Math.max(0,soldQ-home);c.impSh[g]=d>0?Math.max(0,mq-im)/d:0;imp+=mq*G.price[g];impS+=im*G.price[g];exp+=xq*G.price[g];if(im>1e-6)c.sphI[g]=im;if(tag===G.player){if(mq>1e-6)(c._tIm=c._tIm||{})[g]=[mq,im];if(xq>1e-6)(c._tEx=c._tEx||{})[g]=[xq,ex];}}
+   const soldQ=home+ex+Math.max(0,sa-d-ex)*ws[g];c.sold[g]=s>0?soldQ/s:1;c.home[g]=soldQ>0?home/soldQ:1;const mq=Math.max(0,got-home),xq=Math.max(0,soldQ-home);c.impSh[g]=d>0?Math.max(0,mq-im)/d:0;imp+=mq*G.price[g];impS+=im*G.price[g];exp+=xq*G.price[g];
+     if(im>1e-6)c.sphI[g]=im;if(tag===G.player){if(mq>1e-6)(c._tIm=c._tIm||{})[g]=[mq,im];if(xq>1e-6)(c._tEx=c._tEx||{})[g]=[xq,ex];}}
   c.stat.imp=imp;c.exportValue=exp;c.stat.exp=exp;c.stat.impS=impS;c.stat.tariffs=(imp-impS)*c.tariff*c.eff.tax*(1+(c._bx?c._bx.cust:0))*modTradeX(c);}
  /* prices move toward balance */
- for(const g of GK){const s=TS[g],d=TD[g];G.pricePrev[g]=G.price[g];if(s+d<=0)continue;const ex=clamp((d-s)/Math.max(s,d),-1,1);let fl=GOODS[g].p*.2;const R=RECIPE[g];if(R){let ci=0;for(const x in R.I)ci+=R.I[x]*G.price[x];fl=Math.max(fl,1.02*ci/R.O);} // nobody sells below the cost of the inputs for long
+ for(const g of GK){const s=TS[g],d=TD[g];G.pricePrev[g]=G.price[g];if(s+d<=0)continue;const ex=clamp((d-s)/Math.max(s,d),-1,1);let fl=GOODS[g].p*.2;const R=RECIPE[g];if(R){let ci=0;for(const x in R.I)ci+=R.I[x]*G.price[x];fl=Math.max(fl,1.02*ci/R.O);} // nobody sells
+   // below the cost of the inputs for long
   G.price[g]=clamp(G.price[g]*(1+.04*ex),fl,Math.max(fl,GOODS[g].p*5));if(!G.tight)G.tight={};G.tight[g]=(G.tight[g]||1)*.9+.1*(s>0?d/s:1);} // how short the world is of a good, smoothed: investors read it
  for(const tag of participants)allocateLocalHouseholds(G.c[tag],provinces(tag),pilotSupply,pilotDemand);
  if(!warm)freightMonth(pilotSupply,pilotDemand); // B1: grain freight receipts
@@ -114,14 +118,18 @@ function econMonth(warm){
   if(p._out.farm){const v=p._out.farm*G.price[p.farm]*c.sold[p.farm]+(p._out.grain?p._out.grain*G.price.grain*c.sold.grain:0),slv=n.SLA/(n.FAR+n.SLA+1e-9),rent=n.ARI>0?.2:0,sv=v*slv,fv=v-sv;
    give.ARI+=fv*rent+sv*.85;give.SLA+=sv*.15;const fw=n.FAR+(p.mine?0:n.LAB*.6),fr=fv*(1-rent);if(fw>0){give.FAR+=fr*n.FAR/fw;give.LAB+=p.mine?0:fr*n.LAB*.6/fw;}c._gdp+=v;}
   if(p._out.mine){const g=p.mine,raw=p._out.mine*G.price[g],mint=g==="gold"?raw*.5:0,v=(raw-mint)*c.sold[g]+mint;c.tr+=mint*.4;give.LAB+=v*.8-mint*.4;c._cap+=v*.2;c._gdp+=v;}
-  const sp=g=>G.price[g]*(1+c.tariff*((c.impSh&&c.impSh[g])||0)*(c.home[g]==null?1:c.home[g]));let wC=0,wK=0;const capTo=(f,x)=>{const o=f.fo&&G.c[f.fo];if(o&&o.alive&&!atWarWith(c,o)){const remittance=x*.75;o._cap+=remittance;c._cap+=x-remittance;o.stat.dividendsIn+=remittance;c.stat.dividendsOut+=remittance;}else c._cap+=x;};for(const f of p.factories){f.employerAccount={revenue:0,inputs:0,wages:0,profit:0};if(!f._out){f._out=0;continue;}const r=RECIPE[f.g],rev=f._out*sp(f.g)*c.sold[f.g];let cost=0;for(const x in r.I)cost+=r.I[x]*f.lv*f._e*(f._im||1)*c.bp[x]*(c.fill[x]||1);
-   const va=rev-cost,minW=(c.reforms.wage||0)*.1*c.tc[0][0]*f.lv*FAC_WORK*.9*f._e;let wages=Math.max(va*.7,minW);const prof=va-wages;f.employerAccount={revenue:rev,inputs:cost,wages,profit:prof};f._pr=prof;f.cash+=prof*.3;const fcap=FAC_IN*f.lv*2;if(f.cash>fcap){const x=f.cash-fcap;f.cash=fcap;if(f.own==="state")c.tr+=x;else capTo(f,x);}f.loss=prof<0?f.loss+1:Math.max(0,f.loss-1);
+  const sp=g=>G.price[g]*(1+c.tariff*((c.impSh&&c.impSh[g])||0)*(c.home[g]==null?1:c.home[g]));let wC=0,wK=0;const capTo=(f,x)=>{const o=f.fo&&G.c[f.fo];if(o&&o.alive&&!atWarWith(c,o)){const remittance=x*.75;o._cap+=remittance;c._cap+=x-remittance;
+    o.stat.dividendsIn+=remittance;c.stat.dividendsOut+=remittance;}else c._cap+=x;};for(const f of p.factories){f.employerAccount={revenue:0,inputs:0,wages:0,profit:0};if(!f._out){f._out=0;continue;}const r=RECIPE[f.g],rev=f._out*sp(f.g)*c.sold[f.g];let cost=0;
+    for(const x in r.I)cost+=r.I[x]*f.lv*f._e*(f._im||1)*c.bp[x]*(c.fill[x]||1);
+   const va=rev-cost,minW=(c.reforms.wage||0)*.1*c.tc[0][0]*f.lv*FAC_WORK*.9*f._e;let wages=Math.max(va*.7,minW);const prof=va-wages;f.employerAccount={revenue:rev,inputs:cost,wages,profit:prof};f._pr=prof;f.cash+=prof*.3;const fcap=FAC_IN*f.lv*2;if(f.cash>fcap){
+     const x=f.cash-fcap;f.cash=fcap;if(f.own==="state")c.tr+=x;else capTo(f,x);}f.loss=prof<0?f.loss+1:Math.max(0,f.loss-1);
    wC+=wages*.78;wK+=wages*.22;if(prof>0){if(f.own==="state")c.tr+=prof*.7;else capTo(f,prof*.7);}else if(f.own==="state"||f.sub)c.tr+=prof;c._gdp+=va;
    if(f.loss>=8&&f.cash<0&&!(f.own==="state"||f.sub)){f.lv=Math.max(0,f.lv-.5);f.loss=4;f.cash=FAC_IN*.5;}
    f.low=(f._e<.4)?(f.low||0)+1:0;if(f.low>=24){f.lv=Math.max(0,f.lv-.5);f.low=12;}
    if(f.lv<=0)f._out=0;}
   give.CRA+=wC;give.CLK+=wK;
-  if(n.ART>0&&p._art){let va=0;const W=p.artW||G.artW,mg={};for(const g in p._art){const r=RECIPE[g],k=p._art[g]/r.O;let cost=0;for(const x in r.I)cost+=r.I[x]*k*1.1*c.bp[x]*(c.fill[x]||1);const v=p._art[g]*G.price[g]*c.sold[g]-cost;va+=v;mg[g]=cost>0?v/cost:0;}give.ART+=Math.max(0,va);c._gdp+=Math.max(0,va);
+  if(n.ART>0&&p._art){let va=0;const W=p.artW||G.artW,mg={};for(const g in p._art){const r=RECIPE[g],k=p._art[g]/r.O;let cost=0;for(const x in r.I)cost+=r.I[x]*k*1.1*c.bp[x]*(c.fill[x]||1);const v=p._art[g]*G.price[g]*c.sold[g]-cost;va+=v;mg[g]=cost>0?v/cost:0;}
+    give.ART+=Math.max(0,va);c._gdp+=Math.max(0,va);
    if(!warm&&G.t%3===p.id.charCodeAt(0)%3){const nw={};let tw=0;for(const g of ARTISAN_GOODS){if(!goodOK(c,g)){nw[g]=0;continue;}const w=(W[g]||.02)*Math.exp(clamp((mg[g]||0)*1.5,-.6,.6));nw[g]=Math.max(.02,w);tw+=nw[g];}for(const g in nw)nw[g]=Math.round(nw[g]/tw*1000)/1000;p.artW=nw;}}
   c._ari+=give.ARI;give.ARI=0;
   for(const q of p.pops){const tot=n[q.t];if(tot>0&&give[q.t])q._gross=give[q.t]*q.n/tot;else q._gross=0;}}
@@ -190,14 +198,17 @@ function econMonth(warm){
    const people=sum(households,q=>q.n);
    if(people>0)for(const q of households)q.cash+=relief*q.n/people;
   }
-  const interest=c.debt*interestRate(c)/12,inc=taxes+c.stat.tariffs-(!warm&&tag==="GBR"&&typeof companyBudget==="function"?companyBudget(c):0),exp=relief+c._govPay+govCost+interest+(c._bx?c._bx.up:0);c.tr+=inc-exp;c.inv=(c.inv||0)+c.capPool*creditInvestmentFactor(c);c._cpAvg=(c._cpAvg||c.capPool)*.9+c.capPool*.1;
-  const res=25000*(1+3*((c._bx?c._bx.inv:0)+(c.gwx&&c.gwx.inv||0)));if(c.inv>res){const back=(c.inv-res)*.5;c.inv-=back;let rich=0;for(const p of provinces(tag))for(const q of p.pops)if(PTYPES[q.t].s>0)rich+=q.n;if(rich>0)for(const p of provinces(tag))for(const q of p.pops)if(PTYPES[q.t].s>0)q.cash+=back*q.n/rich;}
+  const interest=c.debt*interestRate(c)/12,inc=taxes+c.stat.tariffs-(!warm&&tag==="GBR"&&typeof companyBudget==="function"?companyBudget(c):0),exp=relief+c._govPay+govCost+interest+(c._bx?c._bx.up:0);c.tr+=inc-exp;c.inv=(c.inv||0)+c.capPool*creditInvestmentFactor(c);
+    c._cpAvg=(c._cpAvg||c.capPool)*.9+c.capPool*.1;
+  const res=25000*(1+3*((c._bx?c._bx.inv:0)+(c.gwx&&c.gwx.inv||0)));if(c.inv>res){const back=(c.inv-res)*.5;c.inv-=back;let rich=0;for(const p of provinces(tag))for(const q of p.pops)if(PTYPES[q.t].s>0)rich+=q.n;
+    if(rich>0)for(const p of provinces(tag))for(const q of p.pops)if(PTYPES[q.t].s>0)q.cash+=back*q.n/rich;}
   const openingDebt=c.debt;
   if(c.tr<0){const lim=Math.max(500,inc*CREDIT_MONTHS);if(G.t>=(c.noBorrow||0)&&c.debt<lim){const b=Math.min(lim-c.debt,-c.tr+inc);c.debt+=b;c.tr+=b;}
    if(c.tr<0){c.insol=(c.insol||0)+1;if(c.insol>=6&&!warm)defaultDebt(c,false);}else c.insol=0;}
   else{c.insol=0;if(c.debt>0&&c.tr>inc*(c.ai?3:6)){const r=Math.min(c.debt,c.tr-inc*(c.ai?3:6));c.debt-=r;c.tr-=r;}}
   Object.assign(c.stat,{taxes,inc,exp,gov:govCost,pay:c._govPay,interest,debtChange:c.debt-openingDebt,net:inc-exp,gdp:c._gdp});
-  const admRatio=c.stat.N.BUR/Math.max(1,c.stat.pop)/.01;c.eff.tax=clamp((c.civ?.45:.25)+techFx(c,"tax")+(c.gwx&&c.gwx.tax||0)+.5*(c._bx?c._bx.admin:0)+.15*Math.min(1.3,admRatio*c.sp.adm),.15,1);c.eff.admin=clamp(.4+techFx(c,"admin")+(c.gwx&&c.gwx.admin||0)+(c._bx?c._bx.admin:0)+.4*Math.min(1.2,admRatio*c.sp.adm),.2,1.2);}
+  const admRatio=c.stat.N.BUR/Math.max(1,c.stat.pop)/.01;c.eff.tax=clamp((c.civ?.45:.25)+techFx(c,"tax")+(c.gwx&&c.gwx.tax||0)+.5*(c._bx?c._bx.admin:0)+.15*Math.min(1.3,admRatio*c.sp.adm),.15,1);c.eff.admin=clamp(.4+techFx(c,"admin")+(c.gwx&&c.gwx.admin||0)+(c._bx?
+    c._bx.admin:0)+.4*Math.min(1.2,admRatio*c.sp.adm),.2,1.2);}
  moneyMonth(TS,warm);if(!warm)investMonth();}
 /* ---- debt: lenders lend up to about five years of income; the rate rises with the debt and falls with the borrower's rank; a state that stays below zero for six months defaults ---- */
 const CREDIT_MONTHS=60;
@@ -237,7 +248,8 @@ function startUpgrade(c,p,f,state){const b={k:"upg",g:f.g,to:(f.m||0)+1,cost:upg
 /* capitalists put money into the best-earning old mill before they raise a new one; not while machine parts are scarce */
 function tryUpgrade(c,lv){if(G.t%3||!c.civ||ECON[c.econ].cap<=0)return 0;if((c.fill.machinery!=null&&c.fill.machinery<.9)||((G.tight&&G.tight.machinery)||1)>1.08)return 0;
  let nu=0,best=null,bv=0;for(const p of provsOf(c.tag))for(const b of p.build)if(b.k==="upg")nu++;if(nu>=1+Math.floor(lv/80))return 0;
- for(const p of provsOf(c.tag)){if(p.ctl!==p.o)continue;for(const f of p.factories){if(f.own==="state"||f.loss>0||!upgCan(c,p,f).ok)continue;const o=f.fo&&G.c[f.fo]&&G.c[f.fo].alive?G.c[f.fo]:c;if(o.inv<12000)continue;const m=facMargin(c,f.g);if(m<.1)continue;const v=f.lv*(1+m)/(1+(f.m||0));if(v>bv){bv=v;best=[p,f];}}}
+ for(const p of provsOf(c.tag)){if(p.ctl!==p.o)continue;for(const f of p.factories){if(f.own==="state"||f.loss>0||!upgCan(c,p,f).ok)continue;const o=f.fo&&G.c[f.fo]&&G.c[f.fo].alive?G.c[f.fo]:c;if(o.inv<12000)continue;const m=facMargin(c,f.g);if(m<.1)continue;
+   const v=f.lv*(1+m)/(1+(f.m||0));if(v>bv){bv=v;best=[p,f];}}}
  if(!best)return 0;startUpgrade(c,best[0],best[1],false);return 1;}
 function facMargin(c,g){if(!c.bp)return 0;const r=RECIPE[g];let ci=0;for(const x in r.I)ci+=r.I[x]*c.bp[x];return(r.O*Math.max(G.price[g],c.bp[g]*.97)-ci)/ci;}
 let PIPE={},LVG={};const UPSTREAM=new Set();for(const g in RECIPE)for(const x in RECIPE[g].I)if(RECIPE[x])UPSTREAM.add(x);
@@ -306,14 +318,20 @@ function investMonth(){PIPE={};LVG={};for(const p of G.plist)if(p.o){for(const f
    if(complete)completeProject(c,p,b,payer);}
   for(const p of provsOf(tag))p.build=p.build.filter(b=>!b.done);if(!c.civ)continue;
   const lv=sum(provsOf(tag),p=>sum(p.factories,f=>f.lv)),busy=sum(provsOf(tag),p=>p.build.filter(b=>b.k==="fac"&&!b.fo).length),slots=Math.min(7,1+Math.floor(Math.sqrt(lv)/1.8)),FC=17000;
-  let home=0;const upgd=tryUpgrade(c,lv);if(!upgd&&busy<slots&&(civRamp(c)>=1||rng()<civRamp(c))&&c.inv>FC*1.2*(1+clamp((.4-(c.stat.lit||0))*2.5,0,1))&&ECON[c.econ].cap>0){const g=bestGood(c);if(g&&(busy<slots||(UPSTREAM.has(g)&&((G.tight&&G.tight[g])||1)>1.06))){const pr=bestSite(c,g);if(pr){startFactory(c,pr,g,false);home=1;}}}
+  let home=0;const upgd=tryUpgrade(c,lv);if(!upgd&&busy<slots&&(civRamp(c)>=1||rng()<civRamp(c))&&c.inv>FC*1.2*(1+clamp((.4-(c.stat.lit||0))*2.5,0,1))&&ECON[c.econ].cap>0){const g=bestGood(c);if(g&&(busy<slots||(UPSTREAM.has(g)&&((G.tight&&G.tight[g])||1)>1.06))){
+    const pr=bestSite(c,g);if(pr){startFactory(c,pr,g,false);home=1;}}}
   if(c.inv>FC*(home?8:4))foreignInvest(c);}}
 /* a nation that has just westernized lacks the engineers, the law of contract and the habit of investing: its mills come slowly for about seventy years (nations that were civilized from the start have no civT and no ramp) */
 function civRamp(c){if(c.civT==null)return 1;return clamp(Math.pow((G.t-c.civT)/840,3),.02,1);}
-function bestGood(c,state){if(!c.bp)return null;const L=[],bv=state?.3:.15;let worst=null;for(const g in RECIPE){if(!goodOK(c,g))continue;if(c.bp[g]<GOODS[g].p*.8)continue;if(c.sold&&c.sold[g]<.9)continue;let sc=0;for(const x in RECIPE[g].I)if(c.fill[x]!=null&&c.fill[x]<.85)sc=1;if(sc)continue;const m=facMargin(c,g),short=(c.impSh&&c.impSh[g])||0;let ip=1;for(const x in RECIPE[g].I)ip=Math.max(ip,G.price[x]/GOODS[x].p);const pi=G.price[g]/GOODS[g].p,pull=UPSTREAM.has(g)?1+Math.min(3,Math.max(0,pi-1.1)*3+Math.max(0,((G.tight&&G.tight[g])||1)-1.02)*12):1;const v=Math.min(2.5,m+short*.4)*pull*Math.min(1,1.5/ip)/(1+(PIPE[g]||0)/(2+(LVG[g]||0)*.15)); // goods that other mills eat are worth more when they run short // a plant is worth less when its own inputs are scarce: build the inputs first
-  if(v>bv){L.push([g,v]);const tg=(G.tight&&G.tight[g])||1;if(tg>1.06&&UPSTREAM.has(g)&&(PIPE[g]||0)<1+(LVG[g]||0)*.08&&(!worst||tg>worst[1]))worst=[g,tg];}}if(!L.length)return null;if(worst&&rng()<Math.min(.8,(worst[1]-1.04)*4))return worst[0]; // a good the whole world is short of jumps the queue
+function bestGood(c,state){if(!c.bp)return null;const L=[],bv=state?.3:.15;let worst=null;for(const g in RECIPE){if(!goodOK(c,g))continue;if(c.bp[g]<GOODS[g].p*.8)continue;if(c.sold&&c.sold[g]<.9)continue;let sc=0;for(const x in RECIPE[g].I)if(c.fill[x]!=null&&
+  c.fill[x]<.85)sc=1;if(sc)continue;const m=facMargin(c,g),short=(c.impSh&&c.impSh[g])||0;let ip=1;for(const x in RECIPE[g].I)ip=Math.max(ip,G.price[x]/GOODS[x].p);const pi=G.price[g]/GOODS[g].p,pull=UPSTREAM.has(g)?1+Math.min(3,Math.max(0,pi-1.1)*3+Math.max(0,((G.tight&&
+  G.tight[g])||1)-1.02)*12):1;const v=Math.min(2.5,m+short*.4)*pull*Math.min(1,1.5/ip)/(1+(PIPE[g]||0)/(2+(LVG[g]||0)*.15)); // goods that other mills eat are worth more when they run short // a plant is worth less when its own inputs are scarce: build the inputs first
+  if(v>bv){L.push([g,v]);const tg=(G.tight&&G.tight[g])||1;if(tg>1.06&&UPSTREAM.has(g)&&(PIPE[g]||0)<1+(LVG[g]||0)*.08&&(!worst||tg>worst[1]))worst=[g,tg];}}if(!L.length)return null;if(worst&&rng()<Math.min(.8,(worst[1]-1.04)*4))return worst[0]; // a good the whole world
+    // is short of jumps the queue
  let tw=0;for(const x of L)tw+=x[1]*x[1];let r=rng()*tw;for(const x of L){r-=x[1]*x[1];if(r<=0)return x[0];}return L[L.length-1][0];}
-function bestSite(c,g){let best=null,bv=-1e9;let L=0,E=0;for(const p of provsOf(c.tag))for(const f of p.factories){L+=f.lv;E+=f.lv*(p._staff==null?1:p._staff);}if(L>0&&E/L<.65)return null;for(const p of provsOf(c.tag)){if(p.ctl!==p.o||p.col===0)continue;const n=p._n||counts(p),lv=sum(p.factories,f=>f.lv)+p.build.filter(b=>b.k==="fac").length;if(lv>=litCap(p)*ruleShare(c,p))continue;const free=n.CRA-lv*FAC_WORK*.9+(n.FAR+n.LAB)*.012;if(free<FAC_WORK*.6)continue;const v=free/100+p.rail*3+(p.factories.some(f=>f.g===g)?2:0)-p.un/10;if(v>bv){bv=v;best=p;}}return best;}
+function bestSite(c,g){let best=null,bv=-1e9;let L=0,E=0;for(const p of provsOf(c.tag))for(const f of p.factories){L+=f.lv;E+=f.lv*(p._staff==null?1:p._staff);}if(L>0&&E/L<.65)return null;for(const p of provsOf(c.tag)){if(p.ctl!==p.o||p.col===0)continue;const n=p._n||
+  counts(p),lv=sum(p.factories,f=>f.lv)+p.build.filter(b=>b.k==="fac").length;if(lv>=litCap(p)*ruleShare(c,p))continue;const free=n.CRA-lv*FAC_WORK*.9+(n.FAR+n.LAB)*.012;if(free<FAC_WORK*.6)continue;const v=free/100+p.rail*3+(p.factories.some(f=>f.g===g)?2:0)-p.un/10;
+  if(v>bv){bv=v;best=p;}}return best;}
 /* mills need men who can read a gauge: a province can staff levels for about 4% of its literate people (less where few can read, because skilled hands are scarcer still); beyond 12 million people a province's labor market is too sprawling to staff in proportion */
 const FAC_LIT=.04;
 /* mills need a local business class: where most people are of a culture the state does not accept (colonies, subject lands), capital comes in at less than half the pace */
@@ -334,7 +352,8 @@ function govDemand(c,provinces=provsOf(c.tag)){const d=typeof milDemand==="funct
 /* what people would buy at an 1836 standard of living: poor fed, a little more for the middle and the rich */
 const A_TARGET=[[1,.25,.03],[1,.7,.15],[1,1,.6]];
 function targetDemand(){const T={};for(const g of GK)T[g]=0;for(const p of G.plist){if(!p.o)continue;const c=G.c[p.o];for(const q of p.pops){const s=PTYPES[q.t].s;for(let i=0;i<3;i++){const nd=NEEDS[s][TIER[i]];for(const g in nd)if(goodOK(c,g))T[g]+=nd[g]*q.n*A_TARGET[s][i];}}}return T;}
-function seedCash(){for(const p of G.plist){if(!p.o)continue;const c=G.c[p.o];for(const g of GK)c.bp=c.bp||{};const bp={};for(const g of GK)bp[g]=G.price[g];for(const q of p.pops){const s=PTYPES[q.t].s;let v=0;for(let i=0;i<3;i++)v+=tierCost(c,s,TIER[i],bp)*A_TARGET[s][i];q.cash=v*q.n*2;q.inc=v*q.n;}}}
+function seedCash(){for(const p of G.plist){if(!p.o)continue;const c=G.c[p.o];for(const g of GK)c.bp=c.bp||{};const bp={};for(const g of GK)bp[g]=G.price[g];for(const q of p.pops){const s=PTYPES[q.t].s;let v=0;for(let i=0;i<3;i++)v+=tierCost(c,s,TIER[i],bp)*A_TARGET[s][i];
+  q.cash=v*q.n*2;q.inc=v*q.n;}}}
 /* the 1836 world in balance: artisans cover the handmade shortfall, the land feeds people and workshops */
 function calibrate(){const T=targetDemand(),Sf={},Df={};for(const g of GK){Sf[g]=0;Df[g]=0;}let A=0;
  for(const p of G.plist){if(!p.o)continue;for(const f of p.factories){const r=RECIPE[f.g];Sf[f.g]+=r.O*f.lv;for(const x in r.I)Df[x]+=r.I[x]*f.lv;}for(const q of p.pops)if(q.t==="ART")A+=q.n;}
@@ -352,7 +371,8 @@ function calibrate(){const T=targetDemand(),Sf={},Df={};for(const g of GK){Sf[g]
 /* ---- history: one point a year for every living nation and every good, for the charts ---- */
 function histYear(){const H=G.hist=G.hist||{y:[],n:{},pr:{}};const y=yearOf(G.t);if(H.y.length&&H.y[H.y.length-1]===y)return;const i=H.y.length;H.y.push(y);
  const lv={};for(const p of G.plist)if(p.o&&p.factories.length){let l=0;for(const f of p.factories)l+=f.lv;lv[p.o]=(lv[p.o]||0)+l;}
- for(const t in G.c){const c=G.c[t];if(!c.alive)continue;const rk=G.rank?G.rank.indexOf(t):-1;if(t!==G.player&&!(rk>=0&&rk<12))continue; /* the player's nation and the twelve leading ones */ const h=H.n[t]=H.n[t]||{i,pop:[],inc:[],fac:[],rank:[]};while(h.i+h.pop.length<i){h.pop.push(null);h.inc.push(null);h.fac.push(null);h.rank.push(null);}h.pop.push(Math.round(c.stat.pop||0));h.inc.push(Math.round((c.stat.gdp||0)*12));h.fac.push(Math.round((lv[t]||0)*10)/10);h.rank.push((G.rank?G.rank.indexOf(t):-1)+1);}
+ for(const t in G.c){const c=G.c[t];if(!c.alive)continue;const rk=G.rank?G.rank.indexOf(t):-1;if(t!==G.player&&!(rk>=0&&rk<12))continue; /* the player's nation and the twelve leading ones */ const h=H.n[t]=H.n[t]||{i,pop:[],inc:[],fac:[],rank:[]};
+   while(h.i+h.pop.length<i){h.pop.push(null);h.inc.push(null);h.fac.push(null);h.rank.push(null);}h.pop.push(Math.round(c.stat.pop||0));h.inc.push(Math.round((c.stat.gdp||0)*12));h.fac.push(Math.round((lv[t]||0)*10)/10);h.rank.push((G.rank?G.rank.indexOf(t):-1)+1);}
  for(const g of GK)(H.pr[g]=H.pr[g]||[]).push(Math.round(G.price[g]/GOODS[g].p*1000)/1000);}
 
 function creditInvestmentFactor(c) {
@@ -384,7 +404,9 @@ function allocateLocalHouseholds(country,provinces,supply,demand){
  for(const good of PILOT_GOODS){
   const rows=provinces.map(p=>({
    id:p.id,supply:supply[p.id][good],demand:demand[p.id][good],
-   /* A3 (measured, see validation/results/engine/A3.md): the Punjab pilot capped what a province could bring in from the nation's pool at about 3% of its farm capacity plus 4% per railway level. Applied to every province that cap was about 4% of the typical deficit (14k of 465k grain units in the first year), grain fill fell to 56% and the world's population halved by 1936. Inside the nation's own controlled territory the pool is now delivered up to the province's demand and the freight COST (below) and tariffs still apply; an occupied province still receives nothing. B1 reintroduces capacity from the freight graph. */
+   /* A3 (measured, see validation/results/engine/A3.md): the Punjab pilot capped what a province could bring in from the nation's pool at about 3% of its farm capacity plus 4% per railway level. Applied to every province that cap was about 4% of the typical deficit
+     (14k of 465k grain units in the first year), grain fill fell to 56% and the world's population halved by 1936. Inside the nation's own controlled territory the pool is now delivered up to the province's demand and the freight COST (below) and tariffs still apply; an
+     occupied province still receives nothing. B1 reintroduces capacity from the freight graph. */
    capacity:p.ctl===p.o?demand[p.id][good]:0,
    freight:.12/(1+p.rail)
   }));

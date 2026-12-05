@@ -4,6 +4,7 @@ Every shipped asset: file, source, licence, author.
 
 - data/raw/geo/ne_{10m,50m}_{coastline,land,lakes,rivers_lake_centerlines,admin_0_countries,admin_1_states_provinces}.geojson, data/raw/geo/ne_10m_populated_places.geojson | Natural Earth vector, github.com/nvkelso/natural-earth-vector at commit ca96624a56bd078437bca8184e78163e5039ad19 (fetched by the geodata workflow, clipped to lat -60..80) | public domain | Natural Earth contributors
 - data/raw/geo/ohm_admin_{1836-01-01,1866-01-01,1900-01-01,1914-01-01}.geojson | OpenHistoricalMap Overpass API, admin_level 2 and 4 boundaries, features with a non-CC0 license tag dropped (see data/raw/geo/SOURCES.md) | CC0 | OpenHistoricalMap contributors
+- assets/map/land.geojson | Derived from data/raw/geo/natural_earth ne_10m_land and ne_10m_lakes (Natural Earth, public domain), Miller projection, simplified, by `python3 tools/gis_land.py` (GIS1a, #631) | public domain | Natural Earth contributors
 
 Geodata above is tracked by the geodata workflow; files under assets/ are covered by the checker below.
 
@@ -23,9 +24,33 @@ Never allowed (OFL is allowed for font files only, nothing else): CC BY, CC BY-S
 
 AI art notes: AI-made pictures and music may not be protected by copyright, so others could reuse them; keep the prompt and the date so their origin is on record, and prefer AI output that a person has edited or composed into a larger piece. Google Play asks about AI-generated content in its policy forms (REL1 #95).
 
-## Resolution (owner, 28 Nov 2026, B68)
+## Resolution (owner, 28 Nov 2026, B68; ART1440, #228)
 
-Raster art is made for 1440p screens and tablets: backgrounds and map textures 3200 x 1440, event pictures 1600 x 900, portraits 768 x 1024, tokens and icons at 3x their on-screen size (or SVG). Ship WebP. Full rules in docs/LANDSCAPE.md.
+Raster art is made for 1440p screens and tablets: backgrounds and map textures 3200 x 1440, event pictures 1600 x 900, portraits 768 x 1024, tokens and icons at 3x their on-screen size (or SVG). Ship WebP. Full layout rules in docs/LANDSCAPE.md; full visual guide in docs/ART_STYLE_GUIDE.md.
+
+### Export sizes and WebP settings (ART1440, #228, B68 + B72)
+
+| Asset class | Pixel size | Tablet / crop rule | WebP export setting | Tickets |
+|---|---|---|---|---|
+| **Backgrounds & era map textures** | `3200 x 1440` (`>= 2560x1440`) | Optional `2732 x 2048` tablet; focal art in inner `60%` | Lossy WebP `q >= 90` (`92`), sRGB, no EXIF; RGBA if parallax | `#130`, `#187` |
+| **Event pictures** | `1600 x 900`; or `1920x1080` 3-layer + `2560x1440` back | Centered inside modal (`<= 92%` height) | Lossy WebP `q >= 90` (`90–92`), sRGB; RGBA parallax layers | `#130`, `#192`, `#56`, `#299` |
+| **Portraits** | `768 x 1024` (`3:4`) | `12%` headroom; face centered in upper `60%` | Lossy WebP `q >= 90` (`92`; lossless for cutouts), sRGB | `#192`, `#130` |
+| **Unit tokens & building icons** | **SVG** preferred, or **`3x` CSS px**: `78x54`, `144x144`, `192x192`, UI `72x72` | Transparent RGBA (`1 px` margin); crisp at `1x` (`640x360`) | **Lossless WebP** (`-lossless -z 9`) or **SVG** | `#130`, `#187`, `#93` |
+
+**CLI / pipeline export commands (sRGB colour space, metadata stripped):**
+- Resize from master (`>= 1x–2x` target) via Lanczos3 (`sharp`: `.resize(w, h, { kernel: 'lanczos3' }).webp({ quality: 92, effort: 6 })`; `{ lossless: true }` for `3x` tokens).
+- Plates, backgrounds, portraits: `cwebp -q 92 -m 6 -mt -sharp_yuv -metadata none master.png -o out.webp`
+- Parallax transparent layers & `3x` tokens/icons: `cwebp -lossless -z 9 -metadata none master.png -o out.webp` (or `ffmpeg -y -i master.png -c:v libwebp -lossless 1 -compression_level 6 out.webp`)
+
+### AI prompt templates (ART1440, B42 + B68 + B72)
+
+**Required rules for every prompt:** include 3D foreground/midground/background depth with directional lighting/shading; forbid baked text, letters, numbers, watermarks, brands, modern objects, living people, named living artists, and fake photos.
+
+- **Backgrounds (`3200 x 1440` WebP `q >= 90`, `2732 x 2048` safe center):** "Wide 20:9 panoramic [YEAR] [ERA_MEDIUM] of [SUBJECT], `#f4ecd8` paper & `#2c221e` sepia ink with [ACCENT] wash; focal building in centered 60% safe zone, atmospheric margins, 3D depth."
+- **Era map textures (`3200 x 1440` WebP `q >= 90`, `#187`):** "Seamless 20:9 top-down [ERA_MEDIUM] cartographic paper & shaded relief texture, `#f4ecd8` grain and fine hachures, low-contrast center for vector borders/pins, zero labels or coastlines baked in."
+- **Event pictures (`1600 x 900` WebP `q >= 90`; or `1920 x 1080` + `2560 x 1440`):** "Wide 16:9 [YEAR] [ERA_MEDIUM] scene of [EVENT], dark foreground framing, lit architectural midground, hazy distant horizon, `#f4ecd8` paper & `#2c221e` ink with [ERA_WASH], 3D shading."
+- **Portraits (`768 x 1024` `3:4` WebP `q >= 90`, `#192`):** "Vertical 3:4 [DECADE] [ERA_MEDIUM] painterly bust portrait of [OFFICEHOLDER, role, period dress], warm directional studio light over muted [TONE] ground, 12% headroom above hat/turban, painted archival style."
+- **Tokens & icons (`3x` lossless WebP `78x54`/`144x144`/`192x192` or SVG):** "Isolated centered [ERA] [UNIT_OR_BUILDING] game counter in burnished brass (`#d4af37`) and navy (`#141b26`) trim, 2.5D bevel relief and crisp dark ink contour on flat `#f4ecd8` or clean alpha ground."
 
 ## Order of preference
 1. **Make it ourselves** (kind `original`). Old-book borders, paper grain, seals, rules and flourishes are SVG and CSS. Cues and music are WebAudio. This costs no bytes of licence risk and almost no file size.
@@ -59,10 +84,13 @@ Owner words: "from now on add a rule for music to be stereo and have high bitrat
 3. Run `python3 tools/assets_check.py`. It fails on a file with no row, a row with no file, a wrong hash, a disallowed licence, a missing source for CC0 or PD items, or a total above the budget. CI runs it in the quick tier.
 4. `original` items made in code (`src/*.js`) need no file; list them in the manifest with `path: "src/ui_audio.js"` so they are counted as ours.
 
-## Where the assets are wanted
-- Ticket #43 / #192: great-work, city background, and event pictures.
-- Ticket #41: old-book borders, paper, seals (all `original`).
-- Ticket #44 / #157 / #190: era sounds and music (WebAudio synthesis + our own renders from verified Public Domain scores).
+## Where the assets are wanted (sizes per ART1440, #228)
+- Ticket #130 (`AIS6`): era loading backgrounds (`3200 x 1440`, `q >= 90`), event pictures (`1600 x 900`, `q >= 90`), portraits (`768 x 1024`, `q >= 90`), unit sprites (`78 x 54` `3x` / `192 x 192` `3x`, lossless WebP) and building icons (`144 x 144` `3x` lossless WebP or SVG).
+- Ticket #187 (`WOW1`): four era map paper/relief textures (`3200 x 1440`, WebP `q >= 90`), pooled unit tokens (`78 x 54` / `192 x 192` `3x` lossless WebP or SVG), and zoom-tiered landmark icons (`144 x 144` `3x` lossless WebP or SVG).
+- Ticket #192 (`WOW6`) & #43 (`A25`): hero-nation portraits (`768 x 1024`, `3:4`, WebP `q >= 90`), event pictures (`1600 x 900`, `16:9`, WebP `q >= 90`), and city/great-work backdrops (`3200 x 1440`, WebP `q >= 90`).
+- Ticket #299 (`AQ2`): Galaxy A56 quality-rule benchmark using one 3-layer parallax scene (`1920 x 1080` transparent layers over `2560 x 1440` backdrop, WebP `q >= 90`).
+- Ticket #41 (`A18`): old-book borders, paper grain, seals (`original` SVG/CSS).
+- Ticket #44 / #157 / #190 (`MUS1` / `WOW4`): era music (48 kHz >= 160 kbps stereo Opus stems) and UI/map SFX (WebAudio synthesis + PD score renders).
 
 ## Planned 1.0 launch score editions and code SFX (B45a, #157 — pending #190 Opus export)
 
@@ -78,3 +106,13 @@ Owner words: "from now on add a rule for music to be stereo and have high bitrat
   - `assets/samples/era1_army_token.webp` | AI | tool: Gemini image generation in AI Studio; model: image generator; prompt: "Single 1836 military army unit counter token for a historical strategy board game, centered on warm cream parchment (#f4ecd8) background: antique burnished brass shield frame (#d4af37) with navy (#141b26) enamel inner rim, hand-painted copper-plate engraving illustration of a 19th-century line infantry soldier in shako hat and tunic standing at attention, clean silhouette readable at small sizes, no text, no numbers, no drop shadow clutter, no watermark."; created: 2026-11-28; reviewed_by: aistudio (owner review pending) | AI (commercial terms via Google AI Studio) | Google AI Studio (`B42`)
   - `assets/samples/era1_event_picture.webp` | AI | tool: Gemini image generation in AI Studio; model: image generator; prompt: "1839 historical steel engraving illustration in the style of an 1840s illustrated London chronicle, wide 16:9 composition: statesmen and delegates in early Victorian frock coats and ottomans/coats gathered inside a grand neoclassical hall under tall arched windows, parchment scrolls on a mahogany table, fine cross-hatched sepia ink (#2c221e) linework on warm ivory-cream rag paper (#f4ecd8) with faint muted amber and slate washes. Period-accurate historical illustration, no text, no modern objects, no watermarks."; created: 2026-11-28; reviewed_by: aistudio (owner review pending) | AI (commercial terms via Google AI Studio) | Google AI Studio (`B42`)
 
+
+## Blender sample unit
+
+The nightly Blender job renders an original 144 × 144 infantry counter from `tools/blender/sample_unit.py`. The design is a brass base, navy uniform and shako, modeled with simple shapes and lit against a transparent background. The source is procedural and uses no external models or prompts. The output is dedicated CC0 under the repository's `original` asset rule.
+
+## Naming rule and Blender render path (BLN6, #660, ledger B110)
+
+Every sprite-like picture lives in `public/assets/<folder>/` and is named `<type>_<name>[_<era>].<webp|png|svg>` in lowercase letters and digits. Folders and types: `ships/ship_`, `units/unit_`, `buildings/bld_`, `flags/flag_`, `icons/icon_`, `terrain/terrain_`. Ships, units and buildings end with an era: `_1836`, `_1870` or `_1914` (for example `unit_infantry_1836`). `tools/assets_check.py` fails any other name. The list of record stays `docs/assets.json` (one row per file: path, kind, licence, sha256); there is no second manifest.
+
+Blender path: `python3 tools/blender/build_master.py` (or `blender -b -P ...`) builds `art/blender/master.blend` (camera, two lights, collections `ships`, `units`, `buildings`, `icons`; the file is generated and git-ignored). Model scripts add objects to the collections with these names; `blender -b art/blender/master.blend -P tools/blender/render_collections.py -- /tmp/renders` writes one transparent PNG each; `python3 tools/assets_register.py /tmp/renders` makes the WebP and the `docs/assets.json` row (licence `original`, tool Blender). Flags and Figma icons skip Blender and use the same names and rows. Tested with the `bpy` module (Blender 5.3 Python): two cube test objects rendered to transparent 144 px and 192 px PNGs and registered; real models still need framing checked by eye (`VIEW` in `render_collections.py`).

@@ -4,8 +4,8 @@ const assert = require("node:assert/strict");
 const fs = require("node:fs");
 const vm = require("node:vm");
 
-const html = fs.readFileSync("dist/long-century.html", "utf8");
-const source = html.match(/<script>([\s\S]*)<\/script>/)[1];
+const { readBuiltSource } = require("./tools/build_source");
+const source = readBuiltSource();
 const nodes = new Map();
 const context = vm.createContext({
  console, assert, performance, setInterval:()=>1, clearInterval:()=>{}, oldSave:fs.readFileSync("testdata/prev_build_save.txt","utf8").trim(),
@@ -176,26 +176,25 @@ OPTS("stopWar",0);
 OPTS("stopDefault",0);
 OPTS("stopProjects",0);
 OPTS("stopReport",0);
-ACT.play();
-assert.match(modalHtml,/3 months/);
-assert.match(modalHtml,/Pause on a sovereign default/);
+openSettings=()=>{};
+ACT.play();assert.equal(UI.play,1);assert.equal(modalHtml,"");
+ACT.play();assert.equal(UI.play,0);
 ACT.opt({k:"stopProjects"});
 assert.equal(OPT("stopProjects",0),1);
 ACT.opt({k:"stopProjects"});
-ACT.advance({n:"3"});
-assert.equal(UI.advanceTo,11);
-endMonth();assert.equal(UI.play,1);
-endMonth();assert.equal(UI.play,1);
-endMonth();assert.equal(UI.play,0);
-assert.equal(G.t,11);
-endMonth();
+assert.equal(OPT("stopProjects",0),0);
+ACT.opt({k:"stopMajor"});
+assert.equal(OPT("stopMajor",1),0);
+ACT.opt({k:"stopMajor"});
+assert.equal(OPT("stopMajor",1),1);
+while(G.t<12)endMonth();
 assert.equal(G.t,12);
 assert.equal(latestCabinetReport().year,1836);
 ACT.cabinetreport({});
 assert.match(modalHtml,/Cabinet report · 1836/);
 assert.match(modalHtml,/Basic needs/);
 assert.match(modalHtml,/Provincial development/);
-console.log("PASS: advance menu and toggles, actual three-turn cutoff, first report and report markup.");
+console.log("PASS: play toggle, pause switches, first report and report markup.");
 `,context);
 
 // Exercise the shipped script and the shared engine with the same opening state.
@@ -345,6 +344,7 @@ for(const tag of ["PUN","CHL","MEX"]){
  const keys=agendaChoices(me()).map(([key])=>key);
  assert.equal(new Set(keys).size,keys.length);
 }
+document.documentElement={dataset:{theme:"light"}};
 SAVES.set=(k,v)=>k.endsWith("m")?Promise.reject(Error("Quota")):(SAVES.m[k]=v,Promise.resolve());
 slotSave(2).then(()=>{
  assert.ok(SAVES.get("vic.s2"));

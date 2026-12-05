@@ -16,9 +16,9 @@ The exit code is 1 on any violation, so run_tests.js can fail the build. Uses th
 import argparse, sys, time
 from pathlib import Path
 from playwright.sync_api import sync_playwright
+from game_preview import chrome_path, game_url
 
 ROOT = Path(__file__).resolve().parents[1]
-GAME = (ROOT / "dist/long-century.html").as_uri()
 FIX1866 = (ROOT / "testdata/seed7_1866.txt").read_text().strip()
 SIZES = {"640x360@125": (640, 360, 1.25), "915x412@125": (915, 412, 1.25)}
 
@@ -45,7 +45,8 @@ AUDIT = """(scopeSel) => {
     }
     // 2. clipped text
     const own = [...e.childNodes].some(n => n.nodeType === 3 && n.textContent.trim());
-    if (own && cs.display !== 'inline' && !['input', 'textarea', 'select', 'option'].includes(tag) && !scroller(e)) {
+    const clippedToPoint = abs && r.width <= 1 && r.height <= 1 && cs.clip === 'rect(0px, 0px, 0px, 0px)';
+    if (own && !clippedToPoint && cs.display !== 'inline' && !['input', 'textarea', 'select', 'option'].includes(tag) && !scroller(e)) {
       if (e.scrollWidth > e.clientWidth + 1 && e.clientWidth > 0) v.push(['clipped text', desc(e), e.scrollWidth + ' > ' + e.clientWidth]);
       if (/hidden|clip/.test(cs.overflowY) && e.scrollHeight > e.clientHeight + 1 && e.clientHeight > 0) v.push(['text cut off vertically', desc(e), e.scrollHeight + ' > ' + e.clientHeight]);
     }
@@ -216,13 +217,13 @@ def main():
     a = ap.parse_args(); only = set(a.only.split(",")) if a.only else None
     fails = 0; checked = 0; t0 = time.time()
     with sync_playwright() as p:
-        b = p.chromium.launch(executable_path="/usr/bin/google-chrome", args=["--no-sandbox"])
+        b = p.chromium.launch(executable_path=chrome_path(), args=["--no-sandbox"])
         for sz in a.sizes.split(","):
             w, h, tz = SIZES[sz]
             for theme in a.themes.split(","):
                 ctx = b.new_context(viewport={"width": w, "height": h}, device_scale_factor=1, has_touch=True, color_scheme=theme)
                 pg = ctx.new_page(); errs = []; pg.on("pageerror", lambda e: errs.append(str(e)))
-                pg.goto(GAME); pg.locator("#start h1").wait_for()
+                pg.goto(game_url()); pg.locator("#start h1").wait_for()
                 pg.evaluate("(tz) => { localStorage.clear(); localStorage.setItem('vic.tz', tz); }", str(tz)); pg.reload(); pg.locator("#start h1").wait_for()
                 pg.evaluate("(t) => { document.documentElement.dataset.theme = t; }", theme)
                 assert pg.evaluate("(t) => loadText(t, 'Loaded')", FIX1866)

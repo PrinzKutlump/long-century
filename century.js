@@ -1,5 +1,6 @@
 "use strict";
 const fs = require("node:fs");
+const { readBuiltSource } = require("./tools/build_source");
 const { createHash } = require("node:crypto");
 const vm = require("node:vm");
 const { performance } = require("node:perf_hooks");
@@ -27,17 +28,21 @@ const context = {
   body: { appendChild: node => nodes.set("#" + node.id, node) }
  }
 };
-const source = fs.readFileSync(process.env.LC_BUILD || __dirname + "/dist/long-century.html", "utf8")
- .match(/<script>([\s\S]*)<\/script>/)[1];
+const source = readBuiltSource();
 const harness = `
  newGame(args.player, args.seed);
  if (args.player && !G.c[args.player]?.alive) throw new Error("Unknown playable nation: " + args.player);
- const formations = {};
+ const formations = {}, warsByDecade = {};
+ const noteWar = () => {
+  const decade = Math.floor(yearOf(G.t) / 10) * 10;
+  warsByDecade[decade] = (warsByDecade[decade] || 0) + 1;
+ };
+ for (const war of G.wars) noteWar();
  let wars = G.wars.length, destroyed = 0;
  const originalDeclareWar = declareWar;
  declareWar = function (...args) {
   const war = originalDeclareWar(...args);
-  if (war) wars++;
+  if (war) { wars++; noteWar(); }
   return war;
  };
  const originalMonthTick = monthTick;
@@ -86,6 +91,7 @@ const harness = `
     if (tag === "CSA") seceded = provsOf(tag).map(p => p.id);
    }
   }
+  if (!formations.japan && G.c.JAP?.civ) formations.japan = dateStr(G.t);
   if (!formations.union && seceded.length && !G.c.CSA.alive &&
       seceded.every(id => P(id).o === "USA")) formations.union = dateStr(G.t);
   if (G.t % 120 === 0) {
@@ -110,13 +116,13 @@ const harness = `
      allocMsPerProvince: pilotProvinces ? +((timings["econ.alloc"] || 0) / 120 / pilotProvinces).toFixed(3) : 0,
      totalProvincesOwned: G.plist.filter(p => p.o && G.c[p.o].alive).length };
    }
-   if (G.t===1200) { record.stateHash = digest(saved); record.stateJsonHash = digest(saveJSON().replace(/"modelRev":[0-9]+,/, "")); } // A4: stateHash (compressed text) changes with any new save field; stateJsonHash is the outcome hash, independent of modelRev and of the codec
+   if (G.t===1200) { record.stateHash = digest(saved); record.stateJsonHash = digest(saveJSON().replace(/"modelRev":[0-9]+,/, "")); record.stateCoreHash = digest(JSON.stringify(JSON.parse(saveJSON().replace(/"modelRev":[0-9]+,/, "")), (k, v) => k === "ext" ? undefined : v)); } // A4: stateHash (compressed text) changes with any new save field; stateJsonHash is the outcome hash, independent of modelRev and of the codec
    console.log(JSON.stringify(record));
    spent = 0;
    for (const key in timings) delete timings[key];
   }
  }
- console.log(JSON.stringify({ formations }));
+ console.log(JSON.stringify({ formations, warsByDecade }));
 `;
 const bindings = { ...context, PROFILE: Boolean(process.env.LC_PROFILE) };
 if (!quiet) {
@@ -135,6 +141,6 @@ if (!quiet) {
  fs.writeFileSync("/tmp/lc_last_run.txt", [...lines, error ? "ERROR " + (error.stack || error) : ""].join("\n") + "\n");
  const status = error ? "FAILED " + String(error.message || error).split("\n")[0] : "OK";
  console.log(`century ${seed} ${player}: ${status}; last year=${last.year || "-"}; ` +
-  `worst ms/month=${worstMs}; largest save=${largestSave} B; stateHash=${last.stateHash || "-"}; full output /tmp/lc_last_run.txt`);
+  `worst ms/month=${worstMs}; largest save=${largestSave} B; stateHash=${last.stateHash || "-"}; stateCoreHash=${last.stateCoreHash || "-"}; full output /tmp/lc_last_run.txt`);
  process.exitCode = error ? 1 : 0;
 }

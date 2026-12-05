@@ -1,0 +1,71 @@
+name: Weekly arm64 parity
+on:
+  schedule:
+    - cron: '17 2 * * 0'
+  workflow_dispatch:
+  pull_request:
+    paths: ['.github/workflows/arm-parity.yml', 'tools/ci/arm-parity/**']
+permissions:
+  contents: read
+jobs:
+  reference:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22.16.0
+      - run: python3 build.py
+      - run: python3 tools/ci/arm-parity/campaign.py 7 x64
+      - uses: actions/upload-artifact@v7
+        with:
+          name: x64-reference
+          path: x64-7.json
+  campaigns:
+    runs-on: ubuntu-24.04-arm
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        seed: [3, 7, 11, 19, 23, 31, 47, 59]
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22.16.0
+      - run: python3 build.py
+      - run: python3 tools/ci/arm-parity/campaign.py ${{ matrix.seed }} arm64
+      - uses: actions/upload-artifact@v7
+        with:
+          name: arm64-${{ matrix.seed }}
+          path: arm64-${{ matrix.seed }}.json
+  compare:
+    needs: [reference, campaigns]
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          merge-multiple: true
+          pattern: '*-7'
+      - uses: actions/download-artifact@v8
+        with:
+          name: x64-reference
+      - run: |
+          jq -e -s 'length == 2 and .[0].stateHash == .[1].stateHash' x64-7.json arm64-7.json
+          cat x64-7.json arm64-7.json >> "$GITHUB_STEP_SUMMARY"
+  map:
+    runs-on: ubuntu-24.04-arm
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22.16.0
+      - run: npm ci && npm run build
+      - run: pip install playwright && python -m playwright install --with-deps chromium
+      - run: |
+          python3 -m http.server 8080 --directory dist &
+          python3 tools/ci/arm-parity/map.py
+      - uses: actions/upload-artifact@v7
+        with:
+          name: arm64-map
+          path: map.json
