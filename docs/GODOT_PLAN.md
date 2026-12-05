@@ -102,38 +102,38 @@ Milestones end on progress, not dates (owner, B75). The dates are estimates for 
 
 | Id | Phase | What | Priority |
 |---|---|---|---|
-| GD0 | G0 | this plan, ledger rows, rule files | p1 |
-| GD31 | G0 | rewrite ROADMAP, MASTER_PLAN, PLAN_1_0, PLAN_1_1, FRONTEND_PLAN and the art/map plans in detail for Godot; map every paused ticket to a GD ticket or a post-parity ticket | p1 |
-| GD1 | G1 | Godot project in `godot/`, pinned version, CI builds a debug APK | p1 |
-| GD2 | G1 | C# library skeleton, `dotnet test` in the quick tier, C# running inside the APK on the A56 | p1 |
-| GD3 | G1 | map: province-ID shader, owner colours, pan, pinch zoom, tap picker | p1 |
-| GD4 | G1 | map: borders, labels, relief, gentle tilt option | p2 |
-| GD5 | G1 | Gate 1: phone test of the Godot map on the A56 (owner) | p1 |
-| GD6 | G2 | export JS data tables to `data/export/*.json` | p1 |
-| GD7 | G2 | monthly state dump from the JS reference, canonical JSON spec | p1 |
-| GD8 | G2 | C# state, random generator, helpers; `tools/parity.py` lockstep diff | p2 |
-| GD9 | G3 | port economy (production, markets, trade, prices, treasury, railways) | p2 |
-| GD10 | G3 | port society and research, emigration | p2 |
-| GD11 | G3 | port politics, revolts, nations that appear | p2 |
-| GD12 | G3 | port military and war theatres | p2 |
-| GD13 | G3 | port the powers and diplomacy | p2 |
-| GD14 | G3 | port events, dispatches and history anchors | p2 |
-| GD15 | G3 | port regional administration and the Great War | p2 |
-| GD16 | G3 | port buildings, AI budget and building, player campaign | p2 |
-| GD17 | G3 | port the turn loop and `ExecCommand`; Gate 2 parity and speed | p2 |
-| GD18 | G4 | UI foundation: theme, translations, shell (rail, top bar, sheet host), layout test | p2 |
-| GD19 | G4 | province sheet, tooltips, nation sheet | p2 |
-| GD20 | G4 | economy, trade and research sheets | p3 |
-| GD21 | G4 | politics, diplomacy and military sheets, theatre controls | p3 |
-| GD22 | G4 | Build mode and Works board | p3 |
-| GD23 | G4 | dispatches, event cards, guide, news, ledger page | p3 |
-| GD24 | G4 | title screen, settings with the cheat in test builds, flags | p3 |
-| GD25 | G5 | saves: new format, slots, autosave, no old-save import | p3 |
-| GD26 | G5 | era sound cues and music | p3 |
-| GD27 | G5 | Android: pause and resume, back button, target API, 16 KB pages, signing key | p3 |
-| GD28 | G4 | armies, fleets and buildings on the map | p3 |
-| GD29 | G6 | parity audit of every done ledger row | p3 |
-| GD30 | G6 | Gate 3 phone test and switch; JS to `legacy/` | p3 |
+| GD0 #731 | G0 | this plan, ledger rows, rule files | p1 |
+| GD31 #733 | G0 | rewrite ROADMAP, MASTER_PLAN, PLAN_1_0, PLAN_1_1, FRONTEND_PLAN and the art/map plans in detail for Godot; map every paused ticket to a GD ticket or a post-parity ticket | p1 |
+| GD1 #734 | G1 | Godot project in `godot/`, pinned version, CI builds a debug APK | p1 |
+| GD2 #735 | G1 | C# library skeleton, `dotnet test` in the quick tier, C# running inside the APK on the A56 | p1 |
+| GD3 #736 | G1 | map: province-ID shader, owner colours, pan, pinch zoom, tap picker | p1 |
+| GD4 #737 | G1 | map: borders, labels, relief, gentle tilt option | p2 |
+| GD5 #738 | G1 | Gate 1: phone test of the Godot map on the A56 (owner) | p1 |
+| GD6 #739 | G2 | export JS data tables to `data/export/*.json` | p1 |
+| GD7 #740 | G2 | monthly state dump from the JS reference, canonical JSON spec | p1 |
+| GD8 #741 | G2 | C# state, random generator, helpers; `tools/parity.py` lockstep diff | p2 |
+| GD9 #742 | G3 | port economy (production, markets, trade, prices, treasury, railways) | p2 |
+| GD10 #743 | G3 | port society and research, emigration | p2 |
+| GD11 #744 | G3 | port politics, revolts, nations that appear | p2 |
+| GD12 #745 | G3 | port military and war theatres | p2 |
+| GD13 #746 | G3 | port the powers and diplomacy | p2 |
+| GD14 #747 | G3 | port events, dispatches and history anchors | p2 |
+| GD15 #748 | G3 | port regional administration and the Great War | p2 |
+| GD16 #749 | G3 | port buildings, AI budget and building, player campaign | p2 |
+| GD17 #750 | G3 | port the turn loop and `ExecCommand`; Gate 2 parity and speed | p2 |
+| GD18 #751 | G4 | UI foundation: theme, translations, shell (rail, top bar, sheet host), layout test | p2 |
+| GD19 #752 | G4 | province sheet, tooltips, nation sheet | p2 |
+| GD20 #753 | G4 | economy, trade and research sheets | p3 |
+| GD21 #754 | G4 | politics, diplomacy and military sheets, theatre controls | p3 |
+| GD22 #755 | G4 | Build mode and Works board | p3 |
+| GD23 #756 | G4 | dispatches, event cards, guide, news, ledger page | p3 |
+| GD24 #757 | G4 | title screen, settings with the cheat in test builds, flags | p3 |
+| GD25 #758 | G5 | saves: new format, slots, autosave, no old-save import | p3 |
+| GD26 #759 | G5 | era sound cues and music | p3 |
+| GD27 #760 | G5 | Android: pause and resume, back button, target API, 16 KB pages, signing key | p3 |
+| GD28 #761 | G4 | armies, fleets and buildings on the map | p3 |
+| GD29 #762 | G6 | parity audit of every done ledger row | p3 |
+| GD30 #763 | G6 | Gate 3 phone test and switch; JS to `legacy/` | p3 |
 
 Only G0 and G1 tickets (and GD6, GD7) carry the `ready` label now. The rest wait in the backlog until the gate before them holds.
 
