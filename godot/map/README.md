@@ -16,3 +16,7 @@ godot --path godot --script res://map/benchmark.gd
 
 Drag to pan, pinch or use the mouse wheel to zoom, and tap to highlight a province.
 The benchmark requires a display and logs frame times while driving both gestures.
+
+The debug APK bakes the map in CI (`godot.yml`) and opens it 0.8 s after the title.
+Test builds show the frame rate and the tapped province's tag in the top-left corner,
+for the Galaxy A56 phone test (GD5). Release builds hide that readout.

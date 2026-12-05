@@ -19,6 +19,9 @@ var moved := false
 var mouse_down := false
 var zoom := 1.0
 var fit_scale := 1.0
+# Test-build readout for the A56 phone test (GD5): selected province and frame rate.
+var readout := Label.new()
+var selected_tag := ""
 
 
 func _ready() -> void:
@@ -51,6 +54,12 @@ func _ready() -> void:
 	static_map_bytes = picker.ids.size() + picker.size.x * picker.size.y * 4 + 65536 + 1024
 	get_viewport().size_changed.connect(_fit)
 	_fit()
+	if OS.is_debug_build():
+		var layer := CanvasLayer.new()
+		readout.position = Vector2(12, 8)
+		readout.add_theme_font_size_override("font_size", 18)
+		layer.add_child(readout)
+		add_child(layer)
 
 
 func _fit() -> void:
@@ -84,7 +93,13 @@ func province_at_screen(point: Vector2) -> int:
 func _select(point: Vector2) -> void:
 	var id := province_at_screen(point)
 	map_material.set_shader_parameter("selected", id)
+	selected_tag = province_index[id - 1].tag if id > 0 else ""
 	province_selected.emit(id)
+
+
+func _process(_delta: float) -> void:
+	if readout.is_inside_tree():
+		readout.text = "%d fps  %s" % [Engine.get_frames_per_second(), selected_tag]
 
 
 func _unhandled_input(event: InputEvent) -> void:

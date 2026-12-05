@@ -9,6 +9,21 @@ from PIL import Image, ImageDraw
 ROOT = Path(__file__).resolve().parents[2]
 OUT = Path(__file__).resolve().parent / "generated"
 WIDTH = 4096
+IMPORT = """[remap]
+
+importer="texture"
+type="CompressedTexture2D"
+
+[params]
+
+compress/mode=0
+compress/high_quality=false
+mipmaps/generate=false
+detect_3d/compress_to=0
+process/fix_alpha_border=false
+process/premult_alpha=false
+process/size_limit=0
+"""
 
 
 def main():
@@ -59,6 +74,8 @@ def main():
 
     OUT.mkdir(exist_ok=True)
     image.save(OUT / "province_ids.png")
+    # IDs must stay byte-exact: no VRAM compression, no mipmaps, no sRGB fix-ups.
+    (OUT / "province_ids.png.import").write_text(IMPORT)
     (OUT / "province_index.json").write_text(json.dumps({
         "provinces": records,
         "palette": ["#18303a", *countries.values()],
