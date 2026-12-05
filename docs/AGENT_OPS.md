@@ -77,6 +77,15 @@ Quality and tokens (owner, 5 Dec 2026: no compromise on quality, fewer tokens): 
 
 Stop conditions: a red `quick` or `coord` check after one fix attempt, a hash pin change, a ticket touching `.github/`, an irreversible step, or a design question. The run then comments what it found on the ticket, adds `blocked`, and moves to the next ticket. Agents never merge and never push to `main`; the owner (or the owner-approved merge workflow) merges.
 
+## 9. Worker rules (owner, 5 Dec 2026, ledger B115)
+
+1. **Finish before starting.** At session start, move one open PR of your agent forward first: fix a failed check, answer a review comment, or verify an acceptance check. If the remaining step belongs to the owner or another reviewer, skip it. Claim a new ticket only after that.
+2. **Review only the new diff.** Every audit comment ends with `Reviewed-SHA: <sha>`. The next audit reads only the diff since that commit, the unresolved findings and the affected tests. Review the whole PR again if `engine-files.json`, `state.js`, `turn.js` or a shared helper changed.
+3. **Round cap.** After two review rounds without passing, stop editing: label the PR or ticket `needs-owner` with a one-line question and two options.
+4. **Escalation packet.** When two fix attempts give the same failure, hand the next model only: the failing example (a replay save once RPL1 #710 lands), the first observable difference, and both rejected explanations. Ask for the smallest experiment that tells the remaining causes apart.
+5. **Count what finishes.** STAT1 (#700) records review rounds, owner retests and reopens per ticket and model; a model is judged by cost per accepted change, not cost per attempt.
+6. **One change at a time.** Trial new workflow rules on one stream of work first (the map look PR #591), so a change in results has one cause.
+
 ## 5. Where each agent starts
 
 Claude: `CLAUDE.md`. Codex: `AGENTS.md`. Claude Code: `CLAUDE.md` (same file). AI Studio: `docs/AI_STUDIO.md`. All four then follow `docs/COORDINATION.md` section 5.
