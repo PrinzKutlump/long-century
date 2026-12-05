@@ -10,6 +10,13 @@ import { createSimClient } from "./platform/simClient.js";
 import { createPixiMapController } from "./ui/pixiMap.js";
 import { createInitialEngineState, getPlayerEngineState, syncInitialEngineState, advanceGameMonth } from "./engine/state.ts";
 
+window.addEventListener("error", event => {
+  console.error("[LC_JS_ERROR] " + (event.error?.stack || event.message || "Unknown error"));
+});
+window.addEventListener("unhandledrejection", event => {
+  console.error("[LC_JS_ERROR] " + (event.reason?.stack || event.reason || "Unknown rejection"));
+});
+
 const storage = createStorageAdapter();
 const simClient = createSimClient();
 const pixiMap = createPixiMapController();
@@ -79,6 +86,21 @@ function loadClassicRuntime() {
   });
 }
 
+function announceTitlePageReady() {
+  const titleVisible = () => Boolean(document.querySelector("#start"));
+  if (titleVisible()) {
+    console.warn("LC_GAME_READY");
+    return;
+  }
+  const observer = new MutationObserver(() => {
+    if (titleVisible()) {
+      observer.disconnect();
+      console.warn("LC_GAME_READY");
+    }
+  });
+  observer.observe(document.body, { childList: true, subtree: true });
+}
+
 // Periodic DOM synchronization with engine state changes
 setInterval(() => {
   if (typeof window !== "undefined" && window.G) {
@@ -95,6 +117,7 @@ storage
     if (splash) splash.remove();
     pwa.renderInstallButtons();
     updateGameDOM();
+    announceTitlePageReady();
   })
   .catch(err => {
     const splash = document.getElementById("lc-boot-splash");
