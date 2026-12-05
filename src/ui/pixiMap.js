@@ -1,4 +1,4 @@
-import { Application, Container, Graphics, Text } from "pixi.js"; import { createMapViewport } from "./pixiViewport.js";
+import { Application, Container, Graphics, Text } from "pixi.js"; import { createMapViewport } from "./pixiViewport.js"; import { loadAtlasGeometry, withGeometry } from "./atlasGeometry.js";
 import { createUnitBadges, drawCanvas2DFallback, parseColorCss } from "./pixiMapLayers.js";
 
 function hexToInt(hex) {
@@ -78,8 +78,8 @@ export function createPixiMapController() {
     ensureCanvas(host);
     if (app || usePixi) return true;
     if (initializing) return initializing;
-
     initializing = (async () => {
+      await loadAtlasGeometry();
       const rect = host.getBoundingClientRect();
       const w = Math.max(320, Math.round(rect.width || 800));
       const h = Math.max(240, Math.round(rect.height || 600));
@@ -555,7 +555,7 @@ export function createPixiMapController() {
 
   return {
     mount(host, bindings) {
-      runtime = bindings;
+      runtime = withGeometry(bindings);
       ensureCanvas(host);
       if (!mounting) {
         mounting = initRenderer(host).then(ready => {
