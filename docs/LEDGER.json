@@ -962,6 +962,12 @@
    "note": "from owner, Claude chat 5 Dec 2026; issue #681; ticket #682"
   },
   {
+   "id": "B113",
+   "ask": "Assign agents by model, Sonnet or lower by type of work, for best quality and lower token use; schedule automation so agents keep working where owner input is not needed (owner's words: 'How to assign Agents, should be sonnet or lower based on type of work' and 'schedule automation so agents keep working where my input is not needed')",
+   "status": "unverified",
+   "note": "from from owner, Claude chat 5 Dec 2026; issue #691"
+  },
+  {
    "id": "B114",
    "ask": "Efficiency, quality and workflow techniques for agents, all approved (owner's words: 'Approve all these'): acceptance scripts, repo map, label audit, test-first bugs and second reader, rework tracker, CI skip, regression canary, needs-owner queue and digest, event triggers, wider auto-merge",
    "status": "unverified",

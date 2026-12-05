@@ -3,7 +3,7 @@
 Generated from docs/LEDGER.json by tools/ledger.py. Do not edit by hand.
 Rules: docs/DEV_WORKFLOW.md section 'Feature ledger'. Done rows stay forever for later audits.
 
-Totals: done 40, partial 23, missing 9, unverified 68, closed 2  (audited 2026-11-25)
+Totals: done 40, partial 23, missing 9, unverified 69, closed 2  (audited 2026-11-25)
 
 ## A. Devlet-i Aliyye asks (Ottoman 1911+ game) as carried into the Long Century
 
@@ -155,4 +155,5 @@ Totals: done 40, partial 23, missing 9, unverified 68, closed 2  (audited 2026-1
 | B110 | Set up Blender for the project; all asset types (units, ships, buildings, flags, icons) connect to it (owner's words: 'how to setup blender for project', 'all of them connect to it') | unverified | from owner, Claude chat 4 Dec 2026; issue #659; tickets #561-#565, #660 |  |
 | B111 | Start clearing our tickets through the Luna and Sol agents, but complete #561 first (owner's words: 'Start clearing our tickets through luna and sol agents. But complete 561 first') | unverified | from owner, GitHub issue #663, 4 Dec 2026; #561 merged in PR #584 |  |
 | B112 | Remove the End day button and the Advance time options; pause on major events and war moves to Settings; remove, replace or move month-era leftovers (owner's words: 'Remove end date button as it's not needed and Remove all advance options in here, as they are not needed. Pause on major events, war should be moved to settings. Also check for any assumptions that were for previous build but are now obsolete') | unverified | from owner, Claude chat 5 Dec 2026; issue #681; ticket #682 |  |
+| B113 | Assign agents by model, Sonnet or lower by type of work, for best quality and lower token use; schedule automation so agents keep working where owner input is not needed (owner's words: 'How to assign Agents, should be sonnet or lower based on type of work' and 'schedule automation so agents keep working where my input is not needed') | unverified | from from owner, Claude chat 5 Dec 2026; issue #691 |  |
 | B114 | Efficiency, quality and workflow techniques for agents, all approved (owner's words: 'Approve all these'): acceptance scripts, repo map, label audit, test-first bugs and second reader, rework tracker, CI skip, regression canary, needs-owner queue and digest, event triggers, wider auto-merge | unverified | from from owner, Claude chat 5 Dec 2026; issue #694; tickets #696-#705 |  |
