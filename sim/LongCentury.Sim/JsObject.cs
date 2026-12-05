@@ -38,6 +38,9 @@ public sealed class JsObject : IEnumerable<KeyValuePair<string, object?>>
         }
     }
 
+    /// <summary>JS property read that keeps undefined apart from null: a missing key gives <see cref="JsUndefined.Value"/>.</summary>
+    public object? Get(string key) => _values.TryGetValue(key, out var value) ? value : JsUndefined.Value;
+
     public bool Remove(string key)
     {
         if (!_values.Remove(key)) return false;
