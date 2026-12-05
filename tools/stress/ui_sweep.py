@@ -1,6 +1,6 @@
 """Stress UI sweep: play every nation for a year in Chrome and audit every page.
 
-    python3 tools/stress/ui_sweep.py --shard 0 --of 8 [--size 360x740@125] [--months 12] [--out ui-0.json]
+    python3 tools/stress/ui_sweep.py --shard 0 --of 8 [--size 640x360@125] [--months 12] [--out ui-0.json]
 
 For each nation in the shard: start a new game as that nation from the title page (ACT.pick), open every page in
 PAGES and the capital's province sheet, record page errors and layout violations (tools/layout_check.py AUDIT:
@@ -17,7 +17,7 @@ import layout_check as lc  # noqa: E402  (reuses its AUDIT script)
 
 sys.path.insert(0, str(ROOT / "tools"))
 from game_preview import chrome_path, game_url
-SIZES = {"360x740@125": (360, 740, 1.25), "390x844@100": (390, 844, 1.0)}
+SIZES = lc.SIZES
 
 
 def audit(pg, scope):
@@ -71,7 +71,7 @@ def play(pg, months, rec):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--shard", type=int, default=0); ap.add_argument("--of", type=int, default=1)
-    ap.add_argument("--size", default="360x740@125"); ap.add_argument("--months", type=int, default=12)
+    ap.add_argument("--size", choices=SIZES, default="640x360@125"); ap.add_argument("--months", type=int, default=12)
     ap.add_argument("--only"); ap.add_argument("--out", default=None)
     a = ap.parse_args()
     w, h, tz = SIZES[a.size]
@@ -88,6 +88,8 @@ def main():
         if a.only:
             tags = [t for t in tags if t in a.only.split(",")]
         tags = [t for i, t in enumerate(tags) if i % a.of == a.shard]
+        if not tags:
+            raise SystemExit("Interface sweep selected no nations")
         for tag in tags:
             rec = {"pageErrors": [], "playErrors": [], "screens": {}, "stuck": None}
             pg.goto(game_url()); pg.locator("#start h1").wait_for()

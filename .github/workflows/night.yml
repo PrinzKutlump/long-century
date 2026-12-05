@@ -106,7 +106,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: python tools/ci/trends/build.py _site/trends
-      - uses: actions/upload-pages-artifact@v3
+      - uses: actions/upload-pages-artifact@v5
         with:
           path: _site
       - name: Publish stable download URLs
@@ -131,7 +131,7 @@ jobs:
       id-token: write
     environment: github-pages
     steps:
-      - uses: actions/deploy-pages@v4
+      - uses: actions/deploy-pages@v5
 
   stress:
     runs-on: ubuntu-latest

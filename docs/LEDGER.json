@@ -16,7 +16,7 @@
    "ask": "Month turns, selectable decisions, comprehensive dashboard",
    "status": "done",
    "note": "Phase 1 simulation engine, causal breakdowns, price/access clamps & state management complete",
-   "probe": "simulation.ts::runMonthlyTick",
+   "probe": "turn.js::function monthTick",
    "done": "2026-11-26"
   },
   {
@@ -546,8 +546,10 @@
   {
    "id": "B46",
    "ask": "Re-plan every earlier feature for the new scope (living 2.5D map, daily clock, Android app, online, AI art) and the move from the 1 MB single HTML file to a full game",
-   "status": "unverified",
-   "note": "from owner, Claude chat 27 Nov 2026"
+   "status": "done",
+   "note": "from owner, Claude chat 27 Nov 2026; re-plan = plan v3 (B58), PLAN_1_0, PLAN_1_1 and docs/README.md (DOC2 #664); marked done by Claude 5 Dec 2026, owner may reopen",
+   "done": "2026-12-05",
+   "nosrc": true
   },
   {
    "id": "B47",
@@ -565,7 +567,7 @@
    "id": "B49",
    "ask": "Historical great projects added for each region and nation",
    "status": "unverified",
-   "note": "from owner, Claude chat 27 Nov 2026"
+   "note": "from owner, Claude chat 27 Nov 2026; follow-up #494"
   },
   {
    "id": "B50",
@@ -670,7 +672,7 @@
    "id": "B67",
    "ask": "Landscape only: the game is played with the phone held sideways; revise the plans, layout rules and tickets for landscape",
    "status": "unverified",
-   "note": "from owner, Claude chat 28 Nov ('Go for landscape only and revise plans accordingly')"
+   "note": "from owner, Claude chat 28 Nov ('Go for landscape only and revise plans accordingly'); follow-up #496"
   },
   {
    "id": "B68",
@@ -785,6 +787,217 @@
    "note": "from ",
    "probe": "ui5.js::function tapAt",
    "waits": "M1 tickets #368, #364, #349, #141, #102 are in progress with Codex"
+  },
+  {
+   "id": "B84",
+   "ask": "Phase 1 economic loop and construction pipeline: production methods, local vs market price, infrastructure and market access, sector construction queue, private investment pool (gap-fill of the existing economy; new state under x, flags off by default). Issue #462",
+   "status": "unverified",
+   "note": "from owner, Claude chat, 2026-12-01; follow-up #495"
+  },
+  {
+   "id": "B85",
+   "ask": "Phase 2 pops, interest groups, laws and institutions: group clout and approval, bureaucratic capacity, institution levels, probabilistic law enactment. Issue #462",
+   "status": "unverified",
+   "note": "from owner, Claude chat, 2026-12-01; follow-up #492"
+  },
+  {
+   "id": "B86",
+   "ask": "Phase 3 technology, trade and diplomacy: innovation spread, tech modifiers, bilateral trade routes with tariffs and convoys, diplomatic actions and infamy. Issue #462",
+   "status": "unverified",
+   "note": "from owner, Claude chat, 2026-12-01; follow-up #497"
+  },
+  {
+   "id": "B87",
+   "ask": "Phase 4 frontline warfare and mobilization (title cut off in the ask; assumed). Issue #462",
+   "status": "unverified",
+   "note": "from owner, Claude chat, 2026-12-01; follow-up #493"
+  },
+  {
+   "id": "B88",
+   "ask": "Adopt master plan v3.1: four waves with checkpoints, no scope cut; daily clock speed test with fallback; calibration time limits; owner play session at every gate; releases in steps; simulation in a worker with a fixed map summary and a map engine trial; deep simulation, few levers (budget sheet and top bar); cheat stays test-build only; DeepSeek not adopted. Issue #472",
+   "status": "unverified",
+   "note": "from owner, Claude chat, 2026-12-01; follow-up #480"
+  },
+  {
+   "id": "B91",
+   "ask": "Is the game worth continuing; serious issues with graphics, map, units, UI/UX and frontend; non-player nations should have their own AI; use free tools, Figma and Blender; automate tasks and tickets to remove load on the developer; stop forgetting earlier decisions (owner's words: 'Is current state of game worth it to work on it further. I have serious issues with current graphics, map , units, and other UI UX and frontend of game. Non player nations should have their own ai. Using free tools to enhance project. Figma and blender use. Automation of task and tickets to remove unnecessary load on developer. And other things that we already discussed in project but you keep forgetting'). Issue #555, ticket #556",
+   "status": "done",
+   "note": "answered in docs/retro/DIRECTION_2026-12-04.md (ticket #556); owner approved decisions D1-D7 as B94 on 4 Dec 2026",
+   "nosrc": true,
+   "done": "2026-12-04"
+  },
+  {
+   "id": "B92",
+   "ask": "Assess Blender Agent Skills (EL4CTEO/blender-skills) for the project (owner's words: 'How can this help my project'). Issue #549; answered in docs/retro/DIRECTION_2026-12-04.md section 5, ticket #556",
+   "status": "done",
+   "note": "answered in docs/retro/DIRECTION_2026-12-04.md section 5 (ticket #556); Blender work runs under B94 and ticket #561",
+   "nosrc": true,
+   "done": "2026-12-04"
+  },
+  {
+   "id": "B93",
+   "ask": "Detailed plan to use Blender in Wave 2 to rework the map and the user interface and experience (owner's words: 'Make a detailed plan to use blender in wave 2 to rework map and user interface/experiance.'). Issue #550; first answer in docs/retro/DIRECTION_2026-12-04.md sections 4 and 5, ticket #556; detailed plan follows the owner's decisions D1-D3",
+   "status": "unverified",
+   "note": "from from owner, 2026-12-03, issue #550; answered in docs/retro/DIRECTION_2026-12-04.md, approved as B94; built by tickets #558-#573"
+  },
+  {
+   "id": "B94",
+   "ask": "Owner approved all decisions D1-D7 of the direction review (4 Dec 2026): presentation reset first (map, units, screens); Figma for every screen; Blender for units, ships, buildings, terrain via night job; nation AI (AI1-AI6) now; agents start from GitHub; auto-merge for green hash-neutral PRs; process freeze until A56 sign-off. Owner's words: 'Yes to all'.",
+   "status": "unverified",
+   "note": "from owner, Claude chat, 2026-12-04; direction review PR #557; tickets #558-#573 open; plan in MASTER_PLAN 3.0"
+  },
+  {
+   "id": "B90",
+   "ask": "Review the competitive analysis document (three hypothetical rival strategies, incumbents, tooling, pricing, revenue scenarios) against the project's current state and trajectory, and recommend improvements (owner's words: 'Analyze this document, analyze our long century project's current situation and future trajectory and give your recommendations for improving project based on this research'). Issue #552, ticket #553",
+   "status": "unverified",
+   "note": "review merged (PR #554, docs/retro/COMPETITIVE_REVIEW_2026-12-04.md); decisions R1-R11 still open with owner",
+   "waits": "Owner decisions R1-R11 on the competitive review."
+  },
+  {
+   "id": "B99",
+   "ask": "Detailed plan after research on UI, UX, map, menus, icons, other graphics and frontend parts of the genre, to be assigned to Sonnet and implemented with Haiku and Sonnet agents (owner's words, Claude chat, 4 Dec 2026).",
+   "status": "unverified",
+   "note": "from owner, Claude chat, 2026-12-04; docs/FRONTEND_PLAN.md"
+  },
+  {
+   "id": "B100",
+   "ask": "Approve the frontend plan to be executed through agents; not satisfied with the map work being done by Codex (owner's words, Claude chat, 4 Dec 2026).",
+   "status": "unverified",
+   "note": "from owner, Claude chat, 2026-12-04; docs/FRONTEND_PLAN.md"
+  },
+  {
+   "id": "B101",
+   "ask": "Empire 1836 plan harvest: province-ID map, free GIS pipeline, world-market fallback, production methods, JSON trigger rules, border replay, DOM binder; Blitz mode deferred (owner, 4 Dec 2026)",
+   "status": "unverified",
+   "note": "from owner, Claude chat, 2026-12-04, #551"
+  },
+  {
+   "id": "B102",
+   "ask": "Merge the useful shared agent rules into CLAUDE.md and AGENTS.md, add GEMINI.md; keep the current claims system, not folder ownership (owner, 4 Dec 2026)",
+   "status": "done",
+   "note": "from owner, Claude chat, 2026-12-04, #627; merged in PR #639 (ticket #637)",
+   "nosrc": true,
+   "done": "2026-12-04"
+  },
+  {
+   "id": "B103",
+   "ask": "Gemini automatic review of every pull request, free tier, pinned and owner-safe (owner, 4 Dec 2026)",
+   "status": "done",
+   "note": "from owner, Claude chat, 2026-12-04, #627; Gemini review workflow merged (GEM1, pinned, no tools, skips without a key)",
+   "done": "2026-12-05",
+   "nosrc": true
+  },
+  {
+   "id": "B104",
+   "ask": "Claude owns every map and look ticket and writes full briefs so the owner can assign Claude Sonnet and Haiku agents (supersedes 29 Nov: Claude takes no build tickets in M1)",
+   "status": "done",
+   "note": "from owner, Claude chat, 2026-12-04, #643; written into MASTER_PLAN 3.0 and docs/MAP_LOOK_ORDER.md (PR #646)",
+   "nosrc": true,
+   "done": "2026-12-04"
+  },
+  {
+   "id": "B105",
+   "ask": "Redesign the Figma map frame as a real atlas (relief, coasts, rivers, cities, tabletop armies) before other look work",
+   "status": "unverified",
+   "note": "from owner, Claude chat, 2026-12-04, #643"
+  },
+  {
+   "id": "B106",
+   "ask": "Until Friday 11 Dec 2026: at least 7 of every 10 merged changes must be visible on the phone",
+   "status": "unverified",
+   "note": "from owner, Claude chat, 2026-12-04, #643",
+   "waits": "Rule in force until Friday 11 Dec 2026; check then."
+  },
+  {
+   "id": "B107",
+   "ask": "Armies drawn as 45-degree tabletop pieces instead of shield seals; fleets keep hull seals",
+   "status": "unverified",
+   "note": "from owner, Claude chat, 2026-12-04, #642"
+  },
+  {
+   "id": "B108",
+   "ask": "Map option B: flat antique atlas zoomed out, map leans back up to about 30 degrees when zoomed in; labels, pieces and buildings upright; Options switch; auto-off below 30 fps; buildings as small Blender models",
+   "status": "unverified",
+   "note": "from owner, Claude chat, 2026-12-04, #647"
+  },
+  {
+   "id": "B95",
+   "ask": "Clean up and start Codex assignments; do the map tickets first; start and complete #144, #114, #561, #568, #571, #572 now (owner's words, issues #575, #580, #582, 4 Dec 2026).",
+   "status": "unverified",
+   "note": "from owner, GitHub issues #575 #580 #582; Codex asked to take the six tickets; #144 and #114 have PRs #583 and #581; covered by B94"
+  },
+  {
+   "id": "B96",
+   "ask": "Start all remaining Wave 1 tasks through agents, keep tokens efficient, report when Wave 1 is complete, find fixes if trouble (owner's words, issue #518, 1 Dec 2026).",
+   "status": "unverified",
+   "note": "from owner, issue #518; held behind the presentation reset (B94) until the owner signs off on the A56; Wave 1 leftovers stay on the board",
+   "waits": "Held behind the presentation reset (B94) until the owner signs off on the A56."
+  },
+  {
+   "id": "B89",
+   "ask": "Learn from the external senior technical audit (2 Dec 2026): improve the plan and streamline execution. Owner: it is a review to improve strategic view, not a list of orders; no scope cut. Result: Play/Android hardening tickets, save backup ring, repo-weight and CI tidy tickets, and a recorded review.",
+   "status": "unverified",
+   "note": "from owner, Claude chat 2 Dec 2026"
+  },
+  {
+   "id": "B109",
+   "ask": "Audit the whole repo and clear the dead code and obsolete data; check for old data not needed; strategize the board and plans to streamline the work flow (owner's words, 4 Dec 2026)",
+   "status": "unverified",
+   "note": "from from owner, Claude chat, 2026-12-04, #654; ticket #655 (CLEAN1)"
+  },
+  {
+   "id": "B110",
+   "ask": "Set up Blender for the project; all asset types (units, ships, buildings, flags, icons) connect to it (owner's words: 'how to setup blender for project', 'all of them connect to it')",
+   "status": "unverified",
+   "note": "from owner, Claude chat 4 Dec 2026; issue #659; tickets #561-#565, #660"
+  },
+  {
+   "id": "B111",
+   "ask": "Start clearing our tickets through the Luna and Sol agents, but complete #561 first (owner's words: 'Start clearing our tickets through luna and sol agents. But complete 561 first')",
+   "status": "unverified",
+   "note": "from owner, GitHub issue #663, 4 Dec 2026; #561 merged in PR #584"
+  },
+  {
+   "id": "B112",
+   "ask": "Remove the End day button and the Advance time options; pause on major events and war moves to Settings; remove, replace or move month-era leftovers (owner's words: 'Remove end date button as it's not needed and Remove all advance options in here, as they are not needed. Pause on major events, war should be moved to settings. Also check for any assumptions that were for previous build but are now obsolete')",
+   "status": "unverified",
+   "note": "from owner, Claude chat 5 Dec 2026; issue #681; ticket #682"
+  },
+  {
+   "id": "B113",
+   "ask": "Assign agents by model, Sonnet or lower by type of work, for best quality and lower token use; schedule automation so agents keep working where owner input is not needed (owner's words: 'How to assign Agents, should be sonnet or lower based on type of work' and 'schedule automation so agents keep working where my input is not needed')",
+   "status": "done",
+   "note": "from from owner, Claude chat 5 Dec 2026; issue #691; done 5 Dec 2026: AGENT_OPS sections 6, 7, 9 merged (PR #693, #715); scheduled tasks live",
+   "done": "2026-12-05",
+   "nosrc": true
+  },
+  {
+   "id": "B114",
+   "ask": "Efficiency, quality and workflow techniques for agents, all approved (owner's words: 'Approve all these'): acceptance scripts, repo map, label audit, test-first bugs and second reader, rework tracker, CI skip, regression canary, needs-owner queue and digest, event triggers, wider auto-merge",
+   "status": "unverified",
+   "note": "from from owner, Claude chat 5 Dec 2026; issue #694; tickets #696-#705"
+  },
+  {
+   "id": "B115",
+   "ask": "Further agent workflow techniques, all approved (owner's words: 'Approve all, check if other techniques to improve token efficiency, quality and better workflow'): finish PRs in review first, one representative map scene, review only the new diff, replayable bug saves, escalation after two failures, cost per accepted change, review round cap, phone-check packet, ledger conflict fix, repo agent definitions and read guard, shorter CLAUDE.md, file-overlap warning",
+   "status": "unverified",
+   "note": "from from owner, Claude chat 5 Dec 2026; issue #707; tickets #708-#714"
+  },
+  {
+   "id": "B116",
+   "ask": "AI Studio instruction set: how to work, tokens, model ladder from Gemini 4 Hydrogen to Flash and lower, scheduling and automation (owner's words: 'Prepare a detailed instruction set for aistudio to how to work and how to use token and scheduling and automation. How should it go from hydrogen to flash and lower to keep working.')",
+   "status": "done",
+   "note": "from from owner, Claude chat 5 Dec 2026; #718; ticket #719; AI Studio instruction set merged (AISOPS1, #719)",
+   "done": "2026-12-05",
+   "nosrc": true
+  },
+  {
+   "id": "B117",
+   "ask": "Coordination bug: /claim and /blocked comments dropped when events queue in one concurrency group (found 5 Dec 2026 on #377)",
+   "status": "done",
+   "note": "from agent finding, Claude chat 5 Dec 2026; ticket #716; PR #717 merged: comment commands get their own concurrency group",
+   "done": "2026-12-05",
+   "nosrc": true
   }
  ]
 }

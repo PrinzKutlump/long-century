@@ -1,0 +1,74 @@
+name: Android landscape soak
+on:
+  pull_request:
+    paths:
+      - .github/workflows/android-soak.yml
+      - tools/ci/android-soak/**
+  workflow_run:
+    workflows: [night]
+    types: [completed]
+    branches: [main]
+permissions:
+  actions: read
+  contents: read
+jobs:
+  soak:
+    if: github.event_name == 'pull_request' || github.event.workflow_run.event == 'schedule' || github.event.workflow_run.event == 'workflow_dispatch'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.event.workflow_run.head_sha }}
+      - if: github.event_name == 'workflow_run'
+        uses: actions/download-artifact@v8
+        with:
+          name: nightly-builds
+          run-id: ${{ github.event.workflow_run.id }}
+          github-token: ${{ github.token }}
+      - if: github.event_name == 'pull_request'
+        uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      - if: github.event_name == 'pull_request'
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - if: github.event_name == 'pull_request'
+        uses: android-actions/setup-android@v3
+        with:
+          packages: platforms;android-36 platform-tools build-tools;36.0.0
+      - name: Build the exact PR APK
+        if: github.event_name == 'pull_request'
+        env:
+          LC_TEST_BUILD: 1
+        run: |
+          npm ci
+          npm run build
+          npx --no-install cap sync android
+          (cd android && bash gradlew --no-daemon assembleDebug)
+          cp android/app/build/outputs/apk/debug/app-debug.apk long-century-nightly-debug.apk
+      - run: python -m pip install websocket-client==1.8.0
+      - name: Enable hardware acceleration
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --action=add --settle --name-match=kvm
+          for attempt in {1..10}; do
+            if [[ -w /dev/kvm ]]; then break; fi
+            sleep 1
+          done
+          ls -l /dev/kvm
+          test -r /dev/kvm && test -w /dev/kvm
+      - uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 35
+          arch: x86_64
+          target: google_apis
+          script: python tools/ci/android-soak/run.py
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: android-soak-evidence
+          path: soak-output/

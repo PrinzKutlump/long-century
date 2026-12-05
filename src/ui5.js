@@ -42,14 +42,15 @@ function centerOn(p,w,fy){const v=UI.view;if(w)v.w=w;applyView();v.x=p.x-v.w/2;v
 function bindMap(){const el=$("#map");if(el._bound)return;el._bound=1;const pts=new Map();let start=null,moved=false,raf=0,lpT=0,lpDone=false;
  const flush=()=>{raf=0;applyView();},qv=()=>{if(!raf)raf=requestAnimationFrame(flush);};
  const at=(v,cx,cy)=>{const r=UI.mr,s=v.w/r.width;return[v.x+(cx-r.left)*s,v.y+(cy-r.top)*s];};
- el.addEventListener("pointerdown",e=>{if(e.target.closest("#pickc"))return;closeChooser();if(!e.target.closest("#lens"))closeLens();if(e.target.closest("button,#legend,#bmtop,#bmbot,#bmundo"))return;if(UI.hx)hdrX(false);mapRect();el.setPointerCapture(e.pointerId);pts.set(e.pointerId,[e.clientX,e.clientY]);if(pts.size===1)moved=false;clearTimeout(lpT);lpDone=false;if(pts.size===1&&G.player&&UI.tab==="map"){const lx=e.clientX,ly=e.clientY;lpT=setTimeout(()=>{if(pts.size!==1||moved)return;const pe=document.elementsFromPoint(lx,ly).map(q=>q.closest("[data-p]")).find(Boolean);if(pe){lpDone=true;bmLong(pe.dataset.p);}},550);}start={v:Object.assign({},UI.view),pts:new Map(pts)};});
- el.addEventListener("pointermove",e=>{if(!pts.has(e.pointerId)||!start)return;pts.set(e.pointerId,[e.clientX,e.clientY]);const P0=[...start.pts.values()],P1=[...pts.values()],r=UI.mr,sv=start.v;
+ el.addEventListener("pointerdown",e=>{const px=el.classList.contains("has-pixi");if(e.target.closest("#pickc")){if(px)e.stopImmediatePropagation();return;}closeChooser();if(!e.target.closest("#lens"))closeLens();if(e.target.closest("button,#legend,#bmtop,#bmbot,#bmundo")){if(px)e.stopImmediatePropagation();return;}if(UI.hx)hdrX(false);mapRect();if(!px)el.setPointerCapture(e.pointerId);pts.set(e.pointerId,[e.clientX,e.clientY]);if(pts.size===1)moved=false;clearTimeout(lpT);lpDone=false;if(pts.size===1&&G.player&&UI.tab==="map"){const lx=e.clientX,ly=e.clientY;lpT=setTimeout(()=>{if(pts.size!==1||moved)return;const pe=document.elementsFromPoint(lx,ly).map(q=>q.closest("[data-p]")).find(Boolean);if(pe){lpDone=true;bmLong(pe.dataset.p);}},550);}start={v:Object.assign({},UI.view),pts:new Map(pts)};},true);
+ el.addEventListener("pointermove",e=>{if(el.classList.contains("has-pixi")||!pts.has(e.pointerId)||!start)return;pts.set(e.pointerId,[e.clientX,e.clientY]);const P0=[...start.pts.values()],P1=[...pts.values()],r=UI.mr,sv=start.v;
   if(P1.length===1){const dx=P1[0][0]-P0[0][0],dy=P1[0][1]-P0[0][1];if(Math.hypot(dx,dy)>8){moved=true;clearTimeout(lpT);}if(!moved&&Math.hypot(dx,dy)<=8)return;const s=sv.w/r.width;UI.view.x=sv.x-dx*s;UI.view.y=sv.y-dy*s;qv();}
   else if(P1.length>=2&&P0.length>=2){moved=true;const d0=Math.hypot(P0[0][0]-P0[1][0],P0[0][1]-P0[1][1])||1,d1=Math.hypot(P1[0][0]-P1[1][0],P1[0][1]-P1[1][1])||1,k=clamp(d0/d1,.05,20),m0x=(P0[0][0]+P0[1][0])/2,m0y=(P0[0][1]+P0[1][1])/2,m1x=(P1[0][0]+P1[1][0])/2,m1y=(P1[0][1]+P1[1][1])/2,[sx,sy]=at(sv,m0x,m0y),nw=clamp(sv.w*k,140,WORLD.w*1.1),s=nw/r.width;
    UI.view.w=nw;UI.view.x=sx-(m1x-r.left)*s;UI.view.y=sy-(m1y-r.top)*s;qv();}});
- const up=e=>{const had=pts.delete(e.pointerId);if(!had)return;clearTimeout(lpT);if(lpDone){lpDone=false;if(!pts.size)return;}else if(!pts.size&&!moved)tapAt(e.clientX,e.clientY);if(pts.size)start={v:Object.assign({},UI.view),pts:new Map(pts)};};
+ const up=e=>{const had=pts.delete(e.pointerId);if(!had)return;clearTimeout(lpT);if(el.classList.contains("has-pixi"))return;if(lpDone){lpDone=false;if(!pts.size)return;}else if(!pts.size&&!moved)tapAt(e.clientX,e.clientY);if(pts.size)start={v:Object.assign({},UI.view),pts:new Map(pts)};};
  el.addEventListener("pointerup",up);el.addEventListener("pointercancel",e=>{pts.delete(e.pointerId);clearTimeout(lpT);});
- el.addEventListener("wheel",e=>{e.preventDefault();mapRect();const k=e.deltaY>0?1.18:1/1.18,[sx,sy]=at(UI.view,e.clientX,e.clientY),v=UI.view,nw=clamp(v.w*k,140,WORLD.w*1.1),s=nw/UI.mr.width;v.w=nw;v.x=sx-(e.clientX-UI.mr.left)*s;v.y=sy-(e.clientY-UI.mr.top)*s;qv();},{passive:false});
+ el.addEventListener("wheel",e=>{if(el.classList.contains("has-pixi"))return;e.preventDefault();mapRect();const k=e.deltaY>0?1.18:1/1.18,[sx,sy]=at(UI.view,e.clientX,e.clientY),v=UI.view,nw=clamp(v.w*k,140,WORLD.w*1.1),s=nw/UI.mr.width;v.w=nw;v.x=sx-(e.clientX-UI.mr.left)*s;v.y=sy-(e.clientY-UI.mr.top)*s;qv();},{passive:false});
+ UI._mapTap=(x,y)=>{if(!lpDone)tapAt(x,y);};UI._mapGesture=()=>{moved=true;clearTimeout(lpT);};
  window.addEventListener("resize",()=>{mapRect();applyView();UI._llk="";UI._lf=null;placeLabels(UI._sc);});}
 function zoom(z){const v=UI.view,k=z>0?1/1.4:1.4,cx=v.x+v.w/2,cy=v.y+v.h/2;v.w*=k;applyView();v.x=cx-v.w/2;v.y=cy-v.h/2;applyView();}
 /* ---------- V1.1 labels: one layout pass per zoom band, greedy on measured boxes ---------- */
@@ -86,11 +87,11 @@ function placeLabels(sc){const l=$("#lbls"),pg=$("#plbl");if(!l||!pg||!G||!G.pli
 function legendHTML(){const m=UI.mode,c=me(),sw=(col,l)=>`<span><i class="sw" style="background:${col}"></i>${l}</span>`,H=heat;
  const S={pol:[sw(c.col,"Our land"),sw(hexMix(c.col,"#ffffff",.35),"A colony"),sw(hexMix(c.col,"#c0413a",.5),"Occupied"),sw("#ece4cf","Unclaimed")],dip:[sw("#5e9b5e","Us"),sw("#4f7fbf","Allies"),sw("#8fb8de","Our sphere"),sw("#c0413a","At war with us"),sw("#b9d4b0","Friendly"),sw("#e4b2a6","Cool")],pop:[sw(H(.15),"Few people"),sw(H(.9),"Crowded")],mil:[sw(H(.05),"Calm"),sw(H(.9),"Angry")],ind:[sw("#f0e2c0","No factories"),sw("#5a3d1e","Many factories")],rail:[sw("#f0e2c0","No railway"),sw("#24476b","Best railway")],ter:Object.keys(TERRAIN).map(k=>sw(TERC[k]||"#ccc",TERRAIN[k].n))};
  return`<button class="lgh" data-a="lg" aria-expanded="${!UI.lgmin}"><span>Key</span>${CHEV}</button><div class="lgb">${(S[m]||[]).join("")}<span class="muted">${esc(LEG[m])}</span></div>`;}
-function ensureFlags(tags){const k=[...tags].sort().join();if(UI._fl===k)return;UI._fl=k;setH($("#fdefs"),[...tags].map(t=>{const m=flagSVG(t,"").match(/<svg[^>]*>([\s\S]*)<\/svg>/);return m?`<symbol id="fl-${t}" viewBox="0 0 30 20" preserveAspectRatio="none">${m[1]}</symbol>`:"";}).join(""));}
+// The Pixi Atlas uses this adjacency only to draw rail links.
 const atlasPixiBindings = {
- get G(){return G;}, get ADJ(){return ADJ;}, get SEAR_OF(){return SEAR_OF;},
+ get G(){return G;}, get ADJ(){return RAIL_ADJ;}, get SEAR_OF(){return SEAR_OF;},
  UI, WORLD, ACT, P, seenSet, friendly, navSheet, provColor,
- get bmOn(){return bmOn;},
+ get bmOn(){return bmOn;}, onViewChange:()=>applyView(), onMapTap:(x,y)=>UI._mapTap&&UI._mapTap(x,y), onMapGesture:()=>UI._mapGesture&&UI._mapGesture(),
  labelLayout, provLabelItems,
  get provPts(){return provPts;}, get bbOf(){return bbOf;}, get edgeDist(){return edgeDist;}
 };
@@ -250,7 +251,7 @@ function autosave(){
  }
  flushAutosave(request);
 }
-/* End month paints first and serializes the autosave after that frame, which takes
+/* Closing a month paints first and serializes the autosave after that frame, which takes
    about 40 ms off the tap in a late campaign. Hiding or leaving the page writes it at once. */
 function autosaveSoon(){
  if(typeof setTimeout!=="function")return autosave();
@@ -368,10 +369,17 @@ function performanceSettings(){
   <button class="btn sm" data-a="copyperformance">Copy report</button></div>
   <label class="performance-report" hidden>Performance report <textarea id="performance-report" readonly></textarea></label>`;
 }
+const PAUSE_OPTS={stopWar:1,stopDefault:1,stopProjects:0,stopReport:0,stopMajor:1};
+const PAUSE_ROWS=[["stopWar","Your country joins a war"],["stopDefault","The government defaults on its debt"],["stopProjects","A project or agenda goal is completed"],["stopReport","The annual cabinet report opens"],
+ ["stopMajor","A major event happens (new ruler or government, great power war or peace, nation born or annexed, great work, first railway, new era)"]];
+function pauseSettings(){
+ return `<h3>Pause the clock when</h3>${PAUSE_ROWS.map(([k,l])=>swHTML(k,l,OPT(k,PAUSE_OPTS[k])!==0)).join("")}
+ <p class="small muted" style="margin:0 0 .3rem">Decisions, attacks on your country and lost or occupied provinces always pause the clock.</p>`;
+}
 function openSettings(){const dark=(document.documentElement.dataset.theme||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"))==="dark",tz=UI.tz||1;
  openModal(`<div class="msheet" tabindex="-1"><div class="sh-h"><h2>Settings</h2><button class="x" data-a="close" aria-label="Close">×</button></div>
  <h3>Saved games</h3>${autosaveStatus()}${saveDiagnostics()}
- <p class="small muted">The game saves itself every month. Use a slot to keep a game you can come back to.</p>
+ <p class="small muted">The game saves itself at the end of every month and when you leave the page. Use a slot to keep a game you can come back to.</p>
  ${[1,2,3].map(slotRow).join("")}
  <div class="setrow"><button class="btn sm pri" data-a="savefile">Export file</button>
  <button class="btn sm" data-a="copysave">Copy save</button><button class="btn sm" data-a="import">Load pasted save</button></div>
@@ -380,9 +388,10 @@ function openSettings(){const dark=(document.documentElement.dataset.theme||(mat
  <div class="setrow"><button class="btn sm" data-a="importfile">Import a file</button></div>
  <p class="small muted">Some sites block downloads, so copying the text is the sure way. Keep it in a note on your phone.</p>
  <input type="file" id="impf" accept=".txt,text/plain" hidden>
- <h3>Play</h3>${swHTML("sum","Show a summary after each month",OPT("sum",1)!==0)}<p class="small muted" style="margin:0 0 .3rem">Fast-forward stops by itself for a decree that needs an answer, a war declared on us, or a lost province.</p>${sndRow()}
+ <h3>Play</h3>${swHTML("sum","Show a summary after each month",OPT("sum",1)!==0)}${sndRow()}
+ ${pauseSettings()}
  <h3>Look</h3>${swHTML("moments","Signature moments (first railway, war, new nations, great works)",!!OPT("moments",1))}${swHTML("opening","Opening guide for new games",OPT("opening",1)!==0)}${swHTML("eraMap","Map ages with the era (engraving, lithograph, poster, modern)",!!OPT("eraMap",1))}${swHTML("haptic","Vibration (End day, war, buildings finished)",!!OPT("haptic",1))}${swHTML("anim","Animations (rolling numbers, grow-in, slides)",!!OPT("anim",1))}${window.LC_PIXIMAP?swHTML("pixiAtlas","New map (switch off for the classic map)",!!OPT("pixiAtlas",1)):""}
-<div class="setrow"><div class="seg">${[["Light",0],["Dark",1]].map(([l,v])=>`<button class="btn sm ${dark===!!v?"on":""}" data-a="theme" data-v="${v?"dark":"light"}">${l}</button>`).join("")}</div></div><div class="setrow"><span class="small" style="align-self:center">Text size</span><div class="seg">${[["Small",.9],["Medium",1],["Large",1.12],["Largest",1.25]].map(([l,v])=>`<button class="btn sm ${tz===v?"on":""}" data-a="tz" data-v="${v}">${l}</button>`).join("")}</div></div>
+<div class="setrow"><div class="seg">${[["Light",0],["Dark",1]].map(([l,v])=>`<button class="btn sm ${dark===!!v?"on":""}" data-a="theme" data-v="${v?"dark":"light"}">${l}</button>`).join("")}</div></div><div class="setrow"><span class="small" style="align-self:center">Text size</span><div class="seg">${[["Small",.9],["Medium",1],["Large",1.12],["125%",1.25],["150%",1.5]].map(([l,v])=>`<button class="btn sm ${tz===v?"on":""}" data-a="tz" data-v="${v}">${l}</button>`).join("")}</div></div>
  <h3>The game</h3><div class="setrow"><button class="btn sm" data-a="chronicle">The chronicle so far</button><button class="btn sm" data-a="cabinetreport">Cabinet reports</button><button class="btn sm" data-a="newgame">New game</button></div>
 ${LC_TEST_BUILD ? `${performanceSettings()}
  <h3>Cheats</h3><div class="setrow"><button class="btn sm" data-a="cheat">Add £100 million to the treasury</button></div><p class="small muted">${G.cheat?"Used "+G.cheat+" time"+(G.cheat>1?"s":"")+": £"+G.cheat*100+" million added.":"Each press adds £100 million."}</p>` : ""}
@@ -400,7 +409,7 @@ Object.assign(ACT,{
   else if(d.k==="eraMap"){OPTS(d.k,OPT(d.k,1)?0:1);UI.eraK=null;if(UI.tab==="map")drawMap();}
   else if(d.k==="haptic"){OPTS(d.k,OPT(d.k,1)?0:1);haptic("tick");}
   else if(d.k==="moments")OPTS(d.k,OPT(d.k,1)?0:1);
-  else OPTS(d.k,OPT(d.k,1)===0?1:0);
+  else OPTS(d.k,OPT(d.k,PAUSE_OPTS[d.k]??1)===0?1:0);
   openSettings();
  },
  chronicle:()=>{closeModal();showChronicle(false);},
@@ -421,6 +430,15 @@ ACT.findprovince=()=>{
 };
 /* ---------- the month's summary and the stop rules for fast-forward ---------- */
 function snap(){const c=me(),tag=c.tag;return{t:G.t,tr:c.tr,net:(c.stat||{}).net||0,pop:(c.stat||{}).pop||0,rank:G.rank.indexOf(tag)+1,pres:c.pres,inf:c.infamy,own:new Set(G.plist.filter(p=>p.o===tag).map(p=>p.id)),occ:new Set(G.plist.filter(p=>p.o===tag&&p.ctl&&p.ctl!==p.o).map(p=>p.id)),wars:new Map(G.wars.filter(w=>w.att.includes(tag)||w.def.includes(tag)).map(w=>[w.id,w])),dmax:G.dseq||0};}
+function majorSnap(){const c=me();return{gov:c.gov,ideo:c.ideo,wars:new Map(G.wars.map(w=>[w.id,w])),alive:new Set(Object.keys(G.c).filter(t=>G.c[t].alive)),gw:new Set(Object.keys(G.gwDone||{})),rail:provsOf(c.tag).some(p=>p.rail>0),era:eraOf(G.t).k};}
+function majorEvent(m){const c=me(),gp=t=>typeof isGP==="function"&&isGP(t);
+ if(c.gov!==m.gov||c.ideo!==m.ideo)return "Your government changed.";
+ for(const w of G.wars)if(!m.wars.has(w.id)&&gp(w.att[0]))return nameOf(w.att[0])+" declared war.";
+ for(const[id,w]of m.wars)if(!G.wars.some(x=>x.id===id)&&[...w.att,...w.def].some(gp))return "A great power peace was signed.";
+ for(const t of Object.keys(G.c)){if(G.c[t].alive&&!m.alive.has(t))return nameOf(t)+" appeared as a nation.";if(!G.c[t].alive&&m.alive.has(t))return nameOf(t)+" was annexed.";}
+ if(Object.keys(G.gwDone||{}).some(id=>!m.gw.has(id)))return "A great work was completed.";
+ if(!m.rail&&provsOf(c.tag).some(p=>p.rail>0))return "Your first railway opened.";
+ return eraOf(G.t).k!==m.era?"A new era began.":null;}
 function monthDiff(s){const c=me(),tag=c.tag,d={lost:[],gained:[],occ:[],newWars:[],ended:[],onUs:[],stop:null};
  for(const id of s.own)if(P(id).o!==tag)d.lost.push(P(id).n);
  for(const p of G.plist){if(p.o===tag&&!s.own.has(p.id))d.gained.push(p.n);if(p.o===tag&&p.ctl&&p.ctl!==p.o&&!s.occ.has(p.id))d.occ.push(p.n);}
@@ -443,7 +461,7 @@ ACT.sumoff=()=>{OPTS("sum",0);closeModal();toast("The summary is off. Settings c
 ACT.cfgo=d=>{closeModal();ACT.tab({t:d.t});};
 function endMonth(expectedMonth=G.t){if(G.card){setPlay(0);UI.cardHide=0;drawCard();toast("A decree awaits your seal.");return;}
  if(expectedMonth!==G.t||!G.player||!me()?.alive)return;
- dispSweep();const sn=snap(),before=G.msgs.length?G.msgs[0]:null,was=UI.play,until=UI.advanceTo,defaultAt=me().dflt?.t;
+ dispSweep();const sn=snap(),ms=majorSnap(),before=G.msgs.length?G.msgs[0]:null,was=UI.play,until=UI.advanceTo,defaultAt=me().dflt?.t;
  const started=LC_TEST_BUILD?performance.now():null;
  const {challengeEnded,reportDone}=advanceCampaign(expectedMonth);
  if(started!==null)lastMonthMs=performance.now()-started;
@@ -453,8 +471,8 @@ function endMonth(expectedMonth=G.t){if(G.card){setPlay(0);UI.cardHide=0;drawCar
  const fresh=[];for(const m of G.msgs){if(m===before)break;fresh.push(m);}const mine=fresh.filter(m=>/war|politics/.test(m.cat)&&m.txt.includes(me().n));if(fresh.length)toast((mine[0]||fresh[0]).txt);
  const d=monthDiff(sn);
  const projectDone=G.agenda.goals.some(g=>g.done===G.t)||me().projectDoneAt===G.t-1;
- d.stop=advanceStop({...sn,defaultAt},d,{t:G.t,defaultAt:me().dflt?.t,projectDone,reportDone},{
-  until,war:OPT("stopWar",1)!==0,default:OPT("stopDefault",1)!==0,projects:OPT("stopProjects",0)!==0,report:OPT("stopReport",0)!==0
+ d.stop=advanceStop({...sn,defaultAt},d,{t:G.t,defaultAt:me().dflt?.t,projectDone,reportDone,major:majorEvent(ms)},{
+  until,major:OPT("stopMajor",1)!==0,war:OPT("stopWar",1)!==0,default:OPT("stopDefault",1)!==0,projects:OPT("stopProjects",0)!==0,report:OPT("stopReport",0)!==0
  });
  if(!G.fin&&(G.t>=OBJ_END||!me().alive)){G.fin={t:G.t,r:me().alive?"end":"fall"};setPlay(0);autosave();showChronicle(true);return;}
  if(challengeEnded&&me().alive&&!G.card){

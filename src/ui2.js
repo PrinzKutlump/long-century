@@ -9,7 +9,6 @@ const DFILT=[["all","All",null],["war","War and peace",["war","peace","cong"]],[
 const DACT={war:["tab",{t:"mil"},"Open Military"],peace:["tab",{t:"dip"},"Open the World page"],works:["tab",{t:"eco"},"Open Economy"],dec:["tab",{t:"pol"},"See the decisions"],union:["tab",{t:"dip"},"Open the World page"],dipl:["tab",{t:"dip"},"Open the World page"],pol:["tab",{t:"pol"},"Open Politics"],sci:["tab",{t:"tech"},"Choose research"],obj:["tab",{t:"over"},"See the goals"]};
 const DL=()=>G.disp||(G.disp=[]);
 function dispAdd(o){const L=DL();if(o.kk&&L.some(d=>d.kk===o.kk&&G.t-d.t<12))return null;const d=Object.assign({id:G.dseq=(G.dseq||0)+1,t:G.t,r:0},o);if(!d.a&&DACT[d.k]){const a=DACT[d.k];d.a=a[0];d.ad=a[1];d.al=a[2];}L.unshift(d);if(L.length>60)L.length=60;return d;}
-const dispUnread=()=>(G.card?1:0)+DL().filter(d=>!d.r).length;
 const WORKS_RE=/(is finished in|is modernized|completed in|factory opens in|Our investors open| completes |works are abandoned)/;
 const HIST_RE=/^(Potato blight|1848:|The Taiping|The Southern states|The Union is restored|The Indian Mutiny|The Meiji|Japan |The Berlin Conference|Russia and Japan|The Balkan states|The Boxers|Russia presses|A plebiscite)/;
 /* turn one line of news into a dispatch, or nothing: only what concerns us, or changes the world, is worth a letter */

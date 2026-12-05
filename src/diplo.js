@@ -3,7 +3,8 @@
 /* industry is the value of what the mills make, at base prices (not how many mills stand) */
 const IND_K=300;
 function powerScore(c){const ind=sum(provsOf(c.tag),p=>sum(p.factories,f=>f._out==null?f.lv*550:f._out*GOODS[f.g].p))/IND_K,mil=sum(G.armies.filter(a=>a.o===c.tag&&!a.reb),a=>strength(a))/6;c.score={pres:Math.round(c.pres),ind:Math.round(ind),mil:Math.round(mil)};return c.pres+ind+mil;}
-function rankPowers(){const L=Object.values(G.c).filter(c=>c.alive).map(c=>{powerScore(c);const s=c.score;return[c.tag,s.pres+s.ind*.2+s.mil*.2];}).sort((a,b)=>b[1]-a[1]);G.rank=L.map(x=>x[0]);G.gp=G.rank.filter(t=>G.c[t].civ).slice(0,8);G.sec=G.rank.filter(t=>G.c[t].civ&&!G.gp.includes(t)).slice(0,8);}
+function rankPowers(){const L=Object.values(G.c).filter(c=>c.alive).map(c=>{powerScore(c);const s=c.score;return[c.tag,s.pres+s.ind*.2+s.mil*.2];}).sort((a,b)=>b[1]-a[1]);G.rank=L.map(x=>x[0]);G.gp=G.rank.filter(t=>G.c[t].civ).slice(0,8);G.sec=G.rank.filter(t=>G.c[t].civ&&
+  !G.gp.includes(t)).slice(0,8);}
 const isGP=tag=>G.gp&&G.gp.includes(tag);
 /* ================= WAR ================= */
 function nextWarId(){
@@ -27,7 +28,8 @@ function declareWar(att,def,goal){
  const w={id:nextWarId(),att:[],def:[],goal,ws:0,start:G.t};G.wars.push(w);joinWar(w,att,1);joinWar(w,def,2);
  if(!goal.managed){for(const t of D.ally)if(G.c[t]&&G.c[t].alive&&!(G.c[t].truce[att]>G.t)&&rng()<.85&&t!==att)joinWar(w,t,2);if(D.sphere&&G.c[D.sphere]&&D.sphere!==att)joinWar(w,D.sphere,2);
  for(const t of A.ally)if(G.c[t]&&G.c[t].alive&&!w.def.includes(t)&&A.rel[t]>40&&rng()<.6)joinWar(w,t,1);
- coalJoin(w,att,def,goal);}if(!goal.hist){A.guar=(A.guar||[]).filter(x=>x!==def);for(const g of guarantors(def)){const m=G.c[g];if(g===att||w.att.includes(g)||w.def.includes(g)||(m.truce[att]||0)>G.t)continue;if(rng()<.85)joinWar(w,g,2);else{m.rel[def]=(m.rel[def]||0)-30;m.pres=Math.max(0,m.pres-2);}}}const di=goal.hist?0:declInf(goal)*(goal.prov&&kinOf(A,P(goal.prov))?.6:1);A.infamy+=di;A.rel[def]=D.rel[att]=Math.min(A.rel[def],-80);for(const t in G.c)if(t!==att&&G.c[t].rel)G.c[t].rel[att]=(G.c[t].rel[att]||0)-di;
+ coalJoin(w,att,def,goal);}if(!goal.hist){A.guar=(A.guar||[]).filter(x=>x!==def);for(const g of guarantors(def)){const m=G.c[g];if(g===att||w.att.includes(g)||w.def.includes(g)||(m.truce[att]||0)>G.t)continue;if(rng()<.85)joinWar(w,g,2);else{m.rel[def]=(m.rel[def]||0)-30;
+   m.pres=Math.max(0,m.pres-2);}}}const di=goal.hist?0:declInf(goal)*(goal.prov&&kinOf(A,P(goal.prov))?.6:1);A.infamy+=di;A.rel[def]=D.rel[att]=Math.min(A.rel[def],-80);for(const t in G.c)if(t!==att&&G.c[t].rel)G.c[t].rel[att]=(G.c[t].rel[att]||0)-di;
  const txt=A.n+" declares war on "+D.n+" ("+WARGOALS[goal.k].n.toLowerCase()+(goal.prov?": "+P(goal.prov).n:"")+").";msg("war",txt);G.log.unshift({t:G.t,txt});return w;}
 function endWar(w,winner){if(!G.wars.includes(w))return;const A=G.c[w.att[0]],D=G.c[w.def[0]],g=w.goal;
  if(winner==="att"&&A&&D&&A.alive){const target=G.c[g.tag]||D;
@@ -51,7 +53,8 @@ function peaceMonth(){for(const w of G.wars.slice()){const A=G.c[w.att[0]],D=G.c
    }
    if(w.stalemate>=6){endWar(w,"white");continue;}
   }else w.stalemate=0;
-  if(pl)continue;if(w.ws>=need)aiPeace(w,1,w.ws-need);else if(w.ws<=-Math.max(25,need*.6)||(age>36&&w.ws<-10))aiPeace(w,2,-w.ws-Math.max(25,need*.6));else if(age>(w.july?48:36)){if(Math.abs(w.ws)<20)endWar(w,"white");else if(w.ws>=20)settleLong(w,1);}}} /* FX2: a long AI war ends near even in the old borders, or the side ahead takes what its score buys */
+  if(pl)continue;if(w.ws>=need)aiPeace(w,1,w.ws-need);else if(w.ws<=-Math.max(25,need*.6)||(age>36&&w.ws<-10))aiPeace(w,2,-w.ws-Math.max(25,need*.6));else if(age>(w.july?48:36)){if(Math.abs(w.ws)<20)endWar(w,"white");else if(w.ws>=20)settleLong(w,1);}}} /* FX2: a long AI
+    war ends near even in the old borders, or the side ahead takes what its score buys */
 function settleLong(w,side){const keys=[];for(const i of dealMenu(w,side))if(i.k!=="goal"&&dealVerdict(w,side,keys.concat(i.key)).ok)keys.push(i.key);return keys.length?applyDeal(w,side,keys):endWar(w,"white");}
 function peaceOffer(w,kind){const need=WARGOALS[w.goal.k].ws,me=G.player,side=w.att.includes(me)?1:2;
  if(kind==="enforce"&&side===1){if(w.ws>=need){endWar(w,"att");return{ok:true,txt:"They accept our terms."};}return{ok:false,txt:"They refuse: we need war score "+need+", we have "+Math.round(w.ws)+"."};}
@@ -79,7 +82,6 @@ function containWin(A,T,w){const back=(T.gains||[]).filter(x=>G.t-x.t<180&&P(x.i
  for(const x of back){const o=G.c[x.from];if(o&&o.alive&&x.from!==T.tag){transferProv(P(x.id),x.from);n++;}else if(o&&x.from!==T.tag)(dead[x.from]=dead[x.from]||[]).push(x.id);}
  for(const t in dead)if(restoreNation(t,dead[t]))n+=dead[t].length;T.gains=(T.gains||[]).filter(x=>P(x.id).o===T.tag);T.infamy=Math.max(0,T.infamy*.5-5);G.contained=(G.contained||0)+1;
  const txt=T.n+" is forced to give up "+(n?n+" recent conquest"+(n>1?"s":""):"its ambitions")+"; its infamy falls.";msg("diplomacy",txt);G.log.unshift({t:G.t,txt});}
-function inCoal(t,vs){const co=G.coal&&G.coal[vs];return!!co&&co.mem.includes(t);}
 function coalJoin(w,att,def,goal){if(goal.hist)return;const A=G.c[att],cs=G.coal||{};
  if(cs[att])for(const t of cs[att].mem){const m=G.c[t];if(!m||!m.alive||t===def||w.att.includes(t)||w.def.includes(t)||m.war.length>=2||(m.truce[att]||0)>G.t)continue;if(rng()<.8)pullIn(w,t,2);}
  if(goal.k==="contain"&&cs[def])for(const t of cs[def].mem){const m=G.c[t];if(!m||!m.alive||w.att.includes(t)||w.def.includes(t)||m.war.length>=2||(m.truce[def]||0)>G.t)continue;if(rng()<.7)pullIn(w,t,1);}}
@@ -104,7 +106,8 @@ const maxGuar=c=>isGP(c.tag)?(c.pres>=75?3:2):1; /* a few promises each: one tha
 function guaranteeCan(c,t){const m=G.c[t];if(!m||!m.alive||t===c.tag)return{ok:false,why:"No such state."};if((c.guar||[]).includes(t))return{ok:false,why:"Already guaranteed."};
  if(isGP(t))return{ok:false,why:"A Great Power needs no guarantee."};if(m.overlord===c.tag||m.sphere&&m.sphere!==c.tag)return{ok:false,why:m.sphere&&m.sphere!==c.tag?"It is in another sphere.":"It is already ours."};
  if((m.rel[c.tag]||0)<-20)return{ok:false,why:m.n+" does not trust us."};if(c.war.length)return{ok:false,why:"Not while we are at war."};if((c.guar||[]).length>=maxGuar(c))return{ok:false,why:"We can stand behind only "+maxGuar(c)+" state"+(maxGuar(c)>1?"s":"")+"."};return{ok:true};}
-function guarantee(c,t){const r=guaranteeCan(c,t);if(!r.ok)return{ok:false,txt:r.why};c.guar=c.guar||[];c.guar.push(t);const m=G.c[t];m.rel[c.tag]=Math.min(150,(m.rel[c.tag]||0)+15);for(const x of G.gp||[])if(x!==c.tag&&x!==t&&G.c[x].rel&&G.c[x].rel[t]<-10)G.c[x].rel[c.tag]=(G.c[x].rel[c.tag]||0)-5;
+function guarantee(c,t){const r=guaranteeCan(c,t);if(!r.ok)return{ok:false,txt:r.why};c.guar=c.guar||[];c.guar.push(t);const m=G.c[t];m.rel[c.tag]=Math.min(150,(m.rel[c.tag]||0)+15);for(const x of G.gp||[])if(x!==c.tag&&x!==t&&G.c[x].rel&&
+  G.c[x].rel[t]<-10)G.c[x].rel[c.tag]=(G.c[x].rel[c.tag]||0)-5;
  const txt=c.n+" guarantees the independence of "+m.n+".";msg("diplomacy",txt);G.log.unshift({t:G.t,txt});return{ok:true,txt};}
 function revokeGuar(c,t,quiet){c.guar=(c.guar||[]).filter(x=>x!==t);const m=G.c[t];if(m&&m.rel){m.rel[c.tag]=(m.rel[c.tag]||0)-(quiet?5:20);}if(!quiet&&m)msg("diplomacy",c.n+" withdraws its guarantee of "+m.n+".");}
 const armyStr=t=>sum(G.armies.filter(a=>a.o===t&&!a.naval&&!a.reb),strength);
@@ -118,7 +121,8 @@ function warEV(c,cb){const ours=backing(c.tag,cb.t),theirs=(backing(cb.t,c.tag)+
  const inf=estInf(c,cb),cross=c.infamy+inf>COAL_AT?9:0,ev=p*gain-(1-p)*(10+ours/100)-theirs/150-inf*.5-cross;return{ev,p,r,gain,ours,theirs};}
 function guarEV(c,m,R){const near=provsOf(R.tag).some(p=>ADJ[p.id].some(q=>P(q).o===m.tag)),sc=(m.score?m.score.pres+m.score.ind*.2+m.score.mil*.2:15)+popOf(m.tag)/1500,gain=sc*(near?1:.5),pa=(near?.12:.04)+((R.rel[m.tag]||0)<-20?.12:0),cost=5+backing(R.tag,c.tag)/12;return gain-cost*pa;}
 /* what a promise to one state is worth to its giver: the weight of the state, more where it sits next to us and where few others already stand behind it */
-function guarWorth(c,t){const m=G.c[t];if(!m||!m.alive)return -1;const near=provsOf(c.tag).some(p=>ADJ[p.id].some(q=>P(q).o===t));return(m.score?m.score.pres+m.score.ind*.2+m.score.mil*.2:15)+popOf(t)/1500+(near?20:0)+Math.min(20,Math.max(0,(m.rel[c.tag]||0))/5)-15*guarantors(t).filter(x=>x!==c.tag).length;}
+function guarWorth(c,t){const m=G.c[t];if(!m||!m.alive)return -1;const near=provsOf(c.tag).some(p=>ADJ[p.id].some(q=>P(q).o===t));return(m.score?m.score.pres+m.score.ind*.2+m.score.mil*.2:15)+popOf(t)/1500+(near?20:0)+Math.min(20,Math.max(0,(m.rel[c.tag]||
+  0))/5)-15*guarantors(t).filter(x=>x!==c.tag).length;}
 function aiGuarantees(){if(G.t%12===3)for(const t in G.c){const c=G.c[t];if(c.alive&&c.ai&&!isGP(t)&&(c.guar||[]).length)for(const x of c.guar.slice())revokeGuar(c,x,true);} /* a state that has fallen out of the first rank can no longer back its promises */
 for(const g of G.gp||[]){const c=G.c[g];if(!c||!c.alive||!c.ai||c.war.length)continue;
   if(G.t%12===3)for(const t of(c.guar||[]).slice()){const m=G.c[t];if(!m||!m.alive||(m.rel[g]||0)<-60||(m.sphere&&m.sphere!==g)||isGP(t))revokeGuar(c,t,true);
@@ -133,7 +137,8 @@ const EV_MARGIN=5;
 const REPS_SHARE=.25,REPS_YEARS=5;
 const goalName=w=>WARGOALS[w.goal.k].n.toLowerCase()+(w.goal.prov?": "+P(w.goal.prov).n:"");
 function releaseOptions(them){const out=[];for(const t of them){const L=G.c[t];if(!L||!L.alive)continue;const tot=Math.max(1,popOf(t)),cs={};for(const p of provsOf(t))for(const q of p.pops)if(q.c!==L.cul&&!(L.acc||[]).includes(q.c))cs[q.c]=1;
-  for(const cul in cs){const d=DORMANT.find(x=>x[5]===cul&&!x[6]);if(!d||(G.c[d[0]]&&G.c[d[0]].alive))continue;let pop=0,n=0;for(const p of provsOf(t)){const sh=p.pops.filter(q=>q.c===cul).reduce((a,q)=>a+q.n,0)/Math.max(1,p.pop);if(sh>.4){pop+=p.pop;n++;}}if(n)out.push({from:t,cul,name:d[1],pop,n,share:pop/tot});}}
+  for(const cul in cs){const d=DORMANT.find(x=>x[5]===cul&&!x[6]);if(!d||(G.c[d[0]]&&G.c[d[0]].alive))continue;let pop=0,n=0;for(const p of provsOf(t)){const sh=p.pops.filter(q=>q.c===cul).reduce((a,q)=>a+q.n,0)/Math.max(1,p.pop);if(sh>.4){pop+=p.pop;n++;}}
+    if(n)out.push({from:t,cul,name:d[1],pop,n,share:pop/tot});}}
  return out;}
 function dealMenu(w,side){const me=side===1?w.att:w.def,them=side===1?w.def:w.att,out=[];
  if(side===1)out.push({key:"goal",k:"goal",cost:WARGOALS[w.goal.k].ws,n:"The war goal: "+goalName(w)});
@@ -187,7 +192,8 @@ function diploMonth(){if(G.t%6===0)rankPowers();
   if(isGP(tag))c.pres+=.02;c.pres=c.pres*.999+.01;
   if(c.overlord&&(!G.c[c.overlord]||!G.c[c.overlord].alive))c.overlord=null;}
  for(const g of G.gp||[]){const c=G.c[g];const pts=1.5+c.pres/40;if(!c.ai){c.infPts=(c.infPts||0)+pts;continue;}
-  const targets=Object.values(G.c).filter(m=>m.alive&&!isGP(m.tag)&&m.tag!==g&&!m.overlord&&(!m.sphere||m.sphere===g||((m.inf||{})[m.sphere]||0)<((m.inf||{})[g]||0)+30)).map(m=>[m,(popOf(m.tag)/2000+10)/(1+dist2(c.cap,m.cap)/300)*(m.cul===c.cul||(UNIFY_OF[g]||[]).includes(m.cul)?4:1)+(m.sphere===g?5:0)]).sort((a,b)=>b[1]-a[1]).slice(0,3);
+  const targets=Object.values(G.c).filter(m=>m.alive&&!isGP(m.tag)&&m.tag!==g&&!m.overlord&&(!m.sphere||m.sphere===g||((m.inf||{})[m.sphere]||0)<((m.inf||{})[g]||0)+30)).map(m=>[m,(popOf(m.tag)/2000+10)/(1+dist2(c.cap,m.cap)/300)*(m.cul===c.cul||(UNIFY_OF[g]||
+    []).includes(m.cul)?4:1)+(m.sphere===g?5:0)]).sort((a,b)=>b[1]-a[1]).slice(0,3);
   for(const[m]of targets){m.inf=m.inf||{};m.inf[g]=(m.inf[g]||0)+pts/targets.length;if(!m.sphere&&m.inf[g]>=60&&(m.rel[g]||0)>=10){m.sphere=g;msg("diplomacy",m.n+" enters the sphere of "+c.n+".");}
    if(m.sphere&&m.sphere!==g&&m.inf[g]>(m.inf[m.sphere]||0)+40){const old=m.sphere;m.sphere=g;msg("diplomacy",m.n+" leaves the sphere of "+G.c[old].n+" for that of "+c.n+".");}m.rel[g]=Math.min(150,(m.rel[g]||0)+.3);c.rel[m.tag]=Math.min(150,(c.rel[m.tag]||0)+.3);}}
  for(const tag in G.c){const m=G.c[tag];if(m.inf)for(const k in m.inf)m.inf[k]=Math.max(0,m.inf[k]-.15);}
@@ -204,7 +210,8 @@ function colonizeMonth(){for(const p of G.plist){if(!p.colz)continue;if(--p.colz
   for(const q of p.pops)q.cash=1;msg("diplomacy",G.c[tag].n+" claims "+p.n+" as a colony.");}
  if(G.t%4===0)for(const tag in G.c){const c=G.c[tag];if(!c.ai||!c.alive||c.tr<(c.stat.inc||0)*3+6000||rng()<.96)continue;const L=G.plist.filter(p=>canColonize(c,p));if(!L.length)continue;L.sort((a,b)=>b.pop-a.pop);colonize(c,L[0]);}}
 /* ================= AI FOREIGN POLICY ================= */
-function sideStrength(tag,vs){const c=G.c[tag];let s=sum(G.armies.filter(a=>a.o===tag&&!a.naval&&!a.reb),strength);for(const a of c.ally)if(G.c[a]&&G.c[a].alive&&a!==vs)s+=sum(G.armies.filter(x=>x.o===a&&!x.naval),strength)*.6;if(c.sphere&&c.sphere!==vs)s+=sum(G.armies.filter(x=>x.o===c.sphere&&!x.naval),strength)*.7;return s;}
+function sideStrength(tag,vs){const c=G.c[tag];let s=sum(G.armies.filter(a=>a.o===tag&&!a.naval&&!a.reb),strength);for(const a of c.ally)if(G.c[a]&&G.c[a].alive&&a!==vs)s+=sum(G.armies.filter(x=>x.o===a&&!x.naval),strength)*.6;if(c.sphere&&
+  c.sphere!==vs)s+=sum(G.armies.filter(x=>x.o===c.sphere&&!x.naval),strength)*.7;return s;}
 function reachable(att,prov){const mine=provsOf(att);return mine.some(m=>ADJ[m.id].includes(prov))||(transports(att)>4&&P(prov).sea);}
 function aiWarMonth(){for(const tag in G.c){const c=G.c[tag];if(!c.alive||!c.ai||c.war.length||c.we>10||c.infamy>COAL_AT-5||rng()>.035)continue;
   const L=cbsOf(c).filter(cb=>reachable(tag,cb.prov||G.c[cb.t].cap)&&!(c.truce[cb.t]>G.t)&&G.c[cb.t].sphere!==tag&&G.c[cb.t].overlord!==tag&&(cb.why!=="A civilizing mission"||yearOf(G.t)>=1850||provsOf(tag).some(m=>ADJ[m.id].includes(cb.prov))));let best=null,bv=EV_MARGIN;
@@ -227,9 +234,13 @@ function crisisCtx(A,D,goal){const s=crisisSides(A,D,goal),pl=humanSeat(A.tag)?1
  return{att:A.tag,def:D.tag,goal:{k:goal.k,tag:goal.tag,prov:goal.prov||null,cul:goal.cul||null,fab:!!goal.fab},backA:s.att,backD:s.def,p:s.p,pl,acc:clamp(pl===1?.25+.6*s.p:.8-.6*s.p,.1,.88)};}
 function crisisOpen(A,D,goal){const x=crisisCtx(A,D,goal);x.pl=humanSeat(A.tag)?1:humanSeat(D.tag)?2:0;
  if(x.pl){const nm=t=>nameOf(t),L=l=>l.length?l.map(nm).join(", "):"no one",pw=x.pl===1?x.p:1-x.p,them=nm(x.pl===1?x.def:x.att),what=goal.prov?WARGOALS[goal.k].n.toLowerCase()+": "+P(goal.prov).n:WARGOALS[goal.k].n.toLowerCase();
-  const o=x.pl===1?[{k:"down",label:"Back down",txt:"No war. We lose 4 prestige and cannot press this claim for two years."},{k:"comp",label:"Propose a compromise",txt:"We ask only for payment: "+them+" pays us a share of its income for two years and loses a little face. "+Math.round(x.acc*100)+"% chance they accept; if not, war."},{k:"fight",label:"Fight",txt:"War begins. Odds of winning about "+Math.round(pw*100)+"%. Powers backing us join in most cases."}]
-   :[{k:"down",label:"Give way",txt:"No war. "+(goal.prov?"We hand over "+P(goal.prov).n+".":"We pay a share of income for three years.")+" We lose 6 prestige."},{k:"comp",label:"Offer a compromise",txt:"We pay a share of income for two years and lose 3 prestige. "+Math.round(x.acc*100)+"% chance "+them+" accepts; if not, war."},{k:"fight",label:"Fight",txt:"War begins. Odds of winning about "+Math.round(pw*100)+"%. Powers backing us join in most cases."}];
-  const ok=cardOpen({kind:"cong",title:"Crisis: "+nm(x.att)+" and "+nm(x.def),txt:nm(x.att)+" is ready to go to war against "+nm(x.def)+" ("+what+"). The Great Powers call a congress first. Backing "+nm(x.att)+": "+L(x.backA)+". Backing "+nm(x.def)+": "+L(x.backD)+". Estimated odds that "+nm(x.att)+" wins a war: "+Math.round(x.p*100)+"%.",opts:o,def:"fight",ctx:x});
+  const o=x.pl===1?[{k:"down",label:"Back down",txt:"No war. We lose 4 prestige and cannot press this claim for two years."},{k:"comp",label:"Propose a compromise",
+    txt:"We ask only for payment: "+them+" pays us a share of its income for two years and loses a little face. "+Math.round(x.acc*100)+"% chance they accept; if not, war."},{k:"fight",label:"Fight",
+    txt:"War begins. Odds of winning about "+Math.round(pw*100)+"%. Powers backing us join in most cases."}]
+   :[{k:"down",label:"Give way",txt:"No war. "+(goal.prov?"We hand over "+P(goal.prov).n+".":"We pay a share of income for three years.")+" We lose 6 prestige."},{k:"comp",label:"Offer a compromise",
+     txt:"We pay a share of income for two years and lose 3 prestige. "+Math.round(x.acc*100)+"% chance "+them+" accepts; if not, war."},{k:"fight",label:"Fight",txt:"War begins. Odds of winning about "+Math.round(pw*100)+"%. Powers backing us join in most cases."}];
+  const ok=cardOpen({kind:"cong",title:"Crisis: "+nm(x.att)+" and "+nm(x.def),
+    txt:nm(x.att)+" is ready to go to war against "+nm(x.def)+" ("+what+"). The Great Powers call a congress first. Backing "+nm(x.att)+": "+L(x.backA)+". Backing "+nm(x.def)+": "+L(x.backD)+". Estimated odds that "+nm(x.att)+" wins a war: "+Math.round(x.p*100)+"%.",opts:o,def:"fight",ctx:x});
   if(ok){G.congN=(G.congN||0)+1;return{w:null};}return null;}
  G.congN=(G.congN||0)+1;/* two computers at the table: the weaker side gives way with a chance that grows as its odds shrink */
  const weakA=x.p<.5,pw=weakA?x.p:1-x.p;let ch="fight";if(rng()<.75-pw){const r=rng();ch=weakA?(r<.7?"down":"comp"):(r<.4?"down":"comp");}else if(pw>.35&&rng()<.25)ch="comp";
@@ -240,9 +251,11 @@ function crisisResolve(x,ch,who){const A=G.c[x.att],D=G.c[x.def];if(!A||!D||!A.a
  const rec=(o)=>{G.congLog=(G.congLog||[]);G.congLog.unshift({t:G.t,att:x.att,def:x.def,out:o});if(G.congLog.length>12)G.congLog.length=12;};
  if(ch==="down"){G.congDown=(G.congDown||0)+1;
   if(who===1){A.pres=Math.max(0,A.pres-4);D.pres+=2;A.truce[D.tag]=G.t+24;line="A congress meets. "+nm(x.att)+" backs down from its demands on "+nm(x.def)+".";}
-  else{D.pres=Math.max(0,D.pres-6);A.pres+=4;if(g.prov&&P(g.prov).o===D.tag){takeProv(P(g.prov),A.tag,null);line="A congress meets. "+nm(x.def)+" gives up "+P(g.prov).n+" to "+nm(x.att)+" without a war.";}else{D.owes=(D.owes||[]).concat([{to:A.tag,share:REPS_SHARE*.6,until:G.t+36}]);line="A congress meets. "+nm(x.def)+" bows to "+nm(x.att)+" and agrees to pay reparations.";}A.truce[D.tag]=G.t+24;}
+  else{D.pres=Math.max(0,D.pres-6);A.pres+=4;if(g.prov&&P(g.prov).o===D.tag){takeProv(P(g.prov),A.tag,null);line="A congress meets. "+nm(x.def)+" gives up "+P(g.prov).n+" to "+nm(x.att)+" without a war.";}else{D.owes=(D.owes||[]).concat([{to:A.tag,share:REPS_SHARE*.6,
+    until:G.t+36}]);line="A congress meets. "+nm(x.def)+" bows to "+nm(x.att)+" and agrees to pay reparations.";}A.truce[D.tag]=G.t+24;}
   A.rel[D.tag]=Math.min(A.rel[D.tag]||0,-20);msg("war",line);G.log.unshift({t:G.t,txt:line});rec("down");return{w:null};}
- if(ch==="comp"){D.owes=(D.owes||[]).concat([{to:A.tag,share:REPS_SHARE*.6,until:G.t+24}]);D.pres=Math.max(0,D.pres-3);A.pres+=2;A.truce[D.tag]=G.t+24;A.rel[D.tag]=Math.min(A.rel[D.tag]||0,-30);line="A congress meets. "+nm(x.def)+" and "+nm(x.att)+" settle: "+nm(x.def)+" pays reparations for two years.";msg("war",line);G.log.unshift({t:G.t,txt:line});rec("comp");return{w:null};}
+ if(ch==="comp"){D.owes=(D.owes||[]).concat([{to:A.tag,share:REPS_SHARE*.6,until:G.t+24}]);D.pres=Math.max(0,D.pres-3);A.pres+=2;A.truce[D.tag]=G.t+24;A.rel[D.tag]=Math.min(A.rel[D.tag]||0,-30);
+   line="A congress meets. "+nm(x.def)+" and "+nm(x.att)+" settle: "+nm(x.def)+" pays reparations for two years.";msg("war",line);G.log.unshift({t:G.t,txt:line});rec("comp");return{w:null};}
  /* fight: the war begins and the powers that took sides mostly join */
  line="The congress breaks up without agreement; "+nm(x.att)+" and "+nm(x.def)+" go to war.";msg("war",line);rec("fight");w=declareWar(x.att,x.def,Object.assign({},g,{cong:1}));
  if(w){for(const t of x.backA)if(G.c[t].alive&&!w.def.includes(t)&&!w.att.includes(t)&&!((G.c[t].truce[x.def]||0)>G.t)&&rng()<.7)pullIn(w,t,1);for(const t of x.backD)if(G.c[t].alive&&!w.def.includes(t)&&!w.att.includes(t)&&!((G.c[t].truce[x.att]||0)>G.t)&&rng()<.7)pullIn(w,t,2);}
@@ -250,17 +263,25 @@ function crisisResolve(x,ch,who){const A=G.c[x.att],D=G.c[x.def];if(!A||!D||!A.a
 /* ================= WHAT THE OTHER SIDE WOULD SAY ================= */
 /* Every diplomatic move the player can make asks here first: the answer and its reasons are shown before the button is pressed, and the same function decides what happens when it is. */
 const IMPROVE_COST=1000;
-function improveAsk(c,t){const o=G.c[t],r=Math.round(c.rel[t]||0);if(c.tr<IMPROVE_COST)return{ok:false,why:"We cannot spare "+IMPROVE_COST+" for gifts and embassies."};if(atWarWith(c,o))return{ok:false,why:"We are at war with them."};if(r>=190)return{ok:false,why:"Relations are as good as they get."};return{ok:true,why:"Would accept: relations "+r+" to "+Math.min(200,r+15)+" (costs "+IMPROVE_COST+")."};}
+function improveAsk(c,t){const o=G.c[t],r=Math.round(c.rel[t]||0);if(c.tr<IMPROVE_COST)return{ok:false,why:"We cannot spare "+IMPROVE_COST+" for gifts and embassies."};if(atWarWith(c,o))return{ok:false,why:"We are at war with them."};if(r>=190)return{ok:false,
+  why:"Relations are as good as they get."};return{ok:true,why:"Would accept: relations "+r+" to "+Math.min(200,r+15)+" (costs "+IMPROVE_COST+")."};}
 function improveDo(c,t){const a=improveAsk(c,t);if(!a.ok)return a;c.tr-=IMPROVE_COST;c.rel[t]=Math.min(200,(c.rel[t]||0)+15);G.c[t].rel[c.tag]=Math.min(200,(G.c[t].rel[c.tag]||0)+15);return{ok:true,txt:"Relations with "+G.c[t].n+" improve."};}
-function allyAsk(c,t){const o=G.c[t],r=Math.round(o.rel[c.tag]||0);if(c.ally.includes(t))return{ok:false,why:"Already allied."};if(atWarWith(c,o))return{ok:false,why:"We are at war with them."};if(r<60)return{ok:false,why:"Would refuse: they rate us at "+r+" and want 60 for an alliance."};if(o.ally.length>=3)return{ok:false,why:"Would refuse: they already have 3 allies."};if(c.ally.length>=3)return{ok:false,why:"We already have 3 allies."};
- const share=Object.keys(c.rel).filter(x=>x!==t&&G.c[x]&&G.c[x].alive&&(c.rel[x]||0)<-30&&(o.rel[x]||0)<-30).map(nameOf);return{ok:true,why:"Would accept: they rate us at "+r+"."+(share.length?" Shared rivals: "+share.slice(0,3).join(", ")+".":"")+" Allies join each other's wars most of the time."};}
+function allyAsk(c,t){const o=G.c[t],r=Math.round(o.rel[c.tag]||0);if(c.ally.includes(t))return{ok:false,why:"Already allied."};if(atWarWith(c,o))return{ok:false,why:"We are at war with them."};if(r<60)return{ok:false,
+  why:"Would refuse: they rate us at "+r+" and want 60 for an alliance."};if(o.ally.length>=3)return{ok:false,why:"Would refuse: they already have 3 allies."};if(c.ally.length>=3)return{ok:false,why:"We already have 3 allies."};
+ const share=Object.keys(c.rel).filter(x=>x!==t&&G.c[x]&&G.c[x].alive&&(c.rel[x]||0)<-30&&(o.rel[x]||0)<-30).map(nameOf);return{ok:true,why:"Would accept: they rate us at "+r+"."+(share.length?" Shared rivals: "+share.slice(0,
+   3).join(", ")+".":"")+" Allies join each other's wars most of the time."};}
 function allyDo(c,t){const a=allyAsk(c,t);if(!a.ok)return a;const o=G.c[t];c.ally.push(t);o.ally.push(c.tag);msg("diplomacy",c.n+" and "+o.n+" sign an alliance.");return{ok:true,txt:"An alliance with "+o.n+"."};}
 function unallyDo(c,t){const o=G.c[t];c.ally=c.ally.filter(x=>x!==t);o.ally=o.ally.filter(x=>x!==c.tag);c.rel[t]=(c.rel[t]||0)-25;o.rel[c.tag]=(o.rel[c.tag]||0)-25;msg("diplomacy",c.n+" ends its alliance with "+o.n+".");return{ok:true,txt:"The alliance is over."};}
-function guarAsk(c,t){const r=guaranteeCan(c,t);if(!r.ok)return{ok:false,why:r.why};const m=G.c[t],rivals=(G.gp||[]).filter(x=>x!==c.tag&&x!==t&&G.c[x].rel&&(G.c[x].rel[t]||0)<-10).map(nameOf);return{ok:true,why:"Would accept gladly: relations with them +15. "+(rivals.length?"Rivals who eye them ("+rivals.slice(0,3).join(", ")+") think less of us. ":"")+"If it is attacked we go to war."};}
-function influenceAsk(c,t){const o=G.c[t];if(!isGP(c.tag))return{ok:false,why:"Only Great Powers build influence."};if((c.infPts||0)<10)return{ok:false,why:"It costs 10 influence points; we have "+Math.round(c.infPts||0)+"."};if(o.sphere&&o.sphere!==c.tag)return{ok:false,why:"It is in the "+G.c[o.sphere].adj+" sphere."};const cur=Math.round((o.inf&&o.inf[c.tag])||0),rel=Math.round(o.rel[c.tag]||0);return{ok:true,why:"Influence "+cur+" to "+(cur+10)+" of 60 for a sphere"+(cur+10>=60&&rel<10?"; they must also rate us at 10 or more (now "+rel+")":"")+"."};}
-function influenceDo(c,t){const a=influenceAsk(c,t);if(!a.ok)return a;const o=G.c[t];c.infPts-=10;o.inf=o.inf||{};o.inf[c.tag]=(o.inf[c.tag]||0)+10;if(!o.sphere&&o.inf[c.tag]>=60&&(o.rel[c.tag]||0)>=10){o.sphere=c.tag;return{ok:true,txt:o.n+" joins our sphere."};}return{ok:true,txt:"Our influence in "+o.n+" grows."};}
+function guarAsk(c,t){const r=guaranteeCan(c,t);if(!r.ok)return{ok:false,why:r.why};const m=G.c[t],rivals=(G.gp||[]).filter(x=>x!==c.tag&&x!==t&&G.c[x].rel&&(G.c[x].rel[t]||0)<-10).map(nameOf);return{ok:true,
+  why:"Would accept gladly: relations with them +15. "+(rivals.length?"Rivals who eye them ("+rivals.slice(0,3).join(", ")+") think less of us. ":"")+"If it is attacked we go to war."};}
+function influenceAsk(c,t){const o=G.c[t];if(!isGP(c.tag))return{ok:false,why:"Only Great Powers build influence."};if((c.infPts||0)<10)return{ok:false,why:"It costs 10 influence points; we have "+Math.round(c.infPts||0)+"."};if(o.sphere&&o.sphere!==c.tag)return{ok:false,
+  why:"It is in the "+G.c[o.sphere].adj+" sphere."};const cur=Math.round((o.inf&&o.inf[c.tag])||0),rel=Math.round(o.rel[c.tag]||0);return{ok:true,why:"Influence "+cur+" to "+(cur+10)+" of 60 for a sphere"+(cur+10>=60&&rel<10?"; they must also rate us at 10 or more (now "+rel+")":"")+"."};}
+function influenceDo(c,t){const a=influenceAsk(c,t);if(!a.ok)return a;const o=G.c[t];c.infPts-=10;o.inf=o.inf||{};o.inf[c.tag]=(o.inf[c.tag]||0)+10;if(!o.sphere&&o.inf[c.tag]>=60&&(o.rel[c.tag]||0)>=10){o.sphere=c.tag;return{ok:true,txt:o.n+" joins our sphere."};}return{
+  ok:true,txt:"Our influence in "+o.n+" grows."};}
 /* the facts of a relationship, for the nation page */
-function dipFacts(c,t){const o=G.c[t],out={};out.rel=Math.round(c.rel[t]||0);out.relBack=Math.round(o.rel[c.tag]||0);out.ally=c.ally.includes(t);out.weGuar=(c.guar||[]).includes(t);out.guarBy=guarantors(t).filter(x=>x!==c.tag);out.theyGuarUs=(o.guar||[]).includes(c.tag);out.sphere=o.sphere||null;out.overlord=o.overlord||null;out.truce=(c.truce[t]||0)>G.t?c.truce[t]:0;out.last=c.lastWar&&c.lastWar[t]||null;out.infamy=o.infamy||0;out.coal=G.coal&&G.coal[t]?G.coal[t].mem.slice():[];out.atWar=atWarWith(c,o);out.allies=o.ally.filter(x=>G.c[x]&&G.c[x].alive);out.wars=G.wars.filter(w=>w.att.includes(t)||w.def.includes(t));return out;}
+function dipFacts(c,t){const o=G.c[t],out={};out.rel=Math.round(c.rel[t]||0);out.relBack=Math.round(o.rel[c.tag]||0);out.ally=c.ally.includes(t);out.weGuar=(c.guar||[]).includes(t);out.guarBy=guarantors(t).filter(x=>x!==c.tag);out.theyGuarUs=(o.guar||[]).includes(c.tag);
+  out.sphere=o.sphere||null;out.overlord=o.overlord||null;out.truce=(c.truce[t]||0)>G.t?c.truce[t]:0;out.last=c.lastWar&&c.lastWar[t]||null;out.infamy=o.infamy||0;out.coal=G.coal&&G.coal[t]?G.coal[t].mem.slice():[];out.atWar=atWarWith(c,o);
+  out.allies=o.ally.filter(x=>G.c[x]&&G.c[x].alive);out.wars=G.wars.filter(w=>w.att.includes(t)||w.def.includes(t));return out;}
 
 function proposeSubjectAgreement(proposer, partner, term){
  const subject=proposer.overlord===partner.tag?proposer:partner.overlord===proposer.tag?partner:null;

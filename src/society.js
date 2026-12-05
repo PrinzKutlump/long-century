@@ -4,7 +4,8 @@ const EMIG_DEST=[["USA",["NYC","CIN","STL","NEN","STL","CIN"]],["ARG",["BUE","BU
 const FRONTIER_C=new Set(["USA","ARG","BRA","URU","CHL","TEX","CSA"]),FRONTIER_P=new Set(["SYD","TOR","QUE","CPT","NZL","WAU","OMS","IRK","ORE","PLN","ORG","RUP","PAT","SFO","CHH"]);
 function accepted(c,cul){return cul===c.cul||c.acc.includes(cul);}
 /* a state with a large minority must in time give it a place at court: once a culture is a sixteenth of the people of the connected home lands (overseas empire not counted) it is accepted, one a year; this also lets its provinces take part in industry */
-function acceptCultures(){for(const tag in G.c){const c=G.c[tag];if(!c.alive||!c.civ||c.ai===false&&0)continue;const cs={};let tot=0;const seen=new Set([c.cap]),st=[c.cap];while(st.length){const id=st.pop();for(const v of ADJ[id]||[])if(!seen.has(v)&&P(v).o===tag){seen.add(v);st.push(v);}}for(const id of seen)if(P(id).o===tag)for(const q of P(id).pops){cs[q.c]=(cs[q.c]||0)+q.n;tot+=q.n;}if(tot<=0)continue;let best=null,bv=0;for(const k in cs){if(accepted(c,k))continue;const sh=cs[k]/tot;if(sh>=.06&&sh>bv){bv=sh;best=k;}}
+function acceptCultures(){for(const tag in G.c){const c=G.c[tag];if(!c.alive||!c.civ||c.ai===false&&0)continue;const cs={};let tot=0;const seen=new Set([c.cap]),st=[c.cap];while(st.length){const id=st.pop();for(const v of ADJ[id]||[])if(!seen.has(v)&&P(v).o===tag){
+  seen.add(v);st.push(v);}}for(const id of seen)if(P(id).o===tag)for(const q of P(id).pops){cs[q.c]=(cs[q.c]||0)+q.n;tot+=q.n;}if(tot<=0)continue;let best=null,bv=0;for(const k in cs){if(accepted(c,k))continue;const sh=cs[k]/tot;if(sh>=.06&&sh>bv){bv=sh;best=k;}}
  if(best){c.acc.push(best);if(tag===G.player)msg("politics","Your government now treats the "+best+" people as full citizens; they are a sizeable part of the nation.");}}}
 function moveTo(p,q,t,amt){amt=Math.min(amt,q.n*.3);if(amt<.05)return 0;let d=p.pops.find(x=>x.t===t&&x.c===q.c);if(!d){d=mkPop(t,q.c,0,q.lit,Object.assign({},q.id));d.mil=q.mil;d.con=q.con;d.ld=q.ld;d.ed=q.ed;d.xd=q.xd;p.pops.push(d);}
  const w=amt/(d.n+amt);d.lit=d.lit*(1-w)+q.lit*w;d.mil=d.mil*(1-w)+q.mil*w;d.con=d.con*(1-w)+q.con*w;for(const k in d.id)d.id[k]=d.id[k]*(1-w)+(q.id[k]||0)*w;const share=amt/q.n,m=q.cash*share;d.cash+=m;q.cash-=m;
@@ -54,7 +55,8 @@ function jobsMonth(c,p){const n=counts(p),pop=Math.max(1,p.pop),inc=t=>perHead(p
  if(n.CLK<reqK)shiftType(p,"ART","CLK",(reqK-n.CLK)*.08,.2);else if(n.CLK>reqK*1.2)shiftType(p,"CLK","ART",(n.CLK-reqK)*.05);
  }
  if(p.mine){const fl=inc("FAR"),ll=inc("LAB"),pm=G.price[p.mine]/GOODS[p.mine].p; // men go down the pit only while the mineral sells well; a glutted mine lays men off and its workings fall into disuse
-  if(ll>fl*1.12&&pm>.85)shiftType(p,"FAR","LAB",n.FAR*.008);else if(fl>ll*1.12||pm<.7)shiftType(p,"LAB","FAR",n.LAB*(pm<.7?.012:.003));if(n.LAB>p.mineCap)p.mineCap+=(n.LAB-p.mineCap)*.02;else if(n.LAB<p.mineCap*.9)p.mineCap-=(p.mineCap-n.LAB)*.01;}else if(n.LAB>pop*.03)shiftType(p,"LAB","FAR",n.LAB*.01);
+  if(ll>fl*1.12&&pm>.85)shiftType(p,"FAR","LAB",n.FAR*.008);else if(fl>ll*1.12||pm<.7)shiftType(p,"LAB","FAR",n.LAB*(pm<.7?.012:.003));if(n.LAB>p.mineCap)p.mineCap+=(n.LAB-p.mineCap)*.02;else if(n.LAB<p.mineCap*.9)p.mineCap-=(p.mineCap-n.LAB)*.01;}
+    else if(n.LAB>pop*.03)shiftType(p,"LAB","FAR",n.LAB*.01);
  const ai=inc("ART"),fi=inc("FAR");if(ai>fi*2.2&&n.ART<pop*.12)shiftType(p,"FAR","ART",n.FAR*.0008);else if(ai<fi*1.1)shiftType(p,"ART","FAR",n.ART*.006);
  const cleT=pop*(c.civ?.02:.012)*(.5+.5*c.sp.edu);if(n.CLE<cleT)shiftType(p,"FAR","CLE",(cleT-n.CLE)*.01,.15);else if(n.CLE>cleT*1.15)shiftType(p,"CLE","ART",(n.CLE-cleT)*.02);
  const burT=pop*(c.civ?.011:.007)*(.5+.5*c.sp.adm);if(n.BUR<burT)shiftType(p,"ART","BUR",(burT-n.BUR)*.01,.25);else if(n.BUR>burT*1.15)shiftType(p,"BUR","ART",(n.BUR-burT)*.02);
@@ -71,18 +73,22 @@ function migrateIn(c){const ps=provsOf(c.tag).filter(p=>p.pops.length&&p.ctl===p
 /* abroad: the hungry and the persecuted leave for the Americas and the settler colonies */
 function emigrate(){const dests=EMIG_DEST.filter(([t])=>G.c[t]&&G.c[t].alive).flatMap(([t,ps])=>ps.filter(id=>P(id).o===t).map(id=>P(id)));if(!dests.length)return;if(G.gwDone&&G.gwDone.liberty&&P("NYC").o)for(let i=0;i<4;i++)dests.push(P("NYC"));
  const out=[];for(const p of G.plist){if(!p.o)continue;const c=G.c[p.o];if(EMIG_DEST.some(([t])=>t===p.o))continue;
-  for(const q of p.pops){if(PTYPES[q.t].s!==0||q.t==="SOL"||q.t==="SLA")continue;const push=(q.ld<.75?(.75-q.ld)*2:0)+(q.ed<.35?(.35-q.ed)*1.2:0)+(accepted(c,q.c)?0:.3)+q.mil/20;if(push<.15)continue;const rate=.0009*push*(c.civ?1:.25)*(yearOf(G.t)>1880?1.6:1),amt=q.n*rate;if(amt<.1)continue;q.n-=amt;out.push([p,q,amt]);}}
+  for(const q of p.pops){if(PTYPES[q.t].s!==0||q.t==="SOL"||q.t==="SLA")continue;const push=(q.ld<.75?(.75-q.ld)*2:0)+(q.ed<.35?(.35-q.ed)*1.2:0)+(accepted(c,q.c)?0:.3)+q.mil/20;if(push<.15)continue;const rate=.0009*push*(c.civ?1:.25)*(yearOf(G.t)>1880?1.6:1),
+    amt=q.n*rate;if(amt<.1)continue;q.n-=amt;out.push([p,q,amt]);}}
  if(!out.length)return;
- for(const[p,q,amt]of out){const d=dests[Math.floor(rng()*dests.length)],t=d.factories.length&&rng()<.4?"CRA":"FAR";let x=d.pops.find(z=>z.t===t&&z.c===q.c);if(!x){x=mkPop(t,q.c,0,q.lit,Object.assign({},q.id));d.pops.push(x);}x.n+=amt;p.emigrantFlow=(p.emigrantFlow||0)+amt;d.immigrantFlow=(d.immigrantFlow||0)+amt;G.c[d.o].stat.immig=(G.c[d.o].stat.immig||0)+amt;}}
+ for(const[p,q,amt]of out){const d=dests[Math.floor(rng()*dests.length)],t=d.factories.length&&rng()<.4?"CRA":"FAR";let x=d.pops.find(z=>z.t===t&&z.c===q.c);if(!x){x=mkPop(t,q.c,0,q.lit,Object.assign({},q.id));d.pops.push(x);}x.n+=amt;p.emigrantFlow=(p.emigrantFlow||
+   0)+amt;d.immigrantFlow=(d.immigrantFlow||0)+amt;G.c[d.o].stat.immig=(G.c[d.o].stat.immig||0)+amt;}}
 /* ================= RESEARCH ================= */
 /* A5: research weights (grid-searched); researchStatus/costStatus are flat for now and A6 replaces them. */
 const RP_W={lit:6,clergy:4,pop:8,fac:1.6,uni:3,sch:1,ucap:4,utail:.35};
 function rpOf(c){const N=c.stat.N||{},pop=Math.max(1,c.stat.pop||1),cle=Math.min(1,(N.CLE||0)/pop/.02),lit=c.stat.lit||c.lit;
  let uni=0,fl=0,sch=0;for(const p of G.plist)if(p.o===c.tag){uni+=p.uni||0;sch+=bxl(p,"school");for(const f of p.factories)fl+=f.lv;}
- return(3+RP_W.lit*lit+RP_W.clergy*cle*lit+Math.log10(1+pop/1000)*RP_W.pop+RP_W.fac*Math.sqrt(fl)+(Math.min(uni,RP_W.ucap)+RP_W.utail*Math.max(0,uni-RP_W.ucap))*RP_W.uni+sch*RP_W.sch*lit+(c._bx?c._bx.rp:0))*researchStatus(c)*(1+techFx(c,"research")+(c.gwx&&c.gwx.research||0))*(c.reforms.press===2?1.08:1);}
+ return(3+RP_W.lit*lit+RP_W.clergy*cle*lit+Math.log10(1+pop/1000)*RP_W.pop+RP_W.fac*Math.sqrt(fl)+(Math.min(uni,RP_W.ucap)+RP_W.utail*Math.max(0,uni-RP_W.ucap))*RP_W.uni+sch*RP_W.sch*lit+(c._bx?c._bx.rp:0))*researchStatus(c)*(1+techFx(c,"research")+(c.gwx&&
+   c.gwx.research||0))*(c.reforms.press===2?1.08:1);}
 function techCost(c,t){const ahead=Math.max(0,t.y-yearOf(G.t));return Math.round(t.c*(1+ahead*.25)*costStatus(c));}
 function techAvail(c,t){return!c.tech[t.id]&&t.y<=yearOf(G.t)+4;}
-function pickTech(c){const L=TECHS.filter(t=>techAvail(c,t));if(!L.length)return null;const w={army:1,navy:.7,com:1,cul:1,ind:1.3};let lv=0;for(const p of G.plist)if(p.o===c.tag)for(const f of p.factories)lv+=f.lv;Object.assign(w,c.aiResearchBias);const mt=lv>=5?METH_TECH:null; /* a nation with mills wants the techs that let them be modernized */
+function pickTech(c){const L=TECHS.filter(t=>techAvail(c,t));if(!L.length)return null;const w={army:1,navy:.7,com:1,cul:1,ind:1.3};let lv=0;for(const p of G.plist)if(p.o===c.tag)for(const f of p.factories)lv+=f.lv;Object.assign(w,c.aiResearchBias);const mt=lv>=5?
+  METH_TECH:null; /* a nation with mills wants the techs that let them be modernized */
  L.sort((a,b)=>techCost(c,a)/(w[a.f]*(mt&&mt.has(a.id)?4:1))-techCost(c,b)/(w[b.f]*(mt&&mt.has(b.id)?4:1)));return L[0].id;}
 /* ---- research: one rule for every nation. Points always bank (c.rp), whether or not a study is under way. A study that is finished,
  * or has become invalid (already known, no longer in the window), is replaced by the next valid entry of the nation's queue c.resQ
