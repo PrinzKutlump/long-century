@@ -42,7 +42,27 @@ function centerOn(p,w,fy){const v=UI.view;if(w)v.w=w;applyView();v.x=p.x-v.w/2;v
 function bindMap(){const el=$("#map");if(el._bound)return;el._bound=1;const pts=new Map();let start=null,moved=false,raf=0,lpT=0,lpDone=false;
  const flush=()=>{raf=0;applyView();},qv=()=>{if(!raf)raf=requestAnimationFrame(flush);};
  const at=(v,cx,cy)=>{const r=UI.mr,s=v.w/r.width;return[v.x+(cx-r.left)*s,v.y+(cy-r.top)*s];};
- el.addEventListener("pointerdown",e=>{const px=el.classList.contains("has-pixi");if(e.target.closest("#pickc")){if(px)e.stopImmediatePropagation();return;}closeChooser();if(!e.target.closest("#lens"))closeLens();if(e.target.closest("button,#legend,#bmtop,#bmbot,#bmundo")){if(px)e.stopImmediatePropagation();return;}if(UI.hx)hdrX(false);mapRect();if(!px)el.setPointerCapture(e.pointerId);pts.set(e.pointerId,[e.clientX,e.clientY]);if(pts.size===1)moved=false;clearTimeout(lpT);lpDone=false;if(pts.size===1&&G.player&&UI.tab==="map"){const lx=e.clientX,ly=e.clientY;lpT=setTimeout(()=>{if(pts.size!==1||moved)return;const pe=document.elementsFromPoint(lx,ly).map(q=>q.closest("[data-p]")).find(Boolean);if(pe){lpDone=true;bmLong(pe.dataset.p);}},550);}start={v:Object.assign({},UI.view),pts:new Map(pts)};},true);
+ el.addEventListener("pointerdown", e => {
+  const pixi = el.classList.contains("has-pixi"), target = e.target;
+  if (target.closest("#pickc")) { if (pixi) e.stopImmediatePropagation(); return; }
+  closeChooser();
+  if (!target.closest("#lens")) closeLens();
+  if (target.closest("button,#legend,#bmtop,#bmbot,#bmundo")) { if (pixi) e.stopImmediatePropagation(); return; }
+  if (UI.hx) hdrX(false);
+  mapRect();
+  if (!pixi) el.setPointerCapture(e.pointerId);
+  pts.set(e.pointerId, [e.clientX, e.clientY]);
+  if (pts.size === 1) moved = false;
+  clearTimeout(lpT);
+  lpDone = false;
+  if (pts.size === 1 && G.player && UI.tab === "map") {
+   const {clientX, clientY} = e;
+   lpT = setTimeout(() => {
+    if (pts.size === 1 && !moved) lpDone = previewProvinceAt(clientX, clientY);
+   }, 550);
+  }
+  start = {v: {...UI.view}, pts: new Map(pts)};
+ }, true);
  el.addEventListener("pointermove",e=>{if(el.classList.contains("has-pixi")||!pts.has(e.pointerId)||!start)return;pts.set(e.pointerId,[e.clientX,e.clientY]);const P0=[...start.pts.values()],P1=[...pts.values()],r=UI.mr,sv=start.v;
   if(P1.length===1){const dx=P1[0][0]-P0[0][0],dy=P1[0][1]-P0[0][1];if(Math.hypot(dx,dy)>8){moved=true;clearTimeout(lpT);}if(!moved&&Math.hypot(dx,dy)<=8)return;const s=sv.w/r.width;UI.view.x=sv.x-dx*s;UI.view.y=sv.y-dy*s;qv();}
   else if(P1.length>=2&&P0.length>=2){moved=true;const d0=Math.hypot(P0[0][0]-P0[1][0],P0[0][1]-P0[1][1])||1,d1=Math.hypot(P1[0][0]-P1[1][0],P1[0][1]-P1[1][1])||1,k=clamp(d0/d1,.05,20),m0x=(P0[0][0]+P0[1][0])/2,m0y=(P0[0][1]+P0[1][1])/2,m1x=(P1[0][0]+P1[1][0])/2,m1y=(P1[0][1]+P1[1][1])/2,[sx,sy]=at(sv,m0x,m0y),nw=clamp(sv.w*k,140,WORLD.w*1.1),s=nw/r.width;
@@ -119,6 +139,47 @@ UI.lgmin=OPT("lgmin",1);
 function atlasHome(){UI.mr=null;mapRect();const c=me();centerOn(P(c.cap),UI.view.w,.4);}
 /* a tap on the map: show the province, with a link to the orders of its theatre */
 function pickProv(id){if(bmOn()){closeChooser();return bmTap(id);}closeChooser();closeLens();UI.thsheet=null;UI.nsheet=null;UI.sel=id;drawMap();openSheet(provHTML(P(id))+thProvLink(id));}
+// The sheet shell uses this renderer for the compact province card.
+peekHTML = provinceMapCard;
+ACT.provdetails = d => {
+ const p = P(d.p);
+ if (!p) return;
+ if (!$("#modal").hidden) closeModal();
+ if (UI.sel !== p.id || !$("#sheet").classList.contains("open")) pickProv(p.id);
+ shSet("half");
+};
+ACT.provfact = d => {
+ const p = P(d.p), fact = p && provinceCardMetrics(p).facts[Number(d.i)];
+ if (!fact) return;
+ const [label, value] = fact;
+ const D = PROVINCE_DETAIL_TEXT, owner = G.c[p.o];
+ let comparison = "";
+ if (owner && value !== D.unknown) {
+  const sites = provsOf(owner.tag);
+  if (label === PROVINCE_CARD_TEXT.literacy) {
+   const groups = sites.flatMap(site => site.pops);
+   const total = sum(groups, group => group.n);
+   if (total) comparison = kr("National literacy", pct(sum(groups, group => group.n * group.lit) / total));
+  } else if (label === PROVINCE_CARD_TEXT.people && sites.length) {
+   comparison = kr("Average province population", ppl(sum(sites, site => site.pop) / sites.length));
+  }
+ }
+ openModal(exSheet(label, esc(p.n), kr(esc(label), esc(value)) + comparison,
+  value === D.unknown ? D.unknownReason : PROVINCE_FACT_EXPLANATIONS[label] || ""));
+};
+function previewProvinceAt(x, y) {
+ const hit = document.elementsFromPoint(x, y).map(el => el.closest("#svg [data-p]")).find(Boolean);
+ const p = hit && P(hit.dataset.p);
+ if (!p) return false;
+ if (bmOn()) bmLong(p.id);
+ else {
+  openModal(exSheet(PROVINCE_CARD_TEXT.preview, esc(p.n),
+   '<div class="pkn3">' + provinceCardMetrics(p).facts.map(([label, value]) =>
+    `<span><i>${esc(label)}</i><b>${esc(value)}</b></span>`).join("") + '</div>'
+   + `<button class="btn" data-a="provdetails" data-p="${p.id}">${PROVINCE_DETAIL_TEXT.details}</button>`));
+ }
+ return true;
+}
 /* ---------- V1.2 taps from geometry: marker, province under the finger, else the nearest within reach ---------- */
 function provPts(w){if(w._pp)return w._pp;const out=[];for(const m of w.d.match(/M[^MZ]*/g)||[]){const n=m.match(/-?\d+(?:\.\d+)?/g).map(Number),pts=[];for(let i=0;i+1<n.length;i+=2)pts.push([n[i],n[i+1]]);if(pts.length>1)out.push(pts);}return w._pp=out;}
 function edgeDist(w,x,y){let best=1e18;for(const pts of provPts(w))for(let i=0;i<pts.length;i++){const a=pts[i],b=pts[(i+1)%pts.length],dx=b[0]-a[0],dy=b[1]-a[1],L=dx*dx+dy*dy,t=L?clamp(((x-a[0])*dx+(y-a[1])*dy)/L,0,1):0,d=Math.hypot(x-a[0]-t*dx,y-a[1]-t*dy);if(d<best)best=d;}return best;}
@@ -145,7 +206,14 @@ ACT.pickprov=d=>{closeChooser();pickProv(d.p);};
 Object.assign(ACT,{
  lg:()=>{if(UI.lgmin)closeLens();UI.lgmin=!UI.lgmin;OPTS("lgmin",UI.lgmin?1:0);const lg=$("#legend");lg.classList.toggle("min",UI.lgmin);lg.firstElementChild.setAttribute("aria-expanded",String(!UI.lgmin));},
  capital:()=>{const p=P(me().cap);if(UI.tab!=="map"){UI.tab="map";render();}centerOn(p,Math.min(UI.view.w,260));if(bmOn())return;pickProv(p.id);},
- mode:d=>{UI.mode=d.m;closeLens();drawMap();},
+ mode:d=>{
+  UI.mode=d.m;closeLens();drawMap();
+  const peek = $("#sheet.open .shpeek");
+  if (peek && UI.sel && P(UI.sel)) {
+   peek.innerHTML = provinceMapCard(P(UI.sel));
+   if ($("#sheet")._k === "peek") shSet("peek", true);
+  }
+ },
  lens:()=>{const pop=$("#lenspop");if(!pop)return;const o=pop.hidden;pop.hidden=!o;$("#mapfoot").classList.toggle("lo",o);$("#lensb").setAttribute("aria-expanded",String(o));},
  chooserx:()=>closeChooser()});
 function closeLens(){const pop=$("#lenspop");if(pop&&!pop.hidden){pop.hidden=true;$("#mapfoot").classList.remove("lo");$("#lensb").setAttribute("aria-expanded","false");}}

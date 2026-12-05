@@ -92,21 +92,168 @@ function pgNews(){const f=NF.find(x=>x[0]===(UI.nf||"all"))||NF[0],n=me().n,all=
 /* ---------- the province sheet ---------- */
 const CULC=["var(--red)","var(--gold)","var(--turq)","var(--cobalt)","#8a5aa8","var(--muted)"];
 function sx(title,body,open,sum){return`<details class="sx"${open?" open":""}><summary><span>${title}</span>${sum?`<em>${sum}</em>`:""}${CHEV}</summary>${body}</details>`;}
-function provHTML(p){const c=p.o&&G.c[p.o],pl=me(),mine=p.o===G.player,n=p.pops.length?counts(p):null,cul={};for(const q of p.pops)cul[q.c]=(cul[q.c]||0)+q.n;
- let mil=0,lit=0,tot=0;for(const q of p.pops){mil+=q.mil*q.n;lit+=q.lit*q.n;tot+=q.n;}
- const armies=G.armies.filter(a=>a.loc===p.id&&a.u.length),ctlOther=p.ctl&&p.ctl!==p.o;
- let h=`<div class="ph" data-pid="${p.id}">${p.o?`<span class="phf">${flagOf(p.o)}</span>`:`<span class="phf none"></span>`}<div class="phm"><h2>${esc(p.n)}</h2><div class="small muted">${c?esc(c.n)+(p.col===0?" colony":""):p.waste?"Wasteland":"Unclaimed land"}${ctlOther?", occupied by "+esc(nameOf(p.ctl)):""} · ${TERRAIN[p.t].n}${p.sea?" · coastal":""}</div></div><button class="x" data-a="close" aria-label="Close">×</button></div>`;
- const administrator=indiaAdministrator(p);
- if(administrator)h+=kr("Administration",esc(administrator));
- if(!p.waste){h+=`<div class="mini"><div><span>People</span><b>${ppl(p.pop)}</b></div><div class="${tot&&mil/tot>=5?"bad":""}"><span>Militancy</span><b>${tot?(mil/tot).toFixed(1):"—"}</b></div><div><span>Literacy</span><b>${tot?pct(lit/tot):"—"}</b></div><div><span>Unrest</span><b>${Math.round(p.un)}</b></div></div>
-  <div class="chipset"><span>Farms <b>${p.farm?GOODS[p.farm].n:"none"}</b></span><span>Mines <b>${p.mine?GOODS[p.mine].n:"none"}</b></span><span>Railway <b>${p.rail}</b></span><span>Fort <b>${p.fort}</b></span></div>`;
-  if(tot&&tot>0){const cs=Object.keys(cul).sort((a,b)=>cul[b]-cul[a]).slice(0,5);h+=sx("Peoples",`<div class="stack">${cs.map((k,i)=>`<i style="width:${cul[k]/tot*100}%;background:${CULC[i]}"></i>`).join("")}</div><div class="legp">${cs.map((k,i)=>`<span>${dot(CULC[i])}${esc(k[0].toUpperCase()+k.slice(1))}<b>${pct(cul[k]/tot)}</b></span>`).join("")}</div><p class="small muted">${PTK.filter(k=>n[k]>.5).sort((a,b)=>n[b]-n[a]).slice(0,6).map(k=>PTYPES[k].n+" "+ppl(n[k])).join(" · ")}</p>`,false,cs[0]?esc(cs[0][0].toUpperCase()+cs[0].slice(1)):"");}}
- if(p.emigrantFlow||p.immigrantFlow)h+=note("Recorded migration abroad: "+ppl(p.immigrantFlow||0)+" arrivals · "+ppl(p.emigrantFlow||0)+" departures.");
- const fl=p.factories.filter(f=>f.lv>0);
- if(fl.length||(mine&&p.ctl===p.o))h+=sx("Factories",facList(p,fl),true,fl.length+"");
- if(p.build.length)h+=sx("Under construction",p.build.map(b=>lr({t:projName(b),bar:projProgress(b),v:buildPercent(projProgress(b))})).join(""),true,p.build.length+"");
- if(mine)h+=sx("Buildings",bldHTML(p),false);
- if(armies.length)h+=sx("Forces here",armies.map(a=>lr({lead:`<span class="ctr" style="background:${a.reb?"#222":G.c[a.o].col}">${a.u.length}</span>`,t:(a.reb?"Rebels":esc(G.c[a.o].adj))+" "+(a.naval?"fleet":"army"),s:"power "+Math.round(strength(a))})).join(""),true,armies.length+"");
+const PROVINCE_DETAIL_TEXT = {
+ details: "Details", people: "People", economy: "Economy", buildings: "Buildings", military: "Military", history: "History",
+ unknown: "?", unknownReason: "Local records are available in our territory and through allied governments.",
+ noRecord: "No record available.", none: "None", owner: "Owner", flag: "Nation card"
+};
+function provinceDetailFacts(p) {
+ const owner = G.c[p.o], detailed = owner && (p.ctl === G.player || owner.tag === G.player || me().ally.includes(owner.tag));
+ let pop = 0, lit = 0, mil = 0;
+ const cultures = new Map(), goods = new Map();
+ for (const group of p.pops) {
+  pop += group.n;
+  lit += group.lit * group.n;
+  mil += group.mil * group.n;
+  cultures.set(group.c, (cultures.get(group.c) || 0) + group.n);
+ }
+ const add = (good, quantity) => {
+  if (good && quantity > 0) goods.set(good, (goods.get(good) || 0) + quantity);
+ };
+ add(p.farm, p._out?.farm);
+ add(p.mine, p._out?.mine);
+ add("grain", p._out?.grain);
+ for (const factory of p.factories) add(factory.g, factory._out);
+ const products = [...goods].sort(([a, av], [b, bv]) => bv * G.price[b] - av * G.price[a]);
+ const buildings = Object.values(BLD).map(b => [b.n, b.lv(p)]);
+ buildings.push(["Railway", p.rail], ...p.factories.map(f => [GOODS[f.g].n + " works", f.lv]));
+ const built = buildings.filter(([, level]) => level > 0).sort((a, b) => b[1] - a[1]);
+ const armies = G.armies.filter(a => a.loc === p.id && a.u.length);
+ return {owner, detailed, pop, lit: pop ? lit / pop : null, mil: pop ? mil / pop : null, cultures, products, built, armies};
+}
+function provinceFlag(p) {
+ return p.o
+  ? `<button class="shb phf" style="min-height:44px;min-width:44px" data-a="provnation" data-t="${esc(p.o)}"
+   aria-label="${PROVINCE_DETAIL_TEXT.flag} · ${esc(nameOf(p.o))}">${flagOf(p.o)}</button>`
+  : '<span class="phf none"></span>';
+}
+const PROVINCE_CARD_TEXT = {
+ owner: "Owner", culture: "Main culture", unrest: "Unrest", largest: "Largest building", railway: "Railway",
+ product: "Main product", resource: "Main resource", people: "People", literacy: "Literacy", migration: "Migration",
+ units: "Units present", militancy: "Militancy", fort: "Fort", rank: "Owner rank", prestige: "Prestige", terrain: "Terrain",
+ mines: "Mines", farms: "Farms", highUnrest: "High unrest", noRail: "No railway", occupied: "Occupied", unclaimed: "Unclaimed",
+ preview: "Province preview"
+};
+function provinceCardMetrics(p) {
+ const T = PROVINCE_CARD_TEXT, D = PROVINCE_DETAIL_TEXT;
+ const {owner, detailed, pop, lit, mil, cultures, products, built, armies} = provinceDetailFacts(p);
+ const culture = [...cultures].sort((a, b) => b[1] - a[1])[0]?.[0];
+ const product = products[0]?.[0], resource = p.mine || p.farm;
+ const known = value => detailed ? value : D.unknown;
+ const level = value => value ? String(value) : D.none;
+ const unrest = known(Math.round(p.un));
+ const migration = (p.immigrantFlow || 0) - (p.emigrantFlow || 0);
+ const ownerName = owner?.n || T.unclaimed;
+ const facts = {
+  pol: [[T.owner, ownerName], [T.culture, known(culture || D.unknown)], [T.unrest, unrest]],
+  ind: [[product && detailed ? T.product : T.resource, product && detailed ? GOODS[product].n : resource ? GOODS[resource].n : D.none],
+   [T.largest, known(built[0]?.[0] || D.none)], [T.railway, known(level(p.rail))]],
+  pop: [[T.people, known(ppl(pop))], [T.literacy, known(lit === null ? D.unknown : pct(lit))], [T.migration, known(String(migration))]],
+  mil: [[T.units, known(sum(armies, a => a.u.length))], [T.militancy, known(mil === null ? D.unknown : mil.toFixed(1))],
+   [T.fort, known(level(p.fort))]],
+  rail: [[T.railway, known(level(p.rail))], [D.buildings, known(built[0]?.[0] || D.none)], [T.fort, known(level(p.fort))]],
+  dip: [[T.owner, ownerName], [T.rank, owner && G.rank.includes(owner.tag) ? ord(G.rank.indexOf(owner.tag) + 1) : D.unknown],
+   [T.prestige, owner ? Math.round(owner.pres) : D.unknown]],
+  ter: [[T.terrain, TERRAIN[p.t].n], [T.farms, p.farm ? GOODS[p.farm].n : D.none], [T.mines, p.mine ? GOODS[p.mine].n : D.none]]
+ };
+ const alert = p.ctl && p.ctl !== p.o ? T.occupied
+  : detailed && p.un >= 25 ? T.highUnrest : detailed && UI.mode === "ind" && !p.rail ? T.noRail : "";
+ return {facts: facts[UI.mode] || facts.pol, alert};
+}
+function provinceMapCard(p) {
+ const D = PROVINCE_DETAIL_TEXT, {facts, alert} = provinceCardMetrics(p);
+ const buttons = facts.map(([label, value], index) =>
+  `<button class="btn sm" style="white-space:normal;padding:.2rem;display:block" data-a="provfact" data-p="${p.id}" data-i="${index}">
+   <i>${esc(label)}</i><b>${esc(value)}</b></button>`).join("");
+ return `<div class="pkr"><button class="shb" data-a="shclose" aria-label="Close">×</button>${provinceFlag(p)}
+  <b class="pkn">${esc(p.n)}</b><button class="btn sm" data-a="provdetails" data-p="${p.id}">${D.details}</button></div>
+  <div class="pkn3" aria-label="${esc(MODES[UI.mode])} lens">${buttons}</div>
+  ${alert ? `<div class="chipset"><span>${esc(alert)}</span></div>` : ""}`;
+}
+const PROVINCE_FACT_EXPLANATIONS = {
+ Owner: "This country owns the province. Wartime occupation can change who controls it.",
+ "Main culture": "The culture with the most residents.",
+ Unrest: "Local instability. High unrest puts production and public order under pressure.",
+ "Main product": "The good with the highest output value at current market prices.",
+ "Main resource": "A farm or mine resource recorded for this province.",
+ "Largest building": "The building or factory with the most completed levels.",
+ Railway: "Completed railway levels improve transport and production.",
+ People: "The total number of residents across all local population groups.",
+ Literacy: "The share of residents who can read and write, weighted by group size.",
+ Migration: "Recorded arrivals minus recorded departures in the latest reporting period.",
+ "Units present": "The number of land or naval units currently in the province.",
+ Militancy: "How willing local people are to oppose their government, weighted by group size.",
+ Fort: "Completed fort levels strengthen local defence.",
+ "Owner rank": "The owner's overall position among ranked nations.",
+ Prestige: "The owner's current international prestige.",
+ Terrain: "The local terrain affects what can be produced and how forces move.",
+ Farms: "The resource produced by local farms.",
+ Mines: "The resource produced by local mines."
+};
+function provinceDetailsTabs(p, facts) {
+ const T = PROVINCE_DETAIL_TEXT, {owner, detailed, pop, lit, cultures, products, built, armies} = facts;
+ const missing = note(owner && !detailed ? T.unknownReason : T.noRecord);
+ const cultureRows = [...cultures].sort((a, b) => b[1] - a[1]).map(([culture, count]) => kr(esc(culture), pct(count / pop))).join("");
+ const groups = detailed && pop ? counts(p) : {};
+ const people = detailed ? kr(T.people, ppl(pop)) + kr("Literacy", lit === null ? T.unknown : pct(lit))
+  + kr("Recorded arrivals", ppl(p.immigrantFlow || 0)) + kr("Recorded departures", ppl(p.emigrantFlow || 0))
+  + PTK.filter(k => groups[k] >= 1).map(k => kr(PTYPES[k].n, ppl(groups[k]))).join("") + cultureRows : missing;
+ const production = products.map(([good, quantity]) => kr(GOODS[good].n, Math.round(quantity) + " units")).join("");
+ const economy = kr("Farm resource", p.farm ? GOODS[p.farm].n : T.none) + kr("Mine resource", p.mine ? GOODS[p.mine].n : T.none)
+  + "<h3>Monthly production</h3>" + (detailed && production || missing)
+  + (detailed && owner ? "<h3>Trade in the owner's market</h3>"
+   + kr("Monthly imports", money(owner.stat?.imp || 0)) + kr("Monthly exports", money(owner.stat?.exp || 0)) : "");
+ const queue = p.build.map(b => lr({t:projName(b),bar:projProgress(b),v:buildPercent(projProgress(b))})).join("");
+ const buildings = detailed ? (built.map(([name, level]) => kr(esc(name), String(level))).join("") || note("No buildings recorded."))
+  + (queue ? "<h3>Under construction</h3>" + queue : "") : missing;
+ const military = detailed ? (armies.map(a => kr(esc(a.reb ? "Rebels" : nameOf(a.o)), a.u.length + (a.naval ? " ships" : " units"))).join("")
+  || note("No forces present.")) + kr("Fort", String(p.fort)) : missing;
+ const provinceNews = (G.disp || []).filter(item => item.p === p.id || item.ad?.p === p.id).slice(0, 5);
+ const history = provinceNews.map(item => kr(esc(item.ti), esc(dateStr(item.t)))).join("") || note("No province dispatches recorded.");
+ return [[T.people, people], [T.economy, economy], [T.buildings, buildings], [T.military, military], [T.history, history]];
+}
+function provinceDetailHTML(p, facts) {
+ const tabs = provinceDetailsTabs(p, facts), selected = UI.provinceDetailTab?.province === p.id ? UI.provinceDetailTab.index : 0;
+ return `<section class="province-details" data-province="${p.id}"><h3>Details</h3><div class="row" role="group" aria-label="Province details">`
+  + tabs.map(([name], i) => `<button class="btn sm${i === selected ? " on" : ""}" data-a="provtab" data-i="${i}"
+   aria-pressed="${i === selected}">${name}</button>`).join("")
+  + '</div>' + tabs.map(([name, body], i) => `<div data-prov-panel="${i}" aria-label="${name}"${i === selected ? "" : " hidden"}>${body}</div>`).join("")
+  + '</section>';
+}
+ACT.provtab = (d, button) => {
+ const section = button.closest(".province-details");
+ UI.provinceDetailTab = {province: section.dataset.province, index: Number(d.i)};
+ for (const tab of section.querySelectorAll('[data-a="provtab"]')) {
+  const active = tab.dataset.i === d.i;
+  tab.classList.toggle("on", active);
+  tab.setAttribute("aria-pressed", String(active));
+ }
+ for (const panel of section.querySelectorAll("[data-prov-panel]")) panel.hidden = panel.dataset.provPanel !== d.i;
+};
+ACT.provnation = d => {
+ const c = G.c[d.t];
+ if (!c) return;
+ const rank = G.rank.indexOf(c.tag) + 1, total = c.stat?.pop ?? 0, detailed = c.tag === G.player || me().ally.includes(c.tag);
+ const numbers = kr("Rank", rank > 0 ? ord(rank) : PROVINCE_DETAIL_TEXT.unknown) + kr("People", ppl(total))
+  + kr("Prestige", String(Math.round(c.pres)))
+  + kr("Treasury", detailed ? money(c.tr) : PROVINCE_DETAIL_TEXT.unknown)
+  + kr("Army units", detailed ? String(landUnits(c)) : PROVINCE_DETAIL_TEXT.unknown);
+ const page = c.tag === G.player ? '<button class="btn" data-a="tab" data-t="nat">Nation page</button>'
+  : `<button class="btn" data-a="dipnat" data-t="${esc(c.tag)}">Diplomacy</button>`;
+ openModal(exSheet(c.n, "", numbers + page, detailed ? "" : PROVINCE_DETAIL_TEXT.unknownReason));
+};
+function provHTML(p) {
+ const facts = provinceDetailFacts(p), c = facts.owner, pl = me(), mine = p.o === G.player, ctlOther = p.ctl && p.ctl !== p.o;
+ const owner = c ? esc(c.n) + (p.col === 0 ? " colony" : "") : p.waste ? "Wasteland" : "Unclaimed land";
+ const occupied = ctlOther ? ", occupied by " + esc(nameOf(p.ctl)) : "";
+ let h = `<div class="ph" data-pid="${p.id}">${provinceFlag(p)}<div class="phm"><h2>${esc(p.n)}</h2>
+  <div class="small muted">${owner}${occupied} · ${TERRAIN[p.t].n}${p.sea ? " · coastal" : ""}</div></div>
+  <button class="x" data-a="close" aria-label="Close">×</button></div>`;
+ const administrator = indiaAdministrator(p);
+ if (administrator) h += kr("Administration", esc(administrator));
+ if (!p.waste) h += provinceDetailHTML(p, facts);
+ if (mine) h += sx("Construction orders", bldHTML(p), false);
+ if (mine && p.factories.length) h += sx("Factory orders", facList(p, p.factories.filter(f => f.lv > 0)), false);
  let foot="";
  if(mine&&p.ctl===p.o)foot+=`<button class="btn pri" data-a="facmenu" data-p="${p.id}">Build a factory</button><button class="btn" data-a="recmenu" data-p="${p.id}">Recruit</button>`;
  if(!p.o&&!p.waste)foot+=`<button class="btn pri" data-a="colonize" data-p="${p.id}" ${canColonize(pl,p)?"":"disabled"}>${p.colz?"Being settled by "+esc(G.c[p.colz.tag].n):"Colonize"}</button>`;if(!p.o&&!p.waste&&!p.colz&&!canColonize(pl,p))foot+=`<span class="hint">We can settle it only by land from a province of ours or from a port, and only with colonial technology.</span>`;
