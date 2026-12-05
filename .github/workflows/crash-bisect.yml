@@ -1,0 +1,60 @@
+name: Bisect nightly campaign crashes
+on:
+  workflow_run:
+    workflows: [night]
+    types: [completed]
+    branches: [main]
+permissions:
+  contents: read
+  actions: read
+jobs:
+  diagnose:
+    if: github.event.workflow_run.event == 'schedule' && github.event.workflow_run.conclusion == 'failure'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      - uses: actions/download-artifact@v8
+        with:
+          run-id: ${{ github.event.workflow_run.id }}
+          github-token: ${{ github.token }}
+          pattern: measurements-*
+          path: incoming
+      - name: Find previous successful night
+        env:
+          GH_TOKEN: ${{ github.token }}
+          START: ${{ github.event.workflow_run.created_at }}
+        run: |
+          gh run list --workflow night.yml --branch main --event schedule --status success --created "<$START" --limit 1 --json headSha --jq '.[0].headSha // empty' > green
+      - name: Reproduce and bisect
+        env:
+          BAD: ${{ github.event.workflow_run.head_sha }}
+        run: python tools/ci/crash-bisect/bisect.py
+      - uses: actions/upload-artifact@v7
+        with:
+          name: bisect-result
+          path: bisect.json
+  report:
+    needs: diagnose
+    runs-on: ubuntu-24.04
+    permissions:
+      issues: write
+      contents: read
+    concurrency: nightly-crash-report
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v8
+        with:
+          name: bisect-result
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          RUN: ${{ github.event.workflow_run.html_url }}
+        run: python tools/ci/crash-bisect/report.py
