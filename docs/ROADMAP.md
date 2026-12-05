@@ -14,21 +14,70 @@ Built and working on `main` (state hash dda070bb, seed 7): 62 playable nations (
 
 Biggest gaps: a dynamic graphics-chip map, a modern UI, an installable Android app tested on the owner's phone, the true-Earth map, the game-theory evaluator, most of the Ottoman-game features, demography, the history ledger, art and music, and the release path.
 
-## 2. Stage order (Android first, owner 27 Nov)
+## 2. Wave order (MASTER_PLAN v3.1 §3, owner 1 Dec 2026, B88)
 
-The stages of MASTER_PLAN §3 stay, with two Android stages put in front of the content stages. A stage starts when the previous gate holds; tickets inside a stage can run in parallel when their files do not overlap.
+The lettered stages below are kept as the ticket lists and now sit inside the waves of MASTER_PLAN §3 (column Wave). A wave starts when the previous gate holds, including the owner play session (§3.5), subject to the explicit Wave 1 deferral recorded below; tickets inside a wave run in parallel when their files do not overlap. FX1 (#27) is done.
 
-| Stage | Goal for the player | Tickets | Gate |
-|---|---|---|---|
-| **A. Stable base on a phone** | The game never crashes, saves always reload, and installs on the Galaxy A56 | #27 FX1, #74, #75, #76, #98 SV4, #97 QA2, #99 FX2, #100 FX3, #101 FX5, #102 PF1, #80 AND3, #82 LED3, #96 SEC1, #7 PL2, #10 PL7, FX4, FX6, QA3, QA4, PB2, PB3 #13, PB4 #14, PB5, PL1, SV1, SV2 #8 | Stress tier green (MASTER_PLAN S0 gate); APK installs on the A56 |
-| **B. Daily clock, living map, modern UI** | Time runs day by day; armies, fleets and buildings move and appear on a 2.5D map with easy theatre controls; a clean modern interface | DAY0–DAY9, MAP1–MAP5, PROG2, CAUSE1, BAL1, #81 AND4 (go/no-go for Godot), #92 AND8, #91 AND7, #90 AND6, #89 DEC1, #9 PL3a, PL3b, PL4, PL5, PL6, PL8, MP1a/b/c–MP5, #26, #85, UI5, UI2, UI4, FX6, #69 UI1a, UI1b, AR1–AR8 start, #93 MED1 | Owner says "go" on the A56 map; daily engine in calibration bands at 4 ms/day; 7 failing pages pass the layout sweep |
-| **C. Alpha on Android** | A first playable slice others can test | LOAD1, NEWS1, PROG1a, PROG1b, FD3a/b, FD4, FD5, AI1, UI3, UI9, UI11, SC1, SC3, RL1, RL2, RL3, QA5, #61 | Five testers' pass marks; owner played three builds |
-| **D. Performance and provinces** | The historical number of provinces and sea areas without slowing down | #147 HP1, #148 HP2, #149 SEA1, PF2, PF3, SO4, MP6, MP7–MP10, #84, WD1–WD4, #11 WD5a, MI6, HI5 | MASTER_PLAN S3 gate |
-| **E. Economy, demography, society** | Living population and economy | SOC2, DM1–DM6, EC1–EC6, FI1–FI3, TR1–TR3, #45, #46, #64, #65, SO1a, SO1b, SO2, SO3, FD6, FD7, #5 FD2, #54 | MASTER_PLAN S4 gate |
-| **F. Politics, programmes, flavour** | Each nation feels different | PO1–PO6, RS1–RS9, NF0–NF5, HI1–HI4, #67, #56, #83, #49 | MASTER_PLAN S5 gate |
-| **G. Diplomacy, war, navy, AI** | Wars and diplomacy that follow history's patterns | DP1–DP7, MI1–MI11, NV1–NV3, AI2–AI6, HI6, HI7, #68, #39, #42, #47 | MASTER_PLAN S6 gate |
-| **H. Whole world, art and sound** | Every corner of the map and the era's look and sound | MP11–MP14, AR1–AR8, UI2, UI4, UI6, UI7, UI8, UI10, UI12, UI13, SC2, SC4, CA2–CA5, #6 CA1, #43, #94 MUS1, #41, #70, #66 | Art budgets; every nation playable |
-| **I. Release** | On Google Play | PROG1c, RL4, RL5, RL6, SC5, #95 REL1, #40 (1917 scenario) | Phone gate, licences, store checks |
+**Presentation reset (owner, 4 Dec 2026, B94) goes first.** Order: MAPDATA1 #144, MAP1 #114, MAPLOOK1 #374, MAPFEEL1 #373, MAPPERF2 #350; FIG1 to FIG3; BLN1 to BLN5; MAP2 #115, MAP3 #116, UNIT1; AI1, NB1, AI2, NB2 in parallel; AUTO1 to AUTO3. Gate P: owner signs off on the A56. Details: MASTER_PLAN §3.0. Process freeze until then.
+
+| Wave | Stage | Goal for the player | Tickets | Gate |
+|---|---|---|---|---|
+| 1 | **A. Stable base on a phone** | The game never crashes, saves always reload, and installs on the Galaxy A56 | #27 FX1, #74, #75, #76, #98 SV4, #97 QA2, #99 FX2, #100 FX3, #101 FX5, #102 PF1, #80 AND3, #82 LED3, #96 SEC1, #7 PL2, #10 PL7, FX4, FX6, QA3, QA4, PB2, PB3 #13, PB4 #14, PB5, PL1, SV1, SV2 #8 | Stress tier green (MASTER_PLAN S0 gate); APK installs on the A56 |
+| 2 | **B. Daily clock, living map, modern UI** | Time runs day by day; armies, fleets and buildings move and appear on a 2.5D map with easy theatre controls; a clean modern interface | DAY0–DAY9, MAP1–MAP5, PROG2, CAUSE1, BAL1, #81 AND4 (go/no-go for Godot), #92 AND8, #91 AND7, #90 AND6, #89 DEC1, #9 PL3a, PL3b, PL4, PL5, PL6, PL8, MP1a/b/c–MP5, #26, #85, UI5, UI2, UI4, FX6, #69 UI1a, UI1b, AR1–AR8 start, #93 MED1 | Owner says "go" on the A56 map; daily engine in calibration bands at 4 ms/day; 7 failing pages pass the layout sweep |
+| 2 (alpha, end) | **C. Alpha on Android** | A first playable slice others can test | LOAD1, NEWS1, PROG1a, PROG1b, FD3a/b, FD4, FD5, AI1, UI3, UI9, UI11, SC1, SC3, RL1, RL2, RL3, QA5, #61 | Five testers' pass marks; owner played three builds |
+| 3 (first) | **D. Performance and provinces** | The historical number of provinces and sea areas without slowing down | #147 HP1, #148 HP2, #149 SEA1, PF2, PF3, SO4, MP6, MP7–MP10, #84, WD1–WD4, #11 WD5a, MI6, HI5 | MASTER_PLAN S3 gate |
+| 3A | **E. Economy, demography, society** | Living population and economy | SOC2, DM1–DM6, EC1–EC6, FI1–FI3, TR1–TR3, #45, #46, #64, #65, SO1a, SO1b, SO2, SO3, FD6, FD7, #5 FD2, #54 | MASTER_PLAN S4 gate |
+| 3B | **F. Politics, programmes, flavour** | Each nation feels different | PO1–PO6, RS1–RS9, NF0–NF5, HI1–HI4, #67, #56, #83, #49 | MASTER_PLAN S5 gate |
+| 3C | **G. Diplomacy, war, navy, AI** | Wars and diplomacy that follow history's patterns | DP1–DP7, MI1–MI11, NV1–NV3, AI2–AI6, HI6, HI7, #68, #39, #42, #47 | MASTER_PLAN S6 gate |
+| 3 batches, 4 | **H. Whole world, art and sound** | Every corner of the map and the era's look and sound | MP11–MP14, AR1–AR8, UI2, UI4, UI6, UI7, UI8, UI10, UI12, UI13, SC2, SC4, CA2–CA5, #6 CA1, #43, #94 MUS1, #41, #70, #66 | Art budgets; every nation playable |
+| 4 | **I. Release** | On Google Play | PROG1c, RL4, RL5, RL6, SC5, #95 REL1, #40 (1917 scenario) | Phone gate, licences, store checks |
+
+### 2.1 Plan v3.1 additions (1 Dec 2026, B88; full wave order: MASTER_PLAN §3, regenerated here by #474)
+
+| Wave | New tickets |
+|---|---|
+| 1 | QA6 finite-state invariant, QA7 core-hash check, SV6 one save skip list, VM1 map summary contract, MAP0 map engine trial (PixiJS vs MapLibre GL) |
+| 2 | PF0 daily-clock speed test (before DAY3–DAY7), UIR2 budget sheet (cost → lever → effect), UIR3 top bar |
+| 3B | PO7 bureaucratic capacity and institutions, RS10 innovation spread |
+| 4 | H6 events for Europe, the Americas and Asia |
+
+### 2.2 Plan v3.2 additions (2 Dec 2026, B89, from the external review)
+
+| Wave | New tickets |
+|---|---|
+| 1 | AND9 Play target API 36 and safe areas, AND10 16 KB native check, SV7 native save backup ring, GIT1 repository weight, CI1 workflows to tiers |
+| 2 | MAP6 map texture and GPU budget |
+| 4 | RL7 closed test (12 testers, 14 days; start early), REV0 owner check of Play merchant eligibility (any time) |
+
+### Wave 1 status register (2 Dec 2026)
+
+Use MASTER_PLAN §3.2 for Wave 1 membership and the table below for acceptance and dependencies. The lettered stage rows retain the historical work breakdown. GitHub ticket labels are used for scheduling and can differ from the foundation work listed here.
+
+| Status | Tasks and evidence |
+|---|---|
+| Complete or covered by an accepted replacement | PB2 [#12](https://github.com/PrinzKutlump/long-century/issues/12), PB5 [#15](https://github.com/PrinzKutlump/long-century/issues/15), PL1 [#3](https://github.com/PrinzKutlump/long-century/issues/3), QA1 [PR #28](https://github.com/PrinzKutlump/long-century/pull/28) (weekly stress workflow and report), QA6 [#477](https://github.com/PrinzKutlump/long-century/issues/477), QA7 [#478](https://github.com/PrinzKutlump/long-century/issues/478), FX1 [#27](https://github.com/PrinzKutlump/long-century/issues/27), FX2 [#99](https://github.com/PrinzKutlump/long-century/issues/99), FX3 [#100](https://github.com/PrinzKutlump/long-century/issues/100), FX4 (fulfilled by SV1 per MASTER_PLAN), SV1 [#4](https://github.com/PrinzKutlump/long-century/issues/4), SV4 [#98](https://github.com/PrinzKutlump/long-century/issues/98), SV6 [#479](https://github.com/PrinzKutlump/long-century/issues/479), AND3 [#80](https://github.com/PrinzKutlump/long-century/issues/80), AND4 [#81](https://github.com/PrinzKutlump/long-century/issues/81), AND6 [#90](https://github.com/PrinzKutlump/long-century/issues/90), PL9 [#141](https://github.com/PrinzKutlump/long-century/issues/141), DEP1 [#142](https://github.com/PrinzKutlump/long-century/issues/142). |
+| Implemented and verified | PB3 [#541](https://github.com/PrinzKutlump/long-century/pull/541) derived calibration, PB4 [#528](https://github.com/PrinzKutlump/long-century/pull/528) public geodata release and checksums, PL2 [#523](https://github.com/PrinzKutlump/long-century/pull/523) unused TypeScript scaffold removal, PL3a [#540](https://github.com/PrinzKutlump/long-century/pull/540) engine source split, PL7 [#532](https://github.com/PrinzKutlump/long-century/pull/532) eight-seed outcome workflow ([successful main run](https://github.com/PrinzKutlump/long-century/actions/runs/46857485945)), QA3 [#522](https://github.com/PrinzKutlump/long-century/pull/522) full-tier save/resume checkpoints ([successful checkpoint run](https://github.com/PrinzKutlump/long-century/actions/runs/46765907564)), AUD3 [#537](https://github.com/PrinzKutlump/long-century/pull/537) unified audio. |
+| Open, CI and repository | SEC1 [#96](https://github.com/PrinzKutlump/long-century/issues/96) security baseline, QA2 [#97](https://github.com/PrinzKutlump/long-century/issues/97) conservation checks. SEC1 related work: [#358](https://github.com/PrinzKutlump/long-century/issues/358) and [#444](https://github.com/PrinzKutlump/long-century/pull/444). |
+| Open, engine and source organization | CA1 [#6](https://github.com/PrinzKutlump/long-century/issues/6) like-for-like calibration, PL4 [#170](https://github.com/PrinzKutlump/long-century/issues/170) province IDs as data, FX5 [#101](https://github.com/PrinzKutlump/long-century/issues/101) move nation-specific rules into data. |
+| Open, saves, UI and Android | SV2 [#8](https://github.com/PrinzKutlump/long-century/issues/8) save epoch (worker-side validation merged in [#536](https://github.com/PrinzKutlump/long-century/pull/536)), AND5 [#86](https://github.com/PrinzKutlump/long-century/issues/86) review and route the useful AI Studio ideas. |
+| Owner-deferred | VM1 [#480](https://github.com/PrinzKutlump/long-century/issues/480) / [PR #484](https://github.com/PrinzKutlump/long-century/pull/484) and AND7 [#91](https://github.com/PrinzKutlump/long-century/issues/91). Resume after Wave 2 is complete and the owner considers the map and UI polished ([#514](https://github.com/PrinzKutlump/long-century/issues/514)). Wave 2 may proceed while they are deferred. VM1's 1 ms maximum remains pending. |
+| Dependency pending | MAP0, the A56 map-engine trial and owner decision, follows VM1 and AND4. AND4 is closed, so MAP0 waits on VM1. |
+
+Items below still need acceptance evidence or a dedicated issue. Open a ticket when dependencies are ready and link existing work first.
+
+| Task | Evidence and remaining check |
+|---|---|
+| PL6 | Test directory split and quiet runner depend on PL3b. Verify CI uses the resulting entry points. |
+| QA4 | Weekly stress publishes Actions artifacts. Per-run JSON as a release asset remains open under [#524](https://github.com/PrinzKutlump/long-century/issues/524). |
+| PL3b, PL5 | PL3a has merged. Finish the UI source split, then verify lint and state type checks. |
+| WD1, NF0, NF1 | After PL4, move nation metadata into data, verify the flavour pack loader, and track nation-specific rule migration with FX5. |
+| SV3 | After SV2, verify the compact save format round-trips and continues identically. |
+| FX6, UI10, UI11 | Automatic browser routing [#521](https://github.com/PrinzKutlump/long-century/pull/521) and both landscape sweep sizes [#534](https://github.com/PrinzKutlump/long-century/pull/534) are on main. Record a post-merge zero-violation sweep at both sizes and verify accessibility CI coverage. |
+| PL8 | The throttled benchmark and [#364](https://github.com/PrinzKutlump/long-century/issues/364) overlay are available. Verify the Galaxy A56 baseline in PERF.md. |
+
+The Wave 1 gate is still open. Keep the stress results, full UI sweep, phone performance evidence, and owner play session visible until their acceptance is recorded. The explicit VM1/AND7 deferral and its MAP0 dependency carry forward without delaying Wave 2.
+
+The older Stage A row also lists open [#75](https://github.com/PrinzKutlump/long-century/issues/75), [#76](https://github.com/PrinzKutlump/long-century/issues/76) and [#102](https://github.com/PrinzKutlump/long-century/issues/102). #75 and #76 remain linked to the foundation backlog. PF1 (#102) is scheduled in Wave 3 by the Master Plan.
 
 ## 3. Feature map
 

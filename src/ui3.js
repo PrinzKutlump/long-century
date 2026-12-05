@@ -124,7 +124,7 @@ function pgEco(){const c=me(),st=c.stat||{},N=st.N||{},tag=c.tag,H=G.hist&&G.his
   ${kr("Interest paid",money(st.interest||0))}${kr("Net change in debt",money(st.debtChange||0))}${(c.debt||0)>0?`<div class="cta"><button class="btn pri" data-a="repayall">Repay all loans</button></div>`:""}
   ${kr("Foreign dividends received",money(st.dividendsIn||0))}${kr("Dividends remitted abroad",money(st.dividendsOut||0))}</section>`;
  const s0=`<div class="kgrid">${tl("National income",money(inc),"a year",{ex:"inc",sp:spark(H.inc)})}${tl("Capital to invest",money(c.inv||0),"in private hands")}${tl("Imports",money(st.imp||0),"a month",{a:"jumpsec",d:{i:4}})}${tl("Exports",money(st.exp||0),"a month",{a:"jumpsec",d:{i:4}})}</div>
-  ${gz("Life needs of the poor",nf.poor,1,pct(nf.poor),{c:nf.poor<.6?"red":"green",mk:.6})}${gz("Everyday needs of the poor",nn?ef/nn:0,1,pct(nn?ef/nn:0),{c:"green"})}${kr("Factory workers",ppl(N.CRA||0))}${kr("Immigrants",ppl(st.immig||0))}${workforce?`<details><summary>Provincial markets and households</summary>${workforce}</details>`:""}${tradePolicy}${companyAccounts}`;
+  ${gz("Life needs of the poor",nf.poor,1,pct(nf.poor),{c:nf.poor<.6?"red":"green",mk:.6})}${gz("Everyday needs of the poor",nn?ef/nn:0,1,pct(nn?ef/nn:0),{c:"green"})}${kr("Factory workers",ppl(N.CRA||0))}${kr("Immigrants",ppl(st.immig||0))}${workforce?`<details class="provincial-markets"><summary>Provincial markets and households</summary>${workforce}</details>`:""}${tradePolicy}${companyAccounts}`;
  const mn=BR().all.find(r=>r.id==="fac"),slots=Math.max(2,Math.min(10,2+Math.floor(provsOf(tag).filter(p=>p.ctl===p.o&&p.col).length/4)));
  const gwst=GW.map(w=>[w,gwState(c,w),c.gw&&c.gw[w.id]]);
  const s1=`${L.length?L.map(([p,b])=>lr({t:projName(b),s:"in "+esc(p.n),bar:projProgress(b),v:buildPercent(projProgress(b))})).join(""):`<p class="calm">Nothing is being built.</p>`}${gz("Works under way",L.length,slots,L.length+" of "+slots+" at a time")}
@@ -162,7 +162,7 @@ function pgPol(){const c=me(),uh=c.uh||upperHouse(c),lv=c.lastVote,mv=movements(
    ${provsOf(tag).filter(p=>p.ctl===tag&&bldCan(c,p,"school").ok).map(p=>
     `<button class="btn" data-a="schoolorder" data-p="${esc(p.id)}">${esc(p.n)}</button>`).join("")}`}
   </section>`:"";
- const s0=`<div class="kgrid">${tl("Government",esc(GOVS[c.gov].n),el?"elected":"appointed")}${tl("In power",esc(IDEOS[c.ideo].n)+"s","")}${tl("Next election",el?c.elect+" months":"none",el?"the voters decide":"the sovereign decides")}${tl("Citizenship",esc(CITIZEN[c.cit].n),"who counts as a citizen")}</div>
+ const s0=`<div class="kgrid government-kpis">${tl("Government",esc(GOVS[c.gov].n),el?"elected":"appointed")}${tl("In power",esc(IDEOS[c.ideo].n)+"s","")}${tl("Next election",el?c.elect+" months":"none",el?"the voters decide":"the sovereign decides")}${tl("Citizenship",esc(CITIZEN[c.cit].n),"who counts as a citizen")}</div>
   ${gz("Support in the chamber",sh,1,pct(sh),{c:sh<.3?"red":"green",mk:.5})}${gz("Popular anger",nf.mil,10,nf.mil.toFixed(1)+" of 10",{c:nf.mil>=4?"red":"",mk:.4,a:"why",d:{k:"mil"}})}
   ${revenueBill}
  <h3>Upper house</h3>${stackBar(uh)}${lv?`<h3>Last election</h3>${stackBar(lv)}`:""}

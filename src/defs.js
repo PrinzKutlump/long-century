@@ -200,6 +200,8 @@ const SURN={
  sa:"Chakri Bunnag Bandula Maha-Nawrahta Nanda Kyaw Thibaw Sihapate Wisut Phraya Bodin Mongkut".split(" "),
  af:"Tewodros Menelik Ras-Alula Shaka Cetshwayo Dingane Moshoeshoe Usman Rabih Samori Toussaint Radama Mkwawa Lobengula".split(" "),
  x:"Aldous Bernard Carew Dumont Esposito Falk Garland Hartmann Ivanov Jansen Kovac Lindqvist Marsh Novak Okafor Pereira".split(" ")};
-const CULG={english:"en",american:"en",scottish:"en",french:"fr",belgian:"fr",german:"de",swiss:"de",italian:"it",spanish:"ib",portuguese:"ib",mexican:"ib",andean:"ib",colombian:"ib",chilean:"ib",platinean:"ib",brazilian:"ib",centroamerican:"ib",guarani:"ib",dutch:"nl",boer:"nl",swedish:"nd",danish:"nd",norwegian:"nd",
- russian:"ru",belarusian:"ru",ukrainian:"ru",southslav:"bk",romanian:"bk",greek:"bk",turkish:"tk",turkestani:"tk",arab:"ar",egyptian:"ar",maghrebi:"ar",persian:"pe",afghan:"pe",punjabi:"in",sindhi:"in",nepali:"in",japanese:"ja",han:"ea",manchu:"ea",korean:"ea",vietnamese:"ea",thai:"sa",burmese:"sa",
+const CULG={english:"en",american:"en",scottish:"en",french:"fr",belgian:"fr",german:"de",swiss:"de",italian:"it",spanish:"ib",portuguese:"ib",mexican:"ib",andean:"ib",colombian:"ib",chilean:"ib",platinean:"ib",brazilian:"ib",centroamerican:"ib",guarani:"ib",dutch:"nl",
+  boer:"nl",swedish:"nd",danish:"nd",norwegian:"nd",
+ russian:"ru",belarusian:"ru",ukrainian:"ru",southslav:"bk",romanian:"bk",greek:"bk",turkish:"tk",turkestani:"tk",arab:"ar",egyptian:"ar",maghrebi:"ar",persian:"pe",afghan:"pe",punjabi:"in",sindhi:"in",nepali:"in",japanese:"ja",han:"ea",manchu:"ea",korean:"ea",vietnamese:"ea",
+   thai:"sa",burmese:"sa",
  amhara:"af",nguni:"af",hausa:"af",malagasy:"af",afrocaribbean:"af",swahili:"af"};
