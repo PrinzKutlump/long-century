@@ -51,12 +51,12 @@ Proposed, needs the owner's yes (it changes how agents run): a scheduled Claude 
 
 ## 6. Model routing (owner ask 5 Dec 2026, ledger B113)
 
-Rule: the cheapest model that can finish the ticket does it. Nothing above Sonnet runs unattended. Every ticket carries one `model:` label; the planner sets it at triage.
+Rule (owner, 5 Dec 2026): Haiku is the default; Sonnet only where the work needs it. Nothing above Sonnet runs unattended. Every ticket carries one `model:` label set at triage; a ticket with no label is `model:haiku`. A Haiku run that fails its acceptance checks twice moves the ticket up to `model:sonnet`; it does not loop.
 
 | Label | Work | Examples |
 |---|---|---|
-| `model:haiku` | Mechanical, checkable by a script | Repo search, listing, running one test file and reporting pass or fail, ledger rows, labels, renames, formatting, log summaries, regenerating generated files |
-| `model:sonnet` | Well-specified building with acceptance checks | Ticket implementation (UI, data tables, events, tests), PR review against the ticket, docs, bulk JSON with a 10% human sample |
+| `model:haiku` (default) | Mechanical or small, checkable by a script or one test file | Repo search, listing, running one test file, ledger rows, labels, renames, formatting, log summaries, regenerated files, docs edits, data-table additions, single-file fixes with a failing test to fix |
+| `model:sonnet` (where needed) | Multi-file building, judgement against acceptance checks | Multi-file tickets, UI work, new events or systems, PR audit against the ticket, triage and ticket writing, bulk JSON with a 10% human sample |
 | `model:opus` | Judgement the owner would otherwise make | Engine determinism and hash reasoning, game-theory and balance design, architecture, a ticket that failed twice at Sonnet. Attended only |
 
 Briefs: about 300 words. Ticket number, files, acceptance checks, "run only tests for touched files", report in 100 to 150 words. Read-only searches go to the Explore agent. Run agents in parallel only when their ticket Files do not overlap. A failed ticket is retried once with a sharper brief, then moved up one label; never looped.
@@ -67,9 +67,9 @@ Scheduled Claude tasks run the loop; each run is a fresh session and reads only 
 
 | Task | Model | Does |
 |---|---|---|
-| Morning triage | sonnet | `coord.py audit`, turns `owner-ask` issues and inbox files into ledger rows and tickets with a `model:` label, refreshes the board |
-| Ticket worker | sonnet | Claims the first Ready ticket labelled `for:claude` and `model:sonnet` or `model:haiku` that passes the safe-lane test, one ticket per run, opens the PR |
-| PR audit | sonnet | Audits each open PR against its ticket's acceptance checks and comments the result |
+| Morning triage | sonnet (judgement), Haiku subagents for lookups | `coord.py audit`, turns `owner-ask` issues and inbox files into ledger rows and tickets with a `model:` label, refreshes the board |
+| Ticket worker | haiku, Sonnet subagent for `model:sonnet` tickets | Claims the first Ready ticket labelled `for:claude` that passes the safe-lane test, one ticket per run, opens the PR |
+| PR audit | sonnet (Haiku gathers CI status) | Audits each open PR against its ticket's acceptance checks and comments the result |
 
 Safe-lane test (all must hold): the ticket changes no game rule or balance, needs no owner look-and-feel choice, has no `ui`, `balance` or `blocked` label, and both state hash pins stay unchanged. Anything else waits for the owner.
 
