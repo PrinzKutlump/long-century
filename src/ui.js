@@ -2,6 +2,19 @@
 /* ================= INTERFACE ================= */
 const $=s=>document.querySelector(s),esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const UI={tab:"map",mode:"pol",sel:null,army:null,view:null,play:0,timer:null};
+const UI_ERRORS = [];
+const UI_ERROR_TYPES = new Set([
+ "Error", "AbortError", "DataError", "EncodingError", "InvalidStateError", "NetworkError", "NotAllowedError",
+ "NotFoundError", "NotSupportedError", "QuotaExceededError", "ReferenceError", "SecurityError", "SyntaxError", "TypeError"
+]);
+function recordUIError(operation, error) {
+ // Copy only the operation and a known error type. Browser messages can contain save text, paths or URLs.
+ const type = UI_ERROR_TYPES.has(error?.name) ? error.name : "Error";
+ if (UI_ERRORS.length === 50) UI_ERRORS.shift();
+ UI_ERRORS.push(`${operation} (${type})`);
+ const count = typeof document !== "undefined" && typeof document.querySelector === "function" && $("#ui-error-count");
+ if (count) count.textContent = UI_ERRORS.length;
+}
 const fmt=v=>{const a=Math.abs(v),s=v<0?"−":"";return a>=1e6?s+(a/1e6).toFixed(a>=1e7?0:1)+"M":a>=1e4?s+Math.round(a/1e3)+"k":a>=1e3?s+(a/1e3).toFixed(1)+"k":s+Math.round(a);};
 const money=v=>"£"+fmt(v),pct=v=>Math.round(v*100)+"%",ppl=k=>k>=1e6?(k/1e6).toFixed(2)+"bn":k>=1e3?(k/1e3).toFixed(k>=1e4?0:1)+"M":Math.round(k)+"k";
 const me=()=>G.c[G.player];
@@ -287,10 +300,12 @@ influence:d=>{const r=influenceDo(me(),d.t);toast(r.txt||r.why);render();},
  cheat:()=>{if(!LC_TEST_BUILD)return;me().tr+=1e8;G.cheat=(G.cheat||0)+1;toast("£100 million added to the treasury.");render();openSettings();},
  bld:d=>{const p=P(d.p),r=d.b==="rail"?(railCan(me(),p).ok?(startRail(me(),p),{ok:true,txt:"Railway works begin in "+p.n+"."}):{ok:false,txt:railCan(me(),p).why}):startBld(me(),p,d.b);toast(r.txt||r.why);openSheet(provHTML(p));},
  gw:d=>{const r=startGW(me(),d.id);toast(r.txt);render();},dec:d=>{const r=takeDecision(me(),d.id);toast(r.txt);if(r.ok&&typeof SND!=="undefined")SND.play("seal");render();},
- save:()=>{SAVES.set("vic.slot",pack()).then(()=>toast("Saved."),()=>toast("This browser will not let us save."));},load:()=>{let z=null;try{z=SAVES.get("vic.slot");}catch(e){}if(!z){toast("No save.");return;}try{unpack(z);buildMap();render();toast("Loaded.");}catch(e){toast("That save could not be read.");}},
+ save:()=>{SAVES.set("vic.slot",pack()).then(()=>toast("Saved."),()=>toast("This browser will not let us save."));},
+ load:()=>{let z=null;try{z=SAVES.get("vic.slot");}catch(e){recordUIError("Read old save slot",e);}if(!z){toast("No save.");return;}
+  try{unpack(z);buildMap();render();toast("Loaded.");}catch(e){toast("That save could not be read.");}},
  export:()=>{const z=pack();navigator.clipboard&&navigator.clipboard.writeText(z).then(()=>toast("Copied the save to the clipboard ("+Math.round(z.length/1024)+" KB)."),()=>prompt("Copy this save:",z));},
  import:()=>{const z=prompt("Paste a save:");if(!z)return;try{unpack(z.trim());buildMap();render();toast("Loaded.");}catch(e){toast("That save could not be read.");}},
- theme:()=>{const r=document.documentElement,cur=r.dataset.theme||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");r.dataset.theme=cur==="dark"?"light":"dark";try{localStorage.setItem("vic.theme",r.dataset.theme);}catch(e){}},
+ theme:()=>{const r=document.documentElement,cur=r.dataset.theme||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");r.dataset.theme=cur==="dark"?"light":"dark";try{localStorage.setItem("vic.theme",r.dataset.theme);}catch(e){recordUIError("Save colour theme",e);}},
  newgame:()=>{if(confirm("Start a new game? The autosave will be replaced."))showStart();},
  pick:d=>{G.player=d.t;if(typeof bmLeave==="function"){UI.bm.on=false;UI.bm.proj=null;UI.bm.sel=[];bmSave();}for(const t in G.c)G.c[t].ai=t!==d.t;$("#start").remove();UI.tab="map";UI.readM=G.msgs[0];UI._dm=G.msgs[0];UI._dmOn=1;buildMap();render();atlasHome();autosave();toast("You lead "+me().n+". "+dateStr(G.t)+".");},
  cont:()=>{try{unpack(SAVES.get("vic.auto"));$("#start").remove();buildMap();render();}catch(e){toast("The autosave could not be read.");}}};
@@ -398,8 +413,8 @@ function pgOver(){const c=me(),st=c.stat||{},nf=natFig(c),rank=G.rank.indexOf(c.
 /* ---------- Dispatches: the existing news and decision content, for now ---------- */
 function pgDisp(){UI.readM=G.msgs[0];const k=G.card;return pgNews().replace("<h1>News</h1>","<h1>Dispatches</h1>"+(k?`<div class="card warn"><h2>A decision awaits</h2><p><b>${esc(k.title)}</b></p><p class="small muted">${esc(k.txt)}</p><div class="row"><button class="btn pri" data-a="cardshow">Decide now</button></div></div>`:"")).replace('<div class="card news">','<div class="card news"><h2>Recent news</h2>');}
 /* ---------- framed sections: collapse state is remembered ---------- */
-let FOLD_=null;function FOLDS(){if(!FOLD_){try{FOLD_=JSON.parse(localStorage.getItem("vic.fold")||"{}")||{};}catch(e){FOLD_={};}}return FOLD_;}
-function foldSave(){try{localStorage.setItem("vic.fold",JSON.stringify(FOLD_));}catch(e){}}
+let FOLD_=null;function FOLDS(){if(!FOLD_){try{FOLD_=JSON.parse(localStorage.getItem("vic.fold")||"{}")||{};}catch(e){recordUIError("Read panel preferences",e);FOLD_={};}}return FOLD_;}
+function foldSave(){try{localStorage.setItem("vic.fold",JSON.stringify(FOLD_));}catch(e){recordUIError("Save panel preferences",e);}}
 function enhance(pg){const F=FOLDS();pg.querySelectorAll(".card").forEach(s=>{const h=s.firstElementChild;if(!h||h.tagName!=="H2"||h.classList.contains("foldh"))return;const key=UI.tab+":"+h.textContent.trim();h.classList.add("foldh");h.dataset.a="fold";h.dataset.k=key;h.setAttribute("role","button");h.setAttribute("tabindex","0");h.insertAdjacentHTML("beforeend",CHEV);const col=F[key]===true;h.setAttribute("aria-expanded",String(!col));if(col)s.classList.add("collapsed");});}
 /* ---------- sheets: More, Settings, Guide ---------- */
 function openModal(h){const m=$("#modal"),old=m.hidden?null:m.querySelector(".msheet"),st=old?old.scrollTop:0;if(m.hidden)UI.modalReturnFocus=document.activeElement;m.innerHTML=h;m.hidden=false;const s=m.firstElementChild;if(s)s.focus();const n=m.querySelector(".msheet");if(old&&n)n.scrollTop=st;}
@@ -412,10 +427,12 @@ Object.assign(ACT,{more:()=>openMore(),settings:()=>openSettings(),guide:()=>ope
  jumpsec:d=>{const pg=$("#page"),s=pg.querySelector(`[data-si="${d.i}"]`);if(!s)return;if(s.classList.contains("collapsed")){s.classList.remove("collapsed");const h=s.querySelector(".foldh");if(h){h.setAttribute("aria-expanded","true");FOLDS()[h.dataset.k]=false;foldSave();}}s.scrollIntoView({behavior:"smooth",block:"start"});},
  alall:()=>{UI.alAll=!UI.alAll;render();},
  goprov:d=>{const p=P(d.p);closeModal();UI.tab="map";closeSheet();render();UI.view.x=p.x-UI.view.w/2;UI.view.y=p.y-UI.view.h/2;applyView();pickProv(d.p);},
- tz:d=>{UI.tz=+d.v;document.documentElement.style.setProperty("--tz",UI.tz);UI._llk="";UI._lf=null;if(typeof placeLabels==="function"&&UI._sc)setTimeout(()=>{mapRect();UI._sc=0;applyView();},0);try{localStorage.setItem("vic.tz",String(UI.tz));}catch(e){}openSettings();}});
+ tz:d=>{UI.tz=+d.v;document.documentElement.style.setProperty("--tz",UI.tz);UI._llk="";UI._lf=null;if(typeof placeLabels==="function"&&UI._sc)setTimeout(()=>{mapRect();UI._sc=0;applyView();},0);try{localStorage.setItem("vic.tz",String(UI.tz));}catch(e){recordUIError("Save text size",e);}
+  openSettings();}});
 for(const k of["tab","load","import"]){const f=ACT[k];ACT[k]=(d,el)=>{closeModal();f(d,el);if(k==="tab"){const pg=$("#page");if(pg)pg.scrollTop=0;}else UI.readM=G.msgs[0];};}
 {const f=ACT.cont;ACT.cont=(d,el)=>{f(d,el);if(!$("#start")){UI.tab="map";UI.readM=G.msgs[0];bmRestore();render();atlasHome();}};}
-ACT.theme=d=>{const r=document.documentElement,cur=r.dataset.theme||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"),nx=d.v||(cur==="dark"?"light":"dark");r.dataset.theme=nx;try{localStorage.setItem("vic.theme",nx);}catch(e){}openSettings();};
+ACT.theme=d=>{const r=document.documentElement,cur=r.dataset.theme||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"),nx=d.v||(cur==="dark"?"light":"dark");r.dataset.theme=nx;try{localStorage.setItem("vic.theme",nx);}catch(e){recordUIError("Save colour theme",e);}
+ openSettings();};
 PAGES.over=pgOver;PAGES.news=pgDisp;
 
 const CHG={tax0:v=>{me().tax[0]=v/100;},tax1:v=>{me().tax[1]=v/100;},tax2:v=>{me().tax[2]=v/100;},tariff:v=>{me().tariff=v/100;},edu:v=>{me().sp.edu=v/100;},adm:v=>{me().sp.adm=v/100;},soc:v=>{me().sp.soc=v/100;},mil:v=>{me().sp.mil=v/100;}};
@@ -453,7 +470,13 @@ document.addEventListener("keydown",event=>{
 });
 /* Back is the on-screen arrow (and Escape). The History API is not used: inside the claude.ai wrapper a pushed entry could navigate the host page. */
 function armCampaignBack(){}
-function boot(){try{const th=localStorage.getItem("vic.theme");if(th)document.documentElement.dataset.theme=th;const z=+localStorage.getItem("vic.tz");if(z>=.8&&z<=1.5){UI.tz=z;document.documentElement.style.setProperty("--tz",z);}}catch(e){}(function(h){const o=document.getElementById("app");if(o){let n=o;while(n){const x=n.nextSibling;if(n.nodeType!==1||!/^(STYLE|SCRIPT|META|TITLE|LINK)$/.test(n.tagName))n.remove();n=x;}}document.body.insertAdjacentHTML("beforeend",h);})(`<div id="app"><header class="top"><div class="band" aria-hidden="true"></div><div class="hdr" id="hdr"></div><div id="stats"></div></header><div id="ticker" role="status" aria-live="polite"><i></i><span>Welcome to The Long Century.</span></div><main><div id="map"></div><div id="page"></div><div id="sheet"></div></main><nav class="bnav" aria-label="Sections"></nav></div><div id="modal" hidden></div>`);showStart();}
+function boot(){try{const th=localStorage.getItem("vic.theme");if(th)document.documentElement.dataset.theme=th;const z=+localStorage.getItem("vic.tz");if(z>=.8&&z<=1.5){UI.tz=z;document.documentElement.style.setProperty("--tz",z);}}catch(e){recordUIError("Restore display preferences",e);}
+(function(h){const o=document.getElementById("app");if(o){let n=o;while(n){const x=n.nextSibling;if(n.nodeType!==1||!/^(STYLE|SCRIPT|META|TITLE|LINK)$/.test(n.tagName))n.remove();n=x;}}document.body.insertAdjacentHTML("beforeend",h);})(
+ `<div id="app"><header class="top"><div class="band" aria-hidden="true"></div><div class="hdr" id="hdr"></div><div id="stats"></div></header>`
+ + `<div id="ticker" role="status" aria-live="polite"><i></i><span>Welcome to The Long Century.</span></div>`
+ + `<main><div id="map"></div><div id="page"></div><div id="sheet"></div></main><nav class="bnav" aria-label="Sections"></nav></div><div id="modal" hidden></div>`);
+ showStart();
+}
 {const start=()=>SAVES.init().catch(reportSaveError).then(boot);if(document.readyState==="complete")setTimeout(start,0);else window.addEventListener("load",start);} /* the Vite build loads this script after the page has loaded; wait until the later files have run */
 /* LAND1 #215: landscape only (B67). A phone browser held upright gets a card asking to turn the phone. */
 (()=>{if(typeof document==="undefined"||!document.body||typeof document.body.insertAdjacentHTML!=="function"||$("#turnph")||(typeof navigator!=="undefined"&&navigator.webdriver))return;/* test browsers run upright until LAND5 #219 */document.body.insertAdjacentHTML("beforeend",`<div id="turnph" role="alert"><div class="tp-card"><svg viewBox="0 0 48 48" width="64" height="64" aria-hidden="true"><rect x="8" y="14" width="32" height="20" rx="3" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M14 8a14 14 0 0 1 20 0M34 8l1-5M34 8l-5-1" fill="none" stroke="currentColor" stroke-width="2.5"/></svg><b>Turn your phone sideways</b><span>The Long Century is played in landscape.</span></div></div>`);})();

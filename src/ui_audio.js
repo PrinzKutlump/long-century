@@ -5,11 +5,12 @@ const SND={ctx:null,master:null,appActive:true,
  syncPlayback(){
   if(!this.ctx||this.ctx.state==="closed")return;
   const transition=this.paused()||!this.level()?this.ctx.suspend():this.ctx.resume();
-  transition.catch(()=>{});
+  transition.catch(e=>recordUIError("Change audio playback",e));
  },
  level(){const v=+OPT("sound",OPT("music",0));return v>0?Math.min(1,v):0;},
  ensure(){if(this.paused()||!this.level())return null;try{if(!this.ctx){const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return null;this.ctx=new AC();this.master=this.ctx.createGain();this.master.gain.value=this.level();this.master.connect(this.ctx.destination);}
- if(this.ctx.state==="suspended")this.ctx.resume().catch(()=>{});return this.ctx;}catch(e){return null;}},
+ if(this.ctx.state==="suspended")this.ctx.resume().catch(e=>recordUIError("Resume audio",e));
+ return this.ctx;}catch(e){recordUIError("Start audio",e);return null;}},
  tone(f,t,d,type,g,to){const c=this.ctx,o=c.createOscillator(),e=c.createGain();o.type=type;o.frequency.setValueAtTime(f,t);if(to)o.frequency.exponentialRampToValueAtTime(to,t+d);
  e.gain.setValueAtTime(0.0001,t);e.gain.exponentialRampToValueAtTime(g,t+0.01);e.gain.exponentialRampToValueAtTime(0.0001,t+d);o.connect(e);e.connect(this.master);o.start(t);o.stop(t+d+0.05);},
  noise(t,d,g){const c=this.ctx,n=Math.floor(c.sampleRate*d),b=c.createBuffer(1,n,c.sampleRate),x=b.getChannelData(0);for(let i=0;i<n;i++)x[i]=(Math.random()*2-1)*(1-i/n);const s=c.createBufferSource(),e=c.createGain();s.buffer=b;e.gain.value=g;s.connect(e);e.connect(this.master);s.start(t);},
@@ -21,7 +22,8 @@ const SND={ctx:null,master:null,appActive:true,
   drum(t){SND.tone(110,t,0.4,"sine",0.8,45);SND.noise(t,0.2,0.4);},
   victory(t){SND.tone(523,t,0.25,"triangle",0.3);SND.tone(784,t+0.2,0.4,"triangle",0.3);}
  },
- play(n){const v=this.level();if(!v)return;const c=this.ensure();if(!c)return;try{this.master.gain.value=v;const f=this.cues[n];if(f)f(c.currentTime+0.02);}catch(e){}}
+ play(n){const v=this.level();if(!v)return;const c=this.ensure();if(!c)return;try{this.master.gain.value=v;const f=this.cues[n];if(f)f(c.currentTime+0.02);}
+ catch(e){recordUIError("Play sound cue",e);}}
 };
 function sndRow(){const v=SND.level();const b=([l,x])=>`<button class="btn sm ${Math.abs(v-x)<.01?"on":""}" data-a="sndset" data-v="${x}">${l}</button>`;
  return `<div class="setrow"><span class="small" style="align-self:center">Sound &amp; music</span><div class="seg">${[["Off",0],["Low",.35],["Medium",.7]].map(b).join("")}</div></div>`;}
