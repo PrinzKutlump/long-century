@@ -29,6 +29,7 @@ for (var i = 0; i < args.Length; i++)
     }
 }
 Turn.Register();
+Money.Register();
 if (stepFrom != null && outDir != null)
 {
     var step = (JsObject)Canon.Parse(File.ReadAllText(Path.Combine(stepFrom, "step.json")))!;
