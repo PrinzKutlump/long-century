@@ -58,9 +58,36 @@ jobs:
           target: google_apis
           arch: x86_64
           script: |
+            trap 'adb exec-out screencap -p > android-title-screen.png || true' EXIT
+            adb logcat -c
             adb install -t long-century-debug.apk
             adb shell am start -W -n com.longcentury.strategy/.MainActivity
+            ready=0
+            for second in $(seq 1 60); do
+              log="$(adb logcat -d -s chromium)"
+              if grep -Eiq 'Uncaught|LC_JS_ERROR' <<<"$log"; then
+                grep -Ei 'Uncaught|LC_JS_ERROR' <<<"$log"
+                exit 1
+              fi
+              if [[ "$log" == *LC_GAME_READY* ]]; then
+                ready=1
+                break
+              fi
+              sleep 1
+            done
+            if [[ "$ready" -ne 1 ]]; then
+              echo "Timed out waiting 60 seconds for LC_GAME_READY" >&2
+              exit 1
+            fi
             node tools/android_save_test.mjs
+
+      - name: Save Android title page screenshot
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: android-title-page
+          path: android-title-screen.png
+          if-no-files-found: warn
 
   publish:
     if: github.ref == 'refs/heads/main'
