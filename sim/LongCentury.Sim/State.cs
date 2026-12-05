@@ -1,0 +1,92 @@
+#nullable enable
+using System;
+using System.Collections.Generic;
+
+namespace LongCentury.Sim;
+
+/// <summary>
+/// The game state: the JS global <c>G</c> (src/state.js) as an ordered JS-style object, plus the id counter <c>UID</c>.
+/// Port first: keys, key order and values are exactly the JS ones, so <see cref="CoreText"/> can be compared byte for
+/// byte with tools/state_dump.mjs (docs/PARITY.md).
+/// </summary>
+public sealed class State
+{
+    public const int ModelRev = 5;          // MODEL_REV
+    public const int SaveSchema = 3;        // SAVE_SCHEMA
+    public const string SaveRuleset = "classic";
+
+    /// <summary>SAVE_SKIP in src/state.js: caches and derived fields that are never saved.</summary>
+    public static readonly HashSet<string> SaveSkip = new(StringComparer.Ordinal)
+    {
+        "grainFreight", "plist", "_n", "_craUn", "_a", "_gross", "_art", "_im", "_inc",
+        "_ari", "_cap", "_gdp", "_govPay", "_works",
+        "employerAccount", "_causes", "_bqDoneMonth", "_playerState",
+    };
+
+    /// <summary>SAVE_OWN_ONLY: saved only on objects whose owner <c>o</c> is the player.</summary>
+    public static readonly HashSet<string> SaveOwnOnly = new(StringComparer.Ordinal) { "localMarket", "landUse" };
+
+    public JsObject G { get; }
+
+    /// <summary>UID, the next army or fleet id (saved as <c>nextArmyId</c>).</summary>
+    public double Uid { get; set; } = 1;
+
+    /// <summary>G.plist: the provinces in world order (a cache, not saved).</summary>
+    public List<JsObject> PList { get; } = new();
+
+    public State(JsObject g)
+    {
+        G = g;
+        RebuildPList();
+    }
+
+    public JsObject Prov => (JsObject)G["prov"]!;
+    public JsObject Nations => (JsObject)G["c"]!;
+    public int T => (int)(double)G["t"]!;
+    public string? Player => G["player"] as string;
+
+    /// <summary>
+    /// G.plist in the order of G.prov's keys. newGame and unpack build both in WORLD.provs order, and province ids are
+    /// not index-like, so the two orders agree (checked against the month-0 dump in ParityTests).
+    /// </summary>
+    public void RebuildPList()
+    {
+        PList.Clear();
+        if (G["prov"] is JsObject prov)
+            foreach (var (_, p) in prov) PList.Add((JsObject)p!);
+    }
+
+    /// <summary>Reads a core dump (month-NNNN.json): G plus the trailing nextArmyId, saveSchema and ruleset.</summary>
+    public static State FromCore(string coreText)
+    {
+        var root = Canon.Parse(coreText) as JsObject ?? throw new FormatException("core dump is not an object");
+        var uid = root["nextArmyId"] is double id ? id : 1;
+        root.Remove("nextArmyId");
+        root.Remove("saveSchema");
+        root.Remove("ruleset");
+        return new State(root) { Uid = uid };
+    }
+
+    /// <summary>
+    /// The canonical core text of docs/PARITY.md: saveJSON() without modelRev, every "ext" key dropped. Same bytes as
+    /// tools/state_dump.mjs for the same state.
+    /// </summary>
+    public string CoreText()
+    {
+        var save = new JsObject();
+        foreach (var (key, value) in G) save[key] = value;
+        save["nextArmyId"] = Uid;
+        save["saveSchema"] = (double)SaveSchema;
+        save["ruleset"] = SaveRuleset;
+        return Canon.Write(save, SkipKey);
+    }
+
+    private bool SkipKey(JsObject holder, string key)
+    {
+        if (key == "ext" || SaveSkip.Contains(key)) return true;
+        if (!SaveOwnOnly.Contains(key)) return false;
+        // JS: this.o !== G.player (strict; a missing o is undefined and never equals the player, even null).
+        if (!holder.TryGetValue("o", out var owner)) return true;
+        return !Equals(owner, G["player"]);
+    }
+}

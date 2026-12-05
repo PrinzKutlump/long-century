@@ -73,6 +73,24 @@ jobs:
             fi
           done
           exit $fail
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '9.0.x'
+      - name: C# simulation tests and lockstep parity (GD8)
+        # Month 0 must match the JS dump byte for byte; later months report the first differing field until the
+        # modules are ported (GD9-GD17 raise --require as they land).
+        run: |
+          mkdir -p /tmp/logs
+          if dotnet test sim/LongCentury.Tests/LongCentury.Tests.csproj --configuration Release > /tmp/logs/dotnet-test.log 2>&1; then
+            echo "- PASS dotnet test" >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "- FAIL dotnet test" >> "$GITHUB_STEP_SUMMARY"; tail -20 /tmp/logs/dotnet-test.log | tee -a "$GITHUB_STEP_SUMMARY"; exit 1
+          fi
+          if python3 tools/parity.py --seed 7 --months 3 --require 0 > /tmp/logs/parity.log 2>&1; then
+            echo "- PASS $(tail -1 /tmp/logs/parity.log)" >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "- FAIL parity" >> "$GITHUB_STEP_SUMMARY"; tail -20 /tmp/logs/parity.log | tee -a "$GITHUB_STEP_SUMMARY"; exit 1
+          fi
       - uses: actions/upload-artifact@v4
         if: always()
         with:
