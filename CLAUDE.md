@@ -2,11 +2,15 @@
 
 Roles (owner, 27 Nov 2026, ledger B21): Codex/GPT, Claude and Google AI Studio may all implement tickets that change the game; Claude also plans, writes ticket issues, audits PRs (docs/DEV_WORKFLOW.md section 3b) and maintains docs and the stress tier. Every agent, AI Studio included, works on a `t/` branch and opens a PR; nobody pushes to `main`. Plans: `docs/PLAN_1_0.md` (work plan to launch: milestones, agents, night shift), `docs/PLAN_1_1.md`, `docs/ROADMAP.md` (map of every feature, mechanic and ticket; start here), `docs/DESIGN.md`, `docs/MASTER_PLAN.md`, `docs/STATUS.md`.
 
-Direction (owner, ledger B20): Android game first, dynamic map, modern UI, features easy to add. Path: keep the JavaScript engine; Vite multi-file build; Capacitor Android app; PixiJS map; switch to Godot only if the PixiJS map fails the phone test on a Galaxy A56.
+Direction (owner, 5 Dec 2026, ledger B122 and B123, #730; replaces B20): Android game first, dynamic map, modern UI, features easy to add, **built in Godot**. Simulation in C# (`sim/`, owner to confirm), screens and map in GDScript (`godot/`). Work on the JavaScript game has stopped; its code stays unchanged as the reference for the port (answer key for the parity checks) until gate G6. No old-save compatibility. Plan, phases and tickets: [docs/GODOT_PLAN.md](docs/GODOT_PLAN.md), which wins over the other plans on engine matters.
+
+JS freeze: no feature or balance change to `src/`, `ui*.js`, `century.js` or the JS build. Allowed: read-only tools that export data or dump state for the port, and crash fixes those tools need. Open JS tickets and PRs carry the label `paused:js`.
 
 Session start: run `python3 tools/ledger.py --open` and read the open rows of `docs/LEDGER.md`. Every owner ask goes in the ledger (`--add`), rows are never deleted, done rows stay as history, and a PR may not make a done feature stop working (CI probe).
 
 Coordination: follow [docs/COORDINATION.md](docs/COORDINATION.md). Session start: read the board (issue #1, generated), `python3 tools/ledger.py --open`, record any new owner ask (Owner request issue, or `docs/inbox/`), then resume your claim or claim the first Ready ticket you can do by commenting `/claim <agent> t/<id>-<slug>` on it. A PR needs `Closes #<ticket>` and `Ledger: <id>` (CI job `coord`). At session end, comment on the ticket what is done and what is left.
+
+The sections below describe the **frozen JS reference**. Godot rules: GODOT_PLAN.md §7 (port first, one module per ticket, lockstep parity diff in every port PR).
 
 Plain JS game with a few TypeScript engine files (`src/engine/*.ts`, stripped to JS at build time by `scripts/transpile-engine.cjs`, Node 22.13 or later). Two builds read the same sources:
 - `python3 build.py` (or `node build.mjs`): one file, `dist/long-century.html`. Available for standalone play and as a legacy release asset.

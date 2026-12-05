@@ -1,5 +1,7 @@
 # Long Century implementation strategy
 
+> **Engine switch (owner, 5 Dec 2026, ledger B122 and B123, #730):** the game moves to Godot and work on the JavaScript game has stopped. [GODOT_PLAN.md](GODOT_PLAN.md) is now the top plan and wins wherever this file talks about the JS engine, PixiJS, Vite, Capacitor, the web build or old saves. The game design, history and balance targets here still apply. Detailed rework: ticket GD31.
+
 > Coordination (who works on what, intake of new asks, claims, the board) follows [COORDINATION.md](COORDINATION.md), which wins where this file differs.
 
 Use the public Long Century repository for project continuity. The owner reviews and merges changes. **Superseded for order of work by `docs/PLAN_V3.md` (27 Nov 2026); Codex, Claude and AI Studio all implement (B21).**

@@ -367,7 +367,7 @@
    "ask": "Android game first; finished game has a dynamic map and modern UI; new features easy to add. Chosen path (option 1): keep the JavaScript engine, Vite multi-file build, Capacitor Android app, PixiJS map; switch to Godot only if the PixiJS map fails a phone test on the Galaxy A56",
    "status": "partial",
    "probe": "ui5.js::function syncPixiAtlas",
-   "note": "from owner, Claude chat 27 Nov 2026; experimental Atlas switch wired in #81; Galaxy A56 acceptance pending on #81"
+   "note": "from owner, Claude chat 27 Nov 2026; experimental Atlas switch wired in #81; Galaxy A56 acceptance pending on #81; superseded 5 Dec 2026 by B122 (owner moved the game to Godot, #730)"
   },
   {
    "id": "B21",
@@ -700,7 +700,7 @@
    "id": "B71",
    "ask": "Evaluate the latest Godot, Summer Engine, Unity and Rust/WASM for hot loops as fallback or alternative engines to the current JavaScript, Capacitor and PixiJS stack; written comparison and recommendation",
    "status": "unverified",
-   "note": "from owner, Claude chat 29 Nov ('yes add it to ledger to evaluate latest godot, summer engine and unity'; Rust/WASM added 'yes add'); ticket #253; starts after AND4 / #81 result (M0 closes 13 Dec)"
+   "note": "from owner, Claude chat 29 Nov ('yes add it to ledger to evaluate latest godot, summer engine and unity'; Rust/WASM added 'yes add'); ticket #253; starts after AND4 / #81 result (M0 closes 13 Dec); decided 5 Dec 2026 by B122: Godot (cost review on #729)"
   },
   {
    "id": "B72",
@@ -1004,6 +1004,18 @@
    "ask": "Prepare a comprehensive phone test when current changes are complete",
    "status": "unverified",
    "note": "from owner, chat 5 Dec 2026 (#725)"
+  },
+  {
+   "id": "B122",
+   "ask": "Move The Long Century to Godot (owner's words: 'lets go for godot'), replacing B20 (keep the JS engine; Godot only if the map failed the A56 test). Plan: docs/GODOT_PLAN.md",
+   "status": "unverified",
+   "note": "from owner, Claude chat 5 Dec 2026, #730, after the cost review on #729"
+  },
+  {
+   "id": "B123",
+   "ask": "Stop development of the JS game, abolish save compatibility, port everything to Godot and rework every plan for Godot (owner's words: 'stop current development on previous game and abolish save compatibility. port everything to godot and rework every pplan forgodot')",
+   "status": "unverified",
+   "note": "from owner, Claude chat 5 Dec 2026, #730"
   }
  ]
 }

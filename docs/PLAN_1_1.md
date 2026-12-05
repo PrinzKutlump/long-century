@@ -1,5 +1,7 @@
 # The Long Century 1.1 and after
 
+> **Engine switch (owner, 5 Dec 2026, ledger B122 and B123, #730):** the game moves to Godot and work on the JavaScript game has stopped. [GODOT_PLAN.md](GODOT_PLAN.md) is now the top plan and wins wherever this file talks about the JS engine, PixiJS, Vite, Capacitor, the web build or old saves. The game design, history and balance targets here still apply. Detailed rework: ticket GD31.
+
 Status: 27 Nov 2026 (Claude, ledger B59). Everything the owner asked for that is not in 1.0 lives here; ledger rows are never dropped. 1.1 work starts only after 1.0 is live, except where a 1.0 ticket needs it. Agents as in `docs/PLAN_1_0.md` section 2.
 
 ## 1. Release rhythm after launch

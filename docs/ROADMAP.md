@@ -1,5 +1,7 @@
 # The Long Century: roadmap (features → mechanics → tickets)
 
+> **Engine switch (owner, 5 Dec 2026, ledger B122 and B123, #730):** the game moves to Godot and work on the JavaScript game has stopped. [GODOT_PLAN.md](GODOT_PLAN.md) is now the top plan and wins wherever this file talks about the JS engine, PixiJS, Vite, Capacitor, the web build or old saves. The game design, history and balance targets here still apply. Detailed rework: ticket GD31.
+
 Status: 27 Nov 2026 (Claude, ledger B26). This file is the **map of everything**: every feature the owner asked for (ledger), every planned ticket (`docs/MASTER_PLAN.md` §4) and every open issue, grouped by what the player sees. `docs/MASTER_PLAN.md` keeps the ticket details and targets, `docs/DESIGN.md` the mechanics in full, `docs/LEDGER.md` the owner's asks, issue #1 the live board.
 
 How it stays complete: `python3 tools/coord.py audit` fails if a MASTER_PLAN ticket id is missing here, an open ledger row has no issue, or an issue names no ledger row. Change this file in the same PR that adds or retires a plan id.
