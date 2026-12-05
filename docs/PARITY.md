@@ -71,6 +71,7 @@ node tools/state_dump.mjs 7 13 --step econMonth --at 12 --hashes-only --out DIR 
 - Limits: state outside `G` (module-level `let` caches in the JS files, for example `_FG`) is not in the dump; a port that needs it rebuilds it, and the ticket says so. One alias exists in `G`: `cabinetReports[].to.incomes` is the same object as `cabinetBase.incomes`; after a load they are two copies.
 - First ported step: `roundHouseholdState` (src/turn.js), matching at months 0, 12 and 60 for seed 7; the quick tier checks it at month 12.
 - GD9b (#775): `moneyMonth` matches at months 12 (minting branch), 60 (credit cut), 120 and 300; `histYear` at 0, 12 and 120. JS value rules the ports share are in `sim/LongCentury.Sim/Js.cs` (`x||0`, truthiness, `===`, undefined vs null through `JsObject.Get`); data tables through `Tables`.
+- GD9c (#776): `freightMonth` (src/freight.js, result in the `grainFreight` cache) matches at months 6, 12, 120, 300 and 600. Map links (`ADJ`, `SEAADJ`, `RAIL_ADJ`) live outside `G` in JS; `World.cs` rebuilds them from the WORLD table with V8's `Math.hypot` algorithm. `War.cs` holds `hostile`, `warSide` and `warOf` from mil.js ahead of GD12.
 - Data tables: `Data.Load(dir)` (sim/LongCentury.Sim/Data.cs) reads every `data/export` table in engine order with `$ref`, `$set` (`JsSet`), `$map` (`JsMap`), `$num`, `$undef` and `$fn` (`JsFunction`, source kept) decoded as `export_data.mjs` decodes them; shared rows stay one object. `StepTests` encodes them back and compares with the files.
 
 ## Rules for port PRs
