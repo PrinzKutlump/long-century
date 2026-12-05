@@ -1,0 +1,17 @@
+config_version=5
+
+[application]
+config/name="The Long Century"
+run/main_scene="res://title.tscn"
+config/features=PackedStringArray("4.5", "GL Compatibility")
+
+[display]
+window/size/viewport_width=915
+window/size/viewport_height=412
+window/stretch/mode="canvas_items"
+window/handheld/orientation=0
+
+[rendering]
+renderer/rendering_method="gl_compatibility"
+renderer/rendering_method.mobile="gl_compatibility"
+environment/defaults/default_clear_color=Color(0.09, 0.12, 0.13, 1)
