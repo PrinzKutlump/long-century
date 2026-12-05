@@ -1,0 +1,27 @@
+[
+ [
+  "port",
+  "Fleet in port",
+  "Stays in harbour, repairs, and keeps our ports from being blockaded."
+ ],
+ [
+  "blockade",
+  "Blockade",
+  "Sits in the target's biggest open ports in this sea. Their trade falls and our war score rises with the share of their coast shut."
+ ],
+ [
+  "patrol",
+  "Patrol and escort",
+  "Covers our transports and convoys. In a fight on a lane, patrol ships join our side, and enemy fleets are 25% more likely to be caught here."
+ ],
+ [
+  "seek",
+  "Seek battle",
+  "Goes for the strongest enemy fleet in this sea and fights where it finds it, if we are not far weaker."
+ ],
+ [
+  "landing",
+  "Support landing",
+  "Sails to the coast we are landing on and covers the transports."
+ ]
+]

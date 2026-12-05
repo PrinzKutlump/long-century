@@ -1,0 +1,11 @@
+{
+ "steel": "h",
+ "cement": "h",
+ "machinery": "h",
+ "arms": "h",
+ "ammo": "h",
+ "ships": "h",
+ "fuel": "a",
+ "electric": "a",
+ "cars": "a"
+}

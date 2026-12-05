@@ -1,10 +1,10 @@
 # Long Century implementation strategy
 
-> **Engine switch (owner, 5 Dec 2026, ledger B122 and B123, #730):** the game moves to Godot and work on the JavaScript game has stopped. [GODOT_PLAN.md](GODOT_PLAN.md) is now the top plan and wins wherever this file talks about the JS engine, PixiJS, Vite, Capacitor, the web build or old saves. The game design, history and balance targets here still apply. Detailed rework: ticket GD31.
+> **Godot (owner, 5 Dec 2026, ledger B122 and B123, #730; reworked by GD31 #733).** The records and rules for finishing and resuming below hold for Godot work unchanged. The implementation sequence is now the Godot one (next section); the old JS sequence and the GPT Sol handoff of 25 Nov 2026 are kept as a **JS reference** record. Top plan: [GODOT_PLAN.md](GODOT_PLAN.md).
 
 > Coordination (who works on what, intake of new asks, claims, the board) follows [COORDINATION.md](COORDINATION.md), which wins where this file differs.
 
-Use the public Long Century repository for project continuity. The owner reviews and merges changes. **Superseded for order of work by `docs/PLAN_V3.md` (27 Nov 2026); Codex, Claude and AI Studio all implement (B21).**
+Use the public Long Century repository for project continuity. The owner reviews and merges changes. Order of work: GODOT_PLAN.md §6; Codex, Claude and AI Studio all implement (B21).
 
 ## Where work lives
 
@@ -16,7 +16,22 @@ Use the public Long Century repository for project continuity. The owner reviews
 | What changed, and how was it proved? | The PR, linked to the issue and ledger ID. Keep test commands, results, device or seed, and the first remaining gap there. |
 | What comes next? | The sequence below and [Master Plan](MASTER_PLAN.md). Use the issue and PR links for current status. The Ottoman source reconciliation has its own review in [PR #60](https://github.com/PrinzKutlump/long-century/pull/60). |
 
-## Implementation sequence
+## Implementation sequence in Godot (5 Dec 2026)
+
+| Priority | Scope and exit check |
+| --- | --- |
+| 1. A Godot map on the phone (G1) | GD1 Godot project and CI APK, GD2 C# library running inside the APK, GD3 and GD4 the province map. Exit: Gate 1, the owner's A56 test (GD5): at least 30 fps panning, first-time taps, start under 5 s. |
+| 2. Proof tools before porting (G2) | GD6 exports the JS data tables to `data/export/*.json`; GD7 dumps the JS state every month; GD8 builds the C# state, the copied random generator and `tools/parity.py`. Exit: the lockstep diff runs in CI. |
+| 3. Port the simulation (G3) | GD9–GD16 one module per ticket in engine order, GD17 the turn loop and `ExecCommand`. Each PR shows its lockstep result. Exit: Gate 2, seed-7 core hash at 1936 matches (or the 8-seed bands hold) and ≤ 130 ms per month. |
+| 4. Screens, saves, sound, Android (G4, G5) | GD18–GD24 and GD28 screens and map content on one Theme; GD25 saves, GD26 sound, GD27 Android behaviour. Exit: landscape layout test at both sizes, save under 300 ms, load under 3 s. |
+| 5. Parity and switch (G6) | GD29 audits every done ledger row in Godot; GD30 the owner's full phone test. Exit: owner's go; JS moves to `legacy/`. |
+| 6. Features and release (G7) | GD101–GD112 carry the paused JS tickets ([GODOT_TICKET_MAP.md](GODOT_TICKET_MAP.md)), then the closed test and the store. |
+
+Rule for every Godot step: port first, improve later (GODOT_PLAN §7). Evidence in a port PR is the lockstep diff (first differing month and field, or "matches to month N") plus the unchanged JS hash pins; in a feature PR it is as rule 4 below, measured on the Godot build.
+
+## Implementation sequence (JS reference, 25 Nov 2026)
+
+> **JS reference note.** The sequence below and the GPT Sol handoff were written for the JavaScript build. Their research notes and acceptance intent carry over to the Godot successors; their build steps do not.
 
 | Priority | Scope and exit check |
 | --- | --- |
@@ -36,6 +51,8 @@ Use the public Long Century repository for project continuity. The owner reviews
 6. **Reconcile at the end of each work session.** Compare the ledger, current issues and PRs. Record landed work, unresolved failures and the next action. Put durable facts in GitHub so the next session can resume from the issue and branch.
 
 ## GPT Sol implementation handoff · 25 November 2026
+
+> **JS reference note.** Handoff for the JavaScript build; ticket numbers map to Godot in GODOT_TICKET_MAP.md. The research sources and the research-note rule still apply to Godot tickets.
 
 **Start with #31 / PR #32.** Read the ticket, PR checks and latest main before claiming anything on [board #1](https://github.com/PrinzKutlump/long-century/issues/1). Build 14 is the deployed reference. The construction changes already have passing automated checks on their reviewed commit. Reuse that work. Confirm the current head, base and checks, then place a multi-province order, advance until it commissions exactly once, and save/reload with an order in flight. Record build, device, viewport, tap count and result. Distinguish emulation from a physical phone. If physical evidence or owner merge is pending, leave that box open and take the next independent ticket, #27 / PRs #59 and #30. Never assign work to Claude while paused.
 

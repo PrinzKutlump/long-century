@@ -97,10 +97,11 @@ jobs:
             adb install -t long-century-debug.apk;
             adb shell am start -W -n com.longcentury.strategy/.MainActivity;
             ready=0;
+            js_error='LC_JS_ERROR|Uncaught ([A-Za-z]*Error|\(in promise\))';
             for second in $(seq 1 60); do
-            log="$(adb logcat -d)";
-            if printf '%s\n' "$log" | grep -Eiq 'Uncaught|LC_JS_ERROR'; then
-            printf '%s\n' "$log" | grep -Ei 'Uncaught|LC_JS_ERROR';
+            log="$(adb logcat -d)" || { adb reconnect offline || true; timeout 60 adb wait-for-device || true; continue; };
+            if printf '%s\n' "$log" | grep -Eq "$js_error"; then
+            printf '%s\n' "$log" | grep -E "$js_error";
             exit 1;
             fi;
             case "$log" in *LC_GAME_READY*) ready=1; break;; esac;

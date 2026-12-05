@@ -1,0 +1,739 @@
+{
+ "ticket": "GD6 #739",
+ "engineFiles": [
+  "world-provinces-1.js",
+  "world-provinces-2.js",
+  "world-provinces-3.js",
+  "world-provinces-4.js",
+  "world-provinces-5.js",
+  "world-provinces-6.js",
+  "world.js",
+  "defs.js",
+  "state.js",
+  "econ.js",
+  "freight.js",
+  "society.js",
+  "modern.js",
+  "politics.js",
+  "mil.js",
+  "theatre.js",
+  "diplo.js",
+  "events.js",
+  "history.js",
+  "regional.js",
+  "greatwar.js",
+  "build.js",
+  "ai.js",
+  "campaign.js",
+  "programmes.js",
+  "prog_tanzimat.js",
+  "turn.js"
+ ],
+ "skipped": {
+  "G": "the game state itself (GD7 dumps it every month)",
+  "ADJ": "adjacency cache, built by newGame from WORLD",
+  "_FG": "freight graph cache, built during play",
+  "TECH_FX": "WeakMap cache of tech effects",
+  "UID": "id counter, part of the game state"
+ },
+ "tables": [
+  {
+   "name": "WORLD_PROVINCES_1",
+   "file": "world-provinces-1.js",
+   "kind": "array",
+   "out": "WORLD_PROVINCES_1.json"
+  },
+  {
+   "name": "WORLD_PROVINCES_2",
+   "file": "world-provinces-2.js",
+   "kind": "array",
+   "out": "WORLD_PROVINCES_2.json"
+  },
+  {
+   "name": "WORLD_PROVINCES_3",
+   "file": "world-provinces-3.js",
+   "kind": "array",
+   "out": "WORLD_PROVINCES_3.json"
+  },
+  {
+   "name": "WORLD_PROVINCES_4",
+   "file": "world-provinces-4.js",
+   "kind": "array",
+   "out": "WORLD_PROVINCES_4.json"
+  },
+  {
+   "name": "WORLD_PROVINCES_5",
+   "file": "world-provinces-5.js",
+   "kind": "array",
+   "out": "WORLD_PROVINCES_5.json"
+  },
+  {
+   "name": "WORLD_PROVINCES_6",
+   "file": "world-provinces-6.js",
+   "kind": "array",
+   "out": "WORLD_PROVINCES_6.json"
+  },
+  {
+   "name": "RAIL_GAPS",
+   "file": "world.js",
+   "kind": "set",
+   "out": "RAIL_GAPS.json"
+  },
+  {
+   "name": "WORLD",
+   "file": "world.js",
+   "kind": "object",
+   "out": "WORLD.json"
+  },
+  {
+   "name": "GOODS",
+   "file": "defs.js",
+   "kind": "object",
+   "out": "GOODS.json"
+  },
+  {
+   "name": "GK",
+   "file": "defs.js",
+   "kind": "array",
+   "out": "GK.json"
+  },
+  {
+   "name": "RECIPE",
+   "file": "defs.js",
+   "kind": "object",
+   "out": "RECIPE.json"
+  },
+  {
+   "name": "FAC_IN",
+   "file": "defs.js",
+   "kind": "constant"
+  },
+  {
+   "name": "ARTISAN_GOODS",
+   "file": "defs.js",
+   "kind": "array",
+   "out": "ARTISAN_GOODS.json"
+  },
+  {
+   "name": "RGO_OUT",
+   "file": "defs.js",
+   "kind": "object",
+   "out": "RGO_OUT.json"
+  },
+  {
+   "name": "MINE_GOODS",
+   "file": "defs.js",
+   "kind": "set",
+   "out": "MINE_GOODS.json"
+  },
+  {
+   "name": "TERRAIN",
+   "file": "defs.js",
+   "kind": "object",
+   "out": "TERRAIN.json"
+  },
+  {
+   "name": "PTYPES",
+   "file": "defs.js",
+   "kind": "object",
+   "out": "PTYPES.json"
+  },
+  {
+   "name": "PTK",
+   "file": "defs.js",
+   "kind": "array",
+   "out": "PTK.json"
+  },
+  {
+   "name": "NEEDS",
+   "file": "defs.js",
+   "kind": "array",
+   "out": "NEEDS.json"
+  },
+  {
+   "name": "IDEOS",
+   "file": "defs.js",
+   "kind": "object",
+   "out": "IDEOS.json"
+  },
+  {
+   "name": "IK",
+   "file": "defs.js",
+   "kind": "array",
+   "out": "IK.json"
+  },
+  {
+   "name": "GOVS",
+   "file": "defs.js",
+   "kind": "object",
+   "out": "GOVS.json"
+  },
+  {
+   "name": "ECON",
+   "file": "defs.js",
+   "kind": "object",
+   "out": "ECON.json"
+  },
+  {
+   "name": "TRADE",
+   "file": "defs.js",
+   "kind": "object",
+   "out": "TRADE.json"
+  },
+  {
+   "name": "CITIZEN",
+   "file": "defs.js",
+   "kind": "object",
+   "out": "CITIZEN.json"
+  },
+  {
+   "name": "PARTY_OF",
+   "file": "defs.js",
+   "kind": "object",
+   "out": "PARTY_OF.json"
+  },
+  {
+   "name": "REFORMS",
+   "file": "defs.js",
+   "kind": "array",
+   "out": "REFORMS.json"
+  },
+  {
+   "name": "UNITS",
+   "file": "defs.js",
+   "kind": "object",
+   "out": "UNITS.json"
+  },
+  {
+   "name": "TECHS",
+   "file": "defs.js",
+   "kind": "array",
+   "out": "TECHS.json"
+  },
+  {
+   "name": "REGIONS",
+   "file": "defs.js",
+   "kind": "array",
+   "out": "REGIONS.json"
+  },
+  {
+   "name": "REGION",
+   "file": "defs.js",
+   "kind": "object",
+   "out": "REGION.json"
+  },
+  {
+   "name": "SEAREGS",
+   "file": "defs.js",
+   "kind": "array",
+   "out": "SEAREGS.json"
+  },
+  {
+   "name": "SEAREG",
+   "file": "defs.js",
+   "kind": "object",
+   "out": "SEAREG.json"
+  },
+  {
+   "name": "PRI_REC",
+   "file": "defs.js",
+   "kind": "array",
+   "out": "PRI_REC.json"
+  },
+  {
+   "name": "FIELDS",
+   "file": "defs.js",
+   "kind": "object",
+   "out": "FIELDS.json"
+  },
+  {
+   "name": "WARGOALS",
+   "file": "defs.js",
+   "kind": "object",
+   "out": "WARGOALS.json"
+  },
+  {
+   "name": "DAYS",
+   "file": "defs.js",
+   "kind": "constant"
+  },
+  {
+   "name": "SURN",
+   "file": "defs.js",
+   "kind": "object",
+   "out": "SURN.json"
+  },
+  {
+   "name": "CULG",
+   "file": "defs.js",
+   "kind": "object",
+   "out": "CULG.json"
+  },
+  {
+   "name": "MODEL_REV",
+   "file": "state.js",
+   "kind": "constant"
+  },
+  {
+   "name": "MONTHS",
+   "file": "state.js",
+   "kind": "array",
+   "out": "MONTHS.json"
+  },
+  {
+   "name": "LITM",
+   "file": "state.js",
+   "kind": "object",
+   "out": "LITM.json"
+  },
+  {
+   "name": "SAVE_SKIP",
+   "file": "state.js",
+   "kind": "set",
+   "out": "SAVE_SKIP.json"
+  },
+  {
+   "name": "SAVE_OWN_ONLY",
+   "file": "state.js",
+   "kind": "set",
+   "out": "SAVE_OWN_ONLY.json"
+  },
+  {
+   "name": "SAVE_SCHEMA",
+   "file": "state.js",
+   "kind": "constant"
+  },
+  {
+   "name": "SAVE_RULESET",
+   "file": "state.js",
+   "kind": "constant"
+  },
+  {
+   "name": "RAILK",
+   "file": "econ.js",
+   "kind": "constant"
+  },
+  {
+   "name": "GOOD_TECHS",
+   "file": "econ.js",
+   "kind": "object",
+   "out": "GOOD_TECHS.json"
+  },
+  {
+   "name": "IMPORT_POLICIES",
+   "file": "econ.js",
+   "kind": "array",
+   "out": "IMPORT_POLICIES.json"
+  },
+  {
+   "name": "CREDIT_MONTHS",
+   "file": "econ.js",
+   "kind": "constant"
+  },
+  {
+   "name": "BUILD_COST",
+   "file": "econ.js",
+   "kind": "object",
+   "out": "BUILD_COST.json"
+  },
+  {
+   "name": "METHG",
+   "file": "econ.js",
+   "kind": "object",
+   "out": "METHG.json"
+  },
+  {
+   "name": "METH",
+   "file": "econ.js",
+   "kind": "object",
+   "out": "METH.json"
+  },
+  {
+   "name": "METH_TECH",
+   "file": "econ.js",
+   "kind": "set",
+   "out": "METH_TECH.json"
+  },
+  {
+   "name": "PIPE",
+   "file": "econ.js",
+   "kind": "object",
+   "out": "PIPE.json"
+  },
+  {
+   "name": "FAC_LIT",
+   "file": "econ.js",
+   "kind": "constant"
+  },
+  {
+   "name": "A_TARGET",
+   "file": "econ.js",
+   "kind": "array",
+   "out": "A_TARGET.json"
+  },
+  {
+   "name": "PILOT_GOODS",
+   "file": "econ.js",
+   "kind": "array",
+   "out": "PILOT_GOODS.json"
+  },
+  {
+   "name": "FREIGHT",
+   "file": "freight.js",
+   "kind": "object",
+   "out": "FREIGHT.json"
+  },
+  {
+   "name": "EMIG_DEST",
+   "file": "society.js",
+   "kind": "array",
+   "out": "EMIG_DEST.json"
+  },
+  {
+   "name": "FRONTIER_C",
+   "file": "society.js",
+   "kind": "set",
+   "out": "FRONTIER_C.json"
+  },
+  {
+   "name": "RP_W",
+   "file": "society.js",
+   "kind": "object",
+   "out": "RP_W.json"
+  },
+  {
+   "name": "RES_QMAX",
+   "file": "society.js",
+   "kind": "constant"
+  },
+  {
+   "name": "CLERK_LITERACY",
+   "file": "society.js",
+   "kind": "constant"
+  },
+  {
+   "name": "MOD_REFORMS",
+   "file": "modern.js",
+   "kind": "array",
+   "out": "MOD_REFORMS.json"
+  },
+  {
+   "name": "MOD_BY",
+   "file": "modern.js",
+   "kind": "object",
+   "out": "MOD_BY.json"
+  },
+  {
+   "name": "MOD_GAP",
+   "file": "modern.js",
+   "kind": "constant"
+  },
+  {
+   "name": "MOD_START",
+   "file": "modern.js",
+   "kind": "object",
+   "out": "MOD_START.json"
+  },
+  {
+   "name": "MOD_INCL",
+   "file": "modern.js",
+   "kind": "object",
+   "out": "MOD_INCL.json"
+  },
+  {
+   "name": "MOD_INF",
+   "file": "modern.js",
+   "kind": "constant"
+  },
+  {
+   "name": "DORMANT",
+   "file": "politics.js",
+   "kind": "array",
+   "out": "DORMANT.json"
+  },
+  {
+   "name": "VOTEW",
+   "file": "politics.js",
+   "kind": "array",
+   "out": "VOTEW.json"
+  },
+  {
+   "name": "REF_SIDE",
+   "file": "politics.js",
+   "kind": "object",
+   "out": "REF_SIDE.json"
+  },
+  {
+   "name": "UNIFY",
+   "file": "politics.js",
+   "kind": "object",
+   "out": "UNIFY.json"
+  },
+  {
+   "name": "MEN",
+   "file": "mil.js",
+   "kind": "constant"
+  },
+  {
+   "name": "_SL",
+   "file": "mil.js",
+   "kind": "object",
+   "out": "_SL.json"
+  },
+  {
+   "name": "ELIG",
+   "file": "mil.js",
+   "kind": "constant"
+  },
+  {
+   "name": "STEAMW",
+   "file": "mil.js",
+   "kind": "array",
+   "out": "STEAMW.json"
+  },
+  {
+   "name": "GEN_AT",
+   "file": "mil.js",
+   "kind": "constant"
+  },
+  {
+   "name": "STANCES",
+   "file": "theatre.js",
+   "kind": "array",
+   "out": "STANCES.json"
+  },
+  {
+   "name": "STN",
+   "file": "theatre.js",
+   "kind": "object",
+   "out": "STN.json"
+  },
+  {
+   "name": "INT_N",
+   "file": "theatre.js",
+   "kind": "array",
+   "out": "INT_N.json"
+  },
+  {
+   "name": "TERR_IN",
+   "file": "theatre.js",
+   "kind": "object",
+   "out": "TERR_IN.json"
+  },
+  {
+   "name": "MISSIONS",
+   "file": "theatre.js",
+   "kind": "array",
+   "out": "MISSIONS.json"
+  },
+  {
+   "name": "MIS",
+   "file": "theatre.js",
+   "kind": "object",
+   "out": "MIS.json"
+  },
+  {
+   "name": "IND_K",
+   "file": "diplo.js",
+   "kind": "constant"
+  },
+  {
+   "name": "COAL_AT",
+   "file": "diplo.js",
+   "kind": "constant"
+  },
+  {
+   "name": "EV_MARGIN",
+   "file": "diplo.js",
+   "kind": "constant"
+  },
+  {
+   "name": "REPS_SHARE",
+   "file": "diplo.js",
+   "kind": "constant"
+  },
+  {
+   "name": "UNIFY_OF",
+   "file": "diplo.js",
+   "kind": "object",
+   "out": "UNIFY_OF.json"
+  },
+  {
+   "name": "EARLY_COL",
+   "file": "diplo.js",
+   "kind": "array",
+   "out": "EARLY_COL.json"
+  },
+  {
+   "name": "CONG_P",
+   "file": "diplo.js",
+   "kind": "constant"
+  },
+  {
+   "name": "IMPROVE_COST",
+   "file": "diplo.js",
+   "kind": "constant"
+  },
+  {
+   "name": "EVENTS",
+   "file": "events.js",
+   "kind": "array",
+   "out": "EVENTS.json"
+  },
+  {
+   "name": "HISTORY_DISPATCHES",
+   "file": "history.js",
+   "kind": "array",
+   "out": "HISTORY_DISPATCHES.json"
+  },
+  {
+   "name": "historicalAdvice",
+   "file": "history.js",
+   "kind": "object",
+   "out": "historicalAdvice.json"
+  },
+  {
+   "name": "historicalEvents",
+   "file": "regional.js",
+   "kind": "array",
+   "out": "historicalEvents.json"
+  },
+  {
+   "name": "COMPANY_DISTRICTS",
+   "file": "regional.js",
+   "kind": "array",
+   "out": "COMPANY_DISTRICTS.json"
+  },
+  {
+   "name": "COMPANY_TRANSFER",
+   "file": "regional.js",
+   "kind": "constant"
+  },
+  {
+   "name": "JULY_EXIT_WEAR",
+   "file": "greatwar.js",
+   "kind": "constant"
+  },
+  {
+   "name": "BLD",
+   "file": "build.js",
+   "kind": "object",
+   "out": "BLD.json"
+  },
+  {
+   "name": "BGRP",
+   "file": "build.js",
+   "kind": "object",
+   "out": "BGRP.json"
+  },
+  {
+   "name": "PC",
+   "file": "build.js",
+   "kind": "constant"
+  },
+  {
+   "name": "RAIL_NO_LAND",
+   "file": "build.js",
+   "kind": "constant"
+  },
+  {
+   "name": "GW",
+   "file": "build.js",
+   "kind": "array",
+   "out": "GW.json"
+  },
+  {
+   "name": "DEC",
+   "file": "build.js",
+   "kind": "array",
+   "out": "DEC.json"
+  },
+  {
+   "name": "AI_DEC",
+   "file": "build.js",
+   "kind": "object",
+   "out": "AI_DEC.json"
+  },
+  {
+   "name": "AGENDA_FOCUS",
+   "file": "campaign.js",
+   "kind": "object",
+   "out": "AGENDA_FOCUS.json"
+  },
+  {
+   "name": "AGENDA_METRICS",
+   "file": "campaign.js",
+   "kind": "object",
+   "out": "AGENDA_METRICS.json"
+  },
+  {
+   "name": "PUNJAB_CHALLENGE_MONTHS",
+   "file": "campaign.js",
+   "kind": "constant"
+  },
+  {
+   "name": "PROGRAMMES",
+   "file": "programmes.js",
+   "kind": "object",
+   "out": "PROGRAMMES.json"
+  },
+  {
+   "name": "PROG_EV_MARGIN",
+   "file": "programmes.js",
+   "kind": "constant"
+  },
+  {
+   "name": "TANZ_SECESSION_NEED",
+   "file": "prog_tanzimat.js",
+   "kind": "constant"
+  },
+  {
+   "name": "TANZ_ID",
+   "file": "prog_tanzimat.js",
+   "kind": "object",
+   "out": "TANZ_ID.json"
+  },
+  {
+   "name": "TANZ_ORTHODOX",
+   "file": "prog_tanzimat.js",
+   "kind": "array",
+   "out": "TANZ_ORTHODOX.json"
+  },
+  {
+   "name": "TANZ_PATRON",
+   "file": "prog_tanzimat.js",
+   "kind": "object",
+   "out": "TANZ_PATRON.json"
+  },
+  {
+   "name": "TANZ_OTT",
+   "file": "prog_tanzimat.js",
+   "kind": "object",
+   "out": "TANZ_OTT.json"
+  },
+  {
+   "name": "TANZ_EGY",
+   "file": "prog_tanzimat.js",
+   "kind": "object",
+   "out": "TANZ_EGY.json"
+  },
+  {
+   "name": "TANZ_PER",
+   "file": "prog_tanzimat.js",
+   "kind": "object",
+   "out": "TANZ_PER.json"
+  },
+  {
+   "name": "CMD_KINDS",
+   "file": "turn.js",
+   "kind": "object",
+   "out": "CMD_KINDS.json"
+  },
+  {
+   "name": "COMMAND_STALE",
+   "file": "turn.js",
+   "kind": "object",
+   "out": "COMMAND_STALE.json"
+  }
+ ]
+}

@@ -1,0 +1,14 @@
+{
+ "res": {
+  "n": "Residency",
+  "acc": 0.8
+ },
+ "limited": {
+  "n": "Limited citizenship",
+  "acc": 0.4
+ },
+ "culture": {
+  "n": "Culture only",
+  "acc": 0
+ }
+}

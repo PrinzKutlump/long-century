@@ -88,7 +88,7 @@ Milestones end on progress, not dates (owner, B75). The dates are estimates for 
 | G6 | Parity and switch | GD29, GD30 | **Gate 3:** every done ledger row works in Godot; owner plays on the A56 and says go. Then the JS game moves to `legacy/` | June |
 | G7 | Back to features and release | the paused backlog, re-issued as Godot tickets; closed test (RL7, 14 days, 12 testers), store listing | owner's release go | July to September |
 
-**Launch estimate:** about **September 2027** (range August to October), replacing 12 April 2027. This matches the cost review on #729. The owner can fix a target date or keep progress gates only.
+**Launch estimate:** about **September 2027** (range August to October), replacing 12 April 2027. This matches the cost review on #729. **Progress gates only, no fixed launch date** (owner, 5 Dec 2026: "progress gates"). The estimate is for planning; a phase starts when the gate before it holds.
 
 ## 7. Work rules during the port
 

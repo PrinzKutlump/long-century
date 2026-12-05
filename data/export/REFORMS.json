@@ -1,0 +1,163 @@
+[
+ {
+  "id": "slavery",
+  "k": "p",
+  "n": "Slavery",
+  "lv": [
+   "Allowed",
+   "Freedom of womb",
+   "Abolished"
+  ]
+ },
+ {
+  "id": "vote",
+  "k": "p",
+  "n": "Franchise",
+  "lv": [
+   "Landed",
+   "Wealth-weighted",
+   "Universal male",
+   "Universal"
+  ]
+ },
+ {
+  "id": "system",
+  "k": "p",
+  "n": "Voting system",
+  "lv": [
+   "Open ballot",
+   "Secret ballot"
+  ]
+ },
+ {
+  "id": "meet",
+  "k": "p",
+  "n": "Public meetings",
+  "lv": [
+   "Forbidden",
+   "Allowed"
+  ]
+ },
+ {
+  "id": "press",
+  "k": "p",
+  "n": "Press",
+  "lv": [
+   "State press",
+   "Censored",
+   "Free"
+  ]
+ },
+ {
+  "id": "unions",
+  "k": "p",
+  "n": "Trade unions",
+  "lv": [
+   "Forbidden",
+   "State-controlled",
+   "Free"
+  ]
+ },
+ {
+  "id": "parties",
+  "k": "p",
+  "n": "Political parties",
+  "lv": [
+   "Underground",
+   "Harassed",
+   "Non-secret ballot",
+   "Free"
+  ]
+ },
+ {
+  "id": "wage",
+  "k": "s",
+  "n": "Minimum wage",
+  "lv": [
+   "None",
+   "Trinket",
+   "Low",
+   "Acceptable",
+   "Good"
+  ],
+  "y": 1860
+ },
+ {
+  "id": "hours",
+  "k": "s",
+  "n": "Working hours",
+  "lv": [
+   "No limit",
+   "Fourteen hours",
+   "Twelve hours",
+   "Ten hours",
+   "Eight hours"
+  ],
+  "y": 1860
+ },
+ {
+  "id": "safety",
+  "k": "s",
+  "n": "Safety at work",
+  "lv": [
+   "None",
+   "Trinket",
+   "Low",
+   "Acceptable",
+   "Good"
+  ],
+  "y": 1870
+ },
+ {
+  "id": "unemp",
+  "k": "s",
+  "n": "Unemployment relief",
+  "lv": [
+   "None",
+   "Trinket",
+   "Low",
+   "Acceptable",
+   "Good"
+  ],
+  "y": 1880
+ },
+ {
+  "id": "pension",
+  "k": "s",
+  "n": "Pensions",
+  "lv": [
+   "None",
+   "Trinket",
+   "Low",
+   "Acceptable",
+   "Good"
+  ],
+  "y": 1880
+ },
+ {
+  "id": "health",
+  "k": "s",
+  "n": "Health care",
+  "lv": [
+   "None",
+   "Trinket",
+   "Low",
+   "Acceptable",
+   "Good"
+  ],
+  "y": 1880
+ },
+ {
+  "id": "school",
+  "k": "s",
+  "n": "Schools",
+  "lv": [
+   "None",
+   "Trinket",
+   "Low",
+   "Acceptable",
+   "Good"
+  ],
+  "y": 1850
+ }
+]
