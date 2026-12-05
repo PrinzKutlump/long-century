@@ -87,8 +87,9 @@ function placeLabels(sc){const l=$("#lbls"),pg=$("#plbl");if(!l||!pg||!G||!G.pli
 function legendHTML(){const m=UI.mode,c=me(),sw=(col,l)=>`<span><i class="sw" style="background:${col}"></i>${l}</span>`,H=heat;
  const S={pol:[sw(c.col,"Our land"),sw(hexMix(c.col,"#ffffff",.35),"A colony"),sw(hexMix(c.col,"#c0413a",.5),"Occupied"),sw("#ece4cf","Unclaimed")],dip:[sw("#5e9b5e","Us"),sw("#4f7fbf","Allies"),sw("#8fb8de","Our sphere"),sw("#c0413a","At war with us"),sw("#b9d4b0","Friendly"),sw("#e4b2a6","Cool")],pop:[sw(H(.15),"Few people"),sw(H(.9),"Crowded")],mil:[sw(H(.05),"Calm"),sw(H(.9),"Angry")],ind:[sw("#f0e2c0","No factories"),sw("#5a3d1e","Many factories")],rail:[sw("#f0e2c0","No railway"),sw("#24476b","Best railway")],ter:Object.keys(TERRAIN).map(k=>sw(TERC[k]||"#ccc",TERRAIN[k].n))};
  return`<button class="lgh" data-a="lg" aria-expanded="${!UI.lgmin}"><span>Key</span>${CHEV}</button><div class="lgb">${(S[m]||[]).join("")}<span class="muted">${esc(LEG[m])}</span></div>`;}
+// The Pixi Atlas uses this adjacency only to draw rail links.
 const atlasPixiBindings = {
- get G(){return G;}, get ADJ(){return ADJ;}, get SEAR_OF(){return SEAR_OF;},
+ get G(){return G;}, get ADJ(){return RAIL_ADJ;}, get SEAR_OF(){return SEAR_OF;},
  UI, WORLD, ACT, P, seenSet, friendly, navSheet, provColor,
  get bmOn(){return bmOn;}, onViewChange:()=>applyView(), onMapTap:(x,y)=>UI._mapTap&&UI._mapTap(x,y), onMapGesture:()=>UI._mapGesture&&UI._mapGesture(),
  labelLayout, provLabelItems,

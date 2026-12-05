@@ -1,3 +1,15 @@
+// Adjacent provinces whose straight rail segment leaves the drawn land.
+// This includes the Caspian, other sea gaps, and gaps in the schematic map.
+// Movement and freight can use WORLD adjacency independently of rail.
+const RAIL_GAPS = new Set([
+ "ADD|YEM", "ALG|AND", "AND|MOR", "ANK|DAM", "ANK|IST", "ARC|QUE", "ASW|DAM", "ASW|MEC",
+ "ATH|CAI", "ATH|TRP", "AVA|CAL", "BKH|TIF", "BKK|MLY", "BOG|GUA", "BUC|ODE", "CAI|DAM",
+ "COP|PSN", "COP|SLH", "EDO|TOH", "ERZ|ODE", "FIN|NOR", "FIN|STO", "FIN|URA", "IST|SMY",
+ "JIN|SEO", "KAZ|TIF", "KHA|MEC", "KYU|OSA", "MEX|YUC", "MOG|YEM", "MUK|PEK", "MUK|SEO",
+ "MUK|ULA", "MUS|SHI", "MUS|SND", "NEN|QUE", "ORE|TIF", "ORG|PLN", "ORG|SFO", "PEK|SEO",
+ "RIY|SHI", "TEH|TIF",
+]);
+
 const WORLD = {
  "w": 3000.0,
  "h": 1549,
