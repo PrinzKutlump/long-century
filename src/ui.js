@@ -12,7 +12,7 @@ function recordUIError(operation, error) {
  const type = UI_ERROR_TYPES.has(error?.name) ? error.name : "Error";
  if (UI_ERRORS.length === 50) UI_ERRORS.shift();
  UI_ERRORS.push(`${operation} (${type})`);
- const count = typeof document !== "undefined" && $("#ui-error-count");
+ const count = typeof document !== "undefined" && typeof document.querySelector === "function" && $("#ui-error-count");
  if (count) count.textContent = UI_ERRORS.length;
 }
 const fmt=v=>{const a=Math.abs(v),s=v<0?"−":"";return a>=1e6?s+(a/1e6).toFixed(a>=1e7?0:1)+"M":a>=1e4?s+Math.round(a/1e3)+"k":a>=1e3?s+(a/1e3).toFixed(1)+"k":s+Math.round(a);};
