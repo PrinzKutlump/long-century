@@ -3,7 +3,7 @@
 Generated from docs/LEDGER.json by tools/ledger.py. Do not edit by hand.
 Rules: docs/DEV_WORKFLOW.md section 'Feature ledger'. Done rows stay forever for later audits.
 
-Totals: done 39, partial 23, missing 9, unverified 67, closed 2  (audited 2026-11-25)
+Totals: done 40, partial 23, missing 9, unverified 66, closed 2  (audited 2026-11-25)
 
 ## A. Devlet-i Aliyye asks (Ottoman 1911+ game) as carried into the Long Century
 
@@ -93,7 +93,7 @@ Totals: done 39, partial 23, missing 9, unverified 67, closed 2  (audited 2026-1
 | B57 | Theatre orders stay, but commanding must be enjoyable with easy controls | unverified | from owner, Claude chat 27 Nov 2026 ("theater orders but make it enjoyable and easy controls") |  |
 | B44 | Director's review and plan v3: status, assignments, pending and why, technical path to a commercial game, market research, ratings, recommendations and options; modify the plan | done | from owner, Claude chat 27 Nov; done: PR #154 (review doc and plan v3), 28 Nov | 2026-11-28 |
 | B45 | Specialist leads under the main dev: music developer (era-accurate and licence-free music), creative and art developer (images, animation, map plans), history researcher (historical events for each country and region), quality-of-life developer | unverified | from owner, Claude chat 27 Nov |  |
-| B46 | Re-plan every earlier feature for the new scope (living 2.5D map, daily clock, Android app, online, AI art) and the move from the 1 MB single HTML file to a full game | unverified | from owner, Claude chat 27 Nov 2026 |  |
+| B46 | Re-plan every earlier feature for the new scope (living 2.5D map, daily clock, Android app, online, AI art) and the move from the 1 MB single HTML file to a full game | done | from owner, Claude chat 27 Nov 2026; re-plan = plan v3 (B58), PLAN_1_0, PLAN_1_1 and docs/README.md (DOC2 #664); marked done by Claude 5 Dec 2026, owner may reopen | 2026-12-05 |
 | B47 | The number of provinces must match the historical number | unverified | from owner, Claude chat 27 Nov 2026 |  |
 | B48 | Sea areas are needed (sea zones for fleets, trade and blockades) | unverified | from owner, Claude chat 27 Nov 2026 |  |
 | B49 | Historical great projects added for each region and nation | unverified | from owner, Claude chat 27 Nov 2026; follow-up #494 |  |

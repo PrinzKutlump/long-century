@@ -546,8 +546,10 @@
   {
    "id": "B46",
    "ask": "Re-plan every earlier feature for the new scope (living 2.5D map, daily clock, Android app, online, AI art) and the move from the 1 MB single HTML file to a full game",
-   "status": "unverified",
-   "note": "from owner, Claude chat 27 Nov 2026"
+   "status": "done",
+   "note": "from owner, Claude chat 27 Nov 2026; re-plan = plan v3 (B58), PLAN_1_0, PLAN_1_1 and docs/README.md (DOC2 #664); marked done by Claude 5 Dec 2026, owner may reopen",
+   "done": "2026-12-05",
+   "nosrc": true
   },
   {
    "id": "B47",
