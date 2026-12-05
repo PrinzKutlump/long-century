@@ -99,7 +99,7 @@ jobs:
             ready=0;
             js_error='LC_JS_ERROR|Uncaught ([A-Za-z]*Error|\(in promise\))';
             for second in $(seq 1 60); do
-            log="$(adb logcat -d)";
+            log="$(adb logcat -d)" || { adb reconnect offline || true; timeout 60 adb wait-for-device || true; continue; };
             if printf '%s\n' "$log" | grep -Eq "$js_error"; then
             printf '%s\n' "$log" | grep -E "$js_error";
             exit 1;
