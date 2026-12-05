@@ -2,7 +2,7 @@
 
 > **Godot (owner, 5 Dec 2026, ledger B122 and B123, #730; reworked by GD31 #733).** 1.0 is built in Godot: simulation in C#, map and screens in GDScript. What 1.0 is (§1), the roles (§2), the night shift (§3), the rhythm (§4), done (§6) and the province count (§7a) still hold, read in Godot terms below. The milestones M0–M4 in §5 were the JS plan and are kept as a **JS reference** record; the Godot milestones are §5G. Top plan: [GODOT_PLAN.md](GODOT_PLAN.md).
 
-Status: approved direction (plan v3, B58) turned into a work plan on 27 Nov 2026 (Claude, ledger B59). Launch target: **Google Play, about September 2027 on Godot** (was 12 April 2027 on the JS engine; see GODOT_PLAN.md §6). What comes after 1.0 is in `docs/PLAN_1_1.md`. Every open ticket carries a milestone label (`M0` to `M4` or `v1.1`) and one agent label (`for:codex`, `for:aistudio`, `for:owner`, `for:claude`).
+Status: approved direction (plan v3, B58) turned into a work plan on 27 Nov 2026 (Claude, ledger B59). Launch target: **Google Play on Godot, when the gates hold (no fixed date; estimate about September 2027)** (was 12 April 2027 on the JS engine; see GODOT_PLAN.md §6). What comes after 1.0 is in `docs/PLAN_1_1.md`. Every open ticket carries a milestone label (`M0` to `M4` or `v1.1`) and one agent label (`for:codex`, `for:aistudio`, `for:owner`, `for:claude`).
 
 ## 1. What 1.0 is
 
@@ -59,7 +59,7 @@ Work limits: at most 3 tickets in progress at once (Codex 2, AI Studio 1). Ready
 
 ### 5G. Milestones in Godot (5 Dec 2026)
 
-Progress gates, not dates (owner, B75); the dates are estimates from GODOT_PLAN §6. Ticket list: GODOT_PLAN §8.
+Progress gates, not dates (owner, B75; confirmed for Godot 5 Dec 2026: "progress gates", no fixed launch date); the dates are estimates from GODOT_PLAN §6. Ticket list: GODOT_PLAN §8.
 
 | Milestone | Godot phase | What the owner can check | Tickets | Estimate |
 |---|---|---|---|---|
@@ -315,7 +315,7 @@ Tickets per milestone and agent:
 | C# does not run well on the A56 | GD2 fails in week one | GDScript for everything, phase G3 slower (GODOT_PLAN §3.1) |
 | Port drifts from the JS game | lockstep diff differs in a module | shared maths helpers; 8-seed bands as the fallback test (GODOT_PLAN §4) |
 | A long port with nothing new for the owner | no visible change for weeks | map prototype in G1; screens start in February on ported parts |
-| Five hero nations too much for M2 | M2 gate missed by more than a week | Prussia and the USA finish in M3; launch date holds |
+| Five hero nations too much for M2 | M2 gate missed by more than a week | Prussia and the USA finish in M3; launch follows the gates (no fixed date) |
 | Codex or AI Studio limits run out | no PRs for 3 days | the night shift keeps testing; owner reorders Ready; Claude covers one blocking ticket |
 | About 400 provinces too slow or too small to tap on the A56 | HP2 #148 scale test at 450 misses budgets in M1 | settle the count lower (350) before the data tickets start; map level of detail; quarterly updates for small provinces |
 | Closed-test dropouts | fewer than 12 testers active | recruit 25 to 30; the 14-day clock restarts only if under 12 |
@@ -365,5 +365,4 @@ Full historical unit census (2,164 first-level units, 1836–1936) and grouping 
 - Approve the province list from HP1 #147 (about 400).
 - Check the government service conduct rules before any revenue.
 - Add `ottoman1911.html` to the repository (#83).
-- Close the paused JS tickets marked "owner to close" in GODOT_TICKET_MAP.md (29 of 184).
-- Fixed launch date, or progress gates only (estimate about September 2027).
+- ~~Close the paused JS tickets marked "owner to close"~~: done 5 Dec 2026 (owner: "close if needed").

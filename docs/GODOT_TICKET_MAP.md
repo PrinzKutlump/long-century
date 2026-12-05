@@ -28,7 +28,7 @@ Status: 5 Dec 2026 (Claude, ticket GD31 #733, ledger B122 and B123). Every issue
 
 ## 3. Every paused ticket
 
-Count on 5 Dec 2026: 184 (165 issues, 19 pull requests). 155 go to a Godot ticket, 29 are for the owner to close.
+Count on 5 Dec 2026: 184 (165 issues, 19 pull requests). 155 go to a Godot ticket, 29 are for the owner to close. The owner approved closing them on 5 Dec 2026 ("close if needed"); they were closed with a comment pointing here.
 
 | # | Kind | Ticket | Godot successor |
 |---|---|---|---|

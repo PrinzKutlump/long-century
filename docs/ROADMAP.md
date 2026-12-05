@@ -445,7 +445,6 @@ What was built or planned for a 1 MB single-file, monthly, text-first web game, 
 | Decision | Ticket | Needed before |
 |---|---|---|
 | Godot map passes the A56 test | GD5 #738 | G2 and the map art work |
-| Fixed launch date or progress gates only (estimate about September 2027) | GODOT_PLAN §6 | G7 planning |
 | Modern UI design approval | #92 | Page rebuilds |
 | Add `ottoman1911.html` to the repo | #83 | Ottoman parity tickets |
 | Store account and release timing | #95 | Stage I |
