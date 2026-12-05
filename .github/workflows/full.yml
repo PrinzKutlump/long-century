@@ -40,6 +40,7 @@ jobs:
               if [ $rc -eq 0 ] && ! grep -qE '^(FAIL|FAILED|ERROR)\b' "/tmp/logs/$f.log"; then
                 echo "- PASS $f" >> "$GITHUB_STEP_SUMMARY"
               else
+                echo "$f" >> /tmp/logs/failed.txt
                 echo "- FAIL $f" >> "$GITHUB_STEP_SUMMARY"
                 echo '```' >> "$GITHUB_STEP_SUMMARY"; tail -20 "/tmp/logs/$f.log" | tee -a "$GITHUB_STEP_SUMMARY"; echo '```' >> "$GITHUB_STEP_SUMMARY"
                 fail=1
