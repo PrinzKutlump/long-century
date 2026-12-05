@@ -10,7 +10,7 @@ def read_src(f):
         return open("src/"+f,encoding="utf8").read()
     js="process.stdout.write(require('./scripts/transpile-engine.cjs').readEngineFile(process.cwd(),process.argv[1]))"
     return subprocess.run(["node","--no-warnings","-e",js,f],check=True,capture_output=True,text=True).stdout
-css="\n".join(open("src/"+f,encoding="utf8").read() for f in ["ui.css","ui3.css"])
+css="\n".join(open("src/"+f,encoding="utf8").read() for f in ["styles/tokens.css","ui.css","ui3.css"])
 with open("src/vendor/pako.js", encoding="utf8") as source:
     compression = source.read()
 with open("src/vendor/pako-LICENSE.txt", encoding="utf8") as source:
