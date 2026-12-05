@@ -3,7 +3,7 @@
 Generated from docs/LEDGER.json by tools/ledger.py. Do not edit by hand.
 Rules: docs/DEV_WORKFLOW.md section 'Feature ledger'. Done rows stay forever for later audits.
 
-Totals: done 44, partial 23, missing 9, unverified 68, closed 2  (audited 2026-11-25)
+Totals: done 44, partial 23, missing 9, unverified 69, closed 2  (audited 2026-11-25)
 
 ## A. Devlet-i Aliyye asks (Ottoman 1911+ game) as carried into the Long Century
 
@@ -160,3 +160,4 @@ Totals: done 44, partial 23, missing 9, unverified 68, closed 2  (audited 2026-1
 | B115 | Further agent workflow techniques, all approved (owner's words: 'Approve all, check if other techniques to improve token efficiency, quality and better workflow'): finish PRs in review first, one representative map scene, review only the new diff, replayable bug saves, escalation after two failures, cost per accepted change, review round cap, phone-check packet, ledger conflict fix, repo agent definitions and read guard, shorter CLAUDE.md, file-overlap warning | unverified | from from owner, Claude chat 5 Dec 2026; issue #707; tickets #708-#714 |  |
 | B116 | AI Studio instruction set: how to work, tokens, model ladder from Gemini 4 Hydrogen to Flash and lower, scheduling and automation (owner's words: 'Prepare a detailed instruction set for aistudio to how to work and how to use token and scheduling and automation. How should it go from hydrogen to flash and lower to keep working.') | done | from from owner, Claude chat 5 Dec 2026; #718; ticket #719; AI Studio instruction set merged (AISOPS1, #719) | 2026-12-05 |
 | B117 | Coordination bug: /claim and /blocked comments dropped when events queue in one concurrency group (found 5 Dec 2026 on #377) | done | from agent finding, Claude chat 5 Dec 2026; ticket #716; PR #717 merged: comment commands get their own concurrency group | 2026-12-05 |
+| B121 | Prepare a comprehensive phone test when current changes are complete | unverified | from owner, chat 5 Dec 2026 (#725) |  |
