@@ -11,14 +11,16 @@ function strength(a){const c=G.c[a.o];let s=0;for(const u of a.u){const st=uStat
 function landUnits(c){let n=0;for(const a of G.armies)if(a.o===c.tag&&!a.naval&&!a.reb)n+=a.u.length;return n;}
 /* what the armies eat and wear out, bought on the market by the state */
 function milDemand(c){const d={},add=(g,q)=>{if(goodOK(c,g)&&q>0)d[g]=(d[g]||0)+q;};let men=0;
- for(const a of G.armies){if(a.o!==c.tag||a.reb)continue;const war=c.war.length>0;for(const u of a.u){const U=UNITS[u.k];for(const g in U.sup)add(g,U.sup[g]*(war?1.6:.6)*(.5+.5*c.sp.mil)*(U.land?12:6));if(U.land&&!u.mob)men+=MEN*u.str;if(u.str<1){for(const g in U.cost)add(g,U.cost[g]*Math.min(.15,1-u.str)*1.2);}}}
+ for(const a of G.armies){if(a.o!==c.tag||a.reb)continue;const war=c.war.length>0;for(const u of a.u){const U=UNITS[u.k];for(const g in U.sup)add(g,U.sup[g]*(war?1.6:.6)*(.5+.5*c.sp.mil)*(U.land?12:6));if(U.land&&!u.mob)men+=MEN*u.str;if(u.str<1){
+   for(const g in U.cost)add(g,U.cost[g]*Math.min(.15,1-u.str)*1.2);}}}
  for(const r of c.recq||[])for(const g in r.left)add(g,Math.min(r.left[g],UNITS[r.k].cost[g]*.6+.01)*12);
  c._men=men;const k=d;for(const g in k)k[g]/=12;return d;}
 function recruitmentCheck(c,k,pid){const U=UNITS[k];if(!U)return{ok:false,txt:"Unknown unit."};if(U.tech&&!c.tech[U.tech])return{ok:false,txt:"We lack the technology."};
  const site=P(pid);
  if(!site||site.o!==c.tag||site.ctl!==c.tag)return {ok:false,txt:"Requires a province under our control."};
  if(U.land){const sol=(c.stat.N&&c.stat.N.SOL)||0,men=(c._men||0)+MEN*((c.recq||[]).filter(r=>UNITS[r.k].land).length+1);if(sol<men*.85)return{ok:false,txt:"Not enough soldiers: the conscription pool is "+Math.round(sol)+"k men."};}
- else if(!P(pid).sea||P(pid).o!==c.tag)return{ok:false,txt:"Ships need a port of our own."};else if(["iron","cru","bb"].includes(k)&&(P(pid).port||0)<2)return{ok:false,txt:"This ship needs a naval base of level 2."};else if(k==="bb"&&bxl(P(pid),"dock")<1)return{ok:false,txt:"Dreadnoughts need a dry dock."};
+ else if(!P(pid).sea||P(pid).o!==c.tag)return{ok:false,txt:"Ships need a port of our own."};else if(["iron","cru","bb"].includes(k)&&(P(pid).port||0)<2)return{ok:false,txt:"This ship needs a naval base of level 2."};else if(k==="bb"&&bxl(P(pid),"dock")<1)return{ok:false,
+   txt:"Dreadnoughts need a dry dock."};
  return {ok:true};}
 function recruit(c,k,pid){
  const check=recruitmentCheck(c,k,pid);if(!check.ok)return check;
@@ -36,10 +38,12 @@ function depPort(a,p){let u=a.loc;for(const v of p){if(!ADJ[u].includes(v))retur
 const opposed=a=>{const p=P(a.loc);return!!p.o&&hostile(a.o,p.ctl||p.o);};
 /* a land army starting a sea leg locks room in the port; arriving on land releases it */
 function leg(a){if(a.naval)return true;const v=a.path[0],sea=v!=null&&!ADJ[a.loc].includes(v);if(!sea){if(a.tr){a.tr=null;if(opposed(a))a.lnd=2;}return true;}if(a.tr)return true;
- const need=a.u.length,have=portCaps(a.o,a)[a.loc]||0;if(have<need-.01){a.path=[];a.dest=null;a.eta=0;if(a.o===G.player)msg("war","The army cannot sail from "+P(a.loc).n+": it needs room for "+need+" brigades and the transports there have room for "+Math.floor(have)+".");return false;}a.tr={p:a.loc,n:need};return true;}
+ const need=a.u.length,have=portCaps(a.o,a)[a.loc]||0;if(have<need-.01){a.path=[];a.dest=null;a.eta=0;if(a.o===G.player)msg("war","The army cannot sail from "+P(a.loc).n+": it needs room for "+need+" brigades and the transports there have room for "+Math.floor(have)+".");
+   return false;}a.tr={p:a.loc,n:need};return true;}
 /* why can or can't this army reach a province: for the army panel */
 function seaCheck(a,to){const p=findPath(a,to),d=p?depPort(a,p):null;if(p&&!d)return{ok:1,path:p};const need=a.u.length;if(p)return{ok:1,path:p,sea:1,port:d,need,have:portCaps(a.o,a)[d]||0};
- const q=findPath(a,to,1),e=q&&depPort(a,q);if(!q||!e)return{ok:0,txt:"No way through: the road is blocked by wasteland or foreign land."};const have=portCaps(a.o,a)[e]||0;return{ok:0,port:e,need,have,txt:"Crossing water from "+P(e).n+" needs room for "+need+" brigades; the transports there have room for "+Math.floor(have)+". Build transports in that port."};}
+ const q=findPath(a,to,1),e=q&&depPort(a,q);if(!q||!e)return{ok:0,txt:"No way through: the road is blocked by wasteland or foreign land."};const have=portCaps(a.o,a)[e]||0;return{ok:0,port:e,need,have,
+   txt:"Crossing water from "+P(e).n+" needs room for "+need+" brigades; the transports there have room for "+Math.floor(have)+". Build transports in that port."};}
 /* supply: each province feeds a limited number of units; an army cut off from our side's land is starved of organisation */
 const supLim=p=>(TERRAIN[p.t].sup||6)+p.rail*3+p.fort*2+bxl(p,"depot")*2,railK=p=>1+.15*p.rail+.06*bxl(p,"depot");
 let _SL={landAt:{},navAt:{},navP:{},c:{}};
@@ -57,8 +61,10 @@ function findPath(a,to,any){const tag=a.o,naval=a.naval,reb=a.reb&&a.reb.vs,star
   for(const[v,w]of edges){if(seen.has(v))continue;if(!naval&&!canEnter(tag,v,reb))continue;if(naval&&!P(v).sea)continue;const nd=d+w;if(dist[v]==null||nd<dist[v]){dist[v]=nd;prev[v]=u;Q.push([nd,v]);}}}
  if(dist[to]==null)return null;const path=[];let x=to;while(x!==start){path.unshift(x);x=prev[x];}return path;}
 function orderMove(a,to){const p=findPath(a,to);if(!p)return false;a.path=p;a.dest=to;if(!leg(a))return false;a.eta=edgeTime(a,a.loc,p[0]);return true;}
-function edgeTime(a,u,v){const sea=!ADJ[u].includes(v);if(sea){const e=SEAADJ[u].find(x=>x[0]===v),n=a.path[1],pv=P(v);return(e?e[1]:1)+(!a.naval&&pv.o&&(n==null||ADJ[v].includes(n))&&hostile(a.o,pv.ctl||pv.o)?1:0);}const c=G.c[a.o],sp=Math.min(...a.u.map(x=>UNITS[x.k].sp))*(1+(c?techFx(c,"move"):0))*(1+.1*((a.gen&&a.gen.mv)||0))*(1+.12*((a.it==null?1:a.it)-1));return Math.max(1,Math.round(TERRAIN[P(v).t].move/railK(P(v))/sp));}
-function moveTick(){for(const a of G.armies){if(!a.path.length||a._fought)continue;if(a.hold>0){a.hold--;continue;}a.dig=0;if(a.naval&&a.u.length){const key=a.loc+">"+a.path[0];if(a._ic!==key){a._ic=key;if(laneIntercept(a)){a._fought=1;continue;}}}a.eta--;if(a.eta>0)continue;const nx=a.path.shift();a.loc=nx;a.siege=0;a._mv=1;if(a.path.length){if(leg(a))a.eta=edgeTime(a,nx,a.path[0]);}else{leg(a);a.dest=null;a._ic=null;}
+function edgeTime(a,u,v){const sea=!ADJ[u].includes(v);if(sea){const e=SEAADJ[u].find(x=>x[0]===v),n=a.path[1],pv=P(v);return(e?e[1]:1)+(!a.naval&&pv.o&&(n==null||ADJ[v].includes(n))&&hostile(a.o,pv.ctl||pv.o)?1:0);}const c=G.c[a.o],
+  sp=Math.min(...a.u.map(x=>UNITS[x.k].sp))*(1+(c?techFx(c,"move"):0))*(1+.1*((a.gen&&a.gen.mv)||0))*(1+.12*((a.it==null?1:a.it)-1));return Math.max(1,Math.round(TERRAIN[P(v).t].move/railK(P(v))/sp));}
+function moveTick(){for(const a of G.armies){if(!a.path.length||a._fought)continue;if(a.hold>0){a.hold--;continue;}a.dig=0;if(a.naval&&a.u.length){const key=a.loc+">"+a.path[0];if(a._ic!==key){a._ic=key;if(laneIntercept(a)){a._fought=1;continue;}}}a.eta--;
+  if(a.eta>0)continue;const nx=a.path.shift();a.loc=nx;a.siege=0;a._mv=1;if(a.path.length){if(leg(a))a.eta=edgeTime(a,nx,a.path[0]);}else{leg(a);a.dest=null;a._ic=null;}
   if(a.path.length&&G.armies.some(b=>b.loc===nx&&!b.naval===!a.naval&&hostile(armyTag(a),armyTag(b))&&b.u.length))a.path=[];}}
 /* battles: friendly tags fight as one side; a land battle runs three rounds a month and goes on until one side cannot hold its front (at most four months). Battles in progress are plain data in G.bt */
 function battleTick(){G.bt=G.bt||[];
@@ -101,10 +107,12 @@ function landFight(p,A,D,rec){const width=Math.max(2,Math.round(10*TERRAIN[p.t].
  rec.m++;rec.la+=lossA;rec.ld+=lossD;const sA=share(A),sD=share(D);
  if(!brk&&rec.m<4){for(const arr of[A,D])for(const a of arr){a._fought=1;a.bt=1;a.lnd=0;}
   casualty2(A,lossA*MEN);casualty2(D,lossD*MEN);const inv=A.concat(D).some(a=>a.o===G.player);
-  if(inv){const me=A.some(a=>a.o===G.player)?A:D,fo=me===A?D:A,n1=me.reduce((s,a)=>s+a.u.length,0),n2=fo.reduce((s,a)=>s+a.u.length,0);msg("war","Battle of "+p.n+", month "+rec.m+": "+n1+" of our brigades against "+n2+" of "+nameOf(leadTag(fo))+(p.ctl===leadTag(me)||p.o===leadTag(me)?", holding the ground":", attacking")+". Losses so far: "+Math.round((me===A?rec.la:rec.ld)*MEN)+"k ours, "+Math.round((me===A?rec.ld:rec.la)*MEN)+"k theirs.");}
+  if(inv){const me=A.some(a=>a.o===G.player)?A:D,fo=me===A?D:A,n1=me.reduce((s,a)=>s+a.u.length,0),n2=fo.reduce((s,a)=>s+a.u.length,0);msg("war","Battle of "+p.n+", month "+rec.m+": "+n1+" of our brigades against "+n2+" of "+nameOf(leadTag(fo))+(p.ctl===leadTag(me)||
+    p.o===leadTag(me)?", holding the ground":", attacking")+". Losses so far: "+Math.round((me===A?rec.la:rec.ld)*MEN)+"k ours, "+Math.round((me===A?rec.ld:rec.la)*MEN)+"k theirs.");}
   return false;}
  const attWin=brk?(sD<=BRK&&(sA>BRK||sA>sD)):avgOrg(D)<avgOrg(A);
- const win=attWin?A:D,lose=attWin?D:A,cav=win.reduce((s,a)=>s+a.u.filter(u=>u.k==="cav").length,0),ln=lose.reduce((s,a)=>s+a.u.length,0),lc=lose.reduce((s,a)=>s+a.u.filter(u=>u.k==="cav").length,0),pur=Math.min(.25,cav/Math.max(1,ln)*.12)*(1-Math.min(.5,lc/Math.max(1,ln)*1.5));let pl=0;const sk=attWin?rec.sD:rec.sA;
+ const win=attWin?A:D,lose=attWin?D:A,cav=win.reduce((s,a)=>s+a.u.filter(u=>u.k==="cav").length,0),ln=lose.reduce((s,a)=>s+a.u.length,0),lc=lose.reduce((s,a)=>s+a.u.filter(u=>u.k==="cav").length,0),pur=Math.min(.25,cav/Math.max(1,ln)*.12)*(1-Math.min(.5,lc/Math.max(1,
+   ln)*1.5));let pl=0;const sk=attWin?rec.sD:rec.sA;
  if(pur>0)for(const a of lose)for(const u of a.u){const l=u.str*pur*(.5+rng()*.5);u.str-=l;pl+=l;sk[thTypeOf(u)]+=l;}rec.pl=pl;rec.pc=cav;if(attWin)rec.ld+=pl;else rec.la+=pl;casualty2(A,(lossA+(attWin?0:pl))*MEN);casualty2(D,(lossD+(attWin?pl:0))*MEN);
  const G0=G.bs=G.bs||{n:0,m:0};G0.n++;G0.m+=rec.m;
  settle(p,A,D,attWin,false,rec.la,rec.ld,rec);return true;}
@@ -119,7 +127,9 @@ function settle(p,A,D,attWin,naval,lossA,lossD,rec){const win=attWin?A:D,lose=at
  if((A.concat(D).some(a=>a.o===G.player)&&(!naval||big))||menA+menD>60)msg("war",nm+": "+nameOf(wt)+" defeats "+nameOf(lt)+(rec.m>1?" after "+rec.m+" months":"")+" ("+Math.round(menA)+"k against "+Math.round(menD)+"k lost).");}
 const avgOrg=arr=>{let a=0,b=0;for(const x of arr)for(const u of x.u){a+=u.org*u.str;b+=u.str;}return b?a/b:0;};
 const nameOf=t=>t==="REB"?"the rebels":G.c[t]?G.c[t].n:t;
-function retreatTo(a,from){const tag=armyTag(a);let best=null,bv=-1e9;if(a.naval){for(const[v]of SEAADJ[from]){const p=P(v);if(!p.sea||p.waste)continue;const own=p.ctl===tag||friendly(tag,p.ctl||"");const enemy=G.armies.some(b=>b.loc===v&&b.naval&&b.u.length&&hostile(tag,armyTag(b)));const s=(own?20:0)+(enemy?-60:0)+(p.port||0)*3+rng();if(s>bv){bv=s;best=v;}}return best;}for(const v of ADJ[from]){const p=P(v);if(p.waste)continue;const own=a.reb?p.ctl==="REB":(p.ctl===tag||friendly(tag,p.ctl||""));if(!own)continue;const enemy=G.armies.some(b=>b.loc===v&&hostile(tag,armyTag(b)));const s=(enemy?-50:0)+(p.ctl===tag?10:0)+rng();if(s>bv){bv=s;best=v;}}return best;}
+function retreatTo(a,from){const tag=armyTag(a);let best=null,bv=-1e9;if(a.naval){for(const[v]of SEAADJ[from]){const p=P(v);if(!p.sea||p.waste)continue;const own=p.ctl===tag||friendly(tag,p.ctl||"");const enemy=G.armies.some(b=>b.loc===v&&b.naval&&b.u.length&&hostile(tag,
+  armyTag(b)));const s=(own?20:0)+(enemy?-60:0)+(p.port||0)*3+rng();if(s>bv){bv=s;best=v;}}return best;}for(const v of ADJ[from]){const p=P(v);if(p.waste)continue;const own=a.reb?p.ctl==="REB":(p.ctl===tag||friendly(tag,p.ctl||""));if(!own)continue;
+  const enemy=G.armies.some(b=>b.loc===v&&hostile(tag,armyTag(b)));const s=(enemy?-50:0)+(p.ctl===tag?10:0)+rng();if(s>bv){bv=s;best=v;}}return best;}
 function casualty(tag,men){if(tag==="REB"||!G.c[tag]||men<=0)return;const c=G.c[tag];c.we=Math.min(100,c.we+men/Math.max(100,(c.stat.pop||1)*.004)*2);
  let pool=0;const L=[];for(const p of provsOf(tag))for(const q of p.pops)if(q.t==="SOL"){pool+=q.n;L.push(q);}if(pool>0)for(const q of L)q.n=Math.max(0,q.n-men*q.n/pool);}
 /* sieges and occupation */
@@ -132,17 +142,22 @@ function siegeTick(){for(const a of G.armies){if(a.naval||!a.u.length||a.path.le
 /* armies in the field */
 const STEAMW=["iron","cru","bb"];
 /* sea zones where steam warships can coal: any friendly port, a level-2 naval base and its neighbours, a coaling station and the zones two or three away */
-function coalZones(tag){const S=_SL.cz=_SL.cz||{};if(S[tag])return S[tag];const z={};for(const p of G.plist){if(!p.sea||!p.o||(p.ctl!==tag&&!friendly(tag,p.ctl||"")))continue;const l=bxl(p,"coal"),rad=l?1+l:(p.port||0)>=2?1:0;z[p.id]=1;let fr=[p.id];for(let h=1;h<=rad;h++){const nx=[];for(const id of fr)for(const[v]of SEAADJ[id])if(z[v]==null){z[v]=1;nx.push(v);}fr=nx;}}return S[tag]=z;}
+function coalZones(tag){const S=_SL.cz=_SL.cz||{};if(S[tag])return S[tag];const z={};for(const p of G.plist){if(!p.sea||!p.o||(p.ctl!==tag&&!friendly(tag,p.ctl||"")))continue;const l=bxl(p,"coal"),rad=l?1+l:(p.port||0)>=2?1:0;z[p.id]=1;let fr=[p.id];for(let h=1;h<=rad;
+  h++){const nx=[];for(const id of fr)for(const[v]of SEAADJ[id])if(z[v]==null){z[v]=1;nx.push(v);}fr=nx;}}return S[tag]=z;}
 function armyMonth(){for(const a of G.armies){a._fought=0;a._lost=0;a.bt=0;}moveTick();battleTick();siegeTick();blockadeMonth();for(const a of G.armies){if(a.tr&&!a.path.length)a.tr=null;if(a.lnd>0)a.lnd--;if(!a.naval)a.dig=a.path.length||a._mv||a._lost?0:Math.min(a.dc||3,(a.dig||0)+1);a._mv=0;}
- const ld={},landAt={},navAt={},navP={};for(const a of G.armies)if(a.u.length&&!a.reb){if(a.naval){if(a.u.some(isWarship)&&!a.path.length)(navAt[a.loc]=navAt[a.loc]||[]).push(a.o);if(!(a.o in navP))navP[a.o]=navalPower(a.o);}else{const k=a.o+a.loc;ld[k]=(ld[k]||0)+a.u.length;(landAt[a.loc]=landAt[a.loc]||[]).push(a.o);}}
+ const ld={},landAt={},navAt={},navP={};for(const a of G.armies)if(a.u.length&&!a.reb){if(a.naval){if(a.u.some(isWarship)&&!a.path.length)(navAt[a.loc]=navAt[a.loc]||[]).push(a.o);if(!(a.o in navP))navP[a.o]=navalPower(a.o);}else{const k=a.o+a.loc;ld[k]=(ld[k]||
+   0)+a.u.length;(landAt[a.loc]=landAt[a.loc]||[]).push(a.o);}}
  _SL={landAt,navAt,navP,c:{}};
  for(const a of G.armies){if(!a.u.length)continue;const c=G.c[a.o],p=P(a.loc),land=!a.naval,gk=a.naval?["timber"]:["arms","ammo","canned"].filter(g=>c&&goodOK(c,g)),sup0=c&&c.fill?Math.min(1,...gk.map(g=>c.fill[g]==null?1:c.fill[g])):.7;let sup=sup0;
   if(land&&!a.reb&&c){const sl=supplyLine(a);sup=1-(1-sup0)*Math.min(1,sl.hops/4);if(sl.ok)a.cut=0;else a.cut=(a.cut||0)+1;}
   if(land&&!a.reb&&a.pri!=null&&a.pri!==1)sup=clamp(sup+(a.pri-1)*.08,0,1);const n=land?ld[a.o+a.loc]||0:0,over=(land?Math.max(0,n-supLim(p))/Math.max(1,n):0)*(a.dc>3?.6:1);
-  const hf=a.naval&&!a.reb&&c&&a.u.some(u=>STEAMW.includes(u.k))&&!coalZones(a.o)[a.loc];for(const u of a.u){if(!a._fought&&!a.cut){u.org=Math.min(1,u.org+.12*(.4+.6*sup)*(c?(.5+.5*c.sp.mil):.8)*(hf&&STEAMW.includes(u.k)?.5:1));}if(c&&!a.reb&&!a.cut&&!a._fought&&p.ctl===a.o)u.str=Math.min(1,u.str+(.05+(a.naval?.06*bxl(p,"dock"):0))*sup*(a.naval||a.pri==null?1:PRI_REC[a.pri]));if(over>0)u.str-=.1*over;if(a.reb)u.str-=.01;if(a.cut)u.org=Math.min(u.org,Math.max(0,1-a.cut/3));}
+  const hf=a.naval&&!a.reb&&c&&a.u.some(u=>STEAMW.includes(u.k))&&!coalZones(a.o)[a.loc];for(const u of a.u){if(!a._fought&&!a.cut){u.org=Math.min(1,u.org+.12*(.4+.6*sup)*(c?(.5+.5*c.sp.mil):.8)*(hf&&STEAMW.includes(u.k)?.5:1));}if(c&&!a.reb&&!a.cut&&!a._fought&&
+    p.ctl===a.o)u.str=Math.min(1,u.str+(.05+(a.naval?.06*bxl(p,"dock"):0))*sup*(a.naval||a.pri==null?1:PRI_REC[a.pri]));if(over>0)u.str-=.1*over;if(a.reb)u.str-=.01;if(a.cut)u.org=Math.min(u.org,Math.max(0,1-a.cut/3));}
   if(a.cut>3){const foe=foeOf(a.o);if(foe)warScore(foe,a.o,clamp(a.u.length*.6,1,8));if(a.o===G.player||foe===G.player)msg("war",(a.o===G.player?"Our army at "+P(a.loc).n+" is cut off and surrenders.":nameOf(a.o)+" army at "+P(a.loc).n+" is cut off and surrenders to us."));a.u=[];}
   a.u=a.u.filter(u=>u.str>.08);}
- const bylocs={};for(const a of G.armies)if(!a.u.length&&a.gen){const c=G.c[a.o];if(c&&c.alive)(c.leaders=c.leaders||[]).push(a.gen);a.gen=null;}G.armies=G.armies.filter(a=>a.u.length);for(const a of G.armies){if(a.path.length||a.reb)continue;const k=a.o+a.loc+(a.naval?(a.u.every(u=>!isWarship(u))?2:1):0)+"|"+(a.th||"")+(a.xf?"x":"");if(bylocs[k]){const m=bylocs[k];m.dig=((m.dig||0)*m.u.length+(a.dig||0)*a.u.length)/(m.u.length+a.u.length);m.u.push(...a.u);a.u=[];if(a.gen){const c=G.c[a.o];if(!m.gen||gscore(a.gen)>gscore(m.gen)){if(m.gen&&c)(c.leaders=c.leaders||[]).push(m.gen);m.gen=a.gen;}else if(c)(c.leaders=c.leaders||[]).push(a.gen);a.gen=null;}}else bylocs[k]=a;}G.armies=G.armies.filter(a=>a.u.length);
+ const bylocs={};for(const a of G.armies)if(!a.u.length&&a.gen){const c=G.c[a.o];if(c&&c.alive)(c.leaders=c.leaders||[]).push(a.gen);a.gen=null;}G.armies=G.armies.filter(a=>a.u.length);for(const a of G.armies){if(a.path.length||a.reb)continue;const k=a.o+a.loc+(a.naval?
+   (a.u.every(u=>!isWarship(u))?2:1):0)+"|"+(a.th||"")+(a.xf?"x":"");if(bylocs[k]){const m=bylocs[k];m.dig=((m.dig||0)*m.u.length+(a.dig||0)*a.u.length)/(m.u.length+a.u.length);m.u.push(...a.u);a.u=[];if(a.gen){const c=G.c[a.o];if(!m.gen||gscore(a.gen)>gscore(m.gen)){
+   if(m.gen&&c)(c.leaders=c.leaders||[]).push(m.gen);m.gen=a.gen;}else if(c)(c.leaders=c.leaders||[]).push(a.gen);a.gen=null;}}else bylocs[k]=a;}G.armies=G.armies.filter(a=>a.u.length);
  rebelCheck();for(const tag in G.c){const c=G.c[tag];if(c.alive){recruitTick(c);genMonth(c);mobMonth(c);}if(!c.war.length)c.we=Math.max(0,c.we-.6);
  else {
   const shortage=1-clamp(c.fill.arms??1,0,1);
@@ -152,14 +167,17 @@ function armyMonth(){for(const a of G.armies){a._fought=0;a._lost=0;a.bt=0;}move
 function rebelCheck(){const by={};for(const p of G.plist)if(p.ctl==="REB"&&p.o){(by[p.o]=by[p.o]||[]).push(p);}
  for(const tag in G.c){const c=G.c[tag];if(!c.alive)continue;const held=by[tag]||[],armies=G.armies.filter(a=>a.reb&&a.reb.vs===tag);
   if(!armies.length&&held.length){for(const p of held)p.ctl=p.o;continue;}if(!held.length)continue;const share=sum(held,p=>p.pop)/Math.max(1,popOf(tag)),capHeld=held.some(p=>p.id===c.cap);
-  c._rebM=(share>.3||capHeld)?(c._rebM||0)+1:0;if(c._rebM>=3){const key=armies[0].reb.key;G.armies=G.armies.filter(a=>!(a.reb&&a.reb.vs===tag));for(const p of held)p.ctl=p.o;c._rebM=0;if(key.startsWith("N:")&&secessionBlocked(c,key.slice(2))){for(const p of provsOf(tag))for(const q of p.pops)if(q.c===key.slice(2))q.mil=Math.max(0,q.mil-2);msg("war","The revolt of the "+key.slice(2)+" is put down in "+c.n+": the state is still strong enough.");}else rebelWin(c,key);}}}
+  c._rebM=(share>.3||capHeld)?(c._rebM||0)+1:0;if(c._rebM>=3){const key=armies[0].reb.key;G.armies=G.armies.filter(a=>!(a.reb&&a.reb.vs===tag));for(const p of held)p.ctl=p.o;c._rebM=0;if(key.startsWith("N:")&&secessionBlocked(c,key.slice(2))){
+    for(const p of provsOf(tag))for(const q of p.pops)if(q.c===key.slice(2))q.mil=Math.max(0,q.mil-2);msg("war","The revolt of the "+key.slice(2)+" is put down in "+c.n+": the state is still strong enough.");}else rebelWin(c,key);}}}
 /* ================= AI GENERALS ================= */
 const dist2=(u,v)=>{const a=P(u),b=P(v);return Math.hypot(a.x-b.x,a.y-b.y);};
 function aiRecruit(c){const pop=c.stat.pop||1,inc=c.stat.inc||1,men=c._men||0,war=c.war.length>0,threat=c.rivalStr||0,want=Math.min(pop*(c.civ?.006:.003)*(war?1.8:1),Math.max(pop*.002,threat*1.1/12))*(.6+.6*c.sp.mil);
  if((c.recq||[]).length>=3||c.tr<inc*(war?.5:2))return;
- if(c.civ){const tw=c.trWant,gp=G.gp&&G.gp.includes(c.tag),b=tw?tw.p:gp&&P(c.cap).sea?bestBase(c):null,n=tw?tw.n:12;c.trWant=null;if(b&&P(b).o===c.tag&&P(b).sea&&(portCaps(c.tag)[b]||0)+(c.recq||[]).filter(r=>UNITS[r.k].cap&&r.pid===b).length*3<n&&(tw||rng()<.3)){recruit(c,c.tech.steamer?"steam":"clip",b);return;}}
+ if(c.civ){const tw=c.trWant,gp=G.gp&&G.gp.includes(c.tag),b=tw?tw.p:gp&&P(c.cap).sea?bestBase(c):null,n=tw?tw.n:12;c.trWant=null;if(b&&P(b).o===c.tag&&P(b).sea&&(portCaps(c.tag)[b]||0)+(c.recq||[]).filter(r=>UNITS[r.k].cap&&r.pid===b).length*3<n&&(tw||rng()<.3)){
+   recruit(c,c.tech.steamer?"steam":"clip",b);return;}}
  if(men+MEN<want&&landUnits(c)<provsOf(c.tag).reduce((x,p)=>x+supLim(p),0)*.85){const k=c.tech.breech&&rng()<.25?"art":rng()<.15?"cav":c.tech.mg&&rng()<.2?"mg":"inf";recruit(c,k,c.cap);}
- if(c.civ&&P(c.cap).sea&&!war&&rng()<.04){const nav=G.armies.filter(a=>a.o===c.tag&&a.naval).reduce((s,a)=>s+a.u.length,0),wantN=["GBR"].includes(c.tag)?60:G.gp&&G.gp.includes(c.tag)?20:4;if(nav<wantN){const k=c.tech.dread&&bxl(P(c.cap),"dock")>0?"bb":c.tech.cruiser?"cru":c.tech.ironclad?"iron":rng()<.7?"frig":"clip";recruit(c,k,c.cap);}}}
+ if(c.civ&&P(c.cap).sea&&!war&&rng()<.04){const nav=G.armies.filter(a=>a.o===c.tag&&a.naval).reduce((s,a)=>s+a.u.length,0),wantN=["GBR"].includes(c.tag)?60:G.gp&&G.gp.includes(c.tag)?20:4;if(nav<wantN){const k=c.tech.dread&&bxl(P(c.cap),"dock")>0?"bb":c.tech.cruiser?
+   "cru":c.tech.ironclad?"iron":rng()<.7?"frig":"clip";recruit(c,k,c.cap);}}}
 
 /* ================= NAVAL WAR ================= */
 const isWarship=u=>(UNITS[u.k].a||0)>0;
@@ -173,13 +191,15 @@ function laneIntercept(a){const u=a.loc,v=a.path[0],tag=armyTag(a);
  return false;}
 /* blockade: a port is blockaded when a hostile war fleet sits in it and none of ours does */
 function blockadeMonth(){const at={};for(const a of G.armies)if(a.naval&&!a.reb&&a.u.length&&!a.path.length&&a.u.some(isWarship))(at[a.loc]=at[a.loc]||[]).push(a);
- const by={};for(const p of G.plist){if(!p.sea||!p.o||p.waste)continue;const e=by[p.o]=by[p.o]||{tot:0,blk:0,who:{}};e.tot+=p.pop;if(p.ctl!==p.o)continue;const F=at[p.id];if(!F||F.some(a=>friendly(p.o,a.o)))continue;const foes=F.filter(a=>hostile(p.o,a.o));if(!foes.length)continue;e.blk+=p.pop;for(const a of foes)e.who[a.o]=(e.who[a.o]||0)+strength(a);}
+ const by={};for(const p of G.plist){if(!p.sea||!p.o||p.waste)continue;const e=by[p.o]=by[p.o]||{tot:0,blk:0,who:{}};e.tot+=p.pop;if(p.ctl!==p.o)continue;const F=at[p.id];if(!F||F.some(a=>friendly(p.o,a.o)))continue;const foes=F.filter(a=>hostile(p.o,a.o));
+   if(!foes.length)continue;e.blk+=p.pop;for(const a of foes)e.who[a.o]=(e.who[a.o]||0)+strength(a);}
  for(const tag in G.c){const c=G.c[tag];if(!c.alive)continue;const e=by[tag],share=e&&e.tot>0?e.blk/e.tot:0;let who=null,bs=0;if(e)for(const t in e.who)if(e.who[t]>bs){bs=e.who[t];who=t;}
   const was=c.blk?c.blk.share:0;c.blk={share,by:who};c.access=share>0?Math.max(.15,1-share*.85):1;
   if(share>0&&who){warScore(who,tag,share);G.c[who].blkIn=(G.c[who].blkIn||0)+share;}
   if(tag===G.player){if(share>=.2&&was<.2)msg("war","Our ports are blockaded by "+nameOf(who)+": trade is strangled.");else if(share<.05&&was>=.2)msg("war","The blockade of our ports is lifted.");}
   else if(who===G.player&&share>=.2&&was<.2)msg("war","Our fleet now blockades "+c.n+".");}}
-function bestBase(c,S,sr){let best=null,bv=-1e9;for(const p of G.plist)if(p.sea&&p.o===c.tag&&p.ctl===c.tag&&SEAADJ[p.id].length&&(!sr||SEAR_OF[p.id]===sr)){if(S&&G.armies.some(b=>b.loc===p.id&&b.naval&&b.u.length&&hostile(c.tag,armyTag(b))&&b.u.some(isWarship)&&strength(b)>S*.6))continue;const v=(p.port||0)*40-dist2(p.id,c.cap)/6+(p.id===c.cap?60:0);if(v>bv){bv=v;best=p.id;}}return best;}
+function bestBase(c,S,sr){let best=null,bv=-1e9;for(const p of G.plist)if(p.sea&&p.o===c.tag&&p.ctl===c.tag&&SEAADJ[p.id].length&&(!sr||SEAR_OF[p.id]===sr)){if(S&&G.armies.some(b=>b.loc===p.id&&b.naval&&b.u.length&&hostile(c.tag,armyTag(b))&&b.u.some(isWarship)&&
+  strength(b)>S*.6))continue;const v=(p.port||0)*40-dist2(p.id,c.cap)/6+(p.id===c.cap?60:0);if(v>bv){bv=v;best=p.id;}}return best;}
 
 /* ================= GENERALS ================= */
 const GEN_AT=60,gscore=g=>g.atk+g.def+g.mv*.5,gdesc=g=>"attack "+g.atk+", defense "+g.def+", marching "+g.mv;
@@ -205,10 +225,12 @@ const mobRate=c=>.012*(1+2*techFx(c,"mob"))*modMobX(c);
 function landRoom(c){const at={};for(const a of G.armies)if(a.o===c.tag&&!a.naval&&!a.reb)at[a.loc]=(at[a.loc]||0)+a.u.length;return at;}
 /* what mobilizing would do right now: conscripts per province (within supply limits), workers taken, price */
 function mobPlan(c){const at=landRoom(c),tg={};let units=0,men=0,work=0,far=0;
- for(const p of provsOf(c.tag)){if(p.waste||p.ctl!==c.tag)continue;const n=counts(p),w=n.FAR+n.LAB;work+=w;far+=n.FAR+(p.mine?0:n.LAB*.6);const x=w*mobRate(c)/MEN*(1+.25*bxl(p,"barracks")),k=Math.floor(x)+(x%1>.5?1:0),room=Math.max(0,supLim(p)-(at[p.id]||0)),m=Math.min(k,room);if(m>0){tg[p.id]=m;units+=m;}}
+ for(const p of provsOf(c.tag)){if(p.waste||p.ctl!==c.tag)continue;const n=counts(p),w=n.FAR+n.LAB;work+=w;far+=n.FAR+(p.mine?0:n.LAB*.6);const x=w*mobRate(c)/MEN*(1+.25*bxl(p,"barracks")),k=Math.floor(x)+(x%1>.5?1:0),room=Math.max(0,supLim(p)-(at[p.id]||0)),m=Math.min(k,
+   room);if(m>0){tg[p.id]=m;units+=m;}}
  men=units*MEN;let cost=0;for(const g in UNITS.inf.cost)cost+=UNITS.inf.cost[g]*(G.price[g]||GOODS[g].p)*units*.5;
  return{tg,units,men,cost,work,share:work?men/work:0,now:landUnits(c)};}
-function mobCan(c,pl){const m=mobOf(c);if(m.st)return m.st===3?"Demobilization is still under way.":"Already mobilized.";if(c.mobT&&G.t-c.mobT<3)return"The army has only just gone home; wait a few months.";pl=pl||mobPlan(c);if(pl.units<1)return"No province has room to feed more troops.";if(c.tr<pl.cost)return"We cannot afford the uniforms and rifles: £"+Math.round(pl.cost).toLocaleString("en-US")+" needed.";return"";}
+function mobCan(c,pl){const m=mobOf(c);if(m.st)return m.st===3?"Demobilization is still under way.":"Already mobilized.";if(c.mobT&&G.t-c.mobT<3)return"The army has only just gone home; wait a few months.";pl=pl||mobPlan(c);
+  if(pl.units<1)return"No province has room to feed more troops.";if(c.tr<pl.cost)return"We cannot afford the uniforms and rifles: £"+Math.round(pl.cost).toLocaleString("en-US")+" needed.";return"";}
 function mobilize(c){const pl=mobPlan(c),bad=mobCan(c,pl);if(bad)return{ok:false,txt:bad};
  c.tr-=pl.cost;c.mob={st:1,t0:G.t,ph:0,tg:pl.tg,tk:{},cost:pl.cost,n:pl.units};
  msg("war",c.n+" is mobilizing its army.");const nb={};for(const p of provsOf(c.tag))for(const v of ADJ[p.id]){const o=P(v).o;if(o&&o!==c.tag)nb[o]=1;}
@@ -222,7 +244,8 @@ function mobRaise(c,m){const at=landRoom(c);for(const pid in m.tg){const p=P(pid
 function mobMonth(c){const m=c.mob;if(!m||!m.st)return;
  if(m.st===3){const back={};for(const a of G.armies)if(a.o===c.tag&&!a.naval&&!a.reb){let n=0;for(const u of a.u)if(u.mob){back[u.h]=(back[u.h]||0)+u.str*MEN;n++;}if(n){a.u=a.u.filter(u=>!u.mob);if(!a.u.length&&a.gen){(c.leaders=c.leaders||[]).push(a.gen);a.gen=null;}}}
   G.armies=G.armies.filter(a=>a.u.length);
-  for(const pid in back){const p=P(pid),tk=m.tk[pid]||[1,0,1],f=tk[0]/Math.max(.01,tk[0]+tk[1]),mk=(t)=>{let q=p.pops.filter(x=>x.t===t).sort((a,b)=>b.n-a.n)[0];if(!q){const o=p.pops.find(x=>x.t==="FAR")||p.pops[0];q=mkPop(t,o?o.c:p.c,0,o?o.lit:.1,o?Object.assign({},o.id):{REA:.6,CON:.4,LIB:0,SOC:0,ANL:0,COM:0,FAS:0});p.pops.push(q);}return q;};
+  for(const pid in back){const p=P(pid),tk=m.tk[pid]||[1,0,1],f=tk[0]/Math.max(.01,tk[0]+tk[1]),mk=(t)=>{let q=p.pops.filter(x=>x.t===t).sort((a,b)=>b.n-a.n)[0];if(!q){const o=p.pops.find(x=>x.t==="FAR")||p.pops[0];q=mkPop(t,o?o.c:p.c,0,o?o.lit:.1,o?Object.assign({},
+    o.id):{REA:.6,CON:.4,LIB:0,SOC:0,ANL:0,COM:0,FAS:0});p.pops.push(q);}return q;};
    mk("FAR").n+=back[pid]*f;if(back[pid]*(1-f)>0)mk("LAB").n+=back[pid]*(1-f);}
   c.mob={st:0,tg:{},tk:{},last:{t0:m.t0,t1:G.t,n:m.n}};c.mobT=G.t;if(c.tag===G.player)msg("war","Our army is demobilized; the survivors are back at work.");return;}
  m.ph++;if(m.st===1){mobRaise(c,m);if(m.ph>=2){m.st=2;if(c.tag===G.player)msg("war","Mobilization is complete.");}}

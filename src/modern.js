@@ -54,6 +54,8 @@ function modTable(c,id){const e=modEval(c,id),r=MOD_BY[id],alt=modPlan(c).find(x
 const modWestOk=c=>!c.civ&&!(c.tag==="JAP"&&c.hold>G.t)&&((c.modern||0)>=100||((c.modern||0)>=MOD_WEST_ALT&&(c.stat.lit||c.lit||0)>=MOD_WEST_LIT));
 function modWestDo(tag){const c=G.c[tag];if(!c||!c.alive||c.civ)return false;c.civ=1;c.civT=G.t;c.modern=100;shiftMil(c,"REA",3,"LIB",-1);c.pres+=10;msg("politics",c.n+" proclaims modernisation: it is now counted among the civilised nations.");return true;}
 function modMonth(){for(const tag in G.c){const c=G.c[tag];if(!c.alive||c.civ)continue;
-  if(modWestOk(c)&&(c.westWait||0)<=G.t){if(humanSeat(tag)){c.westWait=G.t+12;cardOpen({kind:"dec",ctx:{a:"westernise",t:tag},title:"Proclaim the modern state?",txt:"Our reforms are complete. Proclaim civilised status now (+10 prestige, the reactionaries rise), or wait."+((c.modRev||0)?" Revolts against us so far: "+c.modRev+".":""),def:"yes",opts:[{k:"yes",label:"Proclaim it now",txt:"Civilised status, +10 prestige; the reactionaries rise."},{k:"no",label:"Wait",txt:"Keep the current rules. We may ask again in a year."}]});}else modWestDo(tag);continue;}
+  if(modWestOk(c)&&(c.westWait||0)<=G.t){if(humanSeat(tag)){c.westWait=G.t+12;cardOpen({kind:"dec",ctx:{a:"westernise",t:tag},title:"Proclaim the modern state?",
+    txt:"Our reforms are complete. Proclaim civilised status now (+10 prestige, the reactionaries rise), or wait."+((c.modRev||0)?" Revolts against us so far: "+c.modRev+".":""),def:"yes",opts:[{k:"yes",label:"Proclaim it now",
+    txt:"Civilised status, +10 prestige; the reactionaries rise."},{k:"no",label:"Wait",txt:"Keep the current rules. We may ask again in a year."}]});}else modWestDo(tag);continue;}
   if(!c.ai||(c.modLast!=null&&G.t-c.modLast<MOD_GAP))continue;const L=modPlan(c).filter(x=>modCan(c,x.id).ok);if(!L.length)continue;
   if(modRoll(tag)<modInclOf(c)*(L[0].score>0?1:.4))execCommand(tag,{kind:"reform",reform:L[0].id},{auto:true});}}

@@ -221,7 +221,6 @@ function thNeeds(c){const L=[];if(!thFoes(c.tag).size)return L;for(const r of th
 const thPills=b=>`<span class="pills"><span title="infantry">Inf ${b.inf}</span><span title="cavalry">Cav ${b.cav}</span><span title="artillery">Art ${b.art}</span></span>`;
 const INT_TXT=["Cautious: attacks go in only at 1.8 to 1 or better; we deal 10% less damage and take 18% fewer losses.","Normal: attacks go in at 1.25 to 1 or better; damage and losses as usual.","All-out: attacks go in even when outnumbered 1.6 to 1; we deal 10% more damage and take 18% more losses."];
 const PRI_TXT=["Low: supply 8 points below the national level; hurt brigades recover at 60% of the usual rate.","Normal: supply as the nation can provide; usual recovery.","High: supply 8 points above the national level; hurt brigades recover at 150% of the usual rate."];
-const thN0=x=>String(Math.round(x));
 function thSupply(c,r){const gk=["arms","ammo","canned"].filter(g=>goodOK(c,g)),s0=c.fill&&gk.length?Math.min(1,...gk.map(g=>c.fill[g]==null?1:c.fill[g])):.7;let n=0,cut=0,org=0,dg=0,sv=0;const at={};
  for(const a of G.armies)if(a.o===c.tag&&!a.naval&&!a.reb&&a.th===r){const k=a.u.length;n+=k;at[a.loc]=(at[a.loc]||0)+k;dg+=(a.dig||0)*k;for(const u of a.u)org+=u.org;const sl=supplyLine(a);let s=1-(1-s0)*Math.min(1,(sl.hops||0)/4);if(!sl.ok){s=Math.min(s,.3);cut+=k;}if(a.pri!=null&&a.pri!==1)s=clamp(s+(a.pri-1)*.08,0,1);sv+=s*k;}
  let over=0;for(const l in at)over+=Math.max(0,at[l]-supLim(P(l)));return{v:n?clamp(sv/n*(1-.6*over/n),0,1):1,cut,over,n,org:n?org/n:0,dig:n?dg/n:0};}

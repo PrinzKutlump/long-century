@@ -130,6 +130,7 @@ function advanceStop(s,d,state,settings){
  if(settings.default && (state.defaultAt??-1)>=(s.t)&&state.defaultAt!==s.defaultAt)return "The government defaulted.";
  if(settings.projects && state.projectDone)return "A project or agenda goal was completed.";
  if(settings.report && state.reportDone)return "The annual cabinet report is ready.";
+ if(settings.major && state.major)return state.major;
  if(settings.until!=null&&state.t>=settings.until)return "The selected number of months has passed.";
  return null;
 }

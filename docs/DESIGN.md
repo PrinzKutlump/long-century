@@ -236,6 +236,7 @@ Calibration: forecast error at 3 and 12 months, Brier score by probability band,
 
 ## 11. Interface and dashboard
 
+- **Deep simulation, few levers** (owner, 1 Dec 2026; plan rule 19): every page opens on a few controls, each a row of cost → lever → effect (money in, slider, projected result out), with the adviser's suggested position marked and Apply or Cancel only. Previews never draw from `rng()`. Every effect number opens its causes (CAUSE1); the full depth is one tap below. First pages: the budget sheet (UIR2) and the top bar (UIR3, five headline numbers with trends).
 - **Map first:** lenses (political, diplomatic, population, unrest, industry, railways, terrain, build, trade and prices, supply, culture and religion, naval, fronts, historical), the province sheet at three heights, theatre and fleet tokens, Build mode and the Works board (one basket).
 - **Comprehensive dashboard** (UI1a/b): national scorecard (GDP, population, literacy, army, navy, treasury, debt, stability, prestige, rank) with trends, each number drilling down to provinces and causes; ledger; trade ledger; demography page.
 - **Decision sheet** (UI3) with the evaluator's table on every major card.
