@@ -17,6 +17,8 @@ Work was lost or duplicated because each AI worked from its own chat: AI Studio 
 
 Every open ledger row must have a ticket (or a stated reason it waits). Every ticket names its ledger row in a line `Ledger: A5` (several: `Ledger: A1, B5`). `tools/coord.py audit` checks both directions every night and on every board refresh; gaps are listed at the top of the board until someone fixes them.
 
+For M1, each step closes only after the owner check is complete and a filled Phone check issue is linked to the step; include the night-report link when it provides gate evidence.
+
 ## 3. The life of a request
 
 1. **The owner asks for something in any tool** (Claude chat, Codex, AI Studio).
@@ -60,6 +62,8 @@ Release a claim you cannot finish: `/release <what is done, what is left>`. A ti
 | Google AI Studio | `docs/AI_STUDIO.md` (paste into its system instructions) | its own branch only; asks go in `docs/inbox/` | If its GitHub sync can only push to `main`, branch protection refuses it; then download the zip and give it to Claude or Codex, who open the PR |
 | Owner | the board | decisions, merges, `owner-ask` issues | Can type `/release`, `/blocked`, set priority labels |
 
+Model routing per ticket (`model:haiku|sonnet|opus` label) and the unattended loop are in `docs/AGENT_OPS.md` sections 6 and 7.
+
 ## 7. Owner settings (one time)
 
 1. Settings → Branches → rule for `main`: require a pull request before merging; require status checks `quick` and `coord`; tick "Do not allow bypassing the above settings" and remove any bypass list (otherwise AI Studio, which pushes as the owner, gets through).
@@ -72,3 +76,9 @@ Release a claim you cannot finish: `/release <what is done, what is left>`. A ti
 - `tools/coord.py audit`: ledger rows without a ticket, tickets without a ledger row, inbox files, stale claims. Exit code 1 if any gap.
 - `tools/coord.py pr-check`: the PR rules in §3 step 6 (used by CI).
 - `.github/workflows/coord.yml`: runs the claim commands, refreshes the board on every issue, comment and PR event and nightly, and runs `pr-check` on pull requests.
+
+## Owner-approved automatic merges
+
+The Owner-approved merge workflow evaluates same-repository `t/` PRs into `main` after CI, on a periodic check, or by manual dispatch. The repository owner must approve the current head commit, and its quick, full and coord pull-request workflows must pass. Both state-hash pin files must match the base. Drafts, UI and balance PRs, and changes under `.github/` stay in manual review. The workflow uses the regular merge endpoint with the verified head SHA, so GitHub still enforces branch protection. The latest owner decision and base and head revisions are checked again before the merge request.
+
+Set the repository variable `AUTO_MERGE_APP_CLIENT_ID` and the Actions secret `AUTO_MERGE_APP_PRIVATE_KEY` for a GitHub App installed only on this repo. Grant Contents write and Pull requests read. The workflow stays disabled without the client ID. An installation token preserves the usual push-triggered release workflows. Keep the app outside branch-protection bypass lists.

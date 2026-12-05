@@ -1,0 +1,78 @@
+name: seeds
+on:
+  pull_request:
+    branches: [main]
+    types: [opened, synchronize, reopened, labeled]
+  push:
+    branches: [main]
+    paths:
+      - .github/workflows/seeds.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  centuries:
+    if: github.event_name != 'pull_request' || contains(github.event.pull_request.labels.*.name, 'balance')
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - shard: 0
+            seeds: "7 3 11 21"
+          - shard: 1
+            seeds: "5 13 17 29"
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Run candidate centuries
+        run: |
+          started=$SECONDS
+          npm ci && npm run build
+          mkdir -p outcomes/head
+          for seed in ${{ matrix.seeds }}; do
+            node century.js "$seed" AI > "outcomes/head/$seed.jsonl"
+          done
+          echo "$((SECONDS - started))" > outcomes/head/shard-${{ matrix.shard }}.seconds
+      - name: Compare with the exact main base
+        if: github.event_name == 'pull_request'
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        run: |
+          started=$SECONDS
+          git fetch --depth=1 origin "$BASE_SHA"
+          git worktree add --detach "$RUNNER_TEMP/seeds-base" "$BASE_SHA"
+          mkdir -p outcomes/base
+          # Use the same read-only measurement harness on both engine builds.
+          (
+            cd "$RUNNER_TEMP/seeds-base"
+            npm ci && npm run build
+          )
+          for seed in ${{ matrix.seeds }}; do
+            LC_BUILD="$RUNNER_TEMP/seeds-base/dist/lc-app-bundle.js" node century.js "$seed" AI > "outcomes/base/$seed.jsonl"
+          done
+          echo "$((SECONDS - started))" > outcomes/base/shard-${{ matrix.shard }}.seconds
+      - uses: actions/upload-artifact@v4
+        with:
+          name: seed-outcomes-${{ matrix.shard }}
+          path: outcomes/
+          if-no-files-found: error
+  report:
+    needs: centuries
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: seed-outcomes-*
+          path: outcomes
+          merge-multiple: true
+      - name: Write outcome comparison
+        run: |
+          args=(outcomes/head)
+          if [[ -d outcomes/base ]]; then args+=(outcomes/base); fi
+          python3 tools/seed_summary.py "${args[@]}" >> "$GITHUB_STEP_SUMMARY"
+          awk '{total+=$1} END {printf "\nMeasured build/run job-minutes: %.1f\n", total/60}' outcomes/*/*.seconds >> "$GITHUB_STEP_SUMMARY"

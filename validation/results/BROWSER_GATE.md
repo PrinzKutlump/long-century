@@ -1,5 +1,7 @@
 # Browser release gate
 
+> Screenshots from this run (`validation/results/browser-gate/*.png`, about 5 MB) were removed from the tree on 4 Dec 2026 (ticket #655, ledger B109). Rerun `wrap_test.py` to regenerate them; new screenshots belong in CI artifacts (#506), not in git.
+
 Desktop Chrome for Testing 153 (headless, Linux), `python3 wrap_test.py --months 24 --chromium /usr/bin/google-chrome --late seed-21-t600.txt seed-21-t1176.txt`. The late saves come from `LC_SAVES=dir node century.js 21` (Swiss player, seed 21, the largest 1936 save of the four baseline seeds). Raw lines are in `browser-gate.txt` and `browser-gate.json`.
 
 ## Month timing, 24 months each, ms

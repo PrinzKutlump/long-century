@@ -45,7 +45,8 @@ AUDIT = """(scopeSel) => {
     }
     // 2. clipped text
     const own = [...e.childNodes].some(n => n.nodeType === 3 && n.textContent.trim());
-    if (own && cs.display !== 'inline' && !['input', 'textarea', 'select', 'option'].includes(tag) && !scroller(e)) {
+    const clippedToPoint = abs && r.width <= 1 && r.height <= 1 && cs.clip === 'rect(0px, 0px, 0px, 0px)';
+    if (own && !clippedToPoint && cs.display !== 'inline' && !['input', 'textarea', 'select', 'option'].includes(tag) && !scroller(e)) {
       if (e.scrollWidth > e.clientWidth + 1 && e.clientWidth > 0) v.push(['clipped text', desc(e), e.scrollWidth + ' > ' + e.clientWidth]);
       if (/hidden|clip/.test(cs.overflowY) && e.scrollHeight > e.clientHeight + 1 && e.clientHeight > 0) v.push(['text cut off vertically', desc(e), e.scrollHeight + ' > ' + e.clientHeight]);
     }
