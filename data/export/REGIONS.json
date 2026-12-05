@@ -1,0 +1,474 @@
+[
+ {
+  "id": "brit",
+  "n": "The British Isles",
+  "p": [
+   "LON",
+   "MID",
+   "SCO",
+   "IRE"
+  ]
+ },
+ {
+  "id": "fran",
+  "n": "France",
+  "p": [
+   "PAR",
+   "BDX",
+   "LYO",
+   "MRS"
+  ]
+ },
+ {
+  "id": "lowc",
+  "n": "The Low Countries",
+  "p": [
+   "HOL",
+   "BRU"
+  ]
+ },
+ {
+  "id": "rhin",
+  "n": "The Rhineland",
+  "p": [
+   "RHN",
+   "LOR",
+   "STU"
+  ]
+ },
+ {
+  "id": "ngem",
+  "n": "North Germany",
+  "p": [
+   "HNV",
+   "SLH",
+   "COP",
+   "BER",
+   "DRE"
+  ]
+ },
+ {
+  "id": "alps",
+  "n": "Bavaria and the Alps",
+  "p": [
+   "MUN",
+   "ZUR"
+  ]
+ },
+ {
+  "id": "bohe",
+  "n": "Bohemia and Silesia",
+  "p": [
+   "BOH",
+   "SIL"
+  ]
+ },
+ {
+  "id": "vist",
+  "n": "The Vistula",
+  "p": [
+   "KON",
+   "PSN",
+   "WAR"
+  ]
+ },
+ {
+  "id": "danu",
+  "n": "The Danube",
+  "p": [
+   "VIE",
+   "HUN",
+   "CRO"
+  ]
+ },
+ {
+  "id": "carp",
+  "n": "The Carpathians",
+  "p": [
+   "GAL",
+   "TRS",
+   "BUC"
+  ]
+ },
+ {
+  "id": "nita",
+  "n": "North Italy",
+  "p": [
+   "LOM",
+   "PIE",
+   "TUS"
+  ]
+ },
+ {
+  "id": "sita",
+  "n": "South Italy",
+  "p": [
+   "ROM",
+   "NAP",
+   "PAL"
+  ]
+ },
+ {
+  "id": "iber",
+  "n": "Iberia",
+  "p": [
+   "MAD",
+   "GLC",
+   "LIS",
+   "CAT",
+   "AND"
+  ]
+ },
+ {
+  "id": "balk",
+  "n": "The Balkans",
+  "p": [
+   "SRB",
+   "BSN",
+   "SAL",
+   "ATH",
+   "SOF"
+  ]
+ },
+ {
+  "id": "balt",
+  "n": "Scandinavia and the Baltic",
+  "p": [
+   "STO",
+   "NOR",
+   "FIN",
+   "SPB",
+   "MSK"
+  ]
+ },
+ {
+  "id": "ukra",
+  "n": "Ukraine",
+  "p": [
+   "UKR",
+   "ODE"
+  ]
+ },
+ {
+  "id": "musc",
+  "n": "Moscow and the Volga",
+  "p": [
+   "MOS",
+   "KAZ"
+  ]
+ },
+ {
+  "id": "anat",
+  "n": "Anatolia",
+  "p": [
+   "IST",
+   "SMY",
+   "ANK",
+   "ERZ"
+  ]
+ },
+ {
+  "id": "leva",
+  "n": "The Levant and Iraq",
+  "p": [
+   "DAM",
+   "BAG"
+  ]
+ },
+ {
+  "id": "arab",
+  "n": "Arabia",
+  "p": [
+   "MEC",
+   "RIY",
+   "YEM",
+   "RUB",
+   "MUS"
+  ]
+ },
+ {
+  "id": "nile",
+  "n": "The Nile and the Horn",
+  "p": [
+   "CAI",
+   "ASW",
+   "SAE",
+   "KHA",
+   "ADD",
+   "MOG"
+  ]
+ },
+ {
+  "id": "cauc",
+  "n": "The Caucasus and Persia",
+  "p": [
+   "TIF",
+   "TEH",
+   "SHI"
+  ]
+ },
+ {
+  "id": "tura",
+  "n": "Turan and the Steppe",
+  "p": [
+   "BKH",
+   "KAB",
+   "ORE",
+   "URA"
+  ]
+ },
+ {
+  "id": "sibe",
+  "n": "Siberia",
+  "p": [
+   "OMS",
+   "IRK",
+   "SIN"
+  ]
+ },
+ {
+  "id": "punj",
+  "n": "The Punjab and Sindh",
+  "p": [
+   "LAH",
+   "MUL",
+   "PES",
+   "SND"
+  ]
+ },
+ {
+  "id": "nind",
+  "n": "North India",
+  "p": [
+   "DEL",
+   "NAG",
+   "NEP",
+   "CAL",
+   "ASM"
+  ]
+ },
+ {
+  "id": "sind",
+  "n": "South India",
+  "p": [
+   "BOM",
+   "HYD",
+   "MDR",
+   "CEY"
+  ]
+ },
+ {
+  "id": "indo",
+  "n": "Indochina",
+  "p": [
+   "AVA",
+   "BKK",
+   "MLY",
+   "TNK",
+   "SGN"
+  ]
+ },
+ {
+  "id": "nchi",
+  "n": "North China",
+  "p": [
+   "PEK",
+   "JIN",
+   "XIA"
+  ]
+ },
+ {
+  "id": "schi",
+  "n": "South China",
+  "p": [
+   "NAN",
+   "WUH",
+   "FUZ",
+   "CAN",
+   "CHG",
+   "KUN",
+   "LHA"
+  ]
+ },
+ {
+  "id": "manc",
+  "n": "Manchuria and Korea",
+  "p": [
+   "MUK",
+   "SEO"
+  ]
+ },
+ {
+  "id": "mong",
+  "n": "Mongolia and Xinjiang",
+  "p": [
+   "ULA",
+   "URU"
+  ]
+ },
+ {
+  "id": "japa",
+  "n": "Japan",
+  "p": [
+   "EDO",
+   "OSA",
+   "KYU",
+   "TOH"
+  ]
+ },
+ {
+  "id": "eind",
+  "n": "The East Indies",
+  "p": [
+   "BOR",
+   "SUM",
+   "JAV",
+   "MNL"
+  ]
+ },
+ {
+  "id": "ocea",
+  "n": "Australasia",
+  "p": [
+   "SYD",
+   "WAU",
+   "AUI",
+   "NZL"
+  ]
+ },
+ {
+  "id": "magh",
+  "n": "The Maghreb",
+  "p": [
+   "ALG",
+   "MOR",
+   "TUN",
+   "TRP",
+   "SAH"
+  ]
+ },
+ {
+  "id": "waf",
+  "n": "West Africa",
+  "p": [
+   "SEN",
+   "GLD",
+   "LAG",
+   "SOK"
+  ]
+ },
+ {
+  "id": "caf",
+  "n": "Central and East Africa",
+  "p": [
+   "CGO",
+   "LUA",
+   "KEN",
+   "ZAN",
+   "MOZ",
+   "TAN"
+  ]
+ },
+ {
+  "id": "saf",
+  "n": "Southern Africa",
+  "p": [
+   "CPT",
+   "NAT",
+   "TRV",
+   "KAL"
+  ]
+ },
+ {
+  "id": "usea",
+  "n": "The US East Coast",
+  "p": [
+   "NEN",
+   "NYC",
+   "RIC"
+  ]
+ },
+ {
+  "id": "miss",
+  "n": "The Mississippi",
+  "p": [
+   "NOL",
+   "CIN",
+   "STL"
+  ]
+ },
+ {
+  "id": "fwst",
+  "n": "The Far West and Texas",
+  "p": [
+   "PLN",
+   "ORG",
+   "SFO",
+   "TEX"
+  ]
+ },
+ {
+  "id": "cana",
+  "n": "Canada",
+  "p": [
+   "QUE",
+   "TOR",
+   "RUP",
+   "ARC"
+  ]
+ },
+ {
+  "id": "mexi",
+  "n": "Mexico and the Caribbean",
+  "p": [
+   "CHH",
+   "MEX",
+   "YUC",
+   "GUA",
+   "HAV",
+   "HAI",
+   "JAM"
+  ]
+ },
+ {
+  "id": "ande",
+  "n": "The Andes and Colombia",
+  "p": [
+   "BOG",
+   "CCS",
+   "QUI",
+   "LIM",
+   "AMI"
+  ]
+ },
+ {
+  "id": "braz",
+  "n": "Brazil",
+  "p": [
+   "BLM",
+   "BAH",
+   "RIO",
+   "POA"
+  ]
+ },
+ {
+  "id": "plat",
+  "n": "The River Plate",
+  "p": [
+   "ASU",
+   "MVD",
+   "BUE",
+   "COR",
+   "LPZ",
+   "SCL",
+   "PAT"
+  ]
+ },
+ {
+  "id": "grnl",
+  "n": "Greenland",
+  "p": [
+   "GRL"
+  ]
+ }
+]

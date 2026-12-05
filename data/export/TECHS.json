@@ -1,0 +1,715 @@
+[
+ {
+  "id": "mil_drill",
+  "f": "army",
+  "y": 1836,
+  "n": "Post-Napoleonic drill",
+  "fx": {
+   "atk": 0.1
+  },
+  "c": 400
+ },
+ {
+  "id": "army_mass",
+  "f": "army",
+  "y": 1836,
+  "n": "Mass conscription",
+  "fx": {
+   "mob": 0.2
+  },
+  "c": 400
+ },
+ {
+  "id": "percussion",
+  "f": "army",
+  "y": 1845,
+  "n": "Percussion caps",
+  "fx": {
+   "atk": 0.15
+  },
+  "c": 652
+ },
+ {
+  "id": "mil_eng",
+  "f": "army",
+  "y": 1850,
+  "n": "Military engineering",
+  "fx": {
+   "def": 0.15,
+   "unit": "eng"
+  },
+  "c": 792
+ },
+ {
+  "id": "staff",
+  "f": "army",
+  "y": 1855,
+  "n": "General staff",
+  "fx": {
+   "atk": 0.1,
+   "def": 0.1,
+   "move": 0.1
+  },
+  "c": 932
+ },
+ {
+  "id": "rifled",
+  "f": "army",
+  "y": 1860,
+  "n": "Rifled muskets",
+  "fx": {
+   "atk": 0.2,
+   "def": 0.1
+  },
+  "c": 1072
+ },
+ {
+  "id": "breech",
+  "f": "army",
+  "y": 1870,
+  "n": "Breech-loading rifles",
+  "fx": {
+   "atk": 0.2,
+   "def": 0.2
+  },
+  "c": 1352
+ },
+ {
+  "id": "rail_mil",
+  "f": "army",
+  "y": 1875,
+  "n": "Railway mobilization",
+  "fx": {
+   "move": 0.25,
+   "mob": 0.2
+  },
+  "c": 1492
+ },
+ {
+  "id": "mg",
+  "f": "army",
+  "y": 1885,
+  "n": "Machine guns",
+  "fx": {
+   "def": 0.3,
+   "unit": "mg"
+  },
+  "c": 1772
+ },
+ {
+  "id": "smokeless",
+  "f": "army",
+  "y": 1892,
+  "n": "Smokeless powder",
+  "fx": {
+   "atk": 0.2,
+   "def": 0.1
+  },
+  "c": 1968
+ },
+ {
+  "id": "howitzer",
+  "f": "army",
+  "y": 1900,
+  "n": "Quick-firing artillery",
+  "fx": {
+   "atk": 0.3
+  },
+  "c": 2192
+ },
+ {
+  "id": "trench",
+  "f": "army",
+  "y": 1910,
+  "n": "Trench warfare",
+  "fx": {
+   "def": 0.4
+  },
+  "c": 2472
+ },
+ {
+  "id": "infiltration",
+  "f": "army",
+  "y": 1917,
+  "n": "Infiltration tactics",
+  "fx": {
+   "atk": 0.3
+  },
+  "c": 2668
+ },
+ {
+  "id": "tank",
+  "f": "army",
+  "y": 1917,
+  "n": "Tanks",
+  "fx": {
+   "unit": "tank"
+  },
+  "c": 2668
+ },
+ {
+  "id": "mech",
+  "f": "army",
+  "y": 1930,
+  "n": "Mechanized warfare",
+  "fx": {
+   "atk": 0.4,
+   "move": 0.3
+  },
+  "c": 3032
+ },
+ {
+  "id": "clipper",
+  "f": "navy",
+  "y": 1836,
+  "n": "Clipper design",
+  "fx": {
+   "nav": 0.1
+  },
+  "c": 400
+ },
+ {
+  "id": "steamer",
+  "f": "navy",
+  "y": 1845,
+  "n": "Steam transports",
+  "fx": {
+   "unit": "steam"
+  },
+  "c": 652
+ },
+ {
+  "id": "shell",
+  "f": "navy",
+  "y": 1850,
+  "n": "Explosive shells",
+  "fx": {
+   "nav": 0.2
+  },
+  "c": 792
+ },
+ {
+  "id": "ironclad",
+  "f": "navy",
+  "y": 1858,
+  "n": "Ironclads",
+  "fx": {
+   "unit": "iron"
+  },
+  "c": 1016
+ },
+ {
+  "id": "turret",
+  "f": "navy",
+  "y": 1870,
+  "n": "Rotating turrets",
+  "fx": {
+   "nav": 0.2
+  },
+  "c": 1352
+ },
+ {
+  "id": "cruiser",
+  "f": "navy",
+  "y": 1880,
+  "n": "Steel cruisers",
+  "fx": {
+   "unit": "cru"
+  },
+  "c": 1632
+ },
+ {
+  "id": "torpedo",
+  "f": "navy",
+  "y": 1890,
+  "n": "Torpedoes",
+  "fx": {
+   "nav": 0.2
+  },
+  "c": 1912
+ },
+ {
+  "id": "dread",
+  "f": "navy",
+  "y": 1906,
+  "n": "Dreadnoughts",
+  "fx": {
+   "unit": "bb"
+  },
+  "c": 2360
+ },
+ {
+  "id": "radio",
+  "f": "navy",
+  "y": 1912,
+  "n": "Wireless",
+  "fx": {
+   "nav": 0.15,
+   "move": 0.05
+  },
+  "c": 2528
+ },
+ {
+  "id": "plane",
+  "f": "navy",
+  "y": 1914,
+  "n": "Military aviation",
+  "fx": {
+   "unit": "air"
+  },
+  "c": 2584
+ },
+ {
+  "id": "carrier",
+  "f": "navy",
+  "y": 1925,
+  "n": "Naval aviation",
+  "fx": {
+   "nav": 0.4
+  },
+  "c": 2892
+ },
+ {
+  "id": "banking",
+  "f": "com",
+  "y": 1836,
+  "n": "Private banking",
+  "fx": {
+   "tax": 0.05,
+   "inv": 0.1
+  },
+  "c": 400
+ },
+ {
+  "id": "mercantile",
+  "f": "com",
+  "y": 1836,
+  "n": "Mercantilism",
+  "fx": {
+   "tax": 0.05
+  },
+  "c": 400
+ },
+ {
+  "id": "exchange",
+  "f": "com",
+  "y": 1845,
+  "n": "Stock exchanges",
+  "fx": {
+   "inv": 0.25
+  },
+  "c": 652
+ },
+ {
+  "id": "telegraph",
+  "f": "com",
+  "y": 1846,
+  "n": "The telegraph",
+  "fx": {
+   "admin": 0.1,
+   "research": 0.05
+  },
+  "c": 680
+ },
+ {
+  "id": "joint",
+  "f": "com",
+  "y": 1850,
+  "n": "Joint-stock companies",
+  "fx": {
+   "inv": 0.2,
+   "fac": 0.05
+  },
+  "c": 792
+ },
+ {
+  "id": "central",
+  "f": "com",
+  "y": 1860,
+  "n": "Central banking",
+  "fx": {
+   "tax": 0.1
+  },
+  "c": 1072
+ },
+ {
+  "id": "colonial",
+  "f": "com",
+  "y": 1860,
+  "n": "Colonial administration",
+  "fx": {
+   "colony": 1
+  },
+  "c": 1072
+ },
+ {
+  "id": "freight",
+  "f": "com",
+  "y": 1870,
+  "n": "Railway freight",
+  "fx": {
+   "rgo": 0.1
+  },
+  "c": 1352
+ },
+ {
+  "id": "stats",
+  "f": "com",
+  "y": 1880,
+  "n": "National statistics",
+  "fx": {
+   "tax": 0.1,
+   "admin": 0.1
+  },
+  "c": 1632
+ },
+ {
+  "id": "limited",
+  "f": "com",
+  "y": 1885,
+  "n": "Limited liability",
+  "fx": {
+   "inv": 0.3
+  },
+  "c": 1772
+ },
+ {
+  "id": "telephone",
+  "f": "com",
+  "y": 1890,
+  "n": "The telephone",
+  "fx": {
+   "admin": 0.1
+  },
+  "c": 1912
+ },
+ {
+  "id": "assembly",
+  "f": "com",
+  "y": 1913,
+  "n": "Mass marketing",
+  "fx": {
+   "fac": 0.1,
+   "inv": 0.2
+  },
+  "c": 2556
+ },
+ {
+  "id": "keynes",
+  "f": "com",
+  "y": 1930,
+  "n": "Economic management",
+  "fx": {
+   "tax": 0.1,
+   "fac": 0.05
+  },
+  "c": 3032
+ },
+ {
+  "id": "romantic",
+  "f": "cul",
+  "y": 1836,
+  "n": "Romanticism",
+  "fx": {
+   "pres": 0.1
+  },
+  "c": 400
+ },
+ {
+  "id": "ideal",
+  "f": "cul",
+  "y": 1840,
+  "n": "Idealism",
+  "fx": {
+   "research": 0.1
+  },
+  "c": 512
+ },
+ {
+  "id": "empiric",
+  "f": "cul",
+  "y": 1850,
+  "n": "Empiricism",
+  "fx": {
+   "research": 0.15
+  },
+  "c": 792
+ },
+ {
+  "id": "vaccin",
+  "f": "cul",
+  "y": 1850,
+  "n": "Vaccination",
+  "fx": {
+   "growth": 0.0001
+  },
+  "c": 792
+ },
+ {
+  "id": "realism",
+  "f": "cul",
+  "y": 1860,
+  "n": "Realism",
+  "fx": {
+   "pres": 0.1
+  },
+  "c": 1072
+ },
+ {
+  "id": "darwin",
+  "f": "cul",
+  "y": 1865,
+  "n": "Natural selection",
+  "fx": {
+   "research": 0.1
+  },
+  "c": 1212
+ },
+ {
+  "id": "antisep",
+  "f": "cul",
+  "y": 1870,
+  "n": "Antisepsis",
+  "fx": {
+   "growth": 0.0001
+  },
+  "c": 1352
+ },
+ {
+  "id": "mass_school",
+  "f": "cul",
+  "y": 1875,
+  "n": "Mass education",
+  "fx": {
+   "lit": 0.3
+  },
+  "c": 1492
+ },
+ {
+  "id": "sociology",
+  "f": "cul",
+  "y": 1885,
+  "n": "Social science",
+  "fx": {
+   "research": 0.1,
+   "mil": -0.1
+  },
+  "c": 1772
+ },
+ {
+  "id": "germ",
+  "f": "cul",
+  "y": 1890,
+  "n": "Germ theory",
+  "fx": {
+   "growth": 0.00015
+  },
+  "c": 1912
+ },
+ {
+  "id": "modernism",
+  "f": "cul",
+  "y": 1905,
+  "n": "Modernism",
+  "fx": {
+   "pres": 0.1
+  },
+  "c": 2332
+ },
+ {
+  "id": "psych",
+  "f": "cul",
+  "y": 1915,
+  "n": "Psychology",
+  "fx": {
+   "mil": -0.15
+  },
+  "c": 2612
+ },
+ {
+  "id": "antibio",
+  "f": "cul",
+  "y": 1928,
+  "n": "Antibiotics",
+  "fx": {
+   "growth": 0.0002
+  },
+  "c": 2976
+ },
+ {
+  "id": "water",
+  "f": "ind",
+  "y": 1836,
+  "n": "Water-powered mills",
+  "fx": {
+   "fac": 0.1
+  },
+  "c": 400
+ },
+ {
+  "id": "mech_spin",
+  "f": "ind",
+  "y": 1836,
+  "n": "Mechanized spinning",
+  "fx": {
+   "fac": 0.1
+  },
+  "c": 400
+ },
+ {
+  "id": "rail1",
+  "f": "ind",
+  "y": 1840,
+  "n": "Early railways",
+  "fx": {
+   "rail": 1
+  },
+  "c": 512
+ },
+ {
+  "id": "steam_eng",
+  "f": "ind",
+  "y": 1845,
+  "n": "Steam engines",
+  "fx": {
+   "fac": 0.1,
+   "rgo": 0.05
+  },
+  "c": 652
+ },
+ {
+  "id": "bessemer",
+  "f": "ind",
+  "y": 1856,
+  "n": "The Bessemer process",
+  "fx": {
+   "fac": 0.15
+  },
+  "c": 960
+ },
+ {
+  "id": "rail2",
+  "f": "ind",
+  "y": 1860,
+  "n": "Iron railways",
+  "fx": {
+   "rail": 2
+  },
+  "c": 1072
+ },
+ {
+  "id": "mech_farm",
+  "f": "ind",
+  "y": 1860,
+  "n": "Mechanized farming",
+  "fx": {
+   "rgo": 0.2
+  },
+  "c": 1072
+ },
+ {
+  "id": "canning",
+  "f": "ind",
+  "y": 1845,
+  "n": "Canning",
+  "fx": {
+   "good": "canned"
+  },
+  "c": 652
+ },
+ {
+  "id": "refine",
+  "f": "ind",
+  "y": 1870,
+  "n": "Oil refining",
+  "fx": {
+   "good": "fuel",
+   "rgo": 0.05
+  },
+  "c": 1352
+ },
+ {
+  "id": "dynamo",
+  "f": "ind",
+  "y": 1880,
+  "n": "The dynamo",
+  "fx": {
+   "fac": 0.1,
+   "good": "electric"
+  },
+  "c": 1632
+ },
+ {
+  "id": "rail3",
+  "f": "ind",
+  "y": 1880,
+  "n": "Steel railways",
+  "fx": {
+   "rail": 3
+  },
+  "c": 1632
+ },
+ {
+  "id": "chem",
+  "f": "ind",
+  "y": 1890,
+  "n": "Chemical fertilizer",
+  "fx": {
+   "rgo": 0.25
+  },
+  "c": 1912
+ },
+ {
+  "id": "combust",
+  "f": "ind",
+  "y": 1895,
+  "n": "Internal combustion",
+  "fx": {
+   "good": "cars"
+  },
+  "c": 2052
+ },
+ {
+  "id": "electrify",
+  "f": "ind",
+  "y": 1905,
+  "n": "Electrification",
+  "fx": {
+   "fac": 0.15,
+   "rail": 4
+  },
+  "c": 2332
+ },
+ {
+  "id": "assembly_line",
+  "f": "ind",
+  "y": 1913,
+  "n": "The assembly line",
+  "fx": {
+   "fac": 0.2
+  },
+  "c": 2556
+ },
+ {
+  "id": "tractor",
+  "f": "ind",
+  "y": 1920,
+  "n": "Tractors",
+  "fx": {
+   "rgo": 0.3
+  },
+  "c": 2752
+ },
+ {
+  "id": "synth",
+  "f": "ind",
+  "y": 1930,
+  "n": "Synthetics",
+  "fx": {
+   "fac": 0.1,
+   "rgo": 0.1,
+   "rail": 5
+  },
+  "c": 3032
+ }
+]

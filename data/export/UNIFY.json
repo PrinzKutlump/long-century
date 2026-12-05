@@ -1,0 +1,31 @@
+{
+ "ITA": {
+  "by": [
+   "SAR"
+  ],
+  "need": [
+   "PIE",
+   "TUS",
+   "ROM",
+   "NAP",
+   "LOM"
+  ],
+  "min": 4
+ },
+ "GER": {
+  "by": [
+   "PRU",
+   "AUS"
+  ],
+  "need": [
+   "BER",
+   "RHN",
+   "HNV",
+   "DRE",
+   "MUN",
+   "STU",
+   "SIL"
+  ],
+  "min": 6
+ }
+}

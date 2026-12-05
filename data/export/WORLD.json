@@ -1,0 +1,2528 @@
+{
+ "w": 3000,
+ "h": 1549,
+ "provs": [
+  {
+   "$ref": "WORLD_PROVINCES_1/0"
+  },
+  {
+   "$ref": "WORLD_PROVINCES_1/1"
+  },
+  {
+   "$ref": "WORLD_PROVINCES_1/2"
+  },
+  {
+   "$ref": "WORLD_PROVINCES_1/3"
+  },
+  {
+   "$ref": "WORLD_PROVINCES_1/4"
+  },
+  {
+   "$ref": "WORLD_PROVINCES_1/5"
+  },
+  {
+   "$ref": "WORLD_PROVINCES_1/6"
+  },
+  {
+   "$ref": "WORLD_PROVINCES_1/7"
+  },
+  {
+   "$ref": "WORLD_PROVINCES_1/8"
+  },
+  {
+   "$ref": "WORLD_PROVINCES_1/9"
+  },
+  {
+   "$ref": "WORLD_PROVINCES_1/10"
+  },
+  {
+   "$ref": "WORLD_PROVINCES_1/11"
+  },
+  {
+   "$ref": "WORLD_PROVINCES_1/12"
+  },
+  {
+   "$ref": "WORLD_PROVINCES_1/13"
+  },
+  {
+   "$ref": "WORLD_PROVINCES_1/14"
+  },
+  {
+   "$ref": "WORLD_PROVINCES_1/15"
+  },
+  {
+   "$ref": "WORLD_PROVINCES_1/16"
+  },
+  {
+   "$ref": "WORLD_PROVINCES_1/17"
+  },
+  {
+   "$ref": "WORLD_PROVINCES_1/18"
+  },
+  {
+   "$ref": "WORLD_PROVINCES_1/19"
+  },
+  {
+   "$ref": "WORLD_PROVINCES_1/20"
+  },
+  {
+   "$ref": "WORLD_PROVINCES_1/21"
+  },
+  {
+   "$ref": "WORLD_PROVINCES_1/22"
+  },
+  {
+   "$ref": "WORLD_PROVINCES_1/23"
+  },
+  {
+   "$ref": "WORLD_PROVINCES_1/24"
+  },
+  {
+   "$ref": "WORLD_PROVINCES_1/25"
+  },
+  {
+   "$ref": "WORLD_PROVINCES_1/26"
+  },
+  {
+   "$ref": "WORLD_PROVINCES_1/27"
+  },
+  {
+   "$ref": "WORLD_PROVINCES_1/28"
+  },
+  {
+   "$ref": "WORLD_PROVINCES_1/29"
+  },
+  {
+   "$ref": "WORLD_PROVINCES_1/30"
+  },
+  {
+   "$ref": "WORLD_PROVINCES_2/0"
+  },
+  {
+   "$ref": "WORLD_PROVINCES_2/1"
+  },
+  {
+   "$ref": "WORLD_PROVINCES_2/2"
+  },
+  {
+   "$ref": "WORLD_PROVINCES_2/3"
+  },
+  {
+   "$ref": "WORLD_PROVINCES_2/4"
+  },
+  {
+   "$ref": "WORLD_PROVINCES_2/5"
+  },
+  {
+   "$ref": "WORLD_PROVINCES_2/6"
+  },
+  {
+   "$ref": "WORLD_PROVINCES_2/7"
+  },
+  {
+   "$ref": "WORLD_PROVINCES_2/8"
+  },
+  {
+   "$ref": "WORLD_PROVINCES_2/9"
+  },
+  {
+   "$ref": "WORLD_PROVINCES_2/10"
+  },
+  {
+   "$ref": "WORLD_PROVINCES_2/11"
+  },
+  {
+   "$ref": "WORLD_PROVINCES_2/12"
+  },
+  {
+   "$ref": "WORLD_PROVINCES_2/13"
+  },
+  {
+   "$ref": "WORLD_PROVINCES_2/14"
+  },
+  {
+   "$ref": "WORLD_PROVINCES_2/15"
+  },
+  {
+   "$ref": "WORLD_PROVINCES_2/16"
+  },
+  {
+   "$ref": "WORLD_PROVINCES_2/17"
+  },
+  {
+   "$ref": "WORLD_PROVINCES_2/18"
+  },
+  {
+   "$ref": "WORLD_PROVINCES_2/19"
+  },
+  {
+   "$ref": "WORLD_PROVINCES_2/20"
+  },
+  {
+   "$ref": "WORLD_PROVINCES_2/21"
+  },
+  {
+   "$ref": "WORLD_PROVINCES_2/22"
+  },
+  {
+   "$ref": "WORLD_PROVINCES_2/23"
+  },
+  {
+   "$ref": "WORLD_PROVINCES_2/24"
+  },
+  {
+   "$ref": "WORLD_PROVINCES_2/25"
+  },
+  {
+   "$ref": "WORLD_PROVINCES_2/26"
+  },
+  {
+   "$ref": "WORLD_PROVINCES_2/27"
+  },
+  {
+   "$ref": "WORLD_PROVINCES_2/28"
+  },
+  {
+   "$ref": "WORLD_PROVINCES_2/29"
+  },
+  {
+   "$ref": "WORLD_PROVINCES_2/30"
+  },
+  {
+   "$ref": "WORLD_PROVINCES_2/31"
+  },
+  {
+   "$ref": "WORLD_PROVINCES_3/0"
+  },
+  {
+   "$ref": "WORLD_PROVINCES_3/1"
+  },
+  {
+   "$ref": "WORLD_PROVINCES_3/2"
+  },
+  {
+   "$ref": "WORLD_PROVINCES_3/3"
+  },
+  {
+   "$ref": "WORLD_PROVINCES_3/4"
+  },
+  {
+   "$ref": "WORLD_PROVINCES_3/5"
+  },
+  {
+   "$ref": "WORLD_PROVINCES_3/6"
+  },
+  {
+   "$ref": "WORLD_PROVINCES_3/7"
+  },
+  {
+   "$ref": "WORLD_PROVINCES_3/8"
+  },
+  {
+   "$ref": "WORLD_PROVINCES_3/9"
+  },
+  {
+   "$ref": "WORLD_PROVINCES_3/10"
+  },
+  {
+   "$ref": "WORLD_PROVINCES_3/11"
+  },
+  {
+   "$ref": "WORLD_PROVINCES_3/12"
+  },
+  {
+   "$ref": "WORLD_PROVINCES_3/13"
+  },
+  {
+   "$ref": "WORLD_PROVINCES_3/14"
+  },
+  {
+   "$ref": "WORLD_PROVINCES_3/15"
+  },
+  {
+   "$ref": "WORLD_PROVINCES_3/16"
+  },
+  {
+   "$ref": "WORLD_PROVINCES_3/17"
+  },
+  {
+   "$ref": "WORLD_PROVINCES_3/18"
+  },
+  {
+   "$ref": "WORLD_PROVINCES_3/19"
+  },
+  {
+   "$ref": "WORLD_PROVINCES_3/20"
+  },
+  {
+   "$ref": "WORLD_PROVINCES_3/21"
+  },
+  {
+   "$ref": "WORLD_PROVINCES_3/22"
+  },
+  {
+   "$ref": "WORLD_PROVINCES_3/23"
+  },
+  {
+   "$ref": "WORLD_PROVINCES_3/24"
+  },
+  {
+   "$ref": "WORLD_PROVINCES_3/25"
+  },
+  {
+   "$ref": "WORLD_PROVINCES_3/26"
+  },
+  {
+   "$ref": "WORLD_PROVINCES_3/27"
+  },
+  {
+   "$ref": "WORLD_PROVINCES_3/28"
+  },
+  {
+   "$ref": "WORLD_PROVINCES_3/29"
+  },
+  {
+   "$ref": "WORLD_PROVINCES_3/30"
+  },
+  {
+   "$ref": "WORLD_PROVINCES_3/31"
+  },
+  {
+   "$ref": "WORLD_PROVINCES_4/0"
+  },
+  {
+   "$ref": "WORLD_PROVINCES_4/1"
+  },
+  {
+   "$ref": "WORLD_PROVINCES_4/2"
+  },
+  {
+   "$ref": "WORLD_PROVINCES_4/3"
+  },
+  {
+   "$ref": "WORLD_PROVINCES_4/4"
+  },
+  {
+   "$ref": "WORLD_PROVINCES_4/5"
+  },
+  {
+   "$ref": "WORLD_PROVINCES_4/6"
+  },
+  {
+   "$ref": "WORLD_PROVINCES_4/7"
+  },
+  {
+   "$ref": "WORLD_PROVINCES_4/8"
+  },
+  {
+   "$ref": "WORLD_PROVINCES_4/9"
+  },
+  {
+   "$ref": "WORLD_PROVINCES_4/10"
+  },
+  {
+   "$ref": "WORLD_PROVINCES_4/11"
+  },
+  {
+   "$ref": "WORLD_PROVINCES_4/12"
+  },
+  {
+   "$ref": "WORLD_PROVINCES_4/13"
+  },
+  {
+   "$ref": "WORLD_PROVINCES_4/14"
+  },
+  {
+   "$ref": "WORLD_PROVINCES_4/15"
+  },
+  {
+   "$ref": "WORLD_PROVINCES_4/16"
+  },
+  {
+   "$ref": "WORLD_PROVINCES_4/17"
+  },
+  {
+   "$ref": "WORLD_PROVINCES_4/18"
+  },
+  {
+   "$ref": "WORLD_PROVINCES_4/19"
+  },
+  {
+   "$ref": "WORLD_PROVINCES_4/20"
+  },
+  {
+   "$ref": "WORLD_PROVINCES_4/21"
+  },
+  {
+   "$ref": "WORLD_PROVINCES_4/22"
+  },
+  {
+   "$ref": "WORLD_PROVINCES_4/23"
+  },
+  {
+   "$ref": "WORLD_PROVINCES_4/24"
+  },
+  {
+   "$ref": "WORLD_PROVINCES_4/25"
+  },
+  {
+   "$ref": "WORLD_PROVINCES_4/26"
+  },
+  {
+   "$ref": "WORLD_PROVINCES_4/27"
+  },
+  {
+   "$ref": "WORLD_PROVINCES_4/28"
+  },
+  {
+   "$ref": "WORLD_PROVINCES_4/29"
+  },
+  {
+   "$ref": "WORLD_PROVINCES_5/0"
+  },
+  {
+   "$ref": "WORLD_PROVINCES_5/1"
+  },
+  {
+   "$ref": "WORLD_PROVINCES_5/2"
+  },
+  {
+   "$ref": "WORLD_PROVINCES_5/3"
+  },
+  {
+   "$ref": "WORLD_PROVINCES_5/4"
+  },
+  {
+   "$ref": "WORLD_PROVINCES_5/5"
+  },
+  {
+   "$ref": "WORLD_PROVINCES_5/6"
+  },
+  {
+   "$ref": "WORLD_PROVINCES_5/7"
+  },
+  {
+   "$ref": "WORLD_PROVINCES_5/8"
+  },
+  {
+   "$ref": "WORLD_PROVINCES_5/9"
+  },
+  {
+   "$ref": "WORLD_PROVINCES_5/10"
+  },
+  {
+   "$ref": "WORLD_PROVINCES_5/11"
+  },
+  {
+   "$ref": "WORLD_PROVINCES_5/12"
+  },
+  {
+   "$ref": "WORLD_PROVINCES_5/13"
+  },
+  {
+   "$ref": "WORLD_PROVINCES_5/14"
+  },
+  {
+   "$ref": "WORLD_PROVINCES_5/15"
+  },
+  {
+   "$ref": "WORLD_PROVINCES_5/16"
+  },
+  {
+   "$ref": "WORLD_PROVINCES_5/17"
+  },
+  {
+   "$ref": "WORLD_PROVINCES_5/18"
+  },
+  {
+   "$ref": "WORLD_PROVINCES_5/19"
+  },
+  {
+   "$ref": "WORLD_PROVINCES_5/20"
+  },
+  {
+   "$ref": "WORLD_PROVINCES_5/21"
+  },
+  {
+   "$ref": "WORLD_PROVINCES_5/22"
+  },
+  {
+   "$ref": "WORLD_PROVINCES_5/23"
+  },
+  {
+   "$ref": "WORLD_PROVINCES_5/24"
+  },
+  {
+   "$ref": "WORLD_PROVINCES_5/25"
+  },
+  {
+   "$ref": "WORLD_PROVINCES_5/26"
+  },
+  {
+   "$ref": "WORLD_PROVINCES_5/27"
+  },
+  {
+   "$ref": "WORLD_PROVINCES_5/28"
+  },
+  {
+   "$ref": "WORLD_PROVINCES_5/29"
+  },
+  {
+   "$ref": "WORLD_PROVINCES_6/0"
+  },
+  {
+   "$ref": "WORLD_PROVINCES_6/1"
+  },
+  {
+   "$ref": "WORLD_PROVINCES_6/2"
+  },
+  {
+   "$ref": "WORLD_PROVINCES_6/3"
+  },
+  {
+   "$ref": "WORLD_PROVINCES_6/4"
+  },
+  {
+   "$ref": "WORLD_PROVINCES_6/5"
+  },
+  {
+   "$ref": "WORLD_PROVINCES_6/6"
+  },
+  {
+   "$ref": "WORLD_PROVINCES_6/7"
+  },
+  {
+   "$ref": "WORLD_PROVINCES_6/8"
+  },
+  {
+   "$ref": "WORLD_PROVINCES_6/9"
+  },
+  {
+   "$ref": "WORLD_PROVINCES_6/10"
+  },
+  {
+   "$ref": "WORLD_PROVINCES_6/11"
+  },
+  {
+   "$ref": "WORLD_PROVINCES_6/12"
+  },
+  {
+   "$ref": "WORLD_PROVINCES_6/13"
+  },
+  {
+   "$ref": "WORLD_PROVINCES_6/14"
+  },
+  {
+   "$ref": "WORLD_PROVINCES_6/15"
+  },
+  {
+   "$ref": "WORLD_PROVINCES_6/16"
+  },
+  {
+   "$ref": "WORLD_PROVINCES_6/17"
+  },
+  {
+   "$ref": "WORLD_PROVINCES_6/18"
+  },
+  {
+   "$ref": "WORLD_PROVINCES_6/19"
+  },
+  {
+   "$ref": "WORLD_PROVINCES_6/20"
+  },
+  {
+   "$ref": "WORLD_PROVINCES_6/21"
+  },
+  {
+   "$ref": "WORLD_PROVINCES_6/22"
+  },
+  {
+   "$ref": "WORLD_PROVINCES_6/23"
+  },
+  {
+   "$ref": "WORLD_PROVINCES_6/24"
+  },
+  {
+   "$ref": "WORLD_PROVINCES_6/25"
+  },
+  {
+   "$ref": "WORLD_PROVINCES_6/26"
+  },
+  {
+   "$ref": "WORLD_PROVINCES_6/27"
+  },
+  {
+   "$ref": "WORLD_PROVINCES_6/28"
+  }
+ ],
+ "nats": [
+  {
+   "tag": "GBR",
+   "aiResearchBias": {
+    "navy": 1.3
+   },
+   "n": "United Kingdom",
+   "adj": "British",
+   "col": "#c8102e",
+   "cap": "LON",
+   "gov": "const",
+   "ideo": "LIB",
+   "cul": "english",
+   "acc": [
+    "scottish"
+   ],
+   "lit": 0.55,
+   "civ": 1,
+   "pres": 100,
+   "tech": [
+    1,
+    2,
+    2,
+    1,
+    2
+   ]
+  },
+  {
+   "tag": "FRA",
+   "n": "France",
+   "adj": "French",
+   "col": "#2f5fb3",
+   "cap": "PAR",
+   "gov": "const",
+   "ideo": "CON",
+   "cul": "french",
+   "acc": [],
+   "lit": 0.48,
+   "civ": 1,
+   "pres": 80,
+   "tech": [
+    1,
+    1,
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "tag": "PRU",
+   "n": "Prussia",
+   "adj": "Prussian",
+   "col": "#4a5d6b",
+   "cap": "BER",
+   "gov": "abs",
+   "ideo": "CON",
+   "cul": "german",
+   "acc": [],
+   "lit": 0.72,
+   "civ": 1,
+   "pres": 55,
+   "tech": [
+    1,
+    0,
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "tag": "AUS",
+   "n": "Austria",
+   "adj": "Austrian",
+   "col": "#b9a88f",
+   "cap": "VIE",
+   "gov": "abs",
+   "ideo": "REA",
+   "cul": "german",
+   "acc": [],
+   "lit": 0.35,
+   "civ": 1,
+   "pres": 60,
+   "tech": [
+    1,
+    0,
+    0,
+    1,
+    0
+   ]
+  },
+  {
+   "tag": "RUS",
+   "n": "Russia",
+   "adj": "Russian",
+   "col": "#3f7d4a",
+   "cap": "SPB",
+   "gov": "abs",
+   "ideo": "REA",
+   "cul": "russian",
+   "acc": [
+    "ukrainian",
+    "belarusian"
+   ],
+   "lit": 0.08,
+   "civ": 1,
+   "pres": 65,
+   "tech": [
+    1,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "tag": "OTT",
+   "n": "Ottoman Empire",
+   "adj": "Ottoman",
+   "col": "#86b35a",
+   "cap": "IST",
+   "gov": "abs",
+   "ideo": "REA",
+   "cul": "turkish",
+   "acc": [],
+   "lit": 0.06,
+   "civ": 1,
+   "pres": 30,
+   "tech": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "tag": "SPA",
+   "n": "Spain",
+   "adj": "Spanish",
+   "col": "#d6b13c",
+   "cap": "MAD",
+   "gov": "const",
+   "ideo": "CON",
+   "cul": "spanish",
+   "acc": [],
+   "lit": 0.18,
+   "civ": 1,
+   "pres": 25,
+   "tech": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "tag": "USA",
+   "n": "United States",
+   "adj": "American",
+   "col": "#4f76ad",
+   "cap": "NYC",
+   "gov": "dem",
+   "ideo": "LIB",
+   "cul": "american",
+   "acc": [],
+   "lit": 0.72,
+   "civ": 1,
+   "pres": 35,
+   "tech": [
+    0,
+    1,
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "tag": "NED",
+   "n": "Netherlands",
+   "adj": "Dutch",
+   "col": "#e07b39",
+   "cap": "HOL",
+   "gov": "const",
+   "ideo": "CON",
+   "cul": "dutch",
+   "acc": [],
+   "lit": 0.62,
+   "civ": 1,
+   "pres": 25,
+   "tech": [
+    0,
+    1,
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "tag": "BEL",
+   "n": "Belgium",
+   "adj": "Belgian",
+   "col": "#b8860b",
+   "cap": "BRU",
+   "gov": "const",
+   "ideo": "LIB",
+   "cul": "belgian",
+   "acc": [],
+   "lit": 0.45,
+   "civ": 1,
+   "pres": 15,
+   "tech": [
+    0,
+    0,
+    1,
+    1,
+    2
+   ]
+  },
+  {
+   "tag": "POR",
+   "n": "Portugal",
+   "adj": "Portuguese",
+   "col": "#2e8b57",
+   "cap": "LIS",
+   "gov": "const",
+   "ideo": "CON",
+   "cul": "portuguese",
+   "acc": [],
+   "lit": 0.12,
+   "civ": 1,
+   "pres": 12,
+   "tech": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "tag": "SWE",
+   "n": "Sweden",
+   "adj": "Swedish",
+   "col": "#3b6ea8",
+   "cap": "STO",
+   "gov": "const",
+   "ideo": "CON",
+   "cul": "swedish",
+   "acc": [
+    "norwegian"
+   ],
+   "lit": 0.78,
+   "civ": 1,
+   "pres": 15,
+   "tech": [
+    0,
+    0,
+    0,
+    1,
+    0
+   ]
+  },
+  {
+   "tag": "DEN",
+   "n": "Denmark",
+   "adj": "Danish",
+   "col": "#a8443b",
+   "cap": "COP",
+   "gov": "abs",
+   "ideo": "CON",
+   "cul": "danish",
+   "acc": [],
+   "lit": 0.75,
+   "civ": 1,
+   "pres": 10,
+   "tech": [
+    0,
+    0,
+    0,
+    1,
+    0
+   ]
+  },
+  {
+   "tag": "SAR",
+   "n": "Sardinia-Piedmont",
+   "adj": "Sardinian",
+   "col": "#5b7bbf",
+   "cap": "PIE",
+   "gov": "abs",
+   "ideo": "CON",
+   "cul": "italian",
+   "acc": [],
+   "lit": 0.25,
+   "civ": 1,
+   "pres": 10,
+   "tech": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "tag": "TUS",
+   "n": "Tuscany",
+   "adj": "Tuscan",
+   "col": "#b56576",
+   "cap": "TUS",
+   "gov": "abs",
+   "ideo": "CON",
+   "cul": "italian",
+   "acc": [],
+   "lit": 0.25,
+   "civ": 1,
+   "pres": 5,
+   "tech": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "tag": "PAP",
+   "n": "Papal States",
+   "adj": "Papal",
+   "col": "#d9c789",
+   "cap": "ROM",
+   "gov": "abs",
+   "ideo": "REA",
+   "cul": "italian",
+   "acc": [],
+   "lit": 0.18,
+   "civ": 1,
+   "pres": 10,
+   "tech": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "tag": "SIC",
+   "n": "Two Sicilies",
+   "adj": "Sicilian",
+   "col": "#c97b63",
+   "cap": "NAP",
+   "gov": "abs",
+   "ideo": "REA",
+   "cul": "italian",
+   "acc": [],
+   "lit": 0.13,
+   "civ": 1,
+   "pres": 8,
+   "tech": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "tag": "BAV",
+   "n": "Bavaria",
+   "adj": "Bavarian",
+   "col": "#6fa8dc",
+   "cap": "MUN",
+   "gov": "const",
+   "ideo": "CON",
+   "cul": "german",
+   "acc": [],
+   "lit": 0.6,
+   "civ": 1,
+   "pres": 8,
+   "tech": [
+    0,
+    0,
+    0,
+    1,
+    0
+   ]
+  },
+  {
+   "tag": "SAX",
+   "n": "Saxony",
+   "adj": "Saxon",
+   "col": "#7a9e7e",
+   "cap": "DRE",
+   "gov": "const",
+   "ideo": "CON",
+   "cul": "german",
+   "acc": [],
+   "lit": 0.7,
+   "civ": 1,
+   "pres": 5,
+   "tech": [
+    0,
+    0,
+    0,
+    1,
+    1
+   ]
+  },
+  {
+   "tag": "HAN",
+   "n": "Hanover",
+   "adj": "Hanoverian",
+   "col": "#c0a060",
+   "cap": "HNV",
+   "gov": "const",
+   "ideo": "CON",
+   "cul": "german",
+   "acc": [],
+   "lit": 0.68,
+   "civ": 1,
+   "pres": 5,
+   "tech": [
+    0,
+    0,
+    0,
+    1,
+    0
+   ]
+  },
+  {
+   "tag": "WUR",
+   "n": "Württemberg-Baden",
+   "adj": "Swabian",
+   "col": "#b08968",
+   "cap": "STU",
+   "gov": "const",
+   "ideo": "LIB",
+   "cul": "german",
+   "acc": [],
+   "lit": 0.68,
+   "civ": 1,
+   "pres": 5,
+   "tech": [
+    0,
+    0,
+    0,
+    1,
+    0
+   ]
+  },
+  {
+   "tag": "SWI",
+   "n": "Switzerland",
+   "adj": "Swiss",
+   "col": "#b23b3b",
+   "cap": "ZUR",
+   "gov": "dem",
+   "ideo": "LIB",
+   "cul": "swiss",
+   "acc": [],
+   "lit": 0.75,
+   "civ": 1,
+   "pres": 5,
+   "tech": [
+    0,
+    0,
+    1,
+    1,
+    1
+   ]
+  },
+  {
+   "tag": "GRE",
+   "n": "Greece",
+   "adj": "Greek",
+   "col": "#5dade2",
+   "cap": "ATH",
+   "gov": "abs",
+   "ideo": "CON",
+   "cul": "greek",
+   "acc": [],
+   "lit": 0.18,
+   "civ": 1,
+   "pres": 3,
+   "tech": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "tag": "SER",
+   "n": "Serbia",
+   "adj": "Serbian",
+   "col": "#9b6b43",
+   "cap": "SRB",
+   "gov": "abs",
+   "ideo": "CON",
+   "cul": "southslav",
+   "acc": [],
+   "lit": 0.06,
+   "civ": 1,
+   "pres": 1,
+   "tech": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "tag": "RMN",
+   "n": "Wallachia-Moldavia",
+   "adj": "Romanian",
+   "col": "#d4ac0d",
+   "cap": "BUC",
+   "gov": "abs",
+   "ideo": "CON",
+   "cul": "romanian",
+   "acc": [],
+   "lit": 0.07,
+   "civ": 1,
+   "pres": 1,
+   "tech": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "tag": "EGY",
+   "n": "Egypt",
+   "adj": "Egyptian",
+   "col": "#c2b280",
+   "cap": "CAI",
+   "gov": "abs",
+   "ideo": "REA",
+   "cul": "egyptian",
+   "acc": [
+    "arab"
+   ],
+   "lit": 0.04,
+   "civ": 0,
+   "pres": 15,
+   "tech": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "tag": "PER",
+   "n": "Persia",
+   "adj": "Persian",
+   "col": "#7d8fbf",
+   "cap": "TEH",
+   "gov": "abs",
+   "ideo": "REA",
+   "cul": "persian",
+   "acc": [],
+   "lit": 0.04,
+   "civ": 0,
+   "pres": 5,
+   "tech": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "tag": "AFG",
+   "n": "Afghanistan",
+   "adj": "Afghan",
+   "col": "#8d99ae",
+   "cap": "KAB",
+   "gov": "abs",
+   "ideo": "REA",
+   "cul": "afghan",
+   "acc": [],
+   "lit": 0.02,
+   "civ": 0,
+   "pres": 1,
+   "tech": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "tag": "BUK",
+   "n": "Bukhara",
+   "adj": "Bukharan",
+   "col": "#a3b18a",
+   "cap": "BKH",
+   "gov": "abs",
+   "ideo": "REA",
+   "cul": "turkestani",
+   "acc": [],
+   "lit": 0.02,
+   "civ": 0,
+   "pres": 1,
+   "tech": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "tag": "PUN",
+   "n": "Punjab",
+   "adj": "Punjabi",
+   "col": "#e09f3e",
+   "cap": "LAH",
+   "gov": "abs",
+   "ideo": "CON",
+   "cul": "punjabi",
+   "acc": [],
+   "lit": 0.06,
+   "civ": 0,
+   "pres": 12,
+   "tech": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "tag": "SND",
+   "n": "Sindh",
+   "adj": "Sindhi",
+   "col": "#bc8a5f",
+   "cap": "SND",
+   "gov": "abs",
+   "ideo": "REA",
+   "cul": "sindhi",
+   "acc": [],
+   "lit": 0.03,
+   "civ": 0,
+   "pres": 0,
+   "tech": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "tag": "NEP",
+   "n": "Nepal",
+   "adj": "Nepali",
+   "col": "#9a6fb0",
+   "cap": "NEP",
+   "gov": "abs",
+   "ideo": "REA",
+   "cul": "nepali",
+   "acc": [],
+   "lit": 0.03,
+   "civ": 0,
+   "pres": 2,
+   "tech": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "tag": "BUR",
+   "n": "Burma",
+   "adj": "Burmese",
+   "col": "#c9a227",
+   "cap": "AVA",
+   "gov": "abs",
+   "ideo": "REA",
+   "cul": "burmese",
+   "acc": [],
+   "lit": 0.12,
+   "civ": 0,
+   "pres": 2,
+   "tech": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "tag": "SIA",
+   "n": "Siam",
+   "adj": "Siamese",
+   "col": "#7fb7be",
+   "cap": "BKK",
+   "gov": "abs",
+   "ideo": "REA",
+   "cul": "thai",
+   "acc": [],
+   "lit": 0.1,
+   "civ": 0,
+   "pres": 3,
+   "tech": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "tag": "DAI",
+   "n": "Dai Nam",
+   "adj": "Vietnamese",
+   "col": "#d4a373",
+   "cap": "SGN",
+   "gov": "abs",
+   "ideo": "REA",
+   "cul": "vietnamese",
+   "acc": [],
+   "lit": 0.1,
+   "civ": 0,
+   "pres": 3,
+   "tech": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "tag": "CHI",
+   "n": "Qing China",
+   "adj": "Chinese",
+   "col": "#e3c565",
+   "cap": "PEK",
+   "gov": "abs",
+   "ideo": "REA",
+   "cul": "han",
+   "acc": [
+    "manchu"
+   ],
+   "lit": 0.18,
+   "civ": 0,
+   "pres": 40,
+   "tech": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "tag": "KOR",
+   "n": "Korea",
+   "adj": "Korean",
+   "col": "#90a4ae",
+   "cap": "SEO",
+   "gov": "abs",
+   "ideo": "REA",
+   "cul": "korean",
+   "acc": [],
+   "lit": 0.15,
+   "civ": 0,
+   "pres": 2,
+   "tech": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "tag": "JAP",
+   "n": "Japan",
+   "adj": "Japanese",
+   "col": "#d98880",
+   "cap": "EDO",
+   "gov": "abs",
+   "ideo": "REA",
+   "cul": "japanese",
+   "acc": [],
+   "lit": 0.4,
+   "civ": 0,
+   "pres": 8,
+   "tech": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "tag": "OMA",
+   "n": "Oman",
+   "adj": "Omani",
+   "col": "#b5651d",
+   "cap": "MUS",
+   "gov": "abs",
+   "ideo": "REA",
+   "cul": "arab",
+   "acc": [
+    "swahili"
+   ],
+   "lit": 0.03,
+   "civ": 0,
+   "pres": 2,
+   "tech": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "tag": "YEM",
+   "n": "Yemen",
+   "adj": "Yemeni",
+   "col": "#a67c52",
+   "cap": "YEM",
+   "gov": "abs",
+   "ideo": "REA",
+   "cul": "arab",
+   "acc": [],
+   "lit": 0.03,
+   "civ": 0,
+   "pres": 0,
+   "tech": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "tag": "NEJ",
+   "n": "Nejd",
+   "adj": "Nejdi",
+   "col": "#8a9a5b",
+   "cap": "RIY",
+   "gov": "abs",
+   "ideo": "REA",
+   "cul": "arab",
+   "acc": [],
+   "lit": 0.02,
+   "civ": 0,
+   "pres": 0,
+   "tech": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "tag": "TUN",
+   "n": "Tunis",
+   "adj": "Tunisian",
+   "col": "#c08552",
+   "cap": "TUN",
+   "gov": "abs",
+   "ideo": "REA",
+   "cul": "maghrebi",
+   "acc": [],
+   "lit": 0.04,
+   "civ": 0,
+   "pres": 1,
+   "tech": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "tag": "MOR",
+   "n": "Morocco",
+   "adj": "Moroccan",
+   "col": "#a44a3f",
+   "cap": "MOR",
+   "gov": "abs",
+   "ideo": "REA",
+   "cul": "maghrebi",
+   "acc": [],
+   "lit": 0.04,
+   "civ": 0,
+   "pres": 3,
+   "tech": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "tag": "SOK",
+   "n": "Sokoto",
+   "adj": "Sokoto",
+   "col": "#6b8f71",
+   "cap": "SOK",
+   "gov": "abs",
+   "ideo": "REA",
+   "cul": "hausa",
+   "acc": [],
+   "lit": 0.03,
+   "civ": 0,
+   "pres": 1,
+   "tech": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "tag": "ETH",
+   "n": "Ethiopia",
+   "adj": "Ethiopian",
+   "col": "#7b9e89",
+   "cap": "ADD",
+   "gov": "abs",
+   "ideo": "REA",
+   "cul": "amhara",
+   "acc": [],
+   "lit": 0.04,
+   "civ": 0,
+   "pres": 2,
+   "tech": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "tag": "ZUL",
+   "n": "Zululand",
+   "adj": "Zulu",
+   "col": "#5c6b73",
+   "cap": "NAT",
+   "gov": "abs",
+   "ideo": "REA",
+   "cul": "nguni",
+   "acc": [],
+   "lit": 0.01,
+   "civ": 0,
+   "pres": 1,
+   "tech": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "tag": "TRN",
+   "n": "Boer Republics",
+   "adj": "Boer",
+   "col": "#d08c60",
+   "cap": "TRV",
+   "gov": "dem",
+   "ideo": "CON",
+   "cul": "boer",
+   "acc": [
+    "nguni"
+   ],
+   "lit": 0.3,
+   "civ": 1,
+   "pres": 0,
+   "tech": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "tag": "MDG",
+   "n": "Madagascar",
+   "adj": "Malagasy",
+   "col": "#9c6644",
+   "cap": "TAN",
+   "gov": "abs",
+   "ideo": "REA",
+   "cul": "malagasy",
+   "acc": [],
+   "lit": 0.03,
+   "civ": 0,
+   "pres": 1,
+   "tech": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "tag": "MEX",
+   "n": "Mexico",
+   "adj": "Mexican",
+   "col": "#4c956c",
+   "cap": "MEX",
+   "gov": "const",
+   "ideo": "CON",
+   "cul": "mexican",
+   "acc": [],
+   "lit": 0.15,
+   "civ": 1,
+   "pres": 8,
+   "tech": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "tag": "TEX",
+   "n": "Texas",
+   "adj": "Texan",
+   "col": "#bc4749",
+   "cap": "TEX",
+   "gov": "dem",
+   "ideo": "LIB",
+   "cul": "american",
+   "acc": [],
+   "lit": 0.55,
+   "civ": 1,
+   "pres": 1,
+   "tech": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "tag": "UCA",
+   "n": "Central America",
+   "adj": "Central American",
+   "col": "#73a9ad",
+   "cap": "GUA",
+   "gov": "dem",
+   "ideo": "LIB",
+   "cul": "centroamerican",
+   "acc": [],
+   "lit": 0.1,
+   "civ": 1,
+   "pres": 1,
+   "tech": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "tag": "HAI",
+   "n": "Haiti",
+   "adj": "Haitian",
+   "col": "#6d597a",
+   "cap": "HAI",
+   "gov": "abs",
+   "ideo": "CON",
+   "cul": "afrocaribbean",
+   "acc": [],
+   "lit": 0.05,
+   "civ": 1,
+   "pres": 1,
+   "tech": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "tag": "CLM",
+   "n": "New Granada",
+   "adj": "Colombian",
+   "col": "#e9c46a",
+   "cap": "BOG",
+   "gov": "dem",
+   "ideo": "LIB",
+   "cul": "colombian",
+   "acc": [],
+   "lit": 0.1,
+   "civ": 1,
+   "pres": 2,
+   "tech": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "tag": "VNZ",
+   "n": "Venezuela",
+   "adj": "Venezuelan",
+   "col": "#f4a261",
+   "cap": "CCS",
+   "gov": "dem",
+   "ideo": "CON",
+   "cul": "colombian",
+   "acc": [],
+   "lit": 0.1,
+   "civ": 1,
+   "pres": 1,
+   "tech": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "tag": "ECU",
+   "n": "Ecuador",
+   "adj": "Ecuadorian",
+   "col": "#e76f51",
+   "cap": "QUI",
+   "gov": "dem",
+   "ideo": "CON",
+   "cul": "andean",
+   "acc": [],
+   "lit": 0.08,
+   "civ": 1,
+   "pres": 1,
+   "tech": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "tag": "PEU",
+   "n": "Peru",
+   "adj": "Peruvian",
+   "col": "#bfa2a2",
+   "cap": "LIM",
+   "gov": "dem",
+   "ideo": "CON",
+   "cul": "andean",
+   "acc": [],
+   "lit": 0.08,
+   "civ": 1,
+   "pres": 2,
+   "tech": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "tag": "BOL",
+   "n": "Bolivia",
+   "adj": "Bolivian",
+   "col": "#8ab17d",
+   "cap": "LPZ",
+   "gov": "dem",
+   "ideo": "CON",
+   "cul": "andean",
+   "acc": [],
+   "lit": 0.06,
+   "civ": 1,
+   "pres": 1,
+   "tech": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "tag": "CHL",
+   "n": "Chile",
+   "adj": "Chilean",
+   "col": "#9d4e5d",
+   "cap": "SCL",
+   "gov": "dem",
+   "ideo": "CON",
+   "cul": "chilean",
+   "acc": [],
+   "lit": 0.15,
+   "civ": 1,
+   "pres": 3,
+   "tech": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "tag": "ARG",
+   "n": "Argentina",
+   "adj": "Argentine",
+   "col": "#8ecae6",
+   "cap": "BUE",
+   "gov": "abs",
+   "ideo": "CON",
+   "cul": "platinean",
+   "acc": [],
+   "lit": 0.15,
+   "civ": 1,
+   "pres": 3,
+   "tech": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "tag": "PRG",
+   "n": "Paraguay",
+   "adj": "Paraguayan",
+   "col": "#577590",
+   "cap": "ASU",
+   "gov": "abs",
+   "ideo": "REA",
+   "cul": "guarani",
+   "acc": [],
+   "lit": 0.1,
+   "civ": 1,
+   "pres": 1,
+   "tech": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "tag": "URU",
+   "n": "Uruguay",
+   "adj": "Uruguayan",
+   "col": "#a8dadc",
+   "cap": "MVD",
+   "gov": "dem",
+   "ideo": "LIB",
+   "cul": "platinean",
+   "acc": [],
+   "lit": 0.15,
+   "civ": 1,
+   "pres": 1,
+   "tech": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "tag": "BRA",
+   "n": "Brazil",
+   "adj": "Brazilian",
+   "col": "#52a675",
+   "cap": "RIO",
+   "gov": "const",
+   "ideo": "CON",
+   "cul": "brazilian",
+   "acc": [],
+   "lit": 0.1,
+   "civ": 1,
+   "pres": 10,
+   "tech": [
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
+  }
+ ],
+ "sea": [
+  [
+   "LON",
+   "PAR",
+   1
+  ],
+  [
+   "LON",
+   "BRU",
+   1
+  ],
+  [
+   "LON",
+   "HOL",
+   1
+  ],
+  [
+   "MID",
+   "IRE",
+   1
+  ],
+  [
+   "SCO",
+   "IRE",
+   1
+  ],
+  [
+   "SCO",
+   "NOR",
+   2
+  ],
+  [
+   "LON",
+   "COP",
+   2
+  ],
+  [
+   "COP",
+   "STO",
+   1
+  ],
+  [
+   "COP",
+   "NOR",
+   1
+  ],
+  [
+   "STO",
+   "FIN",
+   1
+  ],
+  [
+   "STO",
+   "SPB",
+   2
+  ],
+  [
+   "KON",
+   "STO",
+   2
+  ],
+  [
+   "HNV",
+   "LON",
+   2
+  ],
+  [
+   "SLH",
+   "COP",
+   1
+  ],
+  [
+   "LON",
+   "GLC",
+   2
+  ],
+  [
+   "LON",
+   "LIS",
+   2
+  ],
+  [
+   "AND",
+   "MOR",
+   1
+  ],
+  [
+   "CAT",
+   "ALG",
+   2
+  ],
+  [
+   "MRS",
+   "ALG",
+   2
+  ],
+  [
+   "MRS",
+   "TUN",
+   2
+  ],
+  [
+   "PIE",
+   "TUN",
+   2
+  ],
+  [
+   "NAP",
+   "PAL",
+   1
+  ],
+  [
+   "PAL",
+   "TUN",
+   1
+  ],
+  [
+   "PAL",
+   "TRP",
+   2
+  ],
+  [
+   "NAP",
+   "ATH",
+   2
+  ],
+  [
+   "ATH",
+   "SMY",
+   1
+  ],
+  [
+   "ATH",
+   "IST",
+   2
+  ],
+  [
+   "IST",
+   "SMY",
+   1
+  ],
+  [
+   "IST",
+   "ODE",
+   2
+  ],
+  [
+   "ODE",
+   "TIF",
+   2
+  ],
+  [
+   "ATH",
+   "CAI",
+   2
+  ],
+  [
+   "SMY",
+   "CAI",
+   2
+  ],
+  [
+   "CRO",
+   "NAP",
+   1
+  ],
+  [
+   "LIS",
+   "MOR",
+   1
+  ],
+  [
+   "LIS",
+   "BAH",
+   3
+  ],
+  [
+   "LIS",
+   "RIO",
+   4
+  ],
+  [
+   "LIS",
+   "LUA",
+   4
+  ],
+  [
+   "LON",
+   "NYC",
+   3
+  ],
+  [
+   "LON",
+   "QUE",
+   3
+  ],
+  [
+   "LON",
+   "JAM",
+   3
+  ],
+  [
+   "BDX",
+   "NYC",
+   3
+  ],
+  [
+   "AND",
+   "HAV",
+   3
+  ],
+  [
+   "HAV",
+   "NOL",
+   1
+  ],
+  [
+   "HAV",
+   "YUC",
+   1
+  ],
+  [
+   "HAV",
+   "HAI",
+   1
+  ],
+  [
+   "HAI",
+   "JAM",
+   1
+  ],
+  [
+   "JAM",
+   "BOG",
+   2
+  ],
+  [
+   "JAM",
+   "GUA",
+   2
+  ],
+  [
+   "RIC",
+   "HAV",
+   2
+  ],
+  [
+   "NOL",
+   "YUC",
+   2
+  ],
+  [
+   "HAI",
+   "CCS",
+   2
+  ],
+  [
+   "BAH",
+   "LUA",
+   3
+  ],
+  [
+   "RIO",
+   "MVD",
+   2
+  ],
+  [
+   "RIO",
+   "CPT",
+   3
+  ],
+  [
+   "SCL",
+   "LIM",
+   2
+  ],
+  [
+   "BLM",
+   "HAI",
+   3
+  ],
+  [
+   "BLM",
+   "BAH",
+   2
+  ],
+  [
+   "NEN",
+   "QUE",
+   1
+  ],
+  [
+   "LON",
+   "CPT",
+   4
+  ],
+  [
+   "LIS",
+   "SEN",
+   2
+  ],
+  [
+   "SEN",
+   "GLD",
+   2
+  ],
+  [
+   "LAG",
+   "LUA",
+   2
+  ],
+  [
+   "LUA",
+   "CPT",
+   2
+  ],
+  [
+   "CPT",
+   "MOZ",
+   2
+  ],
+  [
+   "MOZ",
+   "ZAN",
+   1
+  ],
+  [
+   "ZAN",
+   "TAN",
+   1
+  ],
+  [
+   "MOZ",
+   "TAN",
+   1
+  ],
+  [
+   "ZAN",
+   "MUS",
+   2
+  ],
+  [
+   "MUS",
+   "BOM",
+   2
+  ],
+  [
+   "MUS",
+   "SHI",
+   1
+  ],
+  [
+   "YEM",
+   "MOG",
+   1
+  ],
+  [
+   "CAI",
+   "MEC",
+   1
+  ],
+  [
+   "MEC",
+   "KHA",
+   1
+  ],
+  [
+   "YEM",
+   "BOM",
+   3
+  ],
+  [
+   "BOM",
+   "CEY",
+   2
+  ],
+  [
+   "MDR",
+   "CEY",
+   1
+  ],
+  [
+   "CAL",
+   "AVA",
+   1
+  ],
+  [
+   "CAL",
+   "MDR",
+   2
+  ],
+  [
+   "CEY",
+   "SUM",
+   2
+  ],
+  [
+   "AVA",
+   "MLY",
+   2
+  ],
+  [
+   "MLY",
+   "SUM",
+   1
+  ],
+  [
+   "SUM",
+   "JAV",
+   1
+  ],
+  [
+   "JAV",
+   "BOR",
+   1
+  ],
+  [
+   "MLY",
+   "BOR",
+   1
+  ],
+  [
+   "BOR",
+   "MNL",
+   1
+  ],
+  [
+   "MNL",
+   "CAN",
+   2
+  ],
+  [
+   "MNL",
+   "FUZ",
+   2
+  ],
+  [
+   "SGN",
+   "MLY",
+   2
+  ],
+  [
+   "FUZ",
+   "KYU",
+   2
+  ],
+  [
+   "NAN",
+   "KYU",
+   2
+  ],
+  [
+   "SEO",
+   "KYU",
+   1
+  ],
+  [
+   "KYU",
+   "OSA",
+   1
+  ],
+  [
+   "TOH",
+   "MUK",
+   2
+  ],
+  [
+   "EDO",
+   "SFO",
+   5
+  ],
+  [
+   "MNL",
+   "SFO",
+   6
+  ],
+  [
+   "SYD",
+   "NZL",
+   2
+  ],
+  [
+   "SYD",
+   "JAV",
+   3
+  ],
+  [
+   "WAU",
+   "JAV",
+   2
+  ],
+  [
+   "CPT",
+   "SYD",
+   4
+  ],
+  [
+   "CEY",
+   "WAU",
+   3
+  ],
+  [
+   "SCL",
+   "NZL",
+   5
+  ],
+  [
+   "PAT",
+   "SCL",
+   2
+  ],
+  [
+   "PAT",
+   "BUE",
+   2
+  ],
+  [
+   "ORG",
+   "SFO",
+   1
+  ],
+  [
+   "LIM",
+   "GUA",
+   3
+  ]
+ ],
+ "fac": {
+  "MID": {
+   "fabric": 6,
+   "clothes": 2,
+   "steel": 3,
+   "machinery": 1.5,
+   "arms": 1,
+   "cement": 1.5
+  },
+  "LON": {
+   "clothes": 2,
+   "liquor": 2,
+   "furniture": 2,
+   "paper": 1,
+   "luxuries": 1,
+   "cement": 1
+  },
+  "SCO": {
+   "fabric": 1,
+   "steel": 1
+  },
+  "IRE": {
+   "liquor": 1
+  },
+  "PAR": {
+   "clothes": 1.5,
+   "luxuries": 2,
+   "furniture": 1,
+   "paper": 1,
+   "arms": 1,
+   "cement": 1
+  },
+  "LYO": {
+   "fabric": 2,
+   "steel": 0.5
+  },
+  "LOR": {
+   "fabric": 1,
+   "steel": 0.5
+  },
+  "BRU": {
+   "fabric": 1.5,
+   "steel": 1.5,
+   "arms": 1,
+   "machinery": 0.5,
+   "cement": 0.5
+  },
+  "RHN": {
+   "fabric": 1,
+   "steel": 1,
+   "cement": 0.5
+  },
+  "BER": {
+   "clothes": 0.5,
+   "arms": 0.5,
+   "liquor": 1
+  },
+  "SIL": {
+   "fabric": 1
+  },
+  "DRE": {
+   "fabric": 1.5
+  },
+  "BOH": {
+   "fabric": 1.5,
+   "luxuries": 0.5,
+   "liquor": 1,
+   "cement": 0.5
+  },
+  "VIE": {
+   "luxuries": 1,
+   "clothes": 0.5
+  },
+  "LOM": {
+   "fabric": 1
+  },
+  "HOL": {
+   "liquor": 1,
+   "paper": 0.5
+  },
+  "NEN": {
+   "fabric": 2.5,
+   "clothes": 1,
+   "arms": 0.5
+  },
+  "NYC": {
+   "steel": 1,
+   "furniture": 1,
+   "liquor": 1,
+   "clothes": 1,
+   "paper": 0.5,
+   "cement": 0.5
+  },
+  "MOS": {
+   "fabric": 1,
+   "liquor": 1.5
+  },
+  "SPB": {
+   "arms": 1,
+   "clothes": 0.5
+  },
+  "CAT": {
+   "fabric": 1
+  },
+  "ZUR": {
+   "fabric": 0.5,
+   "luxuries": 0.5
+  },
+  "STO": {
+   "steel": 0.5
+  },
+  "MUN": {
+   "liquor": 1
+  },
+  "STU": {
+   "furniture": 0.5
+  },
+  "PIE": {
+   "fabric": 0.5
+  }
+ }
+}

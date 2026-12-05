@@ -1,0 +1,239 @@
+{
+ "inf": {
+  "n": "Infantry",
+  "land": 1,
+  "a": 2,
+  "d": 4,
+  "m": 1,
+  "sp": 1,
+  "men": 3,
+  "sup": {
+   "ammo": 0.3,
+   "canned": 0.2
+  },
+  "cost": {
+   "arms": 10,
+   "clothes": 4
+  }
+ },
+ "cav": {
+  "n": "Cavalry",
+  "land": 1,
+  "a": 3,
+  "d": 2,
+  "m": 1,
+  "sp": 1.4,
+  "men": 3,
+  "sup": {
+   "ammo": 0.2,
+   "livestock": 0.6
+  },
+  "cost": {
+   "arms": 8,
+   "livestock": 12
+  },
+  "rec": 1
+ },
+ "art": {
+  "n": "Artillery",
+  "land": 1,
+  "a": 4,
+  "d": 2,
+  "m": 0.8,
+  "sp": 0.8,
+  "men": 3,
+  "sup": {
+   "ammo": 0.8
+  },
+  "cost": {
+   "arms": 18,
+   "ammo": 6
+  },
+  "sup2": 1
+ },
+ "eng": {
+  "n": "Engineers",
+  "land": 1,
+  "a": 1,
+  "d": 5,
+  "m": 1,
+  "sp": 1,
+  "men": 3,
+  "sup": {
+   "ammo": 0.3,
+   "cement": 0.3
+  },
+  "cost": {
+   "arms": 8,
+   "cement": 10
+  },
+  "tech": "mil_eng"
+ },
+ "mg": {
+  "n": "Machine guns",
+  "land": 1,
+  "a": 3,
+  "d": 7,
+  "m": 1,
+  "sp": 0.9,
+  "men": 3,
+  "sup": {
+   "ammo": 1.2
+  },
+  "cost": {
+   "arms": 20,
+   "machinery": 4
+  },
+  "tech": "mg"
+ },
+ "tank": {
+  "n": "Tanks",
+  "land": 1,
+  "a": 9,
+  "d": 5,
+  "m": 1.2,
+  "sp": 1.5,
+  "men": 3,
+  "sup": {
+   "ammo": 1,
+   "fuel": 1
+  },
+  "cost": {
+   "arms": 20,
+   "cars": 12,
+   "fuel": 6
+  },
+  "tech": "tank"
+ },
+ "air": {
+  "n": "Aircraft",
+  "land": 1,
+  "a": 6,
+  "d": 3,
+  "m": 1,
+  "sp": 2,
+  "men": 3,
+  "sup": {
+   "ammo": 0.6,
+   "fuel": 1.2
+  },
+  "cost": {
+   "arms": 10,
+   "cars": 8,
+   "electric": 6
+  },
+  "tech": "plane"
+ },
+ "frig": {
+  "n": "Frigates",
+  "land": 0,
+  "a": 3,
+  "d": 2,
+  "hull": 2,
+  "sp": 2,
+  "sup": {
+   "timber": 0.4
+  },
+  "cost": {
+   "ships": 8,
+   "arms": 2
+  }
+ },
+ "mow": {
+  "n": "Ships of the line",
+  "land": 0,
+  "a": 6,
+  "d": 5,
+  "hull": 5,
+  "sp": 1.6,
+  "sup": {
+   "timber": 0.8
+  },
+  "cost": {
+   "ships": 20,
+   "arms": 6
+  }
+ },
+ "clip": {
+  "n": "Transports",
+  "land": 0,
+  "a": 0,
+  "d": 1,
+  "hull": 1,
+  "sp": 2,
+  "cap": 3,
+  "sup": {
+   "timber": 0.2
+  },
+  "cost": {
+   "ships": 6
+  }
+ },
+ "iron": {
+  "n": "Ironclads",
+  "land": 0,
+  "a": 10,
+  "d": 9,
+  "hull": 9,
+  "sp": 1.8,
+  "sup": {
+   "coal": 1
+  },
+  "cost": {
+   "ships": 30,
+   "steel": 10
+  },
+  "tech": "ironclad"
+ },
+ "cru": {
+  "n": "Cruisers",
+  "land": 0,
+  "a": 14,
+  "d": 9,
+  "hull": 9,
+  "sp": 2.4,
+  "sup": {
+   "coal": 1.2
+  },
+  "cost": {
+   "ships": 35,
+   "steel": 12
+  },
+  "tech": "cruiser"
+ },
+ "bb": {
+  "n": "Battleships",
+  "land": 0,
+  "a": 30,
+  "d": 25,
+  "hull": 25,
+  "sp": 2,
+  "sup": {
+   "coal": 2,
+   "fuel": 1
+  },
+  "cost": {
+   "ships": 70,
+   "steel": 30,
+   "electric": 6
+  },
+  "tech": "dread"
+ },
+ "steam": {
+  "n": "Steam transports",
+  "land": 0,
+  "a": 0,
+  "d": 2,
+  "hull": 2,
+  "sp": 2.6,
+  "cap": 6,
+  "sup": {
+   "coal": 0.4
+  },
+  "cost": {
+   "ships": 10,
+   "steel": 3
+  },
+  "tech": "steamer"
+ }
+}
