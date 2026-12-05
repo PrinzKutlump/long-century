@@ -49,6 +49,34 @@ Rule: pick the cheapest agent that can finish the ticket. Reviewing is cheaper t
 
 Proposed, needs the owner's yes (it changes how agents run): a scheduled Claude task each morning that runs triage and audit and comments the result on #1; auto-rerun of a cancelled `coord` check.
 
+## 6. Model routing (owner ask 5 Dec 2026, ledger B113)
+
+Rule (owner, 5 Dec 2026): Haiku is the default; Sonnet only where the work needs it. Nothing above Sonnet runs unattended. Every ticket carries one `model:` label set at triage; a ticket with no label is `model:haiku`. A Haiku run that fails its acceptance checks twice moves the ticket up to `model:sonnet`; it does not loop.
+
+| Label | Work | Examples |
+|---|---|---|
+| `model:haiku` (default) | Mechanical or small, checkable by a script or one test file | Repo search, listing, running one test file, ledger rows, labels, renames, formatting, log summaries, regenerated files, docs edits, data-table additions, single-file fixes with a failing test to fix |
+| `model:sonnet` (where needed) | Multi-file building, judgement against acceptance checks | Multi-file tickets, UI work, new events or systems, PR audit against the ticket, triage and ticket writing, bulk JSON with a 10% human sample |
+| `model:opus` | Judgement the owner would otherwise make | Engine determinism and hash reasoning, game-theory and balance design, architecture, a ticket that failed twice at Sonnet. Attended only |
+
+Briefs: about 300 words. Ticket number, files, acceptance checks, "run only tests for touched files", report in 100 to 150 words. Read-only searches go to the Explore agent. Run agents in parallel only when their ticket Files do not overlap. A failed ticket is retried once with a sharper brief, then moved up one label; never looped.
+
+## 7. Unattended loop (works without the owner)
+
+Scheduled Claude tasks run the loop; each run is a fresh session and reads only the board, the ledger and its own ticket.
+
+| Task | Model | Does |
+|---|---|---|
+| Morning triage | sonnet (judgement), Haiku subagents for lookups | `coord.py audit`, turns `owner-ask` issues and inbox files into ledger rows and tickets with a `model:` label, refreshes the board |
+| Ticket worker | sonnet orchestrator; Haiku subagents do searches, test runs, `model:haiku` tickets | Claims the first Ready ticket labelled `for:claude` that passes the safe-lane test, one ticket per run, opens the PR |
+| PR audit | sonnet (Haiku gathers CI status) | Audits each open PR against its ticket's acceptance checks and comments the result |
+
+Safe-lane test (all must hold): the ticket changes no game rule or balance, needs no owner look-and-feel choice, has no `ui`, `balance` or `blocked` label, and both state hash pins stay unchanged. Anything else waits for the owner.
+
+Quality and tokens (owner, 5 Dec 2026: no compromise on quality, fewer tokens): the Sonnet orchestrator reviews every cheap-model diff against the acceptance checks before a PR opens, and redoes at Sonnet any result that is not clearly correct. Tokens are saved by early exit (one batched `gh api --jq` call; no safe ticket means stop with one line), shallow clones, 300-word briefs, 100-word reports and one ticket per run.
+
+Stop conditions: a red `quick` or `coord` check after one fix attempt, a hash pin change, a ticket touching `.github/`, an irreversible step, or a design question. The run then comments what it found on the ticket, adds `blocked`, and moves to the next ticket. Agents never merge and never push to `main`; the owner (or the owner-approved merge workflow) merges.
+
 ## 5. Where each agent starts
 
 Claude: `CLAUDE.md`. Codex: `AGENTS.md`. Claude Code: `CLAUDE.md` (same file). AI Studio: `docs/AI_STUDIO.md`. All four then follow `docs/COORDINATION.md` section 5.
