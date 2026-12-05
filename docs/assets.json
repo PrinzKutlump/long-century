@@ -50,6 +50,12 @@
    "retrieved": "2026-11-28",
    "sha256": "9ee0e4c614bf6ada0db4a5567683f62fbb0fd97d58fd35f0e8187c364683f459",
    "note": "GIS1a land mask: ne_10m_land minus large ne_10m_lakes, Miller km, simplified; made by tools/gis_land.py (#631 B101)"
+  },
+  {
+   "path": "public/assets/units/blender-sample.webp",
+   "kind": "unit",
+   "license": "original",
+   "sha256": "64fec87cd0242c94d004ca571c00de8457eaaa8a8342ee7eb8c06aaf5af13a3e"
   }
  ]
 }
