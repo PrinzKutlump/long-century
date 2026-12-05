@@ -8,6 +8,7 @@ from pathlib import Path
 import bpy
 
 SIZE = {"ships": 192, "units": 144, "buildings": 192, "icons": 216}
+VIEW = {"ships": 4.4, "units": 2.2, "buildings": 3.2, "icons": 2.2}  # orthographic frame width per collection
 PREFIX = {"ships": "ship_", "units": "unit_", "buildings": "bld_", "icons": "icon_"}
 out = Path(sys.argv[sys.argv.index("--") + 1])
 out.mkdir(parents=True, exist_ok=True)
@@ -27,6 +28,7 @@ for col in cols:
         for other in everything:
             other.hide_render = other not in shown
         scene.render.resolution_x = scene.render.resolution_y = SIZE[col.name]
+        scene.camera.data.ortho_scale = VIEW[col.name]
         scene.render.filepath = str(out / f"{obj.name}.png")
         bpy.ops.render.render(write_still=True)
         print("rendered", obj.name)
