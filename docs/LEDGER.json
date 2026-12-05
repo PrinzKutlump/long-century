@@ -978,6 +978,12 @@
    "ask": "Further agent workflow techniques, all approved (owner's words: 'Approve all, check if other techniques to improve token efficiency, quality and better workflow'): finish PRs in review first, one representative map scene, review only the new diff, replayable bug saves, escalation after two failures, cost per accepted change, review round cap, phone-check packet, ledger conflict fix, repo agent definitions and read guard, shorter CLAUDE.md, file-overlap warning",
    "status": "unverified",
    "note": "from from owner, Claude chat 5 Dec 2026; issue #707; tickets #708-#714"
+  },
+  {
+   "id": "B116",
+   "ask": "AI Studio instruction set: how to work, tokens, model ladder from Gemini 4 Hydrogen to Flash and lower, scheduling and automation (owner's words: 'Prepare a detailed instruction set for aistudio to how to work and how to use token and scheduling and automation. How should it go from hydrogen to flash and lower to keep working.')",
+   "status": "unverified",
+   "note": "from from owner, Claude chat 5 Dec 2026; #718; ticket #719"
   }
  ]
 }
