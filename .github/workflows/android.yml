@@ -65,7 +65,7 @@ jobs:
             adb shell am start -W -n com.longcentury.strategy/.MainActivity;
             ready=0;
             for second in $(seq 1 60); do
-            log="$(adb logcat -d -s chromium)";
+            log="$(adb logcat -d)";
             if printf '%s\n' "$log" | grep -Eiq 'Uncaught|LC_JS_ERROR'; then
             printf '%s\n' "$log" | grep -Ei 'Uncaught|LC_JS_ERROR';
             exit 1;

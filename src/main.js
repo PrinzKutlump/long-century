@@ -88,13 +88,13 @@ function loadClassicRuntime() {
 function announceTitlePageReady() {
   const titleVisible = () => Boolean(document.querySelector("#start"));
   if (titleVisible()) {
-    console.info("LC_GAME_READY");
+    console.warn("LC_GAME_READY");
     return;
   }
   const observer = new MutationObserver(() => {
     if (titleVisible()) {
       observer.disconnect();
-      console.info("LC_GAME_READY");
+      console.warn("LC_GAME_READY");
     }
   });
   observer.observe(document.body, { childList: true, subtree: true });
