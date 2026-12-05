@@ -1,0 +1,54 @@
+name: Update CI trend dashboard
+on:
+  schedule:
+    - cron: '11 7 * * *'
+  workflow_dispatch:
+  workflow_run:
+    workflows: [night, Weekly arm64 parity]
+    types: [completed]
+    branches: [main]
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: release-pages
+  cancel-in-progress: false
+jobs:
+  build:
+    if: github.ref == 'refs/heads/main' && (github.event_name != 'workflow_run' || github.event.workflow_run.event == 'schedule')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      - name: Stage the game, nightly and trends
+        env:
+          GH_TOKEN: ${{ github.token }}
+          LC_SITE_BASE: /${{ github.event.repository.name }}/
+        run: |
+          npm ci
+          npm run build
+          mkdir -p _site
+          cp -r dist/. _site/
+          if gh release view nightly >/dev/null 2>&1; then
+            gh release download nightly -p long-century-nightly-web.tar.gz
+            mkdir -p _site/nightly
+            tar -xzf long-century-nightly-web.tar.gz -C _site/nightly
+          fi
+          python tools/ci/trends/build.py _site/trends
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+  deploy:
+    needs: build
+    runs-on: ubuntu-24.04
+    permissions:
+      pages: write
+      id-token: write
+    environment: github-pages
+    steps:
+      - uses: actions/deploy-pages@v4
