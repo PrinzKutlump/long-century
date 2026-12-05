@@ -190,11 +190,15 @@ jobs:
           python3 -m pip install --quiet playwright
           npm ci && npm run build
           python3 tools/night_report.py bench > bench.json
+          node century.js 7 SWI --quiet
+          python3 tools/night_report.py budget /tmp/lc_last_run.txt > node.json
       - uses: actions/upload-artifact@v7
         if: '!cancelled()'
         with:
           name: measurements-bench
-          path: bench.json
+          path: |
+            bench.json
+            node.json
 
   checks:
     runs-on: ubuntu-latest

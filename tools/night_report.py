@@ -30,6 +30,26 @@ def bench():
     print(json.dumps(result))
 
 
+def budget():
+    records = [json.loads(line) for line in Path(sys.argv[2]).read_text().splitlines() if line.startswith("{")]
+    final = next((row for row in records if row.get("year") == 1936), None)
+    if final is None:
+        sys.exit("Seed 7 SWI benchmark did not reach 1936.")
+    # The 1926–1935 sample includes two leap years. This is an estimate until daily ticks land.
+    days_per_month = (365 * 10 + 2) / 120
+    reported = {
+        "monthMs": final["msPerMonth"],
+        "estimatedDayMs": final["msPerMonth"] / days_per_month,
+        "maxSaveMs": max(row["saveMs"] for row in records if "saveMs" in row),
+    }
+    limits = {"monthMs": 130, "estimatedDayMs": 4, "maxSaveMs": 300}
+    failures = [f"{key}={reported[key]:.2f}, budget {limit} ms"
+                for key, limit in limits.items() if not 0 < reported[key] <= limit]
+    print(json.dumps({**reported, "failures": failures}))
+    if failures:
+        sys.exit("Performance budget exceeded: " + ", ".join(failures))
+
+
 def report():
     jobs = json.loads(os.environ["JOB_RESULTS"])
     repo = os.environ["GITHUB_REPOSITORY"]
@@ -56,8 +76,15 @@ def report():
     if path.exists():
         result = json.loads(path.read_text())
         month, size = result["monthMs"], result["saveBytes"]
-        print(f"4× CPU throttle, 1926–1936: {month:.1f} ms/month; packed save {size:,} B (budget 1,000,000 B).")
-        print("The 130 ms/month budget uses Node. Daily timings will be available once the daily clock lands.\n")
+        print(f"4× CPU throttle, 1926–1936: {month:.1f} ms/month; packed save {size:,} B.")
+    path = root / "measurements-bench/node.json"
+    if path.exists():
+        result = json.loads(path.read_text())
+        print(f"Node seed 7 SWI: {result['monthMs']:.1f} ms/month; {result['estimatedDayMs']:.2f} ms/day estimated; "
+              f"slowest sampled save {result['maxSaveMs']:.1f} ms.")
+        if result["failures"]:
+            print("Performance budget exceeded: " + ", ".join(result["failures"]))
+    print()
     print("| Calibration seed | Wars | States ended | States formed |\n| --- | ---: | ---: | ---: |")
     for path in sorted(root.glob("*/calibration.json")):
         result = json.loads(path.read_text())
@@ -93,4 +120,4 @@ def post():
 
 
 if __name__ == "__main__":
-    {"bench": bench, "post": post, "report": report}[sys.argv[1]]()
+    {"bench": bench, "budget": budget, "post": post, "report": report}[sys.argv[1]]()
