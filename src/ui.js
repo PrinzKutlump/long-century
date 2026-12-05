@@ -314,18 +314,27 @@ function fleetOf(t){let n=0;for(const x of G.armies)if(x.o===t&&x.naval&&!x.reb)
 function toast(t){const e=$("#ticker");if(!e)return;UI.tk=t;e.className="flash";e.innerHTML="<i></i><span></span>";e.lastChild.textContent=t;
  /* on the Atlas the ticker is folded into the header: the message drops below it for a few seconds, and stays at the foot of the unfolded figures */
  if(UI.tab==="map"&&$("#app").classList.contains("atlas")){let f=$("#tkf");if(!f){f=document.createElement("div");f.id="tkf";f.setAttribute("role","status");$("header.top").appendChild(f);}f.textContent=t;f.hidden=false;clearTimeout(UI._tkt);UI._tkt=setTimeout(()=>{f.hidden=true;},4500);const l=$("#stats .tkl");if(l)l.textContent=t;}}
-function hdrX(v){UI.hx=v;if(v){const f=$("#tkf");if(f)f.hidden=true;}const a=$("#app");if(a)a.classList.toggle("hx",!!v);const b=$("#hdr .xp");if(b)b.setAttribute("aria-expanded",String(!!v));}
+function hdrX(v){UI.hx=v;if(v){const f=$("#tkf");if(f)f.hidden=true;}const a=$("#app");if(a)a.classList.toggle("hx",!!v);const b=$("#hdr [data-a=hdrx]");if(b)b.setAttribute("aria-expanded",String(!!v));}
 ACT.hdrx=()=>hdrX(!UI.hx);
 function drawTop(){const c=me(),st=c.stat,war=c.war.length,rank=G.rank.indexOf(c.tag)+1,N=st.N||{},nf=natFig(c),net=st.net||0,atlas=UI.tab==="map",app=$("#app");
  if(app.classList.contains("atlas")!==atlas){app.classList.toggle("atlas",atlas);UI.mr=null;}if(!atlas&&UI.hx)UI.hx=false;app.classList.toggle("hx",!!UI.hx);
- if(atlas)$("#hdr").innerHTML=`<span class="crest">${flagSVG(c.formed||c.tag,"cf")}</span><button class="when xp" data-a="hdrx" aria-expanded="${!!UI.hx}" aria-label="National figures: treasury ${esc(moneyS(c.tr))}${war?", at war":""}. Tap to ${UI.hx?"fold":"unfold"}."><span class="month">${MONTHS[monthOf(G.t)].slice(0,3)} ${yearOf(G.t)}</span><span class="hsum"><span class="st">${esc(moneyS(c.tr))}</span>${war?'<span class="wr">at war</span>':""}${CHEV}</span></button><div class="acts"><button class="hb ${UI.play?"on":""}" data-a="play" aria-label="${UI.play?"Pause":"Advance time"}">${UI.play?"❚❚":"»"}</button><button class="hb" data-a="more" aria-label="More pages and settings">${ic("disp")}${UI.autosaveFailed?'<span class="bdg" aria-label="Autosave failed">!</span>':""}</button><button class="end" data-a="end" data-month="${G.t}">End month</button></div>`;
- else $("#hdr").innerHTML=`<span class="crest">${flagSVG(c.formed||c.tag,"cf")}</span><div class="when"><div class="month">${dateStr(G.t)}</div><div class="rumi">${esc(GOVS[c.gov].n)}, month ${G.t+1}</div></div><div class="acts"><button class="hb" data-a="more" aria-label="Campaign pages">${ic("disp")}</button><button class="hb" data-a="settings" aria-label="Settings and saves">${ic("gear")}${UI.autosaveFailed?'<span class="bdg" aria-label="Autosave failed">!</span>':""}</button><button class="hb ${UI.play?"on":""}" data-a="play" aria-label="${UI.play?"Pause":"Advance time"}">${UI.play?"❚❚":"»"}</button><button class="end" data-a="end" data-month="${G.t}">End month</button></div>`;
+ const crest = `<span class="crest">${flagSVG(c.formed||c.tag,"cf")}</span>`;
+ const figuresLabel = `National figures: treasury ${esc(moneyS(c.tr))}${war ? ", at war" : ""}. Tap to ${UI.hx ? "fold" : "unfold"}.`;
+ const figures = `<button class="when xp" data-a="hdrx" aria-expanded="${!!UI.hx}" aria-label="${figuresLabel}">
+  <span class="hsum"><span class="st">${esc(moneyS(c.tr))}</span>${war ? '<span class="wr">at war</span>' : ""}${CHEV}</span></button>`;
+ const warning = UI.autosaveFailed ? '<span class="bdg" aria-label="Autosave failed">!</span>' : "";
+ const more = `<button class="hb" data-a="more" aria-label="More pages and settings">${ic("disp")}${atlas ? warning : ""}</button>`;
+ const settings = `<button class="hb" data-a="settings" aria-label="Settings and saves">${ic("gear")}${warning}</button>`;
+ const advance = `${dayPlayControl()}<button class="end" data-a="end" data-month="${G.t}">End day</button>`;
+ const header = $("#hdr");
+ const focused = header.contains(document.activeElement) ? document.activeElement.dataset.a : null;
+ header.innerHTML = `${crest}${dayDateControl()}${atlas ? figures : ""}<div class="acts">${more}${atlas ? "" : settings}${advance}</div>`;
+ drawDayDate();
+ if (focused) header.querySelector(`[data-a="${focused}"]`)?.focus({preventScroll:true});
  const tiles=[["nat","Treasury",moneyS(c.tr),(net>=0?"+":"−")+money(Math.abs(net))+" a month",c.tr<0||(net<0&&c.tr<-net*6),net<0],["dip","Rank",ord(rank),isGP(c.tag)?"Great Power":"",0,0],["dip","Prestige",Math.round(c.pres),"",0,0],["pol","Militancy",nf.mil.toFixed(1),"of 10",nf.mil>=4,0],["mil","Army",ppl(N.SOL||0),"men",0,0],["dip","Infamy",c.infamy.toFixed(1),"limit "+COAL_AT,c.infamy>COAL_AT-6,0],["mil","War",war?war+" war"+(war>1?"s":""):"Peace","exhaustion "+Math.round(c.we),c.we>=40,0]];
  const sc=$("#stats"),sl=sc.scrollLeft;sc.innerHTML=tiles.map(([t,k,v,s,bad,sneg])=>`${exTile(k,t,bad)}<span>${k}</span><b>${esc(v)}</b>${s?`<small class="${sneg?"neg":""}">${esc(s)}</small>`:""}</button>`).join("");sc.scrollLeft=sl;if(atlas)sc.insertAdjacentHTML("beforeend",`<button class="rc" data-a="settings"><span>Game</span><b>Settings and saves</b></button>`+(UI.tk?`<p class="tkl">${esc(UI.tk)}</p>`:""));
  {const sm=$("#hdr .hsum"),w=sm&&sm.querySelector(".wr");if(w&&sm.scrollWidth>sm.clientWidth+1)w.remove();}
  const current=["over","map","eco","tech","pol","works"].includes(UI.tab)?UI.tab:UI.tab==="news"?"over":"pol";
- const month=$("#hdr .month");
- if(month&&month.scrollWidth>month.clientWidth+1)month.textContent=MONTHS[monthOf(G.t)].slice(0,3)+" "+yearOf(G.t);
  $(".bnav").innerHTML=[["over","Cabinet"],["map","Atlas"],["eco","Economy"],["tech","Research"],["works","Works"],["pol","Government"]].map(([key,label])=>
   `<button class="bn" ${current===key?'aria-current="page"':""} data-a="tab" data-t="${key}" aria-label="${label}" title="${label}">${ic(key)}
     <span class="l">${label}</span>${key==="over"&&G.card?'<span class="badge" aria-hidden="true">!</span>':""}</button>`

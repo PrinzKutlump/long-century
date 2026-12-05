@@ -3,7 +3,19 @@
  * The world now moves one day per press of End Day. The engine still settles economy, politics and war once a month
  * (monthTick), on the last day of the month; DAY2-DAY7 move each system onto the daily clock. G.dom is the day of the month.
  * Headless runs (century.js, tests) never set G.dom, so the simulation and its state hash are unchanged. */
-const DAY_MS = 80; /* ms per day while time runs (about 2.5 s per month); speeds come with DAY8 #112 */
+const DAY_INTERVALS = [2000, 1000, 500, 250, 0];
+const CLOCK_TEXT = {
+  title: "Advance time",
+  pause: "Pause",
+  resume: "Resume time",
+  paused: "Paused",
+  speed: "Speed",
+  rates: ["1 day per 2 seconds", "1 day per second", "2 days per second", "4 days per second", "As fast as possible"]
+};
+const daySpeed = () => {
+  const speed = OPT("daySpeed", 3);
+  return Number.isInteger(speed) && speed >= 1 && speed <= DAY_INTERVALS.length ? speed : 3;
+};
 const WEEKDAYS = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
 const leapYear = y => (y % 4 === 0 && y % 100 !== 0) || y % 400 === 0;
 const daysIn = t => [31, leapYear(yearOf(t)) ? 29 : 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31].at(monthOf(t));
@@ -46,41 +58,54 @@ function dailyTicker() {
 function endDay(expectedMonth = G.t) {
   if (G.card || expectedMonth !== G.t || !G.player || !me()?.alive) { endMonth(expectedMonth); return; }
   const d = dayOfMonth();
-  if (d < daysIn(G.t)) { G.dom = d + 1; drawTop(); if (UI.dayHold > 0) UI.dayHold--; else dailyTicker(); return; }
+  if (d < daysIn(G.t)) { G.dom = d + 1; drawDayDate(); if (UI.dayHold > 0) UI.dayHold--; else dailyTicker(); return; }
   const t0 = G.t;
   endMonth(expectedMonth);
   /* the month's own news keeps the ticker for two days before daily lines return */
-  if (G.t !== t0) { G.dom = 1; UI.dayHold = 2; drawTop(); }
+  if (G.t !== t0) { G.dom = 1; UI.dayHold = 2; drawDayDate(); }
 }
 ACT.end = d => endDay(d?.month === undefined ? G.t : Number(d.month));
 
-/* Time runs a day at a time. */
+/* The timer only advances through the same path as the manual End day button. */
 setPlay = function (v) {
   if (v && G && G.card) { UI.cardHide = 0; drawCard(); toast("A decree awaits your seal."); v = 0; }
+  if (v && (!G?.player || !me()?.alive || G.fin)) v = 0;
   UI.play = v; if (!v) UI.advanceTo = null; clearInterval(UI.timer);
-  if (v) UI.timer = setInterval(() => { if (document.hidden) return; endDay(); }, DAY_MS);
+  if (v) UI.timer = setInterval(() => { if (!document.hidden) endDay(); }, DAY_INTERVALS[daySpeed() - 1]);
   if (G && G.player) drawTop();
 };
+ACT.daypause = () => setPlay(UI.play ? 0 : 1);
+ACT.dayspeed = d => {
+  const speed = Number(d.s);
+  if (!Number.isInteger(speed) || speed < 1 || speed > DAY_INTERVALS.length) return;
+  OPTS("daySpeed", speed);
+  closeModal();
+  setPlay(1);
+};
+document.addEventListener("keydown", event => {
+  if (event.code !== "Space" || event.repeat || event.defaultPrevented || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+  if (!G?.player || G.fin || !$("#modal")?.hidden || event.target.closest?.("a,button,input,textarea,select,[contenteditable],[role=button]")) return;
+  event.preventDefault();
+  ACT.daypause();
+});
 
-/* The header shows the full date with its weekday, the day of the month and how far the month has run. */
-{
-  const base = drawTop;
-  drawTop = function () {
-    base.apply(this, arguments);
-    const el = $("#hdr .month"); if (!el) return;
-    const d = dayOfMonth(), n = daysIn(G.t), atlas = UI.tab === "map";
-    el.id = "hdr-date";
-    el.textContent = atlas ? dayDateShort(G.t, d) : dayDateStr(G.t, d);
-    if (el.scrollWidth > el.clientWidth + 1) el.textContent = `${weekdayOf(G.t, d).slice(0, 3)} ${dayDateShort(G.t, d)}`;
-    if (el.scrollWidth > el.clientWidth + 1) el.textContent = dayDateShort(G.t, d);
-    el.setAttribute("aria-label", `${dayDateStr(G.t, d)}, day ${d} of ${n}`);
-    const bar = document.createElement("span");
-    bar.className = "mbar"; bar.setAttribute("aria-hidden", "true");
-    bar.innerHTML = `<i style="width:${Math.round(100 * d / n)}%"></i>`;
-    el.after(bar);
-    const r = $("#hdr .rumi"); if (r) r.textContent = r.textContent.replace(/, month \d+$/, `, day ${d} of ${n}`);
-    for (const b of document.querySelectorAll("#hdr button.end")) b.textContent = "End day";
-  };
+function dayDateControl() {
+  return `<button class="when xp day-clock" type="button" data-a="daypause"><span class="month" id="hdr-date"></span>
+    <span class="mbar" aria-hidden="true"><i></i></span></button>`;
+}
+function dayPlayControl() {
+  const label = UI.play ? CLOCK_TEXT.pause : CLOCK_TEXT.title;
+  return `<button class="hb ${UI.play ? "on" : ""}" data-a="play" aria-label="${label}" title="${label}">${UI.play ? "❚❚" : "»"}</button>`;
+}
+function drawDayDate() {
+  const el = $("#hdr-date");
+  if (!el) return;
+  const d = dayOfMonth(), n = daysIn(G.t);
+  const button = el.parentElement, status = UI.play ? `${CLOCK_TEXT.speed} ${daySpeed()}` : CLOCK_TEXT.paused;
+  const action = UI.play ? CLOCK_TEXT.pause : CLOCK_TEXT.resume;
+  el.textContent = `${dayDateShort(G.t, d)} · ${status}`;
+  button.setAttribute("aria-label", `${dayDateStr(G.t, d)}, day ${d} of ${n}. ${status}. ${action}`);
+  button.querySelector(".mbar i").style.width = `${Math.round(100 * d / n)}%`;
 }
 
 /* WOW8 #194: haptics. A light tick on End day, a warning buzz when a war starts, a double pulse when a building is

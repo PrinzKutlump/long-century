@@ -545,7 +545,8 @@ html body{margin:0;height:100%;background-color:var(--bg);color:var(--ink);font:
 #app>header.top #hdr{gap:4px;min-height:44px;padding:0 4px}
 #hdr .crest{width:26px;height:26px}
 #hdr .month{font-size:.94rem}
-#hdr .rumi,#hdr .mbar,#app>header.top .band{display:none}
+#hdr .rumi,#app>header.top .band{display:none}
+#hdr .day-clock .mbar{width:100%}
 #app #hdr .acts>.hb,#app #hdr .acts>.end{min-width:44px;min-height:44px;height:44px}
 #hdr .acts>.hb svg{width:18px;height:18px}
 #hdr .when.xp{min-width:44px;min-height:44px}
