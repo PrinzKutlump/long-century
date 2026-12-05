@@ -1,0 +1,58 @@
+name: Phone check
+description: Record the owner phone check for an M1 step
+title: "[phone-check] "
+labels: ["phone-check", "M1"]
+body:
+  - type: input
+    id: build
+    attributes:
+      label: Build number
+      description: The build-N number shown in the game or release.
+      placeholder: build-110
+    validations:
+      required: true
+  - type: dropdown
+    id: installed
+    attributes:
+      label: Installed
+      options: ["Yes", "No"]
+    validations:
+      required: true
+  - type: dropdown
+    id: map_smooth
+    attributes:
+      label: Map smooth
+      description: Did the map pan smoothly during play?
+      options: ["Yes", "No"]
+    validations:
+      required: true
+  - type: textarea
+    id: fps_report
+    attributes:
+      label: FPS report
+      description: Paste the FPS report from the in-game overlay, including the idle-map and pan readings.
+      render: text
+    validations:
+      required: true
+  - type: dropdown
+    id: crash
+    attributes:
+      label: Crash
+      options: ["Yes", "No"]
+    validations:
+      required: true
+  - type: input
+    id: minutes_played
+    attributes:
+      label: Minutes played
+      description: Approximate time spent testing this build.
+      placeholder: "15"
+    validations:
+      required: true
+  - type: textarea
+    id: notes
+    attributes:
+      label: One free line
+      description: Note the main result or problem in one line.
+    validations:
+      required: true

@@ -1,4 +1,4 @@
-import { Application, Container, Graphics, Text } from "pixi.js";
+import { Application, Container, Graphics, Text } from "pixi.js"; import { createMapViewport } from "./pixiViewport.js";
 import { createUnitBadges, drawCanvas2DFallback, parseColorCss } from "./pixiMapLayers.js";
 
 function hexToInt(hex) {
@@ -119,6 +119,13 @@ export function createPixiMapController() {
     })();
 
     return initializing;
+  }
+
+  let viewportCtl = null, viewportHost = null;
+
+  function ensureViewport() {
+    if (!usePixi || !app || !hostEl || (viewportCtl && viewportHost === hostEl)) return;
+    viewportCtl?.destroy(); viewportHost = hostEl; viewportCtl = createMapViewport(app, hostEl, runtime);
   }
 
   function mapVisible() {
@@ -285,7 +292,8 @@ export function createPixiMapController() {
     const WORLD = runtime.WORLD;
     if (!G || !UI || !UI.view || !WORLD || !hostEl) return;
 
-    const { w: cw } = resizeToHost();
+    const { w: cw, h: chh } = resizeToHost();
+    ensureViewport(); viewportCtl?.push(cw, chh);
     const v = UI.view;
     const sc = cw / Math.max(1, v.w);
 
@@ -561,6 +569,7 @@ export function createPixiMapController() {
     },
     unmount() {
       hostEl?.classList.remove("has-pixi");
+      viewportCtl?.destroy(); viewportCtl = viewportHost = null;
       canvasEl?.remove();
       hostEl = null;
       if (animFrame !== null) cancelAnimationFrame(animFrame);
