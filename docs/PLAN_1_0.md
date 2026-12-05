@@ -1,6 +1,8 @@
 # The Long Century 1.0: final plan
 
-Status: approved direction (plan v3, B58) turned into a work plan on 27 Nov 2026 (Claude, ledger B59). Launch target: **Google Play, about 12 April 2027.** What comes after 1.0 is in `docs/PLAN_1_1.md`. Every open ticket carries a milestone label (`M0` to `M4` or `v1.1`) and one agent label (`for:codex`, `for:aistudio`, `for:owner`, `for:claude`).
+> **Engine switch (owner, 5 Dec 2026, ledger B122 and B123, #730):** the game moves to Godot and work on the JavaScript game has stopped. [GODOT_PLAN.md](GODOT_PLAN.md) is now the top plan and wins wherever this file talks about the JS engine, PixiJS, Vite, Capacitor, the web build or old saves. The game design, history and balance targets here still apply. Detailed rework: ticket GD31.
+
+Status: approved direction (plan v3, B58) turned into a work plan on 27 Nov 2026 (Claude, ledger B59). Launch target: **Google Play, about September 2027 on Godot** (was 12 April 2027 on the JS engine; see GODOT_PLAN.md §6). What comes after 1.0 is in `docs/PLAN_1_1.md`. Every open ticket carries a milestone label (`M0` to `M4` or `v1.1`) and one agent label (`for:codex`, `for:aistudio`, `for:owner`, `for:claude`).
 
 ## 1. What 1.0 is
 

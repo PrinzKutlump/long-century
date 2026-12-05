@@ -1,5 +1,7 @@
 # Google AI Studio: instruction set
 
+> **Engine switch (owner, 5 Dec 2026, B122, B123):** the game moves to Godot (docs/GODOT_PLAN.md). The JavaScript game is frozen; do not change `src/`, `ui*.js` or the JS build. Godot work follows the same branch and PR rules.
+
 Owner ask 5 Dec 2026 (#718, ticket AISOPS1 #719, ledger B116). Replaces the 27–28 Nov version. Two parts:
 
 - **Part A** is the only text pasted into AI Studio's *System instructions*. It is short on purpose: AI Studio sends the system instructions again with every message, so a long one costs tokens on every turn.

@@ -13,6 +13,7 @@ No credentials or personal details in code, issues or PRs. Raw Correlates of War
 ## Review guidelines
 For automatic code review. Flag only real problems, each tied to a rule below; skip style opinions.
 - Same rules for every nation, player and AI. Flag any code path that gives one nation special treatment.
+- Engine switch (owner, 5 Dec 2026, B122, B123): the game moves to Godot, see docs/GODOT_PLAN.md. The JS game is frozen as the port's reference: no feature work on `src/`, `ui*.js` or the JS build; JS tickets labelled `paused:js` are not to be claimed.
 - Engine changes (`src/*.js`, `src/engine/*.ts`) must state the seed-7 state hash before and after with the reason, and must keep `tools/state_hash.txt` in step. Flag an engine change with no hash line.
 - Interface is landscape only (docs/LANDSCAPE.md): 915x412 and 640x360, 44 px targets, no overflow at 125% text. Flag portrait-only layouts.
 - No network calls in the game; the game must work offline.

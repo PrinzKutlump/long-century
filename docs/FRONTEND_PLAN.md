@@ -1,5 +1,7 @@
 # Frontend plan: map, menus, icons, graphics (UIPLAN1, ledger B99)
 
+> **Engine switch (owner, 5 Dec 2026, ledger B122 and B123, #730):** the game moves to Godot and work on the JavaScript game has stopped. [GODOT_PLAN.md](GODOT_PLAN.md) is now the top plan and wins wherever this file talks about the JS engine, PixiJS, Vite, Capacitor, the web build or old saves. The game design, history and balance targets here still apply. Detailed rework: ticket GD31.
+
 Status: **approved by the owner, 4 Dec 2026 (ledger B100)**; written by Claude Opus. To be carried out by a **Sonnet lead** that hands work packages to **Haiku and Sonnet agents**.
 Read with `docs/FIGMA.md` (design rules and v3 look), `docs/MAP_STANDARD.md` (16 map checks), `docs/LANDSCAPE.md` (layout budgets) and `CLAUDE.md` (coding rules).
 
