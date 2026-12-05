@@ -77,6 +77,19 @@ public static class Helpers
         return s;
     }
 
+    /// <summary>
+    /// JS ToNumber for state values: null is 0, undefined (missing) is NaN, true is 1. Strings never reach number maths in
+    /// the game; they throw here so a port mistake shows at once.
+    /// </summary>
+    public static double ToNumber(object? value) => value switch
+    {
+        double d => d,
+        null => 0,
+        JsUndefined => double.NaN,
+        bool b => b ? 1 : 0,
+        _ => throw new InvalidOperationException("ToNumber of " + value.GetType().Name),
+    };
+
     /// <summary>JS ToUint32 (the >&gt;&gt;0 in rng()): modulo 2^32 of the truncated number; NaN and Infinity give 0.</summary>
     public static uint ToUint32(double v)
     {
