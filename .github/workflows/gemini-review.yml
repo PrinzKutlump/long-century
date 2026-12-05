@@ -59,7 +59,7 @@ jobs:
         id: gemini
         if: env.HAS_KEY == 'true'
         env:
-          # The CLI refuses an untrusted folder; the checkout is ours and the review runs with no tools ("core": []).
+          # The CLI refuses an untrusted folder; this job checks out no code and the review runs with no tools ("core": []).
           GEMINI_CLI_TRUST_WORKSPACE: "true"
         uses: google-github-actions/run-gemini-cli@07d4f8d2ee4a891b5e2541e0ea2c78536ed7147d # main 2026-11-29, includes #518 and #541 security fixes
         with:
