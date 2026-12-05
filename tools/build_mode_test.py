@@ -90,6 +90,14 @@ def tap(pg, pid, w=220):
         pg.locator(f'#pickc [data-a="pickprov"][data-p="{pid}"]').click(); pg.wait_for_timeout(70)
 
 
+def long_press(pg, pid):
+    x, y = pg.evaluate(CENTER, [pid, 240])
+    pg.mouse.move(x, y)
+    pg.mouse.down()
+    pg.wait_for_timeout(750)
+    pg.mouse.up()
+
+
 def open_picker_and_pick(pg, key):
     pg.locator('[data-a="bmopen"]').click(); pg.locator('#sheet.open [data-a="bmpick"]').first.wait_for()
     pg.locator(f'#sheet [data-a="bmpick"][data-k="{key}"]').click(); pg.wait_for_timeout(250)
@@ -292,13 +300,17 @@ def materials_and_reconcile(b):
 def crane_undo(b):
     label = "crane+undo"
     pg = open_page(b, 640, 360, 1.25); start(pg, "fresh", "FRA")
-    # long-press from the ordinary map: the picker opens, the choice enters Build mode with that province selected
-    target = eligible_after_pick = pg.evaluate("provsOf(me().tag).map(p => p.id)")[1]
-    x, y = pg.evaluate(CENTER, [target, 240])
-    pg.mouse.move(x, y); pg.mouse.down(); pg.wait_for_timeout(750); pg.mouse.up(); pg.wait_for_timeout(300)
-    check(f"{label}: long-press on the ordinary map opens the project picker", pg.locator('#sheet.open [data-a="bmpick"]').count() > 5 and not pg.evaluate("UI.bm.on"))
-    pg.locator('#sheet [data-a="bmpick"][data-k="school"]').click(); pg.wait_for_timeout(300)
-    check(f"{label}: the long-pressed province is selected in Build mode", pg.evaluate("UI.bm.on && UI.bm.sel") == [target], pg.evaluate("UI.bm.sel"))
+    target = eligible(pg, "school")[1]
+    selected = pg.evaluate("UI.sel")
+    long_press(pg, target)
+    preview = pg.locator(f'#modal [data-a="provdetails"][data-p="{target}"]')
+    check(f"{label}: long-press on the ordinary map previews the province without selecting it",
+          preview.is_visible() and pg.evaluate("UI.sel") == selected and not pg.evaluate("UI.bm.on"))
+    pg.locator('#modal [data-a="close"]').click()
+    open_picker_and_pick(pg, "school")
+    long_press(pg, target)
+    check(f"{label}: long-press in Build mode selects the province once",
+          pg.evaluate("UI.bm.on && UI.bm.sel") == [target] and not preview.is_visible(), pg.evaluate("UI.bm.sel"))
     # clear + select all eligible in view
     pg.locator('[data-a="bmclear"]').click(); check(f"{label}: Clear empties the selection", pg.evaluate("UI.bm.sel.length") == 0)
     pg.evaluate("centerOn(P(me().cap), 900, .5)"); pg.wait_for_timeout(200)
