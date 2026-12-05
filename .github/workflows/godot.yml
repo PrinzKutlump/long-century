@@ -38,7 +38,7 @@ jobs:
           curl -fsSL --retry 3 "$release/Godot_v${GODOT_VERSION}_export_templates.tpz" -o /tmp/templates.zip
           template_dir="$HOME/.local/share/godot/export_templates/${GODOT_VERSION/-/.}"
           mkdir -p "$template_dir"
-          unzip -j /tmp/templates.zip templates/android_debug.apk -d "$template_dir"
+          unzip -j /tmp/templates.zip "templates/android_*" -d "$template_dir"
       - name: Configure Android export
         run: |
           mkdir -p "$HOME/.config/godot" "$HOME/.android"
