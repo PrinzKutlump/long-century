@@ -3,7 +3,7 @@
 Generated from docs/LEDGER.json by tools/ledger.py. Do not edit by hand.
 Rules: docs/DEV_WORKFLOW.md section 'Feature ledger'. Done rows stay forever for later audits.
 
-Totals: done 39, partial 23, missing 9, unverified 65, closed 2  (audited 2026-11-25)
+Totals: done 39, partial 23, missing 9, unverified 67, closed 2  (audited 2026-11-25)
 
 ## A. Devlet-i Aliyye asks (Ottoman 1911+ game) as carried into the Long Century
 
@@ -152,3 +152,5 @@ Totals: done 39, partial 23, missing 9, unverified 65, closed 2  (audited 2026-1
 | B96 | Start all remaining Wave 1 tasks through agents, keep tokens efficient, report when Wave 1 is complete, find fixes if trouble (owner's words, issue #518, 1 Dec 2026). | unverified | from owner, issue #518; held behind the presentation reset (B94) until the owner signs off on the A56; Wave 1 leftovers stay on the board |  |
 | B89 | Learn from the external senior technical audit (2 Dec 2026): improve the plan and streamline execution. Owner: it is a review to improve strategic view, not a list of orders; no scope cut. Result: Play/Android hardening tickets, save backup ring, repo-weight and CI tidy tickets, and a recorded review. | unverified | from owner, Claude chat 2 Dec 2026 |  |
 | B109 | Audit the whole repo and clear the dead code and obsolete data; check for old data not needed; strategize the board and plans to streamline the work flow (owner's words, 4 Dec 2026) | unverified | from from owner, Claude chat, 2026-12-04, #654; ticket #655 (CLEAN1) |  |
+| B110 | Set up Blender for the project; all asset types (units, ships, buildings, flags, icons) connect to it (owner's words: 'how to setup blender for project', 'all of them connect to it') | unverified | from owner, Claude chat 4 Dec 2026; issue #659; tickets #561-#565, #660 |  |
+| B111 | Start clearing our tickets through the Luna and Sol agents, but complete #561 first (owner's words: 'Start clearing our tickets through luna and sol agents. But complete 561 first') | unverified | from owner, GitHub issue #663, 4 Dec 2026; #561 merged in PR #584 |  |
