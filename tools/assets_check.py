@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Check assets/ against docs/assets.json (see docs/ASSETS.md). Exit 1 on any problem."""
-import hashlib, json, os, re, sys
+import glob, hashlib, json, os, re, sys
 # Naming rule for pictures made by the Blender and Figma pipeline (docs/ASSETS.md, BLN6 #660):
 # public/assets/<folder>/<type>_<name>[_<era>].<webp|png|svg>; ships, units and buildings need an era.
 SPRITE_DIRS = {"ships": "ship", "units": "unit", "buildings": "bld", "flags": "flag", "icons": "icon", "terrain": "terrain"}
@@ -44,8 +44,8 @@ for it in man["items"]:
     if it.get("license") == "OFL":
         if not p.lower().endswith((".ttf", ".otf", ".woff", ".woff2")):
             bad.append(f"{p}: OFL is allowed for font files only (ledger B63)")
-        elif not os.path.exists(os.path.join(ROOT, os.path.dirname(p), "OFL.txt")):
-            bad.append(f"{p}: OFL fonts need OFL.txt in the same folder")
+        elif not glob.glob(os.path.join(ROOT, os.path.dirname(p), "OFL*.txt")):
+            bad.append(f"{p}: OFL fonts need an OFL*.txt licence in the same folder")
         if not (it.get("source_url") and it.get("author") and it.get("retrieved")):
             bad.append(f"{p}: OFL items need source_url, author, retrieved")
     full = os.path.join(ROOT, p)
