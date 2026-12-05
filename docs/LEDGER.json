@@ -998,6 +998,24 @@
    "note": "from agent finding, Claude chat 5 Dec 2026; ticket #716; PR #717 merged: comment commands get their own concurrency group",
    "done": "2026-12-05",
    "nosrc": true
+  },
+  {
+   "id": "B97",
+   "ask": "Design philosophy: the UI should give maximum information without clutter or confusing the player; v2 map-first Victorian design approved as a start (owner's words, Claude chat, 4 Dec 2026).",
+   "status": "unverified",
+   "note": "from owner, Claude chat, 2026-12-04; docs/FIGMA.md"
+  },
+  {
+   "id": "B98",
+   "ask": "Buttons and menus are boxy and without soul; recheck the Figma work and refine; check the strategy-game competition for inspiration and design philosophy (owner's words, Claude chat, 4 Dec 2026).",
+   "status": "unverified",
+   "note": "from owner, Claude chat, 2026-12-04; docs/FIGMA.md v3"
+  },
+  {
+   "id": "B118",
+   "ask": "Icons should be 2.5D, more detailed and rich, not flat line icons (owner's words: 'Why isn't they 2.5d and more detailed and flush', Claude chat, 4 Dec 2026).",
+   "status": "unverified",
+   "note": "from owner, Claude chat, 2026-12-04; FE3 #598 v2 sample"
   }
  ]
 }
