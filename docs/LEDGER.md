@@ -3,7 +3,7 @@
 Generated from docs/LEDGER.json by tools/ledger.py. Do not edit by hand.
 Rules: docs/DEV_WORKFLOW.md section 'Feature ledger'. Done rows stay forever for later audits.
 
-Totals: done 47, partial 23, missing 9, unverified 88, closed 2  (audited 2026-11-25)
+Totals: done 47, partial 23, missing 9, unverified 89, closed 2  (audited 2026-11-25)
 
 ## A. Devlet-i Aliyye asks (Ottoman 1911+ game) as carried into the Long Century
 
@@ -182,4 +182,5 @@ Totals: done 47, partial 23, missing 9, unverified 88, closed 2  (audited 2026-1
 | B139 | Verify the calibrate step port against the frozen JS at month 0 (GD9h4 follow-up, ticket #825): coal rgoK check failed earlier because the input state differs | unverified | from claude, GD9h4 #804 follow-up |  |
 | B141 | Save the Claude and Codex standing prompts for the Godot port in the repo (docs/CLAUDE_PROMPT.md, docs/CODEX_PROMPT.md), linked from AGENT_QUICKSTART and CLAUDE.md | unverified | from owner-approved, coordinator thread 'Save agent prompts in the repo' 6 Dec 2026 Ticket: #839. |  |
 | B140 | Assign Godot tickets to Codex and Claude based on their efficiency, with a reason for each (owner, 6 Dec 2026, thread Assign Godot parts) | unverified | from owner chat, 6 Dec 2026 10:32 UTC Ticket: #838. |  |
-| B143 | Province research 1836-1936: final count 415 (owner, 6 Dec 2026: keep Europe 150 and Americas 60; East and SE Asia 55 to 70; others unchanged); dated territorial transfers list; licence record for borders data | unverified | from owner decision card 6 Dec 2026 via project thread; coordinator relay |  |
+| B142 | Move the province shapes onto real geography (Natural Earth on a Miller map), so real 10m coasts and rivers fit exactly; province ids, adjacency and sim data unchanged (owner decision card, 6 Dec 2026, thread 'Add finer coasts and rivers to map') | unverified | from owner, Claude thread 'Add finer coasts and rivers to map', 6 Dec 2026 |  |
+| B143 | Province research 1836-1936: final count 415 (owner, 6 Dec 2026: keep Europe 150 and Americas 60; East and SE Asia 55 to 70; others unchanged); dated territorial transfers list; licence record for borders data | unverified | from owner decision card 6 Dec 2026 and owner change via project thread; coordinator relay |  |
