@@ -1,6 +1,6 @@
 # Province research, 1836-1936 (GIS1)
 
-Status: research draft. Owner confirmed the count on 6 Dec 2026 (decision card). Ledger row GIS1.
+Status: research draft. Owner confirmed the count on 6 Dec 2026 (decision card). Ledger row B143 (was GIS1 in drafts).
 
 ## 1. Final count
 
