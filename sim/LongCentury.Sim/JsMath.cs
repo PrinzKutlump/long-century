@@ -34,6 +34,64 @@ public static class JsMath
 
     private static double SetHigh(double x, int hi) => Make(hi, Lo(x));
 
+    /// <summary>Node 22's V8 fdlibm log10, including the rounding of its reduced natural logarithm.</summary>
+    // From V8 12.4 src/base/ieee754.cc (Sun Microsystems' fdlibm notice above).
+    public static double Log10(double x)
+    {
+        if (x == 0) return double.NegativeInfinity;
+        if (x < 0) return double.NaN;
+        if (!double.IsFinite(x)) return x;
+
+        var exponent = 0;
+        var high = Hi(x);
+        if (high < 0x00100000)
+        {
+            exponent -= 54;
+            x *= 18014398509481984.0;
+            high = Hi(x);
+        }
+
+        exponent += (high >> 20) - 1023;
+        var negativeExponent = exponent < 0 ? 1 : 0;
+        var reduced = SetHigh(x, (high & 0x000fffff) | ((1023 - negativeExponent) << 20));
+        var y = exponent + negativeExponent;
+        var low = y * 3.69423907715893078616e-13 + 4.34294481903251816668e-01 * ReducedLog(reduced);
+        return low + y * 3.01029995663611771306e-01;
+    }
+
+    private static double ReducedLog(double x)
+    {
+        const double ln2High = 6.93147180369123816490e-01, ln2Low = 1.90821492927058770002e-10;
+        var high = Hi(x);
+        var exponent = (high >> 20) - 1023;
+        high &= 0x000fffff;
+        var adjust = (high + 0x95f64) & 0x100000;
+        x = SetHigh(x, high | (adjust ^ 0x3ff00000));
+        exponent += adjust >> 20;
+        var f = x - 1;
+        if (((2 + high) & 0x000fffff) < 3)
+        {
+            if (f == 0) return exponent * ln2High + exponent * ln2Low;
+            var remainder = f * f * (.5 - .33333333333333333 * f);
+            return exponent == 0 ? f - remainder : exponent * ln2High - ((remainder - exponent * ln2Low) - f);
+        }
+
+        var s = f / (2 + f);
+        var z = s * s;
+        var w = z * z;
+        var even = w * (3.999999999940941908e-01 + w * (2.222219843214978396e-01 + w * 1.531383769920937332e-01));
+        var odd = z * (6.666666666666735130e-01 + w * (2.857142874366239149e-01
+            + w * (1.818357216161805012e-01 + w * 1.479819860511658591e-01)));
+        var r = odd + even;
+        if (((high - 0x6147a) | (0x6b851 - high)) > 0)
+        {
+            var halfSquare = .5 * f * f;
+            return exponent == 0 ? f - (halfSquare - s * (halfSquare + r))
+                : exponent * ln2High - ((halfSquare - (s * (halfSquare + r) + exponent * ln2Low)) - f);
+        }
+        return exponent == 0 ? f - s * (f - r) : exponent * ln2High - ((s * (f - r) - exponent * ln2Low) - f);
+    }
+
     /// <summary>Math.pow(x, y) as Node 22 computes it.</summary>
     public static double Pow(double x, double y)
     {

@@ -14,6 +14,8 @@ public static class Techs
     private static readonly ConditionalWeakTable<JsObject, Dictionary<string, double>> Cache = new();
     private static Dictionary<string, JsObject>? _tf;
 
+    public static void Invalidate(JsObject tech) => Cache.Remove(tech);
+
     /// <summary>TF in src/defs.js: the TECHS table by id (later entries win, as in the JS forEach).</summary>
     private static Dictionary<string, JsObject> Tf()
     {
