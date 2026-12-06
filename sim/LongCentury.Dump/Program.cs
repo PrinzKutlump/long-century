@@ -32,6 +32,11 @@ Turn.Register();
 Money.Register();
 Freight.Register();
 Investment.Register();
+Economy.Register();
+LandRevenue.Register();
+Bonuses.Register();
+Calibration.Register();
+EconCore.Register();
 if (stepFrom != null && outDir != null)
 {
     var step = (JsObject)Canon.Parse(File.ReadAllText(Path.Combine(stepFrom, "step.json")))!;

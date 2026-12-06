@@ -14,6 +14,16 @@ This file is now the **top plan**. Where `docs/MASTER_PLAN.md`, `docs/PLAN_1_0.m
 
 What does **not** change: Android first, landscape only, offline first (online features and ads welcome), the same rules for every nation, game theory on every major decision, the art rules (own, AI-made with the prompt recorded, or CC0/public domain), GitHub as the only shared memory, and the ticket and claim flow.
 
+### 1a. Old limits decided (owner, 6 Dec 2026, ledger B136)
+
+Review of the old build's limits: [old-build-limits.md](/mnt/project-files/godot-limits/old-build-limits.md) (project files). Owner's choices:
+
+- **Android only for 1.0.** The browser version is dropped from the plan. Godot's C# does not export to web. Browser-only limits (single-file build, Vite list, web app and service worker, Capacitor copies, browser storage, WebGL handling, browser test probes) are removed at G6 with the JS game.
+- **About 400 provinces for 1.0.** The old 400 came from browser speed. A later province count is a play decision, revisited after the Gate 1 phone test.
+- **Speed budgets stay:** 130 ms per month at 1936 and 4 ms per day. Re-measured in C# at Gate 2 on the A56 before any change.
+
+Still applies unchanged: same rules for every nation, offline first, landscape only with the 915x412 and 640x360 test sizes, 125% text, 44 px targets, map frame rate and memory caps, save time limits, Android 16 KB pages and target API.
+
 ## 2. The JavaScript game becomes the reference
 
 The JS code stays in the repo, unchanged, until Godot reaches parity (gate G6). It is not deleted.
