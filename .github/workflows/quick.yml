@@ -92,7 +92,7 @@ jobs:
           fi
           # GD9a: every function in Steps.Ported must match the JS reference on its own (add each port as it lands).
           # moneyMonth: month 12 takes the minting branch, month 60 the credit cut.
-          for check in "roundHouseholdState 12" "moneyMonth 12" "moneyMonth 60" "histYear 12" "freightMonth 12" "freightMonth 120" "investMonth 12" "investMonth 120" "allocateLocalHouseholds 12" "allocateLocalHouseholds 120" "bilateralOrders 12"; do
+          for check in "roundHouseholdState 12" "moneyMonth 12" "moneyMonth 60" "histYear 12" "freightMonth 12" "freightMonth 120" "investMonth 12" "investMonth 120" "allocateLocalHouseholds 12" "allocateLocalHouseholds 120" "bilateralOrders 12" "companyBudget 12" "companyBudget 120"; do
             set -- $check
             if python3 tools/parity.py --step "$1" --at "$2" > /tmp/logs/step.log 2>&1; then
               echo "- PASS $(tail -1 /tmp/logs/step.log)" >> "$GITHUB_STEP_SUMMARY"
