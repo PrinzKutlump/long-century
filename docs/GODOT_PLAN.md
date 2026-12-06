@@ -126,10 +126,10 @@ Milestones end on progress, not dates (owner, B75). The dates are estimates for 
 | GD20 #753 | G4 | economy, trade and research sheets | p3 |
 | GD21 #754 | G4 | politics, diplomacy and military sheets, theatre controls | p3 |
 | GD22 #755 | G4 | Build mode and Works board | p3 |
-| GD23 #756 | G4 | dispatches, event cards, guide, news, ledger page | p3 |
-| GD24 #757 | G4 | title screen, settings with the cheat in test builds, flags | p3 |
+| GD23 #756 | G4 | dispatches, event cards, guide, news, ledger page; period newspaper and almanac (ledger B132) | p3 |
+| GD24 #757 | G4 | title screen, settings with the cheat in test builds, flags; loading screen with history tips (ledger B132) | p3 |
 | GD25 #758 | G5 | saves: new format, slots, autosave, no old-save import | p3 |
-| GD26 #759 | G5 | era sound cues and music | p3 |
+| GD26 #759 | G5 | era sound cues and music; adaptive music by era, region and mood with stings (ledger B131) | p3 |
 | GD27 #760 | G5 | Android: pause and resume, back button, target API, 16 KB pages, signing key | p3 |
 | GD28 #761 | G4 | armies, fleets and buildings on the map; era-aged map look and 3D army pieces after gate G2 (ledger B129, owner 6 Dec 2026) | p3 |
 | GD29 #762 | G6 | parity audit of every done ledger row | p3 |

@@ -1069,6 +1069,18 @@
    "ask": "Glass or old-book look for menus and panels, added after gate G2 (parity). Old JS tickets A18 #41 and the liquid-glass idea carried over to Godot UI (GD18 #751 styling pass)",
    "status": "unverified",
    "note": "from owner, decision card 6 Dec 2026 (chose 'Do after gate G2'), via project thread"
+  },
+  {
+   "id": "B131",
+   "ask": "Adaptive music that changes by era, region and mood, with short stings, in the Godot sound phase (GD26 #759, G5). Old JS tickets WOW3 #189 and WOW4 #190 carried over",
+   "status": "unverified",
+   "note": "from owner, decision card 6 Dec 2026 (chose 'Add to G5 sound plan'), via project thread"
+  },
+  {
+   "id": "B132",
+   "ask": "Period newspaper, almanac and history tips on the loading screen, in the Godot screens phase (GD23 #756 for the newspaper and almanac, GD24 #757 for the loading screen). Old JS tickets NEWS1 #119, LOAD1 #118, WOW9 #195 carried over",
+   "status": "unverified",
+   "note": "from owner, decision card 6 Dec 2026 (chose 'Add to G4 screens now'), via project thread"
   }
  ]
 }
