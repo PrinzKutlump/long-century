@@ -149,8 +149,19 @@ def main():
             # Rare: a curved edge left the anchor's own split empty. Use its global cell on land.
             cell = next(c for c in all_vor.geoms if c.buffer(1e-6).contains(anchors[pid]))
             geom = make_valid(cell.intersection(land))
+            if geom.is_empty or not polygons(geom):
+                # Last resort: the land piece nearest the anchor, cut to 60 km around it.
+                near = min(polygons(land), key=lambda q: q.distance(anchors[pid]))
+                geom = make_valid(near.intersection(anchors[pid].buffer(60)))
             fallbacks.append(pid)
         pieces = [p for p in polygons(geom) if p.area >= MIN_PIECE_KM2]
+        if not pieces:
+            # Only slivers were left, so use the anchor's global cell on land instead.
+            cell = next(c for c in all_vor.geoms if c.buffer(1e-6).contains(anchors[pid]))
+            geom = make_valid(cell.intersection(land))
+            pieces = [p for p in polygons(geom) if p.area >= MIN_PIECE_KM2]
+            if pid not in fallbacks:
+                fallbacks.append(pid)
         geom = unary_union(pieces).simplify(SIMPLIFY_KM, preserve_topology=True) if pieces else Polygon()
         shapes_out.append(geom)
         r = next(x for x in rows if x["id"] == pid)
