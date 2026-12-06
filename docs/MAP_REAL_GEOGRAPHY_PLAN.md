@@ -54,7 +54,7 @@ The research gives who owned each province in each year from 1836 to 1936. Stori
 
 ## 6. Decisions for the owner
 
-- **Sim split (GIS2d):** the sim must grow from 184 to 400+ provinces. This changes population, trade, rail and combat on every province it touches, and the seed-7 hash moves. Recommended: do it, after the shapes are approved, so the game is tested on the same provinces the map shows. The card asks this before GIS2d starts.
+- **Sim split (GIS2d): decided 6 Dec 2026, "Yes, after shapes are approved".** The sim grows from 184 to 400+ provinces only after the owner approves the shapes (GIS2e). Population, trade, rail and combat change, and the seed-7 hash moves; that PR names the new pin and the eight-seed comparison.
 - **Transfers in the game:** not part of GIS2. Later ticket, owner's yes first.
 
 ## 7. Licence and sources
