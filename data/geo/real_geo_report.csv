@@ -1,0 +1,416 @@
+province_id,name,parent,area_km2
+ADD,Abyssinia (Ethiopia),ADD,697503
+ADE,Aden & Hadhramaut,MOG,298846
+ADN,Adana & Cilicia,,24466
+AGR,Agra & Middle Doab,NAG,57932
+AKM,Central Kazakh Steppe (Akmolinsk),OMS,1465919
+ALB,Albania,SAL,73471
+ALG,Algeria,ALG,695206
+ALL,Allahabad & Benares,NAG,43566
+ALM,Alabama & Mississippi,,138644
+ALP,Aleppo & Alexandretta,DAM,220324
+ALS,Alsace,STU,18223
+AMI,Amazonia,LPZ,2105101
+AND,Andalusia,AND,231204
+ANH,Anhalt & Brunswick,BER,18504
+ANK,Central Anatolia (Ankara),ANK,155182
+ANP,Anhui,FUZ,98831
+APU,Apulia & Basilicata,NAP,85547
+ARA,Aragon,CAT,179518
+ARC,Canadian Arctic & Alaska,,7711321
+ARK,Russian North,FIN,1665538
+ARM,Eastern Armenia & Kars,TIF,134057
+ASM,Assam Valley,ASM,520871
+ASU,Paraguay,,938306
+ASW,Upper Egypt,KHA,1507687
+ATH,Attica & Central Greece,,10139
+AUI,Central Australia & Outback,,6197979
+AUV,Auvergne & Limousin,LYO,50495
+AVA,Upper Burma (Ava),AVA,312904
+AZB,Azerbaijan & Dagestan,,30242
+AZR,Iranian Azerbaijan,BAG,116655
+BAD,Baden,STU,8629
+BAG,Baghdad,BAG,392624
+BAH,Bahia & Pernambuco,,1318431
+BCN,British Columbia,ORG,10242716
+BDX,Guyenne & Gascony,BDX,80
+BER,Brandenburg,BER,58473
+BIH,Bihar,CAL,138847
+BKH,Bukhara,BKH,746870
+BKK,Central & Southern Siam,MLY,338750
+BKV,Bukovina,GAL,82858
+BLC,Baluchistan & Kalat,SND,681684
+BLM,Grão-Pará,BAH,1124296
+BNT,Banat & Vojvodina,HUN,51913
+BOG,New Granada (Bogotá),QUI,980264
+BOH,Bohemia,DRE,39779
+BOM,Bombay & the Konkan,,33970
+BOR,Borneo,,496636
+BRB,Southern Netherlands,HOL,35348
+BRG,Burgundy & Franche-Comté,LOR,64553
+BRR,Khandesh & Berar,HYD,27620
+BRS,Hüdavendigâr (Bursa),SMY,91393
+BRT,Brittany,,35623
+BRU,Brabant & Wallonia,BRU,42518
+BSB,Bessarabia,BUC,55789
+BSN,Bosnia,BSN,88838
+BSQ,Basque Country & Navarre,GLC,3197
+BSR,Basra,RIY,585806
+BUC,Wallachia,BUC,55609
+BUE,Buenos Aires & the Pampas,,316517
+CAI,Lower Egypt,ASW,578999
+CAL,Calcutta & Presidency,,47013
+CAN,Guangdong,,200931
+CAT,Catalonia,,15807
+CCS,Venezuela (Caracas),CCS,274160
+CEJ,Maranhão & Ceará,BAH,525421
+CEY,Maritime Ceylon,,13253
+CGO,The Congo Basin,LUA,2172105
+CGR,Chhattisgarh,,133726
+CHB,Chubu,,44263
+CHG,Sichuan,CHG,716166
+CHH,Northern Mexico,CHH,1950837
+CHM,Champagne,BRU,24173
+CHP,Southern Chile (Araucanía),PAT,1998339
+CHR,Chernigov & Poltava,UKR,100414
+CHT,Chota Nagpur,,71788
+CHU,Chugoku,OSA,81651
+CIN,Ohio & Indiana,CIN,374414
+CIR,Northern Circars,,93089
+CIS,Cis-Sutlej & Patiala,DEL,102780
+CLB,Calabria,,22842
+CMB,Cambodia & Laos,,175997
+COP,Denmark Proper,COP,65959
+COR,Córdoba & the Interior,,419936
+CPT,Cape Colony,,584864
+CRK,Carpathian Ruthenia & Bihar,HUN,29413
+CRM,Crimea & Taurida,ODE,168217
+CRN,Carniola & the Littoral,VIE,150629
+CRO,Croatia & Slavonia,CRO,94918
+CRS,Corsica,TUN,3266
+CRT,Crete,,12723
+CUZ,Southern Peru (Cuzco),,360500
+CYP,Cyprus,,17103
+DAL,Dalmatia,,747
+DAM,Syria & Damascus,DAM,62803
+DAN,West Prussia,,60244
+DEL,Delhi & Upper Doab,DEL,28819
+DER,Derajat & Bahawalpur,MUL,310124
+DES,Pune & the Deccan Desh,,62864
+DIY,Diyarbekir & Upper Jazira,ERZ,85479
+DOB,Dobruja,BUC,59126
+DOM,Santo Domingo,,32015
+DON,Don & Kuban,ODE,492929
+DRE,Kingdom of Saxony,BER,28637
+DUN,Western Hungary (Dunántúl),BOH,14490
+EAN,East Anglia,,22904
+EBG,Eastern Bengal (Dacca),,94199
+EDO,Kanto,,63191
+ERU,Eastern Rumelia,SOF,163829
+ERZ,Erzurum & Western Armenia,ERZ,73121
+EST,Estonia,,43103
+EXT,Extremadura,LIS,1888
+EZO,Ezo (Hokkaido),,281787
+FIN,Southern Finland,FIN,202624
+FLA,Flanders,,11411
+FRI,Northern Netherlands,,20285
+FRN,Franconia,DRE,51436
+FUZ,Fujian,,156727
+GAL,West Galicia,WAR,43950
+GDL,Western Mexico (Jalisco),,479382
+GEN,Liguria & Genoa,PIE,82765
+GEO,Georgia & Florida,RIC,676355
+GIL,Gilan & Mazandaran,TEH,769041
+GLC,Galicia & Asturias,GLC,144654
+GLD,Gold Coast & Ashanti,,861012
+GNS,Gansu,XIA,555274
+GOT,Götaland & Scania,COP,45674
+GRL,Greenland,GRL,13864348
+GRO,Grodno & Brest,MSK,158028
+GUA,Guatemala & El Salvador,,205866
+GUJ,Gujarat & Baroda,BOM,108271
+GUY,Guayana & the Guianas,AMI,1816732
+GVA,Western & Alpine Switzerland,LYO,21498
+GWL,Gwalior & Bundelkhand,NAG,91826
+GXI,Guangxi,CAN,232520
+GZH,Guizhou,TNK,31222
+GZS,Guizhou Southwest,TNK,157528
+HAI,Haiti,,69194
+HAM,Hamburg & Lübeck,SLH,55332
+HAV,Cuba,,117011
+HBW,Hubei West,WUH,198964
+HES,Hesse-Darmstadt & Nassau,RHN,105562
+HIG,Highlands & Islands,SCO,213961
+HLJ,Heilongjiang,MUK,2794434
+HLS,Holstein & Lauenburg,,10678
+HNA,Hunan,CAN,152721
+HNL,Hainan,,90701
+HNN,Henan,JIN,115573
+HNS,Henan South,WUH,208739
+HNV,Hanover,HNV,51589
+HNX,Hunan West,CAN,103545
+HOL,Holland & Utrecht,HOL,54216
+HRZ,Herzegovina & Montenegro,BSN,699
+HSA,Al-Hasa & Gulf Coast,RUB,36789
+HUE,Annam (Hue),,135223
+HUN,Central Hungary,HUN,124103
+HYD,Hyderabad & Telangana,MDR,302866
+ICE,Iceland & Faroes,,2684315
+ILL,Illinois & Great Lakes,CIN,862105
+IRE,Leinster & Dublin,IRE,115888
+IRK,Irkutsk & Lake Baikal,IRK,962302
+IST,Constantinople & Thrace,IST,75275
+JAM,West Indies & Puerto Rico,,60580
+JAV,Java,,33890
+JER,Palestine & Jerusalem,CAI,280346
+JIL,Jilin & Heilongjiang,MUK,532430
+JIN,Shandong,JIN,140101
+JMU,Jammu & Ladakh,LAH,45910
+JPR,Jaipur & Eastern Rajputana,NAG,162923
+JSN,Jiangsu North (Huai),NAN,243077
+JUL,Jullundur & Bist Doab,LAH,61077
+JVC,Java Central & East,,139165
+JXI,Jiangxi,FUZ,123387
+KAB,Afghanistan,KAB,163514
+KAL,The Kalahari & SWA,,2064491
+KAS,Kashmir & Gilgit,LAH,532694
+KAZ,Kazan & Middle Volga,KAZ,1285032
+KEN,East African Great Lakes,MOZ,2549323
+KHA,The Sudan,ADD,1865251
+KHK,Kharkov & Sloboda Ukraine,UKR,156296
+KHP,Upper Sindh & Khairpur,SND,8034
+KHS,Khorasan,KAB,663580
+KHV,Khiva & Transcaspia,BKH,832889
+KHZ,Khuzestan & Luristan,,42143
+KND,Highland Ceylon (Kandy),,54358
+KNY,Konya,ANK,232296
+KOK,Kokand (Fergana),BKH,1014448
+KON,East Prussia,,99953
+KRA,Lesser Poland & Lublin,WAR,84150
+KRM,Kerman & Persian Baluchistan,SHI,972960
+KSL,Hesse-Kassel,HNV,40783
+KST,Kastamonu,ANK,21562
+KTH,Kathiawar & Kutch,,100952
+KUE,Yunnan East,TNK,29024
+KUM,Kumaon & Tehri Garhwal,DEL,520982
+KUN,Yunnan,TNK,179756
+KYU,Kyushu & Ryukyu,,42331
+LAG,Yoruba & Niger Delta,,618031
+LAH,Lahore & Bari Doab,LAH,29190
+LBN,Beirut & Mount Lebanon,DAM,15183
+LHA,Tibet,ASM,756880
+LIM,Northern & Central Peru,,602193
+LIN,Liaoning South (Liaodong),MUK,118129
+LIS,Lisbon & Southern Portugal,,15493
+LNA,Northern Siam & Isan,BKK,546321
+LNC,Lancashire & Cheshire,MID,41697
+LNG,Languedoc & Roussillon,MRS,116942
+LOD,Greater & Central Poland,WAR,64836
+LOM,Lombardy,LOM,20604
+LON,London & Home Counties,LON,63763
+LOR,Lorraine,LOR,104709
+LPZ,Upper Bolivia (Altiplano),COR,1018106
+LRE,Loire & Poitou,BDX,220836
+LTU,Lithuania,MSK,83015
+LUA,Angola,,1121514
+LUX,Luxembourg,BRU,23708
+LVA,Livonia & Courland,,79881
+LVM,East Galicia,GAL,134373
+LYO,Lyonnais & Dauphiné,LYO,59604
+MAD,New Castile,MAD,195050
+MAG,Prussian Saxony,BER,23036
+MCK,Mecklenburg,,27006
+MDR,Madras & the Carnatic,,76837
+MEC,The Hejaz,,435717
+MEW,Mewar & Southern Rajputana,BOM,102569
+MEX,Central Mexico,,397220
+MID,The Midlands,MID,52795
+MIN,Minnesota & Dakota,STL,508062
+MLB,Malabar & South Kanara,,28014
+MLD,Moldavia,BUC,42217
+MLW,Malwa & Bhopal,HYD,163313
+MLY,Malaya & Singapore,,403935
+MNL,Luzon,,126992
+MNP,Manipur & Lushai Hills,AVA,326375
+MNS,Munster & Connacht,IRE,29809
+MOD,Modena,LOM,5377
+MOG,The Horn of Africa,,644987
+MOR,Morocco,MOR,1795393
+MOS,Moscow & Vladimir,MOS,860865
+MOZ,Mozambique,,667450
+MRM,Maritimes & Newfoundland,NEN,233598
+MRS,Provence,MRS,470
+MRV,Moravia & Austrian Silesia,BOH,51476
+MSK,Minsk & Central Belarus,MSK,443704
+MSL,Mosul,BAG,218821
+MUK,Fengtian (Liaoning),MUK,617139
+MUL,Multan,MUL,143013
+MUN,Old Bavaria,MUN,63342
+MUS,Oman & Muscat,,339766
+MVD,Uruguay,,185976
+MWR,Marwar & Bikaner,BOM,117653
+MYS,Mysore & Coorg,,110341
+NAG,Nagpur & Vidarbha,HYD,268864
+NAN,Jiangsu,NAN,1319
+NAP,Naples & Abruzzo,,6933
+NAT,Zululand & Natal,,295984
+NBG,Northern Bengal & Cooch Behar,CAL,165718
+NCR,The Carolinas,RIC,301349
+NEN,Southern New England,NEN,197582
+NEP,Nepal,CAL,454434
+NIC,"Honduras, Nicaragua & Costa Rica",,296692
+NIS,Southern Serbia & Morava,SRB,154308
+NKJ,Northern Korea,SEO,27290
+NMD,Normandy,,16212
+NMX,New Mexico & Rockies,,432724
+NOL,Louisiana & Arkansas,,100407
+NOR,Southern Norway,NOR,951682
+NOV,Novgorod & Pskov,SPB,387040
+NRR,Norrland,FIN,458499
+NTH,Northumbria & Cumbria,,16063
+NXA,Ningxia & Gansu East,XIA,529728
+NYC,New York,NYC,82750
+NZL,New Zealand,,299803
+OCL,Old Castile & León,MAD,2037
+ODE,New Russia (Odessa),ODE,26765
+OLD,Oldenburg & Bremen,,16707
+OMS,Western Siberia (Tobolsk),OMS,3299110
+OPO,Northern Portugal,LIS,138378
+ORE,Western Kazakh Steppe (Turgai),KAZ,795709
+ORG,Oregon Country,ORG,188714
+ORS,Orissa,,97599
+OSA,Kansai (Kinai),,36497
+OSL,Upper Silesia,SIL,45379
+OUD,Oudh (Lucknow),NAG,71896
+OUL,Ostrobothnia & Lapland,FIN,2362277
+PAL,Sicily,PAL,27940
+PAN,Panama & Antioquia,QUI,102976
+PAR,Île-de-France,PAR,205092
+PAT,Patagonia,,1177422
+PEK,Zhili & Beijing,PEK,39804
+PEL,Peloponnese & Aegean,ATH,19185
+PEN,Pennsylvania,NYC,290559
+PES,Peshawar & Hazara,LAH,108850
+PFZ,Bavarian Palatinate,STU,22209
+PGO,Lower Burma (Pegu & Arakan),,143583
+PIC,Picardy & Artois,,16130
+PIE,Piedmont,PIE,51913
+PLN,The Great Plains,STL,1306440
+POA,Southern Brazil,,460588
+POM,Pomerania,,47500
+PRM,Parma,LOM,22172
+PSN,Posen,PSN,134025
+QUE,Lower Canada (Quebec),QUE,4190634
+QUI,Ecuador (Quito),,790993
+RAY,Rayalaseema (Ceded Districts),MDR,123070
+RHN,Rhine Province,RHN,43766
+RIC,Virginia & Maryland,RIC,277256
+RIO,Rio de Janeiro & Minas Gerais,,415608
+RIY,Nejd & Shammar,RUB,723872
+RMG,Romagna,LOM,11145
+ROH,Rohilkhand & Rampur,DEL,44281
+ROM,Lazio & Rome,ROM,71593
+RUB,The Empty Quarter,,460752
+RUP,Rupert's Land,RUP,12493995
+RWP,Rawalpindi & Potohar,LAH,59435
+SAE,The Libyan Desert,SAE,1698809
+SAH,The Western Sahara,SAE,1721551
+SAL,Macedonia,SAL,92173
+SAM,Lower Volga & Astrakhan,KAZ,1026290
+SAP,São Paulo & Paraná,,1214757
+SAV,Savoy & Nice,LYO,17219
+SCE,Sichuan East (Chongqing),KUN,493102
+SCL,Central & Northern Chile,PAT,78067
+SCO,Lowland Scotland,SCO,10679
+SDE,Shandong East,JIN,89374
+SEM,Semirechye,OMS,705875
+SEN,Senegambia & Western Sudan,,2230796
+SEO,Central Korea (Hanseong),SEO,212087
+SFO,Alta California,,1331790
+SGN,Cochinchina (Saigon),,126940
+SHI,Fars & Persian Gulf Coast,,144835
+SHK,Shikoku,,28369
+SHN,Shan & Kachin States,BKK,235130
+SHX,Shanxi,JIN,106703
+SIL,Lower Silesia,SIL,142236
+SIN,Kamchatka & Siberian North,MUK,7152888
+SIV,Sivas,ERZ,86441
+SKJ,Southern Korea (Samnam),,62477
+SLH,Schleswig,COP,63358
+SLO,Upper Hungary (Slovakia),GAL,91719
+SMO,Smolensk & Mogilev,MOS,183169
+SMY,Western Anatolia (Aydin),SMY,220221
+SND,Lower Sindh,,140005
+SOF,Danube Bulgaria,SOF,62345
+SOK,Sokoto Caliphate,LAG,3273289
+SPB,St Petersburg & Ingria,SPB,923931
+SRB,Central Serbia,SRB,68035
+SRD,Sardinia,,9583
+STL,Missouri & Iowa,STL,271773
+STO,Svealand & Stockholm,STO,557428
+STU,Württemberg,STU,48523
+STY,Styria & Carinthia,VIE,71484
+SUC,Eastern Bolivia (Chaco-Beni),BUE,1365322
+SUL,Sulawesi & the Moluccas,,1005075
+SUM,Sumatra,,200764
+SWB,Bavarian Swabia & Oberpfalz,MUN,20443
+SXN,Shanxi North,PEK,969163
+SXS,Shaanxi South,CHG,170013
+SYD,Eastern Australia,,1796013
+SYL,Surma Valley & Sylhet,AVA,32430
+TAI,Taiwan,,36098
+TAN,Madagascar,,738057
+TEH,Tehran & Persian Iraq,TEH,337176
+TEX,Texas,TEX,1179901
+THE,Thessaly & Epirus,ATH,77011
+THU,Thuringia,DRE,30224
+TIF,Georgia & Ciscaucasia,TIF,1044544
+TKY,Tennessee & Kentucky,NOL,810795
+TNK,Tonkin,SGN,272022
+TOH,Tohoku,,95775
+TOM,Tomsk & Altai,OMS,5206957
+TOR,Upper Canada (Ontario),TOR,1122695
+TRB,Trebizond & Pontus,ERZ,61531
+TRD,Trøndelag & Northern Norway,NOR,173756
+TRJ,Transjordan,DAM,303534
+TRP,Tripolitania & Cyrenaica,TRP,867440
+TRS,Transylvania,TRS,197936
+TRV,The Highveld,,1323006
+TRZ,Transbaikalia & Amur,IRK,4546216
+TUN,Tunis,TUN,332319
+TUS,Tuscany,TUS,48702
+TVN,Travancore & Cochin,,55656
+TYR,Tyrol & Vorarlberg,MUN,41984
+UKR,Kiev & Right-Bank Ukraine,UKR,189585
+ULA,Mongolia,ULA,2917520
+ULS,Ulster,,48445
+UMB,Umbria & the Marches,,2640
+URA,The Urals (Perm & Ufa),URA,5766587
+URU,Xinjiang,URU,3487726
+VAL,Valencia & Murcia,CAT,26454
+VAN,Van & Bitlis,ERZ,41142
+VBG,Karelia & Viipuri,FIN,409274
+VEN,Venetia,LOM,47713
+VER,Veracruz & Gulf Coast,,172742
+VIE,Austria Proper,BOH,47636
+VIS,Visayas & Mindanao,,257653
+VLD,Primorye & Vladivostok,MUK,911562
+VOL,Volhynia & Podolia,UKR,122953
+VTM,Northern New England,NEN,11848
+WAL,Wales,MID,46173
+WAR,Mazovia & Warsaw,WAR,73702
+WAU,Western Australia,,1765262
+WBG,Western Bengal (Burdwan),,64817
+WEX,Wessex & West Country,MID,24675
+WST,Westphalia,HNV,21805
+WUH,Hubei,WUH,106349
+XIA,Shaanxi,XIA,243500
+YAK,Yakutsk,IRK,11371242
+YAR,Upper Volga & Yaroslavl,MOS,694951
+YEM,Yemen & Asir,MOG,747468
+YEN,Yeniseysk (Central Siberia),IRK,6676873
+YOR,Yorkshire,MID,37646
+YUC,Yucatán & Oaxaca,YUC,167094
+ZAN,Zanzibar & Swahili Coast,,1155919
+ZHE,Zhejiang,FUZ,134035
+ZUR,Northern Switzerland,ZUR,99788
