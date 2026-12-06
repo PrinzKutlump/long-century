@@ -40,7 +40,7 @@ public static class Research
         var universityCap = N(weights, "ucap");
         var universityWeight = Math.Min(universities, universityCap) + N(weights, "utail") * Math.Max(0, universities - universityCap);
         var basePoints = 3 + N(weights, "lit") * literacy + N(weights, "clergy") * clergy * literacy
-            + Math.Log10(1 + pop / 1000) * N(weights, "pop") + N(weights, "fac") * Math.Sqrt(factories)
+            + JsMath.Log10(1 + pop / 1000) * N(weights, "pop") + N(weights, "fac") * Math.Sqrt(factories)
             + universityWeight * N(weights, "uni") + schools * N(weights, "sch") * literacy + buildingPoints;
         return basePoints * status * (1 + Techs.TechFx(country, "research") + Z(country.Get("gwx") as JsObject, "research"))
             * (N(Obj(country, "reforms"), "press") == 2 ? 1.08 : 1);

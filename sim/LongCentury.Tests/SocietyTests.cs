@@ -7,6 +7,14 @@ namespace LongCentury.Tests;
 
 public sealed class SocietyTests
 {
+    [Theory]
+    [InlineData(15.845362910000002, 1.1999021903868765)] // Netherlands, seed 7 month 12
+    [InlineData(0.5, -0.3010299956639812)]
+    [InlineData(2.0, 0.3010299956639812)]
+    [InlineData(10.0, 1.0)]
+    public void ResearchLogMatchesV8(double input, double expected) =>
+        Assert.Equal(expected, JsMath.Log10(input));
+
     [Fact]
     public void PromotionCarriesHouseholdCashAndMonthlyFlows()
     {
