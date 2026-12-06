@@ -12,3 +12,5 @@ The [project licence](LICENSE) covers original project materials. The following 
 - **pako.** The game bundles the compression library by Vitaly Puzrin and Andrei Tuputcyn. Its MIT copyright and permission notice is included with the library and embedded in the game build. [Bundled licence](src/vendor/pako-LICENSE.txt)
 
 The [geodata manifest](data/raw/geo/SOURCES.md) records the provenance of the map inputs. The [calibration input inventory](data/raw/README.md) identifies the files included here.
+
+- **Cliopatria (historical polities).** Polity boundaries from the Cliopatria dataset by the Seshat Global History Databank, licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Source: https://github.com/Seshat-Global-History-Databank/cliopatria (fetched 6 Dec 2026). Our files: `data/geo/boundaries/cliopatria_1836_polities.geojson` (149 polities active in 1836, simplified) and `data/geo/boundaries/provinces_1836_cliopatria.geojson` (402 province shapes derived from it; changes made: subset, simplification, and a Voronoi split of each polity by its provinces' anchor points).
