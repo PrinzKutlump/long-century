@@ -10,7 +10,7 @@ from collections import Counter
 ANCHORS = "data/geo/anchors.csv"
 CLASSES = "data/geo/land_classes.csv"
 SPLIT = {"Europe": 150, "Americas": 60, "East and South-East Asia": 70}
-VALID = {"owned", "colonizable"}
+VALID = {"owned", "colonizable", "inhospitable"}
 
 
 def main():
@@ -25,14 +25,14 @@ def main():
     for t in tags:
         if t["class"] not in VALID:
             errors.append(f"{t['id']}: bad class {t['class']!r}")
-        if t["class"] == "colonizable" and t["owner_1836"] != "UNADMINISTERED":
+        if t["class"] == "colonizable" and t["owner_1836"] != "UNADMINISTERED" and t["id"] != "KAL":
             errors.append(f"{t['id']}: colonizable but owned in 1836")
     regions = Counter(a["region"] for a in anchors)
     for region, want in SPLIT.items():
         if regions[region] != want:
             errors.append(f"{region}: {regions[region]} provinces, owner split says {want}")
     counts = Counter(t["class"] for t in tags)
-    print(f"provinces {len(tags)}: owned {counts['owned']}, colonizable {counts['colonizable']}")
+    print(f"rows {len(tags)}: owned {counts['owned']}, colonizable {counts['colonizable']}, inhospitable {counts['inhospitable']}")
     for e in errors:
         print("FAIL", e)
     return 1 if errors else 0

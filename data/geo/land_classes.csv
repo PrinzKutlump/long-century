@@ -185,7 +185,7 @@ ADE,Aden & Hadhramaut,Ottoman lands and the Middle East,YEM,owned,
 RIY,Nejd & Shammar,Ottoman lands and the Middle East,NEJ,owned,
 HSA,Al-Hasa & Gulf Coast,Ottoman lands and the Middle East,NEJ,owned,
 MUS,Oman & Muscat,Ottoman lands and the Middle East,OMA,owned,
-RUB,The Empty Quarter,Ottoman lands and the Middle East,UNADMINISTERED,colonizable,desert or Arctic: owner to decide whether inhospitable
+RUB,The Empty Quarter,Ottoman lands and the Middle East,UNADMINISTERED,inhospitable,"hyper-arid sand desert (owner decision, 6 Dec)"
 AZR,Iranian Azerbaijan,Ottoman lands and the Middle East,PER,owned,
 GIL,Gilan & Mazandaran,Ottoman lands and the Middle East,PER,owned,
 TEH,Tehran & Persian Iraq,Ottoman lands and the Middle East,PER,owned,
@@ -323,8 +323,8 @@ QUE,Lower Canada (Quebec),Americas,GBR,owned,
 MRM,Maritimes & Newfoundland,Americas,GBR,owned,
 TOR,Upper Canada (Ontario),Americas,GBR,owned,
 RUP,Rupert's Land,Americas,GBR,owned,
-GRL,Greenland,Americas,UNADMINISTERED,colonizable,desert or Arctic: owner to decide whether inhospitable
-ARC,Canadian Arctic & Alaska,Americas,UNADMINISTERED,colonizable,desert or Arctic: owner to decide whether inhospitable
+GRL,Greenland,Americas,UNADMINISTERED,inhospitable,"ice sheet (owner decision, 6 Dec)"
+ARC,Canadian Arctic & Alaska,Americas,UNADMINISTERED,inhospitable,"Arctic tundra (owner decision, 6 Dec)"
 MEX,Central Mexico,Americas,MEX,owned,
 VER,Veracruz & Gulf Coast,Americas,MEX,owned,
 GDL,Western Mexico (Jalisco),Americas,MEX,owned,
@@ -349,7 +349,7 @@ SCL,Central & Northern Chile,Americas,CHL,owned,
 CHP,Southern Chile (Araucanía),Americas,CHL,owned,
 BUE,Buenos Aires & the Pampas,Americas,ARG,owned,
 COR,Córdoba & the Interior,Americas,ARG,owned,
-PAT,Patagonia,Americas,UNADMINISTERED,colonizable,desert or Arctic: owner to decide whether inhospitable
+PAT,Patagonia,Americas,UNADMINISTERED,colonizable,
 ASU,Paraguay,Americas,PRG,owned,
 MVD,Uruguay,Americas,URU,owned,
 RIO,Rio de Janeiro & Minas Gerais,Americas,BRA,owned,
@@ -366,8 +366,8 @@ TRP,Tripolitania & Cyrenaica,Africa,OTT,owned,
 CAI,Lower Egypt,Africa,EGY,owned,
 ASW,Upper Egypt,Africa,EGY,owned,
 KHA,The Sudan,Africa,EGY,owned,
-SAH,The Western Sahara,Africa,UNADMINISTERED,colonizable,desert or Arctic: owner to decide whether inhospitable
-SAE,The Libyan Desert,Africa,UNADMINISTERED,colonizable,desert or Arctic: owner to decide whether inhospitable
+SAH,The Western Sahara,Africa,UNADMINISTERED,inhospitable,"desert (owner decision, 6 Dec)"
+SAE,The Libyan Desert,Africa,UNADMINISTERED,inhospitable,"hyper-arid desert (owner decision, 6 Dec)"
 SEN,Senegambia & Western Sudan,Africa,UNADMINISTERED,colonizable,
 GLD,Gold Coast & Ashanti,Africa,UNADMINISTERED,colonizable,
 LAG,Yoruba & Niger Delta,Africa,UNADMINISTERED,colonizable,
@@ -378,11 +378,11 @@ MOZ,Mozambique,Africa,POR,owned,
 CPT,Cape Colony,Africa,GBR,owned,
 NAT,Zululand & Natal,Africa,ZUL,owned,
 TRV,The Highveld,Africa,TRN,owned,
-KAL,The Kalahari & SWA,Africa,UNADMINISTERED,colonizable,desert or Arctic: owner to decide whether inhospitable
+KAL,The Kalahari & SWA,Africa,UNADMINISTERED,colonizable,"colonizable (owner decision, 6 Dec)"
 ZAN,Zanzibar & Swahili Coast,Africa,OMA,owned,
 KEN,East African Great Lakes,Africa,UNADMINISTERED,colonizable,
 ADD,Abyssinia (Ethiopia),Africa,ETH,owned,
-MOG,The Horn of Africa,Africa,UNADMINISTERED,colonizable,desert or Arctic: owner to decide whether inhospitable
+MOG,The Horn of Africa,Africa,UNADMINISTERED,colonizable,
 TAN,Madagascar,Africa,MDG,owned,
 URA,The Urals (Perm & Ufa),Russia in Asia and Central Asia,RUS,owned,
 ORE,Western Kazakh Steppe (Turgai),Russia in Asia and Central Asia,RUS,owned,
@@ -395,7 +395,7 @@ OMS,Western Siberia (Tobolsk),Russia in Asia and Central Asia,RUS,owned,
 TOM,Tomsk & Altai,Russia in Asia and Central Asia,RUS,owned,
 YEN,Yeniseysk (Central Siberia),Russia in Asia and Central Asia,RUS,owned,
 IRK,Irkutsk & Lake Baikal,Russia in Asia and Central Asia,RUS,owned,
-YAK,Yakutsk,Russia in Asia and Central Asia,RUS,owned,
+YAK,Yakutsk,Russia in Asia and Central Asia,RUS,inhospitable,"permafrost, very cold (owner decision, 6 Dec)"
 TRZ,Transbaikalia & Amur,Russia in Asia and Central Asia,RUS,owned,
 VLD,Primorye & Vladivostok,Russia in Asia and Central Asia,RUS,owned,
 SIN,Kamchatka & Siberian North,Russia in Asia and Central Asia,RUS,owned,
