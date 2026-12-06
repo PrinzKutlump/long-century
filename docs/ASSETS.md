@@ -149,3 +149,8 @@ Regenerate with `node tools/export_flags.mjs` or verify with `node tools/export_
 | aourednik/historical-basemaps | GPL; excluded by project rule | Not used | — | — |
 
 Result: no license-clean historical boundary set could be downloaded here. Natural Earth is the only one reached.
+## Cliopatria polity boundaries (GIS1e, 6 Dec 2026)
+- Source: Cliopatria (Seshat Global History Databank, Zenodo 13363121), CC BY 4.0. Credit in NOTICE.md. Read from `/mnt/project-files/data/cliopatria/` (uploaded by the owner).
+- Used: 149 polities active in 1836 (`data/geo/boundaries/cliopatria_1836_polities.geojson`), and the province shapes derived from them (`provinces_1836_cliopatria.geojson`, 402 features).
+- Method (v2, replaces the Voronoi split): a province takes the smallest polity whose polygon contains its anchor (nearest within 0.7° otherwise). Inside each polity, Natural Earth admin-1 units are assigned to the nearest anchor of that polity; the part of the polity with no admin-1 coverage goes to the nearest anchor. Shapes are smoothed (Chaikin, 2 passes). Provinces with no 1836 polity use the Natural Earth admin-1 unit at their anchor and are marked `modern_...`.
+- Result (v2): 413 province shapes drawn. 355 split by admin-1, 43 single-polity, 2 Voronoi fallback (no admin-1 inside the polity), 13 modern placements (marked). Not drawn: NAG (Nagpur) and BRR (Berar), whose anchors lie outside their Cliopatria polity polygon. 1936 snapshot not yet built.
