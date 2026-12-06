@@ -176,7 +176,12 @@ Labels: #758 and #761 moved from `for:codex` to `for:claude`. Nothing else moved
 Parallel work, without merge conflicts:
 - Each port or screen PR touches only its own files (one C# module per ticket under `sim/`, one scene folder under `godot/`).
 - Shared files (`project.godot`, export settings, `.github/workflows/godot.yml`, the shared state class) are edited by one PR at a time. The PR that merges second rebases.
-- Merge order: PR 827 (GD4) and PR 828 (GD10) first; then GD9 pieces; then the GD11 to GD17 chain in order; screens (GD19 onward) wait for gate G2 as the plan says.
+- Merge order, as the ticket chain requires:
+  1. GD4 PR 827 (Claude) at any time; it touches only the map.
+  2. Finish GD9 (#742). Already merged: econ parts 1 to 3 (PRs 805, 807, 813, 814, 817, 820, 824). Still open: ledger PR 826 and calibrate check PR 829 (#825). Then close #742.
+  3. GD10 PR 828 (Codex) starts only after GD9 is merged (ticket #743 says so). Claude reviews it, and the owner merges it.
+  4. Codex starts GD11 (#744) after GD10 merges, then GD12 to GD17 in order.
+  5. Screens (GD19 onward) wait for gate G2 as the plan says.
 
 Review rules:
 - Claude reviews every Codex PR against its ticket's acceptance checks and the lockstep parity diff.
