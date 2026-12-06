@@ -290,3 +290,155 @@ public static class Economy
     /// <summary>(table[tag][g] || 0).</summary>
     private static double OrCell(JsObject table, string tag, string g) => Js.Or0(Sub(table, tag).Get(g));
 }
+
+/// <summary>
+/// govDemand, calibrate (src/econ.js lines 351, 358-374; GD9h4 #804). Port first, JS order kept.
+/// </summary>
+public static class Calibration
+{
+    static Calibration()
+    {
+        // govDemand runs once per nation inside econMonth, so the first call of a month can be checked on its own.
+        Steps.Ported["govDemand"] = (state, args) =>
+        {
+            var c = (JsObject)state.Nations[Js.Str(((JsObject)args[0]!).Get("tag"))]!;
+            var provinces = ((List<object?>)args[1]!).ConvertAll(x => (JsObject)x!);
+            GovDemand(state, c, provinces);
+        };
+    }
+
+    /// <summary>Makes sure the static constructor has registered this file's steps.</summary>
+    public static void Register() { }
+
+    /// <summary>FAC_WORK in src/defs.js (not exported as a constant): thousand workers per factory level.</summary>
+    public const double FacWork = 10;
+
+    /// <summary>BUILD_RATE in src/econ.js (not exported as a constant).</summary>
+    public const double BuildRate = .1;
+
+    /// <summary>govDemand(c, provinces): military demand plus the construction still owed in these provinces.</summary>
+    public static JsObject GovDemand(State state, JsObject c, List<JsObject> provinces)
+    {
+        var d = Military.MilDemand(state, c);
+        foreach (var p in provinces)
+        {
+            if (!Js.Truthy(p.Get("build"))) continue;
+            foreach (var bo in (List<object?>)p["build"]!)
+            {
+                var b = (JsObject)bo!;
+                if (!Js.Truthy(b.Get("left"))) continue;
+                foreach (var (x, _) in (JsObject)b["left"]!)
+                {
+                    var q = System.Math.Min(Js.Num(((JsObject)b["left"]!)[x]), Projects.MonthlyOrder(b, x));
+                    if (q > 0) d[x] = Js.Or0(d.Get(x)) + q;
+                }
+            }
+        }
+        return d;
+    }
+
+    /// <summary>calibrate(): the 1836 world in balance. Sets G.artK, G.artW, G.rgoK and each province's artW.</summary>
+    public static void Calibrate(State state)
+    {
+        var g = state.G;
+        var goods = Tables.List("GK");
+        var artisan = Tables.List("ARTISAN_GOODS");
+        var recipe = (JsObject)Tables.Get("RECIPE");
+        var rgoOut = (JsObject)Tables.Get("RGO_OUT");
+        var terrain = (JsObject)Tables.Get("TERRAIN");
+        var mine = (JsSet)Tables.Get("MINE_GOODS");
+        var railK = Js.Num(Tables.Get("RAILK"));
+        var T = Economy.TargetDemand(state);
+        var Sf = new JsObject();
+        var Df = new JsObject();
+        foreach (var x in goods) { Sf[(string)x!] = 0.0; Df[(string)x!] = 0.0; }
+        double A = 0;
+        foreach (var p in state.PList)
+        {
+            if (!Js.Truthy(p.Get("o"))) continue;
+            foreach (var fo in (List<object?>)p["factories"]!)
+            {
+                var f = (JsObject)fo!;
+                var r = (JsObject)recipe[Js.Str(f.Get("g"))]!;
+                Sf[Js.Str(f.Get("g"))] = Js.Num(Sf.Get(Js.Str(f.Get("g")))) + Js.Num(r.Get("O")) * Js.Num(f.Get("lv"));
+                foreach (var (x, _) in (JsObject)r["I"]!)
+                    Df[x] = Js.Num(Df.Get(x)) + Js.Num(((JsObject)r["I"]!)[x]) * Js.Num(f.Get("lv"));
+            }
+            foreach (var qo in (List<object?>)p["pops"]!)
+            {
+                var q = (JsObject)qo!;
+                if (Js.StrictEquals(q.Get("t"), "ART")) A += Js.Num(q.Get("n"));
+            }
+        }
+        var need = new Dictionary<string, double>(System.StringComparer.Ordinal);
+        foreach (var ao in artisan)
+        {
+            var a = (string)ao!;
+            need[a] = System.Math.Max(0, Js.Num(T.Get(a)) + Js.Num(Df.Get(a)) - Js.Num(Sf.Get(a)));
+        }
+        double Need(string k) => need.TryGetValue(k, out var v) ? v : double.NaN;
+        double Chain(string gg, string x)
+        {
+            var ii = (JsObject)((JsObject)recipe[gg]!)["I"]!;
+            return Js.Truthy(ii.Get(x)) ? Js.Num(ii.Get(x)) / Js.Num(((JsObject)recipe[gg]!).Get("O")) * 1.1 : 0;
+        }
+        // JS: need.fabric += A + B (the sum of the two chains is added in one step)
+        need["fabric"] = Need("fabric") + (Need("clothes") * Chain("clothes", "fabric") + Need("luxuries") * Chain("luxuries", "fabric"));
+        var req = new Dictionary<string, double>(System.StringComparer.Ordinal);
+        double R = 0;
+        foreach (var ao in artisan)
+        {
+            var a = (string)ao!;
+            req[a] = Need(a) / (Js.Num(((JsObject)recipe[a]!).Get("O")) / FacWork);
+            R += req[a];
+        }
+        g["artK"] = A > 0 ? R / A : .3;
+        var artW = new JsObject();
+        g["artW"] = artW;
+        foreach (var ao in artisan)
+        {
+            var a = (string)ao!;
+            artW[a] = R > 0 ? Helpers.Round(req[a] / R * 1000) / 1000 : 1.0 / artisan.Count;
+        }
+        var rawD = new JsObject();
+        foreach (var (x, _) in rgoOut) rawD[x] = Js.Num(T.Get(x)) + Js.Num(Df.Get(x));
+        foreach (var ao in artisan)
+        {
+            var a = (string)ao!;
+            var inputs = (JsObject)((JsObject)recipe[a]!)["I"]!;
+            foreach (var (x, _) in inputs)
+                if (rawD.Get(x) is double) // JS: if (rawD[x] != null)
+                    rawD[x] = Js.Num(rawD.Get(x)) + req[a] * Js.Num(inputs.Get(x)) / FacWork * 1.1;
+        }
+        var S1 = new JsObject();
+        foreach (var (x, _) in rgoOut) S1[x] = 0.0;
+        foreach (var p in state.PList)
+        {
+            if (!Js.Truthy(p.Get("o"))) continue;
+            var c = (JsObject)state.Nations[Js.Str(p.Get("o"))]!;
+            var n = Investment.Counts(p);
+            var fx = 1 + Techs.TechFx(c, "rgo") + railK * Js.Num(p.Get("rail"));
+            var fw = Js.Num(n.Get("FAR")) + Js.Num(n.Get("SLA")) + (Js.Truthy(p.Get("mine")) ? 0 : Js.Num(n.Get("LAB")) * .6);
+            var farm = p.Get("farm");
+            if (Js.Truthy(farm) && fw > 0)
+                S1[Js.Str(farm)] = Js.Num(S1.Get(Js.Str(farm))) + Js.Num(rgoOut.Get(Js.Str(farm))) * Js.Num(p.Get("farmCap")) * Js.Pow(fw / Js.Num(p.Get("farmCap")), .7) * Js.Num(((JsObject)terrain[Js.Str(p.Get("t"))]!).Get("farm")) * fx;
+            var mn = p.Get("mine");
+            if (Js.Truthy(mn) && Js.Num(n.Get("LAB")) > 0)
+                S1[Js.Str(mn)] = Js.Num(S1.Get(Js.Str(mn))) + Js.Num(rgoOut.Get(Js.Str(mn))) * Js.Num(p.Get("mineCap")) * Js.Pow(Js.Num(n.Get("LAB")) / Js.Num(p.Get("mineCap")), .7) * fx;
+        }
+        var rgoK = new JsObject();
+        g["rgoK"] = rgoK;
+        foreach (var (x, _) in rgoOut)
+        {
+            var s1 = Js.Num(S1.Get(x));
+            var rd = Js.Num(rawD.Get(x));
+            rgoK[x] = s1 > 0 && rd > 0 ? Helpers.Clamp(rd / s1, mine.Contains(x) ? .6 : .3, 8) : 1.0;
+        }
+        foreach (var po in state.PList)
+        {
+            var copy = new JsObject(); // Object.assign({}, G.artW)
+            foreach (var (k, v) in artW) copy[k] = v;
+            po["artW"] = copy;
+        }
+    }
+}

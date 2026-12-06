@@ -3,7 +3,7 @@
 Generated from docs/LEDGER.json by tools/ledger.py. Do not edit by hand.
 Rules: docs/DEV_WORKFLOW.md section 'Feature ledger'. Done rows stay forever for later audits.
 
-Totals: done 44, partial 23, missing 9, unverified 76, closed 2  (audited 2026-11-25)
+Totals: done 45, partial 23, missing 9, unverified 76, closed 2  (audited 2026-11-25)
 
 ## A. Devlet-i Aliyye asks (Ottoman 1911+ game) as carried into the Long Century
 
@@ -167,4 +167,5 @@ Totals: done 44, partial 23, missing 9, unverified 76, closed 2  (audited 2026-1
 | B126 | Figma designs must be real 3D and rich, not flat engraved line art (owner, 5 Dec 2026: 'figma icon and screens are better but dont look 3 d and engraved i want a design that is real 3d and rich') | unverified | from owner, Claude chat 5 Dec 2026 (#728) |  |
 | B119 | Add Kimi (Moonshot) as a fourth implementing agent through its GitHub connection: instructions and start file in the repo so tasks can be given. Owner, 2 Dec 2026. | unverified | from owner, Claude chat 2 Dec 2026 |  |
 | B127 | Keep the coordination board clean: planner triage of owner asks and ledger rows that have no ticket, every session (owner's standing rule, docs/COORDINATION.md section 3 step 3) | unverified | from project planner rule, Claude chat 6 Dec 2026 (coordinator relay) |  |
-| B124 | Cut wasted tokens and CI runs: path-filter the JS Android job on push, Gemini review only on the gemini label, JS-only nightly jobs weekly, auto-merge check hourly, short agent quickstart (token audit from the owner, 6 Dec 2026) | unverified | from owner, Claude thread 'Cut wasted tokens in workflow', 6 Dec 2026, via coordinator; ticket #789 |  |
+| B124 | Cut wasted tokens and CI runs: path-filter the JS Android job on push, Gemini review only on the gemini label, JS-only nightly jobs weekly, auto-merge check hourly, short agent quickstart (token audit from the owner, 6 Dec 2026) | done | from owner, Claude thread 'Cut wasted tokens in workflow', 6 Dec 2026, via coordinator; ticket #789 Shipped via PR 796. | PR 796 merged 6 Dec 2026 (token and CI savings); replaces PR 790 |
+| B136 | Old JS build limits sorted for Godot: browser version dropped for 1.0 (Android only); province count kept at about 400 for 1.0; simulation speed budgets kept at 130 ms a month and 4 ms a day until Gate 2. Browser-only limits removed from the plan (owner, 6 Dec 2026, decision cards) | unverified | from owner, Claude thread 'Find old limits to drop for Godot', 6 Dec 2026; review in /mnt/project-files/godot-limits/old-build-limits.md |  |
