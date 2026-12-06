@@ -131,21 +131,64 @@ Milestones end on progress, not dates (owner, B75). The dates are estimates for 
 | GD15 #748 | G3 | port regional administration and the Great War | p2 |
 | GD16 #749 | G3 | port buildings, AI budget and building, player campaign | p2 |
 | GD17 #750 | G3 | port the turn loop and `ExecCommand`; Gate 2 parity and speed | p2 |
-| GD18 #751 | G4 | UI foundation: theme, translations, shell (rail, top bar, sheet host), layout test | p2 |
-| GD19 #752 | G4 | province sheet, tooltips, nation sheet | p2 |
+| GD18 #751 | G4 | UI foundation: theme, translations, shell (rail, top bar, sheet host), layout test; colour-blind palettes, 125% text scale and 4.5:1 contrast check (ledger B128, owner 6 Dec 2026); glass or old-book panel style follows after gate G2 (ledger B130) | p2 |
+| GD19 #752 | G4 | province sheet, tooltips, nation sheet; tap-to-explain numbers and confirm-before-costly orders (ledger B133) | p2 |
 | GD20 #753 | G4 | economy, trade and research sheets | p3 |
 | GD21 #754 | G4 | politics, diplomacy and military sheets, theatre controls | p3 |
 | GD22 #755 | G4 | Build mode and Works board | p3 |
-| GD23 #756 | G4 | dispatches, event cards, guide, news, ledger page | p3 |
-| GD24 #757 | G4 | title screen, settings with the cheat in test builds, flags | p3 |
+| GD23 #756 | G4 | dispatches, event cards, guide, news, ledger page; period newspaper and almanac (ledger B132) | p3 |
+| GD24 #757 | G4 | title screen, settings with the cheat in test builds, flags; loading screen with history tips (ledger B132) | p3 |
 | GD25 #758 | G5 | saves: new format, slots, autosave, no old-save import | p3 |
-| GD26 #759 | G5 | era sound cues and music | p3 |
+| GD26 #759 | G5 | era sound cues and music; adaptive music by era, region and mood with stings (ledger B131) | p3 |
 | GD27 #760 | G5 | Android: pause and resume, back button, target API, 16 KB pages, signing key | p3 |
-| GD28 #761 | G4 | armies, fleets and buildings on the map | p3 |
+| GD28 #761 | G4 | armies, fleets and buildings on the map; era-aged map look and 3D army pieces after gate G2 (ledger B129, owner 6 Dec 2026) | p3 |
 | GD29 #762 | G6 | parity audit of every done ledger row | p3 |
-| GD30 #763 | G6 | Gate 3 phone test and switch; JS to `legacy/` | p3 |
+| GD30 #763 | G6 | Gate 3 phone test and switch; JS to `legacy/`; the frozen JS build stays online as a phone-browser copy until Godot ships (ledger B134, owner 6 Dec 2026) | p3 |
 
 Only G0 and G1 tickets (and GD6, GD7) carry the `ready` label now. The rest wait in the backlog until the gate before them holds.
+
+## 8a. Who does which ticket (owner, 6 Dec 2026, ledger B140, ticket #830)
+
+Owner's ask: split the parts between Codex and Claude by how well each works. Claude reviews every Codex PR; the owner merges every PR.
+
+What the work so far shows (5 to 6 Dec, a small sample):
+- **Claude**: GD6 and GD7 (data export, and a state dump that matched the JS pin on the first run); the map fixes after the A56 test (three PRs in one day, GD3a to GD3c); review of Codex's GD3 with fixes pushed.
+- **Codex**: GD1 (APK built green first time), GD2 (C# running on the A56, owner's test passed), GD18 (UI foundation), GD10 (port in PR 828). GD3's draft needed Claude's fixes before it could merge.
+- **Owner rule (6 Dec)**: the ports GD10 to GD17 and all screens go to Codex; Claude reviews them.
+
+| Ticket | Who | Why, in one line |
+|---|---|---|
+| GD4 #737 | Claude | already claimed, PR 827 open |
+| GD5 #738 | Owner | phone test on the A56 |
+| GD9 #742 | Claude | already in progress (split into smaller PRs first); exact maths and parity checks |
+| GD10 #743 | Codex | claimed, PR 828 open |
+| GD11 to GD17 #744 to #750 | Codex | long, repetitive ports in a strict chain; owner's rule; Claude checks each with the parity diff |
+| GD19 to GD24 #752 to #757 | Codex | screens and sheets; owner's rule; Codex built the UI foundation |
+| GD25 saves #758 | **Claude** (moved from Codex) | a wrong byte breaks every save; Claude's byte-exact state dump and round-trip tests fit this |
+| GD26 sound #759 | Codex | small, Haiku-sized work |
+| GD27 Android #760 | Codex | Codex made the first APK and the A56 C# build |
+| GD28 armies on the map #761 | **Claude** (moved from Codex) | map and shader work; Claude fixed the map shader after the A56 test |
+| GD29 parity audit #762 | Claude | checking done ledger rows against the JS reference |
+| GD30 switch #763 | Owner | Gate 3 phone test |
+
+Labels: #758 and #761 moved from `for:codex` to `for:claude`. Nothing else moved. Tickets with a claim or an open PR were left alone.
+
+Parallel work, without merge conflicts:
+- Each port or screen PR touches only its own files (one C# module per ticket under `sim/`, one scene folder under `godot/`).
+- Shared files (`project.godot`, export settings, `.github/workflows/godot.yml`, the shared state class) are edited by one PR at a time. The PR that merges second rebases.
+- Merge order, as the ticket chain requires:
+  1. GD4 PR 827 (Claude) at any time; it touches only the map.
+  2. Finish GD9 (#742). Already merged: econ parts 1 to 3 (PRs 805, 807, 813, 814, 817, 820, 824). Still open: ledger PR 826 and calibrate check PR 829 (#825). Then close #742.
+  3. GD10 PR 828 (Codex) starts only after GD9 is merged (ticket #743 says so). Claude reviews it, and the owner merges it.
+  4. Codex starts GD11 (#744) after GD10 merges, then GD12 to GD17 in order.
+  5. Screens (GD19 onward) wait for gate G2 as the plan says.
+
+Review rules:
+- Claude reviews every Codex PR against its ticket's acceptance checks and the lockstep parity diff.
+- Codex reviews Claude's PRs (GD4, GD9, GD25, GD28, GD29) with a separate review pass, before the owner merges.
+- The owner merges.
+
+Re-check after GD11 and GD25 merge. If a Codex port needs more than two review rounds, the next port moves to Claude. If Claude's saves or map work needs more fixes than planned, the next such ticket moves to Codex.
 
 ## 9. Risks
 

@@ -2,6 +2,8 @@
 
 Short working rules (Dec 2026, after the token-use audit). Longer rules: CLAUDE.md (source rules), docs/COORDINATION.md (claims and PRs), docs/AGENT_OPS.md (token rules by section).
 
+Standing briefs for Godot port tickets: [docs/CLAUDE_PROMPT.md](CLAUDE_PROMPT.md) (Claude), [docs/CODEX_PROMPT.md](CODEX_PROMPT.md) (Codex).
+
 ## Start of a session
 1. Read the board (issue #1). Do not read the plans.
 2. `python3 tools/ledger.py --open` (about 100 lines). Do not open docs/LEDGER.json.
@@ -31,3 +33,7 @@ Short working rules (Dec 2026, after the token-use audit). Longer rules: CLAUDE.
 ## Do not start these by default
 - Full nightly runs, stress tests, screenshot sets and the Gemini review. They run on a label or on a schedule. Ask for them only when the ticket needs them.
 - Anything on the frozen JS game unless its ticket says so (label `paused:js`).
+
+## Ledger-only PRs
+- A PR that only records ledger rows uses `Refs #<ticket>`, not `Closes`, and its ticket stays open until the rows' work is done.
+- Or give each row a waiting reason in docs/LEDGER.json (`waits`) that names the ticket it feeds. The audit then accepts the row without an open ticket.

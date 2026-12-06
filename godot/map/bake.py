@@ -9,6 +9,7 @@ from PIL import Image, ImageDraw
 ROOT = Path(__file__).resolve().parents[2]
 OUT = Path(__file__).resolve().parent / "generated"
 WIDTH = 4096
+UNOWNED_COLOUR = "#7d7a6e"
 IMPORT = """[remap]
 
 importer="texture"
@@ -32,20 +33,38 @@ def main():
     provinces = world["provs"]
     countries = {country["tag"]: country["col"] for country in world["nats"]}
     owner_ids = {tag: index for index, tag in enumerate(countries, 1)}
-    if len(owner_ids) > 255 or len(provinces) > 65535:
+    # Unowned land gets its own palette slot after the nations, so it never shares
+    # the ocean colour (owner 0 is the sea slot; bug #788).
+    unowned = len(countries) + 1
+    if unowned > 255 or len(provinces) > 65535:
         raise ValueError("Map exceeds the province or owner ID range")
 
     image = Image.new("RGB", (WIDTH, round(world["h"] * scale)))
     draw = ImageDraw.Draw(image)
     records = []
+    fills = []
+    edge_owners = {}
     for province_id, province in enumerate(provinces, 1):
         colour = (province_id & 255, province_id >> 8, 0)
+        owner = owner_ids.get(province["o"], unowned)
+        fill_rings = []
+        seen = set()
         for ring in re.findall(r"M([^Z]+)Z", province["d"]):
-            values = [round(float(number) * scale) for number in re.findall(r"-?\d+(?:\.\d+)?", ring)]
+            numbers = [float(number) for number in re.findall(r"-?\d+(?:\.\d+)?", ring)]
+            values = [round(number * scale) for number in numbers]
             draw.polygon(list(zip(values[::2], values[1::2])), fill=colour)
+            # Vector copy for the smooth map (GD4): world-scale points, two decimals.
+            points = list(zip(numbers[::2], numbers[1::2]))
+            fill_rings.append([round(v * scale, 1) for pt in points for v in pt])
+            for start, end in zip(points, points[1:] + points[:1]):
+                key = tuple(sorted([(round(start[0], 3), round(start[1], 3)), (round(end[0], 3), round(end[1], 3))]))
+                if key not in seen:
+                    seen.add(key)
+                    edge_owners.setdefault(key, []).append((province_id, start, end))
+        fills.append({"o": owner, "rings": fill_rings})
         records.append({
             "tag": province["id"],
-            "owner": owner_ids.get(province["o"], 0),
+            "owner": owner_ids.get(province["o"], unowned),
             "centre": [round(province[axis] * scale) for axis in ("x", "y")],
         })
 
@@ -72,13 +91,55 @@ def main():
         for province_id, (_, x, y) in nearest.items():
             records[province_id - 1]["centre"] = [x, y]
 
+    # Shared borders rarely match vertex for vertex, so classify each segment from the
+    # ID picture: look 2 px to either side of its midpoint (GD4).
+    pixels = image.load()
+
+    def province_beside(x, y):
+        x, y = round(x), round(y)
+        if not (0 <= x < WIDTH and 0 <= y < image.size[1]):
+            return 0
+        red, green, _ = pixels[x, y]
+        return red + 256 * green
+
+    edges = {"0": [], "1": [], "2": []}
+    for key, sides in edge_owners.items():
+        province_id, start, end = sides[0]
+        sx, sy = start[0] * scale, start[1] * scale
+        ex, ey = end[0] * scale, end[1] * scale
+        mx, my = (sx + ex) / 2, (sy + ey) / 2
+        length = max(((ex - sx) ** 2 + (ey - sy) ** 2) ** 0.5, 1e-6)
+        nx, ny = -(ey - sy) / length * 2, (ex - sx) / length * 2
+        # Polygon fills leave 1 px seams, so step out until a real neighbour shows up.
+        other = 0
+        for reach in (2, 3, 4, 6):
+            for sign in (1, -1):
+                found = province_beside(mx + sign * nx * reach / 2, my + sign * ny * reach / 2)
+                if found not in (0, province_id):
+                    other = found
+                    break
+            if other:
+                break
+        if other == 0:
+            kind = "2"
+        elif owner_ids.get(provinces[other - 1]["o"], unowned) != records[province_id - 1]["owner"]:
+            kind = "1"
+        else:
+            kind = "0"
+        edges[kind].extend([round(sx, 1), round(sy, 1), round(ex, 1), round(ey, 1)])
+
     OUT.mkdir(exist_ok=True)
+    (OUT / "vector.json").write_text(json.dumps({
+        "palette": ["#18303a", *countries.values(), UNOWNED_COLOUR],
+        "fills": fills,
+        "edges": edges,
+    }, separators=(",", ":")))
     image.save(OUT / "province_ids.png")
     # IDs must stay byte-exact: no VRAM compression, no mipmaps, no sRGB fix-ups.
     (OUT / "province_ids.png.import").write_text(IMPORT)
     (OUT / "province_index.json").write_text(json.dumps({
         "provinces": records,
-        "palette": ["#18303a", *countries.values()],
+        "palette": ["#18303a", *countries.values(), UNOWNED_COLOUR],
     }))
 
 
