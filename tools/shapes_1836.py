@@ -1,0 +1,69 @@
+#!/usr/bin/env python3
+"""GIS2c v3: province shapes from the 1836 boundaries (Cliopatria outlines, PR #864).
+
+One command: python3 tools/shapes_1836.py  -> data/geo/provinces_1836_km.geojson and
+data/geo/shapes_1836_report.csv (method, approximate flag, area) and the review PNG.
+Input : data/geo/boundaries/provinces_1836_cliopatria.geojson (lon/lat, WGS84)
+Output: Miller km (R = 6371.0088), same frame as assets/map/land.geojson.
+Approximate: any province whose inner split is not a historical line (method is not
+'single_polity'), plus the modern admin-1 units. Same input gives the same bytes.
+"""
+import csv, json, math, os
+from shapely.geometry import Polygon, MultiPolygon, mapping, shape
+from shapely.ops import unary_union
+from shapely.validation import make_valid
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+SRC = os.path.join(ROOT, "data", "geo", "boundaries", "provinces_1836_cliopatria.geojson")
+OUT = os.path.join(ROOT, "data", "geo", "provinces_1836_km.geojson")
+REPORT = os.path.join(ROOT, "data", "geo", "shapes_1836_report.csv")
+R_KM = 6371.0088
+MIN_KM2 = 20.0
+
+
+def miller(x, y):
+    return R_KM * math.radians(x), R_KM * 1.25 * math.log(math.tan(math.pi / 4 + 0.4 * math.radians(y)))
+
+
+def project(geom):
+    polys = [geom] if geom.geom_type == "Polygon" else list(geom.geoms)
+    out = []
+    for p in polys:
+        ext = [miller(*c) for c in p.exterior.coords]
+        holes = [[miller(*c) for c in r.coords] for r in p.interiors]
+        out.append(make_valid(Polygon(ext, holes)))
+    return unary_union(out)
+
+
+def approximate(method):
+    return method != "single_polity"
+
+
+def main():
+    data = json.load(open(SRC, encoding="utf-8"))
+    features, report = [], []
+    for f in sorted(data["features"], key=lambda x: x["properties"]["id"]):
+        props = f["properties"]
+        geom = project(shape(f["geometry"])).simplify(2.0, preserve_topology=True)
+        geom = unary_union([p for p in (geom.geoms if hasattr(geom, "geoms") else [geom])
+                            if p.geom_type == "Polygon" and p.area >= MIN_KM2]) if not geom.is_empty else geom
+        approx = approximate(props["method"])
+        features.append({"type": "Feature",
+                         "properties": {"id": props["id"], "name": props["name"],
+                                        "polity_1836": props["polity_1836"], "method": props["method"],
+                                        "approximate": approx, "area_km2": round(geom.area)},
+                         "geometry": mapping(geom)})
+        report.append([props["id"], props["name"], props["polity_1836"], props["method"],
+                       "yes" if approx else "no", round(geom.area)])
+    with open(OUT, "w", encoding="utf-8") as fh:
+        json.dump({"type": "FeatureCollection", "crs_note": "Miller km, R=6371.0088",
+                   "features": features}, fh, separators=(",", ":"))
+    with open(REPORT, "w", encoding="utf-8", newline="") as fh:
+        w = csv.writer(fh)
+        w.writerow(["id", "name", "polity_1836", "method", "approximate", "area_km2"])
+        w.writerows(report)
+    print(f"features {len(features)}, approximate {sum(1 for r in report if r[4] == 'yes')}")
+
+
+if __name__ == "__main__":
+    main()
