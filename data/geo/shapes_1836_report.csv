@@ -308,7 +308,7 @@ RIY,Nejd & Shammar,Emirate of Nejd,ne_admin1_nearest_anchor+remainder_nearest_an
 RMG,Romagna,Papal States,ne_admin1_nearest_anchor+remainder_nearest_anchor,yes,colonizable,13624
 ROH,Rohilkhand & Rampur,British East India Company,ne_admin1_nearest_anchor+remainder_nearest_anchor,yes,colonizable,370
 ROM,Lazio & Rome,Papal States,ne_admin1_nearest_anchor+remainder_nearest_anchor,yes,colonizable,26576
-RUB,The Empty Quarter,Sultanate of Oman,ne_admin1_nearest_anchor+remainder_nearest_anchor,yes,colonizable,43333
+RUB,The Empty Quarter,Sultanate of Oman,ne_admin1_nearest_anchor+remainder_nearest_anchor,yes,inhospitable,43333
 RUP,Rupert's Land,(British Empire),ne_admin1_nearest_anchor+remainder_nearest_anchor,yes,colonizable,260531
 RWP,Rawalpindi & Potohar,Sikh Empire,ne_admin1_nearest_anchor+remainder_nearest_anchor,yes,colonizable,43315
 SAE,The Libyan Desert,,modern_ne_admin1:Al Kufrah,yes,inhospitable,455834

@@ -43,6 +43,7 @@ INHOSPITABLE = {
     "The Libyan Desert": "proposed: hyper-arid desert",
     "The Western Sahara": "proposed: desert",
     "Yakutsk": "proposed: permafrost, very cold",
+    "The Empty Quarter": "proposed: hyper-arid sand desert (Rub al Khali)",
 }
 # The Kalahari & SWA is proposed colonizable (semi-arid, settled by Germany from 1884).
 
