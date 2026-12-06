@@ -1,0 +1,3 @@
+old_id,old_name,proposal,basis,status
+SAH,The Sahara,dropped from the map shapes,empty land (owner: not a province),decided by owner; sim id kept until the sim split decision
+All other 24 gap provinces from the earlier table now have a shape with the same id (boundary pass on main, PR #884). Re-run tools/shapes_1836.py to see them.
