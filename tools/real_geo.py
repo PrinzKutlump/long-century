@@ -68,6 +68,33 @@ def polygons(geom):
     return [p for g in getattr(geom, "geoms", []) for p in polygons(g)]
 
 
+def wiggle(poly, step_km=8.0, amp=0.12):
+    """Curve every edge of a Voronoi cell so no border is straight. Both cells that share an
+    edge compute the same curve (seeded from its end points), so the cells still tile."""
+    import random, zlib
+    out = []
+    coords = list(poly.exterior.coords)
+    for a, b in zip(coords, coords[1:]):
+        ra, rb = (round(a[0], 3), round(a[1], 3)), (round(b[0], 3), round(b[1], 3))
+        p0, p1 = min(ra, rb), max(ra, rb)
+        length = math.hypot(p1[0] - p0[0], p1[1] - p0[1])
+        n = max(1, int(length / step_km))
+        rng = random.Random(zlib.crc32(repr((p0, p1)).encode()))
+        harmonics = [(k, rng.uniform(-1, 1) / k, rng.uniform(0, 2 * math.pi)) for k in (1, 2, 3)]
+        nx, ny = (-(p1[1] - p0[1]) / length, (p1[0] - p0[0]) / length) if length else (0.0, 0.0)
+        seg = []
+        for i in range(n):
+            t = i / n
+            wobble = sum(w * math.sin(math.pi * k * t + ph) for k, w, ph in harmonics)
+            off = amp * length * wobble * math.sin(math.pi * t)
+            seg.append((p0[0] + (p1[0] - p0[0]) * t + nx * off, p0[1] + (p1[1] - p0[1]) * t + ny * off))
+        if ra != p0:
+            seg.reverse()
+        out.extend(seg)
+    if out:
+        out.append(out[0])
+    return make_valid(Polygon(out)) if len(out) >= 4 else poly
+
 def main():
     land = unary_union([make_valid(shape(f["geometry"])) for f in json.load(open(LAND))["features"]])
     world = json.load(open(WORLD))
@@ -80,16 +107,16 @@ def main():
     parent = {}
     for pid, anchor in anchors.items():
         holders = [oid for oid, g in olds.items() if not g.is_empty and g.buffer(0.5).contains(anchor)]
-        if holders:
-            parent[pid] = sorted(holders)[0]
-        else:
-            parent[pid] = min(sorted(olds), key=lambda oid: olds[oid].distance(anchor) if not olds[oid].is_empty else 1e18)
+        # An anchor outside every old shape has no parent: it takes land outside the old shapes.
+        parent[pid] = sorted(holders)[0] if holders else None
     children = {}
     for pid, par in parent.items():
-        children.setdefault(par, []).append(pid)
+        if par is not None:
+            children.setdefault(par, []).append(pid)
 
     envelope = box(*land.buffer(50).bounds)
     cells = {}
+    curve = lambda cell: wiggle(cell) if cell.geom_type == 'Polygon' else cell
     # Old shapes with no child anchor (for example Siberia on this stylised map) give their land
     # to the Voronoi split over all anchors, so no land is lost.
     kept = [olds[oid] for oid in olds if oid in children and not olds[oid].is_empty]
@@ -97,7 +124,7 @@ def main():
     # Voronoi on all anchors for land no old shape covers.
     all_vor = voronoi_diagram(MultiPoint(list(anchors.values())), envelope=envelope)
     for pid, anchor in anchors.items():
-        cell = next(c for c in all_vor.geoms if c.buffer(1e-6).contains(anchor))
+        cell = curve(next(c for c in all_vor.geoms if c.buffer(1e-6).contains(anchor))).buffer(0)
         cells.setdefault(pid, []).append(cell.intersection(leftover_land))
     # Land inside each old shape, split among its children.
     report = []
@@ -109,21 +136,27 @@ def main():
             continue
         vor = voronoi_diagram(MultiPoint(pts), envelope=envelope)
         for cid in sorted(group):
-            cell = next(c for c in vor.geoms if c.buffer(1e-6).contains(anchors[cid]))
+            cell = curve(next(c for c in vor.geoms if c.buffer(1e-6).contains(anchors[cid]))).buffer(0)
             cells.setdefault(cid, []).append(cell.intersection(inside))
         report.append((oid, round(inside.area), len(group)))
 
     features = []
     shapes_out = []
+    fallbacks = []
     for pid in sorted(anchors):
         geom = make_valid(unary_union([g for g in cells.get(pid, []) if not g.is_empty]))
+        if geom.is_empty or not polygons(geom):
+            # Rare: a curved edge left the anchor's own split empty. Use its global cell on land.
+            cell = next(c for c in all_vor.geoms if c.buffer(1e-6).contains(anchors[pid]))
+            geom = make_valid(cell.intersection(land))
+            fallbacks.append(pid)
         pieces = [p for p in polygons(geom) if p.area >= MIN_PIECE_KM2]
         geom = unary_union(pieces).simplify(SIMPLIFY_KM, preserve_topology=True) if pieces else Polygon()
         shapes_out.append(geom)
         r = next(x for x in rows if x["id"] == pid)
         features.append({
             "type": "Feature",
-            "properties": {"id": pid, "name": r["name"], "parent": parent[pid], "region": r["region"],
+            "properties": {"id": pid, "name": r["name"], "parent": parent[pid] or "", "region": r["region"],
                            "area_km2": round(geom.area)},
             "geometry": mapping(geom) if not geom.is_empty else None,
         })
@@ -140,6 +173,7 @@ def main():
             out.writerow([feat["properties"]["id"], feat["properties"]["name"],
                           feat["properties"]["parent"], feat["properties"]["area_km2"]])
     same = [pid for pid in anchors if sum(1 for r in rows if (r["lon"], r["lat"]) == (next(x for x in rows if x["id"] == pid)["lon"], next(x for x in rows if x["id"] == pid)["lat"])) > 1]
+    print(f"fallback to global cell: {len(fallbacks)} {fallbacks[:10]}")
     print(f"shared anchor points: {len(same)} provinces {same[:6]}")
     print(f"provinces {len(features)}, old shapes {len(olds)}, land {round(land.area)} km2, "
           f"covered {coverage:.4f}, leftover land {round(leftover_land.area)} km2")
