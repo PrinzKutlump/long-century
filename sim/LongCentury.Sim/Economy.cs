@@ -305,6 +305,9 @@ public static class Calibration
             var provinces = ((List<object?>)args[1]!).ConvertAll(x => (JsObject)x!);
             GovDemand(state, c, provinces);
         };
+        // calibrate() runs once in newGame, before the warm-up months (src/state.js). Its step check takes the state
+        // just before it runs, so the input is exactly what the JS saw (#825).
+        Steps.Ported["calibrate"] = (state, _) => Calibrate(state);
     }
 
     /// <summary>Makes sure the static constructor has registered this file's steps.</summary>
