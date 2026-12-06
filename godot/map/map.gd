@@ -3,7 +3,7 @@ extends Node2D
 signal province_selected(id: int)
 
 const Picker = preload("res://map/picker.gd")
-const SHADER = preload("res://map/province_map.gdshader")
+const LAND = preload("res://map/land.gd")
 const MAP_DIR = "res://map/generated/"
 const TAP_SLOP = 12.0
 const MAX_ZOOM = 24.0  # GD4: doubled after the 3,000-province stress test (needs about 24x)
@@ -13,7 +13,7 @@ var province_index: Array
 var static_map_bytes := 0
 
 var map_rect := ColorRect.new()
-var map_material := ShaderMaterial.new()
+var land := LAND.new()
 var touches := {}
 var press_origin := Vector2.ZERO
 var moved := false
@@ -38,23 +38,17 @@ func _ready() -> void:
 	var image := texture.get_image()
 	picker.decode(image)
 	province_index = metadata.provinces
-	var owners := Image.create_empty(256, 256, false, Image.FORMAT_R8)
-	for index in province_index.size():
-		var id := index + 1
-		owners.set_pixel(id % 256, id / 256, Color(float(province_index[index].owner) / 255.0, 0, 0))
+	var vector = JSON.parse_string(FileAccess.get_file_as_string(MAP_DIR + "vector.json"))
+	if not vector is Dictionary:
+		push_error("Bake the vector map with godot/map/bake.py before importing the project.")
+		return
 
-	var palette := Image.create_empty(256, 1, false, Image.FORMAT_RGBA8)
-	for index in metadata.palette.size():
-		palette.set_pixel(index, 0, Color.html(metadata.palette[index]))
-
-	map_material.shader = SHADER
-	map_material.set_shader_parameter("province_ids", texture)
-	map_material.set_shader_parameter("province_owners", ImageTexture.create_from_image(owners))
-	map_material.set_shader_parameter("owner_colours", ImageTexture.create_from_image(palette))
-	map_rect.material = map_material
+	map_rect.color = Color.html(vector.palette[0])
 	map_rect.size = Vector2(picker.size)
 	map_rect.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(map_rect)
+	map_rect.add_child(land)
+	land.load_data(vector)
 	static_map_bytes = picker.ids.size() + picker.size.x * picker.size.y * 4 + 65536 + 1024
 	get_viewport().size_changed.connect(_on_resize)
 	_fit()
@@ -67,11 +61,16 @@ func _ready() -> void:
 	set_process(readout.is_inside_tree())
 
 
+func _show_zoom() -> void:
+	map_rect.scale = Vector2.ONE * zoom
+	land.set_zoom(zoom)
+
+
 func _fit() -> void:
 	var screen := get_viewport_rect().size
 	fit_scale = minf(screen.x / picker.size.x, screen.y / picker.size.y)
 	zoom = fit_scale
-	map_rect.scale = Vector2.ONE * zoom
+	_show_zoom()
 	map_rect.position = (screen - map_rect.size * zoom) * 0.5
 	last_screen = screen
 
@@ -84,7 +83,7 @@ func _on_resize() -> void:
 	var centre := (last_screen * 0.5 - map_rect.position) / zoom
 	fit_scale = minf(screen.x / map_rect.size.x, screen.y / map_rect.size.y)
 	zoom = clampf(zoom, fit_scale, fit_scale * MAX_ZOOM)
-	map_rect.scale = Vector2.ONE * zoom
+	_show_zoom()
 	map_rect.position = screen * 0.5 - centre * zoom
 	last_screen = screen
 	_clamp_pan()
@@ -101,7 +100,7 @@ func _zoom_at(point: Vector2, multiplier: float) -> void:
 	var next := clampf(zoom * multiplier, fit_scale, fit_scale * MAX_ZOOM)
 	map_rect.position = point - (point - map_rect.position) * (next / zoom)
 	zoom = next
-	map_rect.scale = Vector2.ONE * zoom
+	_show_zoom()
 	_clamp_pan()
 
 
@@ -112,7 +111,7 @@ func province_at_screen(point: Vector2) -> int:
 
 func _select(point: Vector2) -> void:
 	var id := province_at_screen(point)
-	map_material.set_shader_parameter("selected", id)
+	land.set_selected(id)
 	selected_tag = province_index[id - 1].tag if id > 0 else ""
 	province_selected.emit(id)
 
