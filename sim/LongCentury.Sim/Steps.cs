@@ -11,5 +11,11 @@ namespace LongCentury.Sim;
 /// </summary>
 public static class Steps
 {
-    public static readonly Dictionary<string, Action<State, List<object?>>> Ported = new(StringComparer.Ordinal);
+    public static readonly Dictionary<string, Action<State, List<object?>>> Ported = new(StringComparer.Ordinal)
+    {
+        ["socMonth"] = (state, _) => Society.Month(state),
+        ["researchMonth"] = (state, _) => Research.Month(state),
+        ["acceptCultures"] = (state, _) => Society.AcceptCultures(state),
+        ["emigrate"] = (state, _) => Society.Emigrate(state),
+    };
 }
