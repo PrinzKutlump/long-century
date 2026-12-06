@@ -33,3 +33,7 @@ Standing briefs for Godot port tickets: [docs/CLAUDE_PROMPT.md](CLAUDE_PROMPT.md
 ## Do not start these by default
 - Full nightly runs, stress tests, screenshot sets and the Gemini review. They run on a label or on a schedule. Ask for them only when the ticket needs them.
 - Anything on the frozen JS game unless its ticket says so (label `paused:js`).
+
+## Ledger-only PRs
+- A PR that only records ledger rows uses `Refs #<ticket>`, not `Closes`, and its ticket stays open until the rows' work is done.
+- Or give each row a waiting reason in docs/LEDGER.json (`waits`) that names the ticket it feeds. The audit then accepts the row without an open ticket.
