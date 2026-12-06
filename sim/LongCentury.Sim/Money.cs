@@ -37,6 +37,24 @@ public static class Money
         return b + .012 * d + .004 * d * d;
     }
 
+    /// <summary>
+    /// creditInvestmentFactor(c) (src/econ.js 378-384, GD9h3 #803): a credit shock cuts a nation's investment for its
+    /// duration; a bank or a relief decree halves the cut. Copied as the JS is, including its nation-tag test ("USA").
+    /// </summary>
+    public static double CreditInvestmentFactor(State state, JsObject c)
+    {
+        var g = state.G;
+        var s = g.Get("creditShock");
+        if (!Js.Truthy(s)) return 1;
+        var shock = (JsObject)s!;
+        if (state.T >= Js.Num(shock.Get("until")) || (!Js.Truthy(shock.Get("worldwide")) && !Js.StrictEquals(c.Get("tag"), "USA"))) return 1;
+        var decDone = g.Get("decDone");
+        var decisions = Js.Truthy(decDone) ? ((JsObject)decDone!).Get(Js.Str(c.Get("tag"))) : JsUndefined.Value;
+        var banked = Js.Truthy(decisions) && ((List<object?>)decisions!).Exists(x => Js.StrictEquals(x, "bank"));
+        var cushioned = banked || Js.Num(c.Get("creditRelief")) > state.T;
+        return 1 - Js.Num(shock.Get("rate")) * (cushioned ? .5 : 1);
+    }
+
     /// <summary>msg(cat,txt) (econ.js line 350): newest first, at most 80.</summary>
     public static void Msg(State state, string cat, string txt)
     {
