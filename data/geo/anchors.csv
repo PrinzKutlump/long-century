@@ -61,19 +61,19 @@ OLD,Oldenburg & Bremen,Europe,HAN,8.2200,53.1300,Oldenburg,verified_gazetteer,"N
 HAM,Hamburg & Lübeck,Europe,HAN,9.9981,53.5520,Hamburg,verified_gazetteer,"Natural Earth 10m populated places, ne_id 1159151353, name 'Hamburg', Germany; license public domain"
 MCK,Mecklenburg,Europe,HAN,11.4167,53.6333,Schwerin,verified_gazetteer,"Natural Earth 10m populated places, ne_id 1159122581, name 'Schwerin', Germany; license public domain"
 DRE,Kingdom of Saxony,Europe,SAX,13.7500,51.0500,Dresden,verified_gazetteer,"Natural Earth 10m populated places, ne_id 1159149871, name 'Dresden', Germany; license public domain"
-THU,Thuringia,Europe,SAX,11.3300,50.9800,Weimar,unverified,no official gazetteer match yet; coordinate from memory
-ANH,Anhalt & Brunswick,Europe,SAX,12.2400,51.8400,Dessau,unverified,no official gazetteer match yet; coordinate from memory
+THU,Thuringia,Europe,SAX,11.3300,50.9800,Weimar,verified_gazetteer,"GeoNames cities5000, geonameid 2812482 (Weimar), name match 0.1 km from anchor; CC BY 4.0"
+ANH,Anhalt & Brunswick,Europe,SAX,12.2400,51.8400,Dessau,verified_gazetteer,"GeoNames cities5000, geonameid 2937959 (Dessau), name match 0.4 km from anchor; CC BY 4.0"
 KSL,Hesse-Kassel,Europe,SAX,9.5000,51.3000,Kassel,verified_gazetteer,"Natural Earth 10m populated places, ne_id 1159130023, name 'Kassel', Germany; license public domain"
 MUN,Old Bavaria,Europe,BAV,11.5730,48.1319,Munich,verified_gazetteer,"Natural Earth 10m populated places, ne_id 1159151357, name 'Munich', Germany; license public domain"
 FRN,Franconia,Europe,BAV,11.0800,49.4500,Nuremberg,verified_gazetteer,"Natural Earth 10m populated places, ne_id 1159146953, name 'Nürnberg', Germany; license public domain"
 SWB,Bavarian Swabia & Oberpfalz,Europe,BAV,10.9000,48.3500,Augsburg,verified_gazetteer,"Natural Earth 10m populated places, ne_id 1159130059, name 'Augsburg', Germany; license public domain"
-PFZ,Bavarian Palatinate,Europe,BAV,8.4300,49.3200,Speyer,unverified,no official gazetteer match yet; coordinate from memory
+PFZ,Bavarian Palatinate,Europe,BAV,8.4300,49.3200,Speyer,verified_gazetteer,"GeoNames cities5000, geonameid 2830582 (Speyer), name match 0.1 km from anchor; CC BY 4.0"
 STU,Württemberg,Europe,WUR,9.2000,48.7800,Stuttgart,verified_gazetteer,"Natural Earth 10m populated places, ne_id 1159146949, name 'Stuttgart', Germany; license public domain"
 BAD,Baden,Europe,WUR,8.4000,49.0000,Karlsruhe,verified_gazetteer,"Natural Earth 10m populated places, ne_id 1159130015, name 'Karlsruhe', Germany; license public domain"
-HES,Hesse-Darmstadt & Nassau,Europe,WUR,8.6500,49.8700,Darmstadt,unverified,no official gazetteer match yet; coordinate from memory
+HES,Hesse-Darmstadt & Nassau,Europe,WUR,8.6500,49.8700,Darmstadt,verified_gazetteer,"GeoNames cities5000, geonameid 2938913 (Darmstadt), name match 0.2 km from anchor; CC BY 4.0"
 COP,Denmark Proper,Europe,DEN,12.5615,55.6805,Copenhagen,verified_gazetteer,"Natural Earth 10m populated places, ne_id 1159151437, name 'København', Denmark; license public domain"
 ICE,Iceland & Faroes,Europe,DEN,-21.9365,64.1435,Reykjavík,verified_gazetteer,"Natural Earth 10m populated places, ne_id 1159150587, name 'Reykjavík', Iceland; license public domain"
-SLH,Schleswig,Europe,DEN,9.5600,54.5200,Schleswig,unverified,no official gazetteer match yet; coordinate from memory
+SLH,Schleswig,Europe,DEN,9.5600,54.5200,Schleswig,verified_gazetteer,"GeoNames cities5000, geonameid 2838634 (Schleswig), name match 0.5 km from anchor; CC BY 4.0"
 HLS,Holstein & Lauenburg,Europe,DEN,10.1300,54.3304,Kiel,verified_gazetteer,"Natural Earth 10m populated places, ne_id 1159140603, name 'Kiel', Germany; license public domain"
 STO,Svealand & Stockholm,Europe,SWE,18.0663,59.3241,Stockholm,verified_gazetteer,"Natural Earth 10m populated places, ne_id 1159151507, name 'Stockholm', Sweden; license public domain"
 GOT,Götaland & Scania,Europe,SWE,11.9786,57.7091,Gothenburg,verified_gazetteer,"Natural Earth 10m populated places, ne_id 1159148253, name 'Göteborg', Sweden; license public domain"
@@ -82,7 +82,7 @@ NOR,Southern Norway,Europe,SWE,10.7480,59.9186,Christiania,verified_gazetteer,"N
 TRD,Trøndelag & Northern Norway,Europe,SWE,10.4167,63.4167,Trondheim,verified_gazetteer,"Natural Earth 10m populated places, ne_id 1159150641, name 'Trondheim', Norway; license public domain"
 PIE,Piedmont,Europe,SAR,7.6680,45.0723,Turin,verified_gazetteer,"Natural Earth 10m populated places, ne_id 1159146875, name 'Turin', Italy; license public domain"
 GEN,Liguria & Genoa,Europe,SAR,8.9300,44.4100,Genoa,verified_gazetteer,"Natural Earth 10m populated places, ne_id 1159148297, name 'Genoa', Italy; license public domain"
-SAV,Savoy & Nice,Europe,SAR,5.9200,45.5600,Chambéry,unverified,no official gazetteer match yet; coordinate from memory
+SAV,Savoy & Nice,Europe,SAR,5.9200,45.5600,Chambéry,verified_gazetteer,"GeoNames cities5000, geonameid 3027422 (Chambéry), name match 0.7 km from anchor; CC BY 4.0"
 SRD,Sardinia,Europe,SAR,9.1040,39.2224,Cagliari,verified_gazetteer,"Natural Earth 10m populated places, ne_id 1159139469, name 'Cagliari', Italy; license public domain"
 LOM,Lombardy,Europe,AUS,9.2031,45.4719,Milan,verified_gazetteer,"Natural Earth 10m populated places, ne_id 1159151315, name 'Milan', Italy; license public domain"
 VEN,Venetia,Europe,AUS,12.3350,45.4387,Venice,verified_gazetteer,"Natural Earth 10m populated places, ne_id 1159150277, name 'Venice', Italy; license public domain"
@@ -118,14 +118,14 @@ NIS,Southern Serbia & Morava,Europe,SER,21.9000,43.3304,Niš,verified_gazetteer,
 BUC,Wallachia,Europe,RMN,26.0980,44.4353,Bucharest,verified_gazetteer,"Natural Earth 10m populated places, ne_id 1159151263, name 'Bucharest', Romania; license public domain"
 MLD,Moldavia,Europe,RMN,27.5749,47.1683,Iași,verified_gazetteer,"Natural Earth 10m populated places, ne_id 1159149403, name 'Iași', Romania; license public domain"
 ATH,Attica & Central Greece,Europe,GRE,23.7314,37.9853,Athens,verified_gazetteer,"Natural Earth 10m populated places, ne_id 1159151545, name 'Athens', Greece; license public domain"
-PEL,Peloponnese & Aegean,Europe,GRE,22.8000,37.5700,Nafplio,unverified,no official gazetteer match yet; coordinate from memory
+PEL,Peloponnese & Aegean,Europe,GRE,22.8000,37.5700,Nafplio,verified_gazetteer,"GeoNames cities5000, geonameid 256637 (Náfplio), name match 0.6 km from anchor; CC BY 4.0"
 FIN,Southern Finland,Europe,RUS,24.9325,60.1638,Helsinki,verified_gazetteer,"Natural Earth 10m populated places, ne_id 1159151419, name 'Helsinki', Finland; license public domain"
 VBG,Karelia & Viipuri,Europe,RUS,28.7549,60.7039,Viipuri,verified_gazetteer,"Natural Earth 10m populated places, ne_id 1159148087, name 'Vyborg', Russia; license public domain"
 OUL,Ostrobothnia & Lapland,Europe,RUS,25.4700,65.0000,Oulu,verified_gazetteer,"Natural Earth 10m populated places, ne_id 1159148651, name 'Oulu', Finland; license public domain"
 SPB,St Petersburg & Ingria,Europe,RUS,30.3141,59.9410,St. Petersburg,verified_gazetteer,"Natural Earth 10m populated places, ne_id 1159151291, name 'St.  Petersburg', Russia; license public domain"
 EST,Estonia,Europe,RUS,24.7280,59.4339,Reval,verified_gazetteer,"Natural Earth 10m populated places, ne_id 1159150877, name 'Tallinn', Estonia; license public domain"
 LVA,Livonia & Courland,Europe,RUS,24.1000,56.9500,Riga,verified_gazetteer,"Natural Earth 10m populated places, ne_id 1159150811, name 'Riga', Latvia; license public domain"
-NOV,Novgorod & Pskov,Europe,RUS,31.2700,58.5200,Novgorod,unverified,no official gazetteer match yet; coordinate from memory
+NOV,Novgorod & Pskov,Europe,RUS,31.2700,58.5200,Novgorod,verified_gazetteer,"GeoNames cities5000, geonameid 519336 (Velikiy Novgorod), name match 0.2 km from anchor; CC BY 4.0"
 WAR,Mazovia & Warsaw,Europe,RUS,21.0053,52.2309,Warsaw,verified_gazetteer,"Natural Earth 10m populated places, ne_id 1159151299, name 'Warsaw', Poland; license public domain"
 LOD,Greater & Central Poland,Europe,RUS,19.4582,51.7678,Łódź,verified_gazetteer,"Natural Earth 10m populated places, ne_id 1159148225, name 'Łódź', Poland; license public domain"
 KRA,Lesser Poland & Lublin,Europe,RUS,22.5727,51.2504,Lublin,verified_gazetteer,"Natural Earth 10m populated places, ne_id 1159139095, name 'Lublin', Poland; license public domain"
@@ -143,7 +143,7 @@ CRM,Crimea & Taurida,Europe,RUS,34.0987,44.9492,Simferopol,verified_gazetteer,"N
 DON,Don & Kuban,Europe,RUS,40.0800,47.4200,Novocherkassk,verified_gazetteer,"Natural Earth 10m populated places, ne_id 1159128663, name 'Novocherkassk', Russia; license public domain"
 MOS,Moscow & Vladimir,Europe,RUS,37.6136,55.7541,Moscow,verified_gazetteer,"Natural Earth 10m populated places, ne_id 1159151585, name 'Moscow', Russia; license public domain"
 YAR,Upper Volga & Yaroslavl,Europe,RUS,39.8700,57.6200,Yaroslavl,verified_gazetteer,"Natural Earth 10m populated places, ne_id 1159149543, name 'Yaroslavl', Russia; license public domain"
-ARK,Russian North,Europe,RUS,40.5400,64.5400,Arkhangelsk,unverified,no official gazetteer match yet; coordinate from memory
+ARK,Russian North,Europe,RUS,40.5400,64.5400,Arkhangelsk,verified_gazetteer,"GeoNames cities5000, geonameid 581049 (Arkhangel’sk), name match 0.9 km from anchor; CC BY 4.0"
 KAZ,Kazan & Middle Volga,Europe,RUS,49.1244,55.7519,Kazan,verified_gazetteer,"Natural Earth 10m populated places, ne_id 1159150705, name 'Kazan', Russia; license public domain"
 SAM,Lower Volga & Astrakhan,Europe,RUS,50.1493,53.1970,Samara,verified_gazetteer,"Natural Earth 10m populated places, ne_id 1159150703, name 'Samara', Russia; license public domain"
 TIF,Georgia & Ciscaucasia,Europe,RUS,44.7888,41.7270,Tiflis,verified_gazetteer,"Natural Earth 10m populated places, ne_id 1159150961, name 'Tbilisi', Georgia; license public domain"
@@ -152,11 +152,11 @@ ARM,Eastern Armenia & Kars,Europe,RUS,44.5116,40.1831,Erivan,verified_gazetteer,
 IST,Constantinople & Thrace,Ottoman lands and the Middle East,OTT,28.9743,41.0176,Constantinople,verified_gazetteer,"Natural Earth 10m populated places, ne_id 1159151579, name 'Istanbul', Turkey; license public domain"
 SOF,Danube Bulgaria,Ottoman lands and the Middle East,OTT,23.3147,42.6853,Sofia,verified_gazetteer,"Natural Earth 10m populated places, ne_id 1159151147, name 'Sofia', Bulgaria; license public domain"
 ERU,Eastern Rumelia,Ottoman lands and the Middle East,OTT,24.7540,42.1540,Philippopolis,verified_gazetteer,"Natural Earth 10m populated places, ne_id 1159132279, name 'Plovdiv', Bulgaria; license public domain"
-DOB,Dobruja,Ottoman lands and the Middle East,OTT,27.2600,44.1200,Silistra,unverified,no official gazetteer match yet; coordinate from memory
+DOB,Dobruja,Ottoman lands and the Middle East,OTT,27.2600,44.1200,Silistra,verified_gazetteer,"GeoNames cities5000, geonameid 727221 (Silistra), name match 0.3 km from anchor; CC BY 4.0"
 SAL,Macedonia,Ottoman lands and the Middle East,OTT,22.8831,40.6981,Salonica,verified_gazetteer,"Natural Earth 10m populated places, ne_id 1159150955, name 'Thessaloniki', Greece; license public domain"
 ALB,Albania,Ottoman lands and the Middle East,OTT,19.5189,42.0685,Scutari,verified_gazetteer,"Natural Earth 10m populated places, ne_id 1159144547, name 'Shkodër', Albania; license public domain"
 THE,Thessaly & Epirus,Ottoman lands and the Middle East,OTT,22.4200,39.6304,Larissa,verified_gazetteer,"Natural Earth 10m populated places, ne_id 1159142201, name 'Larissa', Greece; license public domain"
-CRT,Crete,Ottoman lands and the Middle East,OTT,24.0200,35.5100,Canea,unverified,no official gazetteer match yet; coordinate from memory
+CRT,Crete,Ottoman lands and the Middle East,OTT,24.0200,35.5100,Canea,verified_gazetteer,"GeoNames cities5000, geonameid 260114 (Chaniá), name match 0.8 km from anchor; CC BY 4.0"
 BSN,Bosnia,Ottoman lands and the Middle East,OTT,18.3830,43.8500,Bosna-Saray,verified_gazetteer,"Natural Earth 10m populated places, ne_id 1159151177, name 'Sarajevo', Bosnia and Herzegovina; license public domain"
 HRZ,Herzegovina & Montenegro,Ottoman lands and the Middle East,OTT,17.8200,43.3505,Mostar,verified_gazetteer,"Natural Earth 10m populated places, ne_id 1159145043, name 'Mostar', Bosnia and Herzegovina; license public domain"
 SMY,Western Anatolia (Aydin),Ottoman lands and the Middle East,OTT,27.1498,38.4381,Smyrna,verified_gazetteer,"Natural Earth 10m populated places, ne_id 1159149371, name 'İzmir', Turkey; license public domain"
@@ -191,7 +191,7 @@ GIL,Gilan & Mazandaran,Ottoman lands and the Middle East,PER,49.6300,37.3000,Ras
 TEH,Tehran & Persian Iraq,Ottoman lands and the Middle East,PER,51.4224,35.6739,Tehran,verified_gazetteer,"Natural Earth 10m populated places, ne_id 1159151551, name 'Tehran', Iran; license public domain"
 KHS,Khorasan,Ottoman lands and the Middle East,PER,59.5681,36.2720,Mashhad,verified_gazetteer,"Natural Earth 10m populated places, ne_id 1159151421, name 'Mashhad', Iran; license public domain"
 SHI,Fars & Persian Gulf Coast,Ottoman lands and the Middle East,PER,52.5681,29.6319,Shiraz,verified_gazetteer,"Natural Earth 10m populated places, ne_id 1159150973, name 'Shiraz', Iran; license public domain"
-KHZ,Khuzestan & Luristan,Ottoman lands and the Middle East,PER,48.8500,32.0500,Shushtar,unverified,no official gazetteer match yet; coordinate from memory
+KHZ,Khuzestan & Luristan,Ottoman lands and the Middle East,PER,48.8500,32.0500,Shushtar,verified_gazetteer,"GeoNames cities5000, geonameid 114584 (Shūshtar), name match 0.2 km from anchor; CC BY 4.0"
 KRM,Kerman & Persian Baluchistan,Ottoman lands and the Middle East,PER,57.0800,30.3000,Kerman,verified_gazetteer,"Natural Earth 10m populated places, ne_id 1159147317, name 'Kerman', Iran; license public domain"
 KAB,Afghanistan,Ottoman lands and the Middle East,AFG,69.1813,34.5186,Kabul,verified_gazetteer,"Natural Earth 10m populated places, ne_id 1159151561, name 'Kabul', Afghanistan; license public domain"
 LAH,Lahore & Bari Doab,South Asia,PUN,74.3481,31.5619,Lahore,verified_gazetteer,"Natural Earth 10m populated places, ne_id 1159151285, name 'Lahore', Pakistan; license public domain"
@@ -204,13 +204,13 @@ PES,Peshawar & Hazara,South Asia,PUN,71.5331,34.0070,Peshawar,verified_gazetteer
 KAS,Kashmir & Gilgit,South Asia,PUN,74.8283,34.0695,Srinagar,verified_gazetteer,"Natural Earth 10m populated places, ne_id 1159150001, name 'Srinagar', India; license public domain"
 JMU,Jammu & Ladakh,South Asia,PUN,74.8448,32.7137,Jammu,verified_gazetteer,"Natural Earth 10m populated places, ne_id 1159149155, name 'Jammu', India; license public domain"
 SND,Lower Sindh,South Asia,SND,78.4780,17.4019,Hyderabad,verified_gazetteer,"Natural Earth 10m populated places, ne_id 1159151407, name 'Hyderabad', India; license public domain"
-KHP,Upper Sindh & Khairpur,South Asia,SND,68.7600,27.5300,Khairpur,unverified,no official gazetteer match yet; coordinate from memory
-BLC,Baluchistan & Kalat,South Asia,SND,66.5900,29.0200,Kalat,unverified,no official gazetteer match yet; coordinate from memory
+KHP,Upper Sindh & Khairpur,South Asia,SND,68.7600,27.5300,Khairpur,verified_gazetteer,"GeoNames cities5000, geonameid 1162004 (Khairpur Mir’s), name match 0.1 km from anchor; CC BY 4.0"
+BLC,Baluchistan & Kalat,South Asia,SND,66.5900,29.0200,Kalat,verified_gazetteer,"GeoNames cities5000, geonameid 1175296 (Kalat), name match 0.8 km from anchor; CC BY 4.0"
 NEP,Nepal,South Asia,NEP,85.3147,27.7186,Kathmandu,verified_gazetteer,"Natural Earth 10m populated places, ne_id 1159150655, name 'Kathmandu', Nepal; license public domain"
 CEY,Maritime Ceylon,South Asia,GBR,79.8578,6.9320,Maritime Ceylon (Colombo),verified_gazetteer,"Natural Earth 10m populated places, ne_id 1159150719, name 'Colombo', Sri Lanka; license public domain"
 KND,Highland Ceylon (Kandy),South Asia,GBR,80.6700,7.2800,Kandy,verified_gazetteer,"Natural Earth 10m populated places, ne_id 1159149589, name 'Kandy', Sri Lanka; license public domain"
 CAL,Calcutta & Presidency,South Asia,GBR,88.3691,22.5696,Calcutta,verified_gazetteer,"Natural Earth 10m populated places, ne_id 1159151617, name 'Kolkata', India; license public domain"
-WBG,Western Bengal (Burdwan),South Asia,GBR,87.8600,23.2300,Burdwan,unverified,no official gazetteer match yet; coordinate from memory
+WBG,Western Bengal (Burdwan),South Asia,GBR,87.8600,23.2300,Burdwan,verified_gazetteer,"GeoNames cities5000, geonameid 1277029 (Barddhamān), name match 2.9 km from anchor; CC BY 4.0"
 EBG,Eastern Bengal (Dacca),South Asia,GBR,90.4066,23.7250,Dacca,verified_gazetteer,"Natural Earth 10m populated places, ne_id 1159151467, name 'Dhaka', Bangladesh; license public domain"
 NBG,Northern Bengal & Cooch Behar,South Asia,GBR,89.2800,25.7500,Rangpur,verified_gazetteer,"Natural Earth 10m populated places, ne_id 1159147851, name 'Rangpur', Bangladesh; license public domain"
 BIH,Bihar,South Asia,GBR,85.1281,25.6269,Patna,verified_gazetteer,"Natural Earth 10m populated places, ne_id 1159151429, name 'Patna', India; license public domain"
@@ -224,7 +224,7 @@ AGR,Agra & Middle Doab,South Asia,GBR,78.0131,27.1724,Agra,verified_gazetteer,"N
 ROH,Rohilkhand & Rampur,South Asia,GBR,79.4181,28.3473,Bareilly,verified_gazetteer,"Natural Earth 10m populated places, ne_id 1159142827, name 'Bareilly', India; license public domain"
 OUD,Oudh (Lucknow),South Asia,GBR,80.9131,26.8570,Lucknow,verified_gazetteer,"Natural Earth 10m populated places, ne_id 1159150147, name 'Lucknow', India; license public domain"
 ALL,Allahabad & Benares,South Asia,GBR,81.8381,25.4569,Allahabad,verified_gazetteer,"Natural Earth 10m populated places, ne_id 1159149169, name 'Allahabad', India; license public domain"
-KUM,Kumaon & Tehri Garhwal,South Asia,GBR,79.6600,29.6000,Almora,unverified,no official gazetteer match yet; coordinate from memory
+KUM,Kumaon & Tehri Garhwal,South Asia,GBR,79.6600,29.6000,Almora,verified_gazetteer,"GeoNames cities5000, geonameid 1278974 (Almora), name match 0.3 km from anchor; CC BY 4.0"
 MWR,Marwar & Bikaner,South Asia,GBR,73.0148,26.2937,Jodhpur,verified_gazetteer,"Natural Earth 10m populated places, ne_id 1159150141, name 'Jodhpur', India; license public domain"
 MEW,Mewar & Southern Rajputana,South Asia,GBR,73.7300,24.6000,Udaipur,verified_gazetteer,"Natural Earth 10m populated places, ne_id 1159147319, name 'Udaipur', India; license public domain"
 JPR,Jaipur & Eastern Rajputana,South Asia,GBR,75.8080,26.9231,Jaipur,verified_gazetteer,"Natural Earth 10m populated places, ne_id 1159151423, name 'Jaipur', India; license public domain"
@@ -349,7 +349,7 @@ SCL,Central & Northern Chile,Americas,CHL,-70.6505,-33.4402,Santiago,verified_ga
 CHP,Southern Chile (Araucanía),Americas,CHL,-73.0500,-36.8300,Concepción,verified_gazetteer,"Natural Earth 10m populated places, ne_id 1159150935, name 'Concepción', Chile; license public domain"
 BUE,Buenos Aires & the Pampas,Americas,ARG,-58.4325,-34.6107,Buenos Aires,verified_gazetteer,"Natural Earth 10m populated places, ne_id 1159151559, name 'Buenos Aires', Argentina; license public domain"
 COR,Córdoba & the Interior,Americas,ARG,-64.1842,-31.3980,Córdoba,verified_gazetteer,"Natural Earth 10m populated places, ne_id 1159151105, name 'Córdoba', Argentina; license public domain"
-PAT,Patagonia,Americas,UNADMINISTERED,-62.9700,-40.8000,Carmen de Patagones,unverified,no official gazetteer match yet; coordinate from memory
+PAT,Patagonia,Americas,UNADMINISTERED,-62.9700,-40.8000,Carmen de Patagones,verified_gazetteer,"GeoNames cities5000, geonameid 3862583 (Carmen de Patagones), name match 1.2 km from anchor; CC BY 4.0"
 ASU,Paraguay,Americas,PRG,-57.6258,-25.2907,Asunción,verified_gazetteer,"Natural Earth 10m populated places, ne_id 1159150621, name 'Asunción', Paraguay; license public domain"
 MVD,Uruguay,Americas,URU,-56.1868,-34.9054,Montevideo,verified_gazetteer,"Natural Earth 10m populated places, ne_id 1159150469, name 'Montevideo', Uruguay; license public domain"
 RIO,Rio de Janeiro & Minas Gerais,Americas,BRA,-43.2121,-22.9073,Rio de Janeiro,verified_gazetteer,"Natural Earth 10m populated places, ne_id 1159151619, name 'Rio de Janeiro', Brazil; license public domain"
@@ -366,7 +366,7 @@ TRP,Tripolitania & Cyrenaica,Africa,OTT,13.1800,32.8925,Tripoli,verified_gazette
 CAI,Lower Egypt,Africa,EGY,31.2480,30.0519,Cairo,verified_gazetteer,"Natural Earth 10m populated places, ne_id 1159151603, name 'Cairo', Egypt; license public domain"
 ASW,Upper Egypt,Africa,EGY,32.8989,24.0875,Aswan,verified_gazetteer,"Natural Earth 10m populated places, ne_id 1159149859, name 'Aswan', Egypt; license public domain"
 KHA,The Sudan,Africa,EGY,32.5322,15.5900,Khartoum,verified_gazetteer,"Natural Earth 10m populated places, ne_id 1159151275, name 'Khartoum', Sudan; license public domain"
-SAH,The Western Sahara,Africa,UNADMINISTERED,13.9200,25.9200,Murzuk,unverified,no official gazetteer match yet; coordinate from memory
+SAH,The Western Sahara,Africa,UNADMINISTERED,13.9200,25.9200,Murzuk,verified_gazetteer,"GeoNames cities5000, geonameid 2214603 (Murzuk), name match 0.5 km from anchor; CC BY 4.0"
 SAE,The Libyan Desert,Africa,UNADMINISTERED,23.2900,24.2000,Kufra,verified_gazetteer,"Natural Earth 10m populated places, ne_id 1159150075, name 'Al Jawf', Libya; license public domain"
 SEN,Senegambia & Western Sudan,Africa,UNADMINISTERED,-16.5100,16.0200,Saint-Louis,verified_gazetteer,"Natural Earth 10m populated places, ne_id 1159148209, name 'Saint-Louis', Mauritania; license public domain"
 GLD,Gold Coast & Ashanti,Africa,UNADMINISTERED,-1.2500,5.1104,Cape Coast,verified_gazetteer,"Natural Earth 10m populated places, ne_id 1159141645, name 'Cape Coast', Ghana; license public domain"
@@ -388,7 +388,7 @@ URA,The Urals (Perm & Ufa),Russia in Asia and Central Asia,RUS,60.5980,56.8520,E
 ORE,Western Kazakh Steppe (Turgai),Russia in Asia and Central Asia,RUS,55.1100,51.7800,Orenburg,verified_gazetteer,"Natural Earth 10m populated places, ne_id 1159149571, name 'Orenburg', Russia; license public domain"
 AKM,Central Kazakh Steppe (Akmolinsk),Russia in Asia and Central Asia,RUS,71.4278,51.1811,Akmolinsk,verified_gazetteer,"Natural Earth 10m populated places, ne_id 1159150965, name 'Nur-Sultan', Kazakhstan; license public domain"
 BKH,Bukhara,Russia in Asia and Central Asia,BUK,64.4300,39.7800,Bukhara,verified_gazetteer,"Natural Earth 10m populated places, ne_id 1159149337, name 'Bukhara', Uzbekistan; license public domain"
-KHV,Khiva & Transcaspia,Russia in Asia and Central Asia,BUK,60.3600,41.3800,Khiva,unverified,no official gazetteer match yet; coordinate from memory
+KHV,Khiva & Transcaspia,Russia in Asia and Central Asia,BUK,60.3600,41.3800,Khiva,verified_gazetteer,"GeoNames cities5000, geonameid 1513604 (Xiva), name match 0.7 km from anchor; CC BY 4.0"
 KOK,Kokand (Fergana),Russia in Asia and Central Asia,BUK,70.9400,40.5404,Kokand,verified_gazetteer,"Natural Earth 10m populated places, ne_id 1159134339, name 'Qoqon', Uzbekistan; license public domain"
 SEM,Semirechye,Russia in Asia and Central Asia,RUS,80.2750,50.4350,Semipalatinsk,verified_gazetteer,"Natural Earth 10m populated places, ne_id 1159150119, name 'Semey', Kazakhstan; license public domain"
 OMS,Western Siberia (Tobolsk),Russia in Asia and Central Asia,RUS,73.3980,54.9919,Omsk,verified_gazetteer,"Natural Earth 10m populated places, ne_id 1159149579, name 'Omsk', Russia; license public domain"
@@ -405,7 +405,7 @@ HNS,Henan South,East and South-East Asia,CHI,112.5281,33.0023,Nanyang,verified_g
 JSN,Jiangsu North (Huai),East and South-East Asia,CHI,119.0660,33.5852,Huaian,verified_gazetteer,"Natural Earth 10m populated places, ne_id 1159149921, name 'Huaiyin', China; license public domain"
 NXA,Ningxia & Gansu East,East and South-East Asia,CHI,106.2711,38.4699,Yinchuan,verified_gazetteer,"Natural Earth 10m populated places, ne_id 1159150889, name 'Yinchuan', China; license public domain"
 HNX,Hunan West,East and South-East Asia,CHI,111.6781,29.0319,Changde,verified_gazetteer,"Natural Earth 10m populated places, ne_id 1159147011, name 'Changde', China; license public domain"
-KUE,Yunnan East,East and South-East Asia,CHI,103.8000,25.5000,Qujing,unverified,no official gazetteer match yet; coordinate from memory
+KUE,Yunnan East,East and South-East Asia,CHI,103.8000,25.5000,Qujing,verified_gazetteer,"GeoNames cities5000, geonameid 1797318 (Qujing), name match 2.5 km from anchor; CC BY 4.0"
 LIN,Liaoning South (Liaodong),East and South-East Asia,CHI,123.1781,41.2819,Liaoyang,verified_gazetteer,"Natural Earth 10m populated places, ne_id 1159147065, name 'Liaoyang', China; license public domain"
 HLJ,Heilongjiang,East and South-East Asia,CHI,127.4460,50.2500,Aigun,verified_gazetteer,"Natural Earth 10m populated places, ne_id 1159147141, name 'Heihe', China; license public domain"
 SDE,Shandong East,East and South-East Asia,CHI,119.1556,36.7023,Weifang,verified_gazetteer,"Natural Earth 10m populated places, ne_id 1159147083, name 'Weifang', China; license public domain"
