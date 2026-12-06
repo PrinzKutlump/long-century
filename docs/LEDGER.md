@@ -3,7 +3,7 @@
 Generated from docs/LEDGER.json by tools/ledger.py. Do not edit by hand.
 Rules: docs/DEV_WORKFLOW.md section 'Feature ledger'. Done rows stay forever for later audits.
 
-Totals: done 44, partial 23, missing 9, unverified 77, closed 2  (audited 2026-11-25)
+Totals: done 44, partial 23, missing 9, unverified 78, closed 2  (audited 2026-11-25)
 
 ## A. Devlet-i Aliyye asks (Ottoman 1911+ game) as carried into the Long Century
 
@@ -169,3 +169,4 @@ Totals: done 44, partial 23, missing 9, unverified 77, closed 2  (audited 2026-1
 | B127 | Keep the coordination board clean: planner triage of owner asks and ledger rows that have no ticket, every session (owner's standing rule, docs/COORDINATION.md section 3 step 3) | unverified | from project planner rule, Claude chat 6 Dec 2026 (coordinator relay) |  |
 | B124 | Cut wasted tokens and CI runs: path-filter the JS Android job on push, Gemini review only on the gemini label, JS-only nightly jobs weekly, auto-merge check hourly, short agent quickstart (token audit from the owner, 6 Dec 2026) | unverified | from owner, Claude thread 'Cut wasted tokens in workflow', 6 Dec 2026, via coordinator; ticket #789 |  |
 | B128 | Colour-blind palettes (three palettes plus hatching for hostile and occupied), text scale 125% and an automatic 4.5:1 contrast check on every Godot screen. Old JS tickets FE25 #620 and FE26 #621 carried over into the Godot UI foundation (GD18 #751) | unverified | from owner, decision card 6 Dec 2026 (chose 'Add to Godot plan now'), via project thread |  |
+| B129 | Map looks by era (engraving to modernist) and real 3D army pieces, added after gate G2 (parity). Old JS tickets WOW1 #187 and MAPLOOK1 #374 carried over to Godot map work (GD28 #761) | unverified | from owner, decision card 6 Dec 2026 (chose 'Do after gate G2'), via project thread |  |

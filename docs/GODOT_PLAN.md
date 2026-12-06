@@ -131,7 +131,7 @@ Milestones end on progress, not dates (owner, B75). The dates are estimates for 
 | GD25 #758 | G5 | saves: new format, slots, autosave, no old-save import | p3 |
 | GD26 #759 | G5 | era sound cues and music | p3 |
 | GD27 #760 | G5 | Android: pause and resume, back button, target API, 16 KB pages, signing key | p3 |
-| GD28 #761 | G4 | armies, fleets and buildings on the map | p3 |
+| GD28 #761 | G4 | armies, fleets and buildings on the map; era-aged map look and 3D army pieces after gate G2 (ledger B129, owner 6 Dec 2026) | p3 |
 | GD29 #762 | G6 | parity audit of every done ledger row | p3 |
 | GD30 #763 | G6 | Gate 3 phone test and switch; JS to `legacy/` | p3 |
 
