@@ -1051,48 +1051,6 @@
    "ask": "Cut wasted tokens and CI runs: path-filter the JS Android job on push, Gemini review only on the gemini label, JS-only nightly jobs weekly, auto-merge check hourly, short agent quickstart (token audit from the owner, 6 Dec 2026)",
    "status": "unverified",
    "note": "from owner, Claude thread 'Cut wasted tokens in workflow', 6 Dec 2026, via coordinator; ticket #789"
-  },
-  {
-   "id": "GD9E1",
-   "ask": "GD9e part 1: port the economy's leaf helpers (goodOK, tierCost, buyPrice, counts, occMult, rgoK, mobLoss, targetDemand, seedCash, bilateralOrders, settleLocalGood, allocateLocalHouseholds) to C#",
-   "status": "unverified",
-   "note": "from Claude, #778 split approved by coordinator 6 Dec 2026"
-  },
-  {
-   "id": "GD9E2",
-   "ask": "GD9e part 2: port econMonth production, demand, market clearing and price update to C#",
-   "status": "unverified",
-   "note": "from Claude, #778 split 6 Dec 2026"
-  },
-  {
-   "id": "GD9E3",
-   "ask": "GD9e part 3: port econMonth incomes, spending and treasury to C#, finishing econMonth",
-   "status": "unverified",
-   "note": "from Claude, #778 split 6 Dec 2026"
-  },
-  {
-   "id": "GD9H1",
-   "ask": "Port the helpers econMonth needs: techFx, bxAgg, modTradeX to C#",
-   "status": "unverified",
-   "note": "from Claude, GD9e split 6 Dec 2026"
-  },
-  {
-   "id": "GD9H2",
-   "ask": "Port the helpers econMonth needs: landRevenueVote, landRevenueRate, companyBudget to C#",
-   "status": "unverified",
-   "note": "from Claude, GD9e split 6 Dec 2026"
-  },
-  {
-   "id": "GD9H3",
-   "ask": "Port the helpers econMonth needs: interestRate, defaultDebt, creditInvestmentFactor, CREDIT_MONTHS to C#",
-   "status": "unverified",
-   "note": "from Claude, GD9e split 6 Dec 2026"
-  },
-  {
-   "id": "GD9H4",
-   "ask": "Port the helpers econMonth needs: monthlyConstructionOrder, milDemand, govDemand, calibrate to C#",
-   "status": "unverified",
-   "note": "from Claude, GD9e split 6 Dec 2026"
   }
  ]
 }
