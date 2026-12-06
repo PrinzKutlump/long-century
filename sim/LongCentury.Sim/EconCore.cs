@@ -26,7 +26,7 @@ public static class EconCore
 
     static EconCore()
     {
-        Steps.Ported["econMonth"] = (state, args) => Run(state, Js.Truthy(args.Count > 0 ? args[0] : null));
+        Steps.Ported["econMonth"] = (state, args) => Month(state, Js.Truthy(args.Count > 0 ? args[0] : null));
     }
 
     /// <summary>Makes sure the static constructor has registered this file's steps.</summary>
@@ -46,7 +46,19 @@ public static class EconCore
     }
 
     /// <summary>One month of production, demand, market clearing and prices (econMonth, part 2).</summary>
-    public static void Run(State state, bool warm)
+    /// <summary>What part 2 hands to the income, money and investment steps.</summary>
+    public sealed record Result(List<JsObject> Pilot, JsObject PilotDemand, JsObject Gov, JsObject TS, Func<string, List<JsObject>> Provinces);
+
+    /// <summary>One econMonth call, in the JS order: production and market, incomes, moneyMonth, then investMonth.</summary>
+    public static void Month(State state, bool warm)
+    {
+        var core = Run(state, warm);
+        EconIncome.Run(state, warm, core);
+        Money.MoneyMonth(state, core.TS, warm);
+        if (!warm) Investment.InvestMonth(state);
+    }
+
+    public static Result Run(State state, bool warm)
     {
         var g = state.G;
         var goods = Tables.List("GK").Select(x => (string)x!).ToList();
@@ -463,6 +475,7 @@ public static class EconCore
             Economy.AllocateLocalHouseholds(state, (JsObject)state.Nations[tag]!, Provinces(tag).Cast<object?>().ToList(), pilotSupply, pilotDemand);
         if (!warm)
             FreightMatch.FreightMonth(state, pilotSupply, pilotDemand);
+        return new Result(pilot, pilotDemand, GOV, TS, Provinces);
     }
 
     /// <summary>f.activeMethod ?? f.m ?? 0</summary>
