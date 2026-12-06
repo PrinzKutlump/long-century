@@ -63,7 +63,7 @@ func _ready() -> void:
 
 func _show_zoom() -> void:
 	map_rect.scale = Vector2.ONE * zoom
-	land.set_zoom(zoom)
+	land.set_zoom(zoom, fit_scale)
 
 
 func _fit() -> void:
