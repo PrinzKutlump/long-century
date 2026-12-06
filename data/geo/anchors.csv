@@ -281,7 +281,7 @@ CHU,Chugoku,East and South-East Asia,JAP,132.4410,34.3898,Hiroshima,verified_gaz
 KYU,Kyushu & Ryukyu,East and South-East Asia,JAP,130.5611,31.5860,Kagoshima,verified_gazetteer,"Natural Earth 10m populated places, ne_id 1159147123, name 'Kagoshima', Japan; license public domain"
 AVA,Upper Burma (Ava),East and South-East Asia,BUR,96.0831,21.9719,Ava (Mandalay),verified_gazetteer,"Natural Earth 10m populated places, ne_id 1159150423, name 'Mandalay', Myanmar; license public domain"
 PGO,Lower Burma (Pegu & Arakan),East and South-East Asia,BUR,96.1647,16.7853,Pegu (Rangoon),verified_gazetteer,"Natural Earth 10m populated places, ne_id 1159151477, name 'Yangon', Myanmar; license public domain"
-SHN,Shan & Kachin States,East and South-East Asia,BUR,99.6100,21.2900,Kengtung,unverified,no official gazetteer match yet; coordinate from memory
+SHN,Shan & Kachin States,East and South-East Asia,BUR,99.9268,21.6309,Kengtung,verified_gazetteer,"GeoNames cities5000, geonameid 1319364 (Kēng Tung), point moved from 99.6100,21.2900 to the GeoNames point; CC BY 4.0"
 TNK,Tonkin,East and South-East Asia,DAI,105.8481,21.0353,Hanoi,verified_gazetteer,"Natural Earth 10m populated places, ne_id 1159151251, name 'Hanoi', Vietnam; license public domain"
 HUE,Annam (Hue),East and South-East Asia,DAI,107.5800,16.4700,Hue,verified_gazetteer,"Natural Earth 10m populated places, ne_id 1159147549, name 'Hue', Vietnam; license public domain"
 SGN,Cochinchina (Saigon),East and South-East Asia,DAI,106.7030,10.7621,Saigon,verified_gazetteer,"Natural Earth 10m populated places, ne_id 1159151253, name 'Ho Chi Minh City', Vietnam; license public domain"
@@ -313,7 +313,7 @@ CIN,Ohio & Indiana,Americas,USA,-84.4589,39.1638,Cincinnati,verified_gazetteer,"
 ILL,Illinois & Great Lakes,Americas,USA,-87.6352,41.8480,Chicago,verified_gazetteer,"Natural Earth 10m populated places, ne_id 1159151491, name 'Chicago', United States of America; license public domain"
 STL,Missouri & Iowa,Americas,USA,-90.2419,38.6370,St. Louis,verified_gazetteer,"Natural Earth 10m populated places, ne_id 1159151231, name 'St. Louis', United States of America; license public domain"
 MIN,Minnesota & Dakota,Americas,USA,-93.0850,44.9440,St. Paul,verified_gazetteer,"Natural Earth 10m populated places, ne_id 1159149197, name 'St.  Paul', United States of America; license public domain"
-PLN,The Great Plains,Americas,UNADMINISTERED,-94.9200,39.3600,Fort Leavenworth,unverified,no official gazetteer match yet; coordinate from memory
+PLN,The Great Plains,Americas,UNADMINISTERED,-94.9225,39.3111,Fort Leavenworth,verified_gazetteer,"GeoNames cities5000, geonameid 4274305 (Leavenworth), point moved from -94.9200,39.3600 to the GeoNames point; CC BY 4.0"
 TEX,Texas,Americas,TEX,-97.7447,30.2689,Austin,verified_gazetteer,"Natural Earth 10m populated places, ne_id 1159149261, name 'Austin', United States of America; license public domain"
 ORG,Oregon Country,Americas,UNADMINISTERED,-122.6700,45.6300,Fort Vancouver,conflict_kept_memory,Natural Earth name match ne_id 1159151555 is 407 km away; kept memory coordinate
 BCN,British Columbia,Americas,UNADMINISTERED,-123.3500,48.4333,Victoria,verified_gazetteer,"Natural Earth 10m populated places, ne_id 1159151039, name 'Victoria', Canada; license public domain"
