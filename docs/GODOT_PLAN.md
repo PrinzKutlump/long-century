@@ -133,7 +133,7 @@ Milestones end on progress, not dates (owner, B75). The dates are estimates for 
 | GD27 #760 | G5 | Android: pause and resume, back button, target API, 16 KB pages, signing key | p3 |
 | GD28 #761 | G4 | armies, fleets and buildings on the map; era-aged map look and 3D army pieces after gate G2 (ledger B129, owner 6 Dec 2026) | p3 |
 | GD29 #762 | G6 | parity audit of every done ledger row | p3 |
-| GD30 #763 | G6 | Gate 3 phone test and switch; JS to `legacy/` | p3 |
+| GD30 #763 | G6 | Gate 3 phone test and switch; JS to `legacy/`; the frozen JS build stays online as a phone-browser copy until Godot ships (ledger B134, owner 6 Dec 2026) | p3 |
 
 Only G0 and G1 tickets (and GD6, GD7) carry the `ready` label now. The rest wait in the backlog until the gate before them holds.
 
