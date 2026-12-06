@@ -184,6 +184,15 @@ def main():
         "provinces": records,
         "palette": ["#18303a", *countries.values(), UNOWNED_COLOUR],
     }))
+    # Land classes for the 1836 shapes (GIS2c, owner 6 Dec 2026): inhospitable land is not
+    # colonizable and is tinted with its neighbour's colour. Keyed by shape id, not sim id.
+    shapes = ROOT / "data/geo/provinces_1836_km.geojson"
+    if shapes.exists():
+        features = json.loads(shapes.read_text())["features"]
+        terrain = {f["properties"]["id"]: {"terrain": f["properties"]["terrain"],
+                                           "neighbour": f["properties"].get("neighbour_id", "")}
+                   for f in features}
+        (OUT / "terrain.json").write_text(json.dumps(terrain, sort_keys=True, separators=(",", ":")))
 
 
 if __name__ == "__main__":
