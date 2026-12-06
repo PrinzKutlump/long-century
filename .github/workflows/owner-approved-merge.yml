@@ -4,7 +4,7 @@ on:
     workflows: [quick, full, coord]
     types: [completed]
   schedule:
-    - cron: '13,28,43,58 * * * *'
+    - cron: '13 * * * *'
   workflow_dispatch:
     inputs:
       pull_request:
