@@ -24,6 +24,8 @@ var last_screen := Vector2.ZERO
 # Test-build readout for the A56 phone test (GD5): selected province and frame rate.
 var readout := Label.new()
 var selected_tag := ""
+var worst_frame_ms := 0.0
+var readout_clock := 0.0
 
 
 func _ready() -> void:
@@ -62,6 +64,7 @@ func _ready() -> void:
 		readout.add_theme_font_size_override("font_size", 18)
 		layer.add_child(readout)
 		add_child(layer)
+	set_process(readout.is_inside_tree())
 
 
 func _fit() -> void:
@@ -114,9 +117,16 @@ func _select(point: Vector2) -> void:
 	province_selected.emit(id)
 
 
-func _process(_delta: float) -> void:
-	if readout.is_inside_tree():
-		readout.text = "%d fps  %s" % [Engine.get_frames_per_second(), selected_tag]
+# Rebuild the readout text 4 times a second, not every frame; show the worst frame
+# of that window so a stutter is visible even when the average is 120 fps.
+func _process(delta: float) -> void:
+	worst_frame_ms = maxf(worst_frame_ms, delta * 1000.0)
+	readout_clock += delta
+	if readout_clock < 0.25:
+		return
+	readout.text = "%d fps  worst %.0f ms  %s" % [Engine.get_frames_per_second(), worst_frame_ms, selected_tag]
+	readout_clock = 0.0
+	worst_frame_ms = 0.0
 
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -135,7 +145,7 @@ func _unhandled_input(event: InputEvent) -> void:
 		var previous: Vector2 = touches[event.index]
 		touches[event.index] = event.position
 		if touches.size() == 2:
-			var other: Vector2 = touches.values()[1 - touches.keys().find(event.index)]
+			var other := _other_touch(event.index)
 			var distance := previous.distance_to(other)
 			map_rect.position += (event.position - previous) * 0.5
 			if distance > 0:
@@ -163,3 +173,11 @@ func _drag(point: Vector2, relative: Vector2) -> void:
 		moved = true
 		map_rect.position += relative
 		_clamp_pan()
+
+
+# The second finger's position, found without building arrays on every drag event.
+func _other_touch(index: int) -> Vector2:
+	for key in touches:
+		if key != index:
+			return touches[key]
+	return touches[index]

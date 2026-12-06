@@ -51,6 +51,6 @@ func _run() -> void:
 	_touch(map, 1, Vector2.ZERO, false)
 	var milliseconds: float = frames.reduce(func(sum, value): return sum + value, 0.0) / FRAMES
 	frames.sort()
-	print("Pan and pinch at 915×412: %.2f FPS, %.2f ms mean, %.2f ms p95 (%d frames)" %
-		[1000.0 / milliseconds, milliseconds, frames[227], FRAMES])
+	print("Pan and pinch at 915×412: %.2f FPS, %.2f ms mean, %.2f ms p95, %.2f ms worst (%d frames)" %
+		[1000.0 / milliseconds, milliseconds, frames[227], frames[FRAMES - 1], FRAMES])
 	quit(int(milliseconds > 1000.0 / 60.0))
