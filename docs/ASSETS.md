@@ -138,6 +138,17 @@ Regenerate with `node tools/export_flags.mjs` or verify with `node tools/export_
 - `SIC`, `SND`, `SOK`, `SPA`, `SWE`, `SWI`, `TEX`, `TRN`, `TUN`, `TUS`, `UCA`, `UKR`, `URU`, `USA`, `VNZ`
 - `WUR`, `YEM`, `ZUL`
 
+## Province boundary data (GIS1d, 6 Dec 2026)
+
+| Source | Licence | Reachable from the build environment | Used for | Period |
+|---|---|---|---|---|
+| Natural Earth 10m admin-1 states and provinces (`data/geo/boundaries/ne_10m_admin1_simplified.geojson`, simplified to about 1 km, properties reduced) | Public domain ([LICENSE.md](https://github.com/nvkelso/natural-earth-vector/blob/master/LICENSE.md)) | Yes (raw.githubusercontent.com, 4,596 features, 251 countries) | Modern admin-1 boundaries; approximation only for 1836–1936 | Modern (about 2020) |
+| Cliopatria (Seshat, Zenodo 13363121) | CC BY 4.0 (credit required) | **No**: zenodo.org blocked | Would give historical polity boundaries | 3400 BCE–2024 CE |
+| OpenHistoricalMap | CC0 (copyright page); feature tags vary | **No**: openhistoricalmap.org and overpass blocked | Historical boundaries | Any |
+| CShapes 2.0 | Excluded: cshapes package is GPL (>= 2) | Not used | — | — |
+| aourednik/historical-basemaps | GPL; excluded by project rule | Not used | — | — |
+
+Result: no license-clean historical boundary set could be downloaded here. Natural Earth is the only one reached.
 ## Cliopatria polity boundaries (GIS1e, 6 Dec 2026)
 - Source: Cliopatria (Seshat Global History Databank, Zenodo 13363121), CC BY 4.0. Credit in NOTICE.md. Read from `/mnt/project-files/data/cliopatria/` (uploaded by the owner).
 - Used: 149 polities active in 1836 (`data/geo/boundaries/cliopatria_1836_polities.geojson`), and the province shapes derived from them (`provinces_1836_cliopatria.geojson`, 402 features).
