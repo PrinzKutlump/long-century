@@ -51,6 +51,22 @@ def approximate(method):
     return method != "single_polity"
 
 
+def neighbours(features):
+    """Each inhospitable province takes the colour of the colonizable province with the longest
+    shared border; if it has none within 1 km, the nearest colonizable province."""
+    shapes = {f["properties"]["id"]: shape(f["geometry"]) for f in features}
+    ok = [k for k, f in zip(shapes, features) if f["properties"]["terrain"] == "colonizable"]
+    out = {}
+    for f in features:
+        pid = f["properties"]["id"]
+        if f["properties"]["terrain"] != "inhospitable":
+            continue
+        g = shapes[pid].buffer(1.0)
+        touching = [(shapes[o].intersection(g).area, o) for o in ok if shapes[o].intersects(g)]
+        out[pid] = max(touching)[1] if touching else min((shapes[o].distance(shapes[pid]), o) for o in ok)[1]
+    return out
+
+
 def main():
     data = json.load(open(SRC, encoding="utf-8"))
     features, report = [], []
@@ -70,6 +86,10 @@ def main():
                          "geometry": mapping(geom)})
         report.append([props["id"], props["name"], props["polity_1836"], props["method"],
                        "yes" if approx else "no", terrain, round(geom.area)])
+    nb = neighbours(features)
+    for f in features:
+        if f["properties"]["id"] in nb:
+            f["properties"]["neighbour_id"] = nb[f["properties"]["id"]]
     with open(OUT, "w", encoding="utf-8") as fh:
         json.dump({"type": "FeatureCollection", "crs_note": "Miller km, R=6371.0088",
                    "features": features}, fh, separators=(",", ":"))
