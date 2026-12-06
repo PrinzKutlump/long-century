@@ -6,8 +6,9 @@ name: gemini-review
 
 on:
   pull_request:
-    types: [opened, ready_for_review]
+    types: [labeled, ready_for_review]
     branches: [main]
+# Token saving (Dec 2026): the review runs only when a PR carries the `gemini` label, so it stops spending the daily free quota on every PR.
 
 permissions:
   contents: read
@@ -20,7 +21,7 @@ concurrency:
 
 jobs:
   review:
-    if: github.event.pull_request.head.repo.full_name == github.repository && !github.event.pull_request.draft
+    if: github.event.pull_request.head.repo.full_name == github.repository && !github.event.pull_request.draft && (github.event.action != 'labeled' || github.event.label.name == 'gemini') && contains(github.event.pull_request.labels.*.name, 'gemini')
     runs-on: ubuntu-latest
     timeout-minutes: 8
     env:

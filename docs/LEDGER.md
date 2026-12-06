@@ -3,7 +3,7 @@
 Generated from docs/LEDGER.json by tools/ledger.py. Do not edit by hand.
 Rules: docs/DEV_WORKFLOW.md section 'Feature ledger'. Done rows stay forever for later audits.
 
-Totals: done 44, partial 23, missing 9, unverified 78, closed 2  (audited 2026-11-25)
+Totals: done 44, partial 23, missing 9, unverified 83, closed 2  (audited 2026-11-25)
 
 ## A. Devlet-i Aliyye asks (Ottoman 1911+ game) as carried into the Long Century
 
@@ -163,3 +163,8 @@ Totals: done 44, partial 23, missing 9, unverified 78, closed 2  (audited 2026-1
 | B121 | Prepare a comprehensive phone test when current changes are complete | unverified | from owner, chat 5 Dec 2026 (#725) |  |
 | B122 | Move The Long Century to Godot (owner's words: 'lets go for godot'), replacing B20 (keep the JS engine; Godot only if the map failed the A56 test). Plan: docs/GODOT_PLAN.md | unverified | from owner, Claude chat 5 Dec 2026, #730, after the cost review on #729; owner chose C# for the simulation and GDScript for screens and map (5 Dec 2026, decision in the Claude thread) |  |
 | B123 | Stop development of the JS game, abolish save compatibility, port everything to Godot and rework every plan for Godot (owner's words: 'stop current development on previous game and abolish save compatibility. port everything to godot and rework every pplan forgodot') | unverified | from owner, Claude chat 5 Dec 2026, #730 |  |
+| B125 | Review the 'Anatomy of a grand strategy game' devlog for ideas that could improve The Long Century; no gameplay change until the owner picks ideas to adopt (owner's words: 'review the Anatomy of a grand strategy game devlog for ideas') | unverified | from owner, Claude chat 5 Dec 2026 (#729) |  |
+| B126 | Figma designs must be real 3D and rich, not flat engraved line art (owner, 5 Dec 2026: 'figma icon and screens are better but dont look 3 d and engraved i want a design that is real 3d and rich') | unverified | from owner, Claude chat 5 Dec 2026 (#728) |  |
+| B119 | Add Kimi (Moonshot) as a fourth implementing agent through its GitHub connection: instructions and start file in the repo so tasks can be given. Owner, 2 Dec 2026. | unverified | from owner, Claude chat 2 Dec 2026 |  |
+| B127 | Keep the coordination board clean: planner triage of owner asks and ledger rows that have no ticket, every session (owner's standing rule, docs/COORDINATION.md section 3 step 3) | unverified | from project planner rule, Claude chat 6 Dec 2026 (coordinator relay) |  |
+| B124 | Cut wasted tokens and CI runs: path-filter the JS Android job on push, Gemini review only on the gemini label, JS-only nightly jobs weekly, auto-merge check hourly, short agent quickstart (token audit from the owner, 6 Dec 2026) | unverified | from owner, Claude thread 'Cut wasted tokens in workflow', 6 Dec 2026, via coordinator; ticket #789 |  |
