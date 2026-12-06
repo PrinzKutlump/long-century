@@ -6,7 +6,7 @@ const Picker = preload("res://map/picker.gd")
 const SHADER = preload("res://map/province_map.gdshader")
 const MAP_DIR = "res://map/generated/"
 const TAP_SLOP = 12.0
-const MAX_ZOOM = 12.0
+const MAX_ZOOM = 24.0  # GD4: doubled after the 3,000-province stress test (needs about 24x)
 
 var picker := Picker.new()
 var province_index: Array

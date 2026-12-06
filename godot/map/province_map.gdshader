@@ -57,6 +57,30 @@ vec4 edge_colour(int p0, int p1, int p2, int p3, vec2 t, float lead_per_pixel) {
 	return second < 0 ? colour : mix(colour_of(second), colour, blend);
 }
 
+// Owner without the selection highlight, for border tests.
+int owner_of(int province) {
+	return int(round(texelFetch(province_owners, ivec2(province % 256, province / 256), 0).r * 255.0));
+}
+
+// GD4 borders, in screen pixels: province lines about 1 px, country lines about 2 px.
+// The four cardinal neighbours at a fixed texel distance are compared with the centre.
+// vec2(x, y): x = any border line (province or coast), y = a border between two nations.
+vec2 border_at(ivec2 centre, int province, int owner, int reach, ivec2 size) {
+	vec2 found = vec2(0.0);
+	for (int d = 0; d < 4; d++) {
+		ivec2 step = d == 0 ? ivec2(reach, 0) : d == 1 ? ivec2(-reach, 0) : d == 2 ? ivec2(0, reach) : ivec2(0, -reach);
+		int other = province_at(centre + step, size);
+		if (other != province) {
+			found.x = 1.0;
+			// Nation border only where both sides are land; ocean edges are coasts.
+			if (other != 0 && province != 0 && owner_of(other) != owner) {
+				found.y = 1.0;
+			}
+		}
+	}
+	return found;
+}
+
 void fragment() {
 	ivec2 size = textureSize(province_ids, 0);
 	vec2 texel = UV * vec2(size) - 0.5;
@@ -64,12 +88,26 @@ void fragment() {
 	vec2 t = texel - cell;
 	// Derivatives taken here, outside any branch; the vote lead changes by about 2 per ID pixel.
 	vec2 texels_per_pixel = fwidth(texel);
-	float lead_per_pixel = 2.0 * max(texels_per_pixel.x, texels_per_pixel.y);
+	float per_pixel = max(texels_per_pixel.x, texels_per_pixel.y);
+	float lead_per_pixel = 2.0 * per_pixel;
 	ivec2 origin = ivec2(cell);
 	int p0 = province_at(origin, size);
 	int p1 = province_at(origin + ivec2(1, 0), size);
 	int p2 = province_at(origin + ivec2(0, 1), size);
 	int p3 = province_at(origin + ivec2(1, 1), size);
 	// Inside a province (most of the screen): one owner lookup, no blending.
-	COLOR = p0 == p1 && p0 == p2 && p0 == p3 ? colour_of(key_of(p0)) : edge_colour(p0, p1, p2, p3, t, lead_per_pixel);
+	vec4 colour = p0 == p1 && p0 == p2 && p0 == p3 ? colour_of(key_of(p0)) : edge_colour(p0, p1, p2, p3, t, lead_per_pixel);
+
+	// Thin lines are drawn at about 1 screen pixel, nation lines at about 2 (GD4).
+	int province_reach = max(1, int(ceil(0.5 * per_pixel)));
+	int nation_reach = max(1, int(ceil(per_pixel)));
+	vec2 province_edge = border_at(origin, p0, owner_of(p0), province_reach, size);
+	vec2 nation_edge = border_at(origin, p0, owner_of(p0), nation_reach, size);
+	vec4 ink = vec4(0.10, 0.09, 0.07, 1.0);
+	if (nation_edge.y > 0.0) {
+		colour = mix(colour, ink, 0.85);
+	} else if (province_edge.x > 0.0) {
+		colour = mix(colour, ink, 0.35);
+	}
+	COLOR = colour;
 }
