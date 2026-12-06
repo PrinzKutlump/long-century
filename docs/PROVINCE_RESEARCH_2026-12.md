@@ -1,23 +1,23 @@
 # Province research, 1836-1936 (GIS1)
 
-Status: research draft. Owner confirmed the count on 6 Dec 2026 (decision card). Ledger row B143 (was GIS1 in drafts).
+Status: research draft. Owner set the count to 415 on 6 Dec 2026 (after a first choice of 400 on the decision card, then changed: do not cut Europe or the Americas). Ledger row B143 (was GIS1 in drafts).
 
 ## 1. Final count
 
-**400 provinces**, as already in the plan, rebalanced by population. The owner chose this option on the decision card on 6 Dec 2026.
+**415 provinces**: the current 400 plus 15 added in East and South-East Asia, by population. Owner change on 6 Dec 2026: Europe and the Americas are not cut.
 
 | Region | Now (data/provinces/plan.csv) | Confirmed | Change | Reason |
 |---|---|---|---|---|
-| Europe | 150 | 140 | -10 | 23% of 1836 population, 37% of provinces. Still dense for play. |
+| Europe | 150 | 150 | 0 | 23% of 1836 population, 37% of provinces. Kept dense for play. |
 | East and South-East Asia | 55 | 70 | +15 | 49% of population, 14% of provinces. Largest under-count. |
-| Americas | 60 | 55 | -5 | 4.5% of population, 15% of provinces. |
+| Americas | 60 | 60 | 0 | 4.5% of population, 15% of provinces. Kept per owner. |
 | South Asia | 50 | 50 | 0 | 14% of population, 12.5% of provinces. Already close. |
 | Ottoman lands and Middle East | 45 | 45 | 0 | 3.7% of population; strategic weight kept. |
 | Africa | 25 | 25 | 0 | 4.5% of population; sparse interior kept per brief. |
 | Russia in Asia and Central Asia | 15 | 15 | 0 | 1% of population; sparse Siberia kept per brief. |
-| **Total** | **400** | **400** | **0** | |
+| **Total** | **400** | **415** | **+15** | |
 
-The 15 moves are **not yet made** in `plan.csv`. Choosing which Europe and Americas provinces merge, and how to split East Asia, needs the full list. That is the next ticket.
+The 15 additions are **not yet made** in `plan.csv`. Splitting East Asia into 15 more provinces needs the full list. That is ticket GIS1b.
 
 ## 2. Sizing rule (to check)
 
@@ -72,7 +72,7 @@ Missing owners:
 
 ## 6. Candidate additions (not in plan)
 
-Each is an owner decision because each adds a province and the count is fixed at 400:
+Each is an owner decision because each adds a province and the count is 415 (any addition or swap changes it):
 - Hawaii (1898 annexed); Samoa, Fiji, Tonga, Papua (Pacific)
 - Liberia (independent throughout)
 - Hong Kong (British 1842 and 1860)
@@ -89,7 +89,7 @@ Candidate additions would replace existing provinces. They are listed here, not 
 ## 7. Next steps
 
 1. Owner review of this note.
-2. Ticket GIS1b: apply the rebalance to `plan.csv` (15 merges: 10 in Europe, 5 in the Americas; 15 splits in East Asia) and fix the audit items in section 5.
+2. Ticket GIS1b: add 15 provinces in East and South-East Asia to `plan.csv` (total 415) and fix the audit items in section 5.
 3. Source-check the medium-confidence transfers and move them to high or drop them.
 4. Add the Cliopatria entry to NOTICE.md before using its data.
 5. GIS2 (#845) consumes the final `plan.csv`.
