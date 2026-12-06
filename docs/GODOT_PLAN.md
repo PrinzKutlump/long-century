@@ -147,6 +147,49 @@ Milestones end on progress, not dates (owner, B75). The dates are estimates for 
 
 Only G0 and G1 tickets (and GD6, GD7) carry the `ready` label now. The rest wait in the backlog until the gate before them holds.
 
+## 8a. Who does which ticket (owner, 6 Dec 2026, ledger B140, ticket #830)
+
+Owner's ask: split the parts between Codex and Claude by how well each works. Claude reviews every Codex PR; the owner merges every PR.
+
+What the work so far shows (5 to 6 Dec, a small sample):
+- **Claude**: GD6 and GD7 (data export, and a state dump that matched the JS pin on the first run); the map fixes after the A56 test (three PRs in one day, GD3a to GD3c); review of Codex's GD3 with fixes pushed.
+- **Codex**: GD1 (APK built green first time), GD2 (C# running on the A56, owner's test passed), GD18 (UI foundation), GD10 (port in PR 828). GD3's draft needed Claude's fixes before it could merge.
+- **Owner rule (6 Dec)**: the ports GD10 to GD17 and all screens go to Codex; Claude reviews them.
+
+| Ticket | Who | Why, in one line |
+|---|---|---|
+| GD4 #737 | Claude | already claimed, PR 827 open |
+| GD5 #738 | Owner | phone test on the A56 |
+| GD9 #742 | Claude | already in progress (split into smaller PRs first); exact maths and parity checks |
+| GD10 #743 | Codex | claimed, PR 828 open |
+| GD11 to GD17 #744 to #750 | Codex | long, repetitive ports in a strict chain; owner's rule; Claude checks each with the parity diff |
+| GD19 to GD24 #752 to #757 | Codex | screens and sheets; owner's rule; Codex built the UI foundation |
+| GD25 saves #758 | **Claude** (moved from Codex) | a wrong byte breaks every save; Claude's byte-exact state dump and round-trip tests fit this |
+| GD26 sound #759 | Codex | small, Haiku-sized work |
+| GD27 Android #760 | Codex | Codex made the first APK and the A56 C# build |
+| GD28 armies on the map #761 | **Claude** (moved from Codex) | map and shader work; Claude fixed the map shader after the A56 test |
+| GD29 parity audit #762 | Claude | checking done ledger rows against the JS reference |
+| GD30 switch #763 | Owner | Gate 3 phone test |
+
+Labels: #758 and #761 moved from `for:codex` to `for:claude`. Nothing else moved. Tickets with a claim or an open PR were left alone.
+
+Parallel work, without merge conflicts:
+- Each port or screen PR touches only its own files (one C# module per ticket under `sim/`, one scene folder under `godot/`).
+- Shared files (`project.godot`, export settings, `.github/workflows/godot.yml`, the shared state class) are edited by one PR at a time. The PR that merges second rebases.
+- Merge order, as the ticket chain requires:
+  1. GD4 PR 827 (Claude) at any time; it touches only the map.
+  2. Finish GD9 (#742). Already merged: econ parts 1 to 3 (PRs 805, 807, 813, 814, 817, 820, 824). Still open: ledger PR 826 and calibrate check PR 829 (#825). Then close #742.
+  3. GD10 PR 828 (Codex) starts only after GD9 is merged (ticket #743 says so). Claude reviews it, and the owner merges it.
+  4. Codex starts GD11 (#744) after GD10 merges, then GD12 to GD17 in order.
+  5. Screens (GD19 onward) wait for gate G2 as the plan says.
+
+Review rules:
+- Claude reviews every Codex PR against its ticket's acceptance checks and the lockstep parity diff.
+- Codex reviews Claude's PRs (GD4, GD9, GD25, GD28, GD29) with a separate review pass, before the owner merges.
+- The owner merges.
+
+Re-check after GD11 and GD25 merge. If a Codex port needs more than two review rounds, the next port moves to Claude. If Claude's saves or map work needs more fixes than planned, the next such ticket moves to Codex.
+
 ## 9. Risks
 
 - **A long port with nothing new to show.** Mitigation: the map prototype in G1 gives the owner something to hold in January; screens start in February on the ported parts.
