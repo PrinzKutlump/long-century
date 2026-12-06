@@ -55,6 +55,9 @@ func _ready() -> void:
 	map_rect.size = Vector2(picker.size)
 	map_rect.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(map_rect)
+	var borders = preload("res://map/borders.gd").new()
+	map_rect.add_child(borders)
+	borders.setup(self)
 	static_map_bytes = picker.ids.size() + picker.size.x * picker.size.y * 4 + 65536 + 1024
 	get_viewport().size_changed.connect(_on_resize)
 	_fit()

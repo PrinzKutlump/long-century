@@ -57,6 +57,13 @@ jobs:
         run: |
           python3 -m pip install Pillow==11.3.0
           python3 godot/map/bake.py
+          # Stress test branch only: split into ~3000 provinces and bake border lines.
+          python3 -m pip install numpy scipy scikit-image
+          cp -r godot/map/generated /tmp/base
+          python3 godot/map/stress/split.py /tmp/base godot/map/generated 3000
+          python3 godot/map/stress/lines.py godot/map/generated
+          python3 godot/map/stress/meshbake.py godot/map/generated
+          rm godot/map/generated/borders.json
       - name: Export debug APK
         run: |
           mkdir -p "$RUNNER_TEMP/apk"
