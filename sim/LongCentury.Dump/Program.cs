@@ -33,6 +33,7 @@ Money.Register();
 Freight.Register();
 Investment.Register();
 Economy.Register();
+LandRevenue.Register();
 Bonuses.Register();
 Calibration.Register();
 EconCore.Register();
