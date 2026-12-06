@@ -1032,6 +1032,13 @@
    "ask": "Figma designs must be real 3D and rich, not flat engraved line art (owner, 5 Dec 2026: 'figma icon and screens are better but dont look 3 d and engraved i want a design that is real 3d and rich')",
    "status": "unverified",
    "note": "from owner, Claude chat 5 Dec 2026 (#728)"
+  },
+  {
+   "id": "B119",
+   "ask": "Add Kimi (Moonshot) as a fourth implementing agent through its GitHub connection: instructions and start file in the repo so tasks can be given. Owner, 2 Dec 2026.",
+   "status": "unverified",
+   "note": "from owner, Claude chat 2 Dec 2026",
+   "waits": "Parked on PR #539 (not mergeable yet: conflicts with main, apk check red). When #539 merges, drop this duplicate row and keep the one from #539."
   }
  ]
 }
