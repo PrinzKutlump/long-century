@@ -7,9 +7,25 @@ from pathlib import Path
 from PIL import Image, ImageDraw
 
 ROOT = Path(__file__).resolve().parents[2]
-OUT = Path(__file__).resolve().parent / "generated"
+HERE = Path(__file__).resolve().parent
+OUT = HERE / "generated"
 WIDTH = 4096
 UNOWNED_COLOUR = "#7d7a6e"
+RELIEF_IMPORT = """[remap]
+
+importer="texture"
+type="CompressedTexture2D"
+
+[params]
+
+compress/mode=0
+compress/high_quality=false
+mipmaps/generate=false
+detect_3d/compress_to=0
+process/fix_alpha_border=false
+process/premult_alpha=false
+process/size_limit=0
+"""
 IMPORT = """[remap]
 
 importer="texture"
@@ -158,6 +174,12 @@ def main():
     image.save(OUT / "province_ids.png")
     # IDs must stay byte-exact: no VRAM compression, no mipmaps, no sRGB fix-ups.
     (OUT / "province_ids.png.import").write_text(IMPORT)
+    # Land relief overlay (GD4), committed as godot/map/relief.png by relief_bake.py.
+    # Optional: the map runs without it.
+    relief = HERE / "relief.png"
+    if relief.exists():
+        (OUT / "relief.png").write_bytes(relief.read_bytes())
+        (OUT / "relief.png.import").write_text(RELIEF_IMPORT)
     (OUT / "province_index.json").write_text(json.dumps({
         "provinces": records,
         "palette": ["#18303a", *countries.values(), UNOWNED_COLOUR],

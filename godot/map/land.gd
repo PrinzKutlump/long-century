@@ -26,6 +26,8 @@ var selected := 0
 var line_scale := 1.0
 var mesh: ArrayMesh
 var labels: Array = []
+var relief: Texture2D
+var relief_size := Vector2.ZERO
 var labels_on := true  # off while zooming; names come back once the zoom settles
 var label_generation := 0
 var width_cache := {}  # font size -> label widths, so zooming does not re-measure text
@@ -65,6 +67,13 @@ func set_selected(province: int) -> void:
 		_rebuild_mesh()
 
 
+# Relief is a land-only overlay; it fades in as the player zooms past the fit view (GD4).
+func set_relief(texture: Texture2D, map_size: Vector2) -> void:
+	relief = texture
+	relief_size = map_size
+	queue_redraw()
+
+
 # Called when the zoom changes: lines and labels keep their size on screen.
 func set_zoom(zoom: float, fit: float = 1.0) -> void:
 	line_scale = 1.0 / maxf(zoom, 0.0001)
@@ -102,6 +111,10 @@ func _rebuild_mesh() -> void:
 func _draw() -> void:
 	if mesh != null:
 		draw_mesh(mesh, null)
+	if relief != null:
+		var fade := clampf((detail - 1.0) / 2.0, 0.0, 1.0)
+		if fade > 0.0:
+			draw_texture_rect(relief, Rect2(Vector2.ZERO, relief_size), false, Color(1, 1, 1, fade))
 	for kind in EDGE_STYLE:
 		var style: Array = EDGE_STYLE[kind]
 		var points: PackedVector2Array = edge_points.get(kind, PackedVector2Array())
