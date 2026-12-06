@@ -3,7 +3,7 @@
 Generated from docs/LEDGER.json by tools/ledger.py. Do not edit by hand.
 Rules: docs/DEV_WORKFLOW.md section 'Feature ledger'. Done rows stay forever for later audits.
 
-Totals: done 44, partial 23, missing 9, unverified 81, closed 2  (audited 2026-11-25)
+Totals: done 44, partial 23, missing 9, unverified 82, closed 2  (audited 2026-11-25)
 
 ## A. Devlet-i Aliyye asks (Ottoman 1911+ game) as carried into the Long Century
 
@@ -173,3 +173,4 @@ Totals: done 44, partial 23, missing 9, unverified 81, closed 2  (audited 2026-1
 | B130 | Glass or old-book look for menus and panels, added after gate G2 (parity). Old JS tickets A18 #41 and the liquid-glass idea carried over to Godot UI (GD18 #751 styling pass) | unverified | from owner, decision card 6 Dec 2026 (chose 'Do after gate G2'), via project thread |  |
 | B131 | Adaptive music that changes by era, region and mood, with short stings, in the Godot sound phase (GD26 #759, G5). Old JS tickets WOW3 #189 and WOW4 #190 carried over | unverified | from owner, decision card 6 Dec 2026 (chose 'Add to G5 sound plan'), via project thread |  |
 | B132 | Period newspaper, almanac and history tips on the loading screen, in the Godot screens phase (GD23 #756 for the newspaper and almanac, GD24 #757 for the loading screen). Old JS tickets NEWS1 #119, LOAD1 #118, WOW9 #195 carried over | unverified | from owner, decision card 6 Dec 2026 (chose 'Add to G4 screens now'), via project thread |  |
+| B133 | Tap-to-explain numbers (tap a key number to see its causes) and confirm-before-costly-or-irreversible orders, in the Godot screens phase (GD19 #752). Old JS tickets CAUSE1 #122, FE9 #604, QOL-M2a #290 carried over | unverified | from owner, decision card 6 Dec 2026 (chose 'Add to G4 screens now'), via project thread |  |
