@@ -35,6 +35,18 @@ def project(geom):
     return unary_union(out)
 
 
+# Terrain class (owner, 6 Dec 2026): inhospitable land is not a province for colonisation; it is
+# drawn in the colour of its neighbour. Proposed for owner review; the list is data, not rules.
+INHOSPITABLE = {
+    "Canadian Arctic & Alaska": "proposed: Arctic tundra",
+    "Greenland": "proposed: ice sheet",
+    "The Libyan Desert": "proposed: hyper-arid desert",
+    "The Western Sahara": "proposed: desert",
+    "Yakutsk": "proposed: permafrost, very cold",
+}
+# The Kalahari & SWA is proposed colonizable (semi-arid, settled by Germany from 1884).
+
+
 def approximate(method):
     return method != "single_polity"
 
@@ -48,19 +60,22 @@ def main():
         geom = unary_union([p for p in (geom.geoms if hasattr(geom, "geoms") else [geom])
                             if p.geom_type == "Polygon" and p.area >= MIN_KM2]) if not geom.is_empty else geom
         approx = approximate(props["method"])
+        terrain = "inhospitable" if props["name"] in INHOSPITABLE else "colonizable"
         features.append({"type": "Feature",
                          "properties": {"id": props["id"], "name": props["name"],
                                         "polity_1836": props["polity_1836"], "method": props["method"],
-                                        "approximate": approx, "area_km2": round(geom.area)},
+                                        "approximate": approx, "terrain": terrain,
+                                        "terrain_note": INHOSPITABLE.get(props["name"], ""),
+                                        "area_km2": round(geom.area)},
                          "geometry": mapping(geom)})
         report.append([props["id"], props["name"], props["polity_1836"], props["method"],
-                       "yes" if approx else "no", round(geom.area)])
+                       "yes" if approx else "no", terrain, round(geom.area)])
     with open(OUT, "w", encoding="utf-8") as fh:
         json.dump({"type": "FeatureCollection", "crs_note": "Miller km, R=6371.0088",
                    "features": features}, fh, separators=(",", ":"))
     with open(REPORT, "w", encoding="utf-8", newline="") as fh:
         w = csv.writer(fh)
-        w.writerow(["id", "name", "polity_1836", "method", "approximate", "area_km2"])
+        w.writerow(["id", "name", "polity_1836", "method", "approximate", "terrain", "area_km2"])
         w.writerows(report)
     print(f"features {len(features)}, approximate {sum(1 for r in report if r[4] == 'yes')}")
 
