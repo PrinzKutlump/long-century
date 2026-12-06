@@ -24,6 +24,25 @@ func _run() -> void:
 		push_error("Map exceeds the static memory budget")
 		quit(1)
 		return
+	if not _keeps_view_on_resize(map):
+		quit(1)
+		return
 	print("Selected %d province centres at 915×412, %d bytes estimated static map memory" %
 		[map.province_index.size(), map.static_map_bytes])
 	quit()
+
+
+# GD3a: a window size change (Android system bars) must not reset the player's zoom.
+func _keeps_view_on_resize(map) -> bool:
+	map._zoom_at(Vector2(457, 206), 4.0)
+	var zoom_before: float = map.zoom
+	var centre_before: Vector2 = (map.get_viewport_rect().size * 0.5 - map.map_rect.position) / map.zoom
+	root.size = Vector2i(915, 380)
+	map._on_resize()
+	var centre_after: Vector2 = (map.get_viewport_rect().size * 0.5 - map.map_rect.position) / map.zoom
+	root.size = Vector2i(915, 412)
+	map._on_resize()
+	if absf(map.zoom - zoom_before) > 0.0001 or centre_after.distance_to(centre_before) > 1.0:
+		push_error("Resize reset the view: zoom %.3f to %.3f" % [zoom_before, map.zoom])
+		return false
+	return true

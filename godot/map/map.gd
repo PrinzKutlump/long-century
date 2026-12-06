@@ -6,6 +6,7 @@ const Picker = preload("res://map/picker.gd")
 const SHADER = preload("res://map/province_map.gdshader")
 const MAP_DIR = "res://map/generated/"
 const TAP_SLOP = 12.0
+const MAX_ZOOM = 12.0
 
 var picker := Picker.new()
 var province_index: Array
@@ -19,6 +20,7 @@ var moved := false
 var mouse_down := false
 var zoom := 1.0
 var fit_scale := 1.0
+var last_screen := Vector2.ZERO
 # Test-build readout for the A56 phone test (GD5): selected province and frame rate.
 var readout := Label.new()
 var selected_tag := ""
@@ -52,7 +54,7 @@ func _ready() -> void:
 	map_rect.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(map_rect)
 	static_map_bytes = picker.ids.size() + picker.size.x * picker.size.y * 4 + 65536 + 1024
-	get_viewport().size_changed.connect(_fit)
+	get_viewport().size_changed.connect(_on_resize)
 	_fit()
 	if OS.is_debug_build():
 		var layer := CanvasLayer.new()
@@ -68,6 +70,21 @@ func _fit() -> void:
 	zoom = fit_scale
 	map_rect.scale = Vector2.ONE * zoom
 	map_rect.position = (screen - map_rect.size * zoom) * 0.5
+	last_screen = screen
+
+
+# Android resizes the window when system bars or the keyboard show; keep the player's view.
+func _on_resize() -> void:
+	var screen := get_viewport_rect().size
+	if map_rect.size.x <= 0 or screen.x <= 0:
+		return
+	var centre := (last_screen * 0.5 - map_rect.position) / zoom
+	fit_scale = minf(screen.x / map_rect.size.x, screen.y / map_rect.size.y)
+	zoom = clampf(zoom, fit_scale, fit_scale * MAX_ZOOM)
+	map_rect.scale = Vector2.ONE * zoom
+	map_rect.position = screen * 0.5 - centre * zoom
+	last_screen = screen
+	_clamp_pan()
 
 
 func _clamp_pan() -> void:
@@ -78,7 +95,7 @@ func _clamp_pan() -> void:
 
 
 func _zoom_at(point: Vector2, multiplier: float) -> void:
-	var next := clampf(zoom * multiplier, fit_scale, fit_scale * 12.0)
+	var next := clampf(zoom * multiplier, fit_scale, fit_scale * MAX_ZOOM)
 	map_rect.position = point - (point - map_rect.position) * (next / zoom)
 	zoom = next
 	map_rect.scale = Vector2.ONE * zoom
