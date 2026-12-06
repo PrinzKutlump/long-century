@@ -1,0 +1,414 @@
+map_id,name,terrain,neighbour_id,sim_province_id,rule,approximate
+ADD,Abyssinia (Ethiopia),colonizable,,ADD,largest overlap,False
+ADE,Aden & Hadhramaut,colonizable,,MOG,largest overlap,True
+ADN,Adana & Cilicia,colonizable,,DAM,largest overlap,True
+AGR,Agra & Middle Doab,colonizable,,DEL,largest overlap,True
+AKM,Central Kazakh Steppe (Akmolinsk),colonizable,,ORE,largest overlap,True
+ALB,Albania,colonizable,,SAL,largest overlap,True
+ALG,Algeria,colonizable,,ALG,largest overlap,True
+ALL,Allahabad & Benares,colonizable,,LON,nearest old shape,True
+ALM,Alabama & Mississippi,colonizable,,NOL,largest overlap,True
+ALP,Aleppo & Alexandretta,colonizable,,DAM,largest overlap,True
+ALS,Alsace,colonizable,,LOR,largest overlap,True
+AMI,Amazonia,colonizable,,LPZ,largest overlap,True
+AND,Andalusia,colonizable,,AND,largest overlap,True
+ANH,Anhalt & Brunswick,colonizable,,BER,largest overlap,False
+ANK,Central Anatolia (Ankara),colonizable,,ANK,largest overlap,True
+ANP,Anhui,colonizable,,NAN,largest overlap,True
+APU,Apulia & Basilicata,colonizable,,NAP,largest overlap,True
+ARA,Aragon,colonizable,,CAT,largest overlap,True
+ARC,Canadian Arctic & Alaska,inhospitable,BCN,ORG,largest overlap,True
+ARK,Russian North,colonizable,,FIN,largest overlap,True
+ARM,Eastern Armenia & Kars,colonizable,,TIF,largest overlap,True
+ASM,Assam Valley,colonizable,,AVA,largest overlap,True
+ASU,Paraguay,colonizable,,BUE,largest overlap,False
+ASW,Upper Egypt,colonizable,,ASW,largest overlap,True
+ATH,Attica & Central Greece,colonizable,,ATH,largest overlap,True
+AUI,Central Australia & Outback,colonizable,,AUI,largest overlap,True
+AUV,Auvergne & Limousin,colonizable,,LYO,largest overlap,True
+AVA,Upper Burma (Ava),colonizable,,AVA,largest overlap,True
+AZB,Azerbaijan & Dagestan,colonizable,,TIF,largest overlap,True
+AZR,Iranian Azerbaijan,colonizable,,BAG,largest overlap,True
+BAD,Baden,colonizable,,STU,largest overlap,True
+BAG,Baghdad,colonizable,,BAG,largest overlap,True
+BAH,Bahia & Pernambuco,colonizable,,RIO,largest overlap,True
+BCN,British Columbia,colonizable,,ORG,largest overlap,True
+BDX,Guyenne & Gascony,colonizable,,BDX,largest overlap,True
+BER,Brandenburg,colonizable,,BER,largest overlap,True
+BIH,Bihar,colonizable,,CAL,largest overlap,True
+BKH,Bukhara,colonizable,,BKH,largest overlap,False
+BKK,Central & Southern Siam,colonizable,,SGN,largest overlap,False
+BKV,Bukovina,colonizable,,GAL,largest overlap,True
+BLC,Baluchistan & Kalat,colonizable,,SND,largest overlap,True
+BLM,Grão-Pará,colonizable,,RIO,largest overlap,True
+BNT,Banat & Vojvodina,colonizable,,HUN,largest overlap,True
+BOG,New Granada (Bogotá),colonizable,,LIM,largest overlap,True
+BOH,Bohemia,colonizable,,DRE,largest overlap,True
+BOM,Bombay & the Konkan,colonizable,,HYD,largest overlap,True
+BOR,Borneo,colonizable,,AUI,largest overlap,False
+BRB,Southern Netherlands,colonizable,,HOL,largest overlap,True
+BRG,Burgundy & Franche-Comté,colonizable,,LOR,largest overlap,True
+BRS,Hüdavendigâr (Bursa),colonizable,,SMY,largest overlap,True
+BRT,Brittany,colonizable,,BDX,largest overlap,True
+BRU,Brabant & Wallonia,colonizable,,BRU,largest overlap,True
+BSB,Bessarabia,colonizable,,BUC,largest overlap,True
+BSN,Bosnia,colonizable,,BSN,largest overlap,True
+BSQ,Basque Country & Navarre,colonizable,,MAD,largest overlap,True
+BSR,Basra,colonizable,,RIY,largest overlap,True
+BUC,Wallachia,colonizable,,BUC,largest overlap,True
+BUE,Buenos Aires & the Pampas,colonizable,,PAT,nearest old shape,True
+CAI,Lower Egypt,colonizable,,ASW,largest overlap,True
+CAL,Calcutta & Presidency,colonizable,,CEY,nearest old shape,False
+CAN,Guangdong,colonizable,,CAN,nearest old shape,True
+CAT,Catalonia,colonizable,,MAD,largest overlap,False
+CCS,Venezuela (Caracas),colonizable,,AMI,largest overlap,False
+CEJ,Maranhão & Ceará,colonizable,,RIO,largest overlap,True
+CEY,Maritime Ceylon,colonizable,,CEY,nearest old shape,True
+CGO,The Congo Basin,colonizable,,KAL,largest overlap,False
+CGR,Chhattisgarh,colonizable,,HYD,largest overlap,True
+CHB,Chubu,colonizable,,EDO,largest overlap,True
+CHG,Sichuan,colonizable,,CHG,largest overlap,True
+CHH,Northern Mexico,colonizable,,CHH,largest overlap,True
+CHM,Champagne,colonizable,,PAR,largest overlap,True
+CHP,Southern Chile (Araucanía),colonizable,,PAT,largest overlap,True
+CHR,Chernigov & Poltava,colonizable,,UKR,largest overlap,True
+CHT,Chota Nagpur,colonizable,,CAL,largest overlap,True
+CHU,Chugoku,colonizable,,OSA,largest overlap,True
+CIN,Ohio & Indiana,colonizable,,CIN,largest overlap,True
+CIR,Northern Circars,colonizable,,CEY,largest overlap,True
+CIS,Cis-Sutlej & Patiala,colonizable,,DEL,largest overlap,True
+CLB,Calabria,colonizable,,PAL,largest overlap,True
+CMB,Cambodia & Laos,colonizable,,MLY,nearest old shape,False
+COP,Denmark Proper,colonizable,,COP,largest overlap,True
+COR,Córdoba & the Interior,colonizable,,PAT,largest overlap,True
+CPT,Cape Colony,colonizable,,GLD,nearest old shape,False
+CRK,Carpathian Ruthenia & Bihar,colonizable,,HUN,largest overlap,True
+CRM,Crimea & Taurida,colonizable,,ODE,largest overlap,True
+CRN,Carniola & the Littoral,colonizable,,VIE,largest overlap,True
+CRO,Croatia & Slavonia,colonizable,,CRO,largest overlap,True
+CRS,Corsica,colonizable,,TUN,largest overlap,True
+CRT,Crete,colonizable,,ATH,nearest old shape,True
+CUZ,Southern Peru (Cuzco),colonizable,,LPZ,largest overlap,True
+CYP,Cyprus,colonizable,,ANK,largest overlap,True
+DAL,Dalmatia,colonizable,,CRO,largest overlap,True
+DAM,Syria & Damascus,colonizable,,DAM,largest overlap,True
+DAN,West Prussia,colonizable,,KON,largest overlap,True
+DEL,Delhi & Upper Doab,colonizable,,DEL,largest overlap,False
+DER,Derajat & Bahawalpur,colonizable,,MUL,largest overlap,True
+DES,Pune & the Deccan Desh,colonizable,,HYD,largest overlap,True
+DIY,Diyarbekir & Upper Jazira,colonizable,,DAM,largest overlap,True
+DOB,Dobruja,colonizable,,BUC,largest overlap,True
+DOM,Santo Domingo,colonizable,,CCS,largest overlap,True
+DON,Don & Kuban,colonizable,,ODE,largest overlap,True
+DRE,Kingdom of Saxony,colonizable,,BER,largest overlap,False
+DUN,Western Hungary (Dunántúl),colonizable,,VIE,largest overlap,True
+EAN,East Anglia,colonizable,,LON,largest overlap,True
+EBG,Eastern Bengal (Dacca),colonizable,,CAL,nearest old shape,True
+EDO,Kanto,colonizable,,EDO,largest overlap,True
+ERU,Eastern Rumelia,colonizable,,SOF,largest overlap,True
+ERZ,Erzurum & Western Armenia,colonizable,,ERZ,largest overlap,True
+EST,Estonia,colonizable,,SPB,largest overlap,True
+EXT,Extremadura,colonizable,,AND,largest overlap,True
+EZO,Ezo (Hokkaido),colonizable,,TOH,largest overlap,True
+FIN,Southern Finland,colonizable,,FIN,largest overlap,True
+FLA,Flanders,colonizable,,HOL,largest overlap,True
+FRI,Northern Netherlands,colonizable,,HOL,largest overlap,True
+FRN,Franconia,colonizable,,STU,largest overlap,True
+FUZ,Fujian,colonizable,,FUZ,largest overlap,True
+GAL,West Galicia,colonizable,,WAR,largest overlap,False
+GDL,Western Mexico (Jalisco),colonizable,,MEX,largest overlap,True
+GEN,Liguria & Genoa,colonizable,,PIE,largest overlap,True
+GEO,Georgia & Florida,colonizable,,NOL,largest overlap,True
+GIL,Gilan & Mazandaran,colonizable,,TEH,largest overlap,True
+GLC,Galicia & Asturias,colonizable,,GLC,largest overlap,True
+GLD,Gold Coast & Ashanti,colonizable,,GLD,nearest old shape,False
+GNS,Gansu,colonizable,,XIA,largest overlap,True
+GOT,Götaland & Scania,colonizable,,STO,largest overlap,True
+GRL,Greenland,inhospitable,MRM,GRL,largest overlap,False
+GRO,Grodno & Brest,colonizable,,MSK,largest overlap,True
+GUA,Guatemala & El Salvador,colonizable,,GUA,nearest old shape,True
+GUJ,Gujarat & Baroda,colonizable,,BOM,largest overlap,True
+GUY,Guayana & the Guianas,colonizable,,AMI,largest overlap,True
+GVA,Western & Alpine Switzerland,colonizable,,LYO,largest overlap,True
+GWL,Gwalior & Bundelkhand,colonizable,,HYD,largest overlap,True
+GXI,Guangxi,colonizable,,CAN,largest overlap,True
+GZH,Guizhou,colonizable,,TNK,largest overlap,True
+GZS,Guizhou Southwest,colonizable,,TNK,nearest old shape,True
+HAI,Haiti,colonizable,,CCS,largest overlap,True
+HAM,Hamburg & Lübeck,colonizable,,SLH,largest overlap,False
+HAV,Cuba,colonizable,,MOR,largest overlap,True
+HBW,Hubei West,colonizable,,LON,nearest old shape,True
+HES,Hesse-Darmstadt & Nassau,colonizable,,RHN,largest overlap,False
+HIG,Highlands & Islands,colonizable,,SCO,largest overlap,True
+HLJ,Heilongjiang,colonizable,,MUK,largest overlap,True
+HLS,Holstein & Lauenburg,colonizable,,SLH,largest overlap,True
+HNA,Hunan,colonizable,,LON,nearest old shape,True
+HNL,Hainan,colonizable,,SGN,largest overlap,True
+HNN,Henan,colonizable,,LON,nearest old shape,True
+HNS,Henan South,colonizable,,WUH,largest overlap,True
+HNV,Hanover,colonizable,,HNV,largest overlap,True
+HNX,Hunan West,colonizable,,CAN,largest overlap,True
+HOL,Holland & Utrecht,colonizable,,HOL,largest overlap,True
+HRZ,Herzegovina & Montenegro,colonizable,,BSN,largest overlap,True
+HSA,Al-Hasa & Gulf Coast,colonizable,,RUB,largest overlap,True
+HUE,Annam (Hue),colonizable,,SGN,largest overlap,True
+HUN,Central Hungary,colonizable,,HUN,largest overlap,True
+HYD,Hyderabad & Telangana,colonizable,,LON,nearest old shape,True
+ICE,Iceland & Faroes,colonizable,,SCO,nearest old shape,True
+ILL,Illinois & Great Lakes,colonizable,,CIN,largest overlap,True
+IRE,Leinster & Dublin,colonizable,,IRE,largest overlap,True
+IRK,Irkutsk & Lake Baikal,colonizable,,IRK,largest overlap,True
+IST,Constantinople & Thrace,colonizable,,IST,largest overlap,True
+JAM,West Indies & Puerto Rico,colonizable,,HAV,largest overlap,True
+JAV,Java,colonizable,,WAU,nearest old shape,True
+JER,Palestine & Jerusalem,colonizable,,CAI,largest overlap,True
+JIL,Jilin & Heilongjiang,colonizable,,MUK,largest overlap,True
+JIN,Shandong,colonizable,,JIN,largest overlap,True
+JMU,Jammu & Ladakh,colonizable,,LAH,largest overlap,True
+JPR,Jaipur & Eastern Rajputana,colonizable,,LON,nearest old shape,True
+JSN,Jiangsu North (Huai),colonizable,,NAN,largest overlap,True
+JUL,Jullundur & Bist Doab,colonizable,,LAH,largest overlap,True
+JVC,Java Central & East,colonizable,,WAU,nearest old shape,True
+JXI,Jiangxi,colonizable,,FUZ,largest overlap,True
+KAB,Afghanistan,colonizable,,KAB,largest overlap,False
+KAL,The Kalahari & SWA,colonizable,,CPT,nearest old shape,True
+KAS,Kashmir & Gilgit,colonizable,,LAH,largest overlap,True
+KAZ,Kazan & Middle Volga,colonizable,,URA,largest overlap,True
+KEN,East African Great Lakes,colonizable,,MOZ,largest overlap,True
+KHA,The Sudan,colonizable,,KHA,largest overlap,True
+KHK,Kharkov & Sloboda Ukraine,colonizable,,UKR,largest overlap,True
+KHP,Upper Sindh & Khairpur,colonizable,,SND,largest overlap,True
+KHS,Khorasan,colonizable,,TEH,largest overlap,True
+KHV,Khiva & Transcaspia,colonizable,,BKH,largest overlap,False
+KHZ,Khuzestan & Luristan,colonizable,,SHI,largest overlap,True
+KND,Highland Ceylon (Kandy),colonizable,,CEY,nearest old shape,True
+KNY,Konya,colonizable,,ANK,largest overlap,True
+KOK,Kokand (Fergana),colonizable,,BKH,largest overlap,False
+KON,East Prussia,colonizable,,KON,largest overlap,True
+KRA,Lesser Poland & Lublin,colonizable,,WAR,largest overlap,True
+KRM,Kerman & Persian Baluchistan,colonizable,,SHI,largest overlap,True
+KSL,Hesse-Kassel,colonizable,,HNV,largest overlap,True
+KST,Kastamonu,colonizable,,ANK,largest overlap,True
+KTH,Kathiawar & Kutch,colonizable,,BOM,nearest old shape,True
+KUE,Yunnan East,colonizable,,TNK,largest overlap,True
+KUM,Kumaon & Tehri Garhwal,colonizable,,DEL,largest overlap,True
+KUN,Yunnan,colonizable,,TNK,largest overlap,True
+KYU,Kyushu & Ryukyu,colonizable,,KYU,largest overlap,True
+LAG,Yoruba & Niger Delta,colonizable,,LAG,nearest old shape,True
+LAH,Lahore & Bari Doab,colonizable,,LON,nearest old shape,True
+LBN,Beirut & Mount Lebanon,colonizable,,DAM,largest overlap,True
+LHA,Tibet,colonizable,,LHA,largest overlap,True
+LIM,Northern & Central Peru,colonizable,,LIM,largest overlap,True
+LIN,Liaoning South (Liaodong),colonizable,,MUK,largest overlap,True
+LIS,Lisbon & Southern Portugal,colonizable,,LIS,largest overlap,True
+LNA,Northern Siam & Isan,colonizable,,BKK,largest overlap,False
+LNC,Lancashire & Cheshire,colonizable,,MID,largest overlap,True
+LNG,Languedoc & Roussillon,colonizable,,MRS,largest overlap,True
+LOD,Greater & Central Poland,colonizable,,WAR,largest overlap,True
+LOM,Lombardy,colonizable,,LOM,largest overlap,True
+LON,London & Home Counties,colonizable,,LON,largest overlap,True
+LOR,Lorraine,colonizable,,LOR,largest overlap,True
+LPZ,Upper Bolivia (Altiplano),colonizable,,COR,largest overlap,True
+LRE,Loire & Poitou,colonizable,,BDX,largest overlap,True
+LTU,Lithuania,colonizable,,MSK,largest overlap,True
+LUA,Angola,colonizable,,KAL,nearest old shape,True
+LUX,Luxembourg,colonizable,,BRU,largest overlap,True
+LVA,Livonia & Courland,colonizable,,SPB,largest overlap,True
+LVM,East Galicia,colonizable,,GAL,largest overlap,True
+LYO,Lyonnais & Dauphiné,colonizable,,MRS,largest overlap,True
+MAD,New Castile,colonizable,,MAD,largest overlap,True
+MAG,Prussian Saxony,colonizable,,BER,largest overlap,True
+MCK,Mecklenburg,colonizable,,COP,largest overlap,False
+MDR,Madras & the Carnatic,colonizable,,CEY,largest overlap,True
+MEC,The Hejaz,colonizable,,YEM,largest overlap,True
+MEW,Mewar & Southern Rajputana,colonizable,,LON,nearest old shape,True
+MEX,Central Mexico,colonizable,,MEX,largest overlap,True
+MID,The Midlands,colonizable,,MID,largest overlap,True
+MIN,Minnesota & Dakota,colonizable,,RUP,largest overlap,True
+MLB,Malabar & South Kanara,colonizable,,MDR,nearest old shape,True
+MLD,Moldavia,colonizable,,BUC,largest overlap,False
+MLW,Malwa & Bhopal,colonizable,,LON,nearest old shape,True
+MLY,Malaya & Singapore,colonizable,,BKK,largest overlap,True
+MNL,Luzon,colonizable,,MNL,largest overlap,True
+MNP,Manipur & Lushai Hills,colonizable,,AVA,largest overlap,True
+MNS,Munster & Connacht,colonizable,,IRE,largest overlap,True
+MOD,Modena,colonizable,,LOM,largest overlap,False
+MOG,The Horn of Africa,colonizable,,TAN,nearest old shape,True
+MOR,Morocco,colonizable,,MOR,largest overlap,False
+MOS,Moscow & Vladimir,colonizable,,MOS,largest overlap,True
+MOZ,Mozambique,colonizable,,LIS,largest overlap,False
+MRM,Maritimes & Newfoundland,colonizable,,QUE,largest overlap,True
+MRS,Provence,colonizable,,BDX,largest overlap,True
+MRV,Moravia & Austrian Silesia,colonizable,,SIL,largest overlap,True
+MSK,Minsk & Central Belarus,colonizable,,MSK,largest overlap,True
+MSL,Mosul,colonizable,,BAG,largest overlap,True
+MUK,Fengtian (Liaoning),colonizable,,MUK,largest overlap,True
+MUL,Multan,colonizable,,MUL,largest overlap,True
+MUN,Old Bavaria,colonizable,,MUN,largest overlap,True
+MUS,Oman & Muscat,colonizable,,MUS,largest overlap,True
+MVD,Uruguay,colonizable,,PAT,nearest old shape,False
+MWR,Marwar & Bikaner,colonizable,,NAG,largest overlap,True
+MYS,Mysore & Coorg,colonizable,,CEY,largest overlap,True
+NAN,Jiangsu,colonizable,,NAN,largest overlap,True
+NAP,Naples & Abruzzo,colonizable,,NAP,largest overlap,True
+NAT,Zululand & Natal,colonizable,,NAT,nearest old shape,True
+NBG,Northern Bengal & Cooch Behar,colonizable,,CAL,largest overlap,True
+NCR,The Carolinas,colonizable,,RIC,largest overlap,True
+NEN,Southern New England,colonizable,,NEN,largest overlap,True
+NEP,Nepal,colonizable,,CAL,largest overlap,False
+NIC,"Honduras, Nicaragua & Costa Rica",colonizable,,GUA,largest overlap,True
+NIS,Southern Serbia & Morava,colonizable,,SRB,largest overlap,True
+NKJ,Northern Korea,colonizable,,SEO,largest overlap,True
+NMD,Normandy,colonizable,,PAR,largest overlap,True
+NMX,New Mexico & Rockies,colonizable,,BUE,largest overlap,True
+NOL,Louisiana & Arkansas,colonizable,,TEX,largest overlap,True
+NOR,Southern Norway,colonizable,,NOR,largest overlap,True
+NOV,Novgorod & Pskov,colonizable,,SPB,largest overlap,True
+NRR,Norrland,colonizable,,FIN,largest overlap,True
+NTH,Northumbria & Cumbria,colonizable,,SCO,largest overlap,True
+NXA,Ningxia & Gansu East,colonizable,,XIA,largest overlap,True
+NYC,New York,colonizable,,NYC,largest overlap,True
+NZL,New Zealand,colonizable,,NZL,nearest old shape,True
+OCL,Old Castile & León,colonizable,,GLC,largest overlap,True
+ODE,New Russia (Odessa),colonizable,,UKR,largest overlap,True
+OLD,Oldenburg & Bremen,colonizable,,HNV,largest overlap,False
+OMS,Western Siberia (Tobolsk),colonizable,,OMS,largest overlap,True
+OPO,Northern Portugal,colonizable,,LIS,largest overlap,True
+ORE,Western Kazakh Steppe (Turgai),colonizable,,URA,largest overlap,True
+ORG,Oregon Country,colonizable,,ORG,largest overlap,True
+ORS,Orissa,colonizable,,HYD,nearest old shape,True
+OSA,Kansai (Kinai),colonizable,,OSA,largest overlap,True
+OSL,Upper Silesia,colonizable,,SIL,largest overlap,True
+OUD,Oudh (Lucknow),colonizable,,NAG,largest overlap,True
+OUL,Ostrobothnia & Lapland,colonizable,,FIN,largest overlap,True
+PAL,Sicily,colonizable,,PAL,largest overlap,True
+PAN,Panama & Antioquia,colonizable,,QUI,largest overlap,True
+PAR,Île-de-France,colonizable,,PAR,largest overlap,True
+PAT,Patagonia,colonizable,,PAT,nearest old shape,True
+PEK,Zhili & Beijing,colonizable,,MUK,largest overlap,True
+PEL,Peloponnese & Aegean,colonizable,,ATH,largest overlap,True
+PEN,Pennsylvania,colonizable,,NYC,largest overlap,True
+PES,Peshawar & Hazara,colonizable,,MUL,largest overlap,True
+PFZ,Bavarian Palatinate,colonizable,,STU,largest overlap,True
+PGO,Lower Burma (Pegu & Arakan),colonizable,,BKK,largest overlap,True
+PIC,Picardy & Artois,colonizable,,BRU,largest overlap,True
+PIE,Piedmont,colonizable,,PIE,largest overlap,True
+PLN,The Great Plains,colonizable,,STL,largest overlap,True
+POA,Southern Brazil,colonizable,,BUE,nearest old shape,False
+POM,Pomerania,colonizable,,PSN,largest overlap,True
+PRM,Parma,colonizable,,LOM,largest overlap,False
+PSN,Posen,colonizable,,PSN,largest overlap,True
+QUE,Lower Canada (Quebec),colonizable,,QUE,largest overlap,True
+QUI,Ecuador (Quito),colonizable,,LIM,largest overlap,False
+RAY,Rayalaseema (Ceded Districts),colonizable,,MDR,largest overlap,True
+RHN,Rhine Province,colonizable,,RHN,largest overlap,True
+RIC,Virginia & Maryland,colonizable,,RIC,largest overlap,True
+RIO,Rio de Janeiro & Minas Gerais,colonizable,,POA,nearest old shape,True
+RIY,Nejd & Shammar,colonizable,,RIY,largest overlap,True
+RMG,Romagna,colonizable,,LOM,largest overlap,True
+ROH,Rohilkhand & Rampur,colonizable,,DEL,largest overlap,True
+ROM,Lazio & Rome,colonizable,,ROM,largest overlap,True
+RUB,The Empty Quarter,colonizable,,RUB,nearest old shape,True
+RUP,Rupert's Land,colonizable,,RUP,largest overlap,True
+RWP,Rawalpindi & Potohar,colonizable,,LAH,largest overlap,True
+SAE,The Libyan Desert,inhospitable,ASW,SAE,largest overlap,True
+SAH,The Western Sahara,inhospitable,TRP,SAE,largest overlap,True
+SAL,Macedonia,colonizable,,SAL,largest overlap,True
+SAM,Lower Volga & Astrakhan,colonizable,,KAZ,largest overlap,True
+SAP,São Paulo & Paraná,colonizable,,MVD,largest overlap,True
+SAV,Savoy & Nice,colonizable,,LYO,largest overlap,True
+SCE,Sichuan East (Chongqing),colonizable,,WUH,largest overlap,True
+SCL,Central & Northern Chile,colonizable,,PAT,largest overlap,True
+SCO,Lowland Scotland,colonizable,,SCO,largest overlap,True
+SDE,Shandong East,colonizable,,JIN,largest overlap,True
+SEM,Semirechye,colonizable,,OMS,largest overlap,True
+SEN,Senegambia & Western Sudan,colonizable,,BLM,largest overlap,True
+SEO,Central Korea (Hanseong),colonizable,,SEO,largest overlap,True
+SFO,Alta California,colonizable,,SFO,largest overlap,True
+SGN,Cochinchina (Saigon),colonizable,,MLY,nearest old shape,True
+SHI,Fars & Persian Gulf Coast,colonizable,,MUS,largest overlap,True
+SHK,Shikoku,colonizable,,OSA,largest overlap,True
+SHN,Shan & Kachin States,colonizable,,BKK,largest overlap,True
+SHX,Shanxi,colonizable,,JIN,largest overlap,True
+SIL,Lower Silesia,colonizable,,SIL,largest overlap,True
+SIN,Kamchatka & Siberian North,colonizable,,MUK,largest overlap,True
+SIV,Sivas,colonizable,,ANK,largest overlap,True
+SKJ,Southern Korea (Samnam),colonizable,,SEO,largest overlap,True
+SLH,Schleswig,colonizable,,COP,largest overlap,True
+SLO,Upper Hungary (Slovakia),colonizable,,GAL,largest overlap,True
+SMO,Smolensk & Mogilev,colonizable,,MOS,largest overlap,True
+SMY,Western Anatolia (Aydin),colonizable,,SMY,largest overlap,True
+SND,Lower Sindh,colonizable,,MDR,largest overlap,True
+SOF,Danube Bulgaria,colonizable,,SAL,largest overlap,True
+SOK,Sokoto Caliphate,colonizable,,LAG,largest overlap,False
+SPB,St Petersburg & Ingria,colonizable,,FIN,largest overlap,True
+SRB,Central Serbia,colonizable,,SRB,largest overlap,True
+SRD,Sardinia,colonizable,,TUN,largest overlap,True
+STL,Missouri & Iowa,colonizable,,STL,largest overlap,True
+STO,Svealand & Stockholm,colonizable,,STO,largest overlap,True
+STU,Württemberg,colonizable,,STU,largest overlap,False
+STY,Styria & Carinthia,colonizable,,VIE,largest overlap,True
+SUC,Eastern Bolivia (Chaco-Beni),colonizable,,BUE,largest overlap,True
+SUL,Sulawesi & the Moluccas,colonizable,,AUI,largest overlap,True
+SUM,Sumatra,colonizable,,JAV,nearest old shape,True
+SWB,Bavarian Swabia & Oberpfalz,colonizable,,STU,largest overlap,True
+SXN,Shanxi North,colonizable,,ULA,largest overlap,True
+SXS,Shaanxi South,colonizable,,LON,nearest old shape,True
+SYD,Eastern Australia,colonizable,,SYD,nearest old shape,True
+SYL,Surma Valley & Sylhet,colonizable,,AVA,largest overlap,True
+TAI,Taiwan,colonizable,,MNL,largest overlap,True
+TAN,Madagascar,colonizable,,TAN,nearest old shape,False
+TEH,Tehran & Persian Iraq,colonizable,,TEH,largest overlap,True
+TEX,Texas,colonizable,,TEX,largest overlap,False
+THE,Thessaly & Epirus,colonizable,,ATH,largest overlap,True
+THU,Thuringia,colonizable,,DRE,largest overlap,False
+TIF,Georgia & Ciscaucasia,colonizable,,TIF,largest overlap,True
+TKY,Tennessee & Kentucky,colonizable,,NOL,largest overlap,True
+TNK,Tonkin,colonizable,,SGN,largest overlap,True
+TOH,Tohoku,colonizable,,EDO,largest overlap,True
+TOM,Tomsk & Altai,colonizable,,OMS,largest overlap,True
+TOR,Upper Canada (Ontario),colonizable,,QUE,largest overlap,True
+TRB,Trebizond & Pontus,colonizable,,ERZ,largest overlap,True
+TRD,Trøndelag & Northern Norway,colonizable,,NOR,largest overlap,True
+TRJ,Transjordan,colonizable,,ASW,largest overlap,True
+TRP,Tripolitania & Cyrenaica,colonizable,,TRP,largest overlap,True
+TRS,Transylvania,colonizable,,TRS,largest overlap,True
+TRV,The Highveld,colonizable,,CPT,nearest old shape,True
+TRZ,Transbaikalia & Amur,colonizable,,IRK,largest overlap,True
+TUN,Tunis,colonizable,,TUN,largest overlap,False
+TUS,Tuscany,colonizable,,TUS,largest overlap,True
+TVN,Travancore & Cochin,colonizable,,CEY,nearest old shape,True
+TYR,Tyrol & Vorarlberg,colonizable,,MUN,largest overlap,True
+UKR,Kiev & Right-Bank Ukraine,colonizable,,UKR,largest overlap,True
+ULA,Mongolia,colonizable,,ULA,largest overlap,True
+ULS,Ulster,colonizable,,SCO,largest overlap,True
+UMB,Umbria & the Marches,colonizable,,ROM,largest overlap,True
+URA,The Urals (Perm & Ufa),colonizable,,URA,largest overlap,True
+URU,Xinjiang,colonizable,,URU,largest overlap,True
+VAL,Valencia & Murcia,colonizable,,AND,largest overlap,True
+VAN,Van & Bitlis,colonizable,,ERZ,largest overlap,True
+VBG,Karelia & Viipuri,colonizable,,FIN,largest overlap,True
+VEN,Venetia,colonizable,,LOM,largest overlap,True
+VER,Veracruz & Gulf Coast,colonizable,,MEX,largest overlap,True
+VIE,Austria Proper,colonizable,,BOH,largest overlap,True
+VIS,Visayas & Mindanao,colonizable,,BOR,largest overlap,True
+VLD,Primorye & Vladivostok,colonizable,,MUK,largest overlap,True
+VOL,Volhynia & Podolia,colonizable,,UKR,largest overlap,True
+VTM,Northern New England,colonizable,,NEN,largest overlap,True
+WAL,Wales,colonizable,,MID,largest overlap,True
+WAR,Mazovia & Warsaw,colonizable,,WAR,largest overlap,True
+WAU,Western Australia,colonizable,,BKK,largest overlap,True
+WBG,Western Bengal (Burdwan),colonizable,,CAL,largest overlap,True
+WEX,Wessex & West Country,colonizable,,MID,largest overlap,True
+WST,Westphalia,colonizable,,RHN,largest overlap,True
+WUH,Hubei,colonizable,,WUH,largest overlap,True
+XIA,Shaanxi,colonizable,,XIA,largest overlap,True
+YAK,Yakutsk,inhospitable,SIN,SIN,largest overlap,True
+YAR,Upper Volga & Yaroslavl,colonizable,,MOS,largest overlap,True
+YEM,Yemen & Asir,colonizable,,MOG,largest overlap,False
+YEN,Yeniseysk (Central Siberia),colonizable,,SIN,largest overlap,True
+YOR,Yorkshire,colonizable,,MID,largest overlap,True
+YUC,Yucatán & Oaxaca,colonizable,,GUA,largest overlap,True
+ZAN,Zanzibar & Swahili Coast,colonizable,,MOZ,largest overlap,False
+ZHE,Zhejiang,colonizable,,FUZ,largest overlap,True
+ZUR,Northern Switzerland,colonizable,,ZUR,largest overlap,False
