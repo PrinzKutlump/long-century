@@ -1059,8 +1059,10 @@
   {
    "id": "B136",
    "ask": "Old JS build limits sorted for Godot: browser version dropped for 1.0 (Android only); province count kept at about 400 for 1.0; simulation speed budgets kept at 130 ms a month and 4 ms a day until Gate 2. Browser-only limits removed from the plan (owner, 6 Dec 2026, decision cards)",
-   "status": "unverified",
-   "note": "from owner, Claude thread 'Find old limits to drop for Godot', 6 Dec 2026; review in /mnt/project-files/godot-limits/old-build-limits.md"
+   "status": "done",
+   "note": "from owner, Claude thread 'Find old limits to drop for Godot', 6 Dec 2026; review in /mnt/project-files/godot-limits/old-build-limits.md",
+   "done": "PR 809 merged 6 Dec 2026 (owner limit decisions recorded in docs/GODOT_PLAN.md section 1a); ticket #808 closed",
+   "nosrc": true
   },
   {
    "id": "B137",
