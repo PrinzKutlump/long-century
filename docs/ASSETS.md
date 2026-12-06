@@ -137,3 +137,9 @@ Regenerate with `node tools/export_flags.mjs` or verify with `node tools/export_
 - `PAP`, `PER`, `PEU`, `PHI`, `POL`, `POR`, `PRG`, `PRU`, `PUN`, `RMN`, `RUS`, `SAR`, `SAX`, `SER`, `SIA`
 - `SIC`, `SND`, `SOK`, `SPA`, `SWE`, `SWI`, `TEX`, `TRN`, `TUN`, `TUS`, `UCA`, `UKR`, `URU`, `USA`, `VNZ`
 - `WUR`, `YEM`, `ZUL`
+
+## Cliopatria polity boundaries (GIS1e, 6 Dec 2026)
+- Source: Cliopatria (Seshat Global History Databank, Zenodo 13363121), CC BY 4.0. Credit in NOTICE.md. Read from `/mnt/project-files/data/cliopatria/` (uploaded by the owner).
+- Used: 149 polities active in 1836 (`data/geo/boundaries/cliopatria_1836_polities.geojson`), and the province shapes derived from them (`provinces_1836_cliopatria.geojson`, 402 features).
+- Method: a province takes the smallest polity whose polygon contains its anchor. If none does, the nearest polity within 0.7° is used (22 provinces). Inside each polity, its provinces are split by a Voronoi partition of their anchors, clipped to the polity.
+- Not done: 13 provinces have no polity in the 1836 set (Aden, Australian interior, New Zealand, Minnesota, British Columbia, Saharan and southern African places). 1936 snapshot not yet built.
