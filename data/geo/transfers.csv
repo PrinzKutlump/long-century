@@ -1,0 +1,253 @@
+province_id,year,from_owner_1836,to_owner,to_state_text,from_state_text,event,confidence,source
+ADE,1839,YEM,GBR,United Kingdom,Sultanate of Lahej,British occupation of Aden (colony from 1839),high,data/provinces/transfers_1836_1936.csv (PR #849); event source to be checked
+ALP,1840,EGY,OTT,Ottoman Empire,Egypt (Muhammad Ali),Egyptian occupation of Syria ends after London Convention,high,data/provinces/transfers_1836_1936.csv (PR #849); event source to be checked
+DAM,1840,EGY,OTT,Ottoman Empire,Egypt (Muhammad Ali),Egyptian occupation of Syria ends after London Convention,high,data/provinces/transfers_1836_1936.csv (PR #849); event source to be checked
+LBN,1840,EGY,OTT,Ottoman Empire,Egypt (Muhammad Ali),Egyptian occupation of Syria ends after London Convention,high,data/provinces/transfers_1836_1936.csv (PR #849); event source to be checked
+JER,1840,EGY,OTT,Ottoman Empire,Egypt (Muhammad Ali),Egyptian occupation of Syria ends after London Convention,high,data/provinces/transfers_1836_1936.csv (PR #849); event source to be checked
+TRJ,1840,EGY,OTT,Ottoman Empire,Egypt (Muhammad Ali),Egyptian occupation of Syria ends after London Convention,high,data/provinces/transfers_1836_1936.csv (PR #849); event source to be checked
+MEC,1840,EGY,OTT,Ottoman Empire,Egypt (Muhammad Ali),Egyptian occupation of Syria ends after London Convention,high,data/provinces/transfers_1836_1936.csv (PR #849); event source to be checked
+SND,1843,SND,GBR,United Kingdom,Sind (Talpur Mirs),Sind annexed after Battle of Miani,high,data/provinces/transfers_1836_1936.csv (PR #849); event source to be checked
+KHP,1843,SND,GBR,United Kingdom,Sind (Talpur Mirs),Sind annexed after Battle of Miani,high,data/provinces/transfers_1836_1936.csv (PR #849); event source to be checked
+TEX,1845,TEX,USA,United States,Republic of Texas,Texas joins the United States,high,data/provinces/transfers_1836_1936.csv (PR #849); event source to be checked
+KAS,1846,PUN,UNMAPPED,Jammu and Kashmir (princely state under Britain),Sikh Empire,Treaty of Amritsar: Gulab Singh buys Kashmir,high,data/provinces/transfers_1836_1936.csv (PR #849); event source to be checked
+JMU,1846,PUN,UNMAPPED,Jammu and Kashmir (princely state under Britain),Sikh Empire,Treaty of Amritsar: Gulab Singh buys Kashmir,high,data/provinces/transfers_1836_1936.csv (PR #849); event source to be checked
+ORG,1846,UNADMINISTERED,USA,United States,United Kingdom / United States,Oregon Treaty sets border at 49th parallel,high,data/provinces/transfers_1836_1936.csv (PR #849); event source to be checked
+SFO,1848,MEX,USA,United States,Mexico,Treaty of Guadalupe Hidalgo (Mexican Cession),high,data/provinces/transfers_1836_1936.csv (PR #849); event source to be checked
+NMX,1848,MEX,USA,United States,Mexico,Treaty of Guadalupe Hidalgo (Mexican Cession),high,data/provinces/transfers_1836_1936.csv (PR #849); event source to be checked
+LAH,1849,PUN,GBR,United Kingdom,Sikh Empire,Second Anglo-Sikh War; Punjab annexed,high,data/provinces/transfers_1836_1936.csv (PR #849); event source to be checked
+JUL,1849,PUN,GBR,United Kingdom,Sikh Empire,Second Anglo-Sikh War; Punjab annexed,high,data/provinces/transfers_1836_1936.csv (PR #849); event source to be checked
+RWP,1849,PUN,GBR,United Kingdom,Sikh Empire,Second Anglo-Sikh War; Punjab annexed,high,data/provinces/transfers_1836_1936.csv (PR #849); event source to be checked
+MUL,1849,PUN,GBR,United Kingdom,Sikh Empire,Second Anglo-Sikh War; Punjab annexed,high,data/provinces/transfers_1836_1936.csv (PR #849); event source to be checked
+DER,1849,PUN,GBR,United Kingdom,Sikh Empire,Second Anglo-Sikh War; Punjab annexed,high,data/provinces/transfers_1836_1936.csv (PR #849); event source to be checked
+PES,1849,PUN,GBR,United Kingdom,Sikh Empire,Second Anglo-Sikh War; Punjab annexed,high,data/provinces/transfers_1836_1936.csv (PR #849); event source to be checked
+KAS,1849,PUN,GBR,United Kingdom,Sikh Empire,Second Anglo-Sikh War; Punjab annexed,high,data/provinces/transfers_1836_1936.csv (PR #849); event source to be checked
+JMU,1849,PUN,GBR,United Kingdom,Sikh Empire,Second Anglo-Sikh War; Punjab annexed,high,data/provinces/transfers_1836_1936.csv (PR #849); event source to be checked
+PGO,1852,BUR,GBR,United Kingdom,Konbaung Burma,Second Anglo-Burmese War; Pegu annexed,high,data/provinces/transfers_1836_1936.csv (PR #849); event source to be checked
+NAG,1853,GBR,GBR,United Kingdom,Nagpur (Bhonsle),Doctrine of Lapse: Nagpur annexed,high,data/provinces/transfers_1836_1936.csv (PR #849); event source to be checked
+BRR,1853,GBR,GBR,United Kingdom,Hyderabad (Nizam),Berar assigned to Britain for Hyderabad's debts,medium,data/provinces/transfers_1836_1936.csv (PR #849); event source to be checked
+OUD,1856,GBR,GBR,United Kingdom,Kingdom of Oudh,Oudh annexed (Feb 1856); led to the 1857 revolt,high,data/provinces/transfers_1836_1936.csv (PR #849); event source to be checked
+BSB,1856,RUS,UNMAPPED,Moldavia,Russian Empire,Treaty of Paris: southern Bessarabia to Moldavia,high,data/provinces/transfers_1836_1936.csv (PR #849); event source to be checked
+TRZ,1858,RUS,RUS,Russian Empire,Qing China,Treaty of Aigun,high,data/provinces/transfers_1836_1936.csv (PR #849); event source to be checked
+BUC,1859,RMN,RMN,United Principalities (Romania),Wallachia and Moldavia,Union of the two Danubian principalities,high,data/provinces/transfers_1836_1936.csv (PR #849); event source to be checked
+MLD,1859,RMN,RMN,United Principalities (Romania),Wallachia and Moldavia,Union of the two Danubian principalities,high,data/provinces/transfers_1836_1936.csv (PR #849); event source to be checked
+LOM,1859,AUS,SAR,Kingdom of Sardinia,Austrian Empire,Franco-Austrian War; Lombardy ceded via France (Treaty of Zurich),high,data/provinces/transfers_1836_1936.csv (PR #849); event source to be checked
+VLD,1860,RUS,RUS,Russian Empire,Qing China,Treaty of Peking,high,data/provinces/transfers_1836_1936.csv (PR #849); event source to be checked
+SAV,1860,SAR,FRA,France,Kingdom of Sardinia,Treaty of Turin (plebiscite 1860),high,data/provinces/transfers_1836_1936.csv (PR #849); event source to be checked
+UMB,1860,PAP,SAR,Kingdom of Sardinia,Papal States,Plebiscites after papal defeat at Castelfidardo,high,data/provinces/transfers_1836_1936.csv (PR #849); event source to be checked
+RMG,1860,PAP,SAR,Kingdom of Sardinia,Papal States,Plebiscites after papal defeat at Castelfidardo,high,data/provinces/transfers_1836_1936.csv (PR #849); event source to be checked
+TUS,1860,TUS,SAR,Kingdom of Sardinia,Grand Duchy of Tuscany,Plebiscite (March 1860),high,data/provinces/transfers_1836_1936.csv (PR #849); event source to be checked
+PRM,1860,TUS,SAR,Kingdom of Sardinia,Duchy of Parma,Plebiscite (March 1860),high,data/provinces/transfers_1836_1936.csv (PR #849); event source to be checked
+MOD,1860,TUS,SAR,Kingdom of Sardinia,Duchy of Modena,Plebiscite (March 1860),high,data/provinces/transfers_1836_1936.csv (PR #849); event source to be checked
+NAP,1860,SIC,SAR,Kingdom of Sardinia (later Italy),Kingdom of the Two Sicilies,Garibaldi's campaign and plebiscite (Oct 1860); Kingdom of Italy 1861,high,data/provinces/transfers_1836_1936.csv (PR #849); event source to be checked
+APU,1860,SIC,SAR,Kingdom of Sardinia (later Italy),Kingdom of the Two Sicilies,Garibaldi's campaign and plebiscite (Oct 1860); Kingdom of Italy 1861,high,data/provinces/transfers_1836_1936.csv (PR #849); event source to be checked
+CLB,1860,SIC,SAR,Kingdom of Sardinia (later Italy),Kingdom of the Two Sicilies,Garibaldi's campaign and plebiscite (Oct 1860); Kingdom of Italy 1861,high,data/provinces/transfers_1836_1936.csv (PR #849); event source to be checked
+PAL,1860,SIC,SAR,Kingdom of Sardinia (later Italy),Kingdom of the Two Sicilies,Garibaldi's campaign and plebiscite (Oct 1860); Kingdom of Italy 1861,high,data/provinces/transfers_1836_1936.csv (PR #849); event source to be checked
+SGN,1862,DAI,FRA,France,Annam (Nguyen dynasty),Treaty of Saigon,high,data/provinces/transfers_1836_1936.csv (PR #849); event source to be checked
+KHS,1863,PER,AFG,Afghanistan,Persia,Herat to Afghanistan after the 1856-57 Anglo-Persian war,medium,data/provinces/transfers_1836_1936.csv (PR #849); event source to be checked
+SLH,1864,DEN,PRU,Austria and Prussia (condominium),Denmark,Treaty of Vienna after the Second Schleswig War,high,data/provinces/transfers_1836_1936.csv (PR #849); event source to be checked
+HLS,1864,DEN,PRU,Austria and Prussia (condominium),Denmark,Treaty of Vienna after the Second Schleswig War,high,data/provinces/transfers_1836_1936.csv (PR #849); event source to be checked
+KOK,1865,BUK,RUS,Russian Empire,Khanate of Kokand,Russian conquest of Tashkent (1865),high,data/provinces/transfers_1836_1936.csv (PR #849); event source to be checked
+HNV,1866,HAN,PRU,Prussia,Kingdom of Hanover,Austro-Prussian War; Hanover annexed,high,data/provinces/transfers_1836_1936.csv (PR #849); event source to be checked
+KSL,1866,SAX,PRU,Prussia,Electorate of Hesse-Kassel,Austro-Prussian War; annexed,high,data/provinces/transfers_1836_1936.csv (PR #849); event source to be checked
+HES,1866,WUR,PRU,Prussia,Duchy of Nassau,Austro-Prussian War; annexed,medium,data/provinces/transfers_1836_1936.csv (PR #849); event source to be checked
+VEN,1866,AUS,ITA,Kingdom of Italy,Austrian Empire,Treaty of Vienna (Oct 1866) after Third Italian War,high,data/provinces/transfers_1836_1936.csv (PR #849); event source to be checked
+ARC,1867,UNADMINISTERED,USA,United States,Russian Empire,Purchase of Alaska,high,data/provinces/transfers_1836_1936.csv (PR #849); event source to be checked
+QUE,1867,GBR,CAN,Dominion of Canada,Province of Canada / Nova Scotia / New Brunswick,Confederation (1 July 1867),high,data/provinces/transfers_1836_1936.csv (PR #849); event source to be checked
+TOR,1867,GBR,CAN,Dominion of Canada,Province of Canada / Nova Scotia / New Brunswick,Confederation (1 July 1867),high,data/provinces/transfers_1836_1936.csv (PR #849); event source to be checked
+MRM,1867,GBR,CAN,Dominion of Canada,Province of Canada / Nova Scotia / New Brunswick,Confederation (1 July 1867),high,data/provinces/transfers_1836_1936.csv (PR #849); event source to be checked
+HUN,1867,AUS,AUS,Austria-Hungary,Austrian Empire,Ausgleich (Compromise) creates the Dual Monarchy,high,data/provinces/transfers_1836_1936.csv (PR #849); event source to be checked
+DUN,1867,AUS,AUS,Austria-Hungary,Austrian Empire,Ausgleich (Compromise) creates the Dual Monarchy,high,data/provinces/transfers_1836_1936.csv (PR #849); event source to be checked
+SLO,1867,AUS,AUS,Austria-Hungary,Austrian Empire,Ausgleich (Compromise) creates the Dual Monarchy,high,data/provinces/transfers_1836_1936.csv (PR #849); event source to be checked
+CRK,1867,AUS,AUS,Austria-Hungary,Austrian Empire,Ausgleich (Compromise) creates the Dual Monarchy,high,data/provinces/transfers_1836_1936.csv (PR #849); event source to be checked
+BNT,1867,AUS,AUS,Austria-Hungary,Austrian Empire,Ausgleich (Compromise) creates the Dual Monarchy,high,data/provinces/transfers_1836_1936.csv (PR #849); event source to be checked
+TRS,1867,AUS,AUS,Austria-Hungary,Austrian Empire,Ausgleich (Compromise) creates the Dual Monarchy,high,data/provinces/transfers_1836_1936.csv (PR #849); event source to be checked
+CRO,1867,AUS,AUS,Austria-Hungary,Austrian Empire,Ausgleich (Compromise) creates the Dual Monarchy,high,data/provinces/transfers_1836_1936.csv (PR #849); event source to be checked
+TOH,1868,JAP,JAP,Empire of Japan (Meiji),Tokugawa Shogunate,Meiji Restoration,high,data/provinces/transfers_1836_1936.csv (PR #849); event source to be checked
+EDO,1868,JAP,JAP,Empire of Japan (Meiji),Tokugawa Shogunate,Meiji Restoration,high,data/provinces/transfers_1836_1936.csv (PR #849); event source to be checked
+CHB,1868,JAP,JAP,Empire of Japan (Meiji),Tokugawa Shogunate,Meiji Restoration,high,data/provinces/transfers_1836_1936.csv (PR #849); event source to be checked
+OSA,1868,JAP,JAP,Empire of Japan (Meiji),Tokugawa Shogunate,Meiji Restoration,high,data/provinces/transfers_1836_1936.csv (PR #849); event source to be checked
+CHU,1868,JAP,JAP,Empire of Japan (Meiji),Tokugawa Shogunate,Meiji Restoration,high,data/provinces/transfers_1836_1936.csv (PR #849); event source to be checked
+SHK,1868,JAP,JAP,Empire of Japan (Meiji),Tokugawa Shogunate,Meiji Restoration,high,data/provinces/transfers_1836_1936.csv (PR #849); event source to be checked
+KYU,1868,JAP,JAP,Empire of Japan (Meiji),Tokugawa Shogunate,Meiji Restoration,high,data/provinces/transfers_1836_1936.csv (PR #849); event source to be checked
+EZO,1869,JAP,JAP,Empire of Japan,Ezo Republic,Defeat of the Ezo Republic; Hokkaido colonised,high,data/provinces/transfers_1836_1936.csv (PR #849); event source to be checked
+RUP,1869,GBR,CAN,Dominion of Canada,Hudson's Bay Company,Sold to Canada (effective 1869-70),high,data/provinces/transfers_1836_1936.csv (PR #849); event source to be checked
+ROM,1870,PAP,ITA,Kingdom of Italy,Papal States,Capture of Rome (20 Sept 1870),high,data/provinces/transfers_1836_1936.csv (PR #849); event source to be checked
+ALS,1871,FRA,GER,German Empire,French Republic,Treaty of Frankfurt,high,data/provinces/transfers_1836_1936.csv (PR #849); event source to be checked
+LOR,1871,FRA,GER,German Empire,French Republic,Treaty of Frankfurt,high,data/provinces/transfers_1836_1936.csv (PR #849); event source to be checked
+BAD,1871,WUR,GER,German Empire,Kingdoms and duchies of southern Germany,German Empire proclaimed 18 Jan 1871,high,data/provinces/transfers_1836_1936.csv (PR #849); event source to be checked
+HES,1871,WUR,GER,German Empire,Kingdoms and duchies of southern Germany,German Empire proclaimed 18 Jan 1871,high,data/provinces/transfers_1836_1936.csv (PR #849); event source to be checked
+DRE,1871,SAX,GER,German Empire,Kingdoms and duchies of southern Germany,German Empire proclaimed 18 Jan 1871,high,data/provinces/transfers_1836_1936.csv (PR #849); event source to be checked
+BCN,1871,UNADMINISTERED,CAN,Dominion of Canada,Colony of British Columbia,Joined Canada (July 1871),high,data/provinces/transfers_1836_1936.csv (PR #849); event source to be checked
+KOK,1876,BUK,RUS,Russian Empire,Kokand Khanate,Kokand annexed (Feb 1876),high,data/provinces/transfers_1836_1936.csv (PR #849); event source to be checked
+TRV,1877,TRN,GBR,United Kingdom,South African Republic (Transvaal),British annexation of Transvaal (1877-81),high,data/provinces/transfers_1836_1936.csv (PR #849); event source to be checked
+ARM,1878,RUS,RUS,Russian Empire,Ottoman Empire,Treaty of Berlin: Russia takes Kars and Batum,high,data/provinces/transfers_1836_1936.csv (PR #849); event source to be checked
+TIF,1878,RUS,RUS,Russian Empire,Ottoman Empire,Treaty of Berlin: Russia takes Kars and Batum,high,data/provinces/transfers_1836_1936.csv (PR #849); event source to be checked
+BSN,1878,OTT,AUS,Austria-Hungary (occupation),Ottoman Empire,Treaty of Berlin (annexed 1908),high,data/provinces/transfers_1836_1936.csv (PR #849); event source to be checked
+HRZ,1878,OTT,AUS,Austria-Hungary (occupation),Ottoman Empire,Treaty of Berlin (annexed 1908),high,data/provinces/transfers_1836_1936.csv (PR #849); event source to be checked
+NIS,1878,SER,SER,Kingdom of Serbia,Ottoman Empire,Treaty of Berlin,high,data/provinces/transfers_1836_1936.csv (PR #849); event source to be checked
+DOB,1878,OTT,RMN,Kingdom of Romania,Ottoman Empire,Treaty of Berlin (Romania gets Dobruja; Russia takes south Bessarabia),medium,data/provinces/transfers_1836_1936.csv (PR #849); event source to be checked
+SOF,1878,OTT,UNMAPPED,Principality of Bulgaria,Ottoman Empire,Treaty of Berlin (autonomous principality),high,data/provinces/transfers_1836_1936.csv (PR #849); event source to be checked
+CYP,1878,OTT,GBR,United Kingdom (administration),Ottoman Empire,Cyprus Convention (annexed 1914),high,data/provinces/transfers_1836_1936.csv (PR #849); event source to be checked
+KYU,1879,JAP,JAP,Empire of Japan,Kingdom of Ryukyu,Ryukyu annexed by Japan,high,data/provinces/transfers_1836_1936.csv (PR #849); event source to be checked
+THE,1881,OTT,GRE,Kingdom of Greece,Ottoman Empire,Thessaly ceded to Greece,medium,data/provinces/transfers_1836_1936.csv (PR #849); event source to be checked
+TUN,1881,TUN,FRA,France (protectorate),Ottoman Empire,Treaty of Bardo (protectorate),high,data/provinces/transfers_1836_1936.csv (PR #849); event source to be checked
+KHV,1881,BUK,RUS,Russian Empire,Ottoman Empire / Turkmen,Russian conquest of the Akhal-Teke oasis,high,data/provinces/transfers_1836_1936.csv (PR #849); event source to be checked
+PAT,1881,UNADMINISTERED,ARG,Argentina,Argentina / Chile (Patagonia),Boundary treaty and Conquest of the Desert,medium,data/provinces/transfers_1836_1936.csv (PR #849); event source to be checked
+CHP,1881,CHL,CHL,Chile,Mapuche (Araucania),Chilean occupation of Mapuche land (1861-83),medium,data/provinces/transfers_1836_1936.csv (PR #849); event source to be checked
+CAI,1882,EGY,GBR,United Kingdom (occupation),Ottoman Empire (Egypt in name),British occupation of Egypt; protectorate 1914,high,data/provinces/transfers_1836_1936.csv (PR #849); event source to be checked
+ASW,1882,EGY,GBR,United Kingdom (occupation),Ottoman Empire (Egypt in name),British occupation of Egypt; protectorate 1914,high,data/provinces/transfers_1836_1936.csv (PR #849); event source to be checked
+TNK,1883,DAI,FRA,France,Annam (Nguyen dynasty),Tonkin protectorate (Harmand treaty 1883),high,data/provinces/transfers_1836_1936.csv (PR #849); event source to be checked
+KAL,1884,UNADMINISTERED,GER,Germany,Unclaimed (Nama and Herero polities),German protectorate declared 1884,high,data/provinces/transfers_1836_1936.csv (PR #849); event source to be checked
+TNK,1885,DAI,FRA,France,Qing China,Treaty of Tientsin: China gives up claim to Vietnam,high,data/provinces/transfers_1836_1936.csv (PR #849); event source to be checked
+ERU,1885,OTT,UNMAPPED,Principality of Bulgaria,Ottoman Empire (Eastern Rumelia),Union of Eastern Rumelia with Bulgaria,high,data/provinces/transfers_1836_1936.csv (PR #849); event source to be checked
+AVA,1886,BUR,GBR,United Kingdom,Konbaung Burma,Third Anglo-Burmese War; annexed Jan 1886,high,data/provinces/transfers_1836_1936.csv (PR #849); event source to be checked
+NAT,1887,ZUL,GBR,United Kingdom,Zulu Kingdom,Zululand annexed by Britain,high,data/provinces/transfers_1836_1936.csv (PR #849); event source to be checked
+ZAN,1890,OMA,GBR,United Kingdom (protectorate),Sultanate of Zanzibar,Heligoland-Zanzibar Treaty,high,data/provinces/transfers_1836_1936.csv (PR #849); event source to be checked
+LUX,1890,NED,UNMAPPED,Grand Duchy of Luxembourg,Netherlands (personal union),Personal union with the Netherlands ends,high,data/provinces/transfers_1836_1936.csv (PR #849); event source to be checked
+BOR,1891,UNADMINISTERED,GBR,Netherlands and United Kingdom,Brunei and Sultanate of Sulu region,Anglo-Dutch treaty partitions Borneo,medium,data/provinces/transfers_1836_1936.csv (PR #849); event source to be checked
+CMB,1893,SIA,FRA,France,Kingdom of Siam,Franco-Siamese crisis; Siam gives up Laos,high,data/provinces/transfers_1836_1936.csv (PR #849); event source to be checked
+TAI,1895,CHI,JAP,Empire of Japan,Qing China,Treaty of Shimonoseki,high,data/provinces/transfers_1836_1936.csv (PR #849); event source to be checked
+SEO,1895,KOR,KOR,Korean Empire,Qing China,Treaty of Shimonoseki ends Chinese suzerainty,high,data/provinces/transfers_1836_1936.csv (PR #849); event source to be checked
+NKJ,1895,KOR,KOR,Korean Empire,Qing China,Treaty of Shimonoseki ends Chinese suzerainty,high,data/provinces/transfers_1836_1936.csv (PR #849); event source to be checked
+SKJ,1895,KOR,KOR,Korean Empire,Qing China,Treaty of Shimonoseki ends Chinese suzerainty,high,data/provinces/transfers_1836_1936.csv (PR #849); event source to be checked
+TAN,1895,MDG,FRA,France,Madagascar (Merina),French invasion (1895); annexation 1896,high,data/provinces/transfers_1836_1936.csv (PR #849); event source to be checked
+GLD,1896,UNADMINISTERED,GBR,United Kingdom,Ashanti Confederacy,Ashanti annexed after the 1896 war,high,data/provinces/transfers_1836_1936.csv (PR #849); event source to be checked
+MUK,1898,CHI,RUS,Russian Empire,Qing China,Russian lease of Port Arthur,high,data/provinces/transfers_1836_1936.csv (PR #849); event source to be checked
+JIN,1898,CHI,GER,German Empire,Qing China,German 99-year lease (Qingdao),high,data/provinces/transfers_1836_1936.csv (PR #849); event source to be checked
+JIN,1898,CHI,GBR,United Kingdom,Qing China,British lease,high,data/provinces/transfers_1836_1936.csv (PR #849); event source to be checked
+CAN,1898,CHI,FRA,France,Qing China,French lease,medium,data/provinces/transfers_1836_1936.csv (PR #849); event source to be checked
+MNL,1898,SPA,USA,United States,Spain,Treaty of Paris (Dec 1898); Philippine-American War 1899-1902,high,data/provinces/transfers_1836_1936.csv (PR #849); event source to be checked
+VIS,1898,SPA,USA,United States,Spain,Treaty of Paris (Dec 1898); Philippine-American War 1899-1902,high,data/provinces/transfers_1836_1936.csv (PR #849); event source to be checked
+HAV,1898,SPA,USA,United States (occupation),Spain,Treaty of Paris; Cuba independent 1902,high,data/provinces/transfers_1836_1936.csv (PR #849); event source to be checked
+KHA,1899,EGY,EGY,Anglo-Egyptian condominium,Mahdist Sudan,Reconquest of Sudan; condominium,high,data/provinces/transfers_1836_1936.csv (PR #849); event source to be checked
+TRV,1900,TRN,GBR,United Kingdom,South African Republic (Transvaal),Boer War; Transvaal annexed (Sept 1900),high,data/provinces/transfers_1836_1936.csv (PR #849); event source to be checked
+TRV,1900,TRN,GBR,United Kingdom,Orange Free State,Annexed 1900 as Orange River Colony,medium,data/provinces/transfers_1836_1936.csv (PR #849); event source to be checked
+SYD,1901,GBR,UNMAPPED,Commonwealth of Australia,Colonies of Australia,Federation (1 Jan 1901),high,data/provinces/transfers_1836_1936.csv (PR #849); event source to be checked
+WAU,1901,GBR,UNMAPPED,Commonwealth of Australia,Colonies of Australia,Federation (1 Jan 1901),high,data/provinces/transfers_1836_1936.csv (PR #849); event source to be checked
+TRV,1902,TRN,GBR,United Kingdom,South African Republic / Orange Free State,Treaty of Vereeniging,high,data/provinces/transfers_1836_1936.csv (PR #849); event source to be checked
+SOK,1903,SOK,GBR,United Kingdom,Sokoto Caliphate,Conquest of Sokoto and Kano,high,data/provinces/transfers_1836_1936.csv (PR #849); event source to be checked
+AMI,1903,UNADMINISTERED,UNMAPPED,Brazil,Bolivia,Treaty of Petropolis (Acre to Brazil),medium,data/provinces/transfers_1836_1936.csv (PR #849); event source to be checked
+PAN,1903,CLM,UNMAPPED,Panama,Colombia,Panama separates; US Canal Zone treaty,high,data/provinces/transfers_1836_1936.csv (PR #849); event source to be checked
+SCL,1904,CHL,CHL,Chile,Bolivia,Treaty of Peace (1904),medium,data/provinces/transfers_1836_1936.csv (PR #849); event source to be checked
+MUK,1905,CHI,JAP,Empire of Japan,Russian Empire,Treaty of Portsmouth,high,data/provinces/transfers_1836_1936.csv (PR #849); event source to be checked
+NOR,1905,SWE,UNMAPPED,Norway,Sweden-Norway,Union dissolved (June 1905),high,data/provinces/transfers_1836_1936.csv (PR #849); event source to be checked
+SEO,1905,KOR,JAP,Empire of Japan (protectorate),Korean Empire,Japan-Korea Protectorate Treaty (Nov 1905),high,data/provinces/transfers_1836_1936.csv (PR #849); event source to be checked
+NKJ,1905,KOR,JAP,Empire of Japan (protectorate),Korean Empire,Japan-Korea Protectorate Treaty (Nov 1905),high,data/provinces/transfers_1836_1936.csv (PR #849); event source to be checked
+SKJ,1905,KOR,JAP,Empire of Japan (protectorate),Korean Empire,Japan-Korea Protectorate Treaty (Nov 1905),high,data/provinces/transfers_1836_1936.csv (PR #849); event source to be checked
+CMB,1907,SIA,FRA,France,Kingdom of Siam,Franco-Siamese Treaty (1907),medium,data/provinces/transfers_1836_1936.csv (PR #849); event source to be checked
+BSN,1908,OTT,AUS,Austria-Hungary,Ottoman Empire,Annexation (Oct 1908),high,data/provinces/transfers_1836_1936.csv (PR #849); event source to be checked
+HRZ,1908,OTT,AUS,Austria-Hungary,Ottoman Empire,Annexation (Oct 1908),high,data/provinces/transfers_1836_1936.csv (PR #849); event source to be checked
+CGO,1908,UNADMINISTERED,BEL,Belgium,Congo Free State,Belgium annexes the Congo Free State,high,data/provinces/transfers_1836_1936.csv (PR #849); event source to be checked
+SOF,1908,OTT,UNMAPPED,Kingdom of Bulgaria,Ottoman Empire,Bulgaria declares independence (Oct 1908),high,data/provinces/transfers_1836_1936.csv (PR #849); event source to be checked
+MLY,1909,GBR,GBR,United Kingdom,Kingdom of Siam,Anglo-Siamese Treaty (1909),high,data/provinces/transfers_1836_1936.csv (PR #849); event source to be checked
+SEO,1910,KOR,JAP,Empire of Japan,Korean Empire,Japanese annexation (Aug 1910),high,data/provinces/transfers_1836_1936.csv (PR #849); event source to be checked
+NKJ,1910,KOR,JAP,Empire of Japan,Korean Empire,Japanese annexation (Aug 1910),high,data/provinces/transfers_1836_1936.csv (PR #849); event source to be checked
+SKJ,1910,KOR,JAP,Empire of Japan,Korean Empire,Japanese annexation (Aug 1910),high,data/provinces/transfers_1836_1936.csv (PR #849); event source to be checked
+CPT,1910,GBR,UNMAPPED,Union of South Africa,Cape Colony / Natal / Transvaal / Orange,Union of South Africa (31 May 1910),high,data/provinces/transfers_1836_1936.csv (PR #849); event source to be checked
+NAT,1910,ZUL,UNMAPPED,Union of South Africa,Cape Colony / Natal / Transvaal / Orange,Union of South Africa (31 May 1910),high,data/provinces/transfers_1836_1936.csv (PR #849); event source to be checked
+TRV,1910,TRN,UNMAPPED,Union of South Africa,Cape Colony / Natal / Transvaal / Orange,Union of South Africa (31 May 1910),high,data/provinces/transfers_1836_1936.csv (PR #849); event source to be checked
+AUI,1911,UNADMINISTERED,UNMAPPED,Commonwealth of Australia,South Australia,Northern Territory transferred to the Commonwealth,high,data/provinces/transfers_1836_1936.csv (PR #849); event source to be checked
+MOR,1912,MOR,FRA,France (protectorate),Sultanate of Morocco,Treaty of Fez (March 1912),high,data/provinces/transfers_1836_1936.csv (PR #849); event source to be checked
+TRP,1912,OTT,ITA,Kingdom of Italy,Ottoman Empire,Treaty of Ouchy (Oct 1912),high,data/provinces/transfers_1836_1936.csv (PR #849); event source to be checked
+ALB,1912,OTT,UNMAPPED,Principality of Albania,Ottoman Empire,Albanian independence (Nov 1912),high,data/provinces/transfers_1836_1936.csv (PR #849); event source to be checked
+SAL,1913,OTT,SER,Greece / Serbia / Bulgaria,Ottoman Empire,Treaty of Bucharest (Aug 1913),high,data/provinces/transfers_1836_1936.csv (PR #849); event source to be checked
+CRT,1913,OTT,GRE,Kingdom of Greece,Ottoman Empire,Crete united with Greece (Dec 1913),high,data/provinces/transfers_1836_1936.csv (PR #849); event source to be checked
+THE,1913,OTT,GRE,Kingdom of Greece,Ottoman Empire,Southern Epirus to Greece,medium,data/provinces/transfers_1836_1936.csv (PR #849); event source to be checked
+DOB,1913,OTT,RMN,Kingdom of Romania,Bulgaria,Treaty of Bucharest,medium,data/provinces/transfers_1836_1936.csv (PR #849); event source to be checked
+CAI,1914,EGY,GBR,United Kingdom (protectorate of Egypt),Ottoman Empire,British protectorate over Egypt (Dec 1914),high,data/provinces/transfers_1836_1936.csv (PR #849); event source to be checked
+ASW,1914,EGY,GBR,United Kingdom (protectorate of Egypt),Ottoman Empire,British protectorate over Egypt (Dec 1914),high,data/provinces/transfers_1836_1936.csv (PR #849); event source to be checked
+CYP,1914,OTT,GBR,United Kingdom,Ottoman Empire,Annexed (Nov 1914),high,data/provinces/transfers_1836_1936.csv (PR #849); event source to be checked
+JIN,1914,CHI,JAP,Empire of Japan,German Empire (Kiautschou),Japanese capture of Tsingtao (Nov 1914),high,data/provinces/transfers_1836_1936.csv (PR #849); event source to be checked
+WAR,1915,RUS,GER,German Empire (occupation),Russian Empire (Congress Poland),German occupation,high,data/provinces/transfers_1836_1936.csv (PR #849); event source to be checked
+LOD,1915,RUS,GER,German Empire (occupation),Russian Empire (Congress Poland),German occupation,high,data/provinces/transfers_1836_1936.csv (PR #849); event source to be checked
+KRA,1915,RUS,GER,German Empire (occupation),Russian Empire (Congress Poland),German occupation,high,data/provinces/transfers_1836_1936.csv (PR #849); event source to be checked
+LTU,1915,RUS,GER,German Empire (occupation),Russian Empire (Congress Poland),German occupation,high,data/provinces/transfers_1836_1936.csv (PR #849); event source to be checked
+MEC,1916,EGY,MEC,Kingdom of Hejaz,Ottoman Empire,Arab Revolt (June 1916),high,data/provinces/transfers_1836_1936.csv (PR #849); event source to be checked
+KHA,1916,EGY,EGY,Anglo-Egyptian Sudan,Darfur Sultanate,Darfur annexed,medium,data/provinces/transfers_1836_1936.csv (PR #849); event source to be checked
+FIN,1917,RUS,UNMAPPED,Finland,Russian Empire,Declared independence (Dec 1917),high,data/provinces/transfers_1836_1936.csv (PR #849); event source to be checked
+OUL,1917,RUS,UNMAPPED,Finland,Russian Empire,Declared independence (Dec 1917),high,data/provinces/transfers_1836_1936.csv (PR #849); event source to be checked
+VBG,1917,RUS,UNMAPPED,Finland,Russian Empire,Declared independence (Dec 1917),high,data/provinces/transfers_1836_1936.csv (PR #849); event source to be checked
+UKR,1917,RUS,UNMAPPED,Ukrainian People's Republic,Russian Empire,Ukrainian People's Republic (1917-18),high,data/provinces/transfers_1836_1936.csv (PR #849); event source to be checked
+CHR,1917,RUS,UNMAPPED,Ukrainian People's Republic,Russian Empire,Ukrainian People's Republic (1917-18),high,data/provinces/transfers_1836_1936.csv (PR #849); event source to be checked
+KHK,1917,RUS,UNMAPPED,Ukrainian People's Republic,Russian Empire,Ukrainian People's Republic (1917-18),high,data/provinces/transfers_1836_1936.csv (PR #849); event source to be checked
+VOL,1917,RUS,UNMAPPED,Ukrainian People's Republic,Russian Empire,Ukrainian People's Republic (1917-18),high,data/provinces/transfers_1836_1936.csv (PR #849); event source to be checked
+ODE,1917,RUS,UNMAPPED,Ukrainian People's Republic,Russian Empire,Ukrainian People's Republic (1917-18),high,data/provinces/transfers_1836_1936.csv (PR #849); event source to be checked
+EST,1918,RUS,UNMAPPED,Estonia,Russian Empire,Estonian independence (Feb 1918),high,data/provinces/transfers_1836_1936.csv (PR #849); event source to be checked
+LTU,1918,RUS,UNMAPPED,Lithuania,Russian Empire,Lithuanian independence (Feb 1918),high,data/provinces/transfers_1836_1936.csv (PR #849); event source to be checked
+LVA,1918,RUS,UNMAPPED,Latvia,Russian Empire,Latvian independence (Nov 1918),high,data/provinces/transfers_1836_1936.csv (PR #849); event source to be checked
+WAR,1918,RUS,UNMAPPED,Poland,Russian Empire,Polish independence (Nov 1918),high,data/provinces/transfers_1836_1936.csv (PR #849); event source to be checked
+LOD,1918,RUS,UNMAPPED,Poland,Russian Empire,Polish independence (Nov 1918),high,data/provinces/transfers_1836_1936.csv (PR #849); event source to be checked
+KRA,1918,RUS,UNMAPPED,Poland,Russian Empire,Polish independence (Nov 1918),high,data/provinces/transfers_1836_1936.csv (PR #849); event source to be checked
+GRO,1918,RUS,UNMAPPED,Poland,Russian Empire,Polish independence (Nov 1918),high,data/provinces/transfers_1836_1936.csv (PR #849); event source to be checked
+UKR,1918,RUS,GER,German Empire (Brest-Litovsk),Russian Empire,Treaty of Brest-Litovsk (March 1918); annulled Nov 1918,high,data/provinces/transfers_1836_1936.csv (PR #849); event source to be checked
+LVA,1918,RUS,GER,German Empire (Brest-Litovsk),Russian Empire,Treaty of Brest-Litovsk (March 1918); annulled Nov 1918,high,data/provinces/transfers_1836_1936.csv (PR #849); event source to be checked
+EST,1918,RUS,GER,German Empire (Brest-Litovsk),Russian Empire,Treaty of Brest-Litovsk (March 1918); annulled Nov 1918,high,data/provinces/transfers_1836_1936.csv (PR #849); event source to be checked
+LTU,1918,RUS,GER,German Empire (Brest-Litovsk),Russian Empire,Treaty of Brest-Litovsk (March 1918); annulled Nov 1918,high,data/provinces/transfers_1836_1936.csv (PR #849); event source to be checked
+GRO,1918,RUS,GER,German Empire (Brest-Litovsk),Russian Empire,Treaty of Brest-Litovsk (March 1918); annulled Nov 1918,high,data/provinces/transfers_1836_1936.csv (PR #849); event source to be checked
+BSB,1918,RUS,RMN,Kingdom of Romania,Russian Empire,Union of Bessarabia with Romania (March-April 1918),high,data/provinces/transfers_1836_1936.csv (PR #849); event source to be checked
+BKV,1918,AUS,RMN,Kingdom of Romania,Austria-Hungary,Union of Bukovina (Nov 1918) and Transylvania (Dec 1918),high,data/provinces/transfers_1836_1936.csv (PR #849); event source to be checked
+TRS,1918,AUS,RMN,Kingdom of Romania,Austria-Hungary,Union of Bukovina (Nov 1918) and Transylvania (Dec 1918),high,data/provinces/transfers_1836_1936.csv (PR #849); event source to be checked
+BOH,1918,AUS,UNMAPPED,Czechoslovakia,Austria-Hungary,Czechoslovakia proclaimed (28 Oct 1918),high,data/provinces/transfers_1836_1936.csv (PR #849); event source to be checked
+MRV,1918,AUS,UNMAPPED,Czechoslovakia,Austria-Hungary,Czechoslovakia proclaimed (28 Oct 1918),high,data/provinces/transfers_1836_1936.csv (PR #849); event source to be checked
+SLO,1918,AUS,UNMAPPED,Czechoslovakia,Austria-Hungary,Czechoslovakia proclaimed (28 Oct 1918),high,data/provinces/transfers_1836_1936.csv (PR #849); event source to be checked
+CRK,1918,AUS,UNMAPPED,Czechoslovakia,Austria-Hungary,Czechoslovakia proclaimed (28 Oct 1918),high,data/provinces/transfers_1836_1936.csv (PR #849); event source to be checked
+BNT,1918,AUS,UNMAPPED,Kingdom of Serbs Croats and Slovenes,Austria-Hungary,Kingdom of Serbs Croats and Slovenes (Dec 1918),high,data/provinces/transfers_1836_1936.csv (PR #849); event source to be checked
+CRO,1918,AUS,UNMAPPED,Kingdom of Serbs Croats and Slovenes,Austria-Hungary,Kingdom of Serbs Croats and Slovenes (Dec 1918),high,data/provinces/transfers_1836_1936.csv (PR #849); event source to be checked
+DAL,1918,AUS,UNMAPPED,Kingdom of Serbs Croats and Slovenes,Austria-Hungary,Kingdom of Serbs Croats and Slovenes (Dec 1918),high,data/provinces/transfers_1836_1936.csv (PR #849); event source to be checked
+CRN,1918,AUS,UNMAPPED,Kingdom of Serbs Croats and Slovenes,Austria-Hungary,Kingdom of Serbs Croats and Slovenes (Dec 1918),high,data/provinces/transfers_1836_1936.csv (PR #849); event source to be checked
+GAL,1918,AUS,UNMAPPED,Poland,Austria-Hungary,West Galicia to Poland (Nov 1918),high,data/provinces/transfers_1836_1936.csv (PR #849); event source to be checked
+LVM,1918,AUS,UNMAPPED,West Ukrainian People's Republic,Austria-Hungary,East Galicia claimed by Ukrainians (Nov 1918),medium,data/provinces/transfers_1836_1936.csv (PR #849); event source to be checked
+YEM,1918,YEM,UNMAPPED,Kingdom of Yemen (Imamate),Ottoman Empire,Imamate of Yemen independent of Ottomans,medium,data/provinces/transfers_1836_1936.csv (PR #849); event source to be checked
+JER,1918,EGY,FRA,United Kingdom / France (occupation),Ottoman Empire,Armistice of Mudros; British and French occupation,high,data/provinces/transfers_1836_1936.csv (PR #849); event source to be checked
+DAM,1918,EGY,FRA,United Kingdom / France (occupation),Ottoman Empire,Armistice of Mudros; British and French occupation,high,data/provinces/transfers_1836_1936.csv (PR #849); event source to be checked
+ALP,1918,EGY,FRA,United Kingdom / France (occupation),Ottoman Empire,Armistice of Mudros; British and French occupation,high,data/provinces/transfers_1836_1936.csv (PR #849); event source to be checked
+LBN,1918,EGY,FRA,United Kingdom / France (occupation),Ottoman Empire,Armistice of Mudros; British and French occupation,high,data/provinces/transfers_1836_1936.csv (PR #849); event source to be checked
+BAG,1918,OTT,FRA,United Kingdom / France (occupation),Ottoman Empire,Armistice of Mudros; British and French occupation,high,data/provinces/transfers_1836_1936.csv (PR #849); event source to be checked
+BSR,1918,OTT,FRA,United Kingdom / France (occupation),Ottoman Empire,Armistice of Mudros; British and French occupation,high,data/provinces/transfers_1836_1936.csv (PR #849); event source to be checked
+MSL,1918,OTT,FRA,United Kingdom / France (occupation),Ottoman Empire,Armistice of Mudros; British and French occupation,high,data/provinces/transfers_1836_1936.csv (PR #849); event source to be checked
+PSN,1919,PRU,UNMAPPED,Poland,German Empire,Treaty of Versailles,high,data/provinces/transfers_1836_1936.csv (PR #849); event source to be checked
+DAN,1919,PRU,UNMAPPED,Poland,German Empire,Treaty of Versailles,high,data/provinces/transfers_1836_1936.csv (PR #849); event source to be checked
+ALS,1919,FRA,FRA,France,German Empire,Treaty of Versailles (back to France),high,data/provinces/transfers_1836_1936.csv (PR #849); event source to be checked
+LOR,1919,FRA,FRA,France,German Empire,Treaty of Versailles (back to France),high,data/provinces/transfers_1836_1936.csv (PR #849); event source to be checked
+TYR,1919,AUS,ITA,Italy,Austria,Treaty of Saint-Germain (Brenner frontier),high,data/provinces/transfers_1836_1936.csv (PR #849); event source to be checked
+JER,1920,EGY,GBR,United Kingdom (mandate),Ottoman Empire,League mandate (San Remo 1920),high,data/provinces/transfers_1836_1936.csv (PR #849); event source to be checked
+TRJ,1920,EGY,GBR,United Kingdom (mandate),Ottoman Empire,League mandate (San Remo 1920),high,data/provinces/transfers_1836_1936.csv (PR #849); event source to be checked
+DAM,1920,EGY,FRA,France (mandate),Ottoman Empire,League mandate,high,data/provinces/transfers_1836_1936.csv (PR #849); event source to be checked
+LBN,1920,EGY,FRA,France (mandate),Ottoman Empire,League mandate,high,data/provinces/transfers_1836_1936.csv (PR #849); event source to be checked
+ALP,1920,EGY,FRA,France (mandate),Ottoman Empire,League mandate,high,data/provinces/transfers_1836_1936.csv (PR #849); event source to be checked
+BAG,1920,OTT,GBR,United Kingdom (mandate),Ottoman Empire,League mandate (Iraq),high,data/provinces/transfers_1836_1936.csv (PR #849); event source to be checked
+BSR,1920,OTT,GBR,United Kingdom (mandate),Ottoman Empire,League mandate (Iraq),high,data/provinces/transfers_1836_1936.csv (PR #849); event source to be checked
+MSL,1920,OTT,GBR,United Kingdom (mandate),Ottoman Empire,League mandate (Iraq),high,data/provinces/transfers_1836_1936.csv (PR #849); event source to be checked
+TRS,1920,AUS,RMN,Romania,Kingdom of Hungary,Treaty of Trianon (June 1920),high,data/provinces/transfers_1836_1936.csv (PR #849); event source to be checked
+BNT,1920,AUS,RMN,Romania,Kingdom of Hungary,Treaty of Trianon (June 1920),high,data/provinces/transfers_1836_1936.csv (PR #849); event source to be checked
+SLO,1920,AUS,UNMAPPED,Czechoslovakia,Kingdom of Hungary,Treaty of Trianon,high,data/provinces/transfers_1836_1936.csv (PR #849); event source to be checked
+CRK,1920,AUS,UNMAPPED,Czechoslovakia,Kingdom of Hungary,Treaty of Trianon,high,data/provinces/transfers_1836_1936.csv (PR #849); event source to be checked
+DUN,1920,AUS,AUS,Austria,Kingdom of Hungary,Treaty of Trianon; Burgenland to Austria 1921,medium,data/provinces/transfers_1836_1936.csv (PR #849); event source to be checked
+SLH,1920,DEN,DEN,Denmark,German Empire (North Schleswig),Plebiscite (1920),high,data/provinces/transfers_1836_1936.csv (PR #849); event source to be checked
+CRN,1920,AUS,ITA,Italy,Austria-Hungary (Carniola / Littoral),Treaty of Rapallo,high,data/provinces/transfers_1836_1936.csv (PR #849); event source to be checked
+LTU,1920,RUS,UNMAPPED,Poland,Soviet Russia,Vilnius to Poland (1920),medium,data/provinces/transfers_1836_1936.csv (PR #849); event source to be checked
+ARM,1921,RUS,UNMAPPED,Turkey,Russian Empire,Treaty of Kars,high,data/provinces/transfers_1836_1936.csv (PR #849); event source to be checked
+ULA,1921,CHI,UNMAPPED,Mongolian People's Republic,Qing China,Mongolian People's Republic (1921),high,data/provinces/transfers_1836_1936.csv (PR #849); event source to be checked
+TRJ,1921,EGY,UNMAPPED,Emirate of Transjordan,Ottoman Empire (Palestine mandate),Separation from Palestine,high,data/provinces/transfers_1836_1936.csv (PR #849); event source to be checked
+VOL,1921,RUS,UNMAPPED,Poland,Russian Soviet Republics,Peace of Riga,medium,data/provinces/transfers_1836_1936.csv (PR #849); event source to be checked
+GRO,1921,RUS,UNMAPPED,Poland,Russian Soviet Republics,Peace of Riga,medium,data/provinces/transfers_1836_1936.csv (PR #849); event source to be checked
+ULS,1921,GBR,UNMAPPED,Northern Ireland,United Kingdom,Government of Ireland Act; six counties stay in the UK,high,data/provinces/transfers_1836_1936.csv (PR #849); event source to be checked
+IRE,1922,GBR,UNMAPPED,Irish Free State,United Kingdom,Anglo-Irish Treaty (effective Dec 1922),high,data/provinces/transfers_1836_1936.csv (PR #849); event source to be checked
+MNS,1922,GBR,UNMAPPED,Irish Free State,United Kingdom,Anglo-Irish Treaty (effective Dec 1922),high,data/provinces/transfers_1836_1936.csv (PR #849); event source to be checked
+UKR,1922,RUS,UNMAPPED,Soviet Union,Russian SFSR and republics,USSR formed (Dec 1922),high,data/provinces/transfers_1836_1936.csv (PR #849); event source to be checked
+TIF,1922,RUS,UNMAPPED,Soviet Union,Russian SFSR and republics,USSR formed (Dec 1922),high,data/provinces/transfers_1836_1936.csv (PR #849); event source to be checked
+AZB,1922,RUS,UNMAPPED,Soviet Union,Russian SFSR and republics,USSR formed (Dec 1922),high,data/provinces/transfers_1836_1936.csv (PR #849); event source to be checked
+ARM,1922,RUS,UNMAPPED,Soviet Union,Russian SFSR and republics,USSR formed (Dec 1922),high,data/provinces/transfers_1836_1936.csv (PR #849); event source to be checked
+SEM,1922,RUS,UNMAPPED,Soviet Union,Russian SFSR and republics,USSR formed (Dec 1922),high,data/provinces/transfers_1836_1936.csv (PR #849); event source to be checked
+JIN,1922,CHI,CHI,China,Japan,Shandong returned to China (Washington Conference),high,data/provinces/transfers_1836_1936.csv (PR #849); event source to be checked
+SMY,1923,OTT,UNMAPPED,Turkey (republic),Ottoman Empire,Treaty of Lausanne,high,data/provinces/transfers_1836_1936.csv (PR #849); event source to be checked
+MEC,1925,EGY,UNMAPPED,Sultanate of Nejd,Kingdom of Hejaz,Ibn Saud conquers Hejaz (Dec 1925),high,data/provinces/transfers_1836_1936.csv (PR #849); event source to be checked
+MSL,1926,OTT,IRQ,Kingdom of Iraq,Turkey / Britain,Mosul awarded to Iraq by the League,high,data/provinces/transfers_1836_1936.csv (PR #849); event source to be checked
+BAG,1932,OTT,IRQ,Iraq (independent),United Kingdom,Kingdom of Iraq joins the League,high,data/provinces/transfers_1836_1936.csv (PR #849); event source to be checked
+BSR,1932,OTT,IRQ,Iraq (independent),United Kingdom,Kingdom of Iraq joins the League,high,data/provinces/transfers_1836_1936.csv (PR #849); event source to be checked
+MSL,1932,OTT,IRQ,Iraq (independent),United Kingdom,Kingdom of Iraq joins the League,high,data/provinces/transfers_1836_1936.csv (PR #849); event source to be checked
+MUK,1932,CHI,JAP,Manchukuo (Japanese puppet),Republic of China (Manchuria),Manchukuo established under Japanese control,high,data/provinces/transfers_1836_1936.csv (PR #849); event source to be checked
+JIL,1932,CHI,JAP,Manchukuo (Japanese puppet),Republic of China (Manchuria),Manchukuo established under Japanese control,high,data/provinces/transfers_1836_1936.csv (PR #849); event source to be checked
+ADD,1936,ETH,ITA,Kingdom of Italy,Ethiopian Empire,Italian conquest (May 1936); annexed as Italian East Africa,high,data/provinces/transfers_1836_1936.csv (PR #849); event source to be checked
+CAI,1936,EGY,EGY,Egypt (independent in practice),United Kingdom (Egypt),Anglo-Egyptian Treaty (1936),high,data/provinces/transfers_1836_1936.csv (PR #849); event source to be checked
+ASW,1936,EGY,EGY,Egypt (independent in practice),United Kingdom (Egypt),Anglo-Egyptian Treaty (1936),high,data/provinces/transfers_1836_1936.csv (PR #849); event source to be checked
