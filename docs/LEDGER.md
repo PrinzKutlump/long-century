@@ -3,7 +3,7 @@
 Generated from docs/LEDGER.json by tools/ledger.py. Do not edit by hand.
 Rules: docs/DEV_WORKFLOW.md section 'Feature ledger'. Done rows stay forever for later audits.
 
-Totals: done 44, partial 23, missing 9, unverified 74, closed 2  (audited 2026-11-25)
+Totals: done 44, partial 23, missing 9, unverified 75, closed 2  (audited 2026-11-25)
 
 ## A. Devlet-i Aliyye asks (Ottoman 1911+ game) as carried into the Long Century
 
@@ -166,3 +166,4 @@ Totals: done 44, partial 23, missing 9, unverified 74, closed 2  (audited 2026-1
 | B125 | Review the 'Anatomy of a grand strategy game' devlog for ideas that could improve The Long Century; no gameplay change until the owner picks ideas to adopt (owner's words: 'review the Anatomy of a grand strategy game devlog for ideas') | unverified | from owner, Claude chat 5 Dec 2026 (#729) |  |
 | B126 | Figma designs must be real 3D and rich, not flat engraved line art (owner, 5 Dec 2026: 'figma icon and screens are better but dont look 3 d and engraved i want a design that is real 3d and rich') | unverified | from owner, Claude chat 5 Dec 2026 (#728) |  |
 | B119 | Add Kimi (Moonshot) as a fourth implementing agent through its GitHub connection: instructions and start file in the repo so tasks can be given. Owner, 2 Dec 2026. | unverified | from owner, Claude chat 2 Dec 2026 |  |
+| B127 | Keep the coordination board clean: planner triage of owner asks and ledger rows that have no ticket, every session (owner's standing rule, docs/COORDINATION.md section 3 step 3) | unverified | from project planner rule, Claude chat 6 Dec 2026 (coordinator relay) |  |

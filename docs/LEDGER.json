@@ -1039,6 +1039,12 @@
    "status": "unverified",
    "note": "from owner, Claude chat 2 Dec 2026",
    "waits": "Parked on PR #539 (not mergeable yet: conflicts with main, apk check red). When #539 merges, drop this duplicate row and keep the one from #539."
+  },
+  {
+   "id": "B127",
+   "ask": "Keep the coordination board clean: planner triage of owner asks and ledger rows that have no ticket, every session (owner's standing rule, docs/COORDINATION.md section 3 step 3)",
+   "status": "unverified",
+   "note": "from project planner rule, Claude chat 6 Dec 2026 (coordinator relay)"
   }
  ]
 }
