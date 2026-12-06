@@ -3,7 +3,7 @@
 Generated from docs/LEDGER.json by tools/ledger.py. Do not edit by hand.
 Rules: docs/DEV_WORKFLOW.md section 'Feature ledger'. Done rows stay forever for later audits.
 
-Totals: done 46, partial 23, missing 9, unverified 77, closed 2  (audited 2026-11-25)
+Totals: done 46, partial 23, missing 9, unverified 78, closed 2  (audited 2026-11-25)
 
 ## A. Devlet-i Aliyye asks (Ottoman 1911+ game) as carried into the Long Century
 
@@ -171,3 +171,4 @@ Totals: done 46, partial 23, missing 9, unverified 77, closed 2  (audited 2026-1
 | B136 | Old JS build limits sorted for Godot: browser version dropped for 1.0 (Android only); province count kept at about 400 for 1.0; simulation speed budgets kept at 130 ms a month and 4 ms a day until Gate 2. Browser-only limits removed from the plan (owner, 6 Dec 2026, decision cards) | unverified | from owner, Claude thread 'Find old limits to drop for Godot', 6 Dec 2026; review in /mnt/project-files/godot-limits/old-build-limits.md |  |
 | B137 | Developer map editor in Godot: tap a province, change its owner or state, export to the province CSVs (from the devlog review; owner chose 'Both', editor first) | unverified | from owner, Claude thread 'Apply grand strategy devlog ideas', 6 Dec 2026 (decision card); ticket #815 |  |
 | B138 | State layer like Victoria 2: provinces grouped into states, split states after wars or treaties; design approved by the owner first, after Godot parity (from the devlog review; owner chose 'Both') | unverified | from owner, Claude thread 'Apply grand strategy devlog ideas', 6 Dec 2026 (decision card); ticket #816 |  |
+| B139 | Verify the calibrate step port against the frozen JS at month 0 (GD9h4 follow-up, ticket #825): coal rgoK check failed earlier because the input state differs | unverified | from claude, GD9h4 #804 follow-up |  |
