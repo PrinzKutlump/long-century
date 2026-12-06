@@ -6,18 +6,18 @@ IRE,Ireland,yes,yes,yes,covered
 PAR,Île-de-France & Picardy,yes,yes,yes,covered
 LYO,Lyon & Burgundy,yes,yes,yes,covered
 BDX,Aquitaine & the West,yes,yes,yes,covered
-MRS,Provence & Languedoc,yes,yes,no,covered_id_shape_anchor_outside
+MRS,Provence & Languedoc,yes,yes,yes,covered_shape_fixed
 LOR,Alsace & Lorraine,yes,yes,yes,covered
-ALG,Algiers,yes,yes,no,covered_id_shape_anchor_outside
+ALG,Algiers,yes,yes,yes,covered_shape_fixed
 MAD,Castile,yes,yes,yes,covered
-CAT,Catalonia & Aragon,yes,yes,no,covered_id_shape_anchor_outside
+CAT,Catalonia & Aragon,yes,yes,yes,covered_shape_fixed
 AND,Andalusia,yes,yes,yes,covered
 GLC,Galicia & the Basque lands,yes,yes,yes,covered
 LIS,Portugal,yes,yes,yes,covered
 HOL,Holland,yes,yes,yes,covered
 BRU,Belgium,yes,yes,yes,covered
 BER,Brandenburg,yes,yes,yes,covered
-RHN,Rhineland & Westphalia,yes,yes,no,covered_id_shape_anchor_outside
+RHN,Rhineland & Westphalia,yes,yes,yes,covered_shape_fixed
 SIL,Silesia,yes,yes,yes,covered
 KON,East & West Prussia,yes,yes,yes,covered
 PSN,Posen & Pomerania,yes,yes,yes,covered
@@ -25,8 +25,8 @@ HNV,Hanover & the Hanse ports,yes,yes,yes,covered
 DRE,Saxony & Thuringia,yes,yes,yes,covered
 MUN,Bavaria,yes,yes,yes,covered
 STU,"Baden, Württemberg & Hesse",yes,yes,yes,covered
-COP,Denmark,yes,yes,no,covered_id_shape_anchor_outside
-SLH,Schleswig-Holstein,yes,yes,no,covered_id_shape_anchor_outside
+COP,Denmark,yes,yes,yes,covered_shape_fixed
+SLH,Schleswig-Holstein,yes,yes,yes,covered_shape_fixed
 VIE,Austria & Styria,yes,yes,yes,covered
 BOH,Bohemia & Moravia,yes,yes,yes,covered
 HUN,Hungary,yes,yes,yes,covered
@@ -38,11 +38,11 @@ ZUR,Switzerland,yes,yes,yes,covered
 PIE,Piedmont & Sardinia,yes,yes,yes,covered
 TUS,Tuscany & the Duchies,yes,yes,yes,covered
 ROM,The Papal States,yes,yes,yes,covered
-NAP,Naples,yes,yes,no,covered_id_shape_anchor_outside
+NAP,Naples,yes,yes,yes,covered_shape_fixed
 PAL,Sicily,yes,yes,yes,covered
 STO,Sweden,yes,yes,yes,covered
 NOR,Norway,yes,yes,yes,covered
-FIN,Finland,yes,yes,no,covered_id_shape_anchor_outside
+FIN,Finland,yes,yes,yes,covered_shape_fixed
 SPB,St Petersburg & the Baltic,yes,yes,yes,covered
 MOS,Moscow,yes,yes,yes,covered
 UKR,Kiev & Little Russia,yes,yes,yes,covered
@@ -56,7 +56,7 @@ OMS,Western Siberia,yes,yes,yes,covered
 IRK,Eastern Siberia,yes,yes,yes,covered
 ORE,The Kazakh Steppe,yes,yes,yes,covered
 BKH,Transoxiana,yes,yes,yes,covered
-IST,Constantinople & Thrace,yes,yes,no,covered_id_shape_anchor_outside
+IST,Constantinople & Thrace,yes,yes,yes,covered_shape_fixed
 SOF,Bulgaria,yes,yes,yes,covered
 SAL,Macedonia & Albania,yes,yes,yes,covered
 BSN,Bosnia,yes,yes,yes,covered
@@ -83,22 +83,22 @@ YEM,Yemen,yes,yes,yes,covered
 RIY,Nejd,yes,yes,yes,covered
 CAL,Bengal,yes,yes,yes,covered
 DEL,Hindustan,yes,yes,yes,covered
-MDR,Madras & the Carnatic,yes,yes,no,covered_id_shape_anchor_outside
-BOM,Bombay & Gujarat,yes,yes,no,covered_id_shape_anchor_outside
-NAG,Central India & Rajputana,yes,no,,covered_id_no_shape
-HYD,The Deccan,yes,yes,no,covered_id_shape_anchor_outside
-LAH,Lahore & the Punjab,yes,yes,no,covered_id_shape_anchor_outside
+MDR,Madras & the Carnatic,yes,yes,yes,covered_shape_fixed
+BOM,Bombay & Gujarat,yes,yes,yes,covered_shape_fixed
+NAG,Central India & Rajputana,yes,yes,yes,covered_shape_added
+HYD,The Deccan,yes,yes,yes,covered_shape_fixed
+LAH,Lahore & the Punjab,yes,yes,yes,covered_shape_fixed
 MUL,Multan,yes,yes,yes,covered
-PES,Kashmir & Peshawar,yes,yes,no,covered_id_shape_anchor_outside
+PES,Kashmir & Peshawar,yes,yes,yes,covered_shape_fixed
 SND,Sindh,yes,yes,yes,covered
 NEP,Nepal,yes,yes,yes,covered
 CEY,Ceylon,yes,yes,yes,covered
 ASM,Assam,yes,yes,yes,covered
 AVA,Burma,yes,yes,yes,covered
 PEK,Zhili,yes,yes,yes,covered
-MUK,Manchuria,yes,yes,no,covered_id_shape_anchor_outside
+MUK,Manchuria,yes,yes,yes,covered_shape_fixed
 JIN,Shandong & Henan,yes,yes,yes,covered
-NAN,Jiangnan,yes,yes,no,covered_id_shape_anchor_outside
+NAN,Jiangnan,yes,yes,yes,covered_shape_fixed
 WUH,Huguang,yes,yes,yes,covered
 CHG,Sichuan,yes,yes,yes,covered
 CAN,Guangdong & Guangxi,yes,yes,yes,covered
@@ -117,20 +117,20 @@ TNK,Tonkin,yes,yes,yes,covered
 SGN,Annam & Cochinchina,yes,yes,yes,covered
 BKK,Siam,yes,yes,yes,covered
 MLY,Malaya,yes,yes,yes,covered
-BOR,Borneo,yes,yes,no,covered_id_shape_anchor_outside
+BOR,Borneo,yes,yes,yes,covered_shape_fixed
 SUM,Sumatra,yes,yes,yes,covered
 JAV,Java,yes,yes,yes,covered
 MNL,The Philippines,yes,yes,yes,covered
 SYD,New South Wales,yes,yes,yes,covered
 WAU,Western Australia,yes,yes,yes,covered
-NZL,New Zealand,yes,yes,no,covered_id_shape_anchor_outside
-SEN,Senegambia,yes,yes,no,covered_id_shape_anchor_outside
+NZL,New Zealand,yes,yes,yes,covered_shape_fixed
+SEN,Senegambia,yes,yes,yes,covered_shape_fixed
 GLD,The Gold Coast,yes,yes,yes,covered
-LAG,The Niger Delta,yes,yes,no,covered_id_shape_anchor_outside
+LAG,The Niger Delta,yes,yes,yes,covered_shape_fixed
 SOK,Sokoto,yes,yes,yes,covered
 CGO,The Congo,yes,yes,yes,covered
 LUA,Angola,yes,yes,yes,covered
-MOZ,Mozambique,yes,yes,no,covered_id_shape_anchor_outside
+MOZ,Mozambique,yes,yes,yes,covered_shape_fixed
 CPT,The Cape,yes,yes,yes,covered
 NAT,Zululand & Natal,yes,yes,yes,covered
 TRV,The Highveld,yes,yes,yes,covered
@@ -146,10 +146,10 @@ NOL,The Cotton South,yes,yes,yes,covered
 CIN,The Old Northwest,yes,yes,yes,covered
 STL,Missouri & the Prairies,yes,yes,yes,covered
 ORG,Oregon Country,yes,yes,yes,covered
-PLN,The Great Plains,yes,yes,no,covered_id_shape_anchor_outside
+PLN,The Great Plains,yes,yes,yes,covered_shape_fixed
 QUE,Lower Canada,yes,yes,yes,covered
-TOR,Upper Canada,yes,yes,no,covered_id_shape_anchor_outside
-RUP,Rupert's Land,yes,yes,no,covered_id_shape_anchor_outside
+TOR,Upper Canada,yes,yes,yes,covered_shape_fixed
+RUP,Rupert's Land,yes,yes,yes,covered_shape_fixed
 MEX,Central Mexico,yes,yes,yes,covered
 CHH,Northern Mexico,yes,yes,yes,covered
 SFO,California & New Mexico,yes,yes,yes,covered

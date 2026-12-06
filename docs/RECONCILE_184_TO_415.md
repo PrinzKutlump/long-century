@@ -5,14 +5,21 @@ Checked: 6 Dec 2026, against main (data/provinces/plan.csv, 415 rows; data/geo/b
 ## Result
 - All 184 old provinces have an id in the 415 list. **0 missing by id.** No new province is needed to keep every old region represented.
 - 159 are covered: id present, shape present, anchor inside its shape.
-- 24 have an id and a shape, but their anchor point lies outside that shape (the shape is still drawn). Most are coastal port anchors, which sit just outside a shape by construction. The ones worth a look are listed below.
-- 1 has an id but no shape (NAG, Nagpur).
+- 24 have an id and a shape, but their anchor point lay outside that shape. Fixed below.
+- 1 has an id but no shape (NAG, Nagpur). Fixed below.
 
 ## Gap table (PR 882, data/geo/sim_gap_table.csv) vs main
 The 25 gaps in that table are not gaps in the 415 list. Most of those ids have a shape on main. The table was measured against a different shape set. Please re-run it against main.
 
-## Shape issues to check (anchor outside own shape)
-Inland or likely real: PES (Peshawar), BOR (Pontianak, Borneo), SEN (Senegambia), LAG (Lagos), MOZ (Maputo), PLN (Great Plains), TOR (Toronto), RUP (Fort Garry), NZL (Auckland), HYD (Hyderabad), MDR (Madras), BOM (Bombay), LAH (Lahore), MUK (Mukden), NAN (Nanking), FIN (Helsinki), SLH (Schleswig), RHN (Rhineland), CAT (Barcelona), and 5 coastal ports (MRS, ALG, COP, NAP, IST).
+## Shape fixes (done in this PR, no owner decision needed)
+The 24 anchors that sat outside their shape are fixed in `data/geo/boundaries/provinces_1836_cliopatria.geojson`, with the method recorded on each feature:
+- `anchor_snap_port` (coastal ports, 0.1 degree disc added at the anchor, distance under 0.05 degree): MRS, ALG, CAT, COP, NAP, FIN, IST, BOM, SEN, MOZ.
+- `ne_admin1_containing_anchor` (shape replaced by the modern Natural Earth admin-1 unit containing the anchor; an approximation, not a 1836 border): PES, BOR, NZL, LAG, PLN, TOR, RUP, RHN, SLH, MDR, HYD, LAH, MUK, NAN. RHN (Cologne) and SLH (Schleswig) are 0.29 to 0.36 degree from their old shapes, so they are replaced, not snapped.
+- NAG (Nagpur) and BRR (Amravati) had no shape. Both now use the admin-1 unit containing the anchor (`ne_admin1_containing_anchor`).
+
+Result: all 415 plan provinces have a shape, and every anchor lies inside its own shape (checked with shapely). The statuses in `data/geo/reconcile_184_to_415.csv` now read `covered_shape_fixed` (24) and `covered_shape_added` (1, NAG).
+
+Caveats: 13 shapes now come from modern admin-1 units, so their borders are not 1836 borders. Some shapes may overlap their neighbours. The map thread should regenerate the province map from this file. The gap table (PR 882) still needs a re-run on main.
 
 ## Owner count
 No addition needed for coverage. The count stays **415**. Any addition (for example Sumatra or Yunnan as a separate shape) is a granularity choice for the owner, not a gap fix.
