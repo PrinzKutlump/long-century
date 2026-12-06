@@ -98,15 +98,14 @@ void fragment() {
 	// Inside a province (most of the screen): one owner lookup, no blending.
 	vec4 colour = p0 == p1 && p0 == p2 && p0 == p3 ? colour_of(key_of(p0)) : edge_colour(p0, p1, p2, p3, t, lead_per_pixel);
 
-	// Thin lines are drawn at about 1 screen pixel, nation lines at about 2 (GD4).
-	int province_reach = max(1, int(ceil(0.5 * per_pixel)));
-	int nation_reach = max(1, int(ceil(per_pixel)));
-	vec2 province_edge = border_at(origin, p0, owner_of(p0), province_reach, size);
-	vec2 nation_edge = border_at(origin, p0, owner_of(p0), nation_reach, size);
+	// One set of four samples, about 2 screen pixels out, keeps the cost low (GD4).
+	// Nation borders are dark; other province lines are a lighter ink.
+	int reach = max(1, int(ceil(per_pixel)));
+	vec2 edge = border_at(origin, p0, owner_of(p0), reach, size);
 	vec4 ink = vec4(0.10, 0.09, 0.07, 1.0);
-	if (nation_edge.y > 0.0) {
+	if (edge.y > 0.0) {
 		colour = mix(colour, ink, 0.85);
-	} else if (province_edge.x > 0.0) {
+	} else if (edge.x > 0.0) {
 		colour = mix(colour, ink, 0.35);
 	}
 	COLOR = colour;
