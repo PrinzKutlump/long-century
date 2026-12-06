@@ -43,7 +43,39 @@ core = JSON.stringify(JSON.parse(saveJSON() without "modelRev":N,), drop every k
 
 The hash is SHA-256 of the UTF-8 bytes of that text, written as 64 lower-case hex digits.
 
+## The lockstep diff (GD8, #741)
+
+```
+python3 tools/parity.py --seed 7 --months 12            # runs both engines, needs the Vite build and the .NET 9 SDK
+python3 tools/parity.py --js DIR --cs DIR               # compare two existing dump folders
+```
+
+- The C# side is `sim/LongCentury.Dump`: it reads the JS month-0 dump into `State` (sim/LongCentury.Sim), runs `Turn.Month` for each month and writes the same files as `state_dump.mjs` with `State.CoreText()`. `newGame` is not ported yet (its parts belong to the module tickets), so the C# world starts from the JS month 0.
+- Output: `matches to month N`, or the first differing month and field in JS key order, JS value first: `month 1, t: 1 vs 0`. A same-values-different-bytes case names the first differing byte (a number or string format bug).
+- `--require N` sets how many months must match for exit 0 (default: all). The quick tier runs `--months 3 --require 0` while `Turn.Month` is empty; each module ticket raises it as its part lands.
+- Checked 5 Dec 2026: month 0 of seed 7 is byte-identical (sha256 `69727f19…`), and re-writing the JS months 60 and 120 (1,775 and 1,593 numbers in exponent form) gives the same bytes.
+- Answer key for the number writer: `sim/LongCentury.Tests/canon-numbers.txt` (3,036 doubles and their JS text, made by `generate-canon-fixture.mjs`).
+
+## One function at a time (GD9a, #773)
+
+`monthTick` runs every module, so a module port cannot match a whole month until every module is ported. The step check compares one function on its own:
+
+```
+python3 tools/parity.py --step econMonth --at 12        # seed 7, player SWI by default
+node tools/state_dump.mjs 7 13 --step econMonth --at 12 --hashes-only --out DIR   # the JS half only
+```
+
+- JS: `state_dump.mjs --step NAME --at M` wraps the month function `NAME` and, on its first call in month M, writes `step-before.json` and `step-after.json` (the **full** state: the save fields plus the SAVE_SKIP caches such as `_popD` and `grainFreight` and every `ext`; only `plist` is left out, it repeats `G.prov`) and `step.json` (name, month, the call's arguments). The wrapper only reads the state: the month hashes are unchanged (test_state_dump.js checks it). Functions declared with `const` cannot be wrapped.
+- C#: `LongCentury.Dump --step-from DIR --out DIR2` loads `step-before.json`, runs the port registered under the same name in `Steps.Ported` (sim/LongCentury.Sim/Steps.cs) with the same arguments and writes `step-after.json` with `State.FullText()`. Not registered: exit code 3, reported as "not ported yet".
+- parity.py prints `step NAME at month M matches` or the first differing field.
+- Limits: state outside `G` (module-level `let` caches in the JS files, for example `_FG`) is not in the dump; a port that needs it rebuilds it, and the ticket says so. One alias exists in `G`: `cabinetReports[].to.incomes` is the same object as `cabinetBase.incomes`; after a load they are two copies.
+- First ported step: `roundHouseholdState` (src/turn.js), matching at months 0, 12 and 60 for seed 7; the quick tier checks it at month 12.
+- GD9b (#775): `moneyMonth` matches at months 12 (minting branch), 60 (credit cut), 120 and 300; `histYear` at 0, 12 and 120. JS value rules the ports share are in `sim/LongCentury.Sim/Js.cs` (`x||0`, truthiness, `===`, undefined vs null through `JsObject.Get`); data tables through `Tables`.
+- GD9c (#776): `freightMonth` (src/freight.js, result in the `grainFreight` cache) matches at months 6, 12, 120, 300 and 600. Map links (`ADJ`, `SEAADJ`, `RAIL_ADJ`) live outside `G` in JS; `World.cs` rebuilds them from the WORLD table with V8's `Math.hypot` algorithm. `War.cs` holds `hostile`, `warSide` and `warOf` from mil.js ahead of GD12.
+- GD9d (#777): `investMonth` (econ.js 231-349 and 453-473: project payment and completion, upgrades, factory starts, foreign investment, the player's construction ledger) matches at months 3, 12, 36, 60, 120, 300 and 600 with player SWI, and 240, 303, 450, 610, 900 and 1188 with `--player GBR` (the player's ledger, building completions, foreign mills and upgrades all occur there). The 25 building effects (`BLD[k].up`, build.js) are in `Projects.Up`; `InvestmentTests` checks each against its `$fn` source. `PIPE` and `LVG` are rebuilt at the start of the port as in JS. `JsMath.Pow` is V8's fdlibm `Math.pow` ported bit for bit: .NET `Math.Pow` differs in the last digit for about 7% of cubes (answer key `pow-cases.txt`, made by `generate-pow-fixture.mjs`).
+- Data tables: `Data.Load(dir)` (sim/LongCentury.Sim/Data.cs) reads every `data/export` table in engine order with `$ref`, `$set` (`JsSet`), `$map` (`JsMap`), `$num`, `$undef` and `$fn` (`JsFunction`, source kept) decoded as `export_data.mjs` decodes them; shared rows stay one object. `StepTests` encodes them back and compares with the files.
+
 ## Rules for port PRs
 
 - The JS hashes never change. A port PR states its parity result from `tools/parity.py` (GD8): the month up to which it matches, or the first differing month and field.
-- Where the maths library gives a different last digit (`Math.pow`, `Math.exp`), the port uses one shared helper and the ticket says so (GODOT_PLAN.md §8 rule 5).
+- Where the maths library gives a different last digit (`Math.pow`, `Math.exp`), the port uses one shared helper and the ticket says so (GODOT_PLAN.md §8 rule 5). `Js.Pow` (V8's pow) exists; the answer keys come from Node 22 (V8 12.4), so the reference Node version must not change without regenerating them.

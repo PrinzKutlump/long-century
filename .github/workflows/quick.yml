@@ -73,6 +73,34 @@ jobs:
             fi
           done
           exit $fail
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '9.0.x'
+      - name: C# simulation tests and lockstep parity (GD8)
+        # Month 0 must match the JS dump byte for byte; later months report the first differing field until the
+        # modules are ported (GD9-GD17 raise --require as they land).
+        run: |
+          mkdir -p /tmp/logs
+          if dotnet test sim/LongCentury.Tests/LongCentury.Tests.csproj --configuration Release > /tmp/logs/dotnet-test.log 2>&1; then
+            echo "- PASS dotnet test" >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "- FAIL dotnet test" >> "$GITHUB_STEP_SUMMARY"; tail -20 /tmp/logs/dotnet-test.log | tee -a "$GITHUB_STEP_SUMMARY"; exit 1
+          fi
+          if python3 tools/parity.py --seed 7 --months 3 --require 0 > /tmp/logs/parity.log 2>&1; then
+            echo "- PASS $(tail -1 /tmp/logs/parity.log)" >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "- FAIL parity" >> "$GITHUB_STEP_SUMMARY"; tail -20 /tmp/logs/parity.log | tee -a "$GITHUB_STEP_SUMMARY"; exit 1
+          fi
+          # GD9a: every function in Steps.Ported must match the JS reference on its own (add each port as it lands).
+          # moneyMonth: month 12 takes the minting branch, month 60 the credit cut.
+          for check in "roundHouseholdState 12" "moneyMonth 12" "moneyMonth 60" "histYear 12" "freightMonth 12" "freightMonth 120" "investMonth 12" "investMonth 120"; do
+            set -- $check
+            if python3 tools/parity.py --step "$1" --at "$2" > /tmp/logs/step.log 2>&1; then
+              echo "- PASS $(tail -1 /tmp/logs/step.log)" >> "$GITHUB_STEP_SUMMARY"
+            else
+              echo "- FAIL step parity $1 at $2" >> "$GITHUB_STEP_SUMMARY"; tail -20 /tmp/logs/step.log | tee -a "$GITHUB_STEP_SUMMARY"; exit 1
+            fi
+          done
       - uses: actions/upload-artifact@v4
         if: always()
         with:

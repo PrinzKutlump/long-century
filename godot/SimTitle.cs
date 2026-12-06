@@ -1,10 +1,11 @@
 using Godot;
 using LongCentury.Sim;
 
-public partial class SimTitle : Label
+public partial class SimTitle : Node
 {
     public override void _Ready()
     {
-        Text += $"\nC# simulation check · {new Rng(7).NextUInt32()}";
+        var title = GetParent<Label>();
+        title.Text += $"\nC# simulation check · {new Rng(7).NextUInt32()}";
     }
 }
