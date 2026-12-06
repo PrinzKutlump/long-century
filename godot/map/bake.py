@@ -9,6 +9,7 @@ from PIL import Image, ImageDraw
 ROOT = Path(__file__).resolve().parents[2]
 OUT = Path(__file__).resolve().parent / "generated"
 WIDTH = 4096
+UNOWNED_COLOUR = "#7d7a6e"
 IMPORT = """[remap]
 
 importer="texture"
@@ -32,7 +33,10 @@ def main():
     provinces = world["provs"]
     countries = {country["tag"]: country["col"] for country in world["nats"]}
     owner_ids = {tag: index for index, tag in enumerate(countries, 1)}
-    if len(owner_ids) > 255 or len(provinces) > 65535:
+    # Unowned land gets its own palette slot after the nations, so it never shares
+    # the ocean colour (owner 0 is the sea slot; bug #788).
+    unowned = len(countries) + 1
+    if unowned > 255 or len(provinces) > 65535:
         raise ValueError("Map exceeds the province or owner ID range")
 
     image = Image.new("RGB", (WIDTH, round(world["h"] * scale)))
@@ -45,7 +49,7 @@ def main():
             draw.polygon(list(zip(values[::2], values[1::2])), fill=colour)
         records.append({
             "tag": province["id"],
-            "owner": owner_ids.get(province["o"], 0),
+            "owner": owner_ids.get(province["o"], unowned),
             "centre": [round(province[axis] * scale) for axis in ("x", "y")],
         })
 
@@ -78,7 +82,7 @@ def main():
     (OUT / "province_ids.png.import").write_text(IMPORT)
     (OUT / "province_index.json").write_text(json.dumps({
         "provinces": records,
-        "palette": ["#18303a", *countries.values()],
+        "palette": ["#18303a", *countries.values(), UNOWNED_COLOUR],
     }))
 
 
