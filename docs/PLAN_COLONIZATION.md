@@ -63,7 +63,7 @@ The AI uses the same table with its own payoffs (its risk tolerance and its view
 - No nation checks: the rule reads owners and the mask only (rule 1).
 - Mask is render data. The simulation never reads it, so it cannot change game results. **State hash: unchanged** by design.
 
-Owner check (Q2): is it fine that the Sahara takes the colour of whoever holds its longest border, including powers that have no real claim? Recommended: yes, it matches the owner's words and is easy to read. Option B: a neutral grey with hatching, and only the border lines take a colour. We can offer both as a setting.
+**Decided (owner, 6 Dec 2026):** inhospitable land takes the colour of its dominant neighbour (Option 1). A neutral grey (Option 2) stays as a fallback setting if players read the colour as ownership.
 
 ## 4. Scramble for Africa (phase 1880s to 1900s)
 
@@ -113,7 +113,7 @@ Phase end (about 1900s to 1910s): the chain ends when all colonizable provinces 
 - Pros: least work; least risk.
 - Cons: misses the owner's explicit ask for colonization and the scramble.
 
-Ask: Yes to Option A? Answer to Q1 (is the interior already in the 415?) and Q2 (tint rule, dominant neighbour or neutral grey?).
+**Decided (owner, 6 Dec 2026):** Option A (phased). Q1 answered from the 415 list: colonizable land is already in the count (20 unadministered provinces, several of them desert or Arctic, which the owner may reclassify as inhospitable; this is open and changes the count).
 
 ## 7. Ticket list (proposed; each needs the owner's yes before it is labelled `ready`)
 
