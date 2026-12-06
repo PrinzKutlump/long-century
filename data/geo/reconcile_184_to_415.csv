@@ -1,0 +1,185 @@
+old_id,old_name,in_415_plan,shape_in_1836_file,anchor_inside_shape,status
+LON,London & the South,yes,yes,yes,covered
+MID,Lancashire & the Midlands,yes,yes,yes,covered
+SCO,Scotland,yes,yes,yes,covered
+IRE,Ireland,yes,yes,yes,covered
+PAR,Île-de-France & Picardy,yes,yes,yes,covered
+LYO,Lyon & Burgundy,yes,yes,yes,covered
+BDX,Aquitaine & the West,yes,yes,yes,covered
+MRS,Provence & Languedoc,yes,yes,no,covered_id_shape_anchor_outside
+LOR,Alsace & Lorraine,yes,yes,yes,covered
+ALG,Algiers,yes,yes,no,covered_id_shape_anchor_outside
+MAD,Castile,yes,yes,yes,covered
+CAT,Catalonia & Aragon,yes,yes,no,covered_id_shape_anchor_outside
+AND,Andalusia,yes,yes,yes,covered
+GLC,Galicia & the Basque lands,yes,yes,yes,covered
+LIS,Portugal,yes,yes,yes,covered
+HOL,Holland,yes,yes,yes,covered
+BRU,Belgium,yes,yes,yes,covered
+BER,Brandenburg,yes,yes,yes,covered
+RHN,Rhineland & Westphalia,yes,yes,no,covered_id_shape_anchor_outside
+SIL,Silesia,yes,yes,yes,covered
+KON,East & West Prussia,yes,yes,yes,covered
+PSN,Posen & Pomerania,yes,yes,yes,covered
+HNV,Hanover & the Hanse ports,yes,yes,yes,covered
+DRE,Saxony & Thuringia,yes,yes,yes,covered
+MUN,Bavaria,yes,yes,yes,covered
+STU,"Baden, Württemberg & Hesse",yes,yes,yes,covered
+COP,Denmark,yes,yes,no,covered_id_shape_anchor_outside
+SLH,Schleswig-Holstein,yes,yes,no,covered_id_shape_anchor_outside
+VIE,Austria & Styria,yes,yes,yes,covered
+BOH,Bohemia & Moravia,yes,yes,yes,covered
+HUN,Hungary,yes,yes,yes,covered
+TRS,Transylvania,yes,yes,yes,covered
+GAL,Galicia & Lodomeria,yes,yes,yes,covered
+LOM,Lombardy & Venetia,yes,yes,yes,covered
+CRO,Croatia & Dalmatia,yes,yes,yes,covered
+ZUR,Switzerland,yes,yes,yes,covered
+PIE,Piedmont & Sardinia,yes,yes,yes,covered
+TUS,Tuscany & the Duchies,yes,yes,yes,covered
+ROM,The Papal States,yes,yes,yes,covered
+NAP,Naples,yes,yes,no,covered_id_shape_anchor_outside
+PAL,Sicily,yes,yes,yes,covered
+STO,Sweden,yes,yes,yes,covered
+NOR,Norway,yes,yes,yes,covered
+FIN,Finland,yes,yes,no,covered_id_shape_anchor_outside
+SPB,St Petersburg & the Baltic,yes,yes,yes,covered
+MOS,Moscow,yes,yes,yes,covered
+UKR,Kiev & Little Russia,yes,yes,yes,covered
+MSK,Lithuania & White Russia,yes,yes,yes,covered
+WAR,Congress Poland,yes,yes,yes,covered
+KAZ,Kazan & the Volga,yes,yes,yes,covered
+ODE,New Russia & the Crimea,yes,yes,yes,covered
+URA,The Urals,yes,yes,yes,covered
+TIF,The Caucasus,yes,yes,yes,covered
+OMS,Western Siberia,yes,yes,yes,covered
+IRK,Eastern Siberia,yes,yes,yes,covered
+ORE,The Kazakh Steppe,yes,yes,yes,covered
+BKH,Transoxiana,yes,yes,yes,covered
+IST,Constantinople & Thrace,yes,yes,no,covered_id_shape_anchor_outside
+SOF,Bulgaria,yes,yes,yes,covered
+SAL,Macedonia & Albania,yes,yes,yes,covered
+BSN,Bosnia,yes,yes,yes,covered
+SRB,Serbia,yes,yes,yes,covered
+BUC,Wallachia & Moldavia,yes,yes,yes,covered
+ATH,Greece,yes,yes,yes,covered
+SMY,Western Anatolia,yes,yes,yes,covered
+ANK,Central Anatolia,yes,yes,yes,covered
+ERZ,Armenia & Pontus,yes,yes,yes,covered
+DAM,Syria & Palestine,yes,yes,yes,covered
+BAG,Mesopotamia,yes,yes,yes,covered
+MEC,The Hejaz,yes,yes,yes,covered
+CAI,Lower Egypt,yes,yes,yes,covered
+ASW,Upper Egypt,yes,yes,yes,covered
+KHA,The Sudan,yes,yes,yes,covered
+TRP,Tripolitania,yes,yes,yes,covered
+TUN,Tunis,yes,yes,yes,covered
+MOR,Morocco,yes,yes,yes,covered
+TEH,Northern Persia,yes,yes,yes,covered
+SHI,Southern Persia,yes,yes,yes,covered
+KAB,Afghanistan,yes,yes,yes,covered
+MUS,Oman,yes,yes,yes,covered
+YEM,Yemen,yes,yes,yes,covered
+RIY,Nejd,yes,yes,yes,covered
+CAL,Bengal,yes,yes,yes,covered
+DEL,Hindustan,yes,yes,yes,covered
+MDR,Madras & the Carnatic,yes,yes,no,covered_id_shape_anchor_outside
+BOM,Bombay & Gujarat,yes,yes,no,covered_id_shape_anchor_outside
+NAG,Central India & Rajputana,yes,no,,covered_id_no_shape
+HYD,The Deccan,yes,yes,no,covered_id_shape_anchor_outside
+LAH,Lahore & the Punjab,yes,yes,no,covered_id_shape_anchor_outside
+MUL,Multan,yes,yes,yes,covered
+PES,Kashmir & Peshawar,yes,yes,no,covered_id_shape_anchor_outside
+SND,Sindh,yes,yes,yes,covered
+NEP,Nepal,yes,yes,yes,covered
+CEY,Ceylon,yes,yes,yes,covered
+ASM,Assam,yes,yes,yes,covered
+AVA,Burma,yes,yes,yes,covered
+PEK,Zhili,yes,yes,yes,covered
+MUK,Manchuria,yes,yes,no,covered_id_shape_anchor_outside
+JIN,Shandong & Henan,yes,yes,yes,covered
+NAN,Jiangnan,yes,yes,no,covered_id_shape_anchor_outside
+WUH,Huguang,yes,yes,yes,covered
+CHG,Sichuan,yes,yes,yes,covered
+CAN,Guangdong & Guangxi,yes,yes,yes,covered
+FUZ,Fujian & Zhejiang,yes,yes,yes,covered
+KUN,Yunnan & Guizhou,yes,yes,yes,covered
+XIA,Shaanxi & Gansu,yes,yes,yes,covered
+URU,Xinjiang,yes,yes,yes,covered
+LHA,Tibet,yes,yes,yes,covered
+ULA,Mongolia,yes,yes,yes,covered
+SEO,Korea,yes,yes,yes,covered
+EDO,Kanto,yes,yes,yes,covered
+OSA,Kansai,yes,yes,yes,covered
+KYU,Kyushu & the West,yes,yes,yes,covered
+TOH,Tohoku & Ezo,yes,yes,yes,covered
+TNK,Tonkin,yes,yes,yes,covered
+SGN,Annam & Cochinchina,yes,yes,yes,covered
+BKK,Siam,yes,yes,yes,covered
+MLY,Malaya,yes,yes,yes,covered
+BOR,Borneo,yes,yes,no,covered_id_shape_anchor_outside
+SUM,Sumatra,yes,yes,yes,covered
+JAV,Java,yes,yes,yes,covered
+MNL,The Philippines,yes,yes,yes,covered
+SYD,New South Wales,yes,yes,yes,covered
+WAU,Western Australia,yes,yes,yes,covered
+NZL,New Zealand,yes,yes,no,covered_id_shape_anchor_outside
+SEN,Senegambia,yes,yes,no,covered_id_shape_anchor_outside
+GLD,The Gold Coast,yes,yes,yes,covered
+LAG,The Niger Delta,yes,yes,no,covered_id_shape_anchor_outside
+SOK,Sokoto,yes,yes,yes,covered
+CGO,The Congo,yes,yes,yes,covered
+LUA,Angola,yes,yes,yes,covered
+MOZ,Mozambique,yes,yes,no,covered_id_shape_anchor_outside
+CPT,The Cape,yes,yes,yes,covered
+NAT,Zululand & Natal,yes,yes,yes,covered
+TRV,The Highveld,yes,yes,yes,covered
+ZAN,Zanzibar & the Swahili coast,yes,yes,yes,covered
+KEN,The Great Lakes,yes,yes,yes,covered
+ADD,Abyssinia,yes,yes,yes,covered
+MOG,The Horn,yes,yes,yes,covered
+TAN,Madagascar,yes,yes,yes,covered
+NEN,New England,yes,yes,yes,covered
+NYC,New York & Pennsylvania,yes,yes,yes,covered
+RIC,Virginia & the Carolinas,yes,yes,yes,covered
+NOL,The Cotton South,yes,yes,yes,covered
+CIN,The Old Northwest,yes,yes,yes,covered
+STL,Missouri & the Prairies,yes,yes,yes,covered
+ORG,Oregon Country,yes,yes,yes,covered
+PLN,The Great Plains,yes,yes,no,covered_id_shape_anchor_outside
+QUE,Lower Canada,yes,yes,yes,covered
+TOR,Upper Canada,yes,yes,no,covered_id_shape_anchor_outside
+RUP,Rupert's Land,yes,yes,no,covered_id_shape_anchor_outside
+MEX,Central Mexico,yes,yes,yes,covered
+CHH,Northern Mexico,yes,yes,yes,covered
+SFO,California & New Mexico,yes,yes,yes,covered
+YUC,Yucatán & Oaxaca,yes,yes,yes,covered
+TEX,Texas,yes,yes,yes,covered
+GUA,Central America,yes,yes,yes,covered
+HAV,Cuba,yes,yes,yes,covered
+HAI,Hispaniola,yes,yes,yes,covered
+JAM,The British West Indies,yes,yes,yes,covered
+BOG,New Granada,yes,yes,yes,covered
+CCS,Venezuela,yes,yes,yes,covered
+QUI,Ecuador,yes,yes,yes,covered
+LIM,Peru,yes,yes,yes,covered
+LPZ,Bolivia,yes,yes,yes,covered
+SCL,Chile,yes,yes,yes,covered
+BUE,The Pampas,yes,yes,yes,covered
+COR,The Interior,yes,yes,yes,covered
+ASU,Paraguay,yes,yes,yes,covered
+MVD,Uruguay,yes,yes,yes,covered
+RIO,Rio de Janeiro & São Paulo,yes,yes,yes,covered
+BAH,Bahia & the Northeast,yes,yes,yes,covered
+POA,Southern Brazil,yes,yes,yes,covered
+BLM,Grão-Pará,yes,yes,yes,covered
+PAT,Patagonia,yes,yes,yes,covered
+GRL,Greenland,yes,yes,yes,covered
+ARC,The Arctic,yes,yes,yes,covered
+SAH,The Sahara,yes,yes,yes,covered
+SAE,The Libyan Desert,yes,yes,yes,covered
+KAL,The Kalahari,yes,yes,yes,covered
+AUI,The Outback,yes,yes,yes,covered
+AMI,Amazonia,yes,yes,yes,covered
+RUB,The Empty Quarter,yes,yes,yes,covered
+SIN,The Siberian North,yes,yes,yes,covered
