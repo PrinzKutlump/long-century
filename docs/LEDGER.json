@@ -1165,10 +1165,10 @@
    "note": "from owner, Claude thread, 6 Dec 2026 13:11 UTC"
   },
   {
-   "id": "B143",
-   "ask": "Province research 1836-1936: final count 415 (owner, 6 Dec 2026: keep Europe 150 and Americas 60; East and SE Asia 55 to 70; others unchanged); dated territorial transfers list; licence record for borders data",
+   "id": "B144",
+   "ask": "Province research 1836-1936: dated territorial transfers list (165 rows); licence record for borders data (Natural Earth, OpenHistoricalMap CC0, Cliopatria CC BY 4.0, CShapes excluded as GPL); sizing note and plan audit for the 415 count",
    "status": "unverified",
-   "note": "from owner decision card 6 Dec 2026 and owner change via project thread; coordinator relay"
+   "note": "from owner decision card 6 Dec 2026 via project thread; coordinator relay"
   }
  ]
 }
