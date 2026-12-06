@@ -2,6 +2,8 @@
 
 Short working rules (Dec 2026, after the token-use audit). Longer rules: CLAUDE.md (source rules), docs/COORDINATION.md (claims and PRs), docs/AGENT_OPS.md (token rules by section).
 
+Standing briefs for Godot port tickets: [docs/CLAUDE_PROMPT.md](CLAUDE_PROMPT.md) (Claude), [docs/CODEX_PROMPT.md](CODEX_PROMPT.md) (Codex).
+
 ## Start of a session
 1. Read the board (issue #1). Do not read the plans.
 2. `python3 tools/ledger.py --open` (about 100 lines). Do not open docs/LEDGER.json.

@@ -1129,6 +1129,12 @@
    "ask": "Verify the calibrate step port against the frozen JS at month 0 (GD9h4 follow-up, ticket #825): coal rgoK check failed earlier because the input state differs",
    "status": "unverified",
    "note": "from claude, GD9h4 #804 follow-up"
+  },
+  {
+   "id": "B141",
+   "ask": "Save the Claude and Codex standing prompts for the Godot port in the repo (docs/CLAUDE_PROMPT.md, docs/CODEX_PROMPT.md), linked from AGENT_QUICKSTART and CLAUDE.md",
+   "status": "unverified",
+   "note": "from owner-approved, coordinator thread 'Save agent prompts in the repo' 6 Dec 2026"
   }
  ]
 }
