@@ -137,3 +137,49 @@ Godot ticket ids continue from GD31 (GODOT_PLAN). Each ticket needs `Ledger: B14
 - The scramble could make the game too historical (every power races the same way). The payoff table exists to make the choice real; it must be playtested (GD38).
 - Inhospitable colour may mislead players into thinking neighbours own the desert. Option B above is the fallback.
 - Numbers in section 2.3 and section 2.1 are illustrative and must be tuned in GD34 and GD35 with the balance flag.
+
+---
+
+## 9. Ticket status and the next draft (6 Dec 2026)
+
+| Ticket | State | Notes |
+|---|---|---|
+| GD32 #876 | merged (PR #878, squash 69bcd98) | Land classes on main: owned 394, colonizable 15, inhospitable 6 (owner decision, 6 Dec). |
+| GD33 #877 | blocked | Neighbour-colour tint needs the inhospitable mask in the map bake. The mask is in PR #880 (open). Map thread owns #880. |
+| GD34 #878+ | draft (this section) | Claim and expedition rules as data and tests. No engine change before gate G3 (GD17 parity). |
+
+### 9.1 GD34 draft: claim and expedition rules as data and tests
+
+**Goal:** write the claim and expedition rules as a data table and a test plan, so the engine module (later) reads a fixed table instead of inventing numbers. No game code changes in this ticket.
+
+**Data (new, `data/colonial/expedition_rules.csv`):** one row per terrain class for colonizable provinces:
+
+| terrain | months to arrive (base) | extra months per 1,000 km from the nearest owned coast | cost per month (money units, illustrative) | attrition per month (illustrative) |
+|---|---|---|---|---|
+| temperate interior | 6 | 1 | 2 | 0.2% |
+| tropical forest | 9 | 2 | 3 | 0.8% |
+| savanna | 7 | 1 | 2 | 0.4% |
+| highland | 9 | 1 | 3 | 0.5% |
+| coastal lowland | 4 | 0 | 2 | 0.2% |
+| island | 12 | 0 | 4 | 0.3% |
+
+These numbers are illustrative only and are tuned in GD35 with the balance flag. They are data, not code, so tuning does not need an engine change.
+
+**Occupation rule (data):** a claim lapses after 24 months unless a post is kept for 12 months in the window (troops or settlers present, plus upkeep). Constants in the same data file.
+
+**Test plan (for the later engine ticket, written now):**
+1. Every colonizable province has a terrain row (no missing terrain). Check: `tools/check_expedition_rules.py` (new, data only).
+2. Arrival time is monotone in distance (more distance never arrives sooner).
+3. A claim without a post lapses at exactly the window end (month check, not a range).
+4. Two claims on one province make a dispute; neither owns it.
+5. The payoff table in section 2.3 is checked with the same numbers as the data (no second copy of the numbers).
+6. Hash: the seed-7 state hash does not move in this ticket.
+
+**Acceptance (GD34 draft):**
+- `data/colonial/expedition_rules.csv` and the constants file exist and pass the checker.
+- `tools/check_expedition_rules.py` exits 0 and prints the row count.
+- No file under `sim/` or `godot/` changes in this ticket (grep check in the PR).
+- Hash: none (data and tools only).
+
+**Depends on:** GD32 (merged). **Waits for:** nothing for the data; the engine module waits for G3.
+**Priority:** p2. **Ledger:** B146.
