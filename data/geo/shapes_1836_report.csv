@@ -2,11 +2,11 @@ id,name,polity_1836,method,approximate,terrain,area_km2
 ADD,Abyssinia (Ethiopia),Ethiopian Empire,single_polity,no,colonizable,249640
 ADE,Aden & Hadhramaut,,modern_ne_admin1:`Adan,yes,colonizable,555
 ADN,Adana & Cilicia,Muhammad Ali Dynasty,ne_admin1_nearest_anchor+remainder_nearest_anchor,yes,colonizable,15162
-AGR,Agra & Middle Doab,British East India Company,ne_admin1_nearest_anchor+remainder_nearest_anchor,yes,colonizable,1339
+AGR,Agra & Middle Doab,British East India Company,ne_admin1_containing_anchor,yes,colonizable,290257
 AKM,Central Kazakh Steppe (Akmolinsk),Kazakh Khanate,ne_admin1_nearest_anchor+remainder_nearest_anchor,yes,colonizable,2862405
 ALB,Albania,Ottoman Empire,ne_admin1_nearest_anchor+remainder_nearest_anchor,yes,colonizable,91786
-ALG,Algeria,(Bourbon Kingdom of France),ne_admin1_nearest_anchor+remainder_nearest_anchor,yes,colonizable,20573
-ALL,Allahabad & Benares,British East India Company,ne_admin1_nearest_anchor+remainder_nearest_anchor,yes,colonizable,0
+ALG,Algeria,(Bourbon Kingdom of France),anchor_snap_port,yes,colonizable,20871
+ALL,Allahabad & Benares,British East India Company,ne_admin1_containing_anchor,yes,colonizable,290257
 ALM,Alabama & Mississippi,United States of America,ne_admin1_nearest_anchor+remainder_nearest_anchor,yes,colonizable,341529
 ALP,Aleppo & Alexandretta,Muhammad Ali Dynasty,ne_admin1_nearest_anchor+remainder_nearest_anchor,yes,colonizable,70839
 ALS,Alsace,Bourbon Kingdom of France,ne_admin1_nearest_anchor+remainder_nearest_anchor,yes,colonizable,16568
@@ -44,10 +44,11 @@ BLM,Grão-Pará,Empire of Brazil,ne_admin1_nearest_anchor+remainder_nearest_anch
 BNT,Banat & Vojvodina,Austrian Empire,ne_admin1_nearest_anchor+remainder_nearest_anchor,yes,colonizable,96686
 BOG,New Granada (Bogotá),Republic of New Granada,ne_admin1_nearest_anchor+remainder_nearest_anchor,yes,colonizable,1283188
 BOH,Bohemia,Austrian Empire,ne_admin1_nearest_anchor+remainder_nearest_anchor,yes,colonizable,95212
-BOM,Bombay & the Konkan,(British Empire),ne_admin1_nearest_anchor+remainder_nearest_anchor,yes,colonizable,4602538
-BOR,Borneo,(Netherlands),single_polity,no,colonizable,554044
+BOM,Bombay & the Konkan,(British Empire),anchor_snap_port,yes,colonizable,4602610
+BOR,Borneo,(Netherlands),ne_admin1_containing_anchor,yes,colonizable,148646
 BRB,Southern Netherlands,Netherlands,ne_admin1_nearest_anchor+remainder_nearest_anchor,yes,colonizable,22882
 BRG,Burgundy & Franche-Comté,Bourbon Kingdom of France,ne_admin1_nearest_anchor+remainder_nearest_anchor,yes,colonizable,62979
+BRR,Khandesh & Berar,GBR,ne_admin1_containing_anchor,yes,colonizable,338890
 BRS,Hüdavendigâr (Bursa),Ottoman Empire,ne_admin1_nearest_anchor+remainder_nearest_anchor,yes,colonizable,78882
 BRT,Brittany,Bourbon Kingdom of France,ne_admin1_nearest_anchor+remainder_nearest_anchor,yes,colonizable,83322
 BRU,Brabant & Wallonia,Kingdom of Belgium,ne_admin1_nearest_anchor+remainder_nearest_anchor,yes,colonizable,35412
@@ -60,7 +61,7 @@ BUE,Buenos Aires & the Pampas,Argentine Confederation,ne_admin1_nearest_anchor+r
 CAI,Lower Egypt,Muhammad Ali Dynasty,ne_admin1_nearest_anchor+remainder_nearest_anchor,yes,colonizable,239411
 CAL,Calcutta & Presidency,Danish India,single_polity,no,colonizable,2341
 CAN,Guangdong,Qing Dynasty,ne_admin1_nearest_anchor+remainder_nearest_anchor,yes,colonizable,207943
-CAT,Catalonia,(Spanish Empire),single_polity,no,colonizable,1280154
+CAT,Catalonia,(Spanish Empire),anchor_snap_port,yes,colonizable,1279914
 CCS,Venezuela (Caracas),Venezuela,single_polity,no,colonizable,951295
 CEJ,Maranhão & Ceará,Empire of Brazil,ne_admin1_nearest_anchor+remainder_nearest_anchor,yes,colonizable,740187
 CEY,Maritime Ceylon,British East India Company,ne_admin1_nearest_anchor+remainder_nearest_anchor,yes,colonizable,13342
@@ -75,11 +76,11 @@ CHR,Chernigov & Poltava,Russian Empire,ne_admin1_nearest_anchor+remainder_neares
 CHT,Chota Nagpur,British East India Company,ne_admin1_nearest_anchor+remainder_nearest_anchor,yes,colonizable,90142
 CHU,Chugoku,Tokugawa Shogunate,ne_admin1_nearest_anchor+remainder_nearest_anchor,yes,colonizable,61336
 CIN,Ohio & Indiana,United States of America,ne_admin1_nearest_anchor+remainder_nearest_anchor,yes,colonizable,315055
-CIR,Northern Circars,British East India Company,ne_admin1_nearest_anchor+remainder_nearest_anchor,yes,colonizable,4930
+CIR,Northern Circars,British East India Company,ne_admin1_containing_anchor,yes,colonizable,171766
 CIS,Cis-Sutlej & Patiala,British East India Company,ne_admin1_nearest_anchor+remainder_nearest_anchor,yes,colonizable,134593
 CLB,Calabria,Kingdom of the Two Sicilies,ne_admin1_nearest_anchor+remainder_nearest_anchor,yes,colonizable,22873
 CMB,Cambodia & Laos,Cambodia,single_polity,no,colonizable,119863
-COP,Denmark Proper,Denmark,ne_admin1_nearest_anchor+remainder_nearest_anchor,yes,colonizable,26799
+COP,Denmark Proper,Denmark,ne_admin1_containing_anchor,yes,colonizable,6209
 COR,Córdoba & the Interior,Argentine Confederation,ne_admin1_nearest_anchor+remainder_nearest_anchor,yes,colonizable,1176127
 CPT,Cape Colony,British Cape Colony,single_polity,no,colonizable,850261
 CRK,Carpathian Ruthenia & Bihar,Austrian Empire,ne_admin1_nearest_anchor+remainder_nearest_anchor,yes,colonizable,55724
@@ -94,7 +95,7 @@ DAL,Dalmatia,Austrian Empire,ne_admin1_nearest_anchor+remainder_nearest_anchor,y
 DAM,Syria & Damascus,Muhammad Ali Dynasty,ne_admin1_nearest_anchor+remainder_nearest_anchor,yes,colonizable,133596
 DAN,West Prussia,German Confederation,ne_admin1_nearest_anchor+remainder_nearest_anchor,yes,colonizable,82045
 DEL,Delhi & Upper Doab,Mughal Empire,single_polity,no,colonizable,543
-DER,Derajat & Bahawalpur,Sikh Empire,ne_admin1_nearest_anchor+remainder_nearest_anchor,yes,colonizable,4679
+DER,Derajat & Bahawalpur,Sikh Empire,ne_admin1_containing_anchor,yes,colonizable,102676
 DES,Pune & the Deccan Desh,British East India Company,ne_admin1_nearest_anchor+remainder_nearest_anchor,yes,colonizable,340243
 DIY,Diyarbekir & Upper Jazira,Ottoman Empire,ne_admin1_nearest_anchor+remainder_nearest_anchor,yes,colonizable,208796
 DOB,Dobruja,Principality of Wallachia,ne_admin1_nearest_anchor+remainder_nearest_anchor,yes,colonizable,22239
@@ -110,14 +111,14 @@ ERZ,Erzurum & Western Armenia,Ottoman Empire,ne_admin1_nearest_anchor+remainder_
 EST,Estonia,Russian Empire,ne_admin1_nearest_anchor+remainder_nearest_anchor,yes,colonizable,119229
 EXT,Extremadura,Kingdom of Spain,ne_admin1_nearest_anchor+remainder_nearest_anchor,yes,colonizable,63333
 EZO,Ezo (Hokkaido),Tokugawa Shogunate,ne_admin1_nearest_anchor+remainder_nearest_anchor,yes,colonizable,26942
-FIN,Southern Finland,Russian Empire,ne_admin1_nearest_anchor+remainder_nearest_anchor,yes,colonizable,325929
+FIN,Southern Finland,Russian Empire,anchor_snap_port,yes,colonizable,326093
 FLA,Flanders,Kingdom of Belgium,ne_admin1_nearest_anchor+remainder_nearest_anchor,yes,colonizable,14884
 FRI,Northern Netherlands,Netherlands,ne_admin1_nearest_anchor+remainder_nearest_anchor,yes,colonizable,26887
-FRN,Franconia,Kingdom of Bavaria,ne_admin1_nearest_anchor+remainder_nearest_anchor,yes,colonizable,6508
+FRN,Franconia,Kingdom of Bavaria,ne_admin1_containing_anchor,yes,colonizable,137143
 FUZ,Fujian,Qing Dynasty,ne_admin1_nearest_anchor+remainder_nearest_anchor,yes,colonizable,151094
 GAL,West Galicia,Free City of Krakow,single_polity,no,colonizable,2893
 GDL,Western Mexico (Jalisco),Centralist Republic of Mexico,ne_admin1_nearest_anchor+remainder_nearest_anchor,yes,colonizable,533108
-GEN,Liguria & Genoa,Kingdom of Sardinia,ne_admin1_nearest_anchor+remainder_nearest_anchor,yes,colonizable,12245
+GEN,Liguria & Genoa,Kingdom of Sardinia,anchor_snap_port,yes,colonizable,12639
 GEO,Georgia & Florida,United States of America,ne_admin1_nearest_anchor+remainder_nearest_anchor,yes,colonizable,499220
 GIL,Gilan & Mazandaran,Qajar Dynasty,ne_admin1_nearest_anchor+remainder_nearest_anchor,yes,colonizable,100323
 GLC,Galicia & Asturias,Kingdom of Spain,ne_admin1_nearest_anchor+remainder_nearest_anchor,yes,colonizable,51183
@@ -125,7 +126,7 @@ GLD,Gold Coast & Ashanti,Dutch Gold Coast,single_polity,no,colonizable,8800
 GNS,Gansu,Qing Dynasty,ne_admin1_nearest_anchor+remainder_nearest_anchor,yes,colonizable,596556
 GOT,Götaland & Scania,United Kingdoms of Sweden and Norway,ne_admin1_nearest_anchor+remainder_nearest_anchor,yes,colonizable,193050
 GRL,Greenland,Greenland,single_polity,no,inhospitable,381249
-GRO,Grodno & Brest,Russian Empire,ne_admin1_nearest_anchor+remainder_nearest_anchor,yes,colonizable,153266
+GRO,Grodno & Brest,Russian Empire,ne_admin1_containing_anchor,yes,colonizable,58036
 GUA,Guatemala & El Salvador,United Provinces of Central America,ne_admin1_nearest_anchor+remainder_nearest_anchor,yes,colonizable,131193
 GUJ,Gujarat & Baroda,British East India Company,ne_admin1_nearest_anchor+remainder_nearest_anchor,yes,colonizable,201484
 GUY,Guayana & the Guianas,British Colonial Empire,ne_admin1_nearest_anchor+remainder_nearest_anchor,yes,colonizable,136372
@@ -133,18 +134,18 @@ GVA,Western & Alpine Switzerland,Kingdom of Sardinia,ne_admin1_nearest_anchor+re
 GWL,Gwalior & Bundelkhand,British East India Company,ne_admin1_nearest_anchor+remainder_nearest_anchor,yes,colonizable,357856
 GXI,Guangxi,Qing Dynasty,ne_admin1_nearest_anchor+remainder_nearest_anchor,yes,colonizable,273388
 GZH,Guizhou,Qing Dynasty,ne_admin1_nearest_anchor+remainder_nearest_anchor,yes,colonizable,211113
-GZS,Guizhou Southwest,Qing Dynasty,ne_admin1_nearest_anchor+remainder_nearest_anchor,yes,colonizable,36
+GZS,Guizhou Southwest,Qing Dynasty,ne_admin1_containing_anchor,yes,colonizable,211448
 HAI,Haiti,Republic of Haiti,ne_admin1_nearest_anchor+remainder_nearest_anchor,yes,colonizable,52359
 HAM,Hamburg & Lübeck,Free City of Hamburg,single_polity,no,colonizable,2947
 HAV,Cuba,Spanish Empire,ne_admin1_nearest_anchor+remainder_nearest_anchor,yes,colonizable,163033
-HBW,Hubei West,Qing Dynasty,ne_admin1_nearest_anchor+remainder_nearest_anchor,yes,colonizable,0
+HBW,Hubei West,Qing Dynasty,ne_admin1_containing_anchor,yes,colonizable,238864
 HES,Hesse-Darmstadt & Nassau,Grand Duchy of Hesse,single_polity,no,colonizable,20468
 HIG,Highlands & Islands,United Kingdom,ne_admin1_nearest_anchor+remainder_nearest_anchor,yes,colonizable,106473
 HLJ,Heilongjiang,Qing Dynasty,ne_admin1_nearest_anchor+remainder_nearest_anchor,yes,colonizable,2010827
 HLS,Holstein & Lauenburg,Denmark,ne_admin1_nearest_anchor+remainder_nearest_anchor,yes,colonizable,38136
-HNA,Hunan,Qing Dynasty,ne_admin1_nearest_anchor+remainder_nearest_anchor,yes,colonizable,0
+HNA,Hunan,Qing Dynasty,ne_admin1_containing_anchor,yes,colonizable,257824
 HNL,Hainan,Qing Dynasty,ne_admin1_nearest_anchor+remainder_nearest_anchor,yes,colonizable,45248
-HNN,Henan,Qing Dynasty,ne_admin1_nearest_anchor+remainder_nearest_anchor,yes,colonizable,0
+HNN,Henan,Qing Dynasty,ne_admin1_containing_anchor,yes,colonizable,224992
 HNS,Henan South,Qing Dynasty,ne_admin1_nearest_anchor+remainder_nearest_anchor,yes,colonizable,224889
 HNV,Hanover,British Empire,ne_admin1_nearest_anchor+remainder_nearest_anchor,yes,colonizable,82664
 HNX,Hunan West,Qing Dynasty,ne_admin1_nearest_anchor+remainder_nearest_anchor,yes,colonizable,257652
@@ -153,19 +154,19 @@ HRZ,Herzegovina & Montenegro,Ottoman Empire,ne_admin1_nearest_anchor+remainder_n
 HSA,Al-Hasa & Gulf Coast,Emirate of Nejd,ne_admin1_nearest_anchor+remainder_nearest_anchor,yes,colonizable,117143
 HUE,Annam (Hue),Nguyễn Dynasty,ne_admin1_nearest_anchor+remainder_nearest_anchor,yes,colonizable,74602
 HUN,Central Hungary,Austrian Empire,ne_admin1_nearest_anchor+remainder_nearest_anchor,yes,colonizable,127765
-HYD,Hyderabad & Telangana,British East India Company,ne_admin1_nearest_anchor+remainder_nearest_anchor,yes,colonizable,0
+HYD,Hyderabad & Telangana,British East India Company,ne_admin1_containing_anchor,yes,colonizable,124815
 ICE,Iceland & Faroes,Denmark,ne_admin1_nearest_anchor+remainder_nearest_anchor,yes,colonizable,432251
-ILL,Illinois & Great Lakes,United States of America,ne_admin1_nearest_anchor+remainder_nearest_anchor,yes,colonizable,397924
+ILL,Illinois & Great Lakes,United States of America,ne_admin1_containing_anchor,yes,colonizable,232033
 IRE,Leinster & Dublin,United Kingdom,ne_admin1_nearest_anchor+remainder_nearest_anchor,yes,colonizable,59464
 IRK,Irkutsk & Lake Baikal,Russian Empire,ne_admin1_nearest_anchor+remainder_nearest_anchor,yes,colonizable,2060416
-IST,Constantinople & Thrace,Ottoman Empire,ne_admin1_nearest_anchor+remainder_nearest_anchor,yes,colonizable,84773
+IST,Constantinople & Thrace,Ottoman Empire,anchor_snap_port,yes,colonizable,85015
 JAM,West Indies & Puerto Rico,British Colonial Empire,ne_admin1_nearest_anchor+remainder_nearest_anchor,yes,colonizable,57832
 JAV,Java,Dutch East Indies,ne_admin1_nearest_anchor+remainder_nearest_anchor,yes,colonizable,54133
 JER,Palestine & Jerusalem,Muhammad Ali Dynasty,ne_admin1_nearest_anchor+remainder_nearest_anchor,yes,colonizable,82513
 JIL,Jilin & Heilongjiang,Qing Dynasty,ne_admin1_nearest_anchor+remainder_nearest_anchor,yes,colonizable,321317
 JIN,Shandong,Qing Dynasty,ne_admin1_nearest_anchor+remainder_nearest_anchor,yes,colonizable,221992
-JMU,Jammu & Ladakh,Sikh Empire,ne_admin1_nearest_anchor+remainder_nearest_anchor,yes,colonizable,6415
-JPR,Jaipur & Eastern Rajputana,British East India Company,ne_admin1_nearest_anchor+remainder_nearest_anchor,yes,colonizable,0
+JMU,Jammu & Ladakh,Sikh Empire,ne_admin1_containing_anchor,yes,colonizable,57237
+JPR,Jaipur & Eastern Rajputana,British East India Company,ne_admin1_containing_anchor,yes,colonizable,412622
 JSN,Jiangsu North (Huai),Qing Dynasty,ne_admin1_nearest_anchor+remainder_nearest_anchor,yes,colonizable,136711
 JUL,Jullundur & Bist Doab,Sikh Empire,ne_admin1_nearest_anchor+remainder_nearest_anchor,yes,colonizable,50413
 JVC,Java Central & East,Dutch East Indies,ne_admin1_nearest_anchor+remainder_nearest_anchor,yes,colonizable,99014
@@ -189,13 +190,13 @@ KRA,Lesser Poland & Lublin,Russian Empire,ne_admin1_nearest_anchor+remainder_nea
 KRM,Kerman & Persian Baluchistan,Qajar Dynasty,ne_admin1_nearest_anchor+remainder_nearest_anchor,yes,colonizable,729450
 KSL,Hesse-Kassel,British Empire,ne_admin1_nearest_anchor+remainder_nearest_anchor,yes,colonizable,6207
 KST,Kastamonu,Ottoman Empire,ne_admin1_nearest_anchor+remainder_nearest_anchor,yes,colonizable,69802
-KTH,Kathiawar & Kutch,British East India Company,ne_admin1_nearest_anchor+remainder_nearest_anchor,yes,colonizable,4619
-KUE,Yunnan East,Qing Dynasty,ne_admin1_nearest_anchor+remainder_nearest_anchor,yes,colonizable,672
+KTH,Kathiawar & Kutch,British East India Company,ne_admin1_containing_anchor,yes,colonizable,210990
+KUE,Yunnan East,Qing Dynasty,ne_admin1_containing_anchor,yes,colonizable,453580
 KUM,Kumaon & Tehri Garhwal,British East India Company,ne_admin1_nearest_anchor+remainder_nearest_anchor,yes,colonizable,69208
 KUN,Yunnan,Qing Dynasty,ne_admin1_nearest_anchor+remainder_nearest_anchor,yes,colonizable,448532
 KYU,Kyushu & Ryukyu,Tokugawa Shogunate,ne_admin1_nearest_anchor+remainder_nearest_anchor,yes,colonizable,55655
-LAG,Yoruba & Niger Delta,,modern_ne_admin1:Lagos,yes,colonizable,3518
-LAH,Lahore & Bari Doab,Sikh Empire,ne_admin1_nearest_anchor+remainder_nearest_anchor,yes,colonizable,0
+LAG,Yoruba & Niger Delta,,ne_admin1_containing_anchor,yes,colonizable,3599
+LAH,Lahore & Bari Doab,Sikh Empire,ne_admin1_containing_anchor,yes,colonizable,261543
 LBN,Beirut & Mount Lebanon,Muhammad Ali Dynasty,ne_admin1_nearest_anchor+remainder_nearest_anchor,yes,colonizable,15344
 LHA,Tibet,Qing Dynasty,ne_admin1_nearest_anchor+remainder_nearest_anchor,yes,colonizable,2506089
 LIM,Northern & Central Peru,Peru-Bolivian Confederation,ne_admin1_nearest_anchor+remainder_nearest_anchor,yes,colonizable,940580
@@ -219,15 +220,15 @@ LYO,Lyonnais & Dauphiné,Bourbon Kingdom of France,ne_admin1_nearest_anchor+rema
 MAD,New Castile,Kingdom of Spain,ne_admin1_nearest_anchor+remainder_nearest_anchor,yes,colonizable,147470
 MAG,Prussian Saxony,German Confederation,ne_admin1_nearest_anchor+remainder_nearest_anchor,yes,colonizable,57428
 MCK,Mecklenburg,Duchy of Mecklenburg,single_polity,no,colonizable,25693
-MDR,Madras & the Carnatic,British East India Company,ne_admin1_nearest_anchor+remainder_nearest_anchor,yes,colonizable,3105
+MDR,Madras & the Carnatic,British East India Company,ne_admin1_containing_anchor,yes,colonizable,135396
 MEC,The Hejaz,Muhammad Ali Dynasty,ne_admin1_nearest_anchor+remainder_nearest_anchor,yes,colonizable,356176
-MEW,Mewar & Southern Rajputana,British East India Company,ne_admin1_nearest_anchor+remainder_nearest_anchor,yes,colonizable,0
+MEW,Mewar & Southern Rajputana,British East India Company,ne_admin1_containing_anchor,yes,colonizable,412622
 MEX,Central Mexico,Centralist Republic of Mexico,ne_admin1_nearest_anchor+remainder_nearest_anchor,yes,colonizable,346644
 MID,The Midlands,United Kingdom,ne_admin1_nearest_anchor+remainder_nearest_anchor,yes,colonizable,35509
 MIN,Minnesota & Dakota,,modern_ne_admin1:Minnesota,yes,colonizable,400687
 MLB,Malabar & South Kanara,British East India Company,ne_admin1_nearest_anchor+remainder_nearest_anchor,yes,colonizable,41346
 MLD,Moldavia,Principality of Moldavia,single_polity,no,colonizable,76712
-MLW,Malwa & Bhopal,British East India Company,ne_admin1_nearest_anchor+remainder_nearest_anchor,yes,colonizable,0
+MLW,Malwa & Bhopal,British East India Company,ne_admin1_containing_anchor,yes,colonizable,357849
 MLY,Malaya & Singapore,(British Empire),ne_admin1_nearest_anchor+remainder_nearest_anchor,yes,colonizable,418448
 MNL,Luzon,Spanish Empire,ne_admin1_nearest_anchor+remainder_nearest_anchor,yes,colonizable,141925
 MNP,Manipur & Lushai Hills,British East India Company,ne_admin1_nearest_anchor+remainder_nearest_anchor,yes,colonizable,161906
@@ -236,21 +237,22 @@ MOD,Modena,Duchy of Modena and Reggio,single_polity,no,colonizable,12024
 MOG,The Horn of Africa,,modern_ne_admin1:Banaadir,yes,colonizable,99
 MOR,Morocco,Sharifian Empire,single_polity,no,colonizable,506951
 MOS,Moscow & Vladimir,Russian Empire,ne_admin1_nearest_anchor+remainder_nearest_anchor,yes,colonizable,689415
-MOZ,Mozambique,(Portuguese Empire),single_polity,no,colonizable,270534
+MOZ,Mozambique,(Portuguese Empire),anchor_snap_port,yes,colonizable,270884
 MRM,Maritimes & Newfoundland,British Colonial Empire,ne_admin1_nearest_anchor+remainder_nearest_anchor,yes,colonizable,737746
-MRS,Provence,(Bourbon Kingdom of France),ne_admin1_nearest_anchor+remainder_nearest_anchor,yes,colonizable,980944
+MRS,Provence,(Bourbon Kingdom of France),anchor_snap_port,yes,colonizable,981134
 MRV,Moravia & Austrian Silesia,Austrian Empire,ne_admin1_nearest_anchor+remainder_nearest_anchor,yes,colonizable,66833
 MSK,Minsk & Central Belarus,Russian Empire,ne_admin1_nearest_anchor+remainder_nearest_anchor,yes,colonizable,205855
 MSL,Mosul,Ottoman Empire,ne_admin1_nearest_anchor+remainder_nearest_anchor,yes,colonizable,154644
-MUK,Fengtian (Liaoning),Qing Dynasty,ne_admin1_nearest_anchor+remainder_nearest_anchor,yes,colonizable,121
+MUK,Fengtian (Liaoning),Qing Dynasty,ne_admin1_containing_anchor,yes,colonizable,232301
 MUL,Multan,Sikh Empire,ne_admin1_nearest_anchor+remainder_nearest_anchor,yes,colonizable,217125
 MUN,Old Bavaria,Kingdom of Bavaria,ne_admin1_nearest_anchor+remainder_nearest_anchor,yes,colonizable,131216
 MUS,Oman & Muscat,Sultanate of Oman,ne_admin1_nearest_anchor+remainder_nearest_anchor,yes,colonizable,153528
 MVD,Uruguay,Oriental Republic of Uruguay,single_polity,no,colonizable,238839
 MWR,Marwar & Bikaner,British East India Company,ne_admin1_nearest_anchor+remainder_nearest_anchor,yes,colonizable,411151
-MYS,Mysore & Coorg,British East India Company,ne_admin1_nearest_anchor+remainder_nearest_anchor,yes,colonizable,134991
-NAN,Jiangsu,Qing Dynasty,ne_admin1_nearest_anchor+remainder_nearest_anchor,yes,colonizable,890
-NAP,Naples & Abruzzo,Kingdom of the Two Sicilies,ne_admin1_nearest_anchor+remainder_nearest_anchor,yes,colonizable,56525
+MYS,Mysore & Coorg,British East India Company,ne_admin1_containing_anchor,yes,colonizable,203473
+NAG,Nagpur & Vidarbha,GBR,ne_admin1_containing_anchor,yes,colonizable,338890
+NAN,Jiangsu,Qing Dynasty,ne_admin1_containing_anchor,yes,colonizable,133291
+NAP,Naples & Abruzzo,Kingdom of the Two Sicilies,anchor_snap_port,yes,colonizable,56791
 NAT,Zululand & Natal,,modern_ne_admin1:KwaZulu-Natal,yes,colonizable,116359
 NBG,Northern Bengal & Cooch Behar,British East India Company,ne_admin1_nearest_anchor+remainder_nearest_anchor,yes,colonizable,40714
 NCR,The Carolinas,United States of America,ne_admin1_nearest_anchor+remainder_nearest_anchor,yes,colonizable,181137
@@ -268,7 +270,7 @@ NRR,Norrland,United Kingdoms of Sweden and Norway,ne_admin1_nearest_anchor+remai
 NTH,Northumbria & Cumbria,United Kingdom,ne_admin1_nearest_anchor+remainder_nearest_anchor,yes,colonizable,21586
 NXA,Ningxia & Gansu East,Qing Dynasty,ne_admin1_nearest_anchor+remainder_nearest_anchor,yes,colonizable,75485
 NYC,New York,United States of America,ne_admin1_nearest_anchor+remainder_nearest_anchor,yes,colonizable,238749
-NZL,New Zealand,,modern_ne_admin1:Auckland,yes,colonizable,6455
+NZL,New Zealand,,ne_admin1_containing_anchor,yes,colonizable,6626
 OCL,Old Castile & León,Kingdom of Spain,ne_admin1_nearest_anchor+remainder_nearest_anchor,yes,colonizable,128875
 ODE,New Russia (Odessa),Russian Empire,ne_admin1_nearest_anchor+remainder_nearest_anchor,yes,colonizable,150203
 OLD,Oldenburg & Bremen,Duchy of Oldenburg,single_polity,no,colonizable,10712
@@ -286,14 +288,14 @@ PAN,Panama & Antioquia,Republic of New Granada,ne_admin1_nearest_anchor+remainde
 PAR,Île-de-France,Bourbon Kingdom of France,ne_admin1_nearest_anchor+remainder_nearest_anchor,yes,colonizable,59995
 PAT,Patagonia,Argentine Confederation,ne_admin1_nearest_anchor+remainder_nearest_anchor,yes,colonizable,2644
 PEK,Zhili & Beijing,Qing Dynasty,ne_admin1_nearest_anchor+remainder_nearest_anchor,yes,colonizable,2286174
-PEL,Peloponnese & Aegean,Kingdom of Greece,ne_admin1_nearest_anchor+remainder_nearest_anchor,yes,colonizable,58217
+PEL,Peloponnese & Aegean,Kingdom of Greece,anchor_snap_port,yes,colonizable,58327
 PEN,Pennsylvania,United States of America,ne_admin1_nearest_anchor+remainder_nearest_anchor,yes,colonizable,193489
-PES,Peshawar & Hazara,Sikh Empire,ne_admin1_nearest_anchor+remainder_nearest_anchor,yes,colonizable,4043
+PES,Peshawar & Hazara,Sikh Empire,ne_admin1_containing_anchor,yes,colonizable,102676
 PFZ,Bavarian Palatinate,Grand Duchy of Baden,voronoi_fallback_no_admin1,yes,colonizable,8203
 PGO,Lower Burma (Pegu & Arakan),Burma,ne_admin1_nearest_anchor+remainder_nearest_anchor,yes,colonizable,118779
 PIC,Picardy & Artois,Bourbon Kingdom of France,ne_admin1_nearest_anchor+remainder_nearest_anchor,yes,colonizable,39609
 PIE,Piedmont,Kingdom of Sardinia,ne_admin1_nearest_anchor+remainder_nearest_anchor,yes,colonizable,53369
-PLN,The Great Plains,United States of America,ne_admin1_nearest_anchor+remainder_nearest_anchor,yes,colonizable,321459
+PLN,The Great Plains,United States of America,ne_admin1_containing_anchor,yes,colonizable,316463
 POA,Southern Brazil,Riograndense Republic,single_polity,no,colonizable,361708
 POM,Pomerania,German Confederation,ne_admin1_nearest_anchor+remainder_nearest_anchor,yes,colonizable,103120
 PRM,Parma,Duchy of Parma and Piacenza,single_polity,no,colonizable,12029
@@ -301,18 +303,17 @@ PSN,Posen,German Confederation,ne_admin1_nearest_anchor+remainder_nearest_anchor
 QUE,Lower Canada (Quebec),British Colonial Empire,ne_admin1_nearest_anchor+remainder_nearest_anchor,yes,colonizable,699227
 QUI,Ecuador (Quito),Republic of Ecuador,single_polity,no,colonizable,263126
 RAY,Rayalaseema (Ceded Districts),British East India Company,ne_admin1_nearest_anchor+remainder_nearest_anchor,yes,colonizable,201701
-RHN,Rhine Province,German Confederation,ne_admin1_nearest_anchor+remainder_nearest_anchor,yes,colonizable,25588
+RHN,Rhine Province,German Confederation,ne_admin1_containing_anchor,yes,colonizable,73387
 RIC,Virginia & Maryland,United States of America,ne_admin1_nearest_anchor+remainder_nearest_anchor,yes,colonizable,293431
 RIO,Rio de Janeiro & Minas Gerais,Empire of Brazil,ne_admin1_nearest_anchor+remainder_nearest_anchor,yes,colonizable,741476
 RIY,Nejd & Shammar,Emirate of Nejd,ne_admin1_nearest_anchor+remainder_nearest_anchor,yes,colonizable,548558
 RMG,Romagna,Papal States,ne_admin1_nearest_anchor+remainder_nearest_anchor,yes,colonizable,13624
-ROH,Rohilkhand & Rampur,British East India Company,ne_admin1_nearest_anchor+remainder_nearest_anchor,yes,colonizable,370
+ROH,Rohilkhand & Rampur,British East India Company,ne_admin1_containing_anchor,yes,colonizable,290257
 ROM,Lazio & Rome,Papal States,ne_admin1_nearest_anchor+remainder_nearest_anchor,yes,colonizable,26576
-RUB,The Empty Quarter,Sultanate of Oman,ne_admin1_nearest_anchor+remainder_nearest_anchor,yes,colonizable,43333
-RUP,Rupert's Land,(British Empire),ne_admin1_nearest_anchor+remainder_nearest_anchor,yes,colonizable,260531
-RWP,Rawalpindi & Potohar,Sikh Empire,ne_admin1_nearest_anchor+remainder_nearest_anchor,yes,colonizable,43315
+RUB,The Empty Quarter,Sultanate of Oman,ne_admin1_nearest_anchor+remainder_nearest_anchor,yes,inhospitable,43333
+RUP,Rupert's Land,(British Empire),ne_admin1_containing_anchor,yes,colonizable,1575308
+RWP,Rawalpindi & Potohar,Sikh Empire,anchor_snap_port,yes,colonizable,43526
 SAE,The Libyan Desert,,modern_ne_admin1:Al Kufrah,yes,inhospitable,455834
-SAH,The Western Sahara,,modern_ne_admin1:Murzuq,yes,inhospitable,325261
 SAL,Macedonia,Ottoman Empire,ne_admin1_nearest_anchor+remainder_nearest_anchor,yes,colonizable,47875
 SAM,Lower Volga & Astrakhan,Russian Empire,ne_admin1_nearest_anchor+remainder_nearest_anchor,yes,colonizable,558908
 SAP,São Paulo & Paraná,Empire of Brazil,ne_admin1_nearest_anchor+remainder_nearest_anchor,yes,colonizable,1299879
@@ -320,9 +321,9 @@ SAV,Savoy & Nice,Kingdom of Sardinia,ne_admin1_nearest_anchor+remainder_nearest_
 SCE,Sichuan East (Chongqing),Qing Dynasty,ne_admin1_nearest_anchor+remainder_nearest_anchor,yes,colonizable,104351
 SCL,Central & Northern Chile,Republic of Chile,ne_admin1_nearest_anchor+remainder_nearest_anchor,yes,colonizable,270195
 SCO,Lowland Scotland,United Kingdom,ne_admin1_nearest_anchor+remainder_nearest_anchor,yes,colonizable,94338
-SDE,Shandong East,Qing Dynasty,ne_admin1_nearest_anchor+remainder_nearest_anchor,yes,colonizable,8528
+SDE,Shandong East,Qing Dynasty,ne_admin1_containing_anchor,yes,colonizable,221697
 SEM,Semirechye,Kazakh Khanate,ne_admin1_nearest_anchor+remainder_nearest_anchor,yes,colonizable,487671
-SEN,Senegambia & Western Sudan,(Bourbon Kingdom of France),ne_admin1_nearest_anchor+remainder_nearest_anchor,yes,colonizable,92689
+SEN,Senegambia & Western Sudan,(Bourbon Kingdom of France),anchor_snap_port,yes,colonizable,92671
 SEO,Central Korea (Hanseong),Joseon,ne_admin1_nearest_anchor+remainder_nearest_anchor,yes,colonizable,89401
 SFO,Alta California,Centralist Republic of Mexico,ne_admin1_nearest_anchor+remainder_nearest_anchor,yes,colonizable,143356
 SGN,Cochinchina (Saigon),Nguyễn Dynasty,ne_admin1_nearest_anchor+remainder_nearest_anchor,yes,colonizable,120911
@@ -334,7 +335,7 @@ SIL,Lower Silesia,German Confederation,ne_admin1_nearest_anchor+remainder_neares
 SIN,Kamchatka & Siberian North,Russian Empire,ne_admin1_nearest_anchor+remainder_nearest_anchor,yes,colonizable,5534674
 SIV,Sivas,Ottoman Empire,ne_admin1_nearest_anchor+remainder_nearest_anchor,yes,colonizable,186893
 SKJ,Southern Korea (Samnam),Joseon,ne_admin1_nearest_anchor+remainder_nearest_anchor,yes,colonizable,77417
-SLH,Schleswig,Denmark,ne_admin1_nearest_anchor+remainder_nearest_anchor,yes,colonizable,99660
+SLH,Schleswig,Denmark,ne_admin1_containing_anchor,yes,colonizable,35891
 SLO,Upper Hungary (Slovakia),Austrian Empire,ne_admin1_nearest_anchor+remainder_nearest_anchor,yes,colonizable,104409
 SMO,Smolensk & Mogilev,Russian Empire,ne_admin1_nearest_anchor+remainder_nearest_anchor,yes,colonizable,265730
 SMY,Western Anatolia (Aydin),Ottoman Empire,ne_admin1_nearest_anchor+remainder_nearest_anchor,yes,colonizable,102303
@@ -351,9 +352,9 @@ STY,Styria & Carinthia,Austrian Empire,ne_admin1_nearest_anchor+remainder_neares
 SUC,Eastern Bolivia (Chaco-Beni),Peru-Bolivian Confederation,ne_admin1_nearest_anchor+remainder_nearest_anchor,yes,colonizable,1115934
 SUL,Sulawesi & the Moluccas,Dutch East Indies,ne_admin1_nearest_anchor+remainder_nearest_anchor,yes,colonizable,153448
 SUM,Sumatra,Dutch East Indies,ne_admin1_nearest_anchor+remainder_nearest_anchor,yes,colonizable,165718
-SWB,Bavarian Swabia & Oberpfalz,Kingdom of Bavaria,ne_admin1_nearest_anchor+remainder_nearest_anchor,yes,colonizable,10964
-SXN,Shanxi North,Qing Dynasty,ne_admin1_nearest_anchor+remainder_nearest_anchor,yes,colonizable,147878
-SXS,Shaanxi South,Qing Dynasty,ne_admin1_nearest_anchor+remainder_nearest_anchor,yes,colonizable,0
+SWB,Bavarian Swabia & Oberpfalz,Kingdom of Bavaria,ne_admin1_containing_anchor,yes,colonizable,137143
+SXN,Shanxi North,Qing Dynasty,ne_admin1_containing_anchor,yes,colonizable,227438
+SXS,Shaanxi South,Qing Dynasty,ne_admin1_containing_anchor,yes,colonizable,285749
 SYD,Eastern Australia,British Colonial Empire,ne_admin1_nearest_anchor+remainder_nearest_anchor,yes,colonizable,284507
 SYL,Surma Valley & Sylhet,British East India Company,ne_admin1_nearest_anchor+remainder_nearest_anchor,yes,colonizable,26323
 TAI,Taiwan,Qing Dynasty,ne_admin1_nearest_anchor+remainder_nearest_anchor,yes,colonizable,46111
@@ -367,8 +368,8 @@ TKY,Tennessee & Kentucky,United States of America,ne_admin1_nearest_anchor+remai
 TNK,Tonkin,Nguyễn Dynasty,ne_admin1_nearest_anchor+remainder_nearest_anchor,yes,colonizable,127880
 TOH,Tohoku,Tokugawa Shogunate,ne_admin1_nearest_anchor+remainder_nearest_anchor,yes,colonizable,108814
 TOM,Tomsk & Altai,Russian Empire,ne_admin1_nearest_anchor+remainder_nearest_anchor,yes,colonizable,2262741
-TOR,Upper Canada (Ontario),(British Empire),ne_admin1_nearest_anchor+remainder_nearest_anchor,yes,colonizable,2256414
-TRB,Trebizond & Pontus,Ottoman Empire,ne_admin1_nearest_anchor+remainder_nearest_anchor,yes,colonizable,55983
+TOR,Upper Canada (Ontario),(British Empire),ne_admin1_containing_anchor,yes,colonizable,2196440
+TRB,Trebizond & Pontus,Ottoman Empire,anchor_snap_port,yes,colonizable,56169
 TRD,Trøndelag & Northern Norway,United Kingdoms of Sweden and Norway,ne_admin1_nearest_anchor+remainder_nearest_anchor,yes,colonizable,633302
 TRJ,Transjordan,Muhammad Ali Dynasty,ne_admin1_nearest_anchor+remainder_nearest_anchor,yes,colonizable,88035
 TRP,Tripolitania & Cyrenaica,Ottoman Empire,ne_admin1_nearest_anchor+remainder_nearest_anchor,yes,colonizable,34354
@@ -377,18 +378,18 @@ TRV,The Highveld,,modern_ne_admin1:Gauteng,yes,colonizable,21803
 TRZ,Transbaikalia & Amur,Russian Empire,ne_admin1_nearest_anchor+remainder_nearest_anchor,yes,colonizable,1816283
 TUN,Tunis,Beylik of Tunis,single_polity,no,colonizable,121851
 TUS,Tuscany,Austrian Empire,ne_admin1_nearest_anchor+remainder_nearest_anchor,yes,colonizable,42493
-TVN,Travancore & Cochin,British East India Company,ne_admin1_nearest_anchor+remainder_nearest_anchor,yes,colonizable,3113
+TVN,Travancore & Cochin,British East India Company,ne_admin1_containing_anchor,yes,colonizable,39050
 TYR,Tyrol & Vorarlberg,Austrian Empire,ne_admin1_nearest_anchor+remainder_nearest_anchor,yes,colonizable,54257
 UKR,Kiev & Right-Bank Ukraine,Russian Empire,ne_admin1_nearest_anchor+remainder_nearest_anchor,yes,colonizable,100592
 ULA,Mongolia,Qing Dynasty,ne_admin1_nearest_anchor+remainder_nearest_anchor,yes,colonizable,1961220
 ULS,Ulster,United Kingdom,ne_admin1_nearest_anchor+remainder_nearest_anchor,yes,colonizable,77256
-UMB,Umbria & the Marches,Papal States,ne_admin1_nearest_anchor+remainder_nearest_anchor,yes,colonizable,24302
+UMB,Umbria & the Marches,Papal States,anchor_snap_port,yes,colonizable,24669
 URA,The Urals (Perm & Ufa),Russian Empire,ne_admin1_nearest_anchor+remainder_nearest_anchor,yes,colonizable,2272192
 URU,Xinjiang,Qing Dynasty,ne_admin1_nearest_anchor+remainder_nearest_anchor,yes,colonizable,4095215
 VAL,Valencia & Murcia,Kingdom of Spain,ne_admin1_nearest_anchor+remainder_nearest_anchor,yes,colonizable,91409
 VAN,Van & Bitlis,Ottoman Empire,ne_admin1_nearest_anchor+remainder_nearest_anchor,yes,colonizable,85572
-VBG,Karelia & Viipuri,Russian Empire,ne_admin1_nearest_anchor+remainder_nearest_anchor,yes,colonizable,244655
-VEN,Venetia,Austrian Empire,ne_admin1_nearest_anchor+remainder_nearest_anchor,yes,colonizable,34371
+VBG,Karelia & Viipuri,Russian Empire,anchor_snap_port,yes,colonizable,245114
+VEN,Venetia,Austrian Empire,anchor_snap_port,yes,colonizable,34904
 VER,Veracruz & Gulf Coast,Centralist Republic of Mexico,ne_admin1_nearest_anchor+remainder_nearest_anchor,yes,colonizable,294880
 VIE,Austria Proper,Austrian Empire,ne_admin1_nearest_anchor+remainder_nearest_anchor,yes,colonizable,45344
 VIS,Visayas & Mindanao,Spanish Empire,ne_admin1_nearest_anchor+remainder_nearest_anchor,yes,colonizable,205300

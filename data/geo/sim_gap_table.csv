@@ -1,4 +1,5 @@
 old_id,old_name,proposal,basis,status
+<<<<<<< HEAD
 ARC,The Arctic,new shape ARC (Canadian Arctic & Alaska),old anchor inside new shape,proposed; inhospitable class
 ASM,Assam,new shape ASM (Assam Valley),old anchor inside new shape,proposed
 ASU,Paraguay,new shape ASU (Paraguay),old anchor inside new shape,proposed
@@ -24,3 +25,7 @@ TOR,Upper Canada,none (Ohio & Indiana is 256 km away),no Ontario shape,needs dec
 TRV,The Highveld,none,nearest is Bombay 459 km,needs decision
 YUC,Yucatán & Oaxaca,none,nearest is Alabama 1095 km,needs decision
 ZAN,Zanzibar & the Swahili coast,none,no Swahili shape,needs decision
+=======
+SAH,The Sahara,dropped from the map shapes,empty land (owner: not a province),decided by owner; sim id kept until the sim split decision
+All other 24 gap provinces from the earlier table now have a shape with the same id (boundary pass on main, PR #884). Re-run tools/shapes_1836.py to see them.
+>>>>>>> t/sim-split-plan-2

@@ -22,7 +22,8 @@ This document and `data/geo/map_to_sim.csv` change no code and no sim data. The 
 ## 3. Problems the table shows (for the owner)
 
 - 368 of the 413 shapes sit inside an old province by largest overlap; 45 are closest to one (their centre is not inside any old shape).
-- **25 current sim provinces have no new shape at all:** ARC, ASM, ASU, BAH, BOG, CGO, HAI, JAM, KEN, KUN, LUA, MEC, NEP, PEK, PES, PLN, SAH, SCL, SEN, SOK, SUM, TOR, TRV, YUC, ZAN. Several of these are real regions (Kenya, Sumatra, Peking, Mecca) that the 1836 boundary file names differently or leaves out. S2 must give each one a child shape, or the owner must decide to drop it. Dropping one is a game change.
+- **Resolved (boundary pass PR #884):** all 184 current sim provinces now have a shape with the same id (`provinces_1836_km.geojson`, 414 shapes). The earlier list of 25 gaps is closed.
+- **Sahara (SAH):** dropped from the map as empty land (owner: empty regions are not provinces). Its sim id stays until the sim split decision, which is a game change.
 - NAG and BRR have shapes missing from the boundary file (see the report from PR #866).
 - Empty and inhospitable regions: six candidates are tagged in `provinces_1836_km.geojson` (`terrain`), and the Empty Quarter (RUB) is proposed inhospitable. Inhospitable land is not colonizable; its colour follows `neighbour_id`.
 
