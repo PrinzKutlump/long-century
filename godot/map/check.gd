@@ -20,6 +20,12 @@ func _run() -> void:
 			push_error("Missed province " + map.province_index[index].tag)
 			quit(1)
 			return
+	for index in map.province_index.size():
+		# Owner 0 is the ocean colour; every land province needs a nation or the unowned slot (#788).
+		if map.province_index[index].owner == 0:
+			push_error("Land province %s uses the ocean colour" % map.province_index[index].tag)
+			quit(1)
+			return
 	if map.static_map_bytes > 80.25 * 1024 * 1024:
 		push_error("Map exceeds the static memory budget")
 		quit(1)

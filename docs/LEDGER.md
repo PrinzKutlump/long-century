@@ -3,7 +3,7 @@
 Generated from docs/LEDGER.json by tools/ledger.py. Do not edit by hand.
 Rules: docs/DEV_WORKFLOW.md section 'Feature ledger'. Done rows stay forever for later audits.
 
-Totals: done 47, partial 23, missing 9, unverified 85, closed 2  (audited 2026-11-25)
+Totals: done 47, partial 23, missing 9, unverified 86, closed 2  (audited 2026-11-25)
 
 ## A. Devlet-i Aliyye asks (Ottoman 1911+ game) as carried into the Long Century
 
@@ -179,4 +179,5 @@ Totals: done 47, partial 23, missing 9, unverified 85, closed 2  (audited 2026-1
 | B133 | Tap-to-explain numbers (tap a key number to see its causes) and confirm-before-costly-or-irreversible orders, in the Godot screens phase (GD19 #752). Old JS tickets CAUSE1 #122, FE9 #604, QOL-M2a #290 carried over | unverified | from owner, decision card 6 Dec 2026 (chose 'Add to G4 screens now'), via project thread |  |
 | B134 | Keep the frozen JS game online as a phone-browser copy until the Godot version ships; the Godot build has no browser export (GODOT_PLAN 3.1). Decide again at gate G6 | unverified | from owner, decision card 6 Dec 2026 (chose 'Keep frozen JS online'), via project thread |  |
 | B135 | Province count for 1.0 stays at 400 playable provinces (grouped from the 2,164-unit census); confirms B61. Larger counts (about 1,000, or 2,000 to 3,000) are later steps, not 1.0 | unverified | from owner, decision card 6 Dec 2026 (chose 'Keep 400 (current plan)'), via project thread |  |
+| B139 | Verify the calibrate step port against the frozen JS at month 0 (GD9h4 follow-up, ticket #825): coal rgoK check failed earlier because the input state differs | unverified | from claude, GD9h4 #804 follow-up |  |
 | B140 | Assign Godot tickets to Codex and Claude based on their efficiency, with a reason for each (owner, 6 Dec 2026, thread Assign Godot parts) | unverified | from owner chat, 6 Dec 2026 10:32 UTC |  |
