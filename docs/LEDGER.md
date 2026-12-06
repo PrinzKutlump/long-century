@@ -3,7 +3,7 @@
 Generated from docs/LEDGER.json by tools/ledger.py. Do not edit by hand.
 Rules: docs/DEV_WORKFLOW.md section 'Feature ledger'. Done rows stay forever for later audits.
 
-Totals: done 47, partial 23, missing 9, unverified 90, closed 2  (audited 2026-11-25)
+Totals: done 47, partial 23, missing 9, unverified 91, closed 2  (audited 2026-11-25)
 
 ## A. Devlet-i Aliyye asks (Ottoman 1911+ game) as carried into the Long Century
 
@@ -185,3 +185,4 @@ Totals: done 47, partial 23, missing 9, unverified 90, closed 2  (audited 2026-1
 | B142 | Move the province shapes onto real geography (Natural Earth on a Miller map), so real 10m coasts and rivers fit exactly; province ids, adjacency and sim data unchanged (owner decision card, 6 Dec 2026, thread 'Add finer coasts and rivers to map') | unverified | from owner, Claude thread 'Add finer coasts and rivers to map', 6 Dec 2026 |  |
 | B143 | Province count for the real-geography map is 415: Europe 150, Americas 60, East and South-East Asia 70, the rest unchanged; no Europe or Americas province removed (owner, 6 Dec 2026, thread 'Add finer coasts and rivers to map'). Supersedes the 400 in B135 | unverified | from owner, Claude thread, 6 Dec 2026 13:11 UTC |  |
 | B144 | Province research 1836-1936: dated territorial transfers list (165 rows); licence record for borders data (Natural Earth, OpenHistoricalMap CC0, Cliopatria CC BY 4.0, CShapes excluded as GPL); sizing note and plan audit for the 415 count | unverified | from owner decision card 6 Dec 2026 via project thread; coordinator relay |  |
+| B145 | Record Cliopatria historical polities (Seshat, CC BY 4.0) with credit line, for the 415-province map and research threads | unverified | from Claude, project thread: data-fetch request, 6 Dec 2026 |  |
