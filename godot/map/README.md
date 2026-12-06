@@ -17,6 +17,8 @@ godot --path godot --script res://map/benchmark.gd
 Drag to pan, pinch or use the mouse wheel to zoom, and tap to highlight a province.
 The benchmark requires a display and logs frame times while driving both gestures.
 
+Place names come from the baked `vector.json`: province names appear from 3x zoom, nation names sit on their capital. Labels hide while zooming and come back when the zoom settles, and a label that would touch one already drawn is skipped.
+
 Borders are classified from the ID picture: a segment with ocean on one side is a coast, a segment between two nations is a nation border, and the rest are province lines.
 
 The debug APK bakes the map in CI (`godot.yml`) and opens it 0.8 s after the title.

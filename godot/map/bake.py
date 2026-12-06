@@ -128,11 +128,32 @@ def main():
             kind = "0"
         edges[kind].extend([round(sx, 1), round(sy, 1), round(ex, 1), round(ey, 1)])
 
+    # Labels (GD4): every province name at its centre, and each nation name at the
+    # average of its provinces' centres. Names are map data, not screen text.
+    labels = []
+    for province_id, province in enumerate(provinces, 1):
+        labels.append({"t": province["n"], "x": records[province_id - 1]["centre"][0],
+                       "y": records[province_id - 1]["centre"][1], "k": 0})
+    for nation in world["nats"]:
+        tag = nation["tag"]
+        owner_index = owner_ids[tag]
+        own = [record["centre"] for record in records if record["owner"] == owner_index]
+        if not own:
+            continue
+        # Name sits on the capital when the nation still holds it; scattered empires
+        # would otherwise get a label in the middle of another continent.
+        capital = next((record["centre"] for province, record in zip(provinces, records)
+                        if province["id"] == nation.get("cap") and record["owner"] == owner_index), None)
+        if capital is None:
+            capital = [round(sum(c[0] for c in own) / len(own)), round(sum(c[1] for c in own) / len(own))]
+        labels.append({"t": nation["n"], "x": capital[0], "y": capital[1], "k": 1})
+
     OUT.mkdir(exist_ok=True)
     (OUT / "vector.json").write_text(json.dumps({
         "palette": ["#18303a", *countries.values(), UNOWNED_COLOUR],
         "fills": fills,
         "edges": edges,
+        "labels": labels,
     }, separators=(",", ":")))
     image.save(OUT / "province_ids.png")
     # IDs must stay byte-exact: no VRAM compression, no mipmaps, no sRGB fix-ups.
