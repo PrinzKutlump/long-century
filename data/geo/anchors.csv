@@ -34,7 +34,7 @@ CAT,Catalonia,Europe,SPA,2.1814,41.3852,Barcelona,verified_gazetteer,"Natural Ea
 ARA,Aragon,Europe,SPA,-0.8900,41.6500,Zaragoza,verified_gazetteer,"Natural Earth 10m populated places, ne_id 1159148251, name 'Zaragoza', Spain; license public domain"
 VAL,Valencia & Murcia,Europe,SPA,-0.3800,39.4700,Valencia,conflict_kept_memory,Natural Earth name match ne_id 1159150507 is 7369 km away; kept memory coordinate
 AND,Andalusia,Europe,SPA,-5.9800,37.4050,Seville,verified_gazetteer,"Natural Earth 10m populated places, ne_id 1159150601, name 'Seville', Spain; license public domain"
-GLC,Galicia & Asturias,Europe,SPA,-8.4000,43.3700,A Coruña,unverified,no official gazetteer match yet; coordinate from memory
+GLC,Galicia & Asturias,Europe,SPA,-8.4200,43.3300,A Coruña,verified_gazetteer,"Natural Earth 10m populated places, ne_id 1159146359, name 'La Coruña', Spain; license public domain"
 BSQ,Basque Country & Navarre,Europe,SPA,-2.9300,43.2500,Bilbao,verified_gazetteer,"Natural Earth 10m populated places, ne_id 1159149435, name 'Bilbao', Spain; license public domain"
 LIS,Lisbon & Southern Portugal,Europe,POR,-9.1468,38.7247,Lisbon,verified_gazetteer,"Natural Earth 10m populated places, ne_id 1159151273, name 'Lisbon', Portugal; license public domain"
 OPO,Northern Portugal,Europe,POR,-8.6219,41.1520,Porto,verified_gazetteer,"Natural Earth 10m populated places, ne_id 1159146429, name 'Porto', Portugal; license public domain"
@@ -256,7 +256,7 @@ TAI,Taiwan,East and South-East Asia,CHI,120.2000,23.0000,Tainan,verified_gazette
 ZHE,Zhejiang,East and South-East Asia,CHI,120.1681,30.2519,Hangzhou,verified_gazetteer,"Natural Earth 10m populated places, ne_id 1159151387, name 'Hangzhou', China; license public domain"
 WUH,Hubei,East and South-East Asia,CHI,114.2681,30.5820,Wuchang,verified_gazetteer,"Natural Earth 10m populated places, ne_id 1159151367, name 'Wuhan', China; license public domain"
 HNA,Hunan,East and South-East Asia,CHI,112.9680,28.2019,Changsha,verified_gazetteer,"Natural Earth 10m populated places, ne_id 1159151369, name 'Changsha', China; license public domain"
-CAN,Guangdong,East and South-East Asia,CHI,113.2600,23.1300,Canton,conflict_kept_memory,Natural Earth name match ne_id 1159147447 is 12747 km away; kept memory coordinate
+CAN,Guangdong,East and South-East Asia,CHI,113.2618,23.1247,Canton,verified_gazetteer,"Natural Earth 10m populated places, ne_id 1159151331, name 'Guangzhou', China; license public domain"
 GXI,Guangxi,East and South-East Asia,CHI,110.2781,25.2819,Guilin,verified_gazetteer,"Natural Earth 10m populated places, ne_id 1159150821, name 'Guilin', China; license public domain"
 CHG,Sichuan,East and South-East Asia,CHI,104.0681,30.6719,Chengdu,verified_gazetteer,"Natural Earth 10m populated places, ne_id 1159151533, name 'Chengdu', China; license public domain"
 KUN,Yunnan,East and South-East Asia,CHI,102.6974,25.0429,Kunming,verified_gazetteer,"Natural Earth 10m populated places, ne_id 1159151371, name 'Kunming', China; license public domain"
