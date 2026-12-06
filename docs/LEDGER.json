@@ -1175,6 +1175,12 @@
    "ask": "Record Cliopatria historical polities (Seshat, CC BY 4.0) with credit line, for the 415-province map and research threads",
    "status": "unverified",
    "note": "from Claude, project thread: data-fetch request, 6 Dec 2026"
+  },
+  {
+   "id": "B146",
+   "ask": "Inhospitable land should be separate from colonizable land. Inhospitable lands colour should change based on their neighboring country. Add a colonization of uncolonized land and scramble for Africa etc.",
+   "status": "unverified",
+   "note": "from owner, Claude thread 'Plan colonization and scramble for Africa', 6 Dec 2026"
   }
  ]
 }
