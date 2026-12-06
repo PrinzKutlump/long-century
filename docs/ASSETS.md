@@ -122,3 +122,17 @@ The nightly Blender job renders an original 144 × 144 infantry counter from `to
 Every sprite-like picture lives in `public/assets/<folder>/` and is named `<type>_<name>[_<era>].<webp|png|svg>` in lowercase letters and digits. Folders and types: `ships/ship_`, `units/unit_`, `buildings/bld_`, `flags/flag_`, `icons/icon_`, `terrain/terrain_`. Ships, units and buildings end with an era: `_1836`, `_1870` or `_1914` (for example `unit_infantry_1836`). `tools/assets_check.py` fails any other name. The list of record stays `docs/assets.json` (one row per file: path, kind, licence, sha256); there is no second manifest.
 
 Blender path: `python3 tools/blender/build_master.py` (or `blender -b -P ...`) builds `art/blender/master.blend` (camera, two lights, collections `ships`, `units`, `buildings`, `icons`; the file is generated and git-ignored). Model scripts add objects to the collections with these names; `blender -b art/blender/master.blend -P tools/blender/render_collections.py -- /tmp/renders` writes one transparent PNG each; `python3 tools/assets_register.py /tmp/renders` makes the WebP and the `docs/assets.json` row (licence `original`, tool Blender). Flags and Figma icons skip Blender and use the same names and rows. Tested with the `bpy` module (Blender 5.3 Python): two cube test objects rendered to transparent 144 px and 192 px PNGs and registered; real models still need framing checked by eye (`VIEW` in `render_collections.py`).
+
+## Godot nation flags
+
+Each tag below ships as `godot/art/flags/<TAG>.svg`. Source and author are the original
+Long Century project artwork in `src/flags.js`, under the repository licence. Tags
+without a drawn design use their existing nation colour, as in the JavaScript game.
+Regenerate with `node tools/export_flags.mjs` or verify with `node tools/export_flags.mjs --check`.
+
+- `AFG`, `ALB`, `ARG`, `ARM`, `AUS`, `BAV`, `BEL`, `BOL`, `BRA`, `BUK`, `BUL`, `BUR`, `CHI`, `CHL`, `CLM`
+- `CRO`, `CSA`, `CUB`, `CZE`, `DAI`, `DEN`, `ECU`, `EGY`, `ETH`, `FIN`, `FRA`, `GBR`, `GER`, `GRE`, `HAI`
+- `HAN`, `HUN`, `IRL`, `ITA`, `JAP`, `KOR`, `MDG`, `MEX`, `MOR`, `NED`, `NEJ`, `NEP`, `NOR`, `OMA`, `OTT`
+- `PAP`, `PER`, `PEU`, `PHI`, `POL`, `POR`, `PRG`, `PRU`, `PUN`, `RMN`, `RUS`, `SAR`, `SAX`, `SER`, `SIA`
+- `SIC`, `SND`, `SOK`, `SPA`, `SWE`, `SWI`, `TEX`, `TRN`, `TUN`, `TUS`, `UCA`, `UKR`, `URU`, `USA`, `VNZ`
+- `WUR`, `YEM`, `ZUL`
