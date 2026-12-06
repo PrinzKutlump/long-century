@@ -1157,6 +1157,12 @@
    "ask": "Move the province shapes onto real geography (Natural Earth on a Miller map), so real 10m coasts and rivers fit exactly; province ids, adjacency and sim data unchanged (owner decision card, 6 Dec 2026, thread 'Add finer coasts and rivers to map')",
    "status": "unverified",
    "note": "from owner, Claude thread 'Add finer coasts and rivers to map', 6 Dec 2026"
+  },
+  {
+   "id": "B143",
+   "ask": "Province count for the real-geography map is 415: Europe 150, Americas 60, East and South-East Asia 70, the rest unchanged; no Europe or Americas province removed (owner, 6 Dec 2026, thread 'Add finer coasts and rivers to map'). Supersedes the 400 in B135",
+   "status": "unverified",
+   "note": "from owner, Claude thread, 6 Dec 2026 13:11 UTC"
   }
  ]
 }
