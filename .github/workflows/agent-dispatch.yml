@@ -56,6 +56,9 @@ jobs:
           labels = {label["name"] for label in issue["labels"]}
           if issue["state"] != "open" or "pull_request" in issue or "ticket" not in labels:
               raise SystemExit(0)
+          if "paused:js" in labels:
+              print("Paused JS tickets are never dispatched or resumed (docs/COORDINATION.md section 1a).")
+              raise SystemExit(0)
           if resume:
               # A stalled run: the ticket is already claimed by its agent. Ask the agent to continue.
               if "for:codex" not in labels or "blocked" in labels:
