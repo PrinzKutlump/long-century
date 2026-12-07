@@ -38,7 +38,7 @@ Leave your original `~\long-century` folder alone. From now on, start DeepSeek o
 ### Step 3. Put the settings file in the DeepSeek folder
 
 1. Copy `docs\deepseek-settings.example.json` to `C:\long-century-deepseek\.claude\settings.json`. Create the `.claude` folder first if it does not exist.
-2. The file holds the rules: DeepSeek may read, commit and push to its own `t/` branches only. It is stopped from pushing to `main`, force-pushing, deleting branches, running `rm -rf`, merging pull requests, touching the workflow files, or editing the rules and ledger files directly.
+2. The file holds the rules: DeepSeek may read, commit and push to its own `t/` branches only. It also allows the read-only checks `git ls-remote`, `gh pr list`, `gh pr view` and `git config --get`, and the `py -3` forms of `tools/coord.py` and `tools/ledger.py`. Do not add `py` or `git checkout` to "always allow" at a prompt. It is stopped from pushing to `main`, force-pushing, deleting branches, running `rm -rf`, merging pull requests, touching the workflow files, or editing the rules and ledger files directly.
 3. The file holds no secrets. Do not add your key to it.
 
 Important: these rules are a guardrail, not a lock. The real protection is in steps 4 to 6.
