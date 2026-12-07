@@ -4,6 +4,24 @@ Owner-approved (6 Dec 2026, coordinator thread "Save agent prompts in the repo")
 
 Scope: Codex reads AGENT_QUICKSTART, CLAUDE.md, COORDINATION, PARITY and only its ticket. Tickets in order GD11 to GD17, GD19 to GD24, GD26, GD27, one PR at a time. Start GD11 only after GD10 merges.
 
+## Resume rule (owner, 7 Dec 2026, ledger B152)
+
+The owner's messages are instructions, not status checks. A message such as "go", "continue", "status" or "codex stops again" means: **keep implementing your claimed ticket** until one of these happens:
+1. a draft PR is open for it, or
+2. a blocker is written on the ticket with `/blocked <reason>`.
+
+Do not reply with a status and stop. Answer in one line, then keep working.
+
+Each run:
+1. Start from the ticket's last checkpoint comment and the branch's last commit, not from memory.
+2. Push WIP commits to your `t/` branch after each step. Open a **draft PR** as soon as the first step builds, with `Closes #<ticket>`, `Ledger: <row>` and `Agent: codex`.
+3. Keep each slice small enough to finish in one run. If the ticket has more than one slice, do the first one, then write the split on the ticket. Do not start a slice you cannot finish.
+4. Post a checkpoint comment on the ticket every time you finish a step: **done**, **next step**, **last commit** (short hash), **tests run** (names and results).
+5. If you must stop, post `/release <done, left, last commit, tests run>` first.
+
+Owner resume paste for any ticket (one line for the owner to send):
+`Resume ticket #<N> on branch t/<id>-<slug>: read the last checkpoint comment and the branch, keep implementing, and open or update the draft PR. Do not reply with status only.`
+
 Process:
 1. Check for an existing claim, branch or PR on the ticket. If one exists, stop and report.
 2. Claim with `/claim codex t/<id>-<slug>` on the ticket. Never push to main.
