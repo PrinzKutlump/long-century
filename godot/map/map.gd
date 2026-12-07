@@ -49,9 +49,9 @@ func _ready() -> void:
 	add_child(map_rect)
 	map_rect.add_child(land)
 	land.load_data(vector)
-	var relief := load(MAP_DIR + "relief.png") as Texture2D
-	if relief != null:
-		land.set_relief(relief, Vector2(picker.size))
+	# The relief overlay is optional; it is re-baked for this frame (see README).
+	if ResourceLoader.exists(MAP_DIR + "relief.png"):
+		land.set_relief(load(MAP_DIR + "relief.png") as Texture2D, Vector2(picker.size))
 	static_map_bytes = picker.ids.size() + picker.size.x * picker.size.y * 4 + 65536 + 1024
 	if land.relief != null:
 		static_map_bytes += land.relief.get_width() * land.relief.get_height() * 4

@@ -1,10 +1,13 @@
 extends Node2D
 
-# Vector land for the map (GD4). Province fills are one triangle mesh, so coasts and
+# Vector land for the map (GD4). Province fills are triangle meshes, so coasts and
 # borders have no pixel steps at any zoom. The ID picture still answers taps.
 # Lines are set in map pixels per screen pixel, so they keep the same width on screen.
+# GIS2f: the map is cut into square tiles and only tiles near the screen are drawn, so
+# the 415 shapes cost no more per frame than the part of the map the player can see.
 
 const LIGHTEN := 0.32
+const TILE := 512.0  # map pixels per tile side
 # Label sizes in screen pixels (GD4). Names are map data, so they are not string-table text.
 const NATION_PX := 15.0
 const PROVINCE_PX := 11.0
@@ -20,11 +23,14 @@ const EDGE_STYLE := {
 
 var fill_owner := PackedInt32Array()
 var fill_points: Array = []   # per province: PackedVector2Array of triangle corners
+var fill_tile_members: Array = []  # per tile: PackedInt32Array of province indices
+var tile_meshes: Array = []   # per tile: ArrayMesh, or null when the tile has no land
+var edge_tiles := {}          # kind -> per tile: PackedVector2Array of segment end pairs
+var tile_cols := 0
+var tile_rows := 0
 var palette: Array[Color] = []
-var edge_points := {}
 var selected := 0
 var line_scale := 1.0
-var mesh: ArrayMesh
 var labels: Array = []
 var relief: Texture2D
 var relief_size := Vector2.ZERO
@@ -38,6 +44,7 @@ func load_data(data: Dictionary) -> void:
 	palette = []
 	for hex in data.palette:
 		palette.append(Color.html(hex))
+	var extent := Vector2.ZERO
 	for fill in data.fills:
 		var corners := PackedVector2Array()
 		for ring in fill.rings:
@@ -51,12 +58,37 @@ func load_data(data: Dictionary) -> void:
 				corners.append(outline[corner])
 		fill_owner.append(int(fill.o))
 		fill_points.append(corners)
+		for corner in corners:
+			extent = extent.max(corner)
+	tile_cols = int(ceil(extent.x / TILE)) + 1
+	tile_rows = int(ceil(extent.y / TILE)) + 1
+	# Plain arrays here: appending to a packed array held inside another array would be lost.
+	fill_tile_members = []
+	for _tile in tile_cols * tile_rows:
+		fill_tile_members.append([])
+	for index in fill_points.size():
+		var corners: PackedVector2Array = fill_points[index]
+		if corners.is_empty():
+			continue
+		for tile in _tiles_in(_bounds(corners)):
+			fill_tile_members[tile].append(index)
+	# A border segment goes to the tile of its midpoint; the drawing reaches one tile further,
+	# so a segment that crosses into the screen is never missed and is never drawn twice.
 	for kind in EDGE_STYLE:
 		var flat: Array = data.edges[kind]
-		var pairs := PackedVector2Array()
-		for index in range(0, flat.size(), 2):
-			pairs.append(Vector2(flat[index], flat[index + 1]))
-		edge_points[kind] = pairs
+		var buckets: Array = []
+		for _tile in tile_cols * tile_rows:
+			buckets.append([])
+		for index in range(0, flat.size(), 4):
+			var start := Vector2(flat[index], flat[index + 1])
+			var end := Vector2(flat[index + 2], flat[index + 3])
+			var bucket: Array = buckets[_tile_of((start + end) * 0.5)]
+			bucket.append(start)
+			bucket.append(end)
+		var packed_buckets: Array = []
+		for bucket in buckets:
+			packed_buckets.append(PackedVector2Array(bucket))
+		edge_tiles[kind] = packed_buckets
 	labels = data.get("labels", [])
 	_rebuild_mesh()
 
@@ -89,37 +121,99 @@ func set_zoom(zoom: float, fit: float = 1.0) -> void:
 	queue_redraw()
 
 
+func _tile_of(point: Vector2) -> int:
+	var col := clampi(int(point.x / TILE), 0, tile_cols - 1)
+	var row := clampi(int(point.y / TILE), 0, tile_rows - 1)
+	return row * tile_cols + col
+
+
+func _tiles_in(box: Rect2) -> Array:
+	var first_col := clampi(int(box.position.x / TILE), 0, tile_cols - 1)
+	var last_col := clampi(int(box.end.x / TILE), 0, tile_cols - 1)
+	var first_row := clampi(int(box.position.y / TILE), 0, tile_rows - 1)
+	var last_row := clampi(int(box.end.y / TILE), 0, tile_rows - 1)
+	var tiles := []
+	for row in range(first_row, last_row + 1):
+		for col in range(first_col, last_col + 1):
+			tiles.append(row * tile_cols + col)
+	return tiles
+
+
+func _bounds(points: PackedVector2Array) -> Rect2:
+	var low := points[0]
+	var high := points[0]
+	for point in points:
+		low = low.min(point)
+		high = high.max(point)
+	return Rect2(low, high - low)
+
+
+# Tiles under the screen, with one tile of margin for borders that start just off screen.
+func _tiles_on_screen() -> Array:
+	if tile_cols == 0:
+		return []
+	var inverse := get_global_transform().affine_inverse()
+	var view := get_viewport_rect()
+	var low := Vector2(INF, INF)
+	var high := Vector2(-INF, -INF)
+	for corner in [view.position, Vector2(view.end.x, view.position.y), view.end, Vector2(view.position.x, view.end.y)]:
+		var point: Vector2 = inverse * corner
+		low = low.min(point)
+		high = high.max(point)
+	var first_col := clampi(int(floor(low.x / TILE)) - 1, 0, tile_cols - 1)
+	var last_col := clampi(int(floor(high.x / TILE)) + 1, 0, tile_cols - 1)
+	var first_row := clampi(int(floor(low.y / TILE)) - 1, 0, tile_rows - 1)
+	var last_row := clampi(int(floor(high.y / TILE)) + 1, 0, tile_rows - 1)
+	var tiles := []
+	for row in range(first_row, last_row + 1):
+		for col in range(first_col, last_col + 1):
+			tiles.append(row * tile_cols + col)
+	return tiles
+
+
 func _rebuild_mesh() -> void:
-	var vertices := PackedVector2Array()
-	var colours := PackedColorArray()
-	for index in fill_points.size():
-		var colour := palette[fill_owner[index]] if fill_owner[index] < palette.size() else Color.MAGENTA
-		if index + 1 == selected:
-			colour = colour.lerp(Color.WHITE, LIGHTEN)
-		for corner in fill_points[index]:
-			vertices.append(corner)
-			colours.append(colour)
-	var arrays := []
-	arrays.resize(Mesh.ARRAY_MAX)
-	arrays[Mesh.ARRAY_VERTEX] = vertices
-	arrays[Mesh.ARRAY_COLOR] = colours
-	mesh = ArrayMesh.new()
-	mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arrays)
+	tile_meshes = []
+	for tile in tile_cols * tile_rows:
+		var vertices := PackedVector2Array()
+		var colours := PackedColorArray()
+		for index in fill_tile_members[tile]:
+			var colour := palette[fill_owner[index]] if fill_owner[index] < palette.size() else Color.MAGENTA
+			if index + 1 == selected:
+				colour = colour.lerp(Color.WHITE, LIGHTEN)
+			for corner in fill_points[index]:
+				vertices.append(corner)
+				colours.append(colour)
+		if vertices.is_empty():
+			tile_meshes.append(null)
+			continue
+		var arrays := []
+		arrays.resize(Mesh.ARRAY_MAX)
+		arrays[Mesh.ARRAY_VERTEX] = vertices
+		arrays[Mesh.ARRAY_COLOR] = colours
+		var mesh := ArrayMesh.new()
+		mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arrays)
+		tile_meshes.append(mesh)
 	queue_redraw()
 
 
 func _draw() -> void:
-	if mesh != null:
-		draw_mesh(mesh, null)
+	if tile_cols == 0:
+		return
+	var on_screen := _tiles_on_screen()
+	for tile in on_screen:
+		if tile_meshes[tile] != null:
+			draw_mesh(tile_meshes[tile], null)
 	if relief != null:
 		var fade := clampf((detail - 1.0) / 2.0, 0.0, 1.0)
 		if fade > 0.0:
 			draw_texture_rect(relief, Rect2(Vector2.ZERO, relief_size), false, Color(1, 1, 1, fade))
 	for kind in EDGE_STYLE:
 		var style: Array = EDGE_STYLE[kind]
-		var points: PackedVector2Array = edge_points.get(kind, PackedVector2Array())
-		if points.size() >= 2:
-			draw_multiline(points, style[0], style[1] * line_scale)
+		var buckets: Array = edge_tiles.get(kind, [])
+		for tile in on_screen:
+			var points: PackedVector2Array = buckets[tile]
+			if points.size() >= 2:
+				draw_multiline(points, style[0], style[1] * line_scale)
 	_draw_labels()
 
 
