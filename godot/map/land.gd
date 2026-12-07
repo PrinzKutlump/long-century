@@ -208,6 +208,9 @@ func _draw() -> void:
 		if fade > 0.0:
 			draw_texture_rect(relief, Rect2(Vector2.ZERO, relief_size), false, Color(1, 1, 1, fade))
 	for kind in EDGE_STYLE:
+		# Fine province lines wait until the player zooms in (3x, like the province names).
+		if kind == "0" and detail < PROVINCE_LABEL_DETAIL:
+			continue
 		var style: Array = EDGE_STYLE[kind]
 		var buckets: Array = edge_tiles.get(kind, [])
 		for tile in on_screen:
