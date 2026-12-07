@@ -40,7 +40,9 @@
       "Bash(py -3:*)",
       "Bash(PYTHONUTF8=1 py -3:*)",
       "Bash(python3:*)",
-      "Bash(node:*)"
+      "Bash(node:*)",
+      "Bash(claude --version:*)",
+      "Bash(PYTHONUTF8=1 python3:*)"
     ],
     "deny": [
       "Bash(git push * main)",
