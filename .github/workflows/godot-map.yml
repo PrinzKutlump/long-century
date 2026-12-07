@@ -31,6 +31,7 @@ jobs:
       - name: Verify province selection and map memory
         run: |
           python godot/map/bake_shapes.py
+          python godot/map/bake_tint.py
           godot --headless --path godot --editor --import
           godot --headless --path godot --script res://map/check.gd
       - name: Benchmark rendered pan and pinch

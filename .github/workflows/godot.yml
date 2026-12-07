@@ -73,6 +73,7 @@ jobs:
         run: |
           python3 -m pip install Pillow==11.3.0 numpy==2.2.6
           python3 godot/map/bake_shapes.py
+          python3 godot/map/bake_tint.py
       - name: Export debug APK
         run: |
           mkdir -p "$RUNNER_TEMP/apk"
@@ -84,6 +85,8 @@ jobs:
           fi
       - name: Layout test (915x412 and 640x360, 100% and 125% text)
         run: godot --headless --path godot --script res://tests/layout_test.gd
+      - name: Colonization tint rule (GD33)
+        run: godot --headless --path godot --script res://map/tint_check.gd
       - name: Check APK signature and 16 KB alignment
         run: |
           apk="$RUNNER_TEMP/apk/long-century-godot-debug.apk"
