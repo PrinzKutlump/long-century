@@ -13,6 +13,31 @@ public static class Steps
 {
     public static readonly Dictionary<string, Action<State, List<object?>>> Ported = new(StringComparer.Ordinal)
     {
+        ["mobMonth"] = (state, args) =>
+        {
+            var country = (JsObject)args[0]!;
+            Military.MobilizationMonth(state, Helpers.C(state, Js.Str(country.Get("tag")))!);
+        },
+        ["aiMob"] = (state, args) =>
+        {
+            var country = (JsObject)args[0]!;
+            Military.AiMobilize(state, Helpers.C(state, Js.Str(country.Get("tag")))!);
+        },
+        ["aiRecruit"] = (state, args) =>
+        {
+            var country = (JsObject)args[0]!;
+            Military.AiRecruit(state, Helpers.C(state, Js.Str(country.Get("tag")))!);
+        },
+        ["recruitTick"] = (state, args) =>
+        {
+            var country = (JsObject)args[0]!;
+            Military.RecruitTick(state, Helpers.C(state, Js.Str(country.Get("tag")))!);
+        },
+        ["genMonth"] = (state, args) =>
+        {
+            var country = (JsObject)args[0]!;
+            Military.LeaderMonth(state, Helpers.C(state, Js.Str(country.Get("tag")))!);
+        },
         ["polMonth"] = (state, _) => Politics.Month(state),
         ["unify"] = (state, args) =>
         {
