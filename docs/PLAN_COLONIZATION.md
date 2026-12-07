@@ -145,7 +145,7 @@ Godot ticket ids continue from GD31 (GODOT_PLAN). Each ticket needs `Ledger: B14
 | Ticket | State | Notes |
 |---|---|---|
 | GD32 #876 | merged (PR #878, squash 69bcd98) | Land classes on main: owned 394, colonizable 15, inhospitable 6 (owner decision, 6 Dec). |
-| GD33 #877 | blocked | Neighbour-colour tint needs the inhospitable mask in the map bake. The mask is in PR #880 (open). Map thread owns #880. |
+| GD33 #877 | built, PR open (render only, no hash change) | Tint rule: named neighbour from terrain.json first, then longest shared border, then nearest centre. Code: godot/map/bake_tint.py (writes generated/tint.json), tint.gd (rule), tint_layer.gd (copies neighbour owner onto the fill), tint_check.gd (CI step). Stacked on the 415-shape bake (PR #904), which must merge first. Not yet checked on the A56. |
 | GD34 #878+ | draft (this section) | Claim and expedition rules as data and tests. No engine change before gate G3 (GD17 parity). |
 
 ### 9.1 GD34 draft: claim and expedition rules as data and tests
