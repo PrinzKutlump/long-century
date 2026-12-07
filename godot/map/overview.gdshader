@@ -25,10 +25,6 @@ float owner_of(float id) {
 void fragment() {
 	vec2 texel = 1.0 / vec2(textureSize(id_map, 0));
 	float id = id_at(UV);
-	if (id < 0.5) {
-		COLOR = vec4(0.0);
-		return;
-	}
 	float own = owner_of(id);
 	vec4 colour = texture(palette_map, vec2((own + 0.5) / owner_count, 0.5));
 	if (id == selected) {
@@ -44,8 +40,9 @@ void fragment() {
 		|| (n3 >= 0.5 && owner_of(n3) != own) || (n4 >= 0.5 && owner_of(n4) != own);
 	if (border) {
 		colour.rgb = mix(colour.rgb, border_colour.rgb, border_colour.a);
-	} else if (coast) {
+	} else if (coast && id >= 0.5) {
 		colour.rgb = mix(colour.rgb, coast_colour.rgb, coast_colour.a);
 	}
-	COLOR = vec4(colour.rgb, 1.0);
+	// Sea (id 0) is transparent, so the map's sea colour shows through.
+	COLOR = vec4(colour.rgb, id >= 0.5 ? 1.0 : 0.0);
 }
