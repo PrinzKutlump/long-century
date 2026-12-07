@@ -13,6 +13,26 @@ public static class Steps
 {
     public static readonly Dictionary<string, Action<State, List<object?>>> Ported = new(StringComparer.Ordinal)
     {
+        ["movements"] = (state, args) =>
+        {
+            var country = (JsObject)args[0]!;
+            Politics.Movements(state, Helpers.C(state, Js.Str(country.Get("tag")))!);
+        },
+        ["uprisings"] = (state, args) =>
+        {
+            var country = (JsObject)args[0]!;
+            Politics.Uprisings(state, Helpers.C(state, Js.Str(country.Get("tag")))!);
+        },
+        ["rebelWin"] = (state, args) =>
+        {
+            var country = (JsObject)args[0]!;
+            Politics.RebelWin(state, Helpers.C(state, Js.Str(country.Get("tag")))!, Js.Str(args[1]));
+        },
+        ["transferProv"] = (state, args) =>
+        {
+            var province = (JsObject)args[0]!;
+            Politics.TransferProvince(state, Helpers.P(state, Js.Str(province.Get("id")))!, Js.Str(args[1]));
+        },
         ["election"] = (state, args) =>
         {
             var country = (JsObject)args[0]!;
