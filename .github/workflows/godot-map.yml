@@ -2,7 +2,7 @@ name: Godot map
 
 on:
   pull_request:
-    paths: ['godot/VERSION', 'godot/map/**', 'data/world/world.json', '.github/workflows/godot-map.yml']
+    paths: ['godot/VERSION', 'godot/map/**', 'data/world/world.json', 'data/geo/**', '.github/workflows/godot-map.yml']
   workflow_dispatch:
 
 permissions:
@@ -19,7 +19,7 @@ jobs:
           python-version: '3.12'
       - name: Install map test dependencies
         run: |
-          python -m pip install Pillow==11.3.0
+          python -m pip install Pillow==11.3.0 numpy==2.2.6
           sudo apt-get update
           sudo apt-get install -y xvfb libgl1-mesa-dri
           version="$(cat godot/VERSION)"
@@ -30,7 +30,7 @@ jobs:
           echo "$RUNNER_TEMP" >> "$GITHUB_PATH"
       - name: Verify province selection and map memory
         run: |
-          python godot/map/bake.py
+          python godot/map/bake_shapes.py
           godot --headless --path godot --editor --import
           godot --headless --path godot --script res://map/check.gd
       - name: Benchmark rendered pan and pinch

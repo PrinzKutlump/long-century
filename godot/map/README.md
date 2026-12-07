@@ -1,13 +1,13 @@
 # Province map prototype
 
-The preview uses the 184 province paths and starting owners in `data/world/world.json`.
-The baker writes a lossless 4096-pixel ID image (for taps) and `vector.json` (smooth province fills and classified borders, GD4). It uses the existing
-geometry until the GIS work supplies a replacement province-ID image.
+The map shows the 415 real-geography 1836 shapes (`data/geo/provinces_1836_km.geojson`). `bake_shapes.py` writes a lossless 4096-pixel ID image (for taps), `vector.json` (smooth fills and classified borders), `province_index.json` (tag, owner, centre and sim id per shape) and `terrain.json`. Each shape takes the owner of its sim province through `data/geo/map_to_sim.csv`. The simulation still runs on the 184 sim provinces until the sim split (GIS2d).
+Below 3x zoom the overview shows the same IDs at half width, coloured on screen by `overview.gdshader` from a live owner table, so owners can change in play. Borders and coasts are found from neighbouring pixels. Call `map.change_owner(id, owner)` when ownership changes. Above 3x the vector land takes over.
+`bake.py` is the old 184-province frame and is no longer run.
 
 From the repo root with Pillow and the pinned Godot editor installed:
 
 ```sh
-python3 godot/map/bake.py
+python3 godot/map/bake_shapes.py
 godot --headless --path godot --editor --import
 godot --headless --path godot --script res://map/check.gd
 godot --path godot res://map/map.tscn

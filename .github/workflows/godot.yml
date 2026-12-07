@@ -2,10 +2,10 @@ name: Godot Android
 
 on:
   pull_request:
-    paths: ['godot/**', 'sim/**', 'data/world/world.json', '.github/workflows/godot.yml', 'tools/check_android_alignment.py']
+    paths: ['godot/**', 'sim/**', 'data/world/world.json', 'data/geo/**', '.github/workflows/godot.yml', 'tools/check_android_alignment.py']
   push:
     branches: [main]
-    paths: ['godot/**', 'sim/**', 'data/world/world.json', '.github/workflows/godot.yml', 'tools/check_android_alignment.py']
+    paths: ['godot/**', 'sim/**', 'data/world/world.json', 'data/geo/**', '.github/workflows/godot.yml', 'tools/check_android_alignment.py']
   workflow_dispatch:
 
 permissions:
@@ -71,8 +71,8 @@ jobs:
           SETTINGS
       - name: Bake the province map
         run: |
-          python3 -m pip install Pillow==11.3.0
-          python3 godot/map/bake.py
+          python3 -m pip install Pillow==11.3.0 numpy==2.2.6
+          python3 godot/map/bake_shapes.py
       - name: Export debug APK
         run: |
           mkdir -p "$RUNNER_TEMP/apk"

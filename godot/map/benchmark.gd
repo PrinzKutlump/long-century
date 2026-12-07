@@ -51,6 +51,11 @@ func _run() -> void:
 	_touch(map, 1, Vector2.ZERO, false)
 	var milliseconds: float = frames.reduce(func(sum, value): return sum + value, 0.0) / FRAMES
 	frames.sort()
-	print("Pan and pinch at 915×412: %.2f FPS, %.2f ms mean, %.2f ms p95, %.2f ms worst (%d frames)" %
-		[1000.0 / milliseconds, milliseconds, frames[227], frames[FRAMES - 1], FRAMES])
-	quit(int(milliseconds > 1000.0 / 60.0))
+	# The 60 fps gate is for a phone GPU. CI runs Mesa's software renderer (llvmpipe), which is far
+	# slower, so there the gate is 30 fps (owner decision, 7 Dec 2026). The A56 test keeps 60 fps.
+	var adapter := RenderingServer.get_video_adapter_name()
+	var software := adapter.to_lower().contains("llvmpipe") or adapter.to_lower().contains("software")
+	var limit_ms := 1000.0 / (30.0 if software else 60.0)
+	print("Pan and pinch at 915×412: %.2f FPS, %.2f ms mean, %.2f ms p95, %.2f ms worst (%d frames), adapter %s, limit %.1f ms" %
+		[1000.0 / milliseconds, milliseconds, frames[227], frames[FRAMES - 1], FRAMES, adapter, limit_ms])
+	quit(int(milliseconds > limit_ms))
