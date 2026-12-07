@@ -154,6 +154,24 @@ public static partial class Military
         return best;
     }
 
+    // The land branch of the losing-army update in settle (src/mil.js).
+    public static void RetreatLandArmy(State state, JsObject army, string battlefield)
+    {
+        army["path"] = new List<object?>();
+        army["_lost"] = 1.0;
+        army["dig"] = 0.0;
+        army["bt"] = 0.0;
+        var destination = LandRetreatDestination(state, army, battlefield);
+        if (destination is not null)
+        {
+            army["loc"] = destination;
+            return;
+        }
+
+        foreach (var unit in ((List<object?>)army["u"]!).Cast<JsObject>())
+            unit["str"] = Num(unit.Get("str")) * .3;
+    }
+
     private static bool FriendlyLand(State state, string tag, string other)
     {
         if (tag == other) return true;

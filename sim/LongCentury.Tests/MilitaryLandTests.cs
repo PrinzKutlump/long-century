@@ -88,6 +88,41 @@ public sealed class MilitaryLandTests
         Assert.Null(Military.LandSupplyHops(state, army));
     }
 
+    [Theory]
+    [InlineData(false)]
+    [InlineData(true)]
+    public void RetreatMatchesFrozenJsWithThreatenedOrBlockedExits(bool blocked)
+    {
+        var start = World.Map.Order.First(id => World.Map.Adj[id].Count >= 2);
+        var threatened = World.Map.Adj[start][0];
+        var safe = World.Map.Adj[start][1];
+        var state = State.FromCore("""
+            {"seed":7,"armies":[],"prov":{},"c":{"HOM":{"ally":[],"war":[1]},"FOE":{"ally":[],"war":[1]}},
+             "wars":[{"id":1,"att":["HOM"],"def":["FOE"]}]}
+            """);
+        foreach (var id in World.Map.Adj[start])
+            state.Prov[id] = new JsObject { ["ctl"] = "HOM", ["waste"] = blocked || (id != threatened && id != safe) };
+
+        var unit = new JsObject { ["str"] = .8 };
+        var army = new JsObject
+        {
+            ["o"] = "HOM", ["loc"] = start, ["path"] = new List<object?> { threatened },
+            ["dig"] = 2.0, ["bt"] = 3.0, ["u"] = new List<object?> { unit },
+        };
+        var armies = (List<object?>)state.G["armies"]!;
+        armies.Add(army);
+        armies.Add(new JsObject { ["o"] = "FOE", ["loc"] = threatened });
+
+        Military.RetreatLandArmy(state, army, start);
+
+        Assert.Equal(blocked ? start : safe, army["loc"]);
+        Assert.Empty(Assert.IsType<List<object?>>(army["path"]));
+        Assert.Equal(1.0, army["_lost"]);
+        Assert.Equal(0.0, army["dig"]);
+        Assert.Equal(0.0, army["bt"]);
+        Assert.Equal(blocked ? .24 : .8, unit["str"]);
+    }
+
     [Fact]
     public void CasualtiesReduceSoldierGroupsProportionallyAndRaiseWarExhaustion()
     {
