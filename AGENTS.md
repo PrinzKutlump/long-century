@@ -4,7 +4,7 @@ Order of work: [docs/PLAN_1_0.md](docs/PLAN_1_0.md) (27 Nov 2026, ledger B59). T
 
 Coordination: follow [docs/COORDINATION.md](docs/COORDINATION.md). Session start: read the board (issue #1, generated), `python3 tools/ledger.py --open`, record any new owner ask (Owner request issue, or `docs/inbox/`), then resume your claim or claim the first Ready ticket you can do by commenting `/claim <agent> t/<id>-<slug>` on it. A PR needs `Closes #<ticket>` and `Ledger: <id>` (CI job `coord`). At session end, comment on the ticket what is done and what is left.
 
-**Resume rule (B151).** An owner message such as "go", "continue" or "status" means keep implementing your claimed ticket until a draft PR is open or a blocker is written on the ticket with `/blocked`. Do not stop at a status reply. Post a checkpoint comment (done, next step, last commit, tests run) after each step, push to your `t/` branch often, and open a draft PR early. Details: [docs/CODEX_PROMPT.md](docs/CODEX_PROMPT.md) "Resume rule".
+**Resume rule (B152).** An owner message such as "go", "continue" or "status" means keep implementing your claimed ticket until a draft PR is open or a blocker is written on the ticket with `/blocked`. Do not stop at a status reply. Post a checkpoint comment (done, next step, last commit, tests run) after each step, push to your `t/` branch often, and open a draft PR early. Details: [docs/CODEX_PROMPT.md](docs/CODEX_PROMPT.md) "Resume rule".
 
 Follow the shared repository instructions in [CLAUDE.md](CLAUDE.md). Feature ledger: run `python3 tools/ledger.py --open` first; see CLAUDE.md. New implementer: read [docs/CODEX_START.md](docs/CODEX_START.md) first.
 

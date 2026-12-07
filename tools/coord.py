@@ -18,7 +18,7 @@ INBOX = "docs/inbox"
 OPEN = {"partial", "missing", "unverified"}
 AGENTS = {"claude", "codex", "gpt", "kimi", "aistudio", "owner"}
 STALE_DAYS = 3
-STALE_HOURS = 6  # a claimed ticket with no push, comment or claim for this long is stale (B151)
+STALE_HOURS = 6  # a claimed ticket with no push, comment or claim for this long is stale (B152)
 STALE_NOTE = "**Stale claim**"
 # `Ledger: A5` in a body, or the issue form's "### Ledger" heading followed by its answer
 LEDGER_RE = re.compile(r"^\s*(?:\**Ledger\**\s*:|###\s*Ledger\s*\n+)\s*(?:Ledger\s*:\s*)?(.+)$", re.I | re.M)

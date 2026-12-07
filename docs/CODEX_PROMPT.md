@@ -4,7 +4,7 @@ Owner-approved (6 Dec 2026, coordinator thread "Save agent prompts in the repo")
 
 Scope: Codex reads AGENT_QUICKSTART, CLAUDE.md, COORDINATION, PARITY and only its ticket. Tickets in order GD11 to GD17, GD19 to GD24, GD26, GD27, one PR at a time. Start GD11 only after GD10 merges.
 
-## Resume rule (owner, 7 Dec 2026, ledger B151)
+## Resume rule (owner, 7 Dec 2026, ledger B152)
 
 The owner's messages are instructions, not status checks. A message such as "go", "continue", "status" or "codex stops again" means: **keep implementing your claimed ticket** until one of these happens:
 1. a draft PR is open for it, or
