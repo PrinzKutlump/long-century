@@ -3,7 +3,7 @@
 Generated from docs/LEDGER.json by tools/ledger.py. Do not edit by hand.
 Rules: docs/DEV_WORKFLOW.md section 'Feature ledger'. Done rows stay forever for later audits.
 
-Totals: done 48, partial 25, missing 9, unverified 93, closed 2  (audited 2026-11-25)
+Totals: done 49, partial 25, missing 9, unverified 92, closed 2  (audited 2026-11-25)
 
 ## A. Devlet-i Aliyye asks (Ottoman 1911+ game) as carried into the Long Century
 
@@ -189,5 +189,5 @@ Totals: done 48, partial 25, missing 9, unverified 93, closed 2  (audited 2026-1
 | B146 | Inhospitable land should be separate from colonizable land. Inhospitable lands colour should change based on their neighboring country. Add a colonization of uncolonized land and scramble for Africa etc. | unverified | from owner, Claude thread 'Plan colonization and scramble for Africa', 6 Dec 2026 |  |
 | B147 | Set up DeepSeek tickets and a DeepSeek prompt: isolated tickets only, Flash model only, key never in chat or repo, rules ports GD11-GD17 stay with Codex. Supersedes the 'not adopted' line in B88 for isolated tickets only. | unverified | from owner, 7 Dec 2026, project thread 'Set up DeepSeek tickets and prompt' ('All', relayed by coordinator) |  |
 | B120 | Add 15 CI and release checks, each tracked in a separate issue and implementation PR | partial | from owner request #416; implementation tickets #417–#431 and PRs #432–#446 |  |
-| B148 | Set up DeepSeek safely on the owner's Windows PC: separate DeepSeek clone, deny rules, auto mode off, fine-grained token with no merge or admin rights, key only in Windows environment variables, Flash model only, one ticket at a time. Plain-language checklist in docs/DEEPSEEK_SETUP.md. | unverified | from owner, project thread 'Simulation Of Campaign', 7 Dec 2026 ('let's setup DeepSeek properly so it doesn't mess up our project') |  |
+| B148 | Set up DeepSeek safely on the owner's Windows PC: separate DeepSeek clone, deny rules, auto mode off, fine-grained token with no merge or admin rights, key only in Windows environment variables, Flash model only, one ticket at a time. Plain-language checklist in docs/DEEPSEEK_SETUP.md. | done | from owner, project thread 'Simulation Of Campaign', 7 Dec 2026 ('let's setup DeepSeek properly so it doesn't mess up our project'); done 7 Dec 2026: PR 907 merged (checklist and settings template) |  |
 | B149 | Owner (#910): split GD12 (#745) into four tickets, #911 to #914, and start them in order: recruitment, land, naval, then theatres and monthly integration | unverified | from owner request #910, 7 Dec 2026 |  |
