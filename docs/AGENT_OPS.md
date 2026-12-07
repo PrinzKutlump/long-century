@@ -78,6 +78,17 @@ Quality and tokens (owner, 5 Dec 2026: no compromise on quality, fewer tokens): 
 
 Stop conditions: a red `quick` or `coord` check after one fix attempt, a hash pin change, a ticket touching `.github/`, an irreversible step, or a design question. The run then comments what it found on the ticket, adds `blocked`, and moves to the next ticket. Agents never merge and never push to `main`; the owner (or the owner-approved merge workflow) merges.
 
+## 8. Tickets, reviews and reports (DOC1, owner request #694, ledger B114)
+
+**a. Bug tickets start with a failing test.** A bug ticket names the failing test file and assertion. The agent adds or fixes that test first, sees it fail for the stated reason, then changes code until it passes. No bug PR without a red-then-green test; give the command and both results in the PR report.
+
+**b. Second reader for engine PRs.** Before an engine PR merges, a different model from the author answers one question: "what could this break?" It lists every caller of the changed functions, which state hash pins could move, and which existing tests cover them, then comments the findings on the PR. The author answers or fixes each finding; the reviewer does not edit the branch. Skip a finding only with a one-line reason.
+
+**c. Fixed templates.** Use these instead of writing the format fresh each time:
+- [BRIEF.md](templates/BRIEF.md): the about 300-word ticket brief.
+- [PR_REPORT.md](templates/PR_REPORT.md): the about 100-word PR report.
+- [HANDOFF.md](templates/HANDOFF.md): the end-of-session handoff comment.
+
 ## 9. Worker rules (owner, 5 Dec 2026, ledger B115)
 
 1. **Finish before starting.** At session start, move one open PR of your agent forward first: fix a failed check, answer a review comment, or verify an acceptance check. If the remaining step belongs to the owner or another reviewer, skip it. Claim a new ticket only after that.
