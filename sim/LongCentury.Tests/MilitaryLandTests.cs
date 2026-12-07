@@ -45,6 +45,49 @@ public sealed class MilitaryLandTests
         Assert.Equal(0, Military.LandSupplyHops(state, army));
     }
 
+    [Theory]
+    [InlineData("HOM", null, false, true)]
+    [InlineData("ALLY", null, false, true)]
+    [InlineData("FOE", null, false, true)]
+    [InlineData("NEUTRAL", null, false, false)]
+    [InlineData(null, null, false, true)]
+    [InlineData("HOM", null, true, false)]
+    [InlineData("FOE", "FOE", false, true)]
+    [InlineData("HOM", "FOE", false, false)]
+    public void ProvinceEntryRespectsWarAlliancesNeutralityAndRebelTarget(
+        string? owner, string? rebelTarget, bool waste, bool expected)
+    {
+        var state = State.FromCore("""
+            {"c":{"HOM":{"ally":["ALLY"],"war":[1]},"FOE":{"ally":[],"war":[1]},
+                  "ALLY":{"ally":[],"war":[]},"NEUTRAL":{"ally":[],"war":[]}},
+             "wars":[{"id":1,"att":["HOM"],"def":["FOE"]}]}
+            """);
+        var province = new JsObject { ["o"] = owner, ["waste"] = waste };
+        Assert.Equal(expected, Military.CanEnterLand(state, "HOM", province, rebelTarget));
+    }
+
+    [Fact]
+    public void HostileArmyCutsTheOnlyInlandSupplyRoute()
+    {
+        var start = World.Map.Order.First(id => World.Map.Adj[id].Count > 0);
+        var depot = World.Map.Adj[start][0];
+        var state = State.FromCore("""
+            {"armies":[],"prov":{},"c":{"HOM":{"ally":[],"war":[1]},"FOE":{"ally":[],"war":[1]}},
+             "wars":[{"id":1,"att":["HOM"],"def":["FOE"]}]}
+            """);
+        foreach (var id in World.Map.Order)
+            state.Prov[id] = new JsObject { ["o"] = "FOE", ["ctl"] = "FOE", ["waste"] = id != start && id != depot };
+        ((JsObject)state.Prov[depot]!)["ctl"] = "HOM";
+        var army = new JsObject { ["o"] = "HOM", ["loc"] = start };
+        Assert.Equal(1, Military.LandSupplyHops(state, army));
+
+        ((List<object?>)state.G["armies"]!).Add(new JsObject
+        {
+            ["o"] = "FOE", ["loc"] = depot, ["u"] = new List<object?> { new JsObject { ["k"] = "inf" } },
+        });
+        Assert.Null(Military.LandSupplyHops(state, army));
+    }
+
     [Fact]
     public void CasualtiesReduceSoldierGroupsProportionallyAndRaiseWarExhaustion()
     {
