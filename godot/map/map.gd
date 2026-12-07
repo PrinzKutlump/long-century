@@ -4,6 +4,7 @@ signal province_selected(id: int)
 
 const Picker = preload("res://map/picker.gd")
 const LAND = preload("res://map/land.gd")
+const TINT_LAYER = preload("res://map/tint_layer.gd")
 const OVERVIEW_SHADER = preload("res://map/overview.gdshader")
 const MAP_DIR = "res://map/generated/"
 const TAP_SLOP = 12.0
@@ -22,6 +23,8 @@ var overview_material: ShaderMaterial
 var overview_owner_image: Image
 var overview_owner_texture: ImageTexture
 var overview_ready := false
+var tint := TINT_LAYER.new()
+var tint_ready := false
 var touches := {}
 var press_origin := Vector2.ZERO
 var moved := false
@@ -59,6 +62,15 @@ func _ready() -> void:
 	_build_overview(metadata.palette)
 	map_rect.add_child(land)
 	land.load_data(vector)
+	# Colonization tint (GD33): inhospitable land takes its neighbour's owner colour.
+	var tint_table = JSON.parse_string(FileAccess.get_file_as_string(MAP_DIR + "tint.json"))
+	if tint_table is Dictionary:
+		var tags: Array = province_index.map(func(record): return record.tag)
+		tint.load_table(tint_table, tags)
+		tint_ready = true
+		_retint()
+	else:
+		push_warning("Run godot/map/bake_tint.py after bake_shapes.py to tint inhospitable land.")
 	# The relief overlay is optional; it is re-baked for this frame (see README).
 	if ResourceLoader.exists(MAP_DIR + "relief.png"):
 		land.set_relief(load(MAP_DIR + "relief.png") as Texture2D, Vector2(picker.size))
@@ -112,10 +124,26 @@ func change_owner(province: int, owner: int) -> void:
 	if province < 1 or province > province_index.size():
 		return
 	province_index[province - 1].owner = owner
+	_paint(province, owner)
+	_retint()
+
+
+# Paints one province in the vector land and the overview. Tinted shapes go through here only:
+# they are not sim provinces, so province_index keeps their own (unowned) record.
+func _paint(province: int, owner: int) -> void:
 	if overview_ready:
 		overview_owner_image.set_pixel(province, 0, Color(float(owner) / 255.0, 0, 0))
 		overview_owner_texture.update(overview_owner_image)
 	land.change_owner(province, owner)
+
+
+# Recomputes the colonization tint from the current owners and paints the inhospitable shapes.
+func _retint() -> void:
+	if not tint_ready:
+		return
+	var changes := tint.owners_for(land.fill_owner)
+	for index in changes:
+		_paint(index + 1, changes[index])
 
 
 func _show_zoom() -> void:
