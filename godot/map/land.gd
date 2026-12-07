@@ -11,7 +11,7 @@ const PROVINCE_PX := 11.0
 const PROVINCE_LABEL_DETAIL := 3.0
 const INK := Color(0.10, 0.09, 0.07, 0.95)
 const HALO := Color(1.0, 1.0, 1.0, 0.85)
-# Kind from bake.py: "0" province line, "1" nation border, "2" coast. Drawn in this order.
+# Kind from bake_shapes.py: "0" province line, "1" nation border, "2" coast. Drawn in this order.
 const EDGE_STYLE := {
 	"0": [Color(0.10, 0.09, 0.07, 0.35), 1.0],
 	"1": [Color(0.10, 0.09, 0.07, 0.9), 2.0],

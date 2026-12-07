@@ -32,7 +32,7 @@ func _ready() -> void:
 	var texture := load(MAP_DIR + "province_ids.png") as Texture2D
 	var metadata = JSON.parse_string(FileAccess.get_file_as_string(MAP_DIR + "province_index.json"))
 	if texture == null or not metadata is Dictionary:
-		push_error("Bake the province map with godot/map/bake.py before importing the project.")
+		push_error("Bake the province map with godot/map/bake_shapes.py before importing the project.")
 		return
 
 	var image := texture.get_image()
@@ -40,7 +40,7 @@ func _ready() -> void:
 	province_index = metadata.provinces
 	var vector = JSON.parse_string(FileAccess.get_file_as_string(MAP_DIR + "vector.json"))
 	if not vector is Dictionary:
-		push_error("Bake the vector map with godot/map/bake.py before importing the project.")
+		push_error("Bake the vector map with godot/map/bake_shapes.py before importing the project.")
 		return
 
 	map_rect.color = Color.html(vector.palette[0])

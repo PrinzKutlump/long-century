@@ -1,11 +1,22 @@
-"""Bake the 415 real-geography 1836 shapes into a province-ID PNG (GIS2f, side by side).
+"""Bake the 415 real-geography 1836 shapes into the map the Godot game reads (GIS2f).
 
-This writes godot/map/generated_shapes/ and does NOT change what the game reads.
-map.gd still loads godot/map/generated/ (the 184-province frame). The switch to these
-files is a later PR, after a Godot run on CI or the A56.
+Writes godot/map/generated/, the folder map.gd reads, so the 415 shapes replace the old
+184-province frame on the map. The simulation is NOT changed here: it stays on the 184 sim
+provinces until the sim split (GIS2d, after owner approval). Each shape takes the owner of
+its sim province through data/geo/map_to_sim.csv, so taps and owners keep working.
+
+Outputs:
+- province_ids.png (+ .import): lossless ID picture, pixel id = R + G * 256, shape index 1..415,
+  ocean 0. Read with integer texelFetch-style decoding only.
+- vector.json: smooth fills (outer rings), classified borders (0 province line, 1 nation
+  border, 2 coast) and labels, as bake.py wrote them for the 184 frame.
+- province_index.json: per shape tag, owner slot, centre pixel, sim id and terrain.
+- terrain.json: terrain class per shape for the colonization tint (GIS2c, GD33).
+
+Not written: relief.png. The relief overlay is 184-frame data and would be stretched wrong
+on the new frame; it returns after relief_bake.py is re-run on this frame (needs SR_50M).
 
 Frame: Miller projection in km (R = 6371.0088), full world width mapped to WIDTH px.
-Pixel id = R + G * 256 for shape index 1..415, ocean 0 (same rule as bake.py).
 """
 
 import csv
@@ -13,16 +24,35 @@ import json
 import math
 from pathlib import Path
 
+import numpy as np
 from PIL import Image, ImageDraw
 
 ROOT = Path(__file__).resolve().parents[2]
 HERE = Path(__file__).resolve().parent
-OUT = HERE / "generated_shapes"
+OUT = HERE / "generated"
 SHAPES = ROOT / "data/geo/provinces_1836_km.geojson"
 MAP_TO_SIM = ROOT / "data/geo/map_to_sim.csv"
+WORLD = ROOT / "data/world/world.json"
 RADIUS = 6371.0088
 WIDTH = 4096
 LAT_LIMIT = 85.0  # Miller frame top and bottom, degrees
+UNOWNED_COLOUR = "#7d7a6e"
+REACH = (2, 3, 4, 6)  # pixels to look past a border before calling it coast
+IMPORT = """[remap]
+
+importer="texture"
+type="CompressedTexture2D"
+
+[params]
+
+compress/mode=0
+compress/high_quality=false
+mipmaps/generate=false
+detect_3d/compress_to=0
+process/fix_alpha_border=false
+process/premult_alpha=false
+process/size_limit=0
+"""
 
 
 def miller_y(lat_deg):
@@ -36,33 +66,33 @@ HEIGHT = round(WIDTH * (2 * Y_MAX) / (2 * X_MAX))
 
 
 def to_px(x_km, y_km):
-    px = (x_km + X_MAX) / (2 * X_MAX) * WIDTH
-    py = (Y_MAX - y_km) / (2 * Y_MAX) * HEIGHT
-    return px, py
+    return ((x_km + X_MAX) / (2 * X_MAX) * WIDTH, (Y_MAX - y_km) / (2 * Y_MAX) * HEIGHT)
 
 
-def rings_of(geometry):
-    """Yield (polygon_index, ring_index, ring) for Polygon and MultiPolygon."""
+def polygons_of(geometry):
     polygons = geometry["coordinates"]
-    if geometry["type"] == "Polygon":
-        polygons = [polygons]
-    for p_index, polygon in enumerate(polygons):
-        for r_index, ring in enumerate(polygon):
-            yield p_index, r_index, ring
+    return [polygons] if geometry["type"] == "Polygon" else polygons
 
 
-def centre_px(geometry):
-    """A point inside the shape (shapely representative point), in Miller km."""
-    from shapely.geometry import shape
-
-    point = shape(geometry).representative_point()
-    return point.x, point.y
+def ring_area(points):
+    """Shoelace area in pixels squared, used to pick the largest shape of a nation."""
+    total = 0.0
+    for (x1, y1), (x2, y2) in zip(points, points[1:] + points[:1]):
+        total += x1 * y2 - x2 * y1
+    return abs(total) / 2
 
 
 def main():
     features = json.loads(SHAPES.read_text(encoding="utf-8"))["features"]
     if len(features) > 65535:
         raise ValueError("Too many shapes for a 16-bit ID")
+    world = json.loads(WORLD.read_text(encoding="utf-8"))
+    countries = {nation["tag"]: nation["col"] for nation in world["nats"]}
+    owner_ids = {tag: index for index, tag in enumerate(countries, 1)}
+    unowned = len(countries) + 1
+    if unowned > 255:
+        raise ValueError("Map exceeds the owner ID range")
+    owner_of_sim = {province["id"]: province["o"] for province in world["provs"]}
     sim_of = {}
     with open(MAP_TO_SIM, encoding="utf-8", newline="") as handle:
         for row in csv.DictReader(handle):
@@ -71,58 +101,121 @@ def main():
     image = Image.new("RGB", (WIDTH, HEIGHT), (0, 0, 0))
     draw = ImageDraw.Draw(image)
     records = []
-    for shape_index, feature in enumerate(features, 1):
+    fills = []
+    segments = []  # (shape index, start, end) for every exterior-ring edge
+    for index, feature in enumerate(features, 1):
         props = feature["properties"]
-        colour = (shape_index & 255, shape_index >> 8, 0)
-        geometry = feature["geometry"]
-        for _, r_index, ring in rings_of(geometry):
-            points = [to_px(x, y) for x, y in ring]
-            # Exterior rings fill with the shape colour; holes are cut back to ocean.
-            draw.polygon(points, fill=colour if r_index == 0 else (0, 0, 0))
-        cx, cy = to_px(*centre_px(geometry))
+        colour = (index & 255, index >> 8, 0)
+        outer = []
+        for polygon in polygons_of(feature["geometry"]):
+            for r_index, ring in enumerate(polygon):
+                points = [to_px(x, y) for x, y in ring]
+                # Exterior rings take the shape colour; holes are cut back to ocean.
+                draw.polygon(points, fill=colour if r_index == 0 else (0, 0, 0))
+                if r_index == 0:
+                    outer.append(points)
+                    segments.extend((index, a, b) for a, b in zip(points, points[1:] + points[:1]))
+        sim = sim_of.get(props["id"], "")
+        owner_tag = owner_of_sim.get(sim, "") or ""
+        owner = owner_ids.get(owner_tag, unowned)
+        fills.append({"o": owner, "rings": [
+            [round(v, 1) for point in points for v in point] for points in outer]})
         records.append({
-            "index": shape_index,
-            "id": props["id"],
+            "tag": props["id"],
             "name": props["name"],
+            "owner": owner,
+            "owner_tag": owner_tag,
+            "sim": sim,
             "terrain": props["terrain"],
-            "sim": sim_of.get(props["id"], ""),
-            "centre": [round(cx), round(cy)],
+            "neighbour": props.get("neighbour_id", ""),
+            "area": sum(ring_area(points) for points in outer),
+            "centre": [0, 0],
         })
 
-    # Checks: every shape owns pixels, and its centre lies on its own colour or the nearest
-    # pixel of its own colour is close. Failures are reported, not hidden.
-    pixels = image.load()
-    counts = [0] * (len(features) + 1)
-    for y in range(HEIGHT):
-        for x in range(WIDTH):
-            r, g, _ = pixels[x, y]
-            counts[r + 256 * g] += 1
-    empty = [r["id"] for r in records if counts[r["index"]] == 0]
+    # Pixel id picture as integers: id = R + 256 * G. Used for centres and border sides.
+    pixels = np.asarray(image, dtype=np.uint8)
+    ids = pixels[:, :, 0].astype(np.int32) + 256 * pixels[:, :, 1].astype(np.int32)
+    counts = np.bincount(ids.ravel(), minlength=len(features) + 1)
+    empty = [records[i - 1]["tag"] for i in range(1, len(features) + 1) if counts[i] == 0]
     if empty:
         raise ValueError(f"Shapes with no pixels: {empty}")
-    off_centre = []
-    for record in records:
-        x, y = record["centre"]
-        x, y = min(max(x, 0), WIDTH - 1), min(max(y, 0), HEIGHT - 1)
-        if pixels[x, y][:2] != (record["index"] & 255, record["index"] >> 8):
-            off_centre.append(record["id"])
-            record["centre_inside"] = False
-        else:
-            record["centre_inside"] = True
 
+    # Each centre is the own pixel nearest the shape's centroid, so every shape is tappable.
+    for index, record in enumerate(records, 1):
+        ys, xs = np.nonzero(ids == index)
+        cx, cy = xs.mean(), ys.mean()
+        nearest = int(np.argmin((xs - cx) ** 2 + (ys - cy) ** 2))
+        record["centre"] = [int(xs[nearest]), int(ys[nearest])]
+
+    def province_beside(x, y):
+        x, y = round(x), round(y)
+        if not (0 <= x < WIDTH and 0 <= y < HEIGHT):
+            return 0
+        return int(ids[y, x])
+
+    # Borders: classify each segment from the ID picture, 2 to 6 px either side of its
+    # midpoint (GD4). Segments are drawn once, keyed by their rounded ends.
+    edges = {"0": [], "1": [], "2": []}
+    seen = set()
+    for index, (sx, sy), (ex, ey) in segments:
+        key = tuple(sorted([(round(sx, 1), round(sy, 1)), (round(ex, 1), round(ey, 1))]))
+        if key in seen:
+            continue
+        seen.add(key)
+        length = max(((ex - sx) ** 2 + (ey - sy) ** 2) ** 0.5, 1e-6)
+        nx, ny = -(ey - sy) / length * 2, (ex - sx) / length * 2
+        mx, my = (sx + ex) / 2, (sy + ey) / 2
+        other = 0
+        for reach in REACH:
+            for sign in (1, -1):
+                found = province_beside(mx + sign * nx * reach / 2, my + sign * ny * reach / 2)
+                if found not in (0, index):
+                    other = found
+                    break
+            if other:
+                break
+        if other == 0:
+            kind = "2"
+        elif records[other - 1]["owner"] != records[index - 1]["owner"]:
+            kind = "1"
+        else:
+            kind = "0"
+        edges[kind].extend([round(sx, 1), round(sy, 1), round(ex, 1), round(ey, 1)])
+
+    # Labels: every shape name at its centre; each nation name on its capital's shape when
+    # the nation still holds it, else on its largest shape.
+    labels = [{"t": record["name"], "x": record["centre"][0], "y": record["centre"][1], "k": 0}
+              for record in records]
+    for nation in world["nats"]:
+        owner_index = owner_ids[nation["tag"]]
+        own = [record for record in records if record["owner"] == owner_index]
+        if not own:
+            continue
+        capital = next((record for record in own if record["sim"] == nation.get("cap")), None)
+        anchor = capital or max(own, key=lambda record: record["area"])
+        labels.append({"t": nation["n"], "x": anchor["centre"][0], "y": anchor["centre"][1], "k": 1})
+
+    palette = ["#18303a", *countries.values(), UNOWNED_COLOUR]
     OUT.mkdir(exist_ok=True)
+    (OUT / "vector.json").write_text(json.dumps({
+        "palette": palette, "fills": fills, "edges": edges, "labels": labels,
+    }, separators=(",", ":")))
     image.save(OUT / "province_ids.png")
-    (OUT / "province_ids.png.import").write_text(
-        '[remap]\n\nimporter="texture"\ntype="CompressedTexture2D"\n\n[params]\n\n'
-        "compress/mode=0\ncompress/high_quality=false\nmipmaps/generate=false\n"
-        "detect_3d/compress_to=0\nprocess/fix_alpha_border=false\n"
-        "process/premult_alpha=false\nprocess/size_limit=0\n",
-        encoding="utf-8")
-    (OUT / "shapes_index.json").write_text(json.dumps({
-        "width": WIDTH, "height": HEIGHT, "frame": "miller_km_full_world_85", "shapes": records,
-    }, separators=(",", ":")), encoding="utf-8")
+    # IDs must stay byte-exact: no VRAM compression, no mipmaps, no sRGB fix-ups.
+    (OUT / "province_ids.png.import").write_text(IMPORT)
+    (OUT / "province_index.json").write_text(json.dumps({
+        "provinces": [{key: record[key] for key in
+                       ("tag", "name", "owner", "owner_tag", "sim", "terrain", "centre")}
+                      for record in records],
+        "palette": palette,
+    }, separators=(",", ":")))
+    terrain = {record["tag"]: {"terrain": record["terrain"], "neighbour": record["neighbour"],
+                               "sim": record["sim"], "owner": record["owner_tag"]}
+               for record in records}
+    (OUT / "terrain.json").write_text(json.dumps(terrain, sort_keys=True, separators=(",", ":")))
     print(f"shapes={len(features)} size={WIDTH}x{HEIGHT} empty=0 "
-          f"centre_off_shape={len(off_centre)} {off_centre[:10]}")
+          f"no_sim={sum(1 for r in records if not r['sim'])} "
+          f"borders(0/1/2)={[len(v) // 4 for v in edges.values()]}")
 
 
 if __name__ == "__main__":
