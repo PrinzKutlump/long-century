@@ -43,6 +43,8 @@ For M1, each step closes only after the owner check is complete and a filled Pho
 
 Release a claim you cannot finish: `/release <what is done, what is left>`. A ticket can be marked `/blocked <reason>`; `/unblock` returns it to Ready. A claim with no branch push for 3 days is shown as **stale** on the board; anyone may then ask for a handoff on the ticket, and the owner can `/release` it.
 
+**Stalled runs (B151).** `tools/coord.py audit` lists a claim with no push, comment or claim for 6 hours as `STALE`. The audit does not fail on it. `tools/coord.py stale --notify` posts one "Stale claim" comment on that ticket, so the planner can reassign it. An agent that stops mid-ticket posts `/release` with what is done and what is left. Each run ends with a checkpoint comment (CODEX_PROMPT "Resume rule").
+
 ## 4. Rules that stop solo streaks
 
 1. **Nothing reaches `main` except a reviewed PR.** Branch protection on `main`: require a pull request and the `quick` and `coord` checks, and do **not** allow administrators to bypass (AI Studio pushes with the owner's account, so a bypass lets it through). Owner action, see §7.

@@ -5,6 +5,8 @@ GitHub calls go through the `gh` CLI (preinstalled on Actions runners; set GH_TO
   python3 tools/coord.py audit                list gaps; exit 1 if any
   python3 tools/coord.py command <issue> <comment-file>   apply /claim, /release, /blocked, /unblock
   python3 tools/coord.py pr-check <pr-number>             PR rules; exit 1 on a breach
+  python3 tools/coord.py stale [--notify]                 claims with no sign of life for STALE_HOURS;
+                                                          --notify posts one "Stale claim" comment each
 """
 import json, os, re, subprocess, sys, time
 from datetime import datetime, timezone
@@ -16,6 +18,8 @@ INBOX = "docs/inbox"
 OPEN = {"partial", "missing", "unverified"}
 AGENTS = {"claude", "codex", "gpt", "kimi", "aistudio", "owner"}
 STALE_DAYS = 3
+STALE_HOURS = 6  # a claimed ticket with no push, comment or claim for this long is stale (B151)
+STALE_NOTE = "**Stale claim**"
 # `Ledger: A5` in a body, or the issue form's "### Ledger" heading followed by its answer
 LEDGER_RE = re.compile(r"^\s*(?:\**Ledger\**\s*:|###\s*Ledger\s*\n+)\s*(?:Ledger\s*:\s*)?(.+)$", re.I | re.M)
 ID_RE = re.compile(r"\b([AB]\d{1,3})\b")
@@ -96,6 +100,44 @@ def branch_age(branch):
     if r.returncode:
         return None
     return age_days(json.loads(r.stdout)["commit"]["commit"]["committer"]["date"])
+
+
+def stale_claims(tickets):
+    """Claimed tickets with no sign of life for STALE_HOURS: (ticket, agent, branch, hours, notified)."""
+    out = []
+    for t in tickets:
+        if "claimed" not in labels(t):
+            continue
+        c = last_claim(t["number"])
+        if not c:
+            continue
+        comments = paged(f"issues/{t['number']}/comments")
+        # Our own stale notices do not count as activity.
+        real = [x for x in comments if not (x["body"] or "").startswith(STALE_NOTE)]
+        ages = [age_days(c[2])] + [age_days(x["created_at"]) for x in real]
+        push = branch_age(c[1])
+        if push is not None:
+            ages.append(push)
+        hours = min(ages) * 24
+        if hours > STALE_HOURS:
+            notified = bool(comments) and (comments[-1]["body"] or "").startswith(STALE_NOTE)
+            out.append((t, c[0], c[1], hours, notified))
+    return out
+
+
+def cmd_stale(notify):
+    _, _, tickets, _ = gather()
+    rows = stale_claims(tickets)
+    for t, agent, branch, hours, notified in rows:
+        print(f"STALE #{t['number']} {agent} `{branch}` no sign of life for {hours:.0f} h")
+        if notify and not notified:
+            body = (f"{STALE_NOTE}: no push, comment or claim for {hours:.0f} hours on `{branch}`. "
+                    "Planner: reassign it or ask for a handoff. Agent: resume and post a checkpoint "
+                    "(done, next step, last commit, tests run), or `/release <what is done, what is left>`.")
+            gh(f"repos/{REPO}/issues/{t['number']}/comments", "--input", "-", data={"body": body})
+            print(f"  notified #{t['number']}")
+    print(f"{len(rows)} stale claim(s)" if rows else "no stale claims")
+    return 0
 
 
 def gather():
@@ -244,6 +286,9 @@ def cmd_audit():
     missing = plan_ids_missing()
     for i in missing:
         print(f"GAP plan id {i} (MASTER_PLAN) is missing from docs/ROADMAP.md")
+    # Stale claims are reported but do not fail the audit; `stale --notify` posts the comment.
+    for t, agent, branch, hours, _ in stale_claims(tickets):
+        print(f"STALE #{t['number']} {agent} `{branch}` no sign of life for {hours:.0f} h (run: coord.py stale --notify)")
     n = len(no_ticket) + len(no_row) + len(bad_row) + len(asks) + len(inbox) + len(missing)
     print(f"{n} item(s)" if n else "audit ok")
     return 1 if n else 0
@@ -341,6 +386,8 @@ def main(a):
         return cmd_audit()
     if a[0] == "command":
         return cmd_command(a[1], a[2])
+    if a[0] == "stale":
+        return cmd_stale("--notify" in a)
     if a[0] == "pr-check":
         return cmd_pr_check(a[1])
     print(__doc__); return 2
