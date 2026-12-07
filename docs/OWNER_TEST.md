@@ -34,3 +34,5 @@ If the game crashes or freezes: note the time, what you pressed last and the dat
 - **Pass:** every test good, fps at or above 30 during play, nothing lost on resume.
 - **Fail:** any crash, any lost game, or fps below 30 for more than a few seconds. A fail is not a problem for you: write it down and the tickets follow.
 - **Not sure:** write "not sure" and one line; the agents decide whether to re-test.
+
+For a full round after a batch of changes, use `docs/PHONE_TEST_FULL.md` (PHONE3, #725).

@@ -1,0 +1,18 @@
+{
+ "OTT": {
+  "greek": "RUS",
+  "bulgarian": "RUS",
+  "southslav": "RUS",
+  "armenian": "RUS",
+  "albanian": "AUS",
+  "arab": "GBR",
+  "maghrebi": "FRA"
+ },
+ "EGY": {
+  "sudanese": "GBR",
+  "arab": "GBR"
+ },
+ "PER": {
+  "azeri": "RUS"
+ }
+}

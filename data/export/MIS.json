@@ -1,0 +1,17 @@
+{
+ "port": {
+  "$ref": "MISSIONS/0"
+ },
+ "blockade": {
+  "$ref": "MISSIONS/1"
+ },
+ "patrol": {
+  "$ref": "MISSIONS/2"
+ },
+ "seek": {
+  "$ref": "MISSIONS/3"
+ },
+ "landing": {
+  "$ref": "MISSIONS/4"
+ }
+}

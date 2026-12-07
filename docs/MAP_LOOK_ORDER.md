@@ -10,6 +10,22 @@ Owner decisions, 4 Dec 2026 (#643, ledger B104–B107):
 
 Labels: `model:sonnet`, `model:haiku`, `model:opus` (Claude lead: Figma design and reviews). `ready` means its needs are met.
 
+> **Godot (owner, 5 Dec 2026, ledger B122 and B123, #730; reworked by GD31 #733).** The map is now built in Godot. The owner decisions above all stand (atlas look, tabletop pieces, option B tilt with a switch and auto-off below 30 fps). Design work in Figma and Blender (FIG, BLN, FE3 icons) is engine-free and continues. The order below is the Godot one; the JS wave table further down is kept as a **JS reference** record and its map tickets are paused (successors in [GODOT_TICKET_MAP.md](GODOT_TICKET_MAP.md)).
+
+## Order in Godot
+
+| Step | Ticket | What you will see | Needs |
+|---|---|---|---|
+| 1 | GD1 #734 | A Godot app installs on the A56 (empty screen, our icon) | – |
+| 1 | GD2 #735 | Nothing new: proof that the C# simulation runs on the phone | GD1 |
+| 1 | FIG2 #559, FE3 #598, BLN tickets | Atlas frame, icons and 3D pieces for your approval (engine-free) | – |
+| 2 | GD3 #736 | The province map in Godot: real shapes, owner colours, pan, pinch zoom, every tap hits (carries MAPID1, MAP1, MAP6, A11, TAPBUG1) | GD1, GIS1 data |
+| 3 | GD4 #737 | Drawn borders, curved names without overlaps, relief up close, antique-atlas symbols far out, gentle tilt with the Options switch (carries FE12, FE13a, FE13b, FE14, MAPLOOK1, MAPTILT1) | GD3, atlas frame |
+| 4 | GD5 #738 | You test the map on the A56: at least 30 fps panning, first taps hit, start under 5 s (Gate 1; carries PHONE2, MAPPERF2, FE28) | GD3, GD4 |
+| later (G4) | GD28 #761 | Armies as tabletop pieces, fleets at sea, railways, cities and buildings as built (carries UNIT1, MAP2–MAP4, NAVBUG1) | ported war and buildings |
+| later (G4) | GD18–GD24 | New screen frame, icons, UI kit and every sheet (carries FE1–FE24) | GD18 theme |
+
+
 ## How to start an agent (owner)
 
 Open a new Claude Code session on this repository, pick the model the ticket's label names, and paste:
@@ -18,7 +34,9 @@ Open a new Claude Code session on this repository, pick the model the ticket's l
 
 Run at most 3 Sonnet and 2 Haiku agents at the same time, and at most 2 open pull requests per agent. The Claude lead (Opus) reviews every pull request against its ticket before you merge.
 
-## Order
+## Order (JS reference, 4 Dec 2026)
+
+> **JS reference note.** Waves for the JavaScript map (PixiJS); paused on 5 Dec 2026. The Godot order is above.
 
 | Wave | Ticket | What you will see | Model | Needs |
 |---|---|---|---|---|
@@ -58,4 +76,4 @@ Merged into others (closed): FE11 → MAPID1, FE15 → UNIT1, FE16 → MAPFEEL1.
 
 ## Visible-work rule (until Friday 11 Dec 2026, B106)
 
-Of every 10 pull requests merged, at least 7 must change something the owner can see on the phone. Plumbing (CI, docs, ledger, tooling) waits unless it fixes a broken build. The Claude lead counts this in the progress board each review.
+Of every 10 pull requests merged, at least 7 must change something the owner can see on the phone. In Godot (5 Dec 2026) the rule applies to G1 map work from GD3 on; GD1, GD2 and the plan tickets GD0 and GD31 are the plumbing it allows, because the old app is frozen. Plumbing (CI, docs, ledger, tooling) waits unless it fixes a broken build. The Claude lead counts this in the progress board each review.

@@ -1,0 +1,257 @@
+[
+ {
+  "id": "nort",
+  "n": "The North Sea and Channel",
+  "p": [
+   "LON",
+   "MID",
+   "SCO",
+   "IRE",
+   "PAR",
+   "HOL",
+   "BRU",
+   "SLH",
+   "NOR"
+  ]
+ },
+ {
+  "id": "balt",
+  "n": "The Baltic",
+  "p": [
+   "COP",
+   "STO",
+   "KON",
+   "PSN",
+   "FIN",
+   "SPB"
+  ]
+ },
+ {
+  "id": "bisc",
+  "n": "The Bay of Biscay and Iberia",
+  "p": [
+   "BDX",
+   "GLC",
+   "LIS",
+   "AND"
+  ]
+ },
+ {
+  "id": "wmed",
+  "n": "The Western Mediterranean",
+  "p": [
+   "MRS",
+   "CAT",
+   "ALG"
+  ]
+ },
+ {
+  "id": "cmed",
+  "n": "The Central Mediterranean",
+  "p": [
+   "PIE",
+   "TUS",
+   "ROM",
+   "NAP",
+   "PAL",
+   "TUN",
+   "TRP"
+  ]
+ },
+ {
+  "id": "adri",
+  "n": "The Adriatic and Aegean",
+  "p": [
+   "LOM",
+   "CRO",
+   "BSN",
+   "SAL",
+   "ATH",
+   "SMY"
+  ]
+ },
+ {
+  "id": "emed",
+  "n": "The Eastern Mediterranean",
+  "p": [
+   "CAI",
+   "DAM"
+  ]
+ },
+ {
+  "id": "blks",
+  "n": "The Black Sea",
+  "p": [
+   "ODE",
+   "TIF",
+   "IST",
+   "BUC",
+   "ERZ",
+   "ANK"
+  ]
+ },
+ {
+  "id": "redg",
+  "n": "The Red Sea and Persian Gulf",
+  "p": [
+   "ASW",
+   "MEC",
+   "YEM",
+   "RIY",
+   "RUB",
+   "MUS",
+   "SHI",
+   "TEH",
+   "MOG"
+  ]
+ },
+ {
+  "id": "afat",
+  "n": "The African Atlantic",
+  "p": [
+   "MOR",
+   "SEN",
+   "GLD",
+   "LAG",
+   "LUA",
+   "KAL",
+   "CPT"
+  ]
+ },
+ {
+  "id": "eafr",
+  "n": "The East African coast",
+  "p": [
+   "NAT",
+   "MOZ",
+   "ZAN",
+   "TAN"
+  ]
+ },
+ {
+  "id": "indi",
+  "n": "The Indian Ocean and Bay of Bengal",
+  "p": [
+   "SND",
+   "BOM",
+   "HYD",
+   "MDR",
+   "CEY",
+   "CAL",
+   "AVA"
+  ]
+ },
+ {
+  "id": "seas",
+  "n": "South-East Asia",
+  "p": [
+   "TNK",
+   "SGN",
+   "BKK",
+   "MLY",
+   "BOR",
+   "SUM",
+   "JAV",
+   "MNL"
+  ]
+ },
+ {
+  "id": "chin",
+  "n": "The China and Japan seas",
+  "p": [
+   "PEK",
+   "JIN",
+   "NAN",
+   "CAN",
+   "FUZ",
+   "SEO",
+   "MUK",
+   "EDO",
+   "OSA",
+   "KYU",
+   "TOH"
+  ]
+ },
+ {
+  "id": "aust",
+  "n": "Australasia",
+  "p": [
+   "SYD",
+   "WAU",
+   "NZL",
+   "AUI"
+  ]
+ },
+ {
+  "id": "arct",
+  "n": "The Arctic",
+  "p": [
+   "URA",
+   "OMS",
+   "SIN",
+   "ARC",
+   "GRL"
+  ]
+ },
+ {
+  "id": "naat",
+  "n": "The North American Atlantic",
+  "p": [
+   "NEN",
+   "NYC",
+   "RIC",
+   "NOL",
+   "QUE",
+   "TOR",
+   "TEX",
+   "RUP"
+  ]
+ },
+ {
+  "id": "napa",
+  "n": "The North American Pacific",
+  "p": [
+   "ORG",
+   "SFO",
+   "CHH"
+  ]
+ },
+ {
+  "id": "carb",
+  "n": "The Caribbean and Gulf",
+  "p": [
+   "MEX",
+   "YUC",
+   "GUA",
+   "HAV",
+   "HAI",
+   "JAM",
+   "BOG",
+   "CCS"
+  ]
+ },
+ {
+  "id": "saat",
+  "n": "The South American Atlantic",
+  "p": [
+   "BLM",
+   "BAH",
+   "RIO",
+   "POA",
+   "MVD",
+   "BUE",
+   "COR",
+   "PAT"
+  ]
+ },
+ {
+  "id": "sapa",
+  "n": "The South American Pacific",
+  "p": [
+   "QUI",
+   "LIM",
+   "LPZ",
+   "SCL"
+  ]
+ }
+]

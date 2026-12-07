@@ -1,6 +1,8 @@
 # The Long Century: Art and Earth-Map Plan (written for GPT/Codex to implement)
 
-> **Re-planned 27–28 Nov 2026 (B42, B56, B46, B67, B68):** the map runs on PixiJS (`src/ui/pixiMap.js`, #81), media load on demand, AI art is allowed, and phones are landscape-only (`915x412`, `640x360`, `1440p` WebP assets per `docs/LANDSCAPE.md`). Inline-SVG rules, the 1.5 MB total art cap and "no AI art" below are retired; the geodata, projection and province-shape work (M0–M4) still applies as geometry data (`MAPDATA1 #144`). For visual style, palette, and how `Z1`/`Z2`/`Z3` zoom tiers map onto `src/ui/pixiMap.js`, see [ART_STYLE_GUIDE.md](ART_STYLE_GUIDE.md) (`#158`).
+> **Godot (owner, 5 Dec 2026, ledger B122 and B123, #730; reworked by GD31 #733).** The map is built in Godot (GD3, GD4, GD28). What still applies from this plan: the open sources (§2), the true-Earth choice and Miller projection (§3), the geodata, projection and province-shape work (M0–M4) as data read by both engines, and the art rules. The JS-era renderer notes (inline SVG in `src/ui5.js`, then PixiJS in `src/ui/pixiMap.js`, generated `src/art-geo.js`, Playwright contact sheets) are a **JS reference** record. Visual style and the Godot zoom tiers: [ART_STYLE_GUIDE.md](ART_STYLE_GUIDE.md).
+
+> JS reference note (27–28 Nov 2026, B42, B56, B46, B67, B68): AI art is allowed and phones are landscape-only; inline-SVG rules, the 1.5 MB total art cap and "no AI art" below are retired.
 
 > Current rules, ticket ids and order: `docs/MASTER_PLAN.md` (v2). Where this plan's rules or ticket names differ, the master plan wins; this file keeps the map and art detail.
 
@@ -9,16 +11,18 @@ Status: plan, 23 Nov 2026. Replaces the "how" of UI/Art plan orders V3–V5 and 
 ## 0. Rules for the implementer (read first)
 
 1. **One ticket per branch** `t/<ticket-id>-<slug>`, one pull request to `main`, never push to `main`.
-2. **Never open whole `src/*.js` files.** `src/world.js` is one line of about 150 KB. Use `python3 tools/fn.py <name>` or small scripts that load the data with `node -e`.
+2. **Never open whole `src/*.js` files** (JS reference, read only). `src/world.js` is one line of about 150 KB. Use `python3 tools/fn.py <name>` or small scripts that load the data with `node -e`.
 3. **The game makes no network calls.** Downloads happen only in the `geodata` workflow (ticket M0) or by the owner. Everything shipped is generated at build time and committed.
 4. **Art rules (a break is a defect):** all artwork original and made in code (SVG, Python, Node) or hand-authored vectors; never trace or copy paintings, photos, illustrated maps, logos or characters; no likenesses of real people; flags from simple geometry. Geographic *data* (coastlines, rivers, relief) from public-domain sources is allowed and credited.
 5. **Licences:** ship only public-domain, CC0, OFL, MIT, ISC, Apache-2.0 or BSD material. GPL, CC BY-NC or CC BY-SA sources may be used **as a visual reference only**: never copied into the repo or the game. Every shipped asset gets a line in `docs/ASSETS.md` (file, source, licence, author).
 6. **Determinism:** generation scripts use fixed seeds, sorted iteration, no `Date`, no `Math.random`. Running a generator twice gives byte-identical output (checked in CI).
-7. **Gameplay must not change by accident.** Province ids, owners, populations and the `adj` list are game data. A ticket that changes `adj` must list every change in its PR and is labelled `balance`. Otherwise `node century.js 7 SWI --quiet` must print the same `stateHash` before and after.
-8. **Budgets (from the UI/Art plan):** map pan median ≤17 ms, p95 ≤25 ms at 4× CPU throttle; map ≥ 55% of the width with a panel open at 915x412; rail plus top strip ≤ 15%; built HTML grows by at most 1.5 MB in total for all art; save size unchanged.
+7. **Gameplay must not change by accident.** Province ids, owners, populations and the `adj` list are game data. A ticket that changes `adj` must list every change in its PR and is labelled `balance`. Otherwise the JS reference hash and the Godot lockstep parity result stay unchanged (JS reference command: `node century.js 7 SWI --quiet` must print the same `stateHash` before and after.
+8. **Budgets (from the UI/Art plan; in Godot measured on the A56 at Gate 1, the HTML size limit does not apply):** map pan median ≤17 ms, p95 ≤25 ms at 4× CPU throttle; map ≥ 55% of the width with a panel open at 915x412; rail plus top strip ≤ 15%; built HTML grows by at most 1.5 MB in total for all art; save size unchanged.
 9. **Report** (end of every PR description, 100–150 words): commit, numbers before/after (hash, ms/month, pan median/p95, HTML size), tests run, first remaining risk, and one contact-sheet image (CI artifact link).
 
 ## 1. What the map is today (measured)
+
+> **JS reference note.** This is the JS map of 23 Nov 2026. The Godot map reads the province-ID picture and `data/` (GD3, GD6).
 
 - `src/world.js`: `const WORLD={"w":3000,"h":1549,"provs":[...]}`. Each province has `id`, `n` (name), `o` (owner tag), `x`,`y` (centre), `pop`, `c` (culture), `t` (terrain), `adj` (neighbour ids), `sea`, `d` (SVG path in world units) and `a` (area).
 - 184 provinces, hand-drawn on a stylised projection (not a true Earth projection).
@@ -53,7 +57,7 @@ Status: plan, 23 Nov 2026. Replaces the "how" of UI/Art plan orders V3–V5 and 
 | `topojson-server`, `topojson-client` (npm) | shared arcs: one border line per neighbouring pair | ISC | build-time |
 | `svgo` (npm) | shrink generated SVG | MIT | build-time |
 | `sharp` (npm) | relief raster to small WebP | Apache-2.0 | build-time |
-| Playwright + Chrome | contact sheets, pan profiling | Apache-2.0 | CI `browser` tier |
+| Playwright + Chrome (JS reference; in Godot, screenshot scenes in CI) | contact sheets, pan profiling | Apache-2.0 | CI `browser` tier |
 | Inkscape CLI (optional, `apt install inkscape` in CI) | render SVG previews | GPL (tool only, output is ours) | CI |
 | GitHub Actions, Releases, artifacts | run generators, publish contact sheets and builds | n/a | GitHub |
 
@@ -69,6 +73,8 @@ Today's map is a stylised drawing. The owner wants a real Earth map. Plan:
 - **Fallback:** if the true-geography shapes break budgets or gameplay, keep today's shapes and only restyle them (the UI/Art plan's option A).
 
 ## 4. Tickets
+
+> **JS reference note.** Build steps below write `src/art-geo.js` and SVG for the JS map. In Godot the same generated geometry is exported to `data/` (GD6) and drawn by GD3 and GD4; icons are imported by Godot (GD18); contact sheets come from Godot screenshots in CI.
 
 Order: M0 → M1 → M2 → M3 (owner checkpoint) → M4 → M5 → M6 → A1 → A2 → A3 → M7. M-tickets are map; A-tickets are art. Each needs the previous one merged unless stated.
 
@@ -138,7 +144,7 @@ Order: M0 → M1 → M2 → M3 (owner checkpoint) → M4 → M5 → M6 → A1 �
 
 - **Workflows:** `geodata.yml` (M0, manual), `art.yml` (on PRs touching `art/`: regenerate, fail if the output differs from what is committed, upload contact sheets), and the existing `browser` tier for pan budgets.
 - **Labels:** `art`, `ui`, `balance`. Milestone: "Release V".
-- **Contact sheets:** generated by Playwright in CI and attached to the PR as artifacts; the owner views them on the phone.
+- **Contact sheets:** generated by Godot screenshot scenes in CI (JS reference: Playwright) and attached to the PR as artifacts; the owner views them on the phone.
 - **Owner checkpoints:** M3 (new world and neighbours) and after M6 (full map look), each as a GitHub Release the owner plays.
 
 ## 6. Ticket brief template (paste into the GitHub issue)

@@ -1,26 +1,33 @@
-# Calibration report: game vs Correlates of War, 1836-1936
+# Calibration report: game vs Correlates of War, 1836–1936
 
-Made by `python3 tools/calibrate_cow.py` (seeds 7, 3, 11, AI-only worlds, `tools/cal_harness.js`). Engine untouched.
+Generated with `python3 tools/calibrate_cow.py` using AI-only worlds and seeds 7, 3, 11.
+
+## Provenance
+- Game build `long-century.html`, Node `v24.22.3`. The JavaScript read by the harness has SHA-256 `1a38e0cf2835f22885ea1327e9d6fdd89d0e67ac3c43a3498569ffdec004af9b`.
+- COW summary schema 1, `cow_summary.json`, SHA-256 `e6c6a7a1d81b79c7b13af2cc9a469c46b8ef0f9cb4e6db454a69fb3d86dcea0d`.
+- Latest engine or build-input commit in the checkout at report generation `d7093dd4e9ada05619bc48cb148385b444d7d3f2`.
+- Build command `python3 build.py`. Set `LC_BUILD=dist/long-century.html` when running the report.
 
 ## Method and caveats
-- Game runs replay `century.js`'s loop with no player (`newGame(null, seed)`, `monthTick`). `century.js --quiet` records (`/tmp/lc_last_run.txt`) hold only cumulative `wars` and `destroyed` every 10 years, so the harness hooks `declareWar` and nation death itself. Game wars are the wars the engine opens (any size, including colonial conquest); COW inter-state wars need 1,000 battle deaths. Expect the game to be higher.
-- COW wars: Inter-State War Data v4.0 by first start year. Great-power involvement uses the set in docs/WAR_CALIBRATION.md (US, UK, France, Germany/Prussia, Austria-Hungary, Italy, Russia, Ottoman Empire, China, Japan). Game: any participant that is in that set or in `G.gp` at the declaration.
-- Destroyed/formed: COW has no membership file here, so NMC v7 presence is the proxy (a state's first/last NMC year). NMC lists many micro-states, so COW counts are approximate. Game formed = newly alive tags plus Germany and Italy name changes of existing tags.
-- Units. COW milper and tpop are thousands, irst is thousand tons (iron and steel combined). Game army = land units (`MEN` = 3 per unit in the engine, scale unproven), steel = annual output of steel factories (units/yr), population = `popOf` (people). No unit conversion is assumed: each series is turned into a share of the pool of the 8 largest COW powers by CINC in that year (inter-year and inter-unit safe), and ranks are compared. Ratio = game share / COW share (+0.005 smoothing).
-- Game steel is steel only; COW irst also counts pig iron. Game iron ore is mined, not smelted, so it is not comparable.
+- The harness replays 1,200 months from January 1836 up to January 1936 with no player. The COW war counts include starts in 1936. The 1930s row therefore covers 1930–35 in the game and 1930–36 in COW.
+- Game wars are formal declarations of any size. COW series use their published definitions, including a 1,000 battle-death threshold. The historical aggregate dates each war by its first start year.
+- Great-power involvement uses the country set in [WAR_CALIBRATION.md](WAR_CALIBRATION.md). A game war also qualifies if any participant was in `G.gp` at declaration.
+- COW state entries and exits use first and last years of NMC v7 coverage as a proxy. Game formations count newly alive tags and the Germany and Italy name changes.
+- COW military personnel and population are reported in thousands. COW iron and steel is reported in thousand tons and includes pig iron. Game measures are land units, population in the engine's units, and annual steel factory output.
+- Shares use the eight countries with the highest COW CINC in each snapshot year. The same pool is used on the game side. Ratios use `(game share + 0.005) / (COW share + 0.005)`.
 
 Sources: Sarkees and Wayman (2010), Resort to War: 1816–2007 (inter-state and extra-state v4.0, intra-state v4.1), https://correlatesofwar.org/data-sets/cow-war/; Correlates of War Project, National Material Capabilities v7.0, https://correlatesofwar.org/data-sets/national-material-capabilities/
 
 ## (a) Wars and states per decade
 
-Game = mean of 3 seed(s); COW inter-state counts are exact.
+Game = mean of 3 seed(s). Both war columns in this table count inter-state wars.
 
 | Decade | COW wars | Game wars | COW GP wars | Game GP wars | COW states ended (NMC) | Game destroyed | COW states joined (NMC) | Game formed |
 |---|---|---|---|---|---|---|---|---|
-| 1836-39 | 0 | 2.3 | 0 | 1.3 | 0 | 1.7 | 3 | 0.0 |
+| 1836-39 | 0 | 3.3 | 0 | 1.3 | 0 | 1.7 | 3 | 0.0 |
 | 1840s | 4 | 6.3 | 4 | 6.3 | 0 | 2.3 | 7 | 0.0 |
 | 1850s | 5 | 7.0 | 3 | 6.0 | 0 | 1.0 | 5 | 0.0 |
-| 1860s | 8 | 7.7 | 5 | 7.0 | 10 | 6.0 | 3 | 2.7 |
+| 1860s | 8 | 6.7 | 5 | 6.0 | 10 | 6.0 | 3 | 2.7 |
 | 1870s | 4 | 7.0 | 2 | 5.7 | 3 | 3.0 | 3 | 0.3 |
 | 1880s | 3 | 7.3 | 2 | 5.3 | 0 | 1.0 | 3 | 0.0 |
 | 1890s | 3 | 5.7 | 3 | 5.3 | 0 | 0.3 | 3 | 0.0 |
@@ -28,28 +35,104 @@ Game = mean of 3 seed(s); COW inter-state counts are exact.
 | 1910s | 10 | 4.7 | 9 | 4.7 | 1 | 0.3 | 10 | 0.0 |
 | 1920s | 2 | 3.0 | 1 | 3.0 | 0 | 0.0 | 12 | 0.0 |
 | 1930s | 4 | 0.7 | 2 | 0.7 | 0 | 0.0 | 1 | 0.0 |
-| Total | 49 | 56.0 | 34 | 49.7 | 15 | 16.7 | 55 | 4.0 |
+| Total | 49 | 56.0 | 34 | 48.7 | 15 | 16.7 | 55 | 4.0 |
 
-Per seed totals (wars / GP wars / destroyed / formed):
+### War starts by category
 
-- seed 3: 69 / 63 / 15 / 4
-- seed 7: 50 / 41 / 17 / 4
-- seed 11: 49 / 45 / 18 / 4
+The engine civil-war marker takes precedence. Otherwise, two living, independent belligerents count as inter-state.
+A declaration involving a subject, absent belligerent, or unowned target counts as extra-state.
+Independence is a proxy for COW system membership. Counts include opening wars and exclude peaceful claims and local revolts outside a formal war.
 
-## (b) Power rankings at 1850, 1880, 1914
+| Decade | COW inter-state | Game inter-state | COW extra-state | Game extra-state | COW intra-state | Game intra-state |
+|---|---|---|---|---|---|---|
+| 1836-39 | 0 | 3.3 | 4 | 0.0 | 5 | 0.0 |
+| 1840s | 4 | 6.3 | 11 | 0.0 | 17 | 0.0 |
+| 1850s | 5 | 7.0 | 12 | 0.0 | 8 | 0.0 |
+| 1860s | 8 | 6.7 | 11 | 0.0 | 23 | 1.0 |
+| 1870s | 4 | 7.0 | 14 | 0.0 | 12 | 0.0 |
+| 1880s | 3 | 7.3 | 12 | 0.0 | 4 | 0.0 |
+| 1890s | 3 | 5.7 | 22 | 0.0 | 16 | 0.0 |
+| 1900s | 6 | 4.3 | 15 | 0.0 | 9 | 0.0 |
+| 1910s | 10 | 4.7 | 8 | 0.0 | 17 | 0.0 |
+| 1920s | 2 | 3.0 | 7 | 0.0 | 20 | 0.0 |
+| 1930s | 4 | 0.7 | 4 | 0.0 | 8 | 0.0 |
+| Total | 49 | 56.0 | 120 | 0.0 | 139 | 1.0 |
+
+### Game state losses by cause
+
+Counts are means per seed. Attribution uses the engine action that removed the last province. NMC membership exits give only a total. Unattributed losses remain visible.
+
+| Decade | conquest | annexation | plebiscite | unification | rebellion | unattributed |
+|---|---|---|---|---|---|---|
+| 1836-39 | 1.7 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 |
+| 1840s | 2.3 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 |
+| 1850s | 1.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 |
+| 1860s | 2.7 | 0.0 | 2.0 | 1.0 | 0.3 | 0.0 |
+| 1870s | 1.7 | 0.0 | 0.3 | 1.0 | 0.0 | 0.0 |
+| 1880s | 1.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 |
+| 1890s | 0.3 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 |
+| 1900s | 1.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 |
+| 1910s | 0.3 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 |
+| 1920s | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 |
+| 1930s | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 |
+| Total | 12.0 | 0.0 | 2.3 | 2.0 | 0.3 | 0.0 |
+
+### Per-seed totals
+
+| Seed | inter-state | extra-state | intra-state | All wars | All GP wars | Destroyed | Formed |
+|---|---|---|---|---|---|---|---|
+| 3 | 69 | 0 | 1 | 70 | 63 | 15 | 4 |
+| 7 | 50 | 0 | 1 | 51 | 41 | 17 | 4 |
+| 11 | 49 | 0 | 1 | 50 | 45 | 18 | 4 |
+
+## (b) Game wars and states by region
+
+Each event is counted once. War starts use the goal province, then the goal country's capital, then the defender's capital at declaration. A state loss uses the last province lost, or its pre-tick capital when the transfer is unobserved. Formation and unification renames use the new capital.
+
+East Asia includes Southeast Asia. The Middle East includes Egypt and the Caucasus. Other covers Oceania and parts of Central and North Asia. Counts are means per seed.
+
+Historical regional counts are unavailable in the checked-in summary.
+The COW war codebooks combine South and East Asia into an Asia category, and inter-state combat can cover multiple regions.
+A comparison on these six regional definitions needs historical theatre attribution and a compatible counting rule.
+[COW war codebooks](https://correlatesofwar.org/data-sets/cow-war/)
+
+| Region | inter-state | extra-state | intra-state | conquest | annexation | plebiscite | unification | rebellion | unattributed | Formed |
+|---|---|---|---|---|---|---|---|---|---|---|
+| Europe | 16.3 | 0.0 | 0.0 | 2.7 | 0.0 | 2.3 | 2.0 | 0.0 | 0.0 | 3.0 |
+| Middle East | 5.0 | 0.0 | 0.0 | 0.3 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 |
+| South Asia | 17.3 | 0.0 | 0.0 | 4.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 |
+| East Asia | 5.0 | 0.0 | 0.0 | 1.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 |
+| Americas | 1.7 | 0.0 | 1.0 | 1.0 | 0.0 | 0.0 | 0.0 | 0.3 | 0.0 | 1.0 |
+| Africa | 8.7 | 0.0 | 0.0 | 1.7 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 |
+| Other | 2.0 | 0.0 | 0.0 | 1.3 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 |
+
+## (c) Power rankings at 1850, 1880, 1914
+
+### Britain and British India
+
+British India covers British-owned provinces on the South Asia map, including Burma when held, with Afghanistan and Ceylon excluded.
+Land units are split by station because the engine lacks a recruitment origin for every unit.
+Britain retains its other holdings. The COW snapshot pool supplies no separate historical British India population or army series.
+Steel uses the full Britain total.
+
+| Year | Britain population | Britain land units | British India population | British India land units |
+|---|---|---|---|---|
+| 1850 | 28,605.6 | 103.7 | 166,158.8 | 22.3 |
+| 1880 | 35,345.3 | 111.0 | 211,559.9 | 13.3 |
+| 1914 | 65,880.2 | 172.0 | 281,458.2 | 5.0 |
 
 ### 1850: army
 
 | Power | COW share | Game value (mean) | Game share | Ratio |
 |---|---|---|---|---|
-| GBR | 9% | 126 | 29% | 3.22 |
-| RUS | 37% | 80 | 18% | 0.50 |
-| FRA | 19% | 57 | 13% | 0.70 |
-| AUS | 18% | 52 | 12% | 0.65 |
-| USA | 1% | 27 | 6% | 4.76 |
-| PRU | 6% | 18 | 4% | 0.74 |
-| OTT | 6% | 49 | 11% | 1.76 |
-| SPA | 5% | 32 | 7% | 1.42 |
+| GBR | 9% | 104 | 25% | 2.80 |
+| RUS | 37% | 80 | 19% | 0.52 |
+| FRA | 19% | 57 | 14% | 0.74 |
+| AUS | 18% | 52 | 12% | 0.68 |
+| USA | 1% | 27 | 6% | 5.00 |
+| PRU | 6% | 18 | 4% | 0.78 |
+| OTT | 6% | 49 | 12% | 1.85 |
+| SPA | 5% | 32 | 8% | 1.49 |
 
 Spearman rank correlation inside the pool: 0.79. Top 8 by this metric, COW: RUS, FRA, AUS, GBR, OTT, PRU, SPA, BAV. Game: GBR, CHI, RUS, FRA, AUS, OTT, SPA, USA.
 
@@ -72,31 +155,31 @@ Spearman rank correlation inside the pool: 0.81. Top 8 by this metric, COW: GBR,
 
 | Power | COW share | Game value (mean) | Game share | Ratio |
 |---|---|---|---|---|
-| GBR | 11% | 194,764 | 47% | 4.28 |
-| RUS | 26% | 64,836 | 16% | 0.60 |
-| FRA | 14% | 36,631 | 9% | 0.66 |
-| AUS | 14% | 34,278 | 8% | 0.60 |
-| USA | 9% | 27,176 | 7% | 0.75 |
-| PRU | 6% | 15,994 | 4% | 0.63 |
-| OTT | 14% | 20,546 | 5% | 0.38 |
-| SPA | 6% | 19,077 | 5% | 0.85 |
+| GBR | 11% | 28,606 | 12% | 1.08 |
+| RUS | 26% | 64,836 | 26% | 0.99 |
+| FRA | 14% | 36,631 | 15% | 1.07 |
+| AUS | 14% | 34,278 | 14% | 0.98 |
+| USA | 9% | 27,176 | 11% | 1.21 |
+| PRU | 6% | 15,994 | 6% | 1.01 |
+| OTT | 14% | 20,546 | 8% | 0.61 |
+| SPA | 6% | 19,077 | 8% | 1.36 |
 
-Spearman rank correlation inside the pool: 0.60. Top 8 by this metric, COW: RUS, AUS, OTT, FRA, GBR, USA, PRU, SPA. Game: CHI, GBR, RUS, FRA, AUS, JAP, USA, OTT.
+Spearman rank correlation inside the pool: 0.79. Top 8 by this metric, COW: RUS, AUS, OTT, FRA, GBR, USA, PRU, SPA. Game: CHI, RUS, FRA, AUS, JAP, GBR, USA, OTT.
 
 ### 1880: army
 
 | Power | COW share | Game value (mean) | Game share | Ratio |
 |---|---|---|---|---|
-| GBR | 7% | 124 | 25% | 3.50 |
-| CHI | 28% | 119 | 24% | 0.88 |
-| USA | 1% | 44 | 9% | 6.13 |
-| FRA | 15% | 38 | 8% | 0.53 |
-| PRU | 12% | 41 | 8% | 0.71 |
-| RUS | 25% | 64 | 13% | 0.53 |
-| AUS | 8% | 31 | 6% | 0.84 |
-| SAR | 5% | 30 | 6% | 1.28 |
+| GBR | 7% | 111 | 23% | 3.22 |
+| CHI | 28% | 119 | 25% | 0.90 |
+| USA | 1% | 44 | 9% | 6.29 |
+| FRA | 15% | 38 | 8% | 0.55 |
+| PRU | 12% | 41 | 9% | 0.73 |
+| RUS | 25% | 64 | 13% | 0.54 |
+| AUS | 8% | 31 | 6% | 0.87 |
+| SAR | 5% | 30 | 6% | 1.31 |
 
-Spearman rank correlation inside the pool: 0.31. Top 8 by this metric, COW: CHI, RUS, FRA, PRU, AUS, GBR, SAR, SPA. Game: GBR, CHI, RUS, USA, OTT, PRU, FRA, NED.
+Spearman rank correlation inside the pool: 0.43. Top 8 by this metric, COW: CHI, RUS, FRA, PRU, AUS, GBR, SAR, SPA. Game: CHI, GBR, RUS, USA, OTT, PRU, FRA, NED.
 
 ### 1880: steel/iron
 
@@ -117,28 +200,28 @@ Spearman rank correlation inside the pool: 0.95. Top 8 by this metric, COW: GBR,
 
 | Power | COW share | Game value (mean) | Game share | Ratio |
 |---|---|---|---|---|
-| GBR | 5% | 246,905 | 27% | 5.11 |
-| CHI | 52% | 385,209 | 43% | 0.82 |
-| USA | 7% | 48,593 | 5% | 0.77 |
-| FRA | 5% | 40,367 | 4% | 0.85 |
-| PRU | 6% | 40,414 | 4% | 0.72 |
-| RUS | 14% | 82,841 | 9% | 0.67 |
-| AUS | 6% | 31,833 | 4% | 0.66 |
-| SAR | 4% | 26,280 | 3% | 0.75 |
+| GBR | 5% | 35,345 | 5% | 1.03 |
+| CHI | 52% | 385,209 | 56% | 1.06 |
+| USA | 7% | 48,593 | 7% | 0.98 |
+| FRA | 5% | 40,367 | 6% | 1.08 |
+| PRU | 6% | 40,414 | 6% | 0.91 |
+| RUS | 14% | 82,841 | 12% | 0.86 |
+| AUS | 6% | 31,833 | 5% | 0.84 |
+| SAR | 4% | 26,280 | 4% | 0.95 |
 
-Spearman rank correlation inside the pool: 0.62. Top 8 by this metric, COW: CHI, RUS, USA, PRU, AUS, FRA, JAP, GBR. Game: CHI, GBR, RUS, USA, PRU, FRA, JAP, AUS.
+Spearman rank correlation inside the pool: 0.93. Top 8 by this metric, COW: CHI, RUS, USA, PRU, AUS, FRA, JAP, GBR. Game: CHI, RUS, USA, PRU, FRA, JAP, GBR, AUS.
 
 ### 1914: army
 
 | Power | COW share | Game value (mean) | Game share | Ratio |
 |---|---|---|---|---|
-| USA | 3% | 102 | 12% | 3.53 |
+| USA | 3% | 102 | 12% | 3.55 |
 | PRU | 16% | 54 | 7% | 0.42 |
-| GBR | 10% | 177 | 21% | 2.08 |
-| RUS | 25% | 184 | 22% | 0.90 |
-| CHI | 9% | 189 | 23% | 2.54 |
+| GBR | 10% | 172 | 21% | 2.03 |
+| RUS | 25% | 184 | 23% | 0.90 |
+| CHI | 9% | 189 | 23% | 2.56 |
 | FRA | 15% | 49 | 6% | 0.42 |
-| AUS | 16% | 32 | 4% | 0.26 |
+| AUS | 16% | 32 | 4% | 0.27 |
 | JAP | 6% | 36 | 4% | 0.79 |
 
 Spearman rank correlation inside the pool: 0.00. Top 8 by this metric, COW: RUS, PRU, AUS, FRA, GBR, CHI, SAR, JAP. Game: CHI, RUS, GBR, USA, OTT, SAR, PRU, FRA.
@@ -162,32 +245,28 @@ Spearman rank correlation inside the pool: 0.98. Top 8 by this metric, COW: USA,
 
 | Power | COW share | Game value (mean) | Game share | Ratio |
 |---|---|---|---|---|
-| USA | 10% | 127,128 | 10% | 1.00 |
-| PRU | 7% | 60,847 | 5% | 0.72 |
-| GBR | 5% | 347,338 | 28% | 5.40 |
-| RUS | 18% | 120,520 | 10% | 0.55 |
-| CHI | 46% | 471,218 | 37% | 0.81 |
-| FRA | 3% | 53,490 | 4% | 1.22 |
-| AUS | 5% | 36,168 | 3% | 0.57 |
-| JAP | 5% | 44,700 | 4% | 0.70 |
+| USA | 10% | 127,128 | 13% | 1.27 |
+| PRU | 7% | 60,847 | 6% | 0.91 |
+| GBR | 5% | 65,880 | 7% | 1.39 |
+| RUS | 18% | 120,520 | 12% | 0.70 |
+| CHI | 46% | 471,218 | 48% | 1.04 |
+| FRA | 3% | 53,490 | 5% | 1.53 |
+| AUS | 5% | 36,168 | 4% | 0.72 |
+| JAP | 5% | 44,700 | 5% | 0.87 |
 
-Spearman rank correlation inside the pool: 0.48. Top 8 by this metric, COW: CHI, RUS, USA, PRU, AUS, JAP, GBR, SAR. Game: CHI, GBR, USA, RUS, PRU, FRA, JAP, AUS.
+Spearman rank correlation inside the pool: 0.69. Top 8 by this metric, COW: CHI, RUS, USA, PRU, AUS, JAP, GBR, SAR. Game: CHI, USA, RUS, GBR, PRU, FRA, JAP, AUS.
 
-## Largest mismatches (one per family, ranked by |ln ratio|)
+## Three largest mismatches
 
-- steel/iron, 1880, SAR: COW 0.00 vs game 0.06 (|ln ratio| 2.37)
-- army, 1880, USA: COW 0.01 vs game 0.09 (|ln ratio| 1.81)
-- population, 1914, GBR: COW 0.05 vs game 0.28 (|ln ratio| 1.69)
-- states destroyed, 1840s, all: COW 0.00 vs game 2.33 (|ln ratio| 1.20)
-- wars started, 1930s, all: COW 4.00 vs game 0.67 (|ln ratio| 1.10)
+The largest cell in each family is ranked by absolute log ratio. Snapshot shares qualify when either share is at least 5%. War comparisons use the largest difference across the three categories. Event counts use +1 smoothing and full decades only.
 
-## Earlier calibration findings and suggested engine parameters
+- **extra-state war starts, 1890s.** COW 22.00 and game 0.00. Absolute log ratio 3.14.
+- **steel/iron, 1880, SAR.** COW 0.10% and game 5.92%. Absolute log ratio 2.37.
+- **army, 1880, USA.** COW 1.05% and game 9.27%. Absolute log ratio 1.84.
 
-The figures below come from the earlier calibration baseline. See the tables above for the regenerated results.
+## Earlier headline findings after the split
 
-1. **Population of Britain, 4-5x COW (1850: 4.3x, 1880: 5.2x, 1914: 5.3x).** The game's GBR includes India (DEL/BOM etc.; `governedIndia`), COW's UKG does not. Not an engine fault: compare GBR without Indian provinces, or add an `exclude` list to this tool. If the game should show a UK-core ranking, the knob is the start population of the Indian provinces in `src/world.js` (do not edit by hand, one 83k-char line).
-2. **Army size ranks (1914 rank correlation -0.02; 1880 0.45).** Continental conscript powers are at 0.35-0.4 of their COW share in 1914 (Germany, France, Austria) and Russia at 0.5-0.75, while GBR 2.7x, USA 3.7x, China 2.2x. Suggested: in `src/society.js` `soldiersWanted(c,p)` (the `solT` target), raise the target for conscription/mass-army reforms and cap it for volunteer-army governments; check `MEN` (3, `src/mil.js`) and the war-time `U.sup` upkeep in mil.js, which is what limits recruiting.
-3. **War frequency after 1900 (game 8 wars in 1900-36 vs COW 22; 1910s: 3.0 vs 10, with great powers 2.7 vs 9).** The game is at or above COW in 1840-1899 (about 1.3x) then collapses. Suggested in `src/diplo.js` `aiWarMonth`: the monthly roll `rng()>.035` could rise toward .05 after 1900, the great-power edge gate `e.r<(isGP(cb.t)?1.8:1.2)` could fall toward 1.5, and `CONG_P=.3` (crisis instead of war) could fall; the war-weariness gate `c.we>10` and `COAL_AT` infamy limit also bite. Note COW counts WWI as one war, so the 1910s COW total is mostly small Balkan, Turkish, Baltic and Polish wars.
-
-Also noted: steel output of minor and mid powers is 2-10x COW share (Austria 3.7x in 1850, Italy 10x in 1880, France 2.8x in 1914, Britain 0.5x in 1850), so steel factory output (`f._out` in `src/econ.js`, `GOODS.steel` in `src/defs.js`) is too evenly spread; China and Japan show 0 steel in 1850-80 (COW also near 0). States formed: game forms about 4 per run (Germany, Italy, Confederacy, Norway); NMC lists 55 new states in the period, mostly 1900-30 successor states, which the game does not generate.
+1. **Britain's population.** Removing British India gives Britain-to-COW population share ratios of 1.08× in 1850, 1.03× in 1880, 1.39× in 1914. These ratios retain Britain's other holdings.
+2. **Army ranks.** The COW-pool rank correlations after separating units stationed in British India are 0.43 in 1880, 0.00 in 1914.
+3. **War starts after 1900.** Game means compared with COW counts for 1900 onward are inter-state 12.7 to 22, extra-state 0.0 to 34, intra-state 0.0 to 54. The 1910s inter-state count is 4.7 in the game and 10 in COW.
 
