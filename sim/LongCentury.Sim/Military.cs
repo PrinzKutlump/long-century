@@ -56,4 +56,72 @@ public static class Military
         foreach (var (g, _) in d) d[g] = Num(d[g]) / 12;
         return d;
     }
+    public static JsObject RecruitmentCheck(State state, JsObject country, string kind, string provinceId)
+    {
+        var units = (JsObject)Tables.Get("UNITS")!;
+        if (units[kind] is not JsObject unit) return RecruitmentResult(false, "Unknown unit.");
+        var tech = unit.Get("tech");
+        if (Js.Truthy(tech) && !Js.Truthy(((JsObject)country["tech"]!).Get(Js.Str(tech))))
+            return RecruitmentResult(false, "We lack the technology.");
+
+        var site = Helpers.P(state, provinceId);
+        var tag = country.Get("tag");
+        if (site is null || !Js.StrictEquals(site.Get("o"), tag) || !Js.StrictEquals(site.Get("ctl"), tag))
+            return RecruitmentResult(false, "Requires a province under our control.");
+
+        if (Js.Truthy(unit.Get("land")))
+        {
+            var soldiers = ((JsObject)country["stat"]!)["N"] as JsObject;
+            var pool = Js.Or0(soldiers?.Get("SOL"));
+            var queuedLand = 0;
+            if (country["recq"] is List<object?> queue)
+                foreach (var item in queue)
+                {
+                    var order = (JsObject)item!;
+                    var queuedUnit = (JsObject)units[Js.Str(order.Get("k"))]!;
+                    if (Js.Truthy(queuedUnit.Get("land"))) queuedLand++;
+                }
+
+            var men = Js.Or0(country.Get("_men")) + Num(Tables.Get("MEN")) * (queuedLand + 1);
+            if (pool < men * .85)
+                return RecruitmentResult(false, $"Not enough soldiers: the conscription pool is {Js.Str(Helpers.Round(pool))}k men.");
+        }
+        else
+        {
+            if (!Js.Truthy(site.Get("sea"))) return RecruitmentResult(false, "Ships need a port of our own.");
+            if ((kind is "iron" or "cru" or "bb") && Js.Or0(site.Get("port")) < 2)
+                return RecruitmentResult(false, "This ship needs a naval base of level 2.");
+            if (kind == "bb" && Projects.Bxl(site, "dock") < 1)
+                return RecruitmentResult(false, "Dreadnoughts need a dry dock.");
+        }
+
+        return new JsObject { ["ok"] = true };
+    }
+
+    public static JsObject Recruit(State state, JsObject country, string kind, string provinceId)
+    {
+        var check = RecruitmentCheck(state, country, kind, provinceId);
+        if (!Js.Truthy(check.Get("ok"))) return check;
+
+        var units = (JsObject)Tables.Get("UNITS")!;
+        var unit = (JsObject)units[kind]!;
+        var site = Helpers.P(state, provinceId)!;
+        if (country["recq"] is not List<object?> queue)
+        {
+            queue = new List<object?>();
+            country["recq"] = queue;
+        }
+
+        var arsenal = Projects.Bxl(site, "arsenal");
+        var left = new JsObject();
+        foreach (var (good, cost) in (JsObject)unit["cost"]!)
+            left[good] = arsenal != 0 ? Num(cost) * (1 - .1 * arsenal) : cost;
+
+        queue.Add(new JsObject { ["k"] = kind, ["pid"] = provinceId, ["left"] = left, ["ar"] = arsenal });
+        return RecruitmentResult(true, $"{Js.Str(unit.Get("n"))} ordered at {Js.Str(site.Get("n"))}.");
+    }
+
+    private static JsObject RecruitmentResult(bool ok, string text) =>
+        new() { ["ok"] = ok, ["txt"] = text };
+
 }
