@@ -34,8 +34,9 @@ var line_scale := 1.0
 var labels: Array = []
 var relief: Texture2D
 var relief_size := Vector2.ZERO
-var overview_borders: Texture2D  # nation borders and coasts, pre-drawn; shown below 3x zoom
+var overview_picture: Texture2D  # owner fills, nation borders and coasts, pre-drawn; shown below 3x zoom
 var overview_size := Vector2.ZERO
+var selected_mesh: ArrayMesh  # the tapped province, drawn over the overview picture
 var labels_on := true  # off while zooming; names come back once the zoom settles
 var label_generation := 0
 var width_cache := {}  # font size -> label widths, so zooming does not re-measure text
@@ -99,6 +100,26 @@ func set_selected(province: int) -> void:
 	if province != selected:
 		selected = province
 		_rebuild_mesh()
+		_rebuild_selected()
+
+
+# The overview picture has no highlight, so the tapped province is drawn on top of it.
+func _rebuild_selected() -> void:
+	selected_mesh = null
+	if selected < 1 or selected > fill_points.size() or fill_points[selected - 1].is_empty():
+		return
+	var index := selected - 1
+	var colour := palette[fill_owner[index]].lerp(Color.WHITE, LIGHTEN)
+	var vertices: PackedVector2Array = fill_points[index]
+	var colours := PackedColorArray()
+	for _corner in vertices:
+		colours.append(colour)
+	var arrays := []
+	arrays.resize(Mesh.ARRAY_MAX)
+	arrays[Mesh.ARRAY_VERTEX] = vertices
+	arrays[Mesh.ARRAY_COLOR] = colours
+	selected_mesh = ArrayMesh.new()
+	selected_mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arrays)
 
 
 # Relief is a land-only overlay; it fades in as the player zooms past the fit view (GD4).
@@ -108,8 +129,8 @@ func set_relief(texture: Texture2D, map_size: Vector2) -> void:
 	queue_redraw()
 
 
-func set_overview_borders(texture: Texture2D, map_size: Vector2) -> void:
-	overview_borders = texture
+func set_overview(texture: Texture2D, map_size: Vector2) -> void:
+	overview_picture = texture
 	overview_size = map_size
 	queue_redraw()
 
@@ -208,17 +229,21 @@ func _draw() -> void:
 	if tile_cols == 0:
 		return
 	var on_screen := _tiles_on_screen()
-	for tile in on_screen:
-		if tile_meshes[tile] != null:
-			draw_mesh(tile_meshes[tile], null)
+	# Below 3x zoom the pre-drawn picture stands in for the land fills; the tapped province is drawn over it.
+	var overview := detail < PROVINCE_LABEL_DETAIL and overview_picture != null
+	if overview:
+		draw_texture_rect(overview_picture, Rect2(Vector2.ZERO, overview_size), false)
+		if selected_mesh != null:
+			draw_mesh(selected_mesh, null)
+	else:
+		for tile in on_screen:
+			if tile_meshes[tile] != null:
+				draw_mesh(tile_meshes[tile], null)
 	if relief != null:
 		var fade := clampf((detail - 1.0) / 2.0, 0.0, 1.0)
 		if fade > 0.0:
 			draw_texture_rect(relief, Rect2(Vector2.ZERO, relief_size), false, Color(1, 1, 1, fade))
-	# Below 3x zoom the pre-drawn picture shows nation borders and coasts; above it the vector lines do.
-	var overview := detail < PROVINCE_LABEL_DETAIL and overview_borders != null
-	if overview:
-		draw_texture_rect(overview_borders, Rect2(Vector2.ZERO, overview_size), false)
+	# Below 3x zoom the picture already has the borders and coasts; above it the vector lines draw them.
 	for kind in EDGE_STYLE:
 		# Fine province lines wait until the player zooms in (3x, like the province names).
 		if kind == "0" and detail < PROVINCE_LABEL_DETAIL:

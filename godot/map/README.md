@@ -1,6 +1,7 @@
 # Province map prototype
 
 The map shows the 415 real-geography 1836 shapes (`data/geo/provinces_1836_km.geojson`). `bake_shapes.py` writes a lossless 4096-pixel ID image (for taps), `vector.json` (smooth fills and classified borders), `province_index.json` (tag, owner, centre and sim id per shape) and `terrain.json`. Each shape takes the owner of its sim province through `data/geo/map_to_sim.csv`. The simulation still runs on the 184 sim provinces until the sim split (GIS2d).
+`overview.png` is a half-width picture of the owner fills and borders, shown below 3x zoom; the vector land takes over above it. Its owner colours are baked in, so an ownership change needs `bake_shapes.py` run again. The tapped province is drawn on top of it.
 `bake.py` is the old 184-province frame and is no longer run.
 
 From the repo root with Pillow and the pinned Godot editor installed:
