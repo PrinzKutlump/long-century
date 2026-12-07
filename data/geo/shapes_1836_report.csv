@@ -314,6 +314,7 @@ RUB,The Empty Quarter,Sultanate of Oman,ne_admin1_nearest_anchor+remainder_neare
 RUP,Rupert's Land,(British Empire),ne_admin1_containing_anchor,yes,colonizable,1575308
 RWP,Rawalpindi & Potohar,Sikh Empire,anchor_snap_port,yes,colonizable,43526
 SAE,The Libyan Desert,,modern_ne_admin1:Al Kufrah,yes,inhospitable,455834
+SAH,The Western Sahara,,modern_ne_admin1:Murzuq,yes,inhospitable,325261
 SAL,Macedonia,Ottoman Empire,ne_admin1_nearest_anchor+remainder_nearest_anchor,yes,colonizable,47875
 SAM,Lower Volga & Astrakhan,Russian Empire,ne_admin1_nearest_anchor+remainder_nearest_anchor,yes,colonizable,558908
 SAP,São Paulo & Paraná,Empire of Brazil,ne_admin1_nearest_anchor+remainder_nearest_anchor,yes,colonizable,1299879

@@ -23,7 +23,7 @@ This document and `data/geo/map_to_sim.csv` change no code and no sim data. The 
 
 - 368 of the 413 shapes sit inside an old province by largest overlap; 45 are closest to one (their centre is not inside any old shape).
 - **Resolved (boundary pass PR #884):** all 184 current sim provinces now have a shape with the same id (`provinces_1836_km.geojson`, 414 shapes). The earlier list of 25 gaps is closed.
-- **Sahara (SAH):** dropped from the map as empty land (owner: empty regions are not provinces). Its sim id stays until the sim split decision, which is a game change.
+- **Sahara (SAH):** the sim's old SAH is The Sahara (empty land, no shape; owner: empty regions are not provinces). The shape id SAH in the 1836 boundary file is The Western Sahara, which is kept as an inhospitable shape. The two share an id by accident; the sim split must give the new province its own id.
 - NAG and BRR have shapes missing from the boundary file (see the report from PR #866).
 - Empty and inhospitable regions: six candidates are tagged in `provinces_1836_km.geojson` (`terrain`), and the Empty Quarter (RUB) is proposed inhospitable. Inhospitable land is not colonizable; its colour follows `neighbour_id`.
 

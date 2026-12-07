@@ -314,6 +314,7 @@ RUB,The Empty Quarter,inhospitable,MUS,RUB,same id,True
 RUP,Rupert's Land,colonizable,,RUP,same id,True
 RWP,Rawalpindi & Potohar,colonizable,,LAH,largest overlap,True
 SAE,The Libyan Desert,inhospitable,ASW,SAE,same id,True
+SAH,The Western Sahara,inhospitable,TRP,SAH,same id: shape is The Western Sahara; sim SAH is The Sahara (no shape),True
 SAL,Macedonia,colonizable,,SAL,same id,True
 SAM,Lower Volga & Astrakhan,colonizable,,KAZ,largest overlap,True
 SAP,São Paulo & Paraná,colonizable,,MVD,largest overlap,True
@@ -413,4 +414,3 @@ YUC,Yucatán & Oaxaca,colonizable,,YUC,same id,True
 ZAN,Zanzibar & Swahili Coast,colonizable,,ZAN,same id,False
 ZHE,Zhejiang,colonizable,,FUZ,largest overlap,True
 ZUR,Northern Switzerland,colonizable,,ZUR,same id,False
-SAH,The Sahara,unclaimed,,SAH,dropped: empty land (owner); sim id kept until sim split decision,no
