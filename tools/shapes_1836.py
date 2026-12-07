@@ -45,9 +45,8 @@ INHOSPITABLE = {
     "Yakutsk": "proposed: permafrost, very cold",
     "The Empty Quarter": "proposed: hyper-arid sand desert (Rub al Khali)",
 }
-# Empty land is not a province (owner, 6 Dec 2026). The Sahara is dropped from the map shapes; its
-# sim id (SAH) stays in the sim until the sim split decision.
-EMPTY_DROPPED = {"SAH"}
+# Id note: in the 1836 boundary file the id SAH is "The Western Sahara" (inhospitable, kept as a
+# shape). The sim's old SAH is "The Sahara", which has no shape (empty land, owner 6 Dec 2026).
 
 # The Kalahari & SWA is proposed colonizable (semi-arid, settled by Germany from 1884).
 
@@ -77,8 +76,6 @@ def main():
     features, report = [], []
     for f in sorted(data["features"], key=lambda x: x["properties"]["id"]):
         props = f["properties"]
-        if props["id"] in EMPTY_DROPPED:
-            continue
         geom = project(shape(f["geometry"])).simplify(2.0, preserve_topology=True)
         geom = unary_union([p for p in (geom.geoms if hasattr(geom, "geoms") else [geom])
                             if p.geom_type == "Polygon" and p.area >= MIN_KM2]) if not geom.is_empty else geom
