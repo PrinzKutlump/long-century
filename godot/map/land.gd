@@ -101,7 +101,7 @@ func set_selected(province: int) -> void:
 
 
 # A province changed owner at play time: its colour follows on the next rebuild.
-func set_owner(province: int, owner: int) -> void:
+func change_owner(province: int, owner: int) -> void:
 	if province < 1 or province > fill_owner.size():
 		return
 	fill_owner[province - 1] = owner

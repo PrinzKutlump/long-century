@@ -79,7 +79,7 @@ func _ready() -> void:
 
 
 # Builds the coloured overview: the half-width ID picture plus two small tables the shader reads.
-# The owner table holds one owner index per province (changed live by set_owner); the palette
+# The owner table holds one owner index per province (changed live by change_owner); the palette
 # holds one colour per owner index.
 func _build_overview(palette: Array) -> void:
 	if not ResourceLoader.exists(MAP_DIR + "overview_ids.png"):
@@ -108,14 +108,14 @@ func _build_overview(palette: Array) -> void:
 
 
 # Ownership changes at play time (annexation, war, colonization). Only one table entry changes.
-func set_owner(province: int, owner: int) -> void:
+func change_owner(province: int, owner: int) -> void:
 	if province < 1 or province > province_index.size():
 		return
 	province_index[province - 1].owner = owner
 	if overview_ready:
 		overview_owner_image.set_pixel(province, 0, Color(float(owner) / 255.0, 0, 0))
 		overview_owner_texture.update(overview_owner_image)
-	land.set_owner(province, owner)
+	land.change_owner(province, owner)
 
 
 func _show_zoom() -> void:
