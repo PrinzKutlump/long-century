@@ -263,7 +263,7 @@
    "id": "B5",
    "ask": "Buildings, great works, decisions the player can use",
    "status": "partial",
-   "note": "Build mode and Works board exist; #31 adds quick orders and fixes completion; additional historical great works are tracked by #150.",
+   "note": "Build mode and Works board exist; #31 (PR #32, closed 28 Nov) added quick orders and fixed completion, and the owner saw queued buildings complete on the A56; historical great projects landed as draft data in #150 (PR #395), engine work pending.",
    "probe": "ui8.js::undo"
   },
   {
@@ -277,7 +277,7 @@
    "ask": "Miller true-Earth map, art, easy navigation",
    "status": "partial",
    "probe": "ui5.js::function syncPixiAtlas",
-   "note": "MP and AR tickets; experimental Atlas switch wired in #81; phone comparison pending on #81"
+   "note": "MP and AR tickets; experimental Atlas switch wired in #81; #81 closed 28 Nov; the PixiJS map renderer is now in review as #114 (PR #581); phone check is part of Gate P"
   },
   {
    "id": "B8",
@@ -786,9 +786,9 @@
    "id": "B83",
    "ask": "Start M1 work through agents one by one, five tickets at once (#368, #364, #349, #141, #102), keeping token use low without lowering quality",
    "status": "partial",
-   "note": "from ",
+   "note": "M1 start through agents; tickets #368, #364, #349, #141, #102",
    "probe": "ui5.js::function tapAt",
-   "waits": "M1 tickets #368, #364, #349, #141, #102 are in progress with Codex"
+   "waits": "#368 and #102 are in review (PRs #455, #579); #364, #349 and #141 are closed."
   },
   {
    "id": "B84",
@@ -840,7 +840,7 @@
    "id": "B93",
    "ask": "Detailed plan to use Blender in Wave 2 to rework the map and the user interface and experience (owner's words: 'Make a detailed plan to use blender in wave 2 to rework map and user interface/experiance.'). Issue #550; first answer in docs/retro/DIRECTION_2026-12-04.md sections 4 and 5, ticket #556; detailed plan follows the owner's decisions D1-D3",
    "status": "unverified",
-   "note": "from from owner, 2026-12-03, issue #550; answered in docs/retro/DIRECTION_2026-12-04.md, approved as B94; built by tickets #558-#573"
+   "note": "from owner, 2026-12-03, issue #550; answered in docs/retro/DIRECTION_2026-12-04.md, approved as B94; built by tickets #558-#573"
   },
   {
    "id": "B94",
@@ -944,8 +944,9 @@
   {
    "id": "B109",
    "ask": "Audit the whole repo and clear the dead code and obsolete data; check for old data not needed; strategize the board and plans to streamline the work flow (owner's words, 4 Dec 2026)",
-   "status": "unverified",
-   "note": "from from owner, Claude chat, 2026-12-04, #654; ticket #655 (CLEAN1)"
+   "status": "partial",
+   "note": "from owner, Claude chat, 2026-12-04, #654; dead code and stale files cleared by CLEAN1 (#655, PR #656); board and plan streamlining is open as ticket #657 (WORKFLOW1)",
+   "nosrc": true
   },
   {
    "id": "B110",
