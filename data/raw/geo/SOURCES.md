@@ -49,3 +49,9 @@ Folder: data/raw/geo/natural_earth/. Licence: public domain. Checksums: SHA256SU
 - ne2_50m_sr.webp: Natural Earth II with shaded relief, 1:50m (10800x5400), from NE2_50M_SR.zip (sha256 0e9838cb3acb10ce4674b74a8f79bd5aae02e4b715185d54f018afaf4d9451f4), converted from TIFF to WebP quality 82. Original: https://www.naturalearthdata.com/downloads/50m-raster-data/50m-natural-earth-2/
 - sr_50m.webp: shaded relief, 1:50m, greyscale (10800x5400), from SR_50M.zip (sha256 ff810f5f2747463fd8ffa612b23e5f5e5d593a345218976872b6749610976ab7), converted to WebP quality 82. Original: https://www.naturalearthdata.com/downloads/50m-raster-data/50m-shaded-relief/
 - Use: terrain and coast layers for the era map styles (WOW1 #187). Raw inputs only; game-ready art goes in assets/ with a docs/assets.json row.
+
+## Cliopatria historical polities (B145, ticket #860)
+Licence: CC BY 4.0 (credit in NOTICE.md). Source: https://github.com/Seshat-Global-History-Databank/cliopatria (fetched 6 Dec 2026 from raw.githubusercontent.com, file cliopatria.geojson.zip).
+- File: cliopatria.geojson.zip, 47 MB zipped, 177 MB unzipped GeoJSON, about 14K records, 3400 BCE to 2024 CE. Not committed (too large for git).
+- Kept in the project files folder: /mnt/project-files/data/cliopatria/cliopatria.geojson.zip. SHA-256 20d8e38baf8ea958d149883bc9b8e10f72c703bfdc79cb655b4fe16534c2f003.
+- Users: GIS research thread and map thread (415-province real-geography work).

@@ -1,0 +1,146 @@
+{
+ "brit": {
+  "$ref": "REGIONS/0"
+ },
+ "fran": {
+  "$ref": "REGIONS/1"
+ },
+ "lowc": {
+  "$ref": "REGIONS/2"
+ },
+ "rhin": {
+  "$ref": "REGIONS/3"
+ },
+ "ngem": {
+  "$ref": "REGIONS/4"
+ },
+ "alps": {
+  "$ref": "REGIONS/5"
+ },
+ "bohe": {
+  "$ref": "REGIONS/6"
+ },
+ "vist": {
+  "$ref": "REGIONS/7"
+ },
+ "danu": {
+  "$ref": "REGIONS/8"
+ },
+ "carp": {
+  "$ref": "REGIONS/9"
+ },
+ "nita": {
+  "$ref": "REGIONS/10"
+ },
+ "sita": {
+  "$ref": "REGIONS/11"
+ },
+ "iber": {
+  "$ref": "REGIONS/12"
+ },
+ "balk": {
+  "$ref": "REGIONS/13"
+ },
+ "balt": {
+  "$ref": "REGIONS/14"
+ },
+ "ukra": {
+  "$ref": "REGIONS/15"
+ },
+ "musc": {
+  "$ref": "REGIONS/16"
+ },
+ "anat": {
+  "$ref": "REGIONS/17"
+ },
+ "leva": {
+  "$ref": "REGIONS/18"
+ },
+ "arab": {
+  "$ref": "REGIONS/19"
+ },
+ "nile": {
+  "$ref": "REGIONS/20"
+ },
+ "cauc": {
+  "$ref": "REGIONS/21"
+ },
+ "tura": {
+  "$ref": "REGIONS/22"
+ },
+ "sibe": {
+  "$ref": "REGIONS/23"
+ },
+ "punj": {
+  "$ref": "REGIONS/24"
+ },
+ "nind": {
+  "$ref": "REGIONS/25"
+ },
+ "sind": {
+  "$ref": "REGIONS/26"
+ },
+ "indo": {
+  "$ref": "REGIONS/27"
+ },
+ "nchi": {
+  "$ref": "REGIONS/28"
+ },
+ "schi": {
+  "$ref": "REGIONS/29"
+ },
+ "manc": {
+  "$ref": "REGIONS/30"
+ },
+ "mong": {
+  "$ref": "REGIONS/31"
+ },
+ "japa": {
+  "$ref": "REGIONS/32"
+ },
+ "eind": {
+  "$ref": "REGIONS/33"
+ },
+ "ocea": {
+  "$ref": "REGIONS/34"
+ },
+ "magh": {
+  "$ref": "REGIONS/35"
+ },
+ "waf": {
+  "$ref": "REGIONS/36"
+ },
+ "caf": {
+  "$ref": "REGIONS/37"
+ },
+ "saf": {
+  "$ref": "REGIONS/38"
+ },
+ "usea": {
+  "$ref": "REGIONS/39"
+ },
+ "miss": {
+  "$ref": "REGIONS/40"
+ },
+ "fwst": {
+  "$ref": "REGIONS/41"
+ },
+ "cana": {
+  "$ref": "REGIONS/42"
+ },
+ "mexi": {
+  "$ref": "REGIONS/43"
+ },
+ "ande": {
+  "$ref": "REGIONS/44"
+ },
+ "braz": {
+  "$ref": "REGIONS/45"
+ },
+ "plat": {
+  "$ref": "REGIONS/46"
+ },
+ "grnl": {
+  "$ref": "REGIONS/47"
+ }
+}

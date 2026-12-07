@@ -3,7 +3,7 @@
 Gemini (CLI, AI Studio and the automatic pull-request review) follows the same rules as every other agent. Read [CLAUDE.md](CLAUDE.md) first; it is the shared guide. Coordination: [docs/COORDINATION.md](docs/COORDINATION.md). Feature ledger: `python3 tools/ledger.py --open`.
 
 - Work only on a claimed ticket (`/claim aistudio t/<id>-<slug>` or the agent name you were given), on its own `t/` branch, through a pull request. Never push to `main`.
-- Keep the current engine and stack (ledger B20). No folder ownership: any agent may take any ticket it claims.
+- The game moves to Godot (owner, 5 Dec 2026, ledger B122, B123; replaces B20). Plan: docs/GODOT_PLAN.md. The JS game is frozen as the port's reference; do not change `src/` or `ui*.js`. No folder ownership: any agent may take any ticket it claims.
 - No credentials or personal details in code, issues or pull requests.
 
 ## Automatic review (GEM1 #638)

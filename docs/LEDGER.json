@@ -367,7 +367,7 @@
    "ask": "Android game first; finished game has a dynamic map and modern UI; new features easy to add. Chosen path (option 1): keep the JavaScript engine, Vite multi-file build, Capacitor Android app, PixiJS map; switch to Godot only if the PixiJS map fails a phone test on the Galaxy A56",
    "status": "partial",
    "probe": "ui5.js::function syncPixiAtlas",
-   "note": "from owner, Claude chat 27 Nov 2026; experimental Atlas switch wired in #81; #81 closed 28 Nov; the PixiJS map renderer is now in review as #114 (PR #581); Galaxy A56 acceptance is part of Gate P"
+   "note": "from owner, Claude chat 27 Nov 2026; experimental Atlas switch wired in #81; Galaxy A56 acceptance pending on #81; superseded 5 Dec 2026 by B122 (owner moved the game to Godot, #730)"
   },
   {
    "id": "B21",
@@ -666,7 +666,8 @@
    "id": "B66",
    "ask": "Visible mobile usability fixes alongside the nightly work: default PixiJS map, reachable Research, usable build menu, sheets that leave the map visible, and simpler building orders",
    "status": "unverified",
-   "note": "M0 in docs/PLAN_1_0.md. Map, Research, sheets and simpler building landed via #225, #213, #212 and #226. Build menu landed in #288; owner check on the A56 is ticket #320."
+   "note": "M0 in docs/PLAN_1_0.md. Map, Research, sheets and simpler building landed via #225, #213, #212 and #226. Build menu landed in #288; owner check on the A56 is ticket #320.",
+   "waits": "Owner check on the Galaxy A56 is ticket #320, reopened for the owner to tick."
   },
   {
    "id": "B67",
@@ -700,7 +701,8 @@
    "id": "B71",
    "ask": "Evaluate the latest Godot, Summer Engine, Unity and Rust/WASM for hot loops as fallback or alternative engines to the current JavaScript, Capacitor and PixiJS stack; written comparison and recommendation",
    "status": "unverified",
-   "note": "from owner, Claude chat 29 Nov ('yes add it to ledger to evaluate latest godot, summer engine and unity'; Rust/WASM added 'yes add'); ticket #253; starts after AND4 / #81 result (M0 closes 13 Dec)"
+   "note": "from owner, Claude chat 29 Nov ('yes add it to ledger to evaluate latest godot, summer engine and unity'; Rust/WASM added 'yes add'); ticket #253; starts after AND4 / #81 result (M0 closes 13 Dec); decided 5 Dec 2026 by B122: Godot (cost review on #729)",
+   "waits": "Decided by B122 (Godot). Evaluation ticket #253 is closed; the owner confirms the written comparison."
   },
   {
    "id": "B72",
@@ -956,7 +958,8 @@
    "id": "B111",
    "ask": "Start clearing our tickets through the Luna and Sol agents, but complete #561 first (owner's words: 'Start clearing our tickets through luna and sol agents. But complete 561 first')",
    "status": "unverified",
-   "note": "from owner, GitHub issue #663, 4 Dec 2026; #561 merged in PR #584"
+   "note": "from owner, GitHub issue #663, 4 Dec 2026; #561 merged in PR #584",
+   "waits": "Ongoing owner instruction: clear tickets through the Luna and Sol agents. #561 is done (PR #584); it continues ticket by ticket."
   },
   {
    "id": "B112",
@@ -999,6 +1002,186 @@
    "note": "from agent finding, Claude chat 5 Dec 2026; ticket #716; PR #717 merged: comment commands get their own concurrency group",
    "done": "2026-12-05",
    "nosrc": true
+  },
+  {
+   "id": "B121",
+   "ask": "Prepare a comprehensive phone test when current changes are complete",
+   "status": "unverified",
+   "note": "from owner, chat 5 Dec 2026 (#725)",
+   "waits": "Owner runs the full phone round after the 5 Dec PRs land; plan in ticket #725 (closed)."
+  },
+  {
+   "id": "B122",
+   "ask": "Move The Long Century to Godot (owner's words: 'lets go for godot'), replacing B20 (keep the JS engine; Godot only if the map failed the A56 test). Plan: docs/GODOT_PLAN.md",
+   "status": "unverified",
+   "note": "from owner, Claude chat 5 Dec 2026, #730, after the cost review on #729; owner chose C# for the simulation and GDScript for screens and map (5 Dec 2026, decision in the Claude thread)"
+  },
+  {
+   "id": "B123",
+   "ask": "Stop development of the JS game, abolish save compatibility, port everything to Godot and rework every plan for Godot (owner's words: 'stop current development on previous game and abolish save compatibility. port everything to godot and rework every pplan forgodot')",
+   "status": "unverified",
+   "note": "from owner, Claude chat 5 Dec 2026, #730"
+  },
+  {
+   "id": "B125",
+   "ask": "Review the 'Anatomy of a grand strategy game' devlog for ideas that could improve The Long Century; no gameplay change until the owner picks ideas to adopt (owner's words: 'review the Anatomy of a grand strategy game devlog for ideas')",
+   "status": "done",
+   "note": "from owner, Claude chat 5 Dec 2026 (#729); review and engine-switch cost posted on #729 (6 Dec 2026); owner chose both ideas: B137 #815, B138 #816",
+   "done": "2026-12-06",
+   "nosrc": true
+  },
+  {
+   "id": "B126",
+   "ask": "Figma designs must be real 3D and rich, not flat engraved line art (owner, 5 Dec 2026: 'figma icon and screens are better but dont look 3 d and engraved i want a design that is real 3d and rich')",
+   "status": "unverified",
+   "note": "from owner, Claude chat 5 Dec 2026 (#728)"
+  },
+  {
+   "id": "B119",
+   "ask": "Add Kimi (Moonshot) as a fourth implementing agent through its GitHub connection: instructions and start file in the repo so tasks can be given. Owner, 2 Dec 2026.",
+   "status": "unverified",
+   "note": "from owner, Claude chat 2 Dec 2026",
+   "waits": "Parked on PR #539 (not mergeable yet: conflicts with main, apk check red). When #539 merges, drop this duplicate row and keep the one from #539."
+  },
+  {
+   "id": "B127",
+   "ask": "Keep the coordination board clean: planner triage of owner asks and ledger rows that have no ticket, every session (owner's standing rule, docs/COORDINATION.md section 3 step 3)",
+   "status": "unverified",
+   "note": "from project planner rule, Claude chat 6 Dec 2026 (coordinator relay) Ticket: #837.",
+   "waits": "Standing planner duty (docs/COORDINATION.md section 3 step 3), not one build item; tools/coord.py audit checks it every session."
+  },
+  {
+   "id": "B124",
+   "ask": "Cut wasted tokens and CI runs: path-filter the JS Android job on push, Gemini review only on the gemini label, JS-only nightly jobs weekly, auto-merge check hourly, short agent quickstart (token audit from the owner, 6 Dec 2026)",
+   "status": "done",
+   "note": "from owner, Claude thread 'Cut wasted tokens in workflow', 6 Dec 2026, via coordinator; ticket #789 Shipped via PR 796.",
+   "done": "PR 796 merged 6 Dec 2026 (token and CI savings); replaces PR 790",
+   "nosrc": true
+  },
+  {
+   "id": "B136",
+   "ask": "Old JS build limits sorted for Godot: browser version dropped for 1.0 (Android only); province count kept at about 400 for 1.0; simulation speed budgets kept at 130 ms a month and 4 ms a day until Gate 2. Browser-only limits removed from the plan (owner, 6 Dec 2026, decision cards)",
+   "status": "done",
+   "note": "from owner, Claude thread 'Find old limits to drop for Godot', 6 Dec 2026; review in /mnt/project-files/godot-limits/old-build-limits.md",
+   "done": "PR 809 merged 6 Dec 2026 (owner limit decisions recorded in docs/GODOT_PLAN.md section 1a); ticket #808 closed",
+   "nosrc": true
+  },
+  {
+   "id": "B137",
+   "ask": "Developer map editor in Godot: tap a province, change its owner or state, export to the province CSVs (from the devlog review; owner chose 'Both', editor first)",
+   "status": "unverified",
+   "note": "from owner, Claude thread 'Apply grand strategy devlog ideas', 6 Dec 2026 (decision card); ticket #815"
+  },
+  {
+   "id": "B138",
+   "ask": "State layer like Victoria 2: provinces grouped into states, split states after wars or treaties; design approved by the owner first, after Godot parity (from the devlog review; owner chose 'Both')",
+   "status": "unverified",
+   "note": "from owner, Claude thread 'Apply grand strategy devlog ideas', 6 Dec 2026 (decision card); ticket #816"
+  },
+  {
+   "id": "B128",
+   "ask": "Colour-blind palettes (three palettes plus hatching for hostile and occupied), text scale 125% and an automatic 4.5:1 contrast check on every Godot screen. Old JS tickets FE25 #620 and FE26 #621 carried over into the Godot UI foundation (GD18 #751)",
+   "status": "unverified",
+   "note": "from owner, decision card 6 Dec 2026 (chose 'Add to Godot plan now'), via project thread",
+   "waits": "Waits on the GD18 styling pass (#751): colour-blind palettes, text scale and contrast check land there."
+  },
+  {
+   "id": "B129",
+   "ask": "Map looks by era (engraving to modernist) and real 3D army pieces, added after gate G2 (parity). Old JS tickets WOW1 #187 and MAPLOOK1 #374 carried over to Godot map work (GD28 #761)",
+   "status": "unverified",
+   "note": "from owner, decision card 6 Dec 2026 (chose 'Do after gate G2'), via project thread",
+   "waits": "Waits on GD28 (#761): map looks and 3D army pieces, after gate G2."
+  },
+  {
+   "id": "B130",
+   "ask": "Glass or old-book look for menus and panels, added after gate G2 (parity). Old JS tickets A18 #41 and the liquid-glass idea carried over to Godot UI (GD18 #751 styling pass)",
+   "status": "unverified",
+   "note": "from owner, decision card 6 Dec 2026 (chose 'Do after gate G2'), via project thread",
+   "waits": "Waits on the GD18 styling pass (#751): glass or old-book look for menus and panels."
+  },
+  {
+   "id": "B131",
+   "ask": "Adaptive music that changes by era, region and mood, with short stings, in the Godot sound phase (GD26 #759, G5). Old JS tickets WOW3 #189 and WOW4 #190 carried over",
+   "status": "unverified",
+   "note": "from owner, decision card 6 Dec 2026 (chose 'Add to G5 sound plan'), via project thread",
+   "waits": "Waits on GD26 (#759): adaptive music and stings, in the sound phase (G5)."
+  },
+  {
+   "id": "B132",
+   "ask": "Period newspaper, almanac and history tips on the loading screen, in the Godot screens phase (GD23 #756 for the newspaper and almanac, GD24 #757 for the loading screen). Old JS tickets NEWS1 #119, LOAD1 #118, WOW9 #195 carried over",
+   "status": "unverified",
+   "note": "from owner, decision card 6 Dec 2026 (chose 'Add to G4 screens now'), via project thread",
+   "waits": "Waits on GD23 (#756) for the newspaper and almanac, and GD24 (#757) for the loading screen."
+  },
+  {
+   "id": "B133",
+   "ask": "Tap-to-explain numbers (tap a key number to see its causes) and confirm-before-costly-or-irreversible orders, in the Godot screens phase (GD19 #752). Old JS tickets CAUSE1 #122, FE9 #604, QOL-M2a #290 carried over",
+   "status": "unverified",
+   "note": "from owner, decision card 6 Dec 2026 (chose 'Add to G4 screens now'), via project thread",
+   "waits": "Waits on GD19 (#752): tap-to-explain numbers and confirm-before-costly orders."
+  },
+  {
+   "id": "B134",
+   "ask": "Keep the frozen JS game online as a phone-browser copy until the Godot version ships; the Godot build has no browser export (GODOT_PLAN 3.1). Decide again at gate G6",
+   "status": "unverified",
+   "note": "from owner, decision card 6 Dec 2026 (chose 'Keep frozen JS online'), via project thread",
+   "waits": "Decision waits for gate G6 (GODOT_PLAN 3.1): keep the frozen JS copy online or not."
+  },
+  {
+   "id": "B135",
+   "ask": "Province count for 1.0 stays at 400 playable provinces (grouped from the 2,164-unit census); confirms B61. Larger counts (about 1,000, or 2,000 to 3,000) are later steps, not 1.0",
+   "status": "unverified",
+   "note": "from owner, decision card 6 Dec 2026 (chose 'Keep 400 (current plan)'), via project thread",
+   "waits": "Decision recorded for 1.0; the Godot map tickets (GD4 #737 and later) must use 400 playable provinces."
+  },
+  {
+   "id": "B139",
+   "ask": "Verify the calibrate step port against the frozen JS at month 0 (GD9h4 follow-up, ticket #825): coal rgoK check failed earlier because the input state differs",
+   "status": "unverified",
+   "note": "from claude, GD9h4 #804 follow-up",
+   "waits": "Waits on PR #829, which finishes the calibrate step check (GD9h4 follow-up, #825)."
+  },
+  {
+   "id": "B141",
+   "ask": "Save the Claude and Codex standing prompts for the Godot port in the repo (docs/CLAUDE_PROMPT.md, docs/CODEX_PROMPT.md), linked from AGENT_QUICKSTART and CLAUDE.md",
+   "status": "unverified",
+   "note": "from owner-approved, coordinator thread 'Save agent prompts in the repo' 6 Dec 2026 Ticket: #839."
+  },
+  {
+   "id": "B140",
+   "ask": "Assign Godot tickets to Codex and Claude based on their efficiency, with a reason for each (owner, 6 Dec 2026, thread Assign Godot parts)",
+   "status": "unverified",
+   "note": "from owner chat, 6 Dec 2026 10:32 UTC Ticket: #838."
+  },
+  {
+   "id": "B142",
+   "ask": "Move the province shapes onto real geography (Natural Earth on a Miller map), so real 10m coasts and rivers fit exactly; province ids, adjacency and sim data unchanged (owner decision card, 6 Dec 2026, thread 'Add finer coasts and rivers to map')",
+   "status": "unverified",
+   "note": "from owner, Claude thread 'Add finer coasts and rivers to map', 6 Dec 2026"
+  },
+  {
+   "id": "B143",
+   "ask": "Province count for the real-geography map is 415: Europe 150, Americas 60, East and South-East Asia 70, the rest unchanged; no Europe or Americas province removed (owner, 6 Dec 2026, thread 'Add finer coasts and rivers to map'). Supersedes the 400 in B135",
+   "status": "unverified",
+   "note": "from owner, Claude thread, 6 Dec 2026 13:11 UTC"
+  },
+  {
+   "id": "B144",
+   "ask": "Province research 1836-1936: dated territorial transfers list (165 rows); licence record for borders data (Natural Earth, OpenHistoricalMap CC0, Cliopatria CC BY 4.0, CShapes excluded as GPL); sizing note and plan audit for the 415 count",
+   "status": "unverified",
+   "note": "from owner decision card 6 Dec 2026 via project thread; coordinator relay"
+  },
+  {
+   "id": "B145",
+   "ask": "Record Cliopatria historical polities (Seshat, CC BY 4.0) with credit line, for the 415-province map and research threads",
+   "status": "unverified",
+   "note": "from Claude, project thread: data-fetch request, 6 Dec 2026"
+  },
+  {
+   "id": "B146",
+   "ask": "Inhospitable land should be separate from colonizable land. Inhospitable lands colour should change based on their neighboring country. Add a colonization of uncolonized land and scramble for Africa etc.",
+   "status": "unverified",
+   "note": "from owner, Claude thread 'Plan colonization and scramble for Africa', 6 Dec 2026"
   }
  ]
 }

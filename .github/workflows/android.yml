@@ -1,10 +1,7 @@
 name: android
+# Paused (owner, 6 Dec 2026): the JS Android build runs only by hand until the Godot build replaces it.
 on:
-  push:
-    branches: [main, 't/**']
-  pull_request:
-    branches: [main]
-    paths: ['.github/workflows/android.yml', 'android/app/build.gradle']
+  workflow_dispatch:
 
 permissions:
   contents: read
@@ -40,12 +37,22 @@ jobs:
           python3 tools/vite_smoke.py
       - uses: android-actions/setup-android@v3
         with:
-          packages: platforms;android-36 platform-tools build-tools;36.0.0
-      - name: Build Android debug APK
+          packages: platforms;android-36 platform-tools build-tools;36.0.0 ndk;28.2.13676358
+      - name: Build Android debug APK and bundle
         run: |
           npx --no-install cap sync android
-          (cd android && bash gradlew --no-daemon assembleDebug)
+          (cd android && bash gradlew --no-daemon assembleDebug bundleDebug)
           cp android/app/build/outputs/apk/debug/app-debug.apk long-century-debug.apk
+      - name: Check 16 KiB native library alignment
+        run: |
+          curl --fail --silent --show-error --location --retry 3 \
+            https://github.com/google/bundletool/releases/download/1.18.2/bundletool-all-1.18.2.jar \
+            --output "$RUNNER_TEMP/bundletool.jar"
+          echo "378b5434cd1378bef6b2bc527b8c7f0ff2584b273830335bce54d6d0813c8584  $RUNNER_TEMP/bundletool.jar" | sha256sum --check
+          python3 tools/check_android_alignment.py \
+            --zipalign "$ANDROID_HOME/build-tools/36.0.0/zipalign" \
+            --bundletool "$RUNNER_TEMP/bundletool.jar" \
+            long-century-debug.apk android/app/build/outputs/bundle/debug/app-debug.aab
       - name: Verify the APK version matches the in-game build
         run: |
           badging=$("$ANDROID_HOME/build-tools/36.0.0/aapt" dump badging long-century-debug.apk)
@@ -83,10 +90,11 @@ jobs:
             adb install -t long-century-debug.apk;
             adb shell am start -W -n com.longcentury.strategy/.MainActivity;
             ready=0;
+            js_error='LC_JS_ERROR|Uncaught ([A-Za-z]*Error|\(in promise\))';
             for second in $(seq 1 60); do
-            log="$(adb logcat -d)";
-            if printf '%s\n' "$log" | grep -Eiq 'Uncaught|LC_JS_ERROR'; then
-            printf '%s\n' "$log" | grep -Ei 'Uncaught|LC_JS_ERROR';
+            log="$(adb logcat -d)" || { adb reconnect offline || true; timeout 60 adb wait-for-device || true; continue; };
+            if printf '%s\n' "$log" | grep -Eq "$js_error"; then
+            printf '%s\n' "$log" | grep -E "$js_error";
             exit 1;
             fi;
             case "$log" in *LC_GAME_READY*) ready=1; break;; esac;
