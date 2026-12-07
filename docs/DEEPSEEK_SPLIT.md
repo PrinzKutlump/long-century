@@ -36,6 +36,15 @@ Claude keeps reviewing every PR, including its own fallback work, and the owner 
 - The API key never goes into chat, a ticket, a PR, a commit or a file.
 - Same rules for every nation; no tests of a nation tag.
 
+## Permissions (owner decision, middle ground, 7 Dec 2026)
+
+DeepSeek runs in **default (manual) mode, not auto**, with an allow list in `.claude/settings.local.json` on the owner's PC:
+
+- **Allowed without asking:** editing files in its own copy, running the tests named in its ticket, and pushing its own `t/` branch.
+- **Blocked:** pushing to `main`, merging pull requests, force-push, deleting branches or files, and editing the rules and ledger files directly.
+
+The coordinator has given the owner the settings file to apply locally. It holds no secrets. DeepSeek's permissions are a guardrail; the owner's merge is the real gate. Setup steps are in [DEEPSEEK_SETUP.md](DEEPSEEK_SETUP.md).
+
 ## Questions for the owner
 
 1. Approve this split as written (yes or no)?
