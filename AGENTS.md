@@ -8,6 +8,8 @@ Follow the shared repository instructions in [CLAUDE.md](CLAUDE.md). Feature led
 
 Roles and direction: see the top of [CLAUDE.md](CLAUDE.md) (owner decisions of 27 Nov 2026, ledger B20 and B21). Any agent may implement; every agent, Google AI Studio included, works on a `t/` branch and opens a PR, never pushing to `main`. Take tickets from issues labelled `ticket`; claim on the public claims board first.
 
+Kimi: start at [docs/KIMI_START.md](docs/KIMI_START.md); claim with `/claim kimi t/<id>-<slug>`; take tickets labelled `for:kimi`.
+
 No credentials or personal details in code, issues or PRs. Raw Correlates of War files never go into the public repository (docs/MASTER_PLAN.md §1 rule 11).
 
 ## Review guidelines

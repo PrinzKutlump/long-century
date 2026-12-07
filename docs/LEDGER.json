@@ -1190,6 +1190,14 @@
    "note": "from owner, 7 Dec 2026, project thread 'Set up DeepSeek tickets and prompt' ('All', relayed by coordinator)"
   },
   {
+   "id": "B120",
+   "ask": "Add 15 CI and release checks, each tracked in a separate issue and implementation PR",
+   "status": "partial",
+   "note": "from owner request #416; implementation tickets #417–#431 and PRs #432–#446",
+   "waits": "The original tickets use B59. Further merges, scheduled acceptance and the repository dependency graph and Android signing prerequisites remain.",
+   "nosrc": true
+  },
+  {
    "id": "B148",
    "ask": "Set up DeepSeek safely on the owner's Windows PC: separate DeepSeek clone, deny rules, auto mode off, fine-grained token with no merge or admin rights, key only in Windows environment variables, Flash model only, one ticket at a time. Plain-language checklist in docs/DEEPSEEK_SETUP.md.",
    "status": "unverified",
