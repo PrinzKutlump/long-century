@@ -321,8 +321,8 @@ def cmd_pr_check(pr_no):
             problems.append(f"#{n} is not an issue labelled `ticket`")
     if not ledger_ids(body) and not re.search(r"^\s*\**Ledger\**\s*:\s*plan\b", body, re.I | re.M):
         problems.append("the body has no `Ledger: <id>` (or `Ledger: plan <PLAN-ID>`) line")
-    if not re.search(r"^\s*\**Agent\**\s*:\s*(codex|claude|kimi|aistudio|owner)\b", body, re.I | re.M):
-        problems.append("the body has no `Agent: codex|claude|kimi|aistudio|owner` line")
+    if not re.search(r"^\s*\**Agent\**\s*:\s*(codex|claude|kimi|aistudio|deepseek|owner)\b", body, re.I | re.M):
+        problems.append("the body has no `Agent: codex|claude|kimi|aistudio|deepseek|owner` line")
     base = subprocess.run(["git", "show", f"origin/{pr['base']['ref']}:{LEDGER}"], capture_output=True, text=True)
     if base.returncode == 0 and "Owner-approved ledger change" not in body:
         problems += removed_or_weakened(json.loads(base.stdout)["items"], load_ledger())
