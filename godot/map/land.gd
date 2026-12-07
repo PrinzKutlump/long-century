@@ -34,6 +34,8 @@ var line_scale := 1.0
 var labels: Array = []
 var relief: Texture2D
 var relief_size := Vector2.ZERO
+var overview_borders: Texture2D  # nation borders and coasts, pre-drawn; shown below 3x zoom
+var overview_size := Vector2.ZERO
 var labels_on := true  # off while zooming; names come back once the zoom settles
 var label_generation := 0
 var width_cache := {}  # font size -> label widths, so zooming does not re-measure text
@@ -103,6 +105,12 @@ func set_selected(province: int) -> void:
 func set_relief(texture: Texture2D, map_size: Vector2) -> void:
 	relief = texture
 	relief_size = map_size
+	queue_redraw()
+
+
+func set_overview_borders(texture: Texture2D, map_size: Vector2) -> void:
+	overview_borders = texture
+	overview_size = map_size
 	queue_redraw()
 
 
@@ -207,9 +215,15 @@ func _draw() -> void:
 		var fade := clampf((detail - 1.0) / 2.0, 0.0, 1.0)
 		if fade > 0.0:
 			draw_texture_rect(relief, Rect2(Vector2.ZERO, relief_size), false, Color(1, 1, 1, fade))
+	# Below 3x zoom the pre-drawn picture shows nation borders and coasts; above it the vector lines do.
+	var overview := detail < PROVINCE_LABEL_DETAIL and overview_borders != null
+	if overview:
+		draw_texture_rect(overview_borders, Rect2(Vector2.ZERO, overview_size), false)
 	for kind in EDGE_STYLE:
 		# Fine province lines wait until the player zooms in (3x, like the province names).
 		if kind == "0" and detail < PROVINCE_LABEL_DETAIL:
+			continue
+		if overview and kind != "0":
 			continue
 		var style: Array = EDGE_STYLE[kind]
 		var buckets: Array = edge_tiles.get(kind, [])

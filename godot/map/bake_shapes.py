@@ -203,6 +203,17 @@ def main():
     image.save(OUT / "province_ids.png")
     # IDs must stay byte-exact: no VRAM compression, no mipmaps, no sRGB fix-ups.
     (OUT / "province_ids.png.import").write_text(IMPORT)
+    # Overview borders (CI frame-time fix, owner choice 7 Dec 2026): nation borders and coasts
+    # drawn once into a half-width picture. Shown below 3x zoom; vector lines take over above it.
+    overview = Image.new("RGBA", (WIDTH // 2, HEIGHT // 2), (0, 0, 0, 0))
+    overview_draw = ImageDraw.Draw(overview)
+    for kind, colour in (("2", (26, 23, 18, 204)), ("1", (26, 23, 18, 230))):
+        flat = edges[kind]
+        for index in range(0, len(flat), 4):
+            overview_draw.line([(flat[index] / 2, flat[index + 1] / 2),
+                                (flat[index + 2] / 2, flat[index + 3] / 2)], fill=colour, width=1)
+    overview.save(OUT / "borders.png")
+    (OUT / "borders.png.import").write_text(IMPORT)
     (OUT / "province_index.json").write_text(json.dumps({
         "provinces": [{key: record[key] for key in
                        ("tag", "name", "owner", "owner_tag", "sim", "terrain", "centre")}

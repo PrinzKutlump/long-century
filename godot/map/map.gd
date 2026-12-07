@@ -52,6 +52,11 @@ func _ready() -> void:
 	# The relief overlay is optional; it is re-baked for this frame (see README).
 	if ResourceLoader.exists(MAP_DIR + "relief.png"):
 		land.set_relief(load(MAP_DIR + "relief.png") as Texture2D, Vector2(picker.size))
+	# Pre-drawn overview borders (half width, from bake_shapes.py); vector lines take over at 3x.
+	if ResourceLoader.exists(MAP_DIR + "borders.png"):
+		var overview_borders := load(MAP_DIR + "borders.png") as Texture2D
+		land.set_overview_borders(overview_borders, Vector2(picker.size))
+		static_map_bytes += overview_borders.get_width() * overview_borders.get_height() * 4
 	static_map_bytes = picker.ids.size() + picker.size.x * picker.size.y * 4 + 65536 + 1024
 	if land.relief != null:
 		static_map_bytes += land.relief.get_width() * land.relief.get_height() * 4
