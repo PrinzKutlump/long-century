@@ -1200,10 +1200,17 @@
    "nosrc": true
   },
   {
+<<<<<<< HEAD
    "id": "B149",
    "ask": "Owner (#910): split GD12 (#745) into four tickets, #911 to #914, and start them in order: recruitment, land, naval, then theatres and monthly integration",
    "status": "unverified",
    "note": "from owner request #910, 7 Dec 2026"
+=======
+   "id": "B148",
+   "ask": "Set up DeepSeek safely on the owner's Windows PC: separate DeepSeek clone, deny rules, auto mode off, fine-grained token with no merge or admin rights, key only in Windows environment variables, Flash model only, one ticket at a time. Plain-language checklist in docs/DEEPSEEK_SETUP.md.",
+   "status": "unverified",
+   "note": "from owner, project thread 'Simulation Of Campaign', 7 Dec 2026 ('let's setup DeepSeek properly so it doesn't mess up our project')"
+>>>>>>> origin/main
   }
  ]
 }
