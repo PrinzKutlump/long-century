@@ -6,7 +6,7 @@ provinces until the sim split (GIS2d, after owner approval). Each shape takes th
 its sim province through data/geo/map_to_sim.csv, so taps and owners keep working.
 
 Outputs:
-- overview.png (+ .import): owner fills and borders at half width, shown below 3x zoom.
+- overview_ids.png (+ .import): the same IDs at half width; coloured on screen (overview.gdshader).
 - province_ids.png (+ .import): lossless ID picture, pixel id = R + G * 256, shape index 1..415,
   ocean 0. Read with integer texelFetch-style decoding only.
 - vector.json: smooth fills (outer rings), classified borders (0 province line, 1 nation
@@ -204,22 +204,11 @@ def main():
     image.save(OUT / "province_ids.png")
     # IDs must stay byte-exact: no VRAM compression, no mipmaps, no sRGB fix-ups.
     (OUT / "province_ids.png.import").write_text(IMPORT)
-    # Overview picture (CI frame-time fix, owner choice 7 Dec 2026): owner fills, then nation
-    # borders and coasts, drawn once at half width. Shown below 3x zoom; vector land takes over above it.
-    # Owner colours are baked in, so an ownership change needs a rebake (noted in godot/map/README.md).
-    overview = Image.new("RGBA", (WIDTH // 2, HEIGHT // 2), (0, 0, 0, 0))
-    overview_draw = ImageDraw.Draw(overview)
-    for fill in fills:
-        colour = tuple(int(palette[fill["o"]][i:i + 2], 16) for i in (1, 3, 5)) + (255,)
-        for ring in fill["rings"]:
-            overview_draw.polygon([(ring[i] / 2, ring[i + 1] / 2) for i in range(0, len(ring), 2)], fill=colour)
-    for kind, colour in (("2", (26, 23, 18, 204)), ("1", (26, 23, 18, 230))):
-        flat = edges[kind]
-        for index in range(0, len(flat), 4):
-            overview_draw.line([(flat[index] / 2, flat[index + 1] / 2),
-                                (flat[index + 2] / 2, flat[index + 3] / 2)], fill=colour, width=1)
-    overview.save(OUT / "overview.png")
-    (OUT / "overview.png.import").write_text(IMPORT)
+    # Overview ID picture (dynamic map, owner 7 Dec 2026 after the coordinator's note): the same
+    # IDs at half width, nearest-neighbour. Colours and borders are worked out on screen from the
+    # live owner table, so an ownership change never needs a rebake.
+    image.resize((WIDTH // 2, HEIGHT // 2), Image.NEAREST).save(OUT / "overview_ids.png")
+    (OUT / "overview_ids.png.import").write_text(IMPORT)
     (OUT / "province_index.json").write_text(json.dumps({
         "provinces": [{key: record[key] for key in
                        ("tag", "name", "owner", "owner_tag", "sim", "terrain", "centre")}

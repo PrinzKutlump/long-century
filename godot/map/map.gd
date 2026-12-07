@@ -4,9 +4,11 @@ signal province_selected(id: int)
 
 const Picker = preload("res://map/picker.gd")
 const LAND = preload("res://map/land.gd")
+const OVERVIEW_SHADER = preload("res://map/overview.gdshader")
 const MAP_DIR = "res://map/generated/"
 const TAP_SLOP = 12.0
 const MAX_ZOOM = 24.0  # GD4: doubled after the 3,000-province stress test (needs about 24x)
+const OVERVIEW_DETAIL := 3.0  # below this zoom (x fit) the coloured overview stands in for vector land
 
 var picker := Picker.new()
 var province_index: Array
@@ -14,6 +16,12 @@ var static_map_bytes := 0
 
 var map_rect := ColorRect.new()
 var land := LAND.new()
+# Overview (below 3x zoom): ID picture coloured on screen from the owner table (overview.gdshader).
+var overview := ColorRect.new()
+var overview_material: ShaderMaterial
+var overview_owner_image: Image
+var overview_owner_texture: ImageTexture
+var overview_ready := false
 var touches := {}
 var press_origin := Vector2.ZERO
 var moved := false
@@ -47,20 +55,18 @@ func _ready() -> void:
 	map_rect.size = Vector2(picker.size)
 	map_rect.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(map_rect)
+	# The overview goes in first, so the vector land and its lines draw over it.
+	_build_overview(metadata.palette)
 	map_rect.add_child(land)
 	land.load_data(vector)
 	# The relief overlay is optional; it is re-baked for this frame (see README).
 	if ResourceLoader.exists(MAP_DIR + "relief.png"):
 		land.set_relief(load(MAP_DIR + "relief.png") as Texture2D, Vector2(picker.size))
-	# Pre-drawn overview (half width, fills and borders, from bake_shapes.py); vector land takes over at 3x.
-	if ResourceLoader.exists(MAP_DIR + "overview.png"):
-		var overview_picture := load(MAP_DIR + "overview.png") as Texture2D
-		land.set_overview(overview_picture, Vector2(picker.size))
 	static_map_bytes = picker.ids.size() + picker.size.x * picker.size.y * 4 + 65536 + 1024
 	if land.relief != null:
 		static_map_bytes += land.relief.get_width() * land.relief.get_height() * 4
-	if land.overview_picture != null:
-		static_map_bytes += land.overview_picture.get_width() * land.overview_picture.get_height() * 4
+	if overview_ready:
+		static_map_bytes += 2048 * 1334 * 3  # overview ID picture, RGB at half width
 	get_viewport().size_changed.connect(_on_resize)
 	_fit()
 	if OS.is_debug_build():
@@ -72,9 +78,52 @@ func _ready() -> void:
 	set_process(readout.is_inside_tree())
 
 
+# Builds the coloured overview: the half-width ID picture plus two small tables the shader reads.
+# The owner table holds one owner index per province (changed live by set_owner); the palette
+# holds one colour per owner index.
+func _build_overview(palette: Array) -> void:
+	if not ResourceLoader.exists(MAP_DIR + "overview_ids.png"):
+		return
+	var count := province_index.size()
+	overview_owner_image = Image.create(count + 1, 1, false, Image.FORMAT_R8)
+	for index in count:
+		overview_owner_image.set_pixel(index + 1, 0, Color(float(province_index[index].owner) / 255.0, 0, 0))
+	overview_owner_texture = ImageTexture.create_from_image(overview_owner_image)
+	var palette_image := Image.create(palette.size(), 1, false, Image.FORMAT_RGBA8)
+	for index in palette.size():
+		palette_image.set_pixel(index, 0, Color.html(palette[index]))
+	overview_material = ShaderMaterial.new()
+	overview_material.shader = OVERVIEW_SHADER
+	overview_material.set_shader_parameter("id_map", load(MAP_DIR + "overview_ids.png") as Texture2D)
+	overview_material.set_shader_parameter("owner_map", overview_owner_texture)
+	overview_material.set_shader_parameter("palette_map", ImageTexture.create_from_image(palette_image))
+	overview_material.set_shader_parameter("province_count", float(count))
+	overview_material.set_shader_parameter("owner_count", float(palette.size()))
+	overview_material.set_shader_parameter("selected", 0.0)
+	overview.material = overview_material
+	overview.size = Vector2(picker.size)
+	overview.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	map_rect.add_child(overview)
+	overview_ready = true
+
+
+# Ownership changes at play time (annexation, war, colonization). Only one table entry changes.
+func set_owner(province: int, owner: int) -> void:
+	if province < 1 or province > province_index.size():
+		return
+	province_index[province - 1].owner = owner
+	if overview_ready:
+		overview_owner_image.set_pixel(province, 0, Color(float(owner) / 255.0, 0, 0))
+		overview_owner_texture.update(overview_owner_image)
+	land.set_owner(province, owner)
+
+
 func _show_zoom() -> void:
 	map_rect.scale = Vector2.ONE * zoom
 	land.set_zoom(zoom, fit_scale)
+	if overview_ready:
+		overview.visible = zoom < fit_scale * OVERVIEW_DETAIL
+		land.set_overview_active(overview.visible)
 
 
 func _fit() -> void:
@@ -123,6 +172,8 @@ func province_at_screen(point: Vector2) -> int:
 func _select(point: Vector2) -> void:
 	var id := province_at_screen(point)
 	land.set_selected(id)
+	if overview_ready:
+		overview_material.set_shader_parameter("selected", float(id))
 	selected_tag = province_index[id - 1].tag if id > 0 else ""
 	province_selected.emit(id)
 
