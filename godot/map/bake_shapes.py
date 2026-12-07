@@ -14,8 +14,7 @@ Outputs:
 - province_index.json: per shape tag, owner slot, centre pixel, sim id and terrain.
 - terrain.json: terrain class per shape for the colonization tint (GIS2c, GD33).
 
-Not written: relief.png. The relief overlay is 184-frame data and would be stretched wrong
-on the new frame; it returns after relief_bake.py is re-run on this frame (needs SR_50M).
+relief.png is copied from godot/map/relief.png when present; relief_bake.py makes it for this frame.
 
 Frame: Miller projection in km (R = 6371.0088), full world width mapped to WIDTH px.
 """
@@ -208,6 +207,11 @@ def main():
     # IDs at half width, nearest-neighbour. Colours and borders are worked out on screen from the
     # live owner table, so an ownership change never needs a rebake.
     image.resize((WIDTH // 2, HEIGHT // 2), Image.NEAREST).save(OUT / "overview_ids.png")
+    # Land relief on this frame, made by relief_bake.py (GD4). Optional: no file, no overlay.
+    relief = Path(__file__).resolve().parent / "relief.png"
+    if relief.exists():
+        (OUT / "relief.png").write_bytes(relief.read_bytes())
+        (OUT / "relief.png.import").write_text(IMPORT)
     (OUT / "overview_ids.png.import").write_text(IMPORT)
     (OUT / "province_index.json").write_text(json.dumps({
         "provinces": [{key: record[key] for key in
