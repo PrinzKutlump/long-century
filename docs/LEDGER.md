@@ -3,7 +3,7 @@
 Generated from docs/LEDGER.json by tools/ledger.py. Do not edit by hand.
 Rules: docs/DEV_WORKFLOW.md section 'Feature ledger'. Done rows stay forever for later audits.
 
-Totals: done 49, partial 25, missing 9, unverified 92, closed 2  (audited 2026-11-25)
+Totals: done 49, partial 25, missing 9, unverified 93, closed 2  (audited 2026-11-25)
 
 ## A. Devlet-i Aliyye asks (Ottoman 1911+ game) as carried into the Long Century
 
@@ -191,3 +191,4 @@ Totals: done 49, partial 25, missing 9, unverified 92, closed 2  (audited 2026-1
 | B120 | Add 15 CI and release checks, each tracked in a separate issue and implementation PR | partial | from owner request #416; implementation tickets #417–#431 and PRs #432–#446 |  |
 | B148 | Set up DeepSeek safely on the owner's Windows PC: separate DeepSeek clone, deny rules, auto mode off, fine-grained token with no merge or admin rights, key only in Windows environment variables, Flash model only, one ticket at a time. Plain-language checklist in docs/DEEPSEEK_SETUP.md. | done | from owner, project thread 'Simulation Of Campaign', 7 Dec 2026 ('let's setup DeepSeek properly so it doesn't mess up our project'); done 7 Dec 2026: PR 907 merged (checklist and settings template) | 2026-12-07 |
 | B149 | Owner (#910): split GD12 (#745) into four tickets, #911 to #914, and start them in order: recruitment, land, naval, then theatres and monthly integration | unverified | from owner request #910, 7 Dec 2026 |  |
+| B150 | Move bulk work to DeepSeek (Flash, via Claude Code on the owner's PC) so Claude becomes planner, coordinator and supervisor, to cut Claude usage. Owner's exact words: 'have you decided which work will be handed over to deepseek to minimize claude usage. it will be bulk work handler while claude will be a planner, coordinator and supervisor' | unverified | from owner, project thread 'Make DeepSeek the bulk worker', 7 Dec 2026 |  |
