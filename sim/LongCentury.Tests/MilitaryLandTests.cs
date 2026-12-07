@@ -19,7 +19,7 @@ public sealed class MilitaryLandTests
         };
         var army = new JsObject
         {
-            ["o"] = "TST", ["loc"] = start,
+            ["o"] = "TST", ["loc"] = start, ["hold"] = 1.0, ["dig"] = 2.0, ["siege"] = .5, ["_ic"] = "old",
             ["u"] = new List<object?> { new JsObject { ["k"] = "inf" } },
         };
         var provinces = new JsObject();
@@ -34,6 +34,14 @@ public sealed class MilitaryLandTests
         Assert.True(Military.OrderLandMove(state, army, destination));
         var duration = Assert.IsType<double>(army["eta"]);
         Assert.True(duration >= 1);
+        Assert.Equal(destination, army["dest"]);
+        Assert.Equal(destination, Assert.Single(Assert.IsType<List<object?>>(army["path"])));
+
+        Military.MoveLandArmies(state);
+        Assert.Equal(start, army["loc"]);
+        Assert.Equal(duration, army["eta"]);
+        Assert.Equal(0.0, army["hold"]);
+        Assert.Equal(2.0, army["dig"]);
         for (var i = 1; i < duration; i++)
         {
             Military.MoveLandArmies(state);
@@ -42,6 +50,12 @@ public sealed class MilitaryLandTests
         Military.MoveLandArmies(state);
         Assert.Equal(destination, army["loc"]);
         Assert.Null(army["dest"]);
+        Assert.Empty(Assert.IsType<List<object?>>(army["path"]));
+        Assert.Equal(0.0, army["eta"]);
+        Assert.Equal(0.0, army["dig"]);
+        Assert.Equal(0.0, army["siege"]);
+        Assert.Equal(1.0, army["_mv"]);
+        Assert.Null(army["_ic"]);
         Assert.Equal(0, Military.LandSupplyHops(state, army));
     }
 
