@@ -203,7 +203,7 @@ DER,Derajat & Bahawalpur,South Asia,PUN,70.8986,31.8290,Dera Ismail Khan,verifie
 PES,Peshawar & Hazara,South Asia,PUN,71.5331,34.0070,Peshawar,verified_gazetteer,"Natural Earth 10m populated places, ne_id 1159150651, name 'Peshawar', Pakistan; license public domain"
 KAS,Kashmir & Gilgit,South Asia,PUN,74.8283,34.0695,Srinagar,verified_gazetteer,"Natural Earth 10m populated places, ne_id 1159150001, name 'Srinagar', India; license public domain"
 JMU,Jammu & Ladakh,South Asia,PUN,74.8448,32.7137,Jammu,verified_gazetteer,"Natural Earth 10m populated places, ne_id 1159149155, name 'Jammu', India; license public domain"
-SND,Lower Sindh,South Asia,SND,78.4780,17.4019,Hyderabad,verified_gazetteer,"Natural Earth 10m populated places, ne_id 1159151407, name 'Hyderabad', India; license public domain"
+SND,Lower Sindh,South Asia,SND,68.37,25.39,"Hyderabad, Sindh",manual_fix,"Manual fix 7 Dec 2026: Hyderabad in Sindh (Pakistan). Former point was Hyderabad, Telangana, shared with HYD."
 KHP,Upper Sindh & Khairpur,South Asia,SND,68.7600,27.5300,Khairpur,verified_gazetteer,"GeoNames cities5000, geonameid 1162004 (Khairpur Mir’s), name match 0.1 km from anchor; CC BY 4.0"
 BLC,Baluchistan & Kalat,South Asia,SND,66.5900,29.0200,Kalat,verified_gazetteer,"GeoNames cities5000, geonameid 1175296 (Kalat), name match 0.8 km from anchor; CC BY 4.0"
 NEP,Nepal,South Asia,NEP,85.3147,27.7186,Kathmandu,verified_gazetteer,"Natural Earth 10m populated places, ne_id 1159150655, name 'Kathmandu', Nepal; license public domain"

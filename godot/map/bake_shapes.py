@@ -52,20 +52,11 @@ def rings_of(geometry):
 
 
 def centre_px(geometry):
-    """A point that lies inside the largest polygon: the centroid of its exterior ring's
-    vertices is checked and, if outside, replaced by a pixel-scan of the picture later."""
-    best = None
-    polygons = geometry["coordinates"] if geometry["type"] == "MultiPolygon" else [geometry["coordinates"]]
-    for polygon in polygons:
-        ring = polygon[0]
-        area = abs(sum(ring[i][0] * ring[i + 1][1] - ring[i + 1][0] * ring[i][1]
-                       for i in range(len(ring) - 1))) / 2
-        if best is None or area > best[0]:
-            best = (area, ring)
-    ring = best[1]
-    xs = [p[0] for p in ring[:-1]]
-    ys = [p[1] for p in ring[:-1]]
-    return sum(xs) / len(xs), sum(ys) / len(ys)
+    """A point inside the shape (shapely representative point), in Miller km."""
+    from shapely.geometry import shape
+
+    point = shape(geometry).representative_point()
+    return point.x, point.y
 
 
 def main():
