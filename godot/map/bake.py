@@ -1,5 +1,6 @@
 """Bake the existing world geometry into an unfiltered province-ID PNG."""
 
+import csv
 import json
 import re
 from pathlib import Path
@@ -189,9 +190,21 @@ def main():
     shapes = ROOT / "data/geo/provinces_1836_km.geojson"
     if shapes.exists():
         features = json.loads(shapes.read_text())["features"]
-        terrain = {f["properties"]["id"]: {"terrain": f["properties"]["terrain"],
-                                           "neighbour": f["properties"].get("neighbour_id", "")}
-                   for f in features}
+        # Owner per shape: each shape takes the owner of its sim province (map_to_sim.csv), so the
+        # colonization tint (GD33) can key on shape ids while the sim stays on the 184 ids.
+        sim_of = {}
+        with open(ROOT / "data/geo/map_to_sim.csv", encoding="utf-8", newline="") as handle:
+            for row in csv.DictReader(handle):
+                sim_of[row["map_id"]] = row["sim_province_id"]
+        owner_of = {p["id"]: p["o"] for p in world["provs"]}
+        terrain = {}
+        for f in features:
+            shape_id = f["properties"]["id"]
+            sim_id = sim_of.get(shape_id, "")
+            terrain[shape_id] = {"terrain": f["properties"]["terrain"],
+                                 "neighbour": f["properties"].get("neighbour_id", ""),
+                                 "sim": sim_id,
+                                 "owner": owner_of.get(sim_id, "")}
         (OUT / "terrain.json").write_text(json.dumps(terrain, sort_keys=True, separators=(",", ":")))
 
 
