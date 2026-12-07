@@ -13,6 +13,17 @@ public static class Steps
 {
     public static readonly Dictionary<string, Action<State, List<object?>>> Ported = new(StringComparer.Ordinal)
     {
+        ["election"] = (state, args) =>
+        {
+            var country = (JsObject)args[0]!;
+            Politics.Election(state, (JsObject)state.Nations[Js.Str(country.Get("tag"))]!);
+        },
+        ["setRuling"] = (state, args) =>
+        {
+            var country = (JsObject)args[0]!;
+            var tag = Js.Str(country.Get("tag"));
+            Politics.SetRuling((JsObject)state.Nations[tag]!, Js.Str(args[1]));
+        },
         ["socMonth"] = (state, _) => Society.Month(state),
         ["researchMonth"] = (state, _) => Research.Month(state),
         ["acceptCultures"] = (state, _) => Society.AcceptCultures(state),
