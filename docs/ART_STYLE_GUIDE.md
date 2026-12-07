@@ -1,12 +1,14 @@
 # Art style guide (B45b, #158; updated for ART1440, #228)
 
-Status: **Draft**, not approved. Completed with Era-1 sample frames, PixiJS (`#81`) 3-zoom map audit, the 40-picture hero-nation manifest, and `ART1440` (`#228`) 1440p dimensions, WebP export settings, and AI prompt templates for owner review.
+> **Godot (owner, 5 Dec 2026, ledger B122 and B123, #730; reworked by GD31 #733).** The palette, eras, sizes, prompts and the 40 event pictures stand and carry into Godot unchanged. Read "CSS px" as Godot layout pixels at 1x (the same size). The map zoom tiers Z1–Z3 are now Godot camera zoom levels in GD3, GD4 and GD28 (§4 has the Godot reading); notes on `src/ui/pixiMap.js` are a **JS reference** record.
+
+Status: **Draft**, not approved. Completed with Era-1 sample frames, PixiJS (`#81`, JS reference) 3-zoom map audit, the 40-picture hero-nation manifest, and `ART1440` (`#228`) 1440p dimensions, WebP export settings, and AI prompt templates for owner review.
 
 This guide binds the look of the map, interface, unit tokens, buildings, portraits, and event pictures to [WOW_PLAN.md](WOW_PLAN.md) §§3–4, [ART_MAP_GPT_PLAN.md](ART_MAP_GPT_PLAN.md), [LANDSCAPE.md](LANDSCAPE.md) (`B67`/`B68`), and [ASSETS.md](ASSETS.md) (`B68`/`B72`).
 
 ## 1. Three asset rules (match `docs/ASSETS.md`)
 
-1. **`original`**: made in code (SVG, CSS, PixiJS vector geometry). Preferred for borders, seals, paper grain, flags, icons, and map labels.
+1. **`original`**: made in code (SVG, Godot shaders and themes, Blender scenes; JS reference: CSS, PixiJS geometry). Preferred for borders, seals, paper grain, flags, icons, and map labels.
 2. **`PD` or `CC0`**: museum open-access or public-domain scans (`The Met Open Access`, `Library of Congress Free to Use`, `Wikimedia Commons PD`) with exact source URL, author, rights line, and SHA-256 in `docs/assets.json`.
 3. **`AI`** (`B42`): generated via Gemini image generation in AI Studio; tool, model, prompt, created date, and human reviewer recorded in `docs/ASSETS.md` and `docs/assets.json`.
 - **Fonts (`OFL`, `B63`):** `EB Garamond`, `IM Fell English SC` (display/headings), system humanist sans (`tabular-nums` telemetry). `OFL.txt` shipped beside every local font file.
@@ -25,7 +27,7 @@ This guide binds the look of the map, interface, unit tokens, buildings, portrai
 | Slate ocean | `--sea` | `#d8e0db` | `#141b26` | Ocean chart ground + stippled graticule |
 
 ### Paper & liquid-glass rules (`915x412`, `640x360`, `1440p`)
-- **Old-book inside panels:** subtle CSS/SVG rag-paper grain (`3–5%` opacity), double hairline `1px solid` gilt/ink inner rule, zero heavy drop shadows.
+- **Old-book inside panels:** subtle rag-paper grain (a Theme style-box texture in Godot) (`3–5%` opacity), double hairline `1px solid` gilt/ink inner rule, zero heavy drop shadows.
 - **Liquid-glass shell around the map (`LANDSCAPE.md`):** 64 px left thumb rail + 44 px top strip (`<= 15%` viewport area); right side panel (`40%` width, `300–420px` on phone, `<= 480px` on tablet) keeps `>= 55%` map visible. On **Low Detail** (`< 6 GB` RAM), disable `backdrop-filter` blur and use solid `#141b26` / `#f4ecd8`.
 - **Typography:** Headings in `IM Fell English SC` / `Georgia` serif; every ledger figure, treasury number, casualty count, and year uses crisp sans with `font-variant-numeric: tabular-nums`. Readable at `125%` text scaling on `640x360` with `>= 44 px` touch hitboxes.
 
@@ -41,7 +43,7 @@ This guide binds the look of the map, interface, unit tokens, buildings, portrai
 
 Three Era-1 reference frames sit in `assets/samples/` (logged in `docs/ASSETS.md` and `docs/assets.json`, passing `tools/assets_check.py`):
 
-1. **Map sample frame (`assets/samples/era1_map_frame.webp`, `854x480`, `46 KB`, AI):** demonstrates 1836 copper-plate coastlines (`#2c221e`), hachured alpine ridges, faint ocean graticules, stippled water-lining, thin dotted transport lines, and hand-tinted coastal washes (`#8b2635`, `#2d5a7b`, `#4a6b53`). *Implementation rule:* live cartographic text is always drawn by `pixiMap.js` `labelLayer` vectors — raster background/relief textures must never bake text.
+1. **Map sample frame (`assets/samples/era1_map_frame.webp`, `854x480`, `46 KB`, AI):** demonstrates 1836 copper-plate coastlines (`#2c221e`), hachured alpine ridges, faint ocean graticules, stippled water-lining, thin dotted transport lines, and hand-tinted coastal washes (`#8b2635`, `#2d5a7b`, `#4a6b53`). *Implementation rule:* live cartographic text is always drawn by the map's label layer (Godot GD4; JS reference: `pixiMap.js` `labelLayer` vectors) — raster background/relief textures must never bake text.
 2. **Army token sample (`assets/samples/era1_army_token.webp`, `512x512`, `17 KB`, AI):** antique burnished brass shield (`#d4af37`) + navy enamel rim (`#141b26`) framing an 1836–48 shako line infantry figure with clean silhouette clarity at `26x18 px` screen scale (`unitLayer`).
 3. **Event picture sample (`assets/samples/era1_event_picture.webp`, `854x480`, `57 KB`, AI):** wide `16:9` 1840s steel engraving of a reform/treaty hall with warm ivory rag paper (`#f4ecd8`), sepia ink hatching (`#2c221e`), and faint amber/slate washes.
 
@@ -68,9 +70,13 @@ Every raster image is built for `1440p` phones (`3120x1440` @ `3.5x`), iPhone Pr
 - Downscale masters (`>= 1x–2x` target) with Lanczos3 in `sRGB` and strip EXIF/XMP metadata.
 - Plates, backgrounds, portraits: `cwebp -q 92 -m 6 -mt -sharp_yuv -metadata none master.png -o out.webp`.
 - Parallax RGBA layers & `3x` tokens/icons: `cwebp -lossless -z 9 -metadata none master.png -o out.webp`.
-- Keep vectors (`flags`, `rails`, `borders`, `map labels`, `seals`) as SVG or PixiJS geometry (`pixiMap.js` resolution cap `3` High Detail, `2` Low).
+- Keep vectors (`flags`, `rails`, `borders`, `map labels`, `seals`) as SVG, imported by Godot at the sizes needed, or drawn by the map shader (render scale up to `3x` on High Detail, `2x` on Low; JS reference: `pixiMap.js` resolution cap).
 
 ## 4. Map art plan across three zoom levels (checked against `#81` `src/ui/pixiMap.js`)
+
+**In Godot:** the three tiers are camera zoom bands of the Godot map. Z1 strategic atlas (paper fill and symbols, nation borders, capitals, nation names) and Z2 operational theatre (relief, province hairlines, city discs, railways, pieces) are built in GD4; Z3 tactical diorama (landmark clusters, tabletop pieces, march and sail animation) in GD28, with era textures after parity (WOW1, GD109). The per-tier look in the table below holds; layer names in it (`provGfx`, `railGfx`, `unitLayer`…) are the JS layers, matched in Godot by the layer order in FRONTEND_PLAN §3.
+
+> **JS reference note.** The audit and the "specific updates" below were written against the JS PixiJS map.
 
 Checked line-by-line against `src/ui/pixiMap.js` (`worldRoot` layers: `oceanGfx` → `provGfx` → `overlayGfx` → `railGfx` → `moveGfx` → `unitLayer` → `labelLayer`) and `src/ui5.js` (`WORLD = { w: 3000, h: 1549 }`, view width clamped `UI.view.w ∈ [140, 3300]`, scale `sc = canvasWidth / UI.view.w`):
 
@@ -173,14 +179,14 @@ Every downstream art ticket names its exact output sizes and export rules from s
 
 1. **`#228 ART1440` (`M1`, AI Studio):** Define `1440p` sizes (`3200x1440` backgrounds/map textures, `2732x2048` tablet crop, `1600x900` events, `768x1024` portraits, `3x`/SVG tokens), WebP `q >= 90`/lossless settings, and AI prompt templates in `docs/ART_STYLE_GUIDE.md` & `docs/ASSETS.md`.
 2. **`#130 AIS6` (`M2`, AI Studio):** Backgrounds (`3200x1440`, `q >= 90`), events (`1600x900`, `q >= 90`), portraits (`768x1024`, `q >= 90`), unit sprites (`78x54` / `192x192` `3x` lossless WebP), building icons (`144x144` `3x` lossless WebP or SVG).
-3. **`#187 WOW1` (`M2`, Codex):** Update `src/ui/pixiMap.js` for DPR `3` (Low `2`), pooled `unitLayer` (`78x54` / `192x192` `3x`), `landmarkLayer` (`144x144` `3x` or SVG), and 4 era textures (`3200x1440`, WebP `q >= 90`).
+3. **`#187 WOW1` (G7, post-parity GD109):** in the Godot map, render scale `3x` (Low `2x`) (JS reference: was an update to `src/ui/pixiMap.js`), pooled `unitLayer` (`78x54` / `192x192` `3x`), `landmarkLayer` (`144x144` `3x` or SVG), and 4 era textures (`3200x1440`, WebP `q >= 90`).
 4. **`#192 WOW6` (`M2`, AI Studio):** Portraits for 5 roles × 5 hero nations × 4 decades (`768x1024`, `3:4`, WebP `q >= 90`) + 40 hero-nation event cards (`1600x900`, `16:9`, WebP `q >= 90`), logged in `docs/ASSETS.md` & `docs/assets.json`.
 5. **`#299 AQ2` (`M2`, phone test):** Galaxy A56 check of one 3-layer scene (`1920x1080` transparent foreground/mid/back over `2560x1440` backdrop, WebP `q >= 90`).
 
 ## 7. Still open for #158
 
 - [x] Sample frames: map, army token, and one event picture in the Era 1 style (`assets/samples/era1_*.webp`, logged in `docs/ASSETS.md` and `docs/assets.json`)
-- [x] Map art at three zoom levels (`Z1`, `Z2`, `Z3`), checked line-by-line against `src/ui/pixiMap.js` (`#81`)
+- [x] Map art at three zoom levels (`Z1`, `Z2`, `Z3`), checked line-by-line against `src/ui/pixiMap.js` (`#81`, JS reference; Godot reading in §4)
 - [x] List of 40 event pictures for the five hero nations (`8 × 5`), each with an AI prompt or PD museum source
 - [ ] Owner approval of this guide
 

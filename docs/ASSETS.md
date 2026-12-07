@@ -2,9 +2,16 @@
 
 Every shipped asset: file, source, licence, author.
 
+**Godot (owner, 5 Dec 2026, B122):** the rules below stay. Pictures (PNG, WebP), SVG icons, music and sound (OGG, WAV), fonts (OFL) and geodata carry into the Godot project unchanged; Godot imports them from `godot/` paths or the shared `data/` and `art/` folders. Blender models go to Godot as glTF 2.0 (`.glb`); record each one here with its Blender source file. AI-made assets still record their prompt here. An asset converted for Godot (for example a flag drawn by `flags.js` saved as SVG) is listed with the tool that made it. The size limits for the single-file web build no longer apply; the Godot APK budget is set in GD27.
+
 - data/raw/geo/ne_{10m,50m}_{coastline,land,lakes,rivers_lake_centerlines,admin_0_countries,admin_1_states_provinces}.geojson, data/raw/geo/ne_10m_populated_places.geojson | Natural Earth vector, github.com/nvkelso/natural-earth-vector at commit ca96624a56bd078437bca8184e78163e5039ad19 (fetched by the geodata workflow, clipped to lat -60..80) | public domain | Natural Earth contributors
 - data/raw/geo/ohm_admin_{1836-01-01,1866-01-01,1900-01-01,1914-01-01}.geojson | OpenHistoricalMap Overpass API, admin_level 2 and 4 boundaries, features with a non-CC0 license tag dropped (see data/raw/geo/SOURCES.md) | CC0 | OpenHistoricalMap contributors
 - assets/map/land.geojson | Derived from data/raw/geo/natural_earth ne_10m_land and ne_10m_lakes (Natural Earth, public domain), Miller projection, simplified, by `python3 tools/gis_land.py` (GIS1a, #631) | public domain | Natural Earth contributors
+- godot/map/relief.png (2048 px RGBA land-only shading overlay, GD4) | Derived from Natural Earth 1:50m Shaded Relief, SR_50M version 2.0.0 (uploaded by the owner, 6 Dec 2026), by `python3 godot/map/relief_bake.py` | public domain (Natural Earth terms) | Natural Earth contributors
+
+- public/fonts/old-standard-tt-{400,400-italic,700}.woff2, public/fonts/OFL-old-standard-tt.txt | Old Standard TT, npm @fontsource/old-standard-tt 5.3.0 (latin subset) | OFL-1.1 | The Old Standard Project Authors
+- public/fonts/libre-caslon-text-{400,400-italic,700}.woff2, public/fonts/OFL-libre-caslon-text.txt | Libre Caslon Text, npm @fontsource/libre-caslon-text 5.3.0 (latin subset) | OFL-1.1 | The Libre Caslon Text Project Authors
+- public/fonts/cinzel-{400,700}.woff2, public/fonts/OFL-cinzel.txt | Cinzel, npm @fontsource/cinzel 5.3.0 (latin subset) | OFL-1.1 | The Cinzel Project Authors
 
 Geodata above is tracked by the geodata workflow; files under assets/ are covered by the checker below.
 
@@ -116,3 +123,34 @@ The nightly Blender job renders an original 144 × 144 infantry counter from `to
 Every sprite-like picture lives in `public/assets/<folder>/` and is named `<type>_<name>[_<era>].<webp|png|svg>` in lowercase letters and digits. Folders and types: `ships/ship_`, `units/unit_`, `buildings/bld_`, `flags/flag_`, `icons/icon_`, `terrain/terrain_`. Ships, units and buildings end with an era: `_1836`, `_1870` or `_1914` (for example `unit_infantry_1836`). `tools/assets_check.py` fails any other name. The list of record stays `docs/assets.json` (one row per file: path, kind, licence, sha256); there is no second manifest.
 
 Blender path: `python3 tools/blender/build_master.py` (or `blender -b -P ...`) builds `art/blender/master.blend` (camera, two lights, collections `ships`, `units`, `buildings`, `icons`; the file is generated and git-ignored). Model scripts add objects to the collections with these names; `blender -b art/blender/master.blend -P tools/blender/render_collections.py -- /tmp/renders` writes one transparent PNG each; `python3 tools/assets_register.py /tmp/renders` makes the WebP and the `docs/assets.json` row (licence `original`, tool Blender). Flags and Figma icons skip Blender and use the same names and rows. Tested with the `bpy` module (Blender 5.3 Python): two cube test objects rendered to transparent 144 px and 192 px PNGs and registered; real models still need framing checked by eye (`VIEW` in `render_collections.py`).
+
+## Godot nation flags
+
+Each tag below ships as `godot/art/flags/<TAG>.svg`. Source and author are the original
+Long Century project artwork in `src/flags.js`, under the repository licence. Tags
+without a drawn design use their existing nation colour, as in the JavaScript game.
+Regenerate with `node tools/export_flags.mjs` or verify with `node tools/export_flags.mjs --check`.
+
+- `AFG`, `ALB`, `ARG`, `ARM`, `AUS`, `BAV`, `BEL`, `BOL`, `BRA`, `BUK`, `BUL`, `BUR`, `CHI`, `CHL`, `CLM`
+- `CRO`, `CSA`, `CUB`, `CZE`, `DAI`, `DEN`, `ECU`, `EGY`, `ETH`, `FIN`, `FRA`, `GBR`, `GER`, `GRE`, `HAI`
+- `HAN`, `HUN`, `IRL`, `ITA`, `JAP`, `KOR`, `MDG`, `MEX`, `MOR`, `NED`, `NEJ`, `NEP`, `NOR`, `OMA`, `OTT`
+- `PAP`, `PER`, `PEU`, `PHI`, `POL`, `POR`, `PRG`, `PRU`, `PUN`, `RMN`, `RUS`, `SAR`, `SAX`, `SER`, `SIA`
+- `SIC`, `SND`, `SOK`, `SPA`, `SWE`, `SWI`, `TEX`, `TRN`, `TUN`, `TUS`, `UCA`, `UKR`, `URU`, `USA`, `VNZ`
+- `WUR`, `YEM`, `ZUL`
+
+## Province boundary data (GIS1d, 6 Dec 2026)
+
+| Source | Licence | Reachable from the build environment | Used for | Period |
+|---|---|---|---|---|
+| Natural Earth 10m admin-1 states and provinces (`data/geo/boundaries/ne_10m_admin1_simplified.geojson`, simplified to about 1 km, properties reduced) | Public domain ([LICENSE.md](https://github.com/nvkelso/natural-earth-vector/blob/master/LICENSE.md)) | Yes (raw.githubusercontent.com, 4,596 features, 251 countries) | Modern admin-1 boundaries; approximation only for 1836–1936 | Modern (about 2020) |
+| Cliopatria (Seshat, Zenodo 13363121) | CC BY 4.0 (credit required) | **No**: zenodo.org blocked | Would give historical polity boundaries | 3400 BCE–2024 CE |
+| OpenHistoricalMap | CC0 (copyright page); feature tags vary | **No**: openhistoricalmap.org and overpass blocked | Historical boundaries | Any |
+| CShapes 2.0 | Excluded: cshapes package is GPL (>= 2) | Not used | — | — |
+| aourednik/historical-basemaps | GPL; excluded by project rule | Not used | — | — |
+
+Result: no license-clean historical boundary set could be downloaded here. Natural Earth is the only one reached.
+## Cliopatria polity boundaries (GIS1e, 6 Dec 2026)
+- Source: Cliopatria (Seshat Global History Databank, Zenodo 13363121), CC BY 4.0. Credit in NOTICE.md. Read from `/mnt/project-files/data/cliopatria/` (uploaded by the owner).
+- Used: 149 polities active in 1836 (`data/geo/boundaries/cliopatria_1836_polities.geojson`), and the province shapes derived from them (`provinces_1836_cliopatria.geojson`, 402 features).
+- Method (v2, replaces the Voronoi split): a province takes the smallest polity whose polygon contains its anchor (nearest within 0.7° otherwise). Inside each polity, Natural Earth admin-1 units are assigned to the nearest anchor of that polity; the part of the polity with no admin-1 coverage goes to the nearest anchor. Shapes are smoothed (Chaikin, 2 passes). Provinces with no 1836 polity use the Natural Earth admin-1 unit at their anchor and are marked `modern_...`.
+- Result (v2): 413 province shapes drawn. 355 split by admin-1, 43 single-polity, 2 Voronoi fallback (no admin-1 inside the polity), 13 modern placements (marked). Not drawn: NAG (Nagpur) and BRR (Berar), whose anchors lie outside their Cliopatria polity polygon. 1936 snapshot not yet built.

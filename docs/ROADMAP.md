@@ -1,20 +1,41 @@
 # The Long Century: roadmap (features → mechanics → tickets)
 
+> **Godot (owner, 5 Dec 2026, ledger B122 and B123, #730; reworked by GD31 #733).** The game is being rebuilt in Godot: the simulation in C# (`sim/`), the map and screens in GDScript (`godot/`). [GODOT_PLAN.md](GODOT_PLAN.md) is the top plan and wins on engine matters. Every feature in this file is still wanted; what changed is **how** it is built and **when**: first the port of what `main` already has (phases G1–G6), then the features not built yet (phase G7). Every paused JS ticket and its Godot successor: [GODOT_TICKET_MAP.md](GODOT_TICKET_MAP.md).
+
 Status: 27 Nov 2026 (Claude, ledger B26). This file is the **map of everything**: every feature the owner asked for (ledger), every planned ticket (`docs/MASTER_PLAN.md` §4) and every open issue, grouped by what the player sees. `docs/MASTER_PLAN.md` keeps the ticket details and targets, `docs/DESIGN.md` the mechanics in full, `docs/LEDGER.md` the owner's asks, issue #1 the live board.
 
 How it stays complete: `python3 tools/coord.py audit` fails if a MASTER_PLAN ticket id is missing here, an open ledger row has no issue, or an issue names no ledger row. Change this file in the same PR that adds or retires a plan id.
 
-**Order of work:** `docs/PLAN_1_0.md` (tickets by milestone and agent) under `docs/PLAN_V3.md` (approved 27 Nov 2026) sets milestones M0 to M4 and the 1.0 scope; rows it moves out of 1.0 keep their place here.
+**Order of work:** [GODOT_PLAN.md](GODOT_PLAN.md) §6 (phases G0–G7, summarised in §0 below). `docs/PLAN_1_0.md` keeps the 1.0 scope and the owner checks; its JS milestones M0 to M4 are history. Rows moved out of 1.0 keep their place here.
+
+Status column: what the **JS reference** has on `main` (frozen 5 Dec 2026). In Godot every ✔ row is ported in G3–G5 and checked in GD29; ◐ and ○ rows are built in Godot after parity unless §0 names a port ticket.
 
 Legend: ✔ built · ◐ partly built · ○ planned, not started · ? needs design or an owner decision first. `#n` = GitHub issue. Ledger ids are A/B rows.
 
+## 0. Order of work in Godot (GODOT_PLAN §6)
+
+| Phase | What the player gets | Godot tickets | Gate |
+|---|---|---|---|
+| G0 | Records and plans (this rewrite) | GD0 #731, GD31 #733 | owner approves the plan |
+| G1 | A Godot APK on the A56 with the province map: pan, pinch zoom, tap, borders, labels, relief, gentle tilt | GD1–GD5 | Gate 1, A56 map test (GD5): ≥ 30 fps panning, first-time taps, start < 5 s |
+| G2 | Nothing new on screen; the tools that prove Godot plays the same game | GD6–GD8 | lockstep diff runs in CI |
+| G3 | The whole simulation in C#, module by module in engine order | GD9–GD17 | Gate 2: seed-7 core hash at 1936 matches (or 8-seed bands hold); ≤ 130 ms per month at 1936 |
+| G4 | Every screen rebuilt on a Godot theme, units and buildings on the map | GD18–GD24, GD28 | landscape layout test at 915x412 and 640x360 |
+| G5 | Saves, sound and music, Android behaviour, offline | GD25–GD27 | save < 300 ms, load < 3 s, resume after switching apps |
+| G6 | Parity audit of every done ledger row, owner phone test, switch | GD29, GD30 | Gate 3: owner says go on the A56; JS moves to `legacy/` |
+| G7 | The features below that are not built yet, then the closed test and the store | GD101–GD112, then release tickets | owner's release go |
+
+The port tickets GD0–GD31 are listed in GODOT_PLAN §8; the post-parity tickets GD101–GD112 in GODOT_TICKET_MAP §2. How the wave and stage lists in §2 map to this: §2 is the JS order of work and is kept as a **JS reference** record. Its tickets reach Godot through [GODOT_TICKET_MAP.md](GODOT_TICKET_MAP.md); for example Stage A (stable base) becomes GD1, GD2, GD17 and GD25, Stage B (daily clock, living map, modern UI) becomes GD3–GD5, GD18–GD24, GD28 and GD101, and Stages D–I become GD103–GD112.
+
 ## 1. Where the game stands
 
-Built and working on `main` (state hash dda070bb, seed 7): 62 playable nations (77 with dormant ones) from January 1836 to 1936, one month per turn, on a 184-province map; same rules for every nation; economy with production, markets, trade, railways, debt and default; society, research, modernisation programmes (Tanzimat); politics and reforms; theatre war with infantry, cavalry and artillery, mobilisation, generals, supply; naval interception and blockade; 104 events and 79 dispatches; Build mode and the Works board; autosave and save slots in IndexedDB; flags for every nation; the £100 million cheat; era sound cues; single-file web build on GitHub Pages; Vite build and Capacitor Android project (scaffolding); the coordination system (board, claims, ledger checks).
+Built and working in the **JS reference** on `main` (frozen 5 Dec 2026; this is what Godot must match): 62 playable nations (77 with dormant ones) from January 1836 to 1936, one month per turn, on a 184-province map; same rules for every nation; economy with production, markets, trade, railways, debt and default; society, research, modernisation programmes (Tanzimat); politics and reforms; theatre war with infantry, cavalry and artillery, mobilisation, generals, supply; naval interception and blockade; 104 events and 79 dispatches; Build mode and the Works board; autosave and save slots in IndexedDB; flags for every nation; the £100 million cheat; era sound cues; a web build (JS reference only); the coordination system (board, claims, ledger checks).
 
-Biggest gaps: a dynamic graphics-chip map, a modern UI, an installable Android app tested on the owner's phone, the true-Earth map, the game-theory evaluator, most of the Ottoman-game features, demography, the history ledger, art and music, and the release path.
+In Godot nothing is built yet (G1 starts with GD1). Biggest gaps beyond the port: a dynamic graphics-chip map, a modern UI, an installable Android app tested on the owner's phone, the true-Earth map, the game-theory evaluator, most of the Ottoman-game features, demography, the history ledger, art and music, and the release path.
 
 ## 2. Wave order (MASTER_PLAN v3.1 §3, owner 1 Dec 2026, B88)
+
+> **JS reference note.** This section is the order of work for the JavaScript build as it stood on 5 Dec 2026. Its engine, map-stack (PixiJS, MapLibre), Vite, Capacitor, worker and WebView steps are not instructions any more. The Godot order is §0; each ticket's successor is in GODOT_TICKET_MAP.md.
 
 The lettered stages below are kept as the ticket lists and now sit inside the waves of MASTER_PLAN §3 (column Wave). A wave starts when the previous gate holds, including the owner play session (§3.5), subject to the explicit Wave 1 deferral recorded below; tickets inside a wave run in parallel when their files do not overlap. FX1 (#27) is done.
 
@@ -87,24 +108,24 @@ Each table: what the player gets, how it works (the mechanics, short; full text 
 
 | Feature | Mechanics | Tracked in | Status |
 |---|---|---|---|
-| Installable Android game | Vite builds the multi-file app; Capacitor wraps it; CI builds a debug APK | B20, #80 AND3, RL2 | ◐ project exists, no APK yet |
-| Behaves like a phone game | Back button, pause sound in background, safe areas, splash, app storage | #90 AND6 | ○ |
-| Never freezes on End month | Month runs in a background worker; one state copy; fallback on main thread | B28, #91 AND7 | ◐ worker file exists, unused |
-| Code easy to extend | ES modules, no line over 300 characters, files under 600 lines, lint and type checks | B28, #9 PL3a, PL3b, PL5, PL6 | ○ |
-| Fast on mid-range phones | Phone bench mode, 4x CPU throttle in CI, owner runs it on the A56 | PL8, RL3 | ○ |
+| Installable Android game | Godot Android export from CI (debug APK, then signed), C# runtime checked on the A56 | B20, B122, GD1 #734, GD2 #735, GD27 #760 | ○ in Godot (JS reference: Capacitor scaffolding) |
+| Behaves like a phone game | Back button, pause and resume, sound off in background, safe areas, splash, target API 36, 16 KB pages | GD27 #760 (carries AND9 #500) | ○ |
+| Never freezes on End month | The C# simulation steps on a background thread; the screens read one `CampaignView` snapshot | B28, GD17 #750 (carries AND7 #91) | ○ |
+| Code easy to extend | C# classes split by system as the JS files are, GDScript scenes per screen, files under 600 lines, `dotnet test` and Godot scene tests | B28, GD2 #735, GODOT_PLAN §7 | ○ |
+| Fast on mid-range phones | fps and memory overlay in debug builds, owner runs it on the A56 at each gate | GD5 #738 (carries PL8 #533, FE28 #623), GD30 #763 | ○ |
 | Mobile layout | landscape 915x412 and 640x360, 125% text, 44 px targets, map ≥ 55% width, rail plus strip ≤ 15% | A16, FX6, UI11, #85 | ◐ 74 of 74 screens clean; 7 pages need redesign |
-| CI that stays fast and strict | Quick, full, browser, stress, coord tiers; outcome policy | PL1, #7 PL2, #10 PL7, QA3, QA4 | ◐ |
+| CI that stays fast and strict | Godot: `dotnet test` and the APK in the quick tier, lockstep parity diff, coord; JS reference keeps its quick tier only | GD1, GD2, GD8, GD102 | ○ (JS tiers ✔) |
 | Public repo hardening | Settings, derived data only, geodata rerun, Pages | PB2 #12, PB3 #13, PB4 #14, PB5 | ◐ PB2 settings done 27 Nov |
-| Province ids as data | About 350 province literals move to region tables, so maps and events can change without code | PL4 | ○ |
+| Province ids as data | Data tables exported once to `data/export/*.json` and read by both engines | GD6 #739 (carries PL4 #170) | ○ |
 
 ### F2. The map (B6, B7, A7, A10, A11, B20)
 
 | Feature | Mechanics | Tracked in | Status |
 |---|---|---|---|
-| Dynamic living map | PixiJS on the graphics chip: terrain, rivers, sea, borders that change, pan and pinch-zoom, level of detail; go/no-go test on the A56, Godot only on no-go | B20, B29, #81 AND4, MAP1 | ? test first |
-| Armies and fleets that move | Positions and paths, day-by-day travel by terrain, rail and sea lanes, battles and sieges shown; unit figures that walk, ride and sail | B29, B56, DAY3, MAP2 | ○ |
+| Dynamic living map | One Godot shader on the 16-bit province-ID picture: owner colours, borders, relief, rivers, sea, labels, pan and pinch zoom, gentle tilt up close; A56 test is Gate 1 | B20, B29, B122, GD3 #736, GD4 #737, GD5 #738 | ○ (JS reference: PixiJS map) |
+| Armies and fleets that move | Positions and paths, day-by-day travel by terrain, rail and sea lanes, battles and sieges shown; tabletop pieces from Blender as glTF | B29, B56, B107, GD28 #761, GD101 | ○ |
 | Easy, enjoyable theatre controls | Draw-an-arrow orders, one-tap stances with the expected result, army card, battle moments, undo | B57, B2, MAP5 | ○ |
-| 2.5D look | Shaded relief, shadows, slight tilt up close, illustrated cities and buildings; clear colours far out | B56, MAP1 | ○ |
+| 2.5D look | Shaded relief, shadows, slight tilt up close (camera over a flat plane), illustrated cities and buildings; clear colours far out | B56, B108, GD4 #737 | ○ |
 | Buildings and infrastructure appear | Railway segments drawn as built, trains running, scaffolding and progress rings, cities sized by population, canals | B29, DAY4, MAP3, MAP4 | ○ |
 | Unit, train and front sprites | Sprite tokens per unit type and ship class, trains, front lines (art) | B27, AR6, #93 MED1 | ○ |
 | True-Earth map (Miller) | Historical province shapes from evidence, adjacency and straits from data, provinces generated from CSV | B7, MP1a/b/c, MP2, MP3, MP4, #26 | ◐ crosswalk done |
@@ -117,7 +138,7 @@ Each table: what the player gets, how it works (the mechanics, short; full text 
 
 | Feature | Mechanics | Tracked in | Status |
 |---|---|---|---|
-| Modern UI | Design system (colours light/dark, type, spacing, shared components) applied page by page; liquid glass optional | B20, A18, #92 AND8, #41, UI5 | ? design first |
+| Modern UI | Design system (colours light/dark, type, spacing, shared components) as one Godot Theme, applied screen by screen; liquid glass optional | B20, A18, #92 AND8, #41, UI5, GD18 #751 | ? design first |
 | Comprehensive dashboard | National scorecard with trends; every number drills down to provinces and causes | A1, #69 UI1a, UI1b, EC6 | ◐ |
 | Decision sheet | Each major choice shows options, the rival's best reply, payoffs, the minister's pick | A27, UI3 (needs AI1) | ○ |
 | Ledger, treaty builder, military page | Debts ledger; clause-by-clause treaties; theatres and peace offers | UI6, UI7, UI8 | ○ |
@@ -149,10 +170,10 @@ Each table: what the player gets, how it works (the mechanics, short; full text 
 
 | Feature | Mechanics | Tracked in | Status |
 |---|---|---|---|
-| Autosave, slots, export/import | IndexedDB, worker compression, save to file | A31, SV1 | ✔ |
+| Autosave, slots, export/import | Godot: new save format in app storage, slots, autosave, backup ring, export to file; no old-save import (B123). JS reference: IndexedDB | A31, GD25 #758 | ✔ JS, ○ Godot |
 | Saves always continue the same | Resume checks in quick and full tiers | #98 SV4, QA3 | ○ |
-| Smaller, cleaner saves | Epoch 2, compact lossless encoding, same-release saves load | #8 SV2, SV3, SV5, FX4 | ○ |
-| 130 ms per month at 1936 | Profile, cache, quarterly demography for small pops, pop merging | #102 PF1, PF2, PF3, SO4 | ○ |
+| Smaller, cleaner saves | Compact format from the first Godot save; same-release saves load | GD25 #758 (carries SV3, SV5, FX4; SV2 #8 owner to close) | ○ |
+| 130 ms per month at 1936 | Measured on the C# engine at Gate 2; profile and merge pops only if it misses | GD17 #750 (carries PF1, PF2, PF3) | ○ |
 
 ### F6. Economy and production (A6, A5, A29, A23, B15, B11)
 
@@ -325,10 +346,10 @@ Each table: what the player gets, how it works (the mechanics, short; full text 
 | Feature | Mechanics | Tracked in | Status |
 |---|---|---|---|
 | Alpha with testers | Five testers, pass marks | RL1 | ○ |
-| Installable web app | Offline, icon, full screen | RL2 | ◐ scaffolding |
+| Installable app | Android app from the Godot export, offline, icon, full screen | GD1, GD27 | ○ (JS web app: reference only) |
 | Phone gate on the A56 | Budgets met on the device | RL3 | ○ |
 | Google Play release | Account, closed test, signing, privacy policy, Data safety, listing, pricing | B25, #95 REL1, RL4 | ? owner decisions |
-| Security | Dependency checks, secret scanning, CSP, no network calls, key custody | B25, #96 SEC1 | ○ |
+| Security | Dependency checks, secret scanning, save text checked on load, no network calls in the simulation, key custody | B25, GD111 (#96 SEC1), GD25 (#358) | ○ |
 | Release notes and version stamp | — | RL5, RL6 | ○ |
 
 ### F22. Process and coordination (B16, B17, B21, B22, B23, B26)
@@ -359,7 +380,26 @@ Owner 27 Nov: online features encouraged, the game must still work fully offline
 | Ads and purchases in the app | AdMob, Google Play Billing, offline fallback | REV2 #134 | ○ |
 | Consent and privacy | Consent screen, privacy policy, Play forms | REV3 #135 | ○ |
 
+## 3b. Re-planned for Godot (B122, B123, 5 Dec 2026)
+
+| JS-era plan (§3a) | Godot plan | Ticket |
+|---|---|---|
+| Vite multi-file app, single file for tests | One Godot project in `godot/`, C# library in `sim/`; the JS builds stay only as the reference until G6 | GD1, GD2 |
+| Pages serves the Vite build; releases carry the APK | CI exports the Android APK (later AAB) from Godot; Pages is not a player channel | GD1, GD27 |
+| Test tools read `dist/` and `vite preview` | `dotnet test` for the simulation, Godot scene tests for screens, `tools/parity.py` against the JS reference | GD2, GD8, GD18 |
+| PixiJS 2.5D map, geometry as a data asset | Godot province-ID shader; the same ID picture and GIS pipeline | GD3, GD4 |
+| Map probes rewritten for PixiJS | Godot scene tests for taps and labels | GD3, GD18 |
+| Armies visible and moving, theatre controls | Ported theatre rules first (GD12), pieces on the map (GD28), daily movement after parity (GD101) | GD12, GD28, GD101 |
+| Daily clock DAY0–DAY9, End Day, speeds | After parity: the port copies the monthly game exactly, then GD101 moves systems to days | GD101 |
+| Pages as HTML strings rebuilt on the design system | Screens as Godot scenes on one Theme and string table (FRONTEND_PLAN) | GD18–GD24 |
+| One audio service, then music | Godot audio buses; cues and era music ported | GD26 |
+| New save epoch, cloud backup | New Godot save format, no old-save import; cloud backup after parity | GD25, GD110 |
+| Flags rendered to textures | `flags.js` designs converted once to SVG/PNG | GD24 |
+| Cheat in test builds only | Same rule in the Godot settings screen | GD24 |
+
 ## 3a. Earlier features re-planned for the full game (B46)
+
+> **JS reference note.** The "New plan" column below was written for the JavaScript app (Vite, PixiJS, worker). Its design intent still holds; the Godot way of building it is §3b.
 
 What was built or planned for a 1 MB single-file, monthly, text-first web game, and how it changes now that the game is a full Android app with a daily clock and a living 2.5D map.
 
@@ -390,7 +430,7 @@ What was built or planned for a 1 MB single-file, monthly, text-first web game, 
 
 ## 4. Still to design before tickets can be written
 
-1. **Map stack decision** (#81): PixiJS go or Godot no-go, on the owner's phone.
+1. **Map stack** decided: Godot (owner, 5 Dec 2026, B122). Still to prove: the Godot map on the A56 (GD5, Gate 1).
 2. **Daily clock** (DAY0): decided daily by the owner; design in LIVING_WORLD.md awaits approval and the command-model choice.
 3. **Modern UI design system** (#92): owner approves the look before pages are rebuilt.
 4. **Media plan** (#93, #94): sprite style for units, buildings and trains; picture sources; synthesised or recorded music.
@@ -404,7 +444,7 @@ What was built or planned for a 1 MB single-file, monthly, text-first web game, 
 
 | Decision | Ticket | Needed before |
 |---|---|---|
-| Map: PixiJS go or Godot | #81 | Stage B map and art work |
+| Godot map passes the A56 test | GD5 #738 | G2 and the map art work |
 | Modern UI design approval | #92 | Page rebuilds |
 | Add `ottoman1911.html` to the repo | #83 | Ottoman parity tickets |
 | Store account and release timing | #95 | Stage I |

@@ -1,0 +1,32 @@
+{
+ "l": {
+  "t": [
+   "dynamo",
+   "chem"
+  ],
+  "n": [
+   "Electric drive",
+   "Chemical process control"
+  ]
+ },
+ "h": {
+  "t": [
+   "rail3",
+   "combust"
+  ],
+  "n": [
+   "Steel-age process",
+   "Gas-engine plant"
+  ]
+ },
+ "a": {
+  "t": [
+   "dynamo",
+   "electrify"
+  ],
+  "n": [
+   "Dynamo drive",
+   "Electrified line"
+  ]
+ }
+}

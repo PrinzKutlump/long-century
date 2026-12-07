@@ -6,6 +6,14 @@ Status: adopted 27 Nov 2026 (owner, ledger B23). Applies to the owner, Claude, C
 
 Work was lost or duplicated because each AI worked from its own chat: AI Studio pushed a rewrite straight to `main`, plans were rewritten from the newest chat only, and asks made in one tool never reached the others. The fix is that **GitHub is the only shared memory**. A chat is never the record; if it is not in the repo or an issue, it does not exist.
 
+## 1a. Engine switch (owner, 5 Dec 2026, B122, B123)
+
+The game moves to Godot; plan and phases in [GODOT_PLAN.md](GODOT_PLAN.md). Coordination is unchanged except:
+- Godot tickets use ids `GD<n>` and branches `t/gd<n>-<slug>`.
+- JS tickets and PRs are labelled `paused:js` and lose `ready`. Do not claim them. The owner decides which to close; a paused ticket returns only as a Godot ticket.
+- Engine rule 4 below applies to the JS reference as "the JS hashes never change". A Godot port PR states its lockstep parity result (`tools/parity.py`: matches to month N, or the first differing month and field) instead.
+- Gates G1 to G6 in GODOT_PLAN.md §6 decide when the next phase's tickets get `ready`.
+
 ## 2. The four records
 
 | Record | Where | What it holds | Who writes it |

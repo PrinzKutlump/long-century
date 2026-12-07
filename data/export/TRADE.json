@@ -1,0 +1,10 @@
+{
+ "free": {
+  "n": "Free trade",
+  "max": 0.15
+ },
+ "prot": {
+  "n": "Protectionism",
+  "max": 0.75
+ }
+}

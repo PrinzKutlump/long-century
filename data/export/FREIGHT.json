@@ -1,0 +1,12 @@
+{
+ "landCap": 400,
+ "railCap": 600,
+ "seaCap": 800,
+ "portCap": 800,
+ "landCost": 0.03,
+ "seaCost": 0.012,
+ "seaMonth": 0.01,
+ "portFee": 0.01,
+ "reach": 0.25,
+ "every": 6
+}

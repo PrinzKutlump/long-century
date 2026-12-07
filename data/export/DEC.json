@@ -1,0 +1,213 @@
+[
+ {
+  "id": "const",
+  "n": "Grant a constitution",
+  "d": "Become a constitutional monarchy with a parliament. Liberals rejoice; reactionaries do not.",
+  "ok": {
+   "$fn": "c=>c.gov===\"abs\"&&c.civ"
+  },
+  "why": {
+   "$fn": "c=>\"Only absolute monarchies.\""
+  },
+  "fx": {
+   "$fn": "c=>{c.gov=\"const\";c.reforms.parties=Math.max(1,c.reforms.parties);\n   c.reforms.press=Math.max(1,c.reforms.press);c.reforms.vote=Math.max(1,c.reforms.vote);c.elect=12;shiftMil(c,\"LIB\",-2,\"REA\",1.5);}"
+  }
+ },
+ {
+  "id": "republic",
+  "n": "Proclaim a republic",
+  "d": "Abolish the monarchy: a democracy with universal male suffrage.",
+  "ok": {
+   "$fn": "c=>c.gov===\"const\"&&[\"LIB\",\"SOC\"].includes(c.ideo)"
+  },
+  "fx": {
+   "$fn": "c=>{c.gov=\"dem\";c.reforms.vote=Math.max(2,c.reforms.vote);c.reforms.parties=3;c.reforms.press=2;shiftMil(c,\n   \"LIB\",-2,\"REA\",2.5);c.pres-=5;}"
+  }
+ },
+ {
+  "id": "slavery",
+  "n": "Abolish slavery",
+  "d": "Free every slave. The planters will be furious.",
+  "ok": {
+   "$fn": "c=>c.reforms.slavery<2&&provsOf(c.tag).some(p=>p.pops.some(q=>q.t===\"SLA\"))"
+  },
+  "fx": {
+   "$fn": "c=>{c.reforms.slavery=2;for(const p of provsOf(c.tag))for(const q of p.pops)if(q.t===\"ARI\"&&\n   p.f.includes(\"S\"))q.mil=Math.min(10,q.mil+3);c.pres+=5;}"
+  }
+ },
+ {
+  "id": "west",
+  "n": "Westernize",
+  "d": "Adopt Western learning, law and arms. We become a recognized nation; the old order resents it.",
+  "ok": {
+   "$fn": "c=>modWestOk(c)"
+  },
+  "why": {
+   "$fn": "c=>c.tag===\"JAP\"&&c.hold>G.t?\n   \"Reforms postponed until \"+dateStr(c.hold)+\".\":\"Needs modernisation at 100%, or 80% with 25% literacy.\""
+  },
+  "fx": {
+   "$fn": "c=>{modWestDo(c.tag);}"
+  }
+ },
+ {
+  "id": "bank",
+  "n": "Establish a central bank",
+  "d": "Tax collection +8%.",
+  "ok": {
+   "$fn": "c=>c.civ&&!!c.tech.central"
+  },
+  "why": {
+   "$fn": "c=>\"Needs Central banking.\""
+  },
+  "once": 1,
+  "fx": {
+   "$fn": "c=>{c.gwx=c.gwx||{};c.gwx.tax=(c.gwx.tax||0)+.08;}"
+  }
+ },
+ {
+  "id": "annex",
+  "n": "Annex a state in our sphere",
+  "d": "A state long in our sphere joins us outright. Infamy +5.",
+  "ok": {
+   "$fn": "c=>isGP(c.tag)&&!!annexTarget(c)"
+  },
+  "why": {
+   "$fn": "c=>\"Needs a friendly state of our own culture in our sphere.\""
+  },
+  "repeat": 1,
+  "fx": {
+   "$fn": "c=>{const t=annexTarget(c);if(!t)return;\n   if(askHuman(t.tag,{a:\"annexSphere\",lord:c.tag,t:t.tag},\"Union with \"+c.n,c.n+\" asks us, long in its sphere, to join it outright.\",[\"Join \"+c.n,\"Our lands and people join \"+c.n+\" and our state ends.\"],[\"Remain independent\",\n   \"We keep our state. Nothing changes for five years.\"])){t.refuse=G.t+60;return;}annexSphereDo(c.tag,t.tag);}"
+  }
+ },
+ {
+  "id": "italy",
+  "n": "Unify Italy",
+  "d": "Proclaim the Kingdom of Italy, absorbing the Italian states of our sphere.",
+  "ok": {
+   "$fn": "c=>c.tag===\"SAR\"&&!c.formed&&!formedAlive(\"ITA\")&&unifyOpen(\"ITA\",c)&&unifyCount(c,\"ITA\")>=3"
+  },
+  "why": {
+   "$fn": "c=>\"Needs the 1859 war won (or Lombardy ceded), then three of the Italian heartlands, ours or in our sphere.\""
+  },
+  "once": 1,
+  "fx": {
+   "$fn": "c=>formNation(c,\"ITA\")"
+  }
+ },
+ {
+  "id": "germany",
+  "n": "Unify Germany",
+  "d": "Proclaim the German Empire, absorbing the German states of our sphere.",
+  "ok": {
+   "$fn": "c=>c.tag===\"PRU\"&&!c.formed&&!formedAlive(\"GER\")&&unifyOpen(\"GER\",c)&&unifyCount(c,\"GER\")>=5"
+  },
+  "why": {
+   "$fn": "c=>\"Needs the 1866 war with Austria won (or Austria yielding), then five of the German heartlands, ours or in our sphere.\""
+  },
+  "once": 1,
+  "fx": {
+   "$fn": "c=>formNation(c,\"GER\")"
+  }
+ },
+ {
+  "id": "tanzimat",
+  "n": "The Tanzimat",
+  "y": 1839,
+  "tag": "OTT",
+  "d": "Equality before the law and modern administration. Administration +10%, minorities calmer.",
+  "once": 1,
+  "ok": {
+   "$fn": "c=>false"
+  },
+  "fx": {
+   "$fn": "c=>{}"
+  }
+ },
+ {
+  "id": "corn",
+  "n": "Repeal the Corn Laws",
+  "y": 1846,
+  "tag": "GBR",
+  "d": "Free trade in grain: food gets cheaper for the poor, landowners lose. Tariff to 5%.",
+  "once": 1,
+  "ok": {
+   "$fn": "c=>true"
+  },
+  "fx": {
+   "$fn": "c=>{c.trade=\"free\";c.tariff=.05;for(const p of provsOf(c.tag))for(const q of p.pops){\n   if(PTYPES[q.t].s===0)q.mil=Math.max(0,q.mil-1);if(q.t===\"ARI\")q.mil=Math.min(10,q.mil+2);}}"
+  }
+ },
+ {
+  "id": "serfs",
+  "n": "Emancipate the serfs",
+  "y": 1855,
+  "tag": "RUS",
+  "d": "Free the peasants from their lords. Peasants calmer, nobles angry; the land produces more.",
+  "once": 1,
+  "ok": {
+   "$fn": "c=>true"
+  },
+  "fx": {
+   "$fn": "c=>{for(const p of provsOf(c.tag)){p.farmCap*=1.1;for(const q of p.pops){\n   if(q.t===\"FAR\")q.mil=Math.max(0,q.mil-2);if(q.t===\"ARI\")q.mil=Math.min(10,q.mil+3);}}c.pres+=5;}"
+  }
+ },
+ {
+  "id": "zoll",
+  "n": "Found the Zollverein",
+  "y": 1836,
+  "tag": "PRU",
+  "d": "A customs union of the German states: influence +30 with each German state.",
+  "once": 1,
+  "ok": {
+   "$fn": "c=>true"
+  },
+  "fx": {
+   "$fn": "c=>{for(const t in G.c){const m=G.c[t];if(m.alive&&m.cul===\"german\"&&t!==c.tag&&!isGP(t)){m.inf=m.inf||{};\n   m.inf[c.tag]=(m.inf[c.tag]||0)+30;m.rel[c.tag]=(m.rel[c.tag]||0)+20;}}}"
+  }
+ },
+ {
+  "id": "monroe",
+  "n": "Proclaim the Monroe Doctrine",
+  "y": 1836,
+  "tag": "USA",
+  "d": "The Americas are closed to European meddling: influence +25 across Latin America; Europe is annoyed.",
+  "once": 1,
+  "ok": {
+   "$fn": "c=>true"
+  },
+  "fx": {
+   "$fn": "c=>{for(const t in G.c){const m=G.c[t];if(m.alive&&P(m.cap).x<1100&&t!==c.tag&&\n   !isGP(t)){m.inf=m.inf||{};m.inf[c.tag]=(m.inf[c.tag]||0)+25;}}for(const g of[\"GBR\",\"FRA\",\"SPA\"])if(G.c[g])G.c[g].rel[c.tag]-=10;c.pres+=5;}"
+  }
+ },
+ {
+  "id": "destiny",
+  "n": "Manifest Destiny",
+  "y": 1845,
+  "tag": "USA",
+  "d": "Settlers pour west: every unclaimed land next to us begins to be settled at once.",
+  "once": 1,
+  "ok": {
+   "$fn": "c=>true"
+  },
+  "fx": {
+   "$fn": "c=>{for(const p of G.plist)if(!p.o&&!p.waste&&!p.colz&&p.f.includes(\"U\")&&\n   provsOf(c.tag).some(m=>ADJ[m.id].includes(p.id)))p.colz={tag:c.tag,left:12};}"
+  }
+ },
+ {
+  "id": "meiji",
+  "n": "The Meiji Restoration",
+  "y": 1860,
+  "tag": "JAP",
+  "d": "Restore the emperor and end the shogunate: the three administrative reforms at once, a constitution, and unrest among the old order.",
+  "once": 1,
+  "ok": {
+   "$fn": "c=>!c.civ&&!(c.hold>G.t)"
+  },
+  "why": {
+   "$fn": "c=>c.hold>G.t?\n   \"Reforms postponed until \"+dateStr(c.hold)+\".\":\"Japan has already modernized.\""
+  },
+  "fx": {
+   "$fn": "c=>{for(const id of[\"d1\",\"d2\",\"d3\"])if(!modHas(c,id)){c.modRef=(c.modRef||[]).concat(id);c.modern=Math.min(100,(c.modern||0)+MOD_BY[id].pr);modEffect(c,id);}c.gov=\"const\";setRuling(c,\"CON\");\n   c.pres-=5;shiftMil(c,\"REA\",3,\"LIB\",-1);}"
+  }
+ }
+]

@@ -1,0 +1,14 @@
+{
+ "canned": [
+  "canning"
+ ],
+ "fuel": [
+  "refine"
+ ],
+ "electric": [
+  "dynamo"
+ ],
+ "cars": [
+  "combust"
+ ]
+}
