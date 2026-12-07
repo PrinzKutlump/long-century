@@ -5,7 +5,7 @@ using System.Linq;
 
 namespace LongCentury.Sim;
 
-public static class Politics
+public static partial class Politics
 {
     public static void SetRuling(JsObject country, string ideology)
     {

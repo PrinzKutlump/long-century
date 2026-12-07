@@ -13,6 +13,12 @@ public static class Steps
 {
     public static readonly Dictionary<string, Action<State, List<object?>>> Ported = new(StringComparer.Ordinal)
     {
+        ["polMonth"] = (state, _) => Politics.Month(state),
+        ["unify"] = (state, args) =>
+        {
+            var country = (JsObject)args[0]!;
+            Politics.Unify(state, Helpers.C(state, Js.Str(country.Get("tag")))!);
+        },
         ["movements"] = (state, args) =>
         {
             var country = (JsObject)args[0]!;
