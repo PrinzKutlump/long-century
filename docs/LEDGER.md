@@ -3,7 +3,7 @@
 Generated from docs/LEDGER.json by tools/ledger.py. Do not edit by hand.
 Rules: docs/DEV_WORKFLOW.md section 'Feature ledger'. Done rows stay forever for later audits.
 
-Totals: done 47, partial 25, missing 9, unverified 91, closed 2  (audited 2026-11-25)
+Totals: done 47, partial 25, missing 9, unverified 92, closed 2  (audited 2026-11-25)
 
 ## A. Devlet-i Aliyye asks (Ottoman 1911+ game) as carried into the Long Century
 
@@ -187,4 +187,5 @@ Totals: done 47, partial 25, missing 9, unverified 91, closed 2  (audited 2026-1
 | B144 | Province research 1836-1936: dated territorial transfers list (165 rows); licence record for borders data (Natural Earth, OpenHistoricalMap CC0, Cliopatria CC BY 4.0, CShapes excluded as GPL); sizing note and plan audit for the 415 count | unverified | from owner decision card 6 Dec 2026 via project thread; coordinator relay |  |
 | B145 | Record Cliopatria historical polities (Seshat, CC BY 4.0) with credit line, for the 415-province map and research threads | unverified | from Claude, project thread: data-fetch request, 6 Dec 2026 |  |
 | B146 | Inhospitable land should be separate from colonizable land. Inhospitable lands colour should change based on their neighboring country. Add a colonization of uncolonized land and scramble for Africa etc. | unverified | from owner, Claude thread 'Plan colonization and scramble for Africa', 6 Dec 2026 |  |
+| B147 | Set up DeepSeek tickets and a DeepSeek prompt: isolated tickets only, Flash model only, key never in chat or repo, rules ports GD11-GD17 stay with Codex. Supersedes the 'not adopted' line in B88 for isolated tickets only. | unverified | from owner, 7 Dec 2026, project thread 'Set up DeepSeek tickets and prompt' ('All', relayed by coordinator) |  |
 | B120 | Add 15 CI and release checks, each tracked in a separate issue and implementation PR | partial | from owner request #416; implementation tickets #417–#431 and PRs #432–#446 |  |
