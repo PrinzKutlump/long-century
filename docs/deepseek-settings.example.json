@@ -23,7 +23,13 @@
       "Bash(python tools/ledger.py:*)",
       "Bash(python3 tools/ledger.py:*)",
       "Bash(python tools/coord.py:*)",
-      "Bash(python3 tools/coord.py:*)"
+      "Bash(python3 tools/coord.py:*)",
+      "Bash(py -3 tools/ledger.py:*)",
+      "Bash(py -3 tools/coord.py:*)",
+      "Bash(git ls-remote:*)",
+      "Bash(git config --get:*)",
+      "Bash(gh pr list:*)",
+      "Bash(gh pr view:*)"
     ],
     "deny": [
       "Bash(git push origin main)",
