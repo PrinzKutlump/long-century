@@ -173,4 +173,41 @@ public sealed class PoliticsTests
            {"t":"FAR","c":"unknown","n":2000,"mil":8,"id":{}},{"t":"FAR","c":"test","n":1000,"mil":6,"id":{"LIB":1}}]}},
          "armies":[],"msgs":[],"price":{"grain":2},"ext":{},"nextArmyId":1,"saveSchema":3,"ruleset":"classic"}
         """);
+
+    [Fact]
+    public void UnificationMatchesFrozenJavaScript()
+    {
+        var state = State.FromCore("""
+            {"t":0,"seed":7,"player":null,"c":{"SAR":{"tag":"SAR","n":"SAR","alive":true,"civ":true,"cul":"test","pres":10,"acc":[],"cap":"PIE"},
+            "TUS":{"tag":"TUS","n":"TUS","alive":true,"civ":true,"cul":"test","pres":10,"acc":[],"sphere":"SAR","cap":"TUS"},
+            "AUS":{"tag":"AUS","n":"AUS","alive":true,"civ":true,"cul":"test","pres":10,"acc":[],"cap":"LOM"}},
+            "prov":{"PIE":{"id":"PIE","o":"SAR","ctl":"SAR","core":["SAR"],"build":[],"pops":[]},
+            "TUS":{"id":"TUS","o":"TUS","ctl":"TUS","core":["TUS"],"build":[],"pops":[]},
+            "ROM":{"id":"ROM","o":"SAR","ctl":"SAR","core":["SAR"],"build":[],"pops":[]},
+            "NAP":{"id":"NAP","o":"SAR","ctl":"SAR","core":["SAR"],"build":[],"pops":[]},"LOM":{"id":"LOM","o":"AUS","ctl":"AUS","core":["AUS"],"build":[],"pops":[]}},
+            "armies":[],"msgs":[],"log":[],"unif":{"ITA":"SAR"},"nextArmyId":1,"saveSchema":3,"ruleset":"classic"}
+            """);
+
+        Politics.Unify(state, Helpers.C(state, "SAR")!);
+
+        // Full-state digest captured from the same scenario in the frozen JavaScript simulation.
+        var hash = System.Security.Cryptography.SHA256.HashData(Canon.Utf8(state.FullText()));
+        Assert.Equal("04D425149A2A9F5ECCF715D08E2BC0A8E982BAD81DC49B39D499E5A0C4CFC9C5", System.Convert.ToHexString(hash));
+    }
+
+    [Fact]
+    public void MonthlyMeijiMatchesFrozenJavaScript()
+    {
+        var state = State.FromCore("""
+            {"t":361,"seed":7,"player":null,"c":{"JAP":{"tag":"JAP","n":"JAP","alive":true,"civ":false,"cul":"test","pres":10,"acc":[],"gov":"abs","ai":true,"modern":10,"modRef":["d1"],"tariff":0.4,"stat":{},"reforms":{}}},
+            "prov":{"P":{"id":"P","o":"JAP","ctl":"JAP","core":["JAP"],"build":[],"pops":[{"mil":4,"id":{"REA":0.5,"LIB":0.2}}]}},
+            "armies":[],"msgs":[],"log":[],"nextArmyId":1,"saveSchema":3,"ruleset":"classic"}
+            """);
+
+        Politics.Month(state);
+
+        // Full-state digest captured from the same scenario in the frozen JavaScript simulation.
+        var hash = System.Security.Cryptography.SHA256.HashData(Canon.Utf8(state.FullText()));
+        Assert.Equal("2CF2FDC55AB968B57C7DC94B09BEF0A27C65EDBD50E7EF8EF431862F2AD51EC4", System.Convert.ToHexString(hash));
+    }
 }
