@@ -33,6 +33,7 @@ Leave your original `~\long-century` folder alone. From now on, start DeepSeek o
 - Do not choose "auto" mode, and do not start with any "bypass permissions" option.
 - The mode must be **default** (Claude asks before it runs commands or changes files). Press Shift+Tab to see the mode shown on screen; it must not say auto or bypass.
 - Turn off "auto mode on" in your settings if it is set.
+- Middle ground (owner's choice, 7 Dec 2026): the mode stays **default**, and an allow list in `.claude/settings.local.json` lets DeepSeek edit its own files, run its tests and push only its own `t/` branch without asking. Pushing to `main`, merging, force-push and deletes stay blocked. See [DEEPSEEK_SPLIT.md](DEEPSEEK_SPLIT.md).
 
 ### Step 3. Put the settings file in the DeepSeek folder
 
