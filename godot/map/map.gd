@@ -56,10 +56,11 @@ func _ready() -> void:
 	if ResourceLoader.exists(MAP_DIR + "borders.png"):
 		var overview_borders := load(MAP_DIR + "borders.png") as Texture2D
 		land.set_overview_borders(overview_borders, Vector2(picker.size))
-		static_map_bytes += overview_borders.get_width() * overview_borders.get_height() * 4
 	static_map_bytes = picker.ids.size() + picker.size.x * picker.size.y * 4 + 65536 + 1024
 	if land.relief != null:
 		static_map_bytes += land.relief.get_width() * land.relief.get_height() * 4
+	if land.overview_borders != null:
+		static_map_bytes += land.overview_borders.get_width() * land.overview_borders.get_height() * 4
 	get_viewport().size_changed.connect(_on_resize)
 	_fit()
 	if OS.is_debug_build():
