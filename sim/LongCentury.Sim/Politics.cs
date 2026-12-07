@@ -271,4 +271,269 @@ public static class Politics
         }
         return new JsObject { ["ok"] = true };
     }
+    public sealed record Movement(string Key, double Strength, JsObject Provinces);
+
+    public static IReadOnlyList<Movement> Movements(State state, JsObject country)
+    {
+        var movements = new Dictionary<string, Movement>(StringComparer.Ordinal);
+        var tag = Js.Str(country.Get("tag"));
+        var ideologyData = (JsObject)Tables.Get("IDEOS");
+        var year = Helpers.YearOf(state.T);
+        foreach (var province in Helpers.ProvsOf(state, tag))
+        {
+            var id = Js.Str(province.Get("id"));
+            foreach (var pop in Entries(province, "pops"))
+            {
+                var militancy = Js.Num(pop.Get("mil"));
+                if (militancy < 5.5) continue;
+                var culture = pop.Get("c");
+                string key;
+                if (!Investment.Accepted(country, culture) && !Js.StrictEquals(pop.Get("t"), "SLA"))
+                {
+                    if (DormantNation(culture) is null && !state.Nations.Any(entry =>
+                        entry.Key != tag && entry.Value is JsObject nation &&
+                        Js.Truthy(nation.Get("alive")) && Js.StrictEquals(nation.Get("cul"), culture)))
+                        continue;
+                    key = "N:" + Js.Str(culture);
+                }
+                else
+                {
+                    var support = (JsObject)pop.Get("id")!;
+                    var best = "CON";
+                    var bestSupport = 0.0;
+                    foreach (var item in Tables.List("IK"))
+                    {
+                        var ideology = Js.Str(item);
+                        var definition = (JsObject)ideologyData[ideology]!;
+                        var weight = Js.Or0(support.Get(ideology));
+                        if (Js.Num(definition.Get("y")) <= year && weight > bestSupport)
+                        {
+                            best = ideology;
+                            bestSupport = weight;
+                        }
+                    }
+                    var government = Js.Str(country.Get("gov"));
+                    if (best == "CON" || best == "REA" && government != "dem" ||
+                        best == "LIB" && government != "abs" &&
+                        Js.Num(((JsObject)country["reforms"]!).Get("parties")) >= 2 ||
+                        Js.StrictEquals(best, country.Get("ideo")))
+                        continue;
+                    key = "I:" + best;
+                }
+                var strength = Js.Num(pop.Get("n")) * (militancy - 5) / 5;
+                if (!movements.TryGetValue(key, out var movement))
+                    movement = new Movement(key, 0, new JsObject());
+                movement.Provinces[id] = Js.Or0(movement.Provinces.Get(id)) + strength;
+                movements[key] = movement with { Strength = movement.Strength + strength };
+            }
+        }
+        return movements.Values.OrderByDescending(movement => movement.Strength).ToArray();
+    }
+
+    public static void Uprisings(State state, JsObject country)
+    {
+        if (((List<object?>)country["war"]!).Count > 0 && Helpers.Rng(state) < .5) return;
+        var need = Math.Max(80, Js.Or0(((JsObject)country["stat"]!).Get("pop")) * .004);
+        var armies = (List<object?>)state.G["armies"]!;
+        foreach (var movement in Movements(state, country))
+        {
+            if (movement.Strength < need) break;
+            var id = movement.Provinces.OrderByDescending(entry => Js.Num(entry.Value)).First().Key;
+            var province = Helpers.P(state, id)!;
+            if (Helpers.Rng(state) > .08 + Math.Min(.3, movement.Strength / need * .05)) continue;
+            if (armies.Cast<JsObject>().Any(army => Js.StrictEquals(army.Get("o"), "REB") &&
+                Js.StrictEquals(army.Get("loc"), id))) continue;
+
+            var size = Helpers.Clamp(Helpers.Round(movement.Strength / 120), 1, 40);
+            var units = new List<object?>();
+            for (var index = 0; index < Math.Ceiling(size * .8); index++)
+                units.Add(new JsObject { ["k"] = "inf", ["str"] = 1.0, ["org"] = 1.0 });
+            for (var index = 0; index < Math.Floor(size * .2); index++)
+                units.Add(new JsObject { ["k"] = "cav", ["str"] = 1.0, ["org"] = 1.0 });
+            armies.Add(new JsObject
+            {
+                ["id"] = "a" + Js.Str(state.Uid++), ["o"] = "REB", ["loc"] = id, ["u"] = units,
+                ["naval"] = false, ["dest"] = null, ["path"] = new List<object?>(),
+                ["eta"] = 0.0, ["siege"] = 0.0, ["gen"] = null,
+                ["reb"] = new JsObject { ["key"] = movement.Key, ["vs"] = country.Get("tag") },
+            });
+            country["modRev"] = Js.Or0(country.Get("modRev")) + 1;
+            province["un"] = Math.Min(100, Js.Num(province.Get("un")) + 30);
+            foreach (var pop in Entries(province, "pops"))
+                if (Js.Num(pop.Get("mil")) > 5) pop["mil"] = Js.Num(pop.Get("mil")) - 1.5;
+            Money.Msg(state, "war", $"{RebelName(movement.Key)} rise in {province["n"]} against {country["n"]}.");
+            break;
+        }
+    }
+
+    public static void RebelWin(State state, JsObject country, string key)
+    {
+        if (key.StartsWith("N:", StringComparison.Ordinal))
+        {
+            Independence(state, country, key[2..]);
+            return;
+        }
+
+        var ideology = key[2..];
+        SetRuling(country, ideology);
+        var government = Js.Str(country.Get("gov"));
+        var reforms = (JsObject)country["reforms"]!;
+        if (ideology == "LIB" && government == "abs")
+        {
+            country["gov"] = "const";
+            reforms["parties"] = Math.Max(2, Js.Num(reforms.Get("parties")));
+            reforms["press"] = 2.0;
+        }
+        if (ideology == "COM") country["gov"] = "prol";
+        if (ideology == "FAS") country["gov"] = "fasc";
+        if (ideology == "REA" && government == "dem") country["gov"] = "pres";
+        if (ideology is "SOC" or "COM")
+            foreach (var reform in Tables.List("REFORMS").Cast<JsObject>())
+                if (Js.StrictEquals(reform.Get("k"), "s"))
+                {
+                    var id = Js.Str(reform.Get("id"));
+                    reforms[id] = Math.Max(Js.Num(reforms.Get(id)), 2);
+                }
+        Money.Msg(state, "politics", $"{RebelName(key)} take power in {country["n"]}.");
+    }
+
+    private static void Independence(State state, JsObject country, string culture)
+    {
+        var dormant = DormantNation(culture);
+        if (dormant is null) return;
+        var tag = Js.Str(dormant[0]);
+        var provinces = Helpers.ProvsOf(state, Js.Str(country.Get("tag"))).ToArray();
+        var nation = Helpers.C(state, tag);
+        if (nation is null)
+            state.Nations[tag] = nation = NewBreakawayNation(state, country, dormant);
+        nation["alive"] = true;
+        nation["tech"] = CopyObject(country.Get("tech"));
+        foreach (var province in provinces)
+        {
+            var population = Helpers.Sum(Entries(province, "pops").Where(pop => Js.StrictEquals(pop.Get("c"), culture)),
+                pop => Js.Num(pop.Get("n")));
+            if (population / Math.Max(1, Js.Num(province.Get("pop"))) > .4)
+                TransferProvince(state, province, tag);
+        }
+        var capital = Helpers.ProvsOf(state, tag).FirstOrDefault();
+        if (capital is null)
+        {
+            nation["alive"] = false;
+            return;
+        }
+        nation["cap"] = capital.Get("id");
+        var relations = (JsObject)nation["rel"]!;
+        foreach (var (otherTag, item) in state.Nations)
+        {
+            var otherRelations = (JsObject)((JsObject)item!)["rel"]!;
+            if (!Js.Truthy(otherRelations.Get(tag))) otherRelations[tag] = 0.0;
+            relations[otherTag] = 0.0;
+        }
+        Money.Msg(state, "war", $"{nation["n"]} wins its independence from {country["n"]}.");
+    }
+
+    private static JsObject NewBreakawayNation(State state, JsObject country, List<object?> dormant)
+    {
+        var reforms = new JsObject();
+        foreach (var reform in Tables.List("REFORMS").Cast<JsObject>())
+            reforms[Js.Str(reform.Get("id"))] = 0.0;
+        reforms["press"] = reforms["parties"] = reforms["meet"] = 1.0;
+        var civilized = Js.Truthy(country.Get("civ"));
+        var party = (JsObject)((JsObject)Tables.Get("PARTY_OF"))["LIB"]!;
+        var nation = new JsObject
+        {
+            ["tag"] = dormant[0], ["modern"] = civilized ? 100.0 : 3.0, ["modRef"] = new List<object?>(),
+            ["aiResearchBias"] = null, ["n"] = dormant[1], ["adj"] = dormant[2], ["col"] = dormant[3],
+            ["cap"] = dormant[4], ["gov"] = "const", ["ideo"] = "LIB", ["cul"] = dormant[5],
+            ["acc"] = new List<object?>(), ["lit"] = country.Get("lit"), ["civ"] = civilized, ["pres"] = 5.0,
+            ["tr"] = 0.0, ["debt"] = 0.0, ["tax"] = new List<object?> { .35, .3, .25 },
+            ["tariff"] = civilized ? .2 : .1,
+            ["sp"] = new JsObject { ["edu"] = .6, ["adm"] = .7, ["soc"] = 0.0, ["mil"] = .6 },
+            ["econ"] = party.Get("econ"), ["trade"] = party.Get("trade"), ["cit"] = party.Get("cit"),
+            ["reforms"] = reforms, ["tech"] = new JsObject(), ["rp"] = 0.0, ["res"] = null,
+            ["resQ"] = new List<object?>(), ["elect"] = 24 + Math.Floor(Helpers.Rng(state) * 36),
+            ["rel"] = new JsObject(), ["ally"] = new List<object?>(), ["war"] = new List<object?>(),
+            ["truce"] = new JsObject(), ["inf"] = new JsObject(), ["sphere"] = null, ["infamy"] = 0.0,
+            ["we"] = 0.0, ["ai"] = true, ["alive"] = true,
+            ["eff"] = new JsObject { ["tax"] = .6, ["admin"] = .6 },
+            ["stat"] = new JsObject { ["N"] = new JsObject(), ["pop"] = 0.0 },
+            ["prog"] = new JsObject(), ["hist"] = new List<object?>(), ["bp"] = CopyObject(state.G.Get("price")),
+            ["fill"] = new JsObject(), ["sold"] = new JsObject(), ["impSh"] = new JsObject(),
+        };
+        if (Js.Truthy(state.G.Get("ext"))) nation["ext"] = new JsObject();
+        return nation;
+    }
+
+    private static JsObject CopyObject(object? value)
+    {
+        var result = new JsObject();
+        if (value is JsObject source)
+            foreach (var (key, entry) in source) result[key] = entry;
+        return result;
+    }
+
+    public static void TransferProvince(State state, JsObject province, string newOwner)
+    {
+        var oldOwner = province.Get("o");
+        var oldNation = Helpers.C(state, Js.Str(oldOwner));
+        var id = province.Get("id");
+        province["o"] = province["ctl"] = newOwner;
+        var cores = (List<object?>)province["core"]!;
+        if (!cores.Contains(newOwner)) cores.Add(newOwner);
+        foreach (var project in Entries(province, "build"))
+        {
+            Projects.EndProject(state, project, "canceled");
+            if (!Js.Truthy(oldOwner) || !Js.StrictEquals(oldOwner, state.Player) ||
+                !Js.StrictEquals(project.Get("k"), "bld")) continue;
+            if (oldNation!["completedWorks"] is not List<object?> completed)
+                oldNation["completedWorks"] = completed = new List<object?>();
+            var unspent = project["left"] is JsObject left
+                ? Helpers.Sum(left, entry => Math.Max(0, Js.Num(entry.Value))) : 0;
+            completed.Add(new JsObject
+            {
+                ["t"] = (double)state.T, ["province"] = id, ["kind"] = project.Get("b"),
+                ["paid"] = project.Get("paid"), ["canceled"] = "Province changed hands",
+                ["spent"] = Js.Truthy(project.Get("paidUnknown")) ? null : Js.Or0(project.Get("paid")),
+                ["recoverable"] = 0.0, ["unspent"] = unspent,
+            });
+        }
+        province["build"] = new List<object?>();
+        var armies = (List<object?>)state.G["armies"]!;
+        var capital = oldNation?.Get("cap");
+        if (oldNation is not null && Js.Truthy(oldNation.Get("alive")) && Js.Truthy(capital) &&
+            Js.StrictEquals(Helpers.P(state, Js.Str(capital))?.Get("o"), oldOwner))
+            foreach (var army in armies.Cast<JsObject>())
+                if (Js.StrictEquals(army.Get("loc"), id) && Js.StrictEquals(army.Get("o"), oldOwner) &&
+                    !Js.Truthy(army.Get("naval"))) army["loc"] = capital;
+
+        if (!Js.Truthy(oldOwner) || oldNation is null) return;
+        var remaining = Helpers.ProvsOf(state, Js.Str(oldOwner)).FirstOrDefault();
+        if (remaining is null)
+        {
+            oldNation["alive"] = false;
+            oldNation["bq"] = new List<object?>();
+            state.G["armies"] = armies.Where(item => !Js.StrictEquals(((JsObject)item!).Get("o"), oldOwner)).ToList();
+            Money.Msg(state, "diplomacy", $"{oldNation["n"]} has ceased to exist.");
+        }
+        else if (Js.StrictEquals(capital, id)) oldNation["cap"] = remaining.Get("id");
+    }
+
+    private static string RebelName(string key)
+    {
+        var name = key[2..];
+        if (key.StartsWith("N:", StringComparison.Ordinal))
+            return char.ToUpperInvariant(name[0]) + name[1..] + " nationalists";
+        return (name switch
+        {
+            "REA" => "Reactionary", "CON" => "Legitimist", "LIB" => "Liberal", "SOC" => "Socialist",
+            "ANL" => "Anarchist", "COM" => "Communist", "FAS" => "Fascist", _ => "undefined",
+        }) + " rebels";
+    }
+
+    private static List<object?>? DormantNation(object? culture) =>
+        Tables.List("DORMANT").Cast<List<object?>>().FirstOrDefault(row =>
+            Js.StrictEquals(row[5], culture) && (row.Count < 7 || !Js.Truthy(row[6])));
+
+    private static IEnumerable<JsObject> Entries(JsObject parent, string key) =>
+        ((List<object?>)parent[key]!).Cast<JsObject>();
 }

@@ -108,4 +108,69 @@ public sealed class PoliticsTests
         var pops = (System.Collections.Generic.List<object?>)state.PList[0]["pops"]!;
         Assert.Equal(1.45, ((JsObject)pops[0]!)["mil"]);
     }
+    [Fact]
+    public void MovementsMatchFrozenJavaScript()
+    {
+        var state = RevoltState();
+        var movements = Politics.Movements(state, Helpers.C(state, "TST")!);
+
+        Assert.Collection(movements,
+            movement =>
+            {
+                Assert.Equal("N:polish", movement.Key);
+                Assert.Equal(600.0, movement.Strength);
+                Assert.Equal("""{"P":600}""", Canon.Write(movement.Provinces));
+            },
+            movement =>
+            {
+                Assert.Equal("I:LIB", movement.Key);
+                Assert.Equal(400.0, movement.Strength);
+                Assert.Equal("""{"P":200,"Q":200}""", Canon.Write(movement.Provinces));
+            });
+    }
+
+    // SHA-256 of the full state after running each scenario with the frozen JS functions.
+    [Theory]
+    [InlineData("uprising", "212A683E043DD7F4AD26E128F7D4BEE779A4E46EF517C74272384277A7433C41")]
+    [InlineData("independence", "6A83685682CC724D2E646D5EDAF494DE12BCDE674EDE6A953EEC0EB3ADD507C3")]
+    [InlineData("liberal", "12D1EAB8D13D3E26163604AAE709C37FF2EACE3919F38415CD0322E330FDF73F")]
+    [InlineData("transfer", "7508A09459FE8A0183DAA37350660F15CD432BC0E71ADCA596A668C934AE2C2F")]
+    public void RevoltStateMatchesFrozenJavaScript(string scenario, string expectedHash)
+    {
+        var state = RevoltState();
+        var country = Helpers.C(state, "TST")!;
+        switch (scenario)
+        {
+            case "uprising":
+                Politics.Uprisings(state, country);
+                break;
+            case "independence":
+                Politics.RebelWin(state, country, "N:polish");
+                break;
+            case "liberal":
+                Politics.RebelWin(state, country, "I:LIB");
+                break;
+            case "transfer":
+                var province = Helpers.P(state, "P")!;
+                province["build"] = Canon.Parse("""[{"k":"bld","b":"rail","paid":12,"ledgerId":"job","left":{"grain":3}}]""");
+                state.G["constructionLedger"] = Canon.Parse("""{"job":{}}""");
+                state.G["armies"] = Canon.Parse("""[{"id":"a4","o":"TST","loc":"P","naval":false}]""");
+                Politics.TransferProvince(state, province, "POL");
+                break;
+        }
+        var hash = System.Security.Cryptography.SHA256.HashData(Canon.Utf8(state.FullText()));
+        Assert.Equal(expectedHash, System.Convert.ToHexString(hash));
+    }
+
+    private static State RevoltState() => State.FromCore("""
+        {"t":0,"seed":7,"player":"TST",
+         "c":{"TST":{"tag":"TST","n":"Testland","gov":"abs","ideo":"CON","cul":"test","acc":[],"lit":0.25,"civ":true,
+           "war":[],"stat":{"pop":5000},"reforms":{"parties":0,"press":0},"tech":{"test":1},"rel":{},"alive":true,"cap":"P","tariff":0.2}},
+         "prov":{"P":{"id":"P","n":"Test Province","o":"TST","ctl":"TST","pop":5000,"un":80,"core":["TST"],"build":[],"pops":[
+           {"t":"FAR","c":"polish","n":3000,"mil":6,"id":{}},{"t":"FAR","c":"test","n":1000,"mil":6,"id":{"LIB":1}},
+           {"t":"FAR","c":"test","n":1000,"mil":5.25,"id":{}}]},
+           "Q":{"id":"Q","n":"Second Province","o":"TST","ctl":"TST","pop":1000,"un":0,"core":["TST"],"build":[],"pops":[
+           {"t":"FAR","c":"unknown","n":2000,"mil":8,"id":{}},{"t":"FAR","c":"test","n":1000,"mil":6,"id":{"LIB":1}}]}},
+         "armies":[],"msgs":[],"price":{"grain":2},"ext":{},"nextArmyId":1,"saveSchema":3,"ruleset":"classic"}
+        """);
 }
