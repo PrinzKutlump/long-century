@@ -36,7 +36,7 @@
       "Bash(gh pr checks:*)",
       "Bash(gh issue view:*)",
       "Bash(gh issue comment:*)",
-      "Bash(gh api repos/PrinzKutlump/long-century/:*)",
+      "Bash(gh api repos/PrinzKutlump/long-century/*)",
       "Bash(py -3:*)",
       "Bash(PYTHONUTF8=1 py -3:*)",
       "Bash(python3:*)",
