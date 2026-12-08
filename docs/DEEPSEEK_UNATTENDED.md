@@ -122,3 +122,7 @@ Plain words: none of this changes how the game plays. It changes only how DeepSe
 ## 10. Paste text for the owner
 
 > Tipu: please approve the three steps in docs/DEEPSEEK_UNATTENDED.md. (1) Create a standard Windows user named `deepseek` and clone the repo there. (2) Set the DeepSeek spending limit to $5 a week. (3) Check the off-peak times on DeepSeek's own pricing page and tell Claude if they differ from section 5. Then we will test one manual run before scheduling anything.
+
+## 11. Test run log
+
+- 8 Dec 2026: Claude Code 2.1.339; the PR opened with no permission prompt; test run passed.
