@@ -40,7 +40,7 @@ Notes:
 
 ## 4. Transfers 1836-1936
 
-`gis1/transfers_1836_1936.csv` lists 165 dated transfers: annexations, wars, purchases, unifications, independence, mandates and protectorates. Each row has `plan_ids` (where the plan has the province), a confidence (high, medium), and a `check_note`.
+`gis1/transfers_1836_1936.csv` lists 165 dated transfers: annexations, wars, purchases, unifications, independence, mandates and protectorates. Each row has `plan_ids` (where the plan has the province), a confidence (high, medium), a `check_note`, a `source` note, and a `licence` note.
 
 Known limits:
 - Dates and parties are from memory of standard histories, not re-checked against a source for each row. Medium-confidence rows need a source before they feed the game.
