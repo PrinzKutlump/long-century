@@ -286,10 +286,16 @@ def cmd_audit():
     missing = plan_ids_missing()
     for i in missing:
         print(f"GAP plan id {i} (MASTER_PLAN) is missing from docs/ROADMAP.md")
+    repomap_rc = subprocess.run(
+        [sys.executable, os.path.join(ROOT, "tools", "repomap.py"), "--check"],
+        capture_output=True, text=True,
+    ).returncode
+    if repomap_rc:
+        print("GAP docs/REPOMAP.md is missing or stale (run: python3 tools/repomap.py)")
     # Stale claims are reported but do not fail the audit; `stale --notify` posts the comment.
     for t, agent, branch, hours, _ in stale_claims(tickets):
         print(f"STALE #{t['number']} {agent} `{branch}` no sign of life for {hours:.0f} h (run: coord.py stale --notify)")
-    n = len(no_ticket) + len(no_row) + len(bad_row) + len(asks) + len(inbox) + len(missing)
+    n = len(no_ticket) + len(no_row) + len(bad_row) + len(asks) + len(inbox) + len(missing) + (1 if repomap_rc else 0)
     print(f"{n} item(s)" if n else "audit ok")
     return 1 if n else 0
 
