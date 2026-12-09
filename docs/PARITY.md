@@ -79,3 +79,20 @@ node tools/state_dump.mjs 7 13 --step econMonth --at 12 --hashes-only --out DIR 
 
 - The JS hashes never change. A port PR states its parity result from `tools/parity.py` (GD8): the month up to which it matches, or the first differing month and field.
 - Where the maths library gives a different last digit (`Math.pow`, `Math.exp`), the port uses one shared helper and the ticket says so (GODOT_PLAN.md §8 rule 5). `Js.Pow` (V8's pow) exists; the answer keys come from Node 22 (V8 12.4), so the reference Node version must not change without regenerating them.
+
+## Land operations (GD12f, #939)
+
+`LandOperationsTests` compares the frozen JavaScript order and the C# order, including route and ETA, then runs the land movement, battle, and siege steps in reference order. It checks the full resulting state, including arrival flags, battle and retreat results, casualties, occupation and the RNG seed. It checks supply hop counts after the same steps. Regenerate the fixture with Node 22 using `node sim/LongCentury.Tests/generate-land-operations-fixture.mjs`.
+
+With the Vite build and .NET 9 SDK, run:
+
+```sh
+dotnet test sim/LongCentury.Tests --filter 'FullyQualifiedName~LandOperationsTests|FullyQualifiedName~MilitaryLandTests|FullyQualifiedName~LandBattleTests|FullyQualifiedName~SiegeTests|FullyQualifiedName~CoastalSupplyTests'
+for month in 12 60 120; do
+  python3 tools/parity.py --seed 7 --step battleTick --at "$month"
+  python3 tools/parity.py --seed 7 --step siegeTick --at "$month"
+done
+python3 tools/parity.py --seed 7 --months 120 --require 0
+```
+
+The whole-month comparison first differs at month 1, field `t` (JS 1, C# 0). The C# turn remains a stub. Military monthly integration is tracked in #914.
