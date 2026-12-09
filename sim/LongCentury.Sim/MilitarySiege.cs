@@ -1,6 +1,5 @@
 #nullable enable
 using System;
-using System.Collections.Generic;
 using System.Linq;
 
 namespace LongCentury.Sim;
@@ -54,7 +53,7 @@ public static partial class Military
     {
         if (Helpers.C(state, tag) is null) return;
 
-        var region = BattleProvinceRegions.Value.GetValueOrDefault(Js.Str(province.Get("id")), "undefined");
+        var region = Theatre.RegionOf(Js.Str(province.Get("id")));
         var theatre = Js.Str(army.Get("th"));
         if (!Js.Truthy(((JsObject)Tables.Get("REGION")).Get(theatre))) theatre = region;
         var name = province.Get("n");

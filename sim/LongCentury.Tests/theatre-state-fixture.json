@@ -1,0 +1,200 @@
+{
+  "before": {
+    "t": 42,
+    "c": {
+      "HOM": {
+        "cap": "PAR",
+        "war": [
+          1,
+          2
+        ]
+      },
+      "FOE": {
+        "war": [
+          1,
+          2
+        ]
+      },
+      "ALLY": {
+        "war": [
+          1
+        ]
+      },
+      "PEACE": {
+        "war": []
+      }
+    },
+    "armies": [
+      {
+        "o": "HOM",
+        "loc": "PAR",
+        "th": "fran",
+        "u": [
+          {
+            "k": "inf",
+            "mob": 1
+          },
+          {
+            "k": "cav"
+          },
+          {
+            "k": "art"
+          }
+        ],
+        "xf": {
+          "to": "PAR"
+        }
+      },
+      {
+        "o": "HOM",
+        "loc": "PAR",
+        "th": "fran",
+        "u": [
+          {
+            "k": "inf",
+            "mob": 1
+          },
+          {
+            "k": "cav"
+          },
+          {
+            "k": "art"
+          }
+        ],
+        "naval": 1
+      },
+      {
+        "o": "HOM",
+        "loc": "PAR",
+        "th": "fran",
+        "u": [
+          {
+            "k": "inf",
+            "mob": 1
+          },
+          {
+            "k": "cav"
+          },
+          {
+            "k": "art"
+          }
+        ],
+        "reb": {
+          "vs": "FOE"
+        }
+      },
+      {
+        "o": "HOM",
+        "loc": "BRU",
+        "th": "lowc",
+        "u": [
+          {
+            "k": "inf",
+            "mob": 1
+          },
+          {
+            "k": "cav"
+          },
+          {
+            "k": "art"
+          }
+        ]
+      }
+    ],
+    "wars": [
+      {
+        "id": 1,
+        "att": [
+          "HOM",
+          "ALLY"
+        ],
+        "def": [
+          "FOE"
+        ]
+      },
+      {
+        "id": 2,
+        "att": [
+          "FOE"
+        ],
+        "def": [
+          "HOM"
+        ]
+      }
+    ],
+    "prov": {
+      "PAR": {
+        "id": "PAR",
+        "o": "HOM",
+        "ctl": "HOM",
+        "rail": 0,
+        "fort": 0,
+        "sea": 0,
+        "pop": 3000
+      },
+      "BDX": {
+        "id": "BDX",
+        "o": "HOM",
+        "ctl": "HOM",
+        "rail": 2,
+        "fort": 0,
+        "sea": 0,
+        "pop": 3000
+      },
+      "BRU": {
+        "id": "BRU",
+        "o": "FOE",
+        "ctl": "FOE",
+        "rail": 0,
+        "fort": 0,
+        "sea": 0,
+        "pop": 3000
+      }
+    }
+  },
+  "region": "fran",
+  "expected": {
+    "missing": null,
+    "created": {
+      "st": "hold",
+      "ob": "",
+      "it": 1,
+      "pr": 1,
+      "t0": 42
+    },
+    "state": {
+      "HOM": {
+        "fran": {
+          "st": "hold",
+          "ob": "",
+          "it": 1,
+          "pr": 1,
+          "t0": 42
+        }
+      }
+    },
+    "counts": {
+      "inf": 1,
+      "cav": 1,
+      "art": 1,
+      "con": 1,
+      "n": 3,
+      "mv": 3
+    },
+    "hub": "BDX",
+    "regions": [
+      "fran",
+      "lowc"
+    ],
+    "foes": [
+      "FOE"
+    ],
+    "fronts": [
+      {
+        "r": "lowc",
+        "n": 1
+      }
+    ],
+    "peaceFronts": []
+  }
+}
