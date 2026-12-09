@@ -32,6 +32,7 @@ Claude keeps reviewing every PR, including its own fallback work, and the owner 
 ## Rules that stay the same
 
 - Nothing reaches `main` except a reviewed PR the owner merges.
+- Owner decision (8 Dec 2026): Claude checks and merges DeepSeek PRs once every required check passes and Claude's review is clean. Claude reports each merge in the ticket. The owner can still merge any PR, and can reverse this rule at any time.
 - DeepSeek never changes the JS reference, the answer key, or the rules and ledger files directly; it proposes ledger rows through its own PR.
 - The API key never goes into chat, a ticket, a PR, a commit or a file.
 - Same rules for every nation; no tests of a nation tag.
