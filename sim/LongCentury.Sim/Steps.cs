@@ -13,6 +13,7 @@ public static class Steps
 {
     public static readonly Dictionary<string, Action<State, List<object?>>> Ported = new(StringComparer.Ordinal)
     {
+        ["battleTick"] = (state, _) => Military.LandBattleTick(state),
         ["mobMonth"] = (state, args) =>
         {
             var country = (JsObject)args[0]!;
