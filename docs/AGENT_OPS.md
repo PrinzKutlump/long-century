@@ -71,6 +71,7 @@ Scheduled Claude tasks run the loop; each run is a fresh session and reads only 
 | Morning triage | sonnet (judgement), Haiku subagents for lookups | `coord.py audit`, turns `owner-ask` issues and inbox files into ledger rows and tickets with a `model:` label, refreshes the board |
 | Ticket worker | sonnet orchestrator; Haiku subagents do searches, test runs, `model:haiku` tickets | Claims the first Ready ticket labelled `for:claude` that passes the safe-lane test, one ticket per run, opens the PR |
 | PR audit | sonnet (Haiku gathers CI status) | Audits each open PR against its ticket's acceptance checks and comments the result |
+| Routing stats (weekly, with triage) | — | `tools/agent_stats.py` prints one table of merged, reworked and rejected PRs per `model:` label and ticket type for the last 30 days, so Haiku and Sonnet routing is tuned on data. |
 
 Safe-lane test (all must hold): the ticket changes no game rule or balance, needs no owner look-and-feel choice, has no `ui`, `balance` or `blocked` label, and both state hash pins stay unchanged. Anything else waits for the owner.
 
@@ -95,7 +96,7 @@ Stop conditions: a red `quick` or `coord` check after one fix attempt, a hash pi
 2. **Review only the new diff.** Every audit comment ends with `Reviewed-SHA: <sha>`. The next audit reads only the diff since that commit, the unresolved findings and the affected tests. Review the whole PR again if `engine-files.json`, `state.js`, `turn.js` or a shared helper changed.
 3. **Round cap.** After two review rounds without passing, stop editing: label the PR or ticket `needs-owner` with a one-line question and two options.
 4. **Escalation packet.** When two fix attempts give the same failure, hand the next model only: the failing example (a replay save once SAVE1 #710 lands), the first observable difference, and both rejected explanations. Ask for the smallest experiment that tells the remaining causes apart.
-5. **Count what finishes.** STAT1 (#700) records review rounds, owner retests and reopens per ticket and model; a model is judged by cost per accepted change, not cost per attempt.
+5. **Count what finishes.** STAT1 (#700) records merged, reworked and rejected PRs per ticket type and model (`tools/agent_stats.py`); a model is judged by cost per accepted change, not cost per attempt.
 6. **One change at a time.** Trial new workflow rules on one stream of work first (the map look PR #591), so a change in results has one cause.
 
 ## 5. Where each agent starts
