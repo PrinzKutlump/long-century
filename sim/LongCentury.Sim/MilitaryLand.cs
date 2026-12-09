@@ -19,12 +19,18 @@ public static partial class Military
     }
 
     public static List<string>? FindLandPath(State state, JsObject army, string destination)
+        => FindMovementPath(state, army, destination, landOnly: true);
+
+    private static List<string>? FindMovementPath(State state, JsObject army, string destination, bool landOnly, bool ignoreCapacity = false)
     {
         var start = Js.Str(army.Get("loc"));
         if (start == destination) return new List<string>();
         var tag = Js.Str(army.Get("o"));
         var rebellionTarget = (army["reb"] as JsObject)?["vs"] as string;
-        var units = ((List<object?>)army["u"]!).Count;
+        var units = BrigadeCount(army);
+        var naval = !landOnly && Js.Truthy(army.Get("naval"));
+        var embarked = Js.Truthy(army.Get("tr"));
+        var armies = landOnly ? Array.Empty<JsObject>() : BattleArray(state.G, "armies").Cast<JsObject>().ToArray();
         var distances = new Dictionary<string, double>(StringComparer.Ordinal) { [start] = 0 };
         var previous = new Dictionary<string, string>(StringComparer.Ordinal);
         var visited = new HashSet<string>(StringComparer.Ordinal);
@@ -44,14 +50,31 @@ public static partial class Military
                 return path;
             }
 
-            foreach (var next in World.Map.Adj[current])
+            if (!naval)
             {
-                if (visited.Contains(next)) continue;
+                foreach (var next in World.Map.Adj[current])
+                {
+                    var province = Helpers.P(state, next)!;
+                    if (landOnly && (visited.Contains(next) || !CanEnterLand(state, tag, province, rebellionTarget))) continue;
+                    var overcrowding = next != destination && units > SupplyLimit(province) * 1.5 ? 1.5 : 0;
+                    Visit(next, LandTerrainTime(province) + overcrowding);
+                }
+            }
+
+            if (!landOnly && Js.Truthy(Helpers.P(state, current)!.Get("sea")) &&
+                (naval || ignoreCapacity || embarked || PortCapacity(armies, tag, current, army) >= units - .01))
+            {
+                foreach (var (next, months) in World.Map.SeaAdj[current])
+                    Visit(next, months * (naval ? .8 : 1.2));
+            }
+
+            void Visit(string next, double cost)
+            {
+                if (visited.Contains(next)) return;
                 var province = Helpers.P(state, next)!;
-                if (!CanEnterLand(state, tag, province, rebellionTarget)) continue;
-                var overcrowding = next != destination && units > SupplyLimit(province) * 1.5 ? 1.5 : 0;
-                var distance = priority.Distance + (LandTerrainTime(province) + overcrowding);
-                if (distances.TryGetValue(next, out var best) && distance >= best) continue;
+                if (naval ? !Js.Truthy(province.Get("sea")) : !CanEnterLand(state, tag, province, rebellionTarget)) return;
+                var distance = priority.Distance + cost;
+                if (distances.TryGetValue(next, out var best) && distance >= best) return;
                 distances[next] = distance;
                 previous[next] = current;
                 queue.Enqueue(next, (distance, order++));
@@ -82,20 +105,25 @@ public static partial class Military
         var tech = country is null ? 0 : Techs.TechFx(country, "move");
         var general = Js.Or0((army["gen"] as JsObject)?.Get("mv"));
         var initiative = army["it"] is null ? 1 : Num(army.Get("it"));
-        speed *= (1 + tech) * (1 + .1 * general) * (1 + .12 * (initiative - 1));
+        speed = speed * (1 + tech) * (1 + .1 * general) * (1 + .12 * (initiative - 1));
         return Math.Max(1, Helpers.Round(LandTerrainTime(Helpers.P(state, destination)!) / speed));
     }
 
-    public static void MoveLandArmies(State state)
+    public static void MoveLandArmies(State state) => MoveArmies(state, landOnly: true);
+
+    public static void MoveArmies(State state) => MoveArmies(state, landOnly: false);
+
+    private static void MoveArmies(State state, bool landOnly)
     {
         var armies = ((List<object?>)state.G["armies"]!).Cast<JsObject>().ToArray();
         foreach (var army in armies)
         {
-            if (Js.Truthy(army.Get("naval")) || Js.Truthy(army.Get("tr")) || Js.Truthy(army.Get("_fought")) ||
+            var naval = Js.Truthy(army.Get("naval"));
+            if ((landOnly && (naval || Js.Truthy(army.Get("tr")))) || Js.Truthy(army.Get("_fought")) ||
                 army["path"] is not List<object?> path || path.Count == 0) continue;
             var location = Js.Str(army.Get("loc"));
             var next = Js.Str(path[0]);
-            if (!World.Map.Adj[location].Contains(next)) continue;
+            if (landOnly && !World.Map.Adj[location].Contains(next)) continue;
             var hold = Num(army.Get("hold"));
             if (hold > 0)
             {
@@ -104,6 +132,11 @@ public static partial class Military
             }
 
             army["dig"] = 0.0;
+            if (naval && BrigadeCount(army) > 0)
+            {
+                var lane = location + ">" + next;
+                if (!Js.StrictEquals(army.Get("_ic"), lane)) army["_ic"] = lane;
+            }
             var remaining = Num(army.Get("eta")) - 1;
             army["eta"] = remaining;
             if (remaining > 0) continue;
@@ -113,16 +146,17 @@ public static partial class Military
             army["_mv"] = 1.0;
             if (path.Count == 0)
             {
+                if (!landOnly) PrepareMovementLeg(state, army);
                 army["dest"] = null;
                 army["_ic"] = null;
                 continue;
             }
 
             var following = Js.Str(path[0]);
-            if (World.Map.Adj[next].Contains(following))
-                army["eta"] = LandEdgeTime(state, army, following);
-            if (armies.Any(other => Js.StrictEquals(other.Get("loc"), next) &&
-                !Js.Truthy(other.Get("naval")) && ((List<object?>)other["u"]!).Count > 0 &&
+            if (landOnly ? World.Map.Adj[next].Contains(following) : PrepareMovementLeg(state, army))
+                army["eta"] = landOnly ? LandEdgeTime(state, army, following) : MovementEdgeTime(state, army, following);
+            if (BattleArray(army, "path").Count > 0 && armies.Any(other => Js.StrictEquals(other.Get("loc"), next) &&
+                Js.Truthy(other.Get("naval")) == naval && ((List<object?>)other["u"]!).Count > 0 &&
                 War.Hostile(state, LandArmyTag(army), LandArmyTag(other))))
                 army["path"] = new List<object?>();
         }
