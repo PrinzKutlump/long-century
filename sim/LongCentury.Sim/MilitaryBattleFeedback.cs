@@ -8,18 +8,6 @@ namespace LongCentury.Sim;
 
 public static partial class Military
 {
-    private static readonly Lazy<Dictionary<string, string>> BattleProvinceRegions = new(() =>
-    {
-        var regions = new Dictionary<string, string>();
-        foreach (var region in Tables.List("REGIONS").Cast<JsObject>())
-        {
-            var id = Js.Str(region.Get("id"));
-            foreach (var province in (List<object?>)region["p"]!)
-                regions[Js.Str(province)] = id;
-        }
-        return regions;
-    });
-
     // warScore (mil.js): a battle counts in each war in which the leaders oppose each other.
     private static void LandWarScore(State state, string winner, string loser, double amount)
     {
@@ -39,7 +27,7 @@ public static partial class Military
     private static void NoteLandBattle(State state, JsObject province, JsObject[] attackers, JsObject[] defenders,
         bool attackerWon, JsObject battle, int attackerBrigades, int defenderBrigades)
     {
-        var provinceRegion = BattleProvinceRegions.Value.GetValueOrDefault(Js.Str(province.Get("id")), "undefined");
+        var provinceRegion = Theatre.RegionOf(Js.Str(province.Get("id")));
         var regions = (JsObject)Tables.Get("REGION");
         int UnitCount(JsObject army) => ((List<object?>)army["u"]!).Count;
         string ArmyRegion(JsObject army)
