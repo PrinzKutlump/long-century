@@ -15,8 +15,11 @@ public static partial class Military
     private static JsObject LargestBattleArmy(JsObject[] armies) => armies.MaxBy(BrigadeCount)!;
     private static bool BattleEligible(JsObject unit) => Num(unit.Get("org")) >= .1;
 
-    // Land pass of battleTick. The naval pass belongs to its own port ticket.
-    public static void LandBattleTick(State state)
+    public static void LandBattleTick(State state) => BattleTick(state, landOnly: true);
+
+    public static void BattleTick(State state) => BattleTick(state, landOnly: false);
+
+    private static void BattleTick(State state, bool landOnly)
     {
         if (!Js.Truthy(state.G.Get("bt"))) state.G["bt"] = new List<object?>();
         var records = BattleArray(state.G, "bt");
@@ -27,60 +30,73 @@ public static partial class Military
             var id = Js.Str(province.Get("id"));
             bool LiveHere(JsObject army) => Js.StrictEquals(army.Get("loc"), id) && BrigadeCount(army) > 0;
 
-            var byTag = armies.Where(a => !Js.Truthy(a.Get("naval")) && LiveHere(a)).ToLookup(LandArmyTag);
-            var coalitions = new List<List<string>>();
-            foreach (var group in byTag)
+            var here = armies.Where(LiveHere).ToArray();
+            if (here.Length < 2) continue;
+            for (var pass = 0; pass < (landOnly ? 1 : 2); pass++)
             {
-                var tag = group.Key;
-                var coalition = coalitions.Find(c => c.All(t => FriendlyLand(state, tag, t) && !War.Hostile(state, tag, t)));
-                if (coalition is null) coalitions.Add([tag]);
-                else coalition.Add(tag);
-            }
-
-            for (var i = 0; i < coalitions.Count; i++)
-            for (var j = i + 1; j < coalitions.Count; j++)
-            {
-                var x = coalitions[i];
-                var y = coalitions[j];
-                if (!x.Any(a => y.Any(b => War.Hostile(state, a, b)))) continue;
-
-                JsObject[] Engaged(List<string> side, List<string> enemy) => side.SelectMany(t => byTag[t])
-                    .Where(a => LiveHere(a) && enemy.Any(t => War.Hostile(state, LandArmyTag(a), t))).ToArray();
-                var attackers = Engaged(x, y);
-                var defenders = Engaged(y, x);
-                if (attackers.Length == 0 || defenders.Length == 0) continue;
-
-                static bool Overlaps(JsObject r, string key, List<string> side) =>
-                    BattleArray(r, key).Any(t => side.Contains(Js.Str(t)));
-                var record = records.Cast<JsObject>().FirstOrDefault(r =>
-                    Js.StrictEquals(r.Get("p"), id) && Js.StrictEquals(r.Get("nv"), 0.0) &&
-                    ((Overlaps(r, "a", x) && Overlaps(r, "d", y)) || (Overlaps(r, "a", y) && Overlaps(r, "d", x))));
-                if (record is not null)
+                var naval = pass == 1;
+                var byTag = here.Where(a => Js.Truthy(a.Get("naval")) == naval).ToLookup(LandArmyTag);
+                var navalRecord = naval ? 1.0 : 0.0;
+                var coalitions = new List<List<string>>();
+                foreach (var group in byTag)
                 {
-                    if (Overlaps(record, "a", y)) (attackers, defenders) = (defenders, attackers);
+                    var tag = group.Key;
+                    var coalition = coalitions.Find(c => c.All(t => FriendlyLand(state, tag, t) && !War.Hostile(state, tag, t)));
+                    if (coalition is null) coalitions.Add([tag]);
+                    else coalition.Add(tag);
                 }
-                else
+
+                for (var i = 0; i < coalitions.Count; i++)
+                for (var j = i + 1; j < coalitions.Count; j++)
                 {
-                    var owner = province.Get("o");
-                    var controller = Js.Truthy(province.Get("ctl")) ? province.Get("ctl") : owner;
-                    var xHolds = x.Any(t => Js.StrictEquals(t, controller) || Js.StrictEquals(t, owner) ||
-                        (Js.Truthy(controller) && FriendlyLand(state, t, Js.Str(controller))));
-                    if (xHolds) (attackers, defenders) = (defenders, attackers);
-                    record = new JsObject
+                    var x = coalitions[i];
+                    var y = coalitions[j];
+                    if (!x.Any(a => y.Any(b => War.Hostile(state, a, b)))) continue;
+
+                    JsObject[] Engaged(List<string> side, List<string> enemy) => side.SelectMany(t => byTag[t])
+                        .Where(a => LiveHere(a) && enemy.Any(t => War.Hostile(state, LandArmyTag(a), t))).ToArray();
+                    var attackers = Engaged(x, y);
+                    var defenders = Engaged(y, x);
+                    if (attackers.Length == 0 || defenders.Length == 0) continue;
+
+                    static bool Overlaps(JsObject r, string key, List<string> side) =>
+                        BattleArray(r, key).Any(t => side.Contains(Js.Str(t)));
+                    var record = records.Cast<JsObject>().FirstOrDefault(r =>
+                        Js.StrictEquals(r.Get("p"), id) && Js.StrictEquals(r.Get("nv"), navalRecord) &&
+                        ((Overlaps(r, "a", x) && Overlaps(r, "d", y)) || (Overlaps(r, "a", y) && Overlaps(r, "d", x))));
+                    if (record is not null)
                     {
-                        ["p"] = id, ["nv"] = 0.0, ["a"] = (xHolds ? y : x).Cast<object?>().ToList(),
-                        ["d"] = (xHolds ? x : y).Cast<object?>().ToList(), ["m"] = 0.0,
-                        ["la"] = 0.0, ["ld"] = 0.0, ["t0"] = month,
-                    };
-                    records.Add(record);
-                }
+                        if (Overlaps(record, "a", y)) (attackers, defenders) = (defenders, attackers);
+                    }
+                    else
+                    {
+                        var owner = province.Get("o");
+                        var controller = Js.Truthy(province.Get("ctl")) ? province.Get("ctl") : owner;
+                        var xHolds = x.Any(t => Js.StrictEquals(t, controller) || Js.StrictEquals(t, owner) ||
+                            (Js.Truthy(controller) && FriendlyLand(state, t, Js.Str(controller))));
+                        if (xHolds) (attackers, defenders) = (defenders, attackers);
+                        record = new JsObject
+                        {
+                            ["p"] = id, ["nv"] = navalRecord, ["a"] = (xHolds ? y : x).Cast<object?>().ToList(),
+                            ["d"] = (xHolds ? x : y).Cast<object?>().ToList(), ["m"] = 0.0,
+                            ["la"] = 0.0, ["ld"] = 0.0, ["t0"] = month,
+                        };
+                        records.Add(record);
+                    }
 
-                record["tm"] = month;
-                if (ResolveLandBattle(state, province, attackers, defenders, record)) record["end"] = 1.0;
+                    record["tm"] = month;
+                    if (naval)
+                    {
+                        ResolveSeaBattle(state, province, attackers, defenders);
+                        record["end"] = 1.0;
+                    }
+                    else if (ResolveLandBattle(state, province, attackers, defenders, record))
+                        record["end"] = 1.0;
+                }
             }
         }
 
-        state.G["bt"] = records.Cast<JsObject>().Where(r => !Js.StrictEquals(r.Get("nv"), 0.0) ||
+        state.G["bt"] = records.Cast<JsObject>().Where(r => (landOnly && !Js.StrictEquals(r.Get("nv"), 0.0)) ||
             (Js.StrictEquals(r.Get("tm"), month) && !Js.Truthy(r.Get("end")))).Cast<object?>().ToList();
     }
 
@@ -277,7 +293,7 @@ public static partial class Military
         var stats = (JsObject)state.G["bs"]!;
         stats["n"] = Num(stats.Get("n")) + 1;
         stats["m"] = Num(stats.Get("m")) + months;
-        SettleLandBattle(state, province, attackers, defenders, attackWins, record, men);
+        SettleBattle(state, province, attackers, defenders, attackWins, record, Num(record.Get("la")), Num(record.Get("ld")));
         return true;
     }
 
@@ -303,8 +319,8 @@ public static partial class Military
         foreach (var army in armies) ApplyLandCasualties(state, LandArmyTag(army), men * BrigadeCount(army) / total);
     }
 
-    private static void SettleLandBattle(State state, JsObject province, JsObject[] attackers, JsObject[] defenders,
-        bool attackWins, JsObject record, double men)
+    private static void SettleBattle(State state, JsObject province, JsObject[] attackers, JsObject[] defenders,
+        bool attackWins, JsObject? record, double lossA, double lossD)
     {
         var losers = attackWins ? defenders : attackers;
         var winner = LandArmyTag(LargestBattleArmy(attackWins ? attackers : defenders));
@@ -312,7 +328,12 @@ public static partial class Military
         var sizeA = attackers.Sum(BrigadeCount);
         var sizeD = defenders.Sum(BrigadeCount);
         var id = Js.Str(province.Get("id"));
-        foreach (var army in losers) RetreatLandArmy(state, army, id);
+        var naval = record is null;
+        foreach (var army in losers)
+        {
+            if (naval) RetreatFleet(state, army, id);
+            else RetreatLandArmy(state, army, id);
+        }
         var all = attackers.Concat(defenders);
         MarkBattleArmies(all, false);
         foreach (var army in all)
@@ -322,17 +343,24 @@ public static partial class Military
             army["gen"] = null;
         }
 
-        NoteLandBattle(state, province, attackers, defenders, attackWins, record, sizeA, sizeD);
-        var menA = Num(record.Get("la")) * men;
-        var menD = Num(record.Get("ld")) * men;
+        if (record is not null) NoteLandBattle(state, province, attackers, defenders, attackWins, record, sizeA, sizeD);
+        var men = Num(Tables.Get("MEN"));
+        var menA = lossA * men;
+        var menD = lossD * men;
+        var big = menA + menD >= 20;
+        if (naval)
+        {
+            ApplyBattleCasualties(state, attackers, menA);
+            ApplyBattleCasualties(state, defenders, menD);
+        }
         var score = Helpers.Clamp((attackWins ? menD : menA) / Math.Max(10, (attackWins ? sizeD : sizeA) * men) * 30 +
-            (menA + menD >= 20 ? 3 : 1), 1, 15);
+            (big ? 3 : 1), 1, 15);
         LandWarScore(state, winner, loser, score);
 
-        var name = "Battle of " + Js.Str(province.Get("n"));
+        var name = (naval ? "Naval battle of " : "Battle of ") + Js.Str(province.Get("n"));
         if (!Js.Truthy(state.G.Get("battles"))) state.G["battles"] = new List<object?>();
         var battles = BattleArray(state.G, "battles");
-        var months = Num(record.Get("m"));
+        var months = record is null ? 0 : Num(record.Get("m"));
         var roundedA = Helpers.Round(menA);
         var roundedD = Helpers.Round(menD);
         battles.Insert(0, new JsObject
@@ -341,7 +369,7 @@ public static partial class Military
             ["la"] = roundedA, ["ld"] = roundedD, ["m"] = months != 0 ? months : 1.0,
         });
         if (battles.Count > 60) battles.RemoveRange(60, battles.Count - 60);
-        if (all.Any(a => IsPlayerBattleArmy(state, a)) || menA + menD > 60)
+        if ((all.Any(a => IsPlayerBattleArmy(state, a)) && (!naval || big)) || menA + menD > 60)
         {
             var duration = months > 1 ? $" after {months} months" : "";
             Money.Msg(state, "war", $"{name}: {BattleNationName(state, winner)} defeats {BattleNationName(state, loser)}" +
