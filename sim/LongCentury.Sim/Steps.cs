@@ -18,6 +18,8 @@ public static class Steps
         ["moveTick"] = (state, _) => Military.MoveArmies(state),
         ["blockadeMonth"] = (state, _) => Military.BlockadeMonth(state),
         ["thGet"] = (state, args) => Theatre.Get(state, Js.Str(args[0]), Js.Str(args[1]), args.Count > 2 && Js.Truthy(args[2])),
+        ["thTransfer"] = (state, args) => Theatre.Transfer(state, Js.Str(args[0]), Js.Str(args[1]), Js.Str(args[2]), (JsObject)args[3]!,
+            args.Count > 4 && Js.Truthy(args[4]), args.Count > 5 ? args[5] as string : null),
         ["mobMonth"] = (state, args) =>
         {
             var country = (JsObject)args[0]!;
