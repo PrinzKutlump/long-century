@@ -1,0 +1,147 @@
+{
+  "name": "friendly landing",
+  "target": "PAR",
+  "before": {
+    "t": 17,
+    "player": "HOME",
+    "seed": 7,
+    "armies": [
+      {"id":1,"o":"HOME","loc":"LON","path":[],"dig":2,"hold":1,"siege":0,"u":[{"k":"inf","str":1,"org":1}]},
+      {
+        "id": 2,
+        "o": "HOME",
+        "naval": 1,
+        "loc": "LON",
+        "path": [],
+        "hold": 0,
+        "eta": 50,
+        "u": [{"k":"clip","str":1,"org":1}]
+      }
+    ],
+    "prov": {
+      "LON": {"id":"LON","n":"LON","t":"p","sea":1,"o":"HOME","ctl":"HOME","rail":0,"fort":0},
+      "PAR": {"id":"PAR","n":"PAR","t":"p","sea":1,"o":"HOME","ctl":"HOME","rail":0,"fort":0}
+    },
+    "c": {"HOME":{"tech":{},"ally":[],"war":[1]},"FOE":{"tech":{},"ally":[],"war":[1]}},
+    "wars": [{"id":1,"att":["HOME"],"def":["FOE"]}],
+    "msgs": []
+  },
+  "check": {"ok":1,"path":["PAR"],"sea":1,"port":"LON","need":1,"have":3},
+  "capacity": 3,
+  "ok": true,
+  "ordered": {
+    "t": 17,
+    "player": "HOME",
+    "seed": 7,
+    "armies": [
+      {
+        "id": 1,
+        "o": "HOME",
+        "loc": "LON",
+        "path": ["PAR"],
+        "dig": 2,
+        "hold": 1,
+        "siege": 0,
+        "u": [{"k":"inf","str":1,"org":1}],
+        "dest": "PAR",
+        "tr": {"p":"LON","n":1},
+        "eta": 1
+      },
+      {
+        "id": 2,
+        "o": "HOME",
+        "naval": 1,
+        "loc": "LON",
+        "path": [],
+        "hold": 0,
+        "eta": 50,
+        "u": [{"k":"clip","str":1,"org":1}]
+      }
+    ],
+    "prov": {
+      "LON": {"id":"LON","n":"LON","t":"p","sea":1,"o":"HOME","ctl":"HOME","rail":0,"fort":0},
+      "PAR": {"id":"PAR","n":"PAR","t":"p","sea":1,"o":"HOME","ctl":"HOME","rail":0,"fort":0}
+    },
+    "c": {"HOME":{"tech":{},"ally":[],"war":[1]},"FOE":{"tech":{},"ally":[],"war":[1]}},
+    "wars": [{"id":1,"att":["HOME"],"def":["FOE"]}],
+    "msgs": []
+  },
+  "months": [
+    {
+      "t": 17,
+      "player": "HOME",
+      "seed": 7,
+      "armies": [
+        {
+          "id": 1,
+          "o": "HOME",
+          "loc": "LON",
+          "path": ["PAR"],
+          "dig": 2,
+          "hold": 0,
+          "siege": 0,
+          "u": [{"k":"inf","str":1,"org":1}],
+          "dest": "PAR",
+          "tr": {"p":"LON","n":1},
+          "eta": 1
+        },
+        {
+          "id": 2,
+          "o": "HOME",
+          "naval": 1,
+          "loc": "LON",
+          "path": [],
+          "hold": 0,
+          "eta": 50,
+          "u": [{"k":"clip","str":1,"org":1}]
+        }
+      ],
+      "prov": {
+        "LON": {"id":"LON","n":"LON","t":"p","sea":1,"o":"HOME","ctl":"HOME","rail":0,"fort":0},
+        "PAR": {"id":"PAR","n":"PAR","t":"p","sea":1,"o":"HOME","ctl":"HOME","rail":0,"fort":0}
+      },
+      "c": {"HOME":{"tech":{},"ally":[],"war":[1]},"FOE":{"tech":{},"ally":[],"war":[1]}},
+      "wars": [{"id":1,"att":["HOME"],"def":["FOE"]}],
+      "msgs": []
+    },
+    {
+      "t": 17,
+      "player": "HOME",
+      "seed": 7,
+      "armies": [
+        {
+          "id": 1,
+          "o": "HOME",
+          "loc": "PAR",
+          "path": [],
+          "dig": 0,
+          "hold": 0,
+          "siege": 0,
+          "u": [{"k":"inf","str":1,"org":1}],
+          "dest": null,
+          "tr": null,
+          "eta": 0,
+          "_mv": 1,
+          "_ic": null
+        },
+        {
+          "id": 2,
+          "o": "HOME",
+          "naval": 1,
+          "loc": "LON",
+          "path": [],
+          "hold": 0,
+          "eta": 50,
+          "u": [{"k":"clip","str":1,"org":1}]
+        }
+      ],
+      "prov": {
+        "LON": {"id":"LON","n":"LON","t":"p","sea":1,"o":"HOME","ctl":"HOME","rail":0,"fort":0},
+        "PAR": {"id":"PAR","n":"PAR","t":"p","sea":1,"o":"HOME","ctl":"HOME","rail":0,"fort":0}
+      },
+      "c": {"HOME":{"tech":{},"ally":[],"war":[1]},"FOE":{"tech":{},"ally":[],"war":[1]}},
+      "wars": [{"id":1,"att":["HOME"],"def":["FOE"]}],
+      "msgs": []
+    }
+  ]
+}

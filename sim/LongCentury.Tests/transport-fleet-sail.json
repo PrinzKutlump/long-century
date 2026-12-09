@@ -1,0 +1,87 @@
+{
+  "name": "fleet sail",
+  "target": "PAR",
+  "before": {
+    "t": 17,
+    "player": "HOME",
+    "seed": 7,
+    "armies": [
+      {
+        "id": 1,
+        "o": "HOME",
+        "naval": 1,
+        "loc": "LON",
+        "path": [],
+        "hold": 0,
+        "eta": 50,
+        "u": [{"k":"frig","str":1,"org":1}]
+      }
+    ],
+    "prov": {
+      "LON": {"id":"LON","n":"LON","t":"p","sea":1,"o":"HOME","ctl":"HOME","rail":0,"fort":0},
+      "PAR": {"id":"PAR","n":"PAR","t":"p","sea":1,"o":"FOE","ctl":"FOE","rail":0,"fort":0}
+    },
+    "c": {"HOME":{"tech":{},"ally":[],"war":[1]},"FOE":{"tech":{},"ally":[],"war":[1]}},
+    "wars": [{"id":1,"att":["HOME"],"def":["FOE"]}],
+    "msgs": []
+  },
+  "check": {"ok":1,"path":["PAR"],"sea":1,"port":"LON","need":1,"have":0},
+  "capacity": 0,
+  "ok": true,
+  "ordered": {
+    "t": 17,
+    "player": "HOME",
+    "seed": 7,
+    "armies": [
+      {
+        "id": 1,
+        "o": "HOME",
+        "naval": 1,
+        "loc": "LON",
+        "path": ["PAR"],
+        "hold": 0,
+        "eta": 1,
+        "u": [{"k":"frig","str":1,"org":1}],
+        "dest": "PAR"
+      }
+    ],
+    "prov": {
+      "LON": {"id":"LON","n":"LON","t":"p","sea":1,"o":"HOME","ctl":"HOME","rail":0,"fort":0},
+      "PAR": {"id":"PAR","n":"PAR","t":"p","sea":1,"o":"FOE","ctl":"FOE","rail":0,"fort":0}
+    },
+    "c": {"HOME":{"tech":{},"ally":[],"war":[1]},"FOE":{"tech":{},"ally":[],"war":[1]}},
+    "wars": [{"id":1,"att":["HOME"],"def":["FOE"]}],
+    "msgs": []
+  },
+  "months": [
+    {
+      "t": 17,
+      "player": "HOME",
+      "seed": 7,
+      "armies": [
+        {
+          "id": 1,
+          "o": "HOME",
+          "naval": 1,
+          "loc": "PAR",
+          "path": [],
+          "hold": 0,
+          "eta": 0,
+          "u": [{"k":"frig","str":1,"org":1}],
+          "dest": null,
+          "dig": 0,
+          "_ic": null,
+          "siege": 0,
+          "_mv": 1
+        }
+      ],
+      "prov": {
+        "LON": {"id":"LON","n":"LON","t":"p","sea":1,"o":"HOME","ctl":"HOME","rail":0,"fort":0},
+        "PAR": {"id":"PAR","n":"PAR","t":"p","sea":1,"o":"FOE","ctl":"FOE","rail":0,"fort":0}
+      },
+      "c": {"HOME":{"tech":{},"ally":[],"war":[1]},"FOE":{"tech":{},"ally":[],"war":[1]}},
+      "wars": [{"id":1,"att":["HOME"],"def":["FOE"]}],
+      "msgs": []
+    }
+  ]
+}
