@@ -188,10 +188,17 @@ public static partial class Military
     {
         var tag = Js.Str(army.Get("o"));
         var location = Js.Str(army.Get("loc"));
-        var enemies = ((List<object?>)state.G["armies"]!).Cast<JsObject>()
-            .Where(other => !Js.Truthy(other.Get("naval")) && ((List<object?>)other["u"]!).Count > 0 &&
-                War.Hostile(state, tag, LandArmyTag(other)))
+        var armies = BattleArray(state.G, "armies").Cast<JsObject>()
+            .Where(other => BrigadeCount(other) > 0 && !Js.Truthy(other.Get("reb"))).ToArray();
+        var enemies = armies.Where(other => !Js.Truthy(other.Get("naval")) &&
+                War.Hostile(state, tag, Js.Str(other.Get("o"))))
             .Select(other => Js.Str(other.Get("loc"))).ToHashSet(StringComparer.Ordinal);
+        var fleets = armies.Where(other => Js.Truthy(other.Get("naval"))).ToArray();
+        var hostileStations = fleets.Where(fleet => War.Hostile(state, tag, Js.Str(fleet.Get("o"))) &&
+                BattleArray(fleet, "path").Count == 0 && BattleUnits(fleet).Any(IsSupplyWarship))
+            .Select(fleet => Js.Str(fleet.Get("loc"))).ToHashSet(StringComparer.Ordinal);
+
+        int? coast = null;
         var seen = new HashSet<string>(StringComparer.Ordinal) { location };
         var queue = new Queue<(string Province, int Hops)>();
         queue.Enqueue((location, 0));
@@ -200,6 +207,9 @@ public static partial class Military
             var province = Helpers.P(state, current.Province)!;
             var controller = province["ctl"] as string;
             if (!string.IsNullOrEmpty(controller) && FriendlyLand(state, tag, controller)) return current.Hops;
+            if (coast is null && Js.Truthy(province.Get("sea")) && World.Map.SeaAdj[current.Province].Count > 0 &&
+                !hostileStations.Contains(current.Province))
+                coast = current.Hops;
             foreach (var next in World.Map.Adj[current.Province])
             {
                 if (seen.Contains(next) || enemies.Contains(next) ||
@@ -209,7 +219,27 @@ public static partial class Military
             }
         }
 
-        return null;
+        return coast is not null && CoastalSupplyOpen(state, tag, fleets) ? coast + 3 : null;
+    }
+
+    private static bool IsSupplyWarship(JsObject unit) => Js.Or0(BattleUnitDefinition(unit).Get("a")) > 0;
+
+    private static bool CoastalSupplyOpen(State state, string tag, IEnumerable<JsObject> fleets)
+    {
+        var friendlyPower = 0.0;
+        var hostilePower = 0.0;
+        foreach (var fleetGroup in fleets.GroupBy(fleet => Js.Str(fleet.Get("o"))))
+        {
+            var owner = fleetGroup.Key;
+            var country = Helpers.C(state, owner);
+            var power = Helpers.Sum(fleetGroup.SelectMany(BattleUnits).Where(IsSupplyWarship), unit =>
+                (BattleUnitStat(country, unit, true) + BattleUnitStat(country, unit, false)) *
+                Num(unit.Get("str")) * (.4 + .6 * Num(unit.Get("org"))));
+            if (FriendlyLand(state, tag, owner)) friendlyPower += power;
+            else if (War.Hostile(state, tag, owner)) hostilePower += power;
+        }
+
+        return hostilePower <= friendlyPower * 2.5 + 10;
     }
 
     public static void ApplyLandCasualties(State state, string tag, double casualties)
