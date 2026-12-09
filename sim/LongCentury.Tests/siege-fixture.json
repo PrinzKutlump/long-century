@@ -1,0 +1,422 @@
+[
+  {
+    "name": "fortified-capture",
+    "states": [
+      {
+        "t": 17,
+        "seed": 7,
+        "player": "DEF",
+        "armies": [
+          {"o":"ATK","siege":0.8,"loc":"LON","path":[],"u":[{"k":"inf"},{"k":"art"},{"k":"eng"}]},
+          {"o":"ATK","siege":0.95,"loc":"LON","path":[],"u":[{"k":"inf"}]}
+        ],
+        "prov": {
+          "LON": {"id":"LON","n":"London","o":"DEF","ctl":"DEF","fort":2,"un":95,"pop":25},
+          "MID": {"id":"MID","o":"DEF","pop":975}
+        },
+        "c": {"DEF":{"n":"Defenders","war":[1]},"ATK":{"n":"Attackers","war":[1]}},
+        "wars": [{"id":1,"att":["ATK"],"def":["DEF"],"ws":0}],
+        "msgs": []
+      },
+      {
+        "t": 17,
+        "seed": 470389255,
+        "player": "DEF",
+        "armies": [
+          {
+            "o": "ATK",
+            "siege": 0.9251101628295146,
+            "loc": "LON",
+            "path": [],
+            "u": [{"k":"inf"},{"k":"art"},{"k":"eng"}]
+          },
+          {"o":"ATK","siege":0.9717686083217684,"loc":"LON","path":[],"u":[{"k":"inf"}]}
+        ],
+        "prov": {
+          "LON": {"id":"LON","n":"London","o":"DEF","ctl":"DEF","fort":2,"un":95,"pop":25},
+          "MID": {"id":"MID","o":"DEF","pop":975}
+        },
+        "c": {"DEF":{"n":"Defenders","war":[1]},"ATK":{"n":"Attackers","war":[1]}},
+        "wars": [{"id":1,"att":["ATK"],"def":["DEF"],"ws":0}],
+        "msgs": []
+      },
+      {
+        "t": 18,
+        "seed": 3882205507,
+        "player": "DEF",
+        "armies": [
+          {"o":"ATK","siege":0,"loc":"LON","path":[],"u":[{"k":"inf"},{"k":"art"},{"k":"eng"}]},
+          {"o":"ATK","siege":0.9717686083217684,"loc":"LON","path":[],"u":[{"k":"inf"}]}
+        ],
+        "prov": {
+          "LON": {"id":"LON","n":"London","o":"DEF","ctl":"ATK","fort":2,"un":100,"pop":25},
+          "MID": {"id":"MID","o":"DEF","pop":975}
+        },
+        "c": {"DEF":{"n":"Defenders","war":[1]},"ATK":{"n":"Attackers","war":[1]}},
+        "wars": [{"id":1,"att":["ATK"],"def":["DEF"],"ws":4.5}],
+        "msgs": [{"t":18,"cat":"war","txt":"London falls to Attackers."}],
+        "thr": {
+          "ATK": {
+            "brit": {
+              "t": 18,
+              "fr": {
+                "brit": {
+                  "b": 0,
+                  "w": 0,
+                  "l": 0,
+                  "lost": {"inf":0,"cav":0,"art":0},
+                  "kill": {"inf":0,"cav":0,"art":0},
+                  "taken": ["London"],
+                  "lostP": [],
+                  "why": "our guns shortened the siege of London",
+                  "wt": 0,
+                  "sg": 1
+                }
+              }
+            }
+          },
+          "DEF": {
+            "brit": {
+              "t": 18,
+              "fr": {
+                "brit": {
+                  "b": 0,
+                  "w": 0,
+                  "l": 0,
+                  "lost": {"inf":0,"cav":0,"art":0},
+                  "kill": {"inf":0,"cav":0,"art":0},
+                  "taken": [],
+                  "lostP": ["London"],
+                  "why": "",
+                  "wt": 0,
+                  "sg": 0
+                }
+              }
+            }
+          }
+        }
+      },
+      {
+        "t": 19,
+        "seed": 3882205507,
+        "player": "DEF",
+        "armies": [
+          {"o":"ATK","siege":0,"loc":"LON","path":[],"u":[{"k":"inf"},{"k":"art"},{"k":"eng"}]},
+          {"o":"ATK","siege":0.9717686083217684,"loc":"LON","path":[],"u":[{"k":"inf"}]}
+        ],
+        "prov": {
+          "LON": {"id":"LON","n":"London","o":"DEF","ctl":"ATK","fort":2,"un":100,"pop":25},
+          "MID": {"id":"MID","o":"DEF","pop":975}
+        },
+        "c": {"DEF":{"n":"Defenders","war":[1]},"ATK":{"n":"Attackers","war":[1]}},
+        "wars": [{"id":1,"att":["ATK"],"def":["DEF"],"ws":4.5}],
+        "msgs": [{"t":18,"cat":"war","txt":"London falls to Attackers."}],
+        "thr": {
+          "ATK": {
+            "brit": {
+              "t": 18,
+              "fr": {
+                "brit": {
+                  "b": 0,
+                  "w": 0,
+                  "l": 0,
+                  "lost": {"inf":0,"cav":0,"art":0},
+                  "kill": {"inf":0,"cav":0,"art":0},
+                  "taken": ["London"],
+                  "lostP": [],
+                  "why": "our guns shortened the siege of London",
+                  "wt": 0,
+                  "sg": 1
+                }
+              }
+            }
+          },
+          "DEF": {
+            "brit": {
+              "t": 18,
+              "fr": {
+                "brit": {
+                  "b": 0,
+                  "w": 0,
+                  "l": 0,
+                  "lost": {"inf":0,"cav":0,"art":0},
+                  "kill": {"inf":0,"cav":0,"art":0},
+                  "taken": [],
+                  "lostP": ["London"],
+                  "why": "",
+                  "wt": 0,
+                  "sg": 0
+                }
+              }
+            }
+          }
+        }
+      },
+      {
+        "t": 20,
+        "seed": 3882205507,
+        "player": "DEF",
+        "armies": [
+          {"o":"ATK","siege":0,"loc":"LON","path":[],"u":[{"k":"inf"},{"k":"art"},{"k":"eng"}]},
+          {"o":"ATK","siege":0.9717686083217684,"loc":"LON","path":[],"u":[{"k":"inf"}]}
+        ],
+        "prov": {
+          "LON": {"id":"LON","n":"London","o":"DEF","ctl":"ATK","fort":2,"un":100,"pop":25},
+          "MID": {"id":"MID","o":"DEF","pop":975}
+        },
+        "c": {"DEF":{"n":"Defenders","war":[1]},"ATK":{"n":"Attackers","war":[1]}},
+        "wars": [{"id":1,"att":["ATK"],"def":["DEF"],"ws":4.5}],
+        "msgs": [{"t":18,"cat":"war","txt":"London falls to Attackers."}],
+        "thr": {
+          "ATK": {
+            "brit": {
+              "t": 18,
+              "fr": {
+                "brit": {
+                  "b": 0,
+                  "w": 0,
+                  "l": 0,
+                  "lost": {"inf":0,"cav":0,"art":0},
+                  "kill": {"inf":0,"cav":0,"art":0},
+                  "taken": ["London"],
+                  "lostP": [],
+                  "why": "our guns shortened the siege of London",
+                  "wt": 0,
+                  "sg": 1
+                }
+              }
+            }
+          },
+          "DEF": {
+            "brit": {
+              "t": 18,
+              "fr": {
+                "brit": {
+                  "b": 0,
+                  "w": 0,
+                  "l": 0,
+                  "lost": {"inf":0,"cav":0,"art":0},
+                  "kill": {"inf":0,"cav":0,"art":0},
+                  "taken": [],
+                  "lostP": ["London"],
+                  "why": "",
+                  "wt": 0,
+                  "sg": 0
+                }
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  {
+    "name": "contested",
+    "states": [
+      {
+        "t": 17,
+        "seed": 7,
+        "player": "DEF",
+        "armies": [
+          {"o":"ATK","siege":0.99,"loc":"LON","path":[],"u":[{"k":"art"},{"k":"eng"}]},
+          {"o":"DEF","siege":0,"loc":"LON","path":[],"u":[{"k":"inf"}],"naval":1}
+        ],
+        "prov": {
+          "LON": {"id":"LON","n":"London","o":"DEF","ctl":"DEF","fort":2,"un":95,"pop":25},
+          "MID": {"id":"MID","o":"DEF","pop":975}
+        },
+        "c": {"DEF":{"n":"Defenders","war":[1]},"ATK":{"n":"Attackers","war":[1]}},
+        "wars": [{"id":1,"att":["ATK"],"def":["DEF"],"ws":0}],
+        "msgs": []
+      },
+      {
+        "t": 17,
+        "seed": 7,
+        "player": "DEF",
+        "armies": [
+          {"o":"ATK","siege":0.99,"loc":"LON","path":[],"u":[{"k":"art"},{"k":"eng"}]},
+          {"o":"DEF","siege":0,"loc":"LON","path":[],"u":[{"k":"inf"}],"naval":1}
+        ],
+        "prov": {
+          "LON": {"id":"LON","n":"London","o":"DEF","ctl":"DEF","fort":2,"un":95,"pop":25},
+          "MID": {"id":"MID","o":"DEF","pop":975}
+        },
+        "c": {"DEF":{"n":"Defenders","war":[1]},"ATK":{"n":"Attackers","war":[1]}},
+        "wars": [{"id":1,"att":["ATK"],"def":["DEF"],"ws":0}],
+        "msgs": []
+      }
+    ]
+  },
+  {
+    "name": "retaken",
+    "states": [
+      {
+        "t": 17,
+        "seed": 7,
+        "player": "DEF",
+        "armies": [{"o":"DEF","siege":0.99,"loc":"LON","path":[],"u":[{"k":"inf"}]}],
+        "prov": {
+          "LON": {"id":"LON","n":"London","o":"DEF","ctl":"ATK","fort":2,"un":95,"pop":25},
+          "MID": {"id":"MID","o":"DEF","pop":975}
+        },
+        "c": {"DEF":{"n":"Defenders","war":[1]},"ATK":{"n":"Attackers","war":[1]}},
+        "wars": [{"id":1,"att":["ATK"],"def":["DEF"],"ws":0}],
+        "msgs": []
+      },
+      {
+        "t": 17,
+        "seed": 1892583,
+        "player": "DEF",
+        "armies": [{"o":"DEF","siege":0,"loc":"LON","path":[],"u":[{"k":"inf"}]}],
+        "prov": {
+          "LON": {"id":"LON","n":"London","o":"DEF","ctl":"DEF","fort":2,"un":100,"pop":25},
+          "MID": {"id":"MID","o":"DEF","pop":975}
+        },
+        "c": {"DEF":{"n":"Defenders","war":[1]},"ATK":{"n":"Attackers","war":[1]}},
+        "wars": [{"id":1,"att":["ATK"],"def":["DEF"],"ws":0}],
+        "msgs": [{"t":17,"cat":"war","txt":"London is retaken."}],
+        "thr": {
+          "DEF": {
+            "brit": {
+              "t": 17,
+              "fr": {
+                "brit": {
+                  "b": 0,
+                  "w": 0,
+                  "l": 0,
+                  "lost": {"inf":0,"cav":0,"art":0},
+                  "kill": {"inf":0,"cav":0,"art":0},
+                  "taken": ["London"],
+                  "lostP": [],
+                  "why": "",
+                  "wt": 0,
+                  "sg": 0
+                }
+              }
+            }
+          },
+          "ATK": {
+            "brit": {
+              "t": 17,
+              "fr": {
+                "brit": {
+                  "b": 0,
+                  "w": 0,
+                  "l": 0,
+                  "lost": {"inf":0,"cav":0,"art":0},
+                  "kill": {"inf":0,"cav":0,"art":0},
+                  "taken": [],
+                  "lostP": ["London"],
+                  "why": "",
+                  "wt": 0,
+                  "sg": 0
+                }
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  {
+    "name": "rebels",
+    "states": [
+      {
+        "t": 17,
+        "seed": 7,
+        "player": "DEF",
+        "armies": [{"o":"ATK","siege":0.99,"loc":"LON","path":[],"u":[{"k":"inf"}],"reb":{"vs":"DEF"}}],
+        "prov": {
+          "LON": {"id":"LON","n":"London","o":"DEF","ctl":"DEF","fort":2,"un":95,"pop":25},
+          "MID": {"id":"MID","o":"DEF","pop":975}
+        },
+        "c": {"DEF":{"n":"Defenders","war":[1]},"ATK":{"n":"Attackers","war":[1]}},
+        "wars": [{"id":1,"att":["ATK"],"def":["DEF"],"ws":0}],
+        "msgs": []
+      },
+      {
+        "t": 17,
+        "seed": 1892583,
+        "player": "DEF",
+        "armies": [{"o":"ATK","siege":0,"loc":"LON","path":[],"u":[{"k":"inf"}],"reb":{"vs":"DEF"}}],
+        "prov": {
+          "LON": {"id":"LON","n":"London","o":"DEF","ctl":"REB","fort":2,"un":100,"pop":25},
+          "MID": {"id":"MID","o":"DEF","pop":975}
+        },
+        "c": {"DEF":{"n":"Defenders","war":[1]},"ATK":{"n":"Attackers","war":[1]}},
+        "wars": [{"id":1,"att":["ATK"],"def":["DEF"],"ws":0}],
+        "msgs": [{"t":17,"cat":"war","txt":"London falls to the rebels."}]
+      }
+    ]
+  },
+  {
+    "name": "ineligible",
+    "states": [
+      {
+        "t": 17,
+        "seed": 7,
+        "player": "DEF",
+        "armies": [
+          {"o":"ATK","siege":0.99,"loc":"LON","path":["MID"],"u":[{"k":"inf"}]},
+          {"o":"ATK","siege":0.99,"loc":"LON","path":[],"u":[]},
+          {"o":"ATK","siege":0.99,"loc":"LON","path":[],"u":[{"k":"art"}],"naval":1}
+        ],
+        "prov": {
+          "LON": {"id":"LON","n":"London","o":"DEF","ctl":"DEF","fort":2,"un":95,"pop":25},
+          "MID": {"id":"MID","o":"DEF","pop":975}
+        },
+        "c": {"DEF":{"n":"Defenders","war":[1]},"ATK":{"n":"Attackers","war":[1]}},
+        "wars": [{"id":1,"att":["ATK"],"def":["DEF"],"ws":0}],
+        "msgs": []
+      },
+      {
+        "t": 17,
+        "seed": 7,
+        "player": "DEF",
+        "armies": [
+          {"o":"ATK","siege":0.99,"loc":"LON","path":["MID"],"u":[{"k":"inf"}]},
+          {"o":"ATK","siege":0.99,"loc":"LON","path":[],"u":[]},
+          {"o":"ATK","siege":0.99,"loc":"LON","path":[],"u":[{"k":"art"}],"naval":1}
+        ],
+        "prov": {
+          "LON": {"id":"LON","n":"London","o":"DEF","ctl":"DEF","fort":2,"un":95,"pop":25},
+          "MID": {"id":"MID","o":"DEF","pop":975}
+        },
+        "c": {"DEF":{"n":"Defenders","war":[1]},"ATK":{"n":"Attackers","war":[1]}},
+        "wars": [{"id":1,"att":["ATK"],"def":["DEF"],"ws":0}],
+        "msgs": []
+      }
+    ]
+  },
+  {
+    "name": "no-owner",
+    "states": [
+      {
+        "t": 17,
+        "seed": 7,
+        "player": "DEF",
+        "armies": [{"o":"ATK","siege":0.99,"loc":"LON","path":[],"u":[{"k":"inf"}]}],
+        "prov": {
+          "LON": {"id":"LON","n":"London","o":null,"ctl":"DEF","fort":2,"un":95,"pop":25},
+          "MID": {"id":"MID","o":"DEF","pop":975}
+        },
+        "c": {"DEF":{"n":"Defenders","war":[1]},"ATK":{"n":"Attackers","war":[1]}},
+        "wars": [{"id":1,"att":["ATK"],"def":["DEF"],"ws":0}],
+        "msgs": []
+      },
+      {
+        "t": 17,
+        "seed": 7,
+        "player": "DEF",
+        "armies": [{"o":"ATK","siege":0.99,"loc":"LON","path":[],"u":[{"k":"inf"}]}],
+        "prov": {
+          "LON": {"id":"LON","n":"London","o":null,"ctl":"DEF","fort":2,"un":95,"pop":25},
+          "MID": {"id":"MID","o":"DEF","pop":975}
+        },
+        "c": {"DEF":{"n":"Defenders","war":[1]},"ATK":{"n":"Attackers","war":[1]}},
+        "wars": [{"id":1,"att":["ATK"],"def":["DEF"],"ws":0}],
+        "msgs": []
+      }
+    ]
+  }
+]
