@@ -135,7 +135,15 @@ public static partial class Military
             if (naval && BrigadeCount(army) > 0)
             {
                 var lane = location + ">" + next;
-                if (!Js.StrictEquals(army.Get("_ic"), lane)) army["_ic"] = lane;
+                if (!Js.StrictEquals(army.Get("_ic"), lane))
+                {
+                    army["_ic"] = lane;
+                    if (InterceptLane(state, army, location, next))
+                    {
+                        army["_fought"] = 1.0;
+                        continue;
+                    }
+                }
             }
             var remaining = Num(army.Get("eta")) - 1;
             army["eta"] = remaining;
@@ -191,10 +199,7 @@ public static partial class Military
     // The land branch of the losing-army update in settle (src/mil.js).
     public static void RetreatLandArmy(State state, JsObject army, string battlefield)
     {
-        army["path"] = new List<object?>();
-        army["_lost"] = 1.0;
-        army["dig"] = 0.0;
-        army["bt"] = 0.0;
+        ResetLosingArmy(army);
         var destination = LandRetreatDestination(state, army, battlefield);
         if (destination is not null)
         {
@@ -204,6 +209,14 @@ public static partial class Military
 
         foreach (var unit in ((List<object?>)army["u"]!).Cast<JsObject>())
             unit["str"] = Num(unit.Get("str")) * .3;
+    }
+
+    private static void ResetLosingArmy(JsObject army)
+    {
+        army["path"] = new List<object?>();
+        army["_lost"] = 1.0;
+        army["dig"] = 0.0;
+        army["bt"] = 0.0;
     }
 
     private static bool FriendlyLand(State state, string tag, string other)

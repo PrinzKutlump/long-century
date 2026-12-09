@@ -1,0 +1,467 @@
+[
+  {
+    "name": "retreat to port",
+    "step": "battleTick",
+    "before": {
+      "t": 17,
+      "seed": 7,
+      "player": "HOM",
+      "armies": [
+        {
+          "o": "HOM",
+          "loc": "LON",
+          "u": [{"k":"frig","str":1,"org":1},{"k":"clip","str":1,"org":1}],
+          "naval": 1,
+          "path": [],
+          "hold": 0,
+          "eta": 2
+        },
+        {"o":"FOE","loc":"LON","u":[{"k":"frig","str":0.7,"org":0.3}],"naval":1,"path":[],"hold":0,"eta":2}
+      ],
+      "prov": {
+        "LON": {
+          "id": "LON",
+          "n": "LON",
+          "o": "HOM",
+          "ctl": "HOM",
+          "port": 1,
+          "sea": 1,
+          "pop": 100,
+          "t": "p",
+          "pops": [{"t":"SOL","n":100}]
+        },
+        "PAR": {
+          "id": "PAR",
+          "n": "PAR",
+          "o": "FOE",
+          "ctl": "FOE",
+          "port": 3,
+          "sea": 1,
+          "pop": 100,
+          "t": "p",
+          "pops": [{"t":"SOL","n":100}]
+        }
+      },
+      "c": {
+        "HOM": {"n":"Home","ally":[],"war":[1],"tech":{},"we":0,"stat":{"pop":100}},
+        "FOE": {"n":"Enemy","ally":[],"war":[1],"tech":{},"we":0,"stat":{"pop":100}}
+      },
+      "wars": [{"id":1,"att":["HOM"],"def":["FOE"],"ws":0}],
+      "msgs": []
+    },
+    "after": {
+      "t": 17,
+      "seed": 1579130543,
+      "player": "HOM",
+      "armies": [
+        {
+          "o": "HOM",
+          "loc": "LON",
+          "u": [
+            {"k":"frig","str":0.9949083256057598,"org":0.9851878563076647},
+            {"k":"clip","str":0.9949083256057598,"org":0.9851878563076647}
+          ],
+          "naval": 1,
+          "path": [],
+          "hold": 0,
+          "eta": 2,
+          "_fought": 1,
+          "lnd": 0,
+          "bt": 0
+        },
+        {
+          "o": "FOE",
+          "loc": "PAR",
+          "u": [{"k":"frig","str":0.6802630722694387,"org":0.24258348296563997}],
+          "naval": 1,
+          "path": [],
+          "hold": 0,
+          "eta": 2,
+          "_lost": 1,
+          "dig": 0,
+          "bt": 0,
+          "_fought": 1,
+          "lnd": 0
+        }
+      ],
+      "prov": {
+        "LON": {
+          "id": "LON",
+          "n": "LON",
+          "o": "HOM",
+          "ctl": "HOM",
+          "port": 1,
+          "sea": 1,
+          "pop": 100,
+          "t": "p",
+          "pops": [{"t":"SOL","n":99.96944995363455}]
+        },
+        "PAR": {
+          "id": "PAR",
+          "n": "PAR",
+          "o": "FOE",
+          "ctl": "FOE",
+          "port": 3,
+          "sea": 1,
+          "pop": 100,
+          "t": "p",
+          "pops": [{"t":"SOL","n":99.94078921680831}]
+        }
+      },
+      "c": {
+        "HOM": {"n":"Home","ally":[],"war":[1],"tech":{},"we":0.0006110009273088267,"stat":{"pop":100}},
+        "FOE": {"n":"Enemy","ally":[],"war":[1],"tech":{},"we":0.0011842156638336748,"stat":{"pop":100}}
+      },
+      "wars": [{"id":1,"att":["HOM"],"def":["FOE"],"ws":1.1776323495750511}],
+      "msgs": [],
+      "bt": [],
+      "battles": [{"t":17,"p":"LON","n":"Naval battle of LON","w":"HOM","l":"FOE","la":0,"ld":0,"m":1}]
+    }
+  },
+  {
+    "name": "blocked retreat",
+    "step": "battleTick",
+    "before": {
+      "t": 17,
+      "seed": 7,
+      "player": "HOM",
+      "armies": [
+        {"o":"HOM","loc":"LON","u":[{"k":"frig","str":1,"org":1}],"naval":1,"path":[],"hold":0,"eta":2},
+        {"o":"FOE","loc":"LON","u":[{"k":"frig","str":0.7,"org":0.3}],"naval":1,"path":[],"hold":0,"eta":2}
+      ],
+      "prov": {
+        "LON": {
+          "id": "LON",
+          "n": "LON",
+          "o": "HOM",
+          "ctl": "HOM",
+          "port": 1,
+          "sea": 1,
+          "pop": 100,
+          "t": "p",
+          "pops": [{"t":"SOL","n":100}]
+        },
+        "PAR": {
+          "id": "PAR",
+          "n": "PAR",
+          "o": "FOE",
+          "ctl": "FOE",
+          "port": 3,
+          "sea": 1,
+          "pop": 100,
+          "t": "p",
+          "pops": [{"t":"SOL","n":100}],
+          "waste": true
+        }
+      },
+      "c": {
+        "HOM": {"n":"Home","ally":[],"war":[1],"tech":{},"we":0,"stat":{"pop":100}},
+        "FOE": {"n":"Enemy","ally":[],"war":[1],"tech":{},"we":0,"stat":{"pop":100}}
+      },
+      "wars": [{"id":1,"att":["HOM"],"def":["FOE"],"ws":0}],
+      "msgs": []
+    },
+    "after": {
+      "t": 17,
+      "seed": 794540887,
+      "player": "HOM",
+      "armies": [
+        {
+          "o": "HOM",
+          "loc": "LON",
+          "u": [{"k":"frig","str":0.9903247105216292,"org":0.9718537033356485}],
+          "naval": 1,
+          "path": [],
+          "hold": 0,
+          "eta": 2,
+          "_fought": 1,
+          "lnd": 0,
+          "bt": 0
+        },
+        {
+          "o": "FOE",
+          "loc": "LON",
+          "u": [{"k":"frig","str":0.20412628523678536,"org":0.243042765932464}],
+          "naval": 1,
+          "path": [],
+          "hold": 0,
+          "eta": 2,
+          "_lost": 1,
+          "dig": 0,
+          "bt": 0,
+          "_fought": 1,
+          "lnd": 0
+        }
+      ],
+      "prov": {
+        "LON": {
+          "id": "LON",
+          "n": "LON",
+          "o": "HOM",
+          "ctl": "HOM",
+          "port": 1,
+          "sea": 1,
+          "pop": 100,
+          "t": "p",
+          "pops": [{"t":"SOL","n":99.97097413156489}]
+        },
+        "PAR": {
+          "id": "PAR",
+          "n": "PAR",
+          "o": "FOE",
+          "ctl": "FOE",
+          "port": 3,
+          "sea": 1,
+          "pop": 100,
+          "t": "p",
+          "pops": [{"t":"SOL","n":99.94126285236786}],
+          "waste": true
+        }
+      },
+      "c": {
+        "HOM": {"n":"Home","ally":[],"war":[1],"tech":{},"we":0.0005805173687022491,"stat":{"pop":100}},
+        "FOE": {"n":"Enemy","ally":[],"war":[1],"tech":{},"we":0.0011747429526429286,"stat":{"pop":100}}
+      },
+      "wars": [{"id":1,"att":["HOM"],"def":["FOE"],"ws":1.1762114428964394}],
+      "msgs": [],
+      "bt": [],
+      "battles": [{"t":17,"p":"LON","n":"Naval battle of LON","w":"HOM","l":"FOE","la":0,"ld":0,"m":1}]
+    }
+  },
+  {
+    "name": "stationary patrol",
+    "step": "moveTick",
+    "before": {
+      "t": 17,
+      "seed": 7,
+      "player": "HOM",
+      "armies": [
+        {
+          "o": "HOM",
+          "loc": "LON",
+          "u": [{"k":"frig","str":0.3,"org":0.2}],
+          "naval": 1,
+          "path": ["PAR"],
+          "hold": 0,
+          "eta": 2
+        },
+        {
+          "o": "FOE",
+          "loc": "PAR",
+          "u": [{"k":"frig","str":1,"org":1}],
+          "naval": 1,
+          "path": [],
+          "hold": 0,
+          "eta": 2,
+          "ms": "patrol"
+        }
+      ],
+      "prov": {
+        "LON": {
+          "id": "LON",
+          "n": "LON",
+          "o": "HOM",
+          "ctl": "HOM",
+          "port": 1,
+          "sea": 1,
+          "pop": 100,
+          "t": "p",
+          "pops": [{"t":"SOL","n":100}]
+        },
+        "PAR": {
+          "id": "PAR",
+          "n": "PAR",
+          "o": "FOE",
+          "ctl": "FOE",
+          "port": 3,
+          "sea": 1,
+          "pop": 100,
+          "t": "p",
+          "pops": [{"t":"SOL","n":100}]
+        }
+      },
+      "c": {
+        "HOM": {"n":"Home","ally":[],"war":[1],"tech":{},"we":0,"stat":{"pop":100}},
+        "FOE": {"n":"Enemy","ally":[],"war":[1],"tech":{},"we":0,"stat":{"pop":100}}
+      },
+      "wars": [{"id":1,"att":["HOM"],"def":["FOE"],"ws":0}],
+      "msgs": []
+    },
+    "after": {
+      "t": 17,
+      "seed": 3069989445,
+      "player": "HOM",
+      "armies": [
+        {
+          "o": "HOM",
+          "loc": "LON",
+          "u": [{"k":"frig","str":0.28914697142206297,"org":0.16842755322781955}],
+          "naval": 1,
+          "path": [],
+          "hold": 0,
+          "eta": 2,
+          "dig": 0,
+          "_ic": null,
+          "_lost": 0,
+          "bt": 0,
+          "_fought": 1,
+          "lnd": 0,
+          "dest": null
+        },
+        {
+          "o": "FOE",
+          "loc": "PAR",
+          "u": [{"k":"frig","str":0.9996741485714286,"org":0.9990520685714286}],
+          "naval": 1,
+          "path": [],
+          "hold": 0,
+          "eta": 2,
+          "ms": "patrol",
+          "_fought": 1,
+          "lnd": 0,
+          "bt": 0
+        }
+      ],
+      "prov": {
+        "LON": {
+          "id": "LON",
+          "n": "LON",
+          "o": "HOM",
+          "ctl": "HOM",
+          "port": 1,
+          "sea": 1,
+          "pop": 100,
+          "t": "p",
+          "pops": [{"t":"SOL","n":99.96744091426619}]
+        },
+        "PAR": {
+          "id": "PAR",
+          "n": "PAR",
+          "o": "FOE",
+          "ctl": "FOE",
+          "port": 3,
+          "sea": 1,
+          "pop": 100,
+          "t": "p",
+          "pops": [{"t":"SOL","n":99.99902244571429}]
+        }
+      },
+      "c": {
+        "HOM": {"n":"Home","ally":[],"war":[1],"tech":{},"we":0.000651181714676222,"stat":{"pop":100}},
+        "FOE": {"n":"Enemy","ally":[],"war":[1],"tech":{},"we":0.00001955108571428571,"stat":{"pop":100}}
+      },
+      "wars": [{"id":1,"att":["HOM"],"def":["FOE"],"ws":-1.0976772572014333}],
+      "msgs": [],
+      "battles": [{"t":17,"p":"PAR","n":"Naval battle of PAR","w":"FOE","l":"HOM","la":0,"ld":0,"m":1}]
+    }
+  },
+  {
+    "name": "opposite lane",
+    "step": "moveTick",
+    "before": {
+      "t": 17,
+      "seed": 7,
+      "player": "HOM",
+      "armies": [
+        {"o":"HOM","loc":"LON","u":[{"k":"frig","str":1,"org":1}],"naval":1,"path":["PAR"],"hold":0,"eta":2},
+        {"o":"FOE","loc":"PAR","u":[{"k":"frig","str":1,"org":1}],"naval":1,"path":["LON"],"hold":0,"eta":2}
+      ],
+      "prov": {
+        "LON": {
+          "id": "LON",
+          "n": "LON",
+          "o": "HOM",
+          "ctl": "HOM",
+          "port": 1,
+          "sea": 1,
+          "pop": 100,
+          "t": "p",
+          "pops": [{"t":"SOL","n":100}]
+        },
+        "PAR": {
+          "id": "PAR",
+          "n": "PAR",
+          "o": "FOE",
+          "ctl": "FOE",
+          "port": 3,
+          "sea": 1,
+          "pop": 100,
+          "t": "p",
+          "pops": [{"t":"SOL","n":100}]
+        }
+      },
+      "c": {
+        "HOM": {"n":"Home","ally":[],"war":[1],"tech":{},"we":0,"stat":{"pop":100}},
+        "FOE": {"n":"Enemy","ally":[],"war":[1],"tech":{},"we":0,"stat":{"pop":100}}
+      },
+      "wars": [{"id":1,"att":["HOM"],"def":["FOE"],"ws":0}],
+      "msgs": []
+    },
+    "after": {
+      "t": 17,
+      "seed": 2324260350,
+      "player": "HOM",
+      "armies": [
+        {
+          "o": "HOM",
+          "loc": "PAR",
+          "u": [{"k":"frig","str":0.9597724340792102,"org":0.8829743536849752}],
+          "naval": 1,
+          "path": [],
+          "hold": 0,
+          "eta": 2,
+          "dig": 0,
+          "_ic": null,
+          "_lost": 0,
+          "bt": 0,
+          "_fought": 1,
+          "lnd": 0,
+          "dest": null
+        },
+        {
+          "o": "FOE",
+          "loc": "PAR",
+          "u": [{"k":"frig","str":0.9773740753427432,"org":0.9341791282697989}],
+          "naval": 1,
+          "path": ["LON"],
+          "hold": 0,
+          "eta": 2,
+          "_fought": 1,
+          "lnd": 0,
+          "bt": 0
+        }
+      ],
+      "prov": {
+        "LON": {
+          "id": "LON",
+          "n": "LON",
+          "o": "HOM",
+          "ctl": "HOM",
+          "port": 1,
+          "sea": 1,
+          "pop": 100,
+          "t": "p",
+          "pops": [{"t":"SOL","n":99.87931730223762}]
+        },
+        "PAR": {
+          "id": "PAR",
+          "n": "PAR",
+          "o": "FOE",
+          "ctl": "FOE",
+          "port": 3,
+          "sea": 1,
+          "pop": 100,
+          "t": "p",
+          "pops": [{"t":"SOL","n":99.93212222602823}]
+        }
+      },
+      "c": {
+        "HOM": {"n":"Home","ally":[],"war":[1],"tech":{},"we":0.0024136539552473864,"stat":{"pop":100}},
+        "FOE": {"n":"Enemy","ally":[],"war":[1],"tech":{},"we":0.0013575554794354008,"stat":{"pop":100}}
+      },
+      "wars": [{"id":1,"att":["HOM"],"def":["FOE"],"ws":-1.362048093287108}],
+      "msgs": [],
+      "battles": [{"t":17,"p":"LON","n":"Naval battle of LON","w":"FOE","l":"HOM","la":0,"ld":0,"m":1}]
+    }
+  }
+]
