@@ -89,7 +89,7 @@ public static partial class Military
         var tag = LandArmyTag(fleet);
         var armies = BattleArray(state.G, "armies").Cast<JsObject>();
         bool IsOtherWarFleet(JsObject a) => !ReferenceEquals(a, fleet) && Js.Truthy(a.Get("naval")) &&
-            !Js.Truthy(a.Get("reb")) && BrigadeCount(a) > 0 && BattleUnits(a).Any(IsSupplyWarship);
+            !Js.Truthy(a.Get("reb")) && BrigadeCount(a) > 0 && BattleUnits(a).Any(IsWarship);
 
         foreach (var port in new[] { to, from })
         {

@@ -242,7 +242,7 @@ public static partial class Military
             .Select(other => Js.Str(other.Get("loc"))).ToHashSet(StringComparer.Ordinal);
         var fleets = armies.Where(other => Js.Truthy(other.Get("naval"))).ToArray();
         var hostileStations = fleets.Where(fleet => War.Hostile(state, tag, Js.Str(fleet.Get("o"))) &&
-                BattleArray(fleet, "path").Count == 0 && BattleUnits(fleet).Any(IsSupplyWarship))
+                BattleArray(fleet, "path").Count == 0 && BattleUnits(fleet).Any(IsWarship))
             .Select(fleet => Js.Str(fleet.Get("loc"))).ToHashSet(StringComparer.Ordinal);
 
         int? coast = null;
@@ -269,7 +269,7 @@ public static partial class Military
         return coast is not null && CoastalSupplyOpen(state, tag, fleets) ? coast + 3 : null;
     }
 
-    private static bool IsSupplyWarship(JsObject unit) => Js.Or0(BattleUnitDefinition(unit).Get("a")) > 0;
+    private static bool IsWarship(JsObject unit) => Js.Or0(BattleUnitDefinition(unit).Get("a")) > 0;
 
     private static bool CoastalSupplyOpen(State state, string tag, IEnumerable<JsObject> fleets)
     {
@@ -279,9 +279,8 @@ public static partial class Military
         {
             var owner = fleetGroup.Key;
             var country = Helpers.C(state, owner);
-            var power = Helpers.Sum(fleetGroup.SelectMany(BattleUnits).Where(IsSupplyWarship), unit =>
-                (BattleUnitStat(country, unit, true) + BattleUnitStat(country, unit, false)) *
-                Num(unit.Get("str")) * (.4 + .6 * Num(unit.Get("org"))));
+            var power = Helpers.Sum(fleetGroup.SelectMany(BattleUnits).Where(IsWarship), unit =>
+                MilitaryUnitStrength(country, unit));
             if (FriendlyLand(state, tag, owner)) friendlyPower += power;
             else if (War.Hostile(state, tag, owner)) hostilePower += power;
         }

@@ -16,6 +16,7 @@ public static class Steps
         ["battleTick"] = (state, _) => Military.BattleTick(state),
         ["siegeTick"] = (state, _) => Military.SiegeTick(state),
         ["moveTick"] = (state, _) => Military.MoveArmies(state),
+        ["blockadeMonth"] = (state, _) => Military.BlockadeMonth(state),
         ["mobMonth"] = (state, args) =>
         {
             var country = (JsObject)args[0]!;
