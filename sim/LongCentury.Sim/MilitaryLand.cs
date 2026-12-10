@@ -219,7 +219,7 @@ public static partial class Military
         army["bt"] = 0.0;
     }
 
-    private static bool FriendlyLand(State state, string tag, string other)
+    internal static bool FriendlyLand(State state, string tag, string other)
     {
         if (tag == other) return true;
         var country = Helpers.C(state, tag);
@@ -269,7 +269,7 @@ public static partial class Military
         return coast is not null && CoastalSupplyOpen(state, tag, fleets) ? coast + 3 : null;
     }
 
-    private static bool IsWarship(JsObject unit) => Js.Or0(BattleUnitDefinition(unit).Get("a")) > 0;
+    internal static bool IsWarship(JsObject unit) => Js.Or0(BattleUnitDefinition(unit).Get("a")) > 0;
 
     private static bool CoastalSupplyOpen(State state, string tag, IEnumerable<JsObject> fleets)
     {
