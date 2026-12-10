@@ -1,0 +1,7 @@
+{
+ "id": "A27",
+ "ask": "Game theory in turns: deterrence, coalitions, payoffs, score vs real outcome",
+ "status": "partial",
+ "note": "some in diplo.js; scripted decisions unverified",
+ "probe": "diplo.js::coalition|deterren"
+}

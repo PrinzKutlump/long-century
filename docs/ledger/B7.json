@@ -1,0 +1,7 @@
+{
+ "id": "B7",
+ "ask": "Miller true-Earth map, art, easy navigation",
+ "status": "partial",
+ "probe": "ui5.js::function syncPixiAtlas",
+ "note": "MP and AR tickets; experimental Atlas switch wired in #81; #81 closed 28 Nov; the PixiJS map renderer is now in review as #114 (PR #581); phone check is part of Gate P"
+}

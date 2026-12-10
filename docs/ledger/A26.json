@@ -1,0 +1,7 @@
+{
+ "id": "A26",
+ "ask": "Sounds and music of the era",
+ "status": "partial",
+ "note": "Era sound cues shipped in PR #55. Sound system and era music follow in #143, #94 and #157.",
+ "probe": "ui_audio.js::const SND"
+}

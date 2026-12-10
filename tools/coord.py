@@ -71,7 +71,8 @@ def labels(issue):
 
 
 def load_ledger():
-    return json.load(open(LEDGER, encoding="utf-8"))["items"]
+    import ledger as _ledger
+    return _ledger.load()["items"]
 
 
 def inbox_files():
@@ -424,9 +425,10 @@ def cmd_pr_check(pr_no):
         problems.append("the body has no `Ledger: <id>` (or `Ledger: plan <PLAN-ID>`) line")
     if not re.search(r"^\s*\**Agent\**\s*:\s*(codex|claude|kimi|aistudio|deepseek|owner)\b", body, re.I | re.M):
         problems.append("the body has no `Agent: codex|claude|kimi|aistudio|deepseek|owner` line")
-    base = subprocess.run(["git", "show", f"origin/{pr['base']['ref']}:{LEDGER}"], capture_output=True, text=True)
-    if base.returncode == 0 and "Owner-approved ledger change" not in body:
-        problems += removed_or_weakened(json.loads(base.stdout)["items"], load_ledger())
+    import ledger as _ledger
+    base_items = list(_ledger.load_git_items(f"origin/{pr['base']['ref']}").values())
+    if base_items and "Owner-approved ledger change" not in body:
+        problems += removed_or_weakened(base_items, load_ledger())
     for p in problems:
         print("FAIL", p)
     print("pr-check ok" if not problems else f"{len(problems)} problem(s); rules in docs/COORDINATION.md §3")

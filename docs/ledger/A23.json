@@ -1,0 +1,7 @@
+{
+ "id": "A23",
+ "ask": "Taxes by category with sector effects",
+ "status": "partial",
+ "note": "tax change moves income (PR #35 probe); categories per sector unverified",
+ "probe": "econ.js::tax"
+}

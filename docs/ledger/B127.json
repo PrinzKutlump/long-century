@@ -1,0 +1,7 @@
+{
+ "id": "B127",
+ "ask": "Keep the coordination board clean: planner triage of owner asks and ledger rows that have no ticket, every session (owner's standing rule, docs/COORDINATION.md section 3 step 3)",
+ "status": "unverified",
+ "note": "from project planner rule, Claude chat 6 Dec 2026 (coordinator relay) Ticket: #837.",
+ "waits": "Standing planner duty (docs/COORDINATION.md section 3 step 3), not one build item; tools/coord.py audit checks it every session."
+}

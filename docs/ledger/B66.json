@@ -1,0 +1,7 @@
+{
+ "id": "B66",
+ "ask": "Visible mobile usability fixes alongside the nightly work: default PixiJS map, reachable Research, usable build menu, sheets that leave the map visible, and simpler building orders",
+ "status": "unverified",
+ "note": "M0 in docs/PLAN_1_0.md. Map, Research, sheets and simpler building landed via #225, #213, #212 and #226. Build menu landed in #288; owner check on the A56 is ticket #320.",
+ "waits": "Owner check on the Galaxy A56 is ticket #320, reopened for the owner to tick."
+}

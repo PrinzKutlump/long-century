@@ -1,0 +1,7 @@
+{
+ "id": "A30",
+ "ask": "Citizenship policy, influence, war goals, crises, army supply",
+ "status": "partial",
+ "note": "some present",
+ "probe": "defs.js::citizen"
+}
