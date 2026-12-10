@@ -367,7 +367,7 @@ public static partial class Military
             Js.Truthy(((JsObject)units[Js.Str(order.Get("k"))]!).Get("cap")));
     }
 
-    private static double SupplyLimit(JsObject province)
+    internal static double SupplyLimit(JsObject province)
     {
         var terrain = (JsObject)((JsObject)Tables.Get("TERRAIN")!)[Js.Str(province.Get("t"))]!;
         var baseLimit = Js.Truthy(terrain.Get("sup")) ? Num(terrain.Get("sup")) : 6;

@@ -14,7 +14,7 @@ public static partial class Military
         public readonly Dictionary<string, double> FleetStrength = new(StringComparer.Ordinal);
     }
 
-    private static double MilitaryUnitStrength(JsObject? country, JsObject unit) =>
+    internal static double MilitaryUnitStrength(JsObject? country, JsObject unit) =>
         (BattleUnitStat(country, unit, true) + BattleUnitStat(country, unit, false)) *
         Num(unit.Get("str")) * (.4 + .6 * Num(unit.Get("org")));
 
