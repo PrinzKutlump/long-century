@@ -121,6 +121,62 @@ public static partial class Theatre
         RunOrders(state, tag, region, null);
     }
 
+    // The monthly caller synchronizes theatre assignments before running this country.
+    public static void RunLandOrders(State state, JsObject country)
+    {
+        var context = BuildContext(state, country);
+        if (context.Armies.Length == 0) return;
+        var assigned = AssignTheatreLeaders(context);
+        Military.AssignAiLeaders(country, context.Armies.Where(a => !assigned.Contains(Js.Str(a.Get("th")))));
+        if (Js.Truthy(country.Get("ai"))) ApplyAiStances(context);
+
+        var regions = context.Armies.Select(a => Js.Str(a.Get("th"))).Where(r => FindRegion(r) is not null)
+            .Distinct(StringComparer.Ordinal);
+        foreach (var region in regions)
+        {
+            Get(state, context.Tag, region, true);
+            RunOrders(state, context.Tag, region, context);
+        }
+    }
+
+    private static HashSet<string> AssignTheatreLeaders(LandContext context)
+    {
+        var assigned = new HashSet<string>(StringComparer.Ordinal);
+        var leaders = context.Country["leaders"] as List<object?> ?? new List<object?>();
+        context.Country["leaders"] = leaders;
+        if ((context.State.G["th"] as JsObject)?[context.Tag] is not JsObject theatres) return assigned;
+        foreach (var (region, entry) in theatres)
+        {
+            var theatre = (JsObject)entry!;
+            var requested = theatre.Get("gen");
+            if (!Js.Truthy(requested)) continue;
+            var largest = context.Armies.Where(a => Js.StrictEquals(a.Get("th"), region) &&
+                !Js.Truthy(a.Get("bt")) && ArmyUnits(a).Count > 0).MaxBy(a => ArmyUnits(a).Count);
+            if (largest is null) continue;
+
+            var general = leaders.Cast<JsObject>().FirstOrDefault(g => Js.StrictEquals(g.Get("id"), requested));
+            JsObject? source = null;
+            if (general is null)
+            {
+                source = context.Armies.FirstOrDefault(a => a["gen"] is JsObject g && Js.StrictEquals(g.Get("id"), requested));
+                general = source?["gen"] as JsObject;
+            }
+            if (general is null)
+            {
+                theatre["gen"] = "";
+                continue;
+            }
+
+            assigned.Add(region);
+            if (largest["gen"] is JsObject current && Js.StrictEquals(current.Get("id"), requested)) continue;
+            if (source is null) leaders.Remove(general);
+            else source["gen"] = null;
+            if (largest["gen"] is JsObject replaced) leaders.Add(replaced);
+            largest["gen"] = general;
+        }
+        return assigned;
+    }
+
     private static void RunOrders(State state, string tag, string region, LandContext? existing)
     {
         var country = Helpers.C(state, tag);

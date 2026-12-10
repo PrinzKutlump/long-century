@@ -22,6 +22,12 @@ public sealed class TheatreOrdersTests
             var region = Js.Str(fixture.Get("region"));
             Theatre.ExecuteOrders(state, "HOM", region);
             Assert.Equal(Expand((JsObject)fixture["after"]!).FullText(), state.FullText());
+            if (fixture["evaluation"] is JsObject evaluation)
+            {
+                Assert.Equal(Canon.Write(evaluation), Canon.Write(Theatre.Evaluate(state, "HOM", region)));
+                Theatre.ApplyAiStances(state, Helpers.C(state, "HOM")!);
+                Assert.Equal(Expand((JsObject)fixture["afterStances"]!).FullText(), state.FullText());
+            }
         }
     }
 
