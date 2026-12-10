@@ -13,6 +13,11 @@ public static class Steps
 {
     public static readonly Dictionary<string, Action<State, List<object?>>> Ported = new(StringComparer.Ordinal)
     {
+        ["battleTick"] = (state, _) => Military.BattleTick(state),
+        ["siegeTick"] = (state, _) => Military.SiegeTick(state),
+        ["moveTick"] = (state, _) => Military.MoveArmies(state),
+        ["blockadeMonth"] = (state, _) => Military.BlockadeMonth(state),
+        ["thGet"] = (state, args) => Theatre.Get(state, Js.Str(args[0]), Js.Str(args[1]), args.Count > 2 && Js.Truthy(args[2])),
         ["mobMonth"] = (state, args) =>
         {
             var country = (JsObject)args[0]!;

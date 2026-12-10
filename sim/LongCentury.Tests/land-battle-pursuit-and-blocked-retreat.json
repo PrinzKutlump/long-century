@@ -1,0 +1,140 @@
+[
+  {
+    "t": 17,
+    "seed": 7,
+    "player": "ATK",
+    "armies": [
+      {
+        "id": 1,
+        "o": "ATK",
+        "u": [{"k":"inf","str":0.04,"org":0},{"k":"cav","str":0.2,"org":0.01}],
+        "loc": "LON",
+        "path": ["MID"]
+      },
+      {
+        "id": 2,
+        "o": "DEF",
+        "u": [{"k":"cav","str":1,"org":1},{"k":"inf","str":1,"org":1},{"k":"art","str":1,"org":1}],
+        "loc": "LON",
+        "path": ["MID"],
+        "dig": 3
+      }
+    ],
+    "prov": {
+      "LON": {"id":"LON","o":"DEF","ctl":"DEF","t":"p","fort":2,"n":"LON","pops":[{"t":"SOL","n":100}]},
+      "MID": {"id":"MID","o":"DEF","ctl":"DEF","t":"p","fort":0,"n":"MID","pops":[{"t":"SOL","n":100}]}
+    },
+    "c": {
+      "ATK": {"tag":"ATK","n":"Attackers","civ":1,"ally":[],"war":[1],"tech":{},"we":0,"stat":{"pop":3500}},
+      "DEF": {"tag":"DEF","n":"Defenders","civ":1,"ally":[],"war":[1],"tech":{},"we":0,"stat":{"pop":3500}}
+    },
+    "wars": [{"id":1,"att":["ATK"],"def":["DEF"],"ws":0}],
+    "msgs": [],
+    "battles": []
+  },
+  {
+    "t": 17,
+    "seed": 2854842367,
+    "player": "ATK",
+    "armies": [
+      {
+        "id": 1,
+        "o": "ATK",
+        "u": [{"k":"inf","str":0.011691338228671811,"org":0},{"k":"cav","str":0.05850177469274495,"org":0.01}],
+        "loc": "LON",
+        "path": [],
+        "_lost": 1,
+        "dig": 0,
+        "bt": 0,
+        "_fought": 1,
+        "lnd": 0
+      },
+      {
+        "id": 2,
+        "o": "DEF",
+        "u": [
+          {"k":"cav","str":0.9998847083289125,"org":0.9965063129973475},
+          {"k":"inf","str":0.9998847083289125,"org":0.9965063129973475},
+          {"k":"art","str":0.9998847083289125,"org":0.9965063129973475}
+        ],
+        "loc": "LON",
+        "path": ["MID"],
+        "dig": 3,
+        "_fought": 1,
+        "lnd": 0,
+        "bt": 0
+      }
+    ],
+    "prov": {
+      "LON": {"id":"LON","o":"DEF","ctl":"DEF","t":"p","fort":2,"n":"LON","pops":[{"t":"SOL","n":99.9994811874801}]},
+      "MID": {"id":"MID","o":"DEF","ctl":"DEF","t":"p","fort":0,"n":"MID","pops":[{"t":"SOL","n":99.9994811874801}]}
+    },
+    "c": {
+      "ATK": {
+        "tag": "ATK",
+        "n": "Attackers",
+        "civ": 1,
+        "ally": [],
+        "war": [1],
+        "tech": {},
+        "we": 0.0003613774157166481,
+        "stat": {"pop":3500}
+      },
+      "DEF": {
+        "tag": "DEF",
+        "n": "Defenders",
+        "civ": 1,
+        "ally": [],
+        "war": [1],
+        "tech": {},
+        "we": 0.000020752500795755973,
+        "stat": {"pop":3500}
+      }
+    },
+    "wars": [{"id":1,"att":["ATK"],"def":["DEF"],"ws":-1.0542066123574971}],
+    "msgs": [{"t":17,"cat":"war","txt":"Battle of LON: Defenders defeats Attackers (0k against 0k lost)."}],
+    "battles": [{"t":17,"p":"LON","n":"Battle of LON","w":"DEF","l":"ATK","la":0,"ld":0,"m":1}],
+    "bt": [],
+    "bs": {"n":1,"m":1},
+    "thr": {
+      "ATK": {
+        "brit": {
+          "t": 17,
+          "fr": {
+            "brit": {
+              "b": 1,
+              "w": 0,
+              "l": 1,
+              "lost": {"inf":0.0010288725710939615,"cav":0.00499408435751684,"art":0},
+              "kill": {"inf":0.00011529167108753319,"cav":0.00011529167108753319,"art":0.00011529167108753319},
+              "taken": [],
+              "lostP": [],
+              "why": "outnumbered 1.5 to 1 on the plains",
+              "wt": 5,
+              "sg": 0
+            }
+          }
+        }
+      },
+      "DEF": {
+        "brit": {
+          "t": 17,
+          "fr": {
+            "brit": {
+              "b": 1,
+              "w": 1,
+              "l": 0,
+              "lost": {"inf":0.00011529167108753319,"cav":0.00011529167108753319,"art":0.00011529167108753319},
+              "kill": {"inf":0.0010288725710939615,"cav":0.00499408435751684,"art":0},
+              "taken": [],
+              "lostP": [],
+              "why": "our trenches held on the plains",
+              "wt": 5,
+              "sg": 0
+            }
+          }
+        }
+      }
+    }
+  }
+]

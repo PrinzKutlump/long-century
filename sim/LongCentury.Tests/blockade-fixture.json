@@ -1,0 +1,316 @@
+[
+  {
+    "name": "strongest fleet and occupied port",
+    "before": {
+      "t": 17,
+      "seed": 7,
+      "player": "DEF",
+      "armies": [
+        {"o":"ATK","loc":"LON","naval":1,"path":[],"u":[{"k":"frig","str":0.5,"org":1}]},
+        {"o":"FOE","loc":"LON","naval":1,"path":[],"u":[{"k":"frig","str":1,"org":1}]},
+        {"o":"ATK","loc":"MID","naval":1,"path":[],"u":[{"k":"frig","str":1,"org":1}]}
+      ],
+      "prov": {
+        "LON": {"id":"LON","o":"DEF","ctl":"DEF","sea":1,"pop":70},
+        "MID": {"id":"MID","o":"DEF","ctl":"ATK","sea":1,"pop":30},
+        "SCO": {"id":"SCO","o":"DEF","ctl":"DEF","sea":1,"pop":90,"waste":1}
+      },
+      "c": {
+        "DEF": {"n":"Defenders","war":[1,2],"alive":1,"ally":[],"tech":{}},
+        "ATK": {"n":"Attackers","war":[1],"alive":1,"ally":[],"tech":{}},
+        "FOE": {"n":"Enemy","war":[2],"alive":1,"ally":[],"tech":{}},
+        "DEAD": {"n":"Dead","war":[],"alive":0,"ally":[],"tech":{}}
+      },
+      "wars": [{"id":1,"att":["ATK"],"def":["DEF"],"ws":0},{"id":2,"att":["FOE"],"def":["DEF"],"ws":0}],
+      "msgs": []
+    },
+    "after": {
+      "t": 17,
+      "seed": 7,
+      "player": "DEF",
+      "armies": [
+        {"o":"ATK","loc":"LON","naval":1,"path":[],"u":[{"k":"frig","str":0.5,"org":1}]},
+        {"o":"FOE","loc":"LON","naval":1,"path":[],"u":[{"k":"frig","str":1,"org":1}]},
+        {"o":"ATK","loc":"MID","naval":1,"path":[],"u":[{"k":"frig","str":1,"org":1}]}
+      ],
+      "prov": {
+        "LON": {"id":"LON","o":"DEF","ctl":"DEF","sea":1,"pop":70},
+        "MID": {"id":"MID","o":"DEF","ctl":"ATK","sea":1,"pop":30},
+        "SCO": {"id":"SCO","o":"DEF","ctl":"DEF","sea":1,"pop":90,"waste":1}
+      },
+      "c": {
+        "DEF": {
+          "n": "Defenders",
+          "war": [1,2],
+          "alive": 1,
+          "ally": [],
+          "tech": {},
+          "blk": {"share":0.7,"by":"FOE"},
+          "access": 0.405
+        },
+        "ATK": {"n":"Attackers","war":[1],"alive":1,"ally":[],"tech":{},"blk":{"share":0,"by":null},"access":1},
+        "FOE": {
+          "n": "Enemy",
+          "war": [2],
+          "alive": 1,
+          "ally": [],
+          "tech": {},
+          "blkIn": 0.7,
+          "blk": {"share":0,"by":null},
+          "access": 1
+        },
+        "DEAD": {"n":"Dead","war":[],"alive":0,"ally":[],"tech":{}}
+      },
+      "wars": [{"id":1,"att":["ATK"],"def":["DEF"],"ws":0},{"id":2,"att":["FOE"],"def":["DEF"],"ws":0.7}],
+      "msgs": [{"t":17,"cat":"war","txt":"Our ports are blockaded by Enemy: trade is strangled."}]
+    },
+    "arrival": false
+  },
+  {
+    "name": "friendly protection and moving fleet",
+    "before": {
+      "t": 17,
+      "seed": 7,
+      "player": "DEF",
+      "armies": [
+        {"o":"ATK","loc":"LON","naval":1,"path":[],"u":[{"k":"frig","str":1,"org":1}]},
+        {"o":"DEF","loc":"LON","naval":1,"path":[],"u":[{"k":"frig","str":1,"org":1}]},
+        {"o":"FOE","loc":"MID","naval":1,"path":["LON"],"u":[{"k":"frig","str":1,"org":1}]}
+      ],
+      "prov": {
+        "LON": {"id":"LON","o":"DEF","ctl":"DEF","sea":1,"pop":70},
+        "MID": {"id":"MID","o":"DEF","ctl":"DEF","sea":1,"pop":30}
+      },
+      "c": {
+        "DEF": {"n":"Defenders","war":[1,2],"alive":1,"ally":[],"tech":{},"blk":{"share":0.7,"by":"ATK"}},
+        "ATK": {"n":"Attackers","war":[1],"alive":1,"ally":[],"tech":{}},
+        "FOE": {"n":"Enemy","war":[2],"alive":1,"ally":[],"tech":{}},
+        "DEAD": {"n":"Dead","war":[],"alive":0,"ally":[],"tech":{}}
+      },
+      "wars": [{"id":1,"att":["ATK"],"def":["DEF"],"ws":0},{"id":2,"att":["FOE"],"def":["DEF"],"ws":0}],
+      "msgs": []
+    },
+    "after": {
+      "t": 17,
+      "seed": 7,
+      "player": "DEF",
+      "armies": [
+        {"o":"ATK","loc":"LON","naval":1,"path":[],"u":[{"k":"frig","str":1,"org":1}]},
+        {"o":"DEF","loc":"LON","naval":1,"path":[],"u":[{"k":"frig","str":1,"org":1}]},
+        {"o":"FOE","loc":"MID","naval":1,"path":["LON"],"u":[{"k":"frig","str":1,"org":1}]}
+      ],
+      "prov": {
+        "LON": {"id":"LON","o":"DEF","ctl":"DEF","sea":1,"pop":70},
+        "MID": {"id":"MID","o":"DEF","ctl":"DEF","sea":1,"pop":30}
+      },
+      "c": {
+        "DEF": {"n":"Defenders","war":[1,2],"alive":1,"ally":[],"tech":{},"blk":{"share":0,"by":null},"access":1},
+        "ATK": {"n":"Attackers","war":[1],"alive":1,"ally":[],"tech":{},"blk":{"share":0,"by":null},"access":1},
+        "FOE": {"n":"Enemy","war":[2],"alive":1,"ally":[],"tech":{},"blk":{"share":0,"by":null},"access":1},
+        "DEAD": {"n":"Dead","war":[],"alive":0,"ally":[],"tech":{}}
+      },
+      "wars": [{"id":1,"att":["ATK"],"def":["DEF"],"ws":0},{"id":2,"att":["FOE"],"def":["DEF"],"ws":0}],
+      "msgs": [{"t":17,"cat":"war","txt":"The blockade of our ports is lifted."}]
+    },
+    "arrival": false
+  },
+  {
+    "name": "transport and rebels excluded",
+    "before": {
+      "t": 17,
+      "seed": 7,
+      "player": "DEF",
+      "armies": [
+        {"o":"ATK","loc":"LON","naval":1,"path":[],"u":[{"k":"clip","str":1,"org":1}]},
+        {"o":"FOE","loc":"LON","naval":1,"path":[],"u":[{"k":"frig","str":1,"org":1}],"reb":{"vs":"DEF"}}
+      ],
+      "prov": {"LON":{"id":"LON","o":"DEF","ctl":"DEF","sea":1,"pop":100}},
+      "c": {
+        "DEF": {"n":"Defenders","war":[1,2],"alive":1,"ally":[],"tech":{}},
+        "ATK": {"n":"Attackers","war":[1],"alive":1,"ally":[],"tech":{}},
+        "FOE": {"n":"Enemy","war":[2],"alive":1,"ally":[],"tech":{}},
+        "DEAD": {"n":"Dead","war":[],"alive":0,"ally":[],"tech":{}}
+      },
+      "wars": [{"id":1,"att":["ATK"],"def":["DEF"],"ws":0},{"id":2,"att":["FOE"],"def":["DEF"],"ws":0}],
+      "msgs": []
+    },
+    "after": {
+      "t": 17,
+      "seed": 7,
+      "player": "DEF",
+      "armies": [
+        {"o":"ATK","loc":"LON","naval":1,"path":[],"u":[{"k":"clip","str":1,"org":1}]},
+        {"o":"FOE","loc":"LON","naval":1,"path":[],"u":[{"k":"frig","str":1,"org":1}],"reb":{"vs":"DEF"}}
+      ],
+      "prov": {"LON":{"id":"LON","o":"DEF","ctl":"DEF","sea":1,"pop":100}},
+      "c": {
+        "DEF": {"n":"Defenders","war":[1,2],"alive":1,"ally":[],"tech":{},"blk":{"share":0,"by":null},"access":1},
+        "ATK": {"n":"Attackers","war":[1],"alive":1,"ally":[],"tech":{},"blk":{"share":0,"by":null},"access":1},
+        "FOE": {"n":"Enemy","war":[2],"alive":1,"ally":[],"tech":{},"blk":{"share":0,"by":null},"access":1},
+        "DEAD": {"n":"Dead","war":[],"alive":0,"ally":[],"tech":{}}
+      },
+      "wars": [{"id":1,"att":["ATK"],"def":["DEF"],"ws":0},{"id":2,"att":["FOE"],"def":["DEF"],"ws":0}],
+      "msgs": []
+    },
+    "arrival": false
+  },
+  {
+    "name": "player blocks enemy",
+    "before": {
+      "t": 17,
+      "seed": 7,
+      "player": "ATK",
+      "armies": [{"o":"ATK","loc":"LON","naval":1,"path":[],"u":[{"k":"frig","str":1,"org":1}]}],
+      "prov": {"LON":{"id":"LON","o":"DEF","ctl":"DEF","sea":1,"pop":100}},
+      "c": {
+        "DEF": {"n":"Defenders","war":[1,2],"alive":1,"ally":[],"tech":{}},
+        "ATK": {"n":"Attackers","war":[1],"alive":1,"ally":[],"tech":{}},
+        "FOE": {"n":"Enemy","war":[2],"alive":1,"ally":[],"tech":{}},
+        "DEAD": {"n":"Dead","war":[],"alive":0,"ally":[],"tech":{}}
+      },
+      "wars": [{"id":1,"att":["ATK"],"def":["DEF"],"ws":0},{"id":2,"att":["FOE"],"def":["DEF"],"ws":0}],
+      "msgs": []
+    },
+    "after": {
+      "t": 17,
+      "seed": 7,
+      "player": "ATK",
+      "armies": [{"o":"ATK","loc":"LON","naval":1,"path":[],"u":[{"k":"frig","str":1,"org":1}]}],
+      "prov": {"LON":{"id":"LON","o":"DEF","ctl":"DEF","sea":1,"pop":100}},
+      "c": {
+        "DEF": {
+          "n": "Defenders",
+          "war": [1,2],
+          "alive": 1,
+          "ally": [],
+          "tech": {},
+          "blk": {"share":1,"by":"ATK"},
+          "access": 0.15000000000000002
+        },
+        "ATK": {
+          "n": "Attackers",
+          "war": [1],
+          "alive": 1,
+          "ally": [],
+          "tech": {},
+          "blkIn": 1,
+          "blk": {"share":0,"by":null},
+          "access": 1
+        },
+        "FOE": {"n":"Enemy","war":[2],"alive":1,"ally":[],"tech":{},"blk":{"share":0,"by":null},"access":1},
+        "DEAD": {"n":"Dead","war":[],"alive":0,"ally":[],"tech":{}}
+      },
+      "wars": [{"id":1,"att":["ATK"],"def":["DEF"],"ws":1},{"id":2,"att":["FOE"],"def":["DEF"],"ws":0}],
+      "msgs": [{"t":17,"cat":"war","txt":"Our fleet now blockades Defenders."}]
+    },
+    "arrival": false
+  },
+  {
+    "name": "zero strength blockade",
+    "before": {
+      "t": 17,
+      "seed": 7,
+      "player": "DEF",
+      "armies": [{"o":"ATK","loc":"LON","naval":1,"path":[],"u":[{"k":"frig","str":0,"org":1}]}],
+      "prov": {"LON":{"id":"LON","o":"DEF","ctl":"DEF","sea":1,"pop":100}},
+      "c": {
+        "DEF": {"n":"Defenders","war":[1,2],"alive":1,"ally":[],"tech":{}},
+        "ATK": {"n":"Attackers","war":[1],"alive":1,"ally":[],"tech":{}},
+        "FOE": {"n":"Enemy","war":[2],"alive":1,"ally":[],"tech":{}},
+        "DEAD": {"n":"Dead","war":[],"alive":0,"ally":[],"tech":{}}
+      },
+      "wars": [{"id":1,"att":["ATK"],"def":["DEF"],"ws":0},{"id":2,"att":["FOE"],"def":["DEF"],"ws":0}],
+      "msgs": []
+    },
+    "after": {
+      "t": 17,
+      "seed": 7,
+      "player": "DEF",
+      "armies": [{"o":"ATK","loc":"LON","naval":1,"path":[],"u":[{"k":"frig","str":0,"org":1}]}],
+      "prov": {"LON":{"id":"LON","o":"DEF","ctl":"DEF","sea":1,"pop":100}},
+      "c": {
+        "DEF": {
+          "n": "Defenders",
+          "war": [1,2],
+          "alive": 1,
+          "ally": [],
+          "tech": {},
+          "blk": {"share":1,"by":null},
+          "access": 0.15000000000000002
+        },
+        "ATK": {"n":"Attackers","war":[1],"alive":1,"ally":[],"tech":{},"blk":{"share":0,"by":null},"access":1},
+        "FOE": {"n":"Enemy","war":[2],"alive":1,"ally":[],"tech":{},"blk":{"share":0,"by":null},"access":1},
+        "DEAD": {"n":"Dead","war":[],"alive":0,"ally":[],"tech":{}}
+      },
+      "wars": [{"id":1,"att":["ATK"],"def":["DEF"],"ws":0},{"id":2,"att":["FOE"],"def":["DEF"],"ws":0}],
+      "msgs": [{"t":17,"cat":"war","txt":"Our ports are blockaded by null: trade is strangled."}]
+    },
+    "arrival": false
+  },
+  {
+    "name": "arriving fleet starts blockade",
+    "before": {
+      "t": 17,
+      "seed": 7,
+      "player": "ATK",
+      "armies": [{"o":"ATK","loc":"PAR","naval":1,"path":["LON"],"u":[{"k":"frig","str":1,"org":1}],"eta":1}],
+      "prov": {"LON":{"id":"LON","o":"DEF","ctl":"DEF","sea":1,"pop":100}},
+      "c": {
+        "DEF": {"n":"Defenders","war":[1,2],"alive":1,"ally":[],"tech":{}},
+        "ATK": {"n":"Attackers","war":[1],"alive":1,"ally":[],"tech":{}},
+        "FOE": {"n":"Enemy","war":[2],"alive":1,"ally":[],"tech":{}},
+        "DEAD": {"n":"Dead","war":[],"alive":0,"ally":[],"tech":{}}
+      },
+      "wars": [{"id":1,"att":["ATK"],"def":["DEF"],"ws":0},{"id":2,"att":["FOE"],"def":["DEF"],"ws":0}],
+      "msgs": []
+    },
+    "after": {
+      "t": 17,
+      "seed": 7,
+      "player": "ATK",
+      "armies": [
+        {
+          "o": "ATK",
+          "loc": "LON",
+          "naval": 1,
+          "path": [],
+          "u": [{"k":"frig","str":1,"org":1}],
+          "eta": 0,
+          "dig": 0,
+          "_ic": null,
+          "siege": 0,
+          "_mv": 1,
+          "dest": null
+        }
+      ],
+      "prov": {"LON":{"id":"LON","o":"DEF","ctl":"DEF","sea":1,"pop":100}},
+      "c": {
+        "DEF": {
+          "n": "Defenders",
+          "war": [1,2],
+          "alive": 1,
+          "ally": [],
+          "tech": {},
+          "blk": {"share":1,"by":"ATK"},
+          "access": 0.15000000000000002
+        },
+        "ATK": {
+          "n": "Attackers",
+          "war": [1],
+          "alive": 1,
+          "ally": [],
+          "tech": {},
+          "blkIn": 1,
+          "blk": {"share":0,"by":null},
+          "access": 1
+        },
+        "FOE": {"n":"Enemy","war":[2],"alive":1,"ally":[],"tech":{},"blk":{"share":0,"by":null},"access":1},
+        "DEAD": {"n":"Dead","war":[],"alive":0,"ally":[],"tech":{}}
+      },
+      "wars": [{"id":1,"att":["ATK"],"def":["DEF"],"ws":1},{"id":2,"att":["FOE"],"def":["DEF"],"ws":0}],
+      "msgs": [{"t":17,"cat":"war","txt":"Our fleet now blockades Defenders."}],
+      "bt": []
+    },
+    "arrival": true
+  }
+]

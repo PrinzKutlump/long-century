@@ -1,0 +1,86 @@
+{
+  "name": "reserved capacity",
+  "target": "PAR",
+  "before": {
+    "t": 17,
+    "player": "HOME",
+    "seed": 7,
+    "armies": [
+      {"id":1,"o":"HOME","loc":"LON","path":[],"dig":2,"hold":1,"siege":0,"u":[{"k":"inf","str":1,"org":1}]},
+      {
+        "id": 2,
+        "o": "HOME",
+        "naval": 1,
+        "loc": "LON",
+        "path": [],
+        "hold": 0,
+        "eta": 50,
+        "u": [{"k":"clip","str":1,"org":1}]
+      },
+      {
+        "id": 3,
+        "o": "HOME",
+        "loc": "LON",
+        "path": [],
+        "dig": 2,
+        "hold": 1,
+        "siege": 0,
+        "u": [{"k":"inf","str":1,"org":1}],
+        "tr": {"p":"LON","n":3}
+      }
+    ],
+    "prov": {
+      "LON": {"id":"LON","n":"LON","t":"p","sea":1,"o":"HOME","ctl":"HOME","rail":0,"fort":0},
+      "PAR": {"id":"PAR","n":"PAR","t":"p","sea":1,"o":"FOE","ctl":"FOE","rail":0,"fort":0}
+    },
+    "c": {"HOME":{"tech":{},"ally":[],"war":[1]},"FOE":{"tech":{},"ally":[],"war":[1]}},
+    "wars": [{"id":1,"att":["HOME"],"def":["FOE"]}],
+    "msgs": []
+  },
+  "check": {
+    "ok": 0,
+    "port": "LON",
+    "need": 1,
+    "have": 0,
+    "txt": "Crossing water from LON needs room for 1 brigades; the transports there have room for 0. Build transports in that port."
+  },
+  "capacity": 3,
+  "ok": false,
+  "ordered": {
+    "t": 17,
+    "player": "HOME",
+    "seed": 7,
+    "armies": [
+      {"id":1,"o":"HOME","loc":"LON","path":[],"dig":2,"hold":1,"siege":0,"u":[{"k":"inf","str":1,"org":1}]},
+      {
+        "id": 2,
+        "o": "HOME",
+        "naval": 1,
+        "loc": "LON",
+        "path": [],
+        "hold": 0,
+        "eta": 50,
+        "u": [{"k":"clip","str":1,"org":1}]
+      },
+      {
+        "id": 3,
+        "o": "HOME",
+        "loc": "LON",
+        "path": [],
+        "dig": 2,
+        "hold": 1,
+        "siege": 0,
+        "u": [{"k":"inf","str":1,"org":1}],
+        "tr": {"p":"LON","n":3}
+      }
+    ],
+    "prov": {
+      "LON": {"id":"LON","n":"LON","t":"p","sea":1,"o":"HOME","ctl":"HOME","rail":0,"fort":0},
+      "PAR": {"id":"PAR","n":"PAR","t":"p","sea":1,"o":"FOE","ctl":"FOE","rail":0,"fort":0}
+    },
+    "c": {"HOME":{"tech":{},"ally":[],"war":[1]},"FOE":{"tech":{},"ally":[],"war":[1]}},
+    "wars": [{"id":1,"att":["HOME"],"def":["FOE"]}],
+    "msgs": []
+  },
+  "months": []
+}

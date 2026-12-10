@@ -335,7 +335,7 @@ public static partial class Military
         return best;
     }
 
-    private static double PortCapacity(IEnumerable<JsObject> armies, string tag, string port)
+    private static double PortCapacity(IEnumerable<JsObject> armies, string tag, string port, JsObject? skip = null)
     {
         var units = (JsObject)Tables.Get("UNITS")!;
         var own = armies.Where(army => Js.StrictEquals(army.Get("o"), tag)).ToArray();
@@ -352,7 +352,7 @@ public static partial class Military
         }
 
         foreach (var army in own)
-            if (army["tr"] is JsObject transport && Js.StrictEquals(transport.Get("p"), port))
+            if (!ReferenceEquals(army, skip) && army["tr"] is JsObject transport && Js.StrictEquals(transport.Get("p"), port))
                 capacity -= Num(transport.Get("n"));
         return Js.Or0(capacity);
     }

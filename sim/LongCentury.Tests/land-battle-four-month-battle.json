@@ -1,0 +1,528 @@
+[
+  {
+    "t": 17,
+    "seed": 7,
+    "player": "ATK",
+    "armies": [
+      {
+        "id": 1,
+        "o": "DEF",
+        "u": [{"k":"inf","str":0.08,"org":1},{"k":"art","str":0.08,"org":1}],
+        "loc": "LON",
+        "path": ["MID"],
+        "dig": 2,
+        "it": 1.1,
+        "gen": {"n":"Defender","def":2}
+      },
+      {
+        "id": 2,
+        "o": "ATK",
+        "u": [{"k":"inf","str":0.08,"org":1},{"k":"cav","str":0.08,"org":1},{"k":"art","str":0.08,"org":1}],
+        "loc": "LON",
+        "path": ["MID"],
+        "lnd": 1,
+        "gen": {"n":"Attacker","atk":1}
+      }
+    ],
+    "prov": {
+      "LON": {"id":"LON","o":"DEF","ctl":"DEF","t":"p","fort":2,"n":"LON","pops":[{"t":"SOL","n":100}]},
+      "MID": {"id":"MID","o":"DEF","ctl":"ATK","t":"p","fort":0,"n":"MID","pops":[{"t":"SOL","n":100}]}
+    },
+    "c": {
+      "ATK": {"tag":"ATK","n":"Attackers","civ":1,"ally":[],"war":[1],"tech":{},"we":0,"stat":{"pop":3500}},
+      "DEF": {"tag":"DEF","n":"Defenders","civ":1,"ally":[],"war":[1],"tech":{},"we":0,"stat":{"pop":3500}}
+    },
+    "wars": [{"id":1,"att":["ATK"],"def":["DEF"],"ws":0}],
+    "msgs": [],
+    "battles": []
+  },
+  {
+    "t": 17,
+    "seed": 1579130543,
+    "player": "ATK",
+    "armies": [
+      {
+        "id": 1,
+        "o": "DEF",
+        "u": [
+          {"k":"inf","str":0.07845933710897542,"org":0.9541387482578859},
+          {"k":"art","str":0.07845933710897542,"org":0.9541387482578859}
+        ],
+        "loc": "LON",
+        "path": ["MID"],
+        "dig": 2,
+        "it": 1.1,
+        "gen": {"n":"Defender","def":2},
+        "_fought": 1,
+        "bt": 1,
+        "lnd": 0
+      },
+      {
+        "id": 2,
+        "o": "ATK",
+        "u": [
+          {"k":"inf","str":0.07768863045507773,"org":0.9299584986387189},
+          {"k":"cav","str":0.07768863045507773,"org":0.9299584986387189},
+          {"k":"art","str":0.07768863045507773,"org":0.9299584986387189}
+        ],
+        "loc": "LON",
+        "path": ["MID"],
+        "lnd": 0,
+        "gen": {"n":"Attacker","atk":1},
+        "_fought": 1,
+        "bt": 1
+      }
+    ],
+    "prov": {
+      "LON": {
+        "id": "LON",
+        "o": "DEF",
+        "ctl": "DEF",
+        "t": "p",
+        "fort": 2,
+        "n": "LON",
+        "pops": [{"t":"SOL","n":99.99537801132692}]
+      },
+      "MID": {
+        "id": "MID",
+        "o": "DEF",
+        "ctl": "ATK",
+        "t": "p",
+        "fort": 0,
+        "n": "MID",
+        "pops": [{"t":"SOL","n":99.99537801132692}]
+      }
+    },
+    "c": {
+      "ATK": {
+        "tag": "ATK",
+        "n": "Attackers",
+        "civ": 1,
+        "ally": [],
+        "war": [1],
+        "tech": {},
+        "we": 0.00041604651808600963,
+        "stat": {"pop":3500}
+      },
+      "DEF": {
+        "tag": "DEF",
+        "n": "Defenders",
+        "civ": 1,
+        "ally": [],
+        "war": [1],
+        "tech": {},
+        "we": 0.00018487954692294957,
+        "stat": {"pop":3500}
+      }
+    },
+    "wars": [{"id":1,"att":["ATK"],"def":["DEF"],"ws":0}],
+    "msgs": [
+      {
+        "t": 17,
+        "cat": "war",
+        "txt": "Battle of LON, month 1: 3 of our brigades against 2 of Defenders, attacking. Losses so far: 0k ours, 0k theirs."
+      }
+    ],
+    "battles": [],
+    "bt": [
+      {
+        "p": "LON",
+        "nv": 0,
+        "a": ["ATK"],
+        "d": ["DEF"],
+        "m": 1,
+        "la": 0.006934108634766827,
+        "ld": 0.00308132578204916,
+        "t0": 17,
+        "tm": 17,
+        "sA": {"inf":0.0023113695449222755,"cav":0.0023113695449222755,"art":0.0023113695449222755},
+        "sD": {"inf":0.00154066289102458,"cav":0,"art":0.00154066289102458},
+        "br": 0.7,
+        "tdg": 2,
+        "ter": 1,
+        "rcA": 0.12,
+        "rcD": 0
+      }
+    ]
+  },
+  {
+    "t": 18,
+    "seed": 3843456730,
+    "player": "ATK",
+    "armies": [
+      {
+        "id": 1,
+        "o": "DEF",
+        "u": [
+          {"k":"inf","str":0.0731946002061768,"org":0.7974221648561288},
+          {"k":"art","str":0.0731946002061768,"org":0.7974221648561288}
+        ],
+        "loc": "LON",
+        "path": ["MID"],
+        "dig": 2,
+        "it": 1.1,
+        "gen": {"n":"Defender","def":2},
+        "_fought": 1,
+        "bt": 1,
+        "lnd": 0
+      },
+      {
+        "id": 2,
+        "o": "ATK",
+        "u": [
+          {"k":"inf","str":0.07626735994925808,"org":0.8868896954320628},
+          {"k":"cav","str":0.07626735994925808,"org":0.8868896954320628},
+          {"k":"art","str":0.07626735994925808,"org":0.8868896954320628}
+        ],
+        "loc": "LON",
+        "path": ["MID"],
+        "lnd": 0,
+        "gen": {"n":"Attacker","atk":1},
+        "_fought": 1,
+        "bt": 1
+      }
+    ],
+    "prov": {
+      "LON": {
+        "id": "LON",
+        "o": "DEF",
+        "ctl": "DEF",
+        "t": "p",
+        "fort": 2,
+        "n": "LON",
+        "pops": [{"t":"SOL","n":99.97958380061853}]
+      },
+      "MID": {
+        "id": "MID",
+        "o": "DEF",
+        "ctl": "ATK",
+        "t": "p",
+        "fort": 0,
+        "n": "MID",
+        "pops": [{"t":"SOL","n":99.97958380061853}]
+      }
+    },
+    "c": {
+      "ATK": {
+        "tag": "ATK",
+        "n": "Attackers",
+        "civ": 1,
+        "ally": [],
+        "war": [1],
+        "tech": {},
+        "we": 0.0006718752091335472,
+        "stat": {"pop":3500}
+      },
+      "DEF": {
+        "tag": "DEF",
+        "n": "Defenders",
+        "civ": 1,
+        "ally": [],
+        "war": [1],
+        "tech": {},
+        "we": 0.000816647975258785,
+        "stat": {"pop":3500}
+      }
+    },
+    "wars": [{"id":1,"att":["ATK"],"def":["DEF"],"ws":0}],
+    "msgs": [
+      {
+        "t": 18,
+        "cat": "war",
+        "txt": "Battle of LON, month 2: 3 of our brigades against 2 of Defenders, attacking. Losses so far: 0k ours, 0k theirs."
+      },
+      {
+        "t": 17,
+        "cat": "war",
+        "txt": "Battle of LON, month 1: 3 of our brigades against 2 of Defenders, attacking. Losses so far: 0k ours, 0k theirs."
+      }
+    ],
+    "battles": [],
+    "bt": [
+      {
+        "p": "LON",
+        "nv": 0,
+        "a": ["ATK"],
+        "d": ["DEF"],
+        "m": 2,
+        "la": 0.011197920152225788,
+        "ld": 0.013610799587646414,
+        "t0": 17,
+        "tm": 18,
+        "sA": {"inf":0.0037326400507419286,"cav":0.0037326400507419286,"art":0.0037326400507419286},
+        "sD": {"inf":0.006805399793823208,"cav":0,"art":0.006805399793823208},
+        "br": 0.7,
+        "tdg": 2,
+        "ter": 1,
+        "rcA": 0.12,
+        "rcD": 0
+      }
+    ]
+  },
+  {
+    "t": 19,
+    "seed": 1492407700,
+    "player": "ATK",
+    "armies": [
+      {
+        "id": 1,
+        "o": "DEF",
+        "u": [
+          {"k":"inf","str":0.06942665840825107,"org":0.6852610111404138},
+          {"k":"art","str":0.06942665840825107,"org":0.6852610111404138}
+        ],
+        "loc": "LON",
+        "path": ["MID"],
+        "dig": 2,
+        "it": 1.1,
+        "gen": {"n":"Defender","def":2},
+        "_fought": 1,
+        "bt": 1,
+        "lnd": 0
+      },
+      {
+        "id": 2,
+        "o": "ATK",
+        "u": [
+          {"k":"inf","str":0.07486206318254836,"org":0.8443049449257074},
+          {"k":"cav","str":0.07486206318254836,"org":0.8443049449257074},
+          {"k":"art","str":0.07486206318254836,"org":0.8443049449257074}
+        ],
+        "loc": "LON",
+        "path": ["MID"],
+        "lnd": 0,
+        "gen": {"n":"Attacker","atk":1},
+        "_fought": 1,
+        "bt": 1
+      }
+    ],
+    "prov": {
+      "LON": {
+        "id": "LON",
+        "o": "DEF",
+        "ctl": "DEF",
+        "t": "p",
+        "fort": 2,
+        "n": "LON",
+        "pops": [{"t":"SOL","n":99.96827997522475}]
+      },
+      "MID": {
+        "id": "MID",
+        "o": "DEF",
+        "ctl": "ATK",
+        "t": "p",
+        "fort": 0,
+        "n": "MID",
+        "pops": [{"t":"SOL","n":99.96827997522475}]
+      }
+    },
+    "c": {
+      "ATK": {
+        "tag": "ATK",
+        "n": "Attackers",
+        "civ": 1,
+        "ally": [],
+        "war": [1],
+        "tech": {},
+        "we": 0.0009248286271412984,
+        "stat": {"pop":3500}
+      },
+      "DEF": {
+        "tag": "DEF",
+        "n": "Defenders",
+        "civ": 1,
+        "ally": [],
+        "war": [1],
+        "tech": {},
+        "we": 0.0012688009910098727,
+        "stat": {"pop":3500}
+      }
+    },
+    "wars": [{"id":1,"att":["ATK"],"def":["DEF"],"ws":0}],
+    "msgs": [
+      {
+        "t": 19,
+        "cat": "war",
+        "txt": "Battle of LON, month 3: 3 of our brigades against 2 of Defenders, attacking. Losses so far: 0k ours, 0k theirs."
+      },
+      {
+        "t": 18,
+        "cat": "war",
+        "txt": "Battle of LON, month 2: 3 of our brigades against 2 of Defenders, attacking. Losses so far: 0k ours, 0k theirs."
+      },
+      {
+        "t": 17,
+        "cat": "war",
+        "txt": "Battle of LON, month 1: 3 of our brigades against 2 of Defenders, attacking. Losses so far: 0k ours, 0k theirs."
+      }
+    ],
+    "battles": [],
+    "bt": [
+      {
+        "p": "LON",
+        "nv": 0,
+        "a": ["ATK"],
+        "d": ["DEF"],
+        "m": 3,
+        "la": 0.015413810452354973,
+        "ld": 0.021146683183497876,
+        "t0": 17,
+        "tm": 19,
+        "sA": {"inf":0.005137936817451657,"cav":0.005137936817451657,"art":0.005137936817451657},
+        "sD": {"inf":0.010573341591748938,"cav":0,"art":0.010573341591748938},
+        "br": 0.7,
+        "tdg": 2,
+        "ter": 1,
+        "rcA": 0.12,
+        "rcD": 0
+      }
+    ]
+  },
+  {
+    "t": 20,
+    "seed": 1865636743,
+    "player": "ATK",
+    "armies": [
+      {
+        "id": 1,
+        "o": "DEF",
+        "u": [
+          {"k":"inf","str":0.01853708639753624,"org":0.5682062572275699},
+          {"k":"art","str":0.018690086586269833,"org":0.5682062572275699}
+        ],
+        "loc": "LON",
+        "path": [],
+        "dig": 0,
+        "it": 1.1,
+        "gen": {"n":"Defender","def":2},
+        "_fought": 1,
+        "bt": 0,
+        "lnd": 0,
+        "_lost": 1
+      },
+      {
+        "id": 2,
+        "o": "ATK",
+        "u": [
+          {"k":"inf","str":0.07385922542617637,"org":0.813915922005344},
+          {"k":"cav","str":0.07385922542617637,"org":0.813915922005344},
+          {"k":"art","str":0.07385922542617637,"org":0.813915922005344}
+        ],
+        "loc": "LON",
+        "path": ["MID"],
+        "lnd": 0,
+        "gen": {"n":"Attacker","atk":1},
+        "_fought": 1,
+        "bt": 0
+      }
+    ],
+    "prov": {
+      "LON": {
+        "id": "LON",
+        "o": "DEF",
+        "ctl": "DEF",
+        "t": "p",
+        "fort": 2,
+        "n": "LON",
+        "pops": [{"t":"SOL","n":99.94613586491903}]
+      },
+      "MID": {
+        "id": "MID",
+        "o": "DEF",
+        "ctl": "ATK",
+        "t": "p",
+        "fort": 0,
+        "n": "MID",
+        "pops": [{"t":"SOL","n":99.94613586491903}]
+      }
+    },
+    "c": {
+      "ATK": {
+        "tag": "ATK",
+        "n": "Attackers",
+        "civ": 1,
+        "ally": [],
+        "war": [1],
+        "tech": {},
+        "we": 0.0011053394232882572,
+        "stat": {"pop":3500}
+      },
+      "DEF": {
+        "tag": "DEF",
+        "n": "Defenders",
+        "civ": 1,
+        "ally": [],
+        "war": [1],
+        "tech": {},
+        "we": 0.0021545654032387876,
+        "stat": {"pop":3500}
+      }
+    },
+    "wars": [{"id":1,"att":["ATK"],"def":["DEF"],"ws":1.3231848104858182}],
+    "msgs": [
+      {
+        "t": 20,
+        "cat": "war",
+        "txt": "Battle of LON: Attackers defeats Defenders after 4 months (0k against 0k lost)."
+      },
+      {
+        "t": 19,
+        "cat": "war",
+        "txt": "Battle of LON, month 3: 3 of our brigades against 2 of Defenders, attacking. Losses so far: 0k ours, 0k theirs."
+      },
+      {
+        "t": 18,
+        "cat": "war",
+        "txt": "Battle of LON, month 2: 3 of our brigades against 2 of Defenders, attacking. Losses so far: 0k ours, 0k theirs."
+      },
+      {
+        "t": 17,
+        "cat": "war",
+        "txt": "Battle of LON, month 1: 3 of our brigades against 2 of Defenders, attacking. Losses so far: 0k ours, 0k theirs."
+      }
+    ],
+    "battles": [{"t":20,"p":"LON","n":"Battle of LON","w":"ATK","l":"DEF","la":0,"ld":0,"m":4}],
+    "bt": [],
+    "bs": {"n":1,"m":4},
+    "thr": {
+      "ATK": {
+        "brit": {
+          "t": 20,
+          "fr": {
+            "brit": {
+              "b": 1,
+              "w": 1,
+              "l": 0,
+              "lost": {"inf":0.006140774573823649,"cav":0.006140774573823649,"art":0.006140774573823649},
+              "kill": {"inf":0.018209712008212548,"cav":0,"art":0.017699711379100574},
+              "taken": [],
+              "lostP": [],
+              "why": "our guns broke their trenches on the plains; our scouts found the weak point",
+              "wt": 5,
+              "sg": 0
+            }
+          }
+        }
+      },
+      "DEF": {
+        "brit": {
+          "t": 20,
+          "fr": {
+            "brit": {
+              "b": 1,
+              "w": 0,
+              "l": 1,
+              "lost": {"inf":0.018209712008212548,"cav":0,"art":0.017699711379100574},
+              "kill": {"inf":0.006140774573823649,"cav":0.006140774573823649,"art":0.006140774573823649},
+              "taken": [],
+              "lostP": [],
+              "why": "outnumbered 1.5 to 1 on the plains",
+              "wt": 5,
+              "sg": 0
+            }
+          }
+        }
+      }
+    }
+  }
+]
