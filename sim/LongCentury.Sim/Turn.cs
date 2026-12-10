@@ -23,6 +23,39 @@ public static class Turn
     {
     }
 
+    // GD12 phase of monthTick. GD16/GD17 provide the building action and its surrounding turn phases.
+    public static void MilitaryPhase(State state, Action<State, JsObject> aiBuild)
+    {
+        var month = Js.Num(state.G.Get("t"));
+        if (month % 6 == 0)
+        {
+            foreach (var (_, value) in state.Nations)
+            {
+                var country = (JsObject)value!;
+                if (!Js.Truthy(country.Get("alive"))) continue;
+                var strength = 0.0;
+                foreach (var (other, relation) in (JsObject)country["rel"]!)
+                {
+                    if (Js.Num(relation) < -30 && Helpers.C(state, other) is { } rival && Js.Truthy(rival.Get("alive")))
+                        strength = Math.Max(strength, Military.TotalLandStrength(state, other));
+                }
+                country["rivalStr"] = strength;
+            }
+        }
+
+        Theatre.Month(state);
+        foreach (var (_, value) in state.Nations)
+        {
+            var country = (JsObject)value!;
+            if (!Js.Truthy(country.Get("alive")) || !Js.Truthy(country.Get("ai"))) continue;
+            Theatre.RunNavalOrders(state, country);
+            Military.AiMobilize(state, country);
+            if (month % 2 == 0) Military.AiRecruit(state, country);
+            aiBuild(state, country);
+        }
+        Military.ArmyMonth(state);
+    }
+
     private static readonly string[] HouseholdFields = ["n", "cash", "inc", "lit", "mil", "con", "ld", "ed", "xd", "job"];
 
     /// <summary>roundHouseholdState (src/turn.js): rounds every pop group's figures to 5 decimals; province pop = sum of n.</summary>
