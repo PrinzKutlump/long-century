@@ -22,8 +22,10 @@ const { fixtures } = loadTestEngine(`
     theatreOrders("HOM",region);
     const after=snapshot();
     const evaluation=includeEvaluation?thEval(thCtx(country),region):null;
+    const advice=includeEvaluation?thAdvice(thCtx(country),region):null;
+    if(advice)delete advice.E;
     if(includeEvaluation)aiStances(country,thCtx(country));
-    return {stance,region,before,after,evaluation,afterStances:includeEvaluation?snapshot():null};
+    return {stance,region,before,after,evaluation,advice,afterStances:includeEvaluation?snapshot():null};
   }
   globalThis.fixtures=[scenario("attack",1,true),scenario("probe",30,false),scenario("dig",1,false)];
 `);

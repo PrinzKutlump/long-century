@@ -178,6 +178,53 @@
       "Vh": {"brit":18.1},
       "totH": 18.1
     },
+    "advice": {
+      "best": {
+        "E": "brit",
+        "mode": "att",
+        "odds": 0.97,
+        "ratio": 3.3130572171527417,
+        "lo": 0.12057196104996569,
+        "lt": 0.3004729822991209,
+        "terr": 0,
+        "fog": 0.2,
+        "ours": 5,
+        "theirs": 1.117911180201918,
+        "seen": true,
+        "st": "attack",
+        "ob": "brit",
+        "Va": 43.1,
+        "ev": 41.09052906019919
+      },
+      "rows": [
+        {
+          "st": "attack",
+          "ob": "brit",
+          "odds": 0.97,
+          "lo": 0.12057196104996569,
+          "lt": 0.3004729822991209,
+          "txt": "Attack in the British Isles: odds of taking ground 97%, expected losses 0.1 brigades over three months (theirs 0.3)",
+          "ev": 41.09052906019919
+        },
+        {
+          "st": "dig",
+          "odds": 0.9700000000000001,
+          "lo": 0.10248616689247084,
+          "lt": 0.3004729822991209,
+          "txt": "Dig in: odds of holding 97%, expected losses 0.1 brigades over three months (theirs 0.3)",
+          "ev": -0.4474993514858213
+        },
+        {
+          "st": "fall",
+          "odds": null,
+          "lo": 0.04099446675698834,
+          "lt": 0.15023649114956045,
+          "txt": "Fall back: gives up ground, but losses fall to about 0 brigades",
+          "ev": -9.886752442364418
+        }
+      ],
+      "fog": 0.2
+    },
     "afterStances": {
       "t": 12,
       "seed": 7,
@@ -416,6 +463,7 @@
       "nextArmyId": 3
     },
     "evaluation": null,
+    "advice": null,
     "afterStances": null
   },
   {
@@ -525,6 +573,7 @@
       "nextArmyId": 3
     },
     "evaluation": null,
+    "advice": null,
     "afterStances": null
   }
 ]
