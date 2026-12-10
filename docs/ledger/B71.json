@@ -1,0 +1,7 @@
+{
+ "id": "B71",
+ "ask": "Evaluate the latest Godot, Summer Engine, Unity and Rust/WASM for hot loops as fallback or alternative engines to the current JavaScript, Capacitor and PixiJS stack; written comparison and recommendation",
+ "status": "unverified",
+ "note": "from owner, Claude chat 29 Nov ('yes add it to ledger to evaluate latest godot, summer engine and unity'; Rust/WASM added 'yes add'); ticket #253; starts after AND4 / #81 result (M0 closes 13 Dec); decided 5 Dec 2026 by B122: Godot (cost review on #729)",
+ "waits": "Decided by B122 (Godot). Evaluation ticket #253 is closed; the owner confirms the written comparison."
+}

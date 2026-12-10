@@ -1,0 +1,8 @@
+{
+ "id": "A12",
+ "ask": "Repay all loans option",
+ "status": "done",
+ "note": "merged PR #37",
+ "done": "2026-11-25",
+ "probe": "turn.js::repayall"
+}

@@ -1,0 +1,8 @@
+{
+ "id": "B19",
+ "ask": "Free-licence assets only (CC0, public domain, or our own); manifest and CI check",
+ "status": "done",
+ "done": "2026-11-25",
+ "nosrc": true,
+ "note": "docs/ASSETS.md, docs/assets.json, tools/assets_check.py; asset files for #41, #43, #44 still to add; owner 27 Nov (B42): AI-made art now allowed, recorded in the manifest with tool, prompt and date"
+}

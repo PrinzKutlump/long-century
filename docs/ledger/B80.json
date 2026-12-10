@@ -1,0 +1,8 @@
+{
+ "id": "B80",
+ "ask": "Claude builds nothing in M1; Codex builds with Claude's instructions and supervision (owner words: 'Dont take anything. Let codex built with your instructions and supervision')",
+ "status": "done",
+ "done": "2026-11-29",
+ "nosrc": true,
+ "note": "from owner, Claude chat 29 Nov 2026, #382; ticket #382; M1 plan agent columns changed"
+}

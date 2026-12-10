@@ -1,0 +1,6 @@
+{
+ "id": "B24",
+ "ask": "Daily progression: replace the monthly tick with a daily tick, and update every feature and engine system to run on it",
+ "status": "unverified",
+ "note": "owner decided 27 Nov 2026 in Claude chat (first asked in AI Studio 26 Nov); design in docs/LIVING_WORLD.md, tickets DAY0-DAY9"
+}

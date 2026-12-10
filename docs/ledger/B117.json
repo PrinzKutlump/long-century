@@ -1,0 +1,8 @@
+{
+ "id": "B117",
+ "ask": "Coordination bug: /claim and /blocked comments dropped when events queue in one concurrency group (found 5 Dec 2026 on #377)",
+ "status": "done",
+ "note": "from agent finding, Claude chat 5 Dec 2026; ticket #716; PR #717 merged: comment commands get their own concurrency group",
+ "done": "2026-12-05",
+ "nosrc": true
+}

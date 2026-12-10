@@ -2,7 +2,7 @@
 
 GitHub calls go through the `gh` CLI (preinstalled on Actions runners; set GH_TOKEN there).
   python3 tools/coord.py board [--write]     render the board; --write puts it in issue #1
-  python3 tools/coord.py audit                list gaps; exit 1 if any
+  python3 tools/coord.py audit                list gaps and file overlaps; exit 1 if any gap
   python3 tools/coord.py command <issue> <comment-file>   apply /claim, /release, /blocked, /unblock
   python3 tools/coord.py pr-check <pr-number>             PR rules; exit 1 on a breach
   python3 tools/coord.py stale [--notify]                 claims with no sign of life for STALE_HOURS;
@@ -11,6 +11,7 @@ GitHub calls go through the `gh` CLI (preinstalled on Actions runners; set GH_TO
 import json, os, re, subprocess, sys, time
 from datetime import datetime, timezone
 
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 REPO = os.environ.get("GITHUB_REPOSITORY", "PrinzKutlump/long-century")
 BOARD = 1
 LEDGER = "docs/LEDGER.json"
@@ -23,6 +24,7 @@ STALE_NOTE = "**Stale claim**"
 # `Ledger: A5` in a body, or the issue form's "### Ledger" heading followed by its answer
 LEDGER_RE = re.compile(r"^\s*(?:\**Ledger\**\s*:|###\s*Ledger\s*\n+)\s*(?:Ledger\s*:\s*)?(.+)$", re.I | re.M)
 ID_RE = re.compile(r"\b([AB]\d{1,3})\b")
+FILES_RE = re.compile(r"^\s*Files\s*:\s*(.+)$", re.I | re.M)
 
 
 def gh(*args, data=None):
@@ -69,7 +71,8 @@ def labels(issue):
 
 
 def load_ledger():
-    return json.load(open(LEDGER, encoding="utf-8"))["items"]
+    import ledger as _ledger
+    return _ledger.load()["items"]
 
 
 def inbox_files():
@@ -181,6 +184,46 @@ def prio(t):
     return 4
 
 
+def ticket_files(issue):
+    """Paths from the ticket's `Files:` line (backticks, notes and trailing dots removed)."""
+    m = FILES_RE.search(issue.get("body") or "")
+    if not m:
+        return set()
+    out = set()
+    for part in re.split(r",|\band\b", m.group(1)):
+        path = part.split(" (")[0].strip().strip("`*._; ")
+        if path and ("/" in path or "." in path):
+            out.add(path)
+    return out
+
+
+def file_overlaps(tickets, pr_files):
+    """Overlapping paths between claimed tickets, and between a claimed ticket and another open PR.
+
+    tickets: issue dicts; pr_files: {pr number: {"ticket": linked number or None, "files": set}}.
+    """
+    files = {}
+    for t in tickets:
+        paths = ticket_files(t)
+        if paths:
+            files[t["number"]] = paths
+    out = set()
+    nums = sorted(files)
+    for i, a in enumerate(nums):
+        for b in nums[i + 1:]:
+            shared = files[a] & files[b]
+            if shared:
+                out.add(f"#{a} and #{b} share " + ", ".join(sorted(shared)))
+    for pr, data in sorted(pr_files.items()):
+        for n in nums:
+            if n == data.get("ticket"):
+                continue
+            shared = files[n] & data.get("files", set())
+            if shared:
+                out.add(f"#{n} and PR #{pr} share " + ", ".join(sorted(shared)))
+    return sorted(out)
+
+
 def render(ledger, issues, prs, tickets, asks):
     now = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
     pr_for = {}
@@ -286,10 +329,24 @@ def cmd_audit():
     missing = plan_ids_missing()
     for i in missing:
         print(f"GAP plan id {i} (MASTER_PLAN) is missing from docs/ROADMAP.md")
-    # Stale claims are reported but do not fail the audit; `stale --notify` posts the comment.
+    repomap_rc = subprocess.run(
+        [sys.executable, os.path.join(ROOT, "tools", "repomap.py"), "--check"],
+        capture_output=True, text=True,
+    ).returncode
+    if repomap_rc:
+        print("GAP docs/REPOMAP.md is missing or stale (run: python3 tools/repomap.py)")
+    # Stale claims and file overlaps are reported but do not fail the audit.
     for t, agent, branch, hours, _ in stale_claims(tickets):
         print(f"STALE #{t['number']} {agent} `{branch}` no sign of life for {hours:.0f} h (run: coord.py stale --notify)")
-    n = len(no_ticket) + len(no_row) + len(bad_row) + len(asks) + len(inbox) + len(missing)
+    claimed = [t for t in tickets if "claimed" in labels(t)]
+    pr_files = {}
+    for p in prs:
+        m = re.search(r"(?:close[sd]?|fix(?:e[sd])?|resolve[sd]?)\s+#(\d+)", p.get("body") or "", re.I)
+        pr_files[p["number"]] = {"ticket": int(m.group(1)) if m else None,
+                                 "files": {f["filename"] for f in (gh(f"repos/{REPO}/pulls/{p['number']}/files?per_page=100") or [])}}
+    for line in file_overlaps(claimed, pr_files):
+        print(f"OVERLAP {line}")
+    n = len(no_ticket) + len(no_row) + len(bad_row) + len(asks) + len(inbox) + len(missing) + (1 if repomap_rc else 0)
     print(f"{n} item(s)" if n else "audit ok")
     return 1 if n else 0
 
@@ -368,9 +425,10 @@ def cmd_pr_check(pr_no):
         problems.append("the body has no `Ledger: <id>` (or `Ledger: plan <PLAN-ID>`) line")
     if not re.search(r"^\s*\**Agent\**\s*:\s*(codex|claude|kimi|aistudio|deepseek|owner)\b", body, re.I | re.M):
         problems.append("the body has no `Agent: codex|claude|kimi|aistudio|deepseek|owner` line")
-    base = subprocess.run(["git", "show", f"origin/{pr['base']['ref']}:{LEDGER}"], capture_output=True, text=True)
-    if base.returncode == 0 and "Owner-approved ledger change" not in body:
-        problems += removed_or_weakened(json.loads(base.stdout)["items"], load_ledger())
+    import ledger as _ledger
+    base_items = list(_ledger.load_git_items(f"origin/{pr['base']['ref']}").values())
+    if base_items and "Owner-approved ledger change" not in body:
+        problems += removed_or_weakened(base_items, load_ledger())
     for p in problems:
         print("FAIL", p)
     print("pr-check ok" if not problems else f"{len(problems)} problem(s); rules in docs/COORDINATION.md §3")
