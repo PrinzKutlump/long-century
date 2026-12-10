@@ -102,3 +102,45 @@ Stop conditions: a red `quick` or `coord` check after one fix attempt, a hash pi
 ## 5. Where each agent starts
 
 Claude: `CLAUDE.md`. Codex: `AGENTS.md`. Claude Code: `CLAUDE.md` (same file). AI Studio: `docs/AI_STUDIO.md`. All four then follow `docs/COORDINATION.md` section 5.
+
+## Reference: JS file map, tools, builds, and budgets (moved from CLAUDE.md, CTX1 #713)
+
+### Frozen JS reference builds and simulation
+- Plain JS game with a few TypeScript engine files (`src/engine/*.ts`, transpiled by `scripts/transpile-engine.cjs`, Node 22.13+).
+- `python3 build.py` (or `node build.mjs`): single file `dist/long-century.html`.
+- `npx vite build`: multi-file app in `dist/` (file list in `vite.config.js`, `build.mjs`, `build.py`; check with `python3 tools/vite_smoke.py`). `dist/`, `dev-dist/`, and `android/app/src/main/assets/public` are generated and untracked.
+- Outcome validation: behavior-preserving refactors keep both state hash pins unchanged; intentional balance changes explain new pins and include the 8-seed `seeds` workflow (`balance` label).
+- Century run: `node century.js <seed> <player> [--quiet]` (about 70 s for seed 7; records in `/tmp/lc_last_run.txt`).
+
+### File map (`src/`, engine-files.json order)
+- `world.js`: WORLD data (provinces, coordinates, farms, populations; 83k-char line).
+- `defs.js`: goods, prices, base tables (`GOODS`).
+- `state.js`: global `G`, helpers (`clamp`, `rng`, `pick`, `P`, `yearOf`, `dateStr`, `provsOf`, `popOf`).
+- `econ.js`: economy (production, trade, prices, treasury, railways `RAILK`).
+- `society.js`: society and research (`rpOf`, `techCost`, `researchMonth`), emigration (`EMIG_DEST`).
+- `politics.js`: politics, revolts, nations that can appear.
+- `mil.js`: military (`MEN`, armies, recruitment, combat).
+- `theatre.js`: war theatres W1–W3, stances (`STANCES`), player and AI commands.
+- `diplo.js`: the powers (industry, diplomacy, relations).
+- `events.js`: historical events (`WARGOALS`).
+- `history.js`: dispatches and historical anchors (`HISTORY_DISPATCHES`, `historyDispatch`, `financialPanic`).
+- `regional.js`: regional and Indian administration (`orderRegionalBuilding`, `governedIndia`, `companyBudget`).
+- `greatwar.js`: July crisis and Great War diplomacy (`julyMonth`, `startJulyWar`, `julyArmistice`).
+- `build.js`: province buildings (`BLD`, `bldCan`, `bldPay`, `startBld`, `railCan`, `bldCost`).
+- `ai.js`: AI budget and building (`aiBudget`, `aiMonth`, `aiBuild`).
+- `campaign.js`: player campaign (`beginAgenda`, `agendaMonth`, `advanceStop`).
+- `turn.js`: one month (`monthTick`, `advanceCampaign`, `issueCampaignCommand`, `campaignView`) and `execCommand(actor, command, options)`.
+- UI & flags: `flags.js`, `ui.js`, `ui2.js`–`ui9.js`, `ui.css`, `ui3.css`, `vendor/pako.js`.
+
+### Tools
+- `tools/ledger.py`: feature ledger (`--open`, `--check`, `--render`, `--add`).
+- `tools/coord.py`: coordination board, gap audit, claims, PR check (`board`, `audit`, `pr-check`).
+- `tools/fn.py`: print one function (`--list <file>` or `<name> [file]`).
+- `tools/layout_check.py`: Playwright sheet/modal check (Chrome `/usr/bin/google-chrome`, `--no-sandbox`).
+- `tools/works_board_test.py`, `tools/build_mode_test.py`: acceptance tests for `ui9.js` and `ui8.js`.
+- `tools/shots.py`, `tools/map_probe.py`, `tools/tap_probe.py`: screenshots and Atlas probes.
+
+### Budgets
+- Sim speed: at most 130 ms/month at 1936 (`century.js msPerMonth`); 4 ms/day after DAY9.
+- Save file: no fixed size cap (B70); save <= 300 ms, load <= 3 s; report size in every PR.
+- Landscape only (B67, `docs/LANDSCAPE.md`): test at `915x412` and `640x360`, map >= 55% width when a panel is open, rail + top strip <= 15% of screen.
