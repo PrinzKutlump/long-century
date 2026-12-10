@@ -1,0 +1,8 @@
+{
+ "id": "A15",
+ "ask": "Red Sea fleet can return to the Mediterranean",
+ "status": "done",
+ "note": "AUD4 (#73) on 26b4e11: ASW to CAI sea-only route exists at start. The Suez project adds the canal lane.",
+ "probe": "build.js::G.canal.suez",
+ "done": "2026-11-28"
+}

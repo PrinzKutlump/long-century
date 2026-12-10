@@ -1,0 +1,8 @@
+{
+ "id": "A16",
+ "ask": "Mobile-friendly",
+ "status": "partial",
+ "note": "AUD5: 74 of 74 portrait checks at 360 and 390 px passed on the earlier UI. LAND4 (#286), LAND5 (#285) and LAND5b (#325) added landscape fit fixes and checks at 640x360 and 915x412 with 125% text.",
+ "probe": "ui.js::function render",
+ "waits": "Galaxy A56 device verification remains open."
+}

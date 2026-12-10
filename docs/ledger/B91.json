@@ -1,0 +1,8 @@
+{
+ "id": "B91",
+ "ask": "Is the game worth continuing; serious issues with graphics, map, units, UI/UX and frontend; non-player nations should have their own AI; use free tools, Figma and Blender; automate tasks and tickets to remove load on the developer; stop forgetting earlier decisions (owner's words: 'Is current state of game worth it to work on it further. I have serious issues with current graphics, map , units, and other UI UX and frontend of game. Non player nations should have their own ai. Using free tools to enhance project. Figma and blender use. Automation of task and tickets to remove unnecessary load on developer. And other things that we already discussed in project but you keep forgetting'). Issue #555, ticket #556",
+ "status": "done",
+ "note": "answered in docs/retro/DIRECTION_2026-12-04.md (ticket #556); owner approved decisions D1-D7 as B94 on 4 Dec 2026",
+ "nosrc": true,
+ "done": "2026-12-04"
+}

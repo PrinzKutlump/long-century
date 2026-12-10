@@ -1,0 +1,7 @@
+{
+ "id": "B139",
+ "ask": "Verify the calibrate step port against the frozen JS at month 0 (GD9h4 follow-up, ticket #825): coal rgoK check failed earlier because the input state differs",
+ "status": "unverified",
+ "note": "from claude, GD9h4 #804 follow-up",
+ "waits": "Waits on PR #829, which finishes the calibrate step check (GD9h4 follow-up, #825)."
+}

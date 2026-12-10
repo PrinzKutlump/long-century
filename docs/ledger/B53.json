@@ -1,0 +1,7 @@
+{
+ "id": "B53",
+ "ask": "The date display (hdr-date) moves from a monthly display to a full day-by-day calendar",
+ "status": "partial",
+ "note": "from owner, Claude chat 27 Nov 2026; first slice in DAY1a (ui_day.js): End Day, weekday date in #hdr-date, month bar, daily ticker; engine still settles monthly until DAY2-DAY7",
+ "probe": "ui_day.js::function endDay"
+}

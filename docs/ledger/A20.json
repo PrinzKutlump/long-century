@@ -1,0 +1,7 @@
+{
+ "id": "A20",
+ "ask": "Conquer Egypt and Libya from Jerusalem; invade Greece by land",
+ "status": "partial",
+ "note": "war declaration crash fixed (#74, #283); test_aud4.js declares war on EGY and GRE and fights at CAI and ATH; land invasion path from Jerusalem still untested (ticket #319)",
+ "probe": "diplo.js::War declaration refused"
+}

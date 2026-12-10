@@ -1,0 +1,7 @@
+{
+ "id": "B90",
+ "ask": "Review the competitive analysis document (three hypothetical rival strategies, incumbents, tooling, pricing, revenue scenarios) against the project's current state and trajectory, and recommend improvements (owner's words: 'Analyze this document, analyze our long century project's current situation and future trajectory and give your recommendations for improving project based on this research'). Issue #552, ticket #553",
+ "status": "unverified",
+ "note": "review merged (PR #554, docs/retro/COMPETITIVE_REVIEW_2026-12-04.md); decisions R1-R11 still open with owner",
+ "waits": "Owner decisions R1-R11 on the competitive review."
+}

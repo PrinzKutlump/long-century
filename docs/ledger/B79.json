@@ -1,0 +1,7 @@
+{
+ "id": "B79",
+ "ask": "First A56 test of build-110 (owner words: 'Opened in 5 sec. Provinces selected. Map zooms and drags. But doesn't feel natural or smooth ... Autosaving and self save not worked ng ... Railways through caspian.'). Tickets #372-#380, owner request #371",
+ "status": "partial",
+ "nosrc": true,
+ "note": "from owner, Claude chat 29 Nov 2026, #371; tickets #372-#380 (SAVEBUG1, MAPFEEL1, MAPLOOK1, UIDENSITY1, BUILD2, SPEED1, DETAIL1, NAVBUG1, RAILBUG1); #372 Android save regression: node tools/android_save_test.mjs on the debug APK; Galaxy A56 verification per #370"
+}

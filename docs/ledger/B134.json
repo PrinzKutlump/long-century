@@ -1,0 +1,7 @@
+{
+ "id": "B134",
+ "ask": "Keep the frozen JS game online as a phone-browser copy until the Godot version ships; the Godot build has no browser export (GODOT_PLAN 3.1). Decide again at gate G6",
+ "status": "unverified",
+ "note": "from owner, decision card 6 Dec 2026 (chose 'Keep frozen JS online'), via project thread",
+ "waits": "Decision waits for gate G6 (GODOT_PLAN 3.1): keep the frozen JS copy online or not."
+}
