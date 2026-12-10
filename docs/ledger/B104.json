@@ -1,0 +1,8 @@
+{
+ "id": "B104",
+ "ask": "Claude owns every map and look ticket and writes full briefs so the owner can assign Claude Sonnet and Haiku agents (supersedes 29 Nov: Claude takes no build tickets in M1)",
+ "status": "done",
+ "note": "from owner, Claude chat, 2026-12-04, #643; written into MASTER_PLAN 3.0 and docs/MAP_LOOK_ORDER.md (PR #646)",
+ "nosrc": true,
+ "done": "2026-12-04"
+}

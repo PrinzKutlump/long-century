@@ -1,0 +1,8 @@
+{
+ "id": "B102",
+ "ask": "Merge the useful shared agent rules into CLAUDE.md and AGENTS.md, add GEMINI.md; keep the current claims system, not folder ownership (owner, 4 Dec 2026)",
+ "status": "done",
+ "note": "from owner, Claude chat, 2026-12-04, #627; merged in PR #639 (ticket #637)",
+ "nosrc": true,
+ "done": "2026-12-04"
+}

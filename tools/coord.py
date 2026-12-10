@@ -11,6 +11,7 @@ GitHub calls go through the `gh` CLI (preinstalled on Actions runners; set GH_TO
 import json, os, re, subprocess, sys, time
 from datetime import datetime, timezone
 
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 REPO = os.environ.get("GITHUB_REPOSITORY", "PrinzKutlump/long-century")
 BOARD = 1
 LEDGER = "docs/LEDGER.json"
@@ -70,7 +71,8 @@ def labels(issue):
 
 
 def load_ledger():
-    return json.load(open(LEDGER, encoding="utf-8"))["items"]
+    import ledger as _ledger
+    return _ledger.load()["items"]
 
 
 def inbox_files():
@@ -346,6 +348,12 @@ def cmd_audit():
         print(f"LABEL #{t['number']} missing model: label")
     for t in no_lane:
         print(f"LABEL #{t['number']} missing safe-lane label (auto-safe or needs-owner)")
+    repomap_rc = subprocess.run(
+        [sys.executable, os.path.join(ROOT, "tools", "repomap.py"), "--check"],
+        capture_output=True, text=True,
+    ).returncode
+    if repomap_rc:
+        print("GAP docs/REPOMAP.md is missing or stale (run: python3 tools/repomap.py)")
     # Stale claims and file overlaps are reported but do not fail the audit.
     for t, agent, branch, hours, _ in stale_claims(tickets):
         print(f"STALE #{t['number']} {agent} `{branch}` no sign of life for {hours:.0f} h (run: coord.py stale --notify)")
@@ -357,7 +365,7 @@ def cmd_audit():
                                  "files": {f["filename"] for f in (gh(f"repos/{REPO}/pulls/{p['number']}/files?per_page=100") or [])}}
     for line in file_overlaps(claimed, pr_files):
         print(f"OVERLAP {line}")
-    n = len(no_ticket) + len(no_row) + len(bad_row) + len(asks) + len(inbox) + len(missing)
+    n = len(no_ticket) + len(no_row) + len(bad_row) + len(asks) + len(inbox) + len(missing) + (1 if repomap_rc else 0)
     print(f"{n} item(s)" if n else "audit ok")
     return 1 if n else 0
 
@@ -436,9 +444,10 @@ def cmd_pr_check(pr_no):
         problems.append("the body has no `Ledger: <id>` (or `Ledger: plan <PLAN-ID>`) line")
     if not re.search(r"^\s*\**Agent\**\s*:\s*(codex|claude|kimi|aistudio|deepseek|owner)\b", body, re.I | re.M):
         problems.append("the body has no `Agent: codex|claude|kimi|aistudio|deepseek|owner` line")
-    base = subprocess.run(["git", "show", f"origin/{pr['base']['ref']}:{LEDGER}"], capture_output=True, text=True)
-    if base.returncode == 0 and "Owner-approved ledger change" not in body:
-        problems += removed_or_weakened(json.loads(base.stdout)["items"], load_ledger())
+    import ledger as _ledger
+    base_items = list(_ledger.load_git_items(f"origin/{pr['base']['ref']}").values())
+    if base_items and "Owner-approved ledger change" not in body:
+        problems += removed_or_weakened(base_items, load_ledger())
     for p in problems:
         print("FAIL", p)
     print("pr-check ok" if not problems else f"{len(problems)} problem(s); rules in docs/COORDINATION.md §3")

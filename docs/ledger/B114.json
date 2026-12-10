@@ -1,0 +1,6 @@
+{
+ "id": "B114",
+ "ask": "Efficiency, quality and workflow techniques for agents, all approved (owner's words: 'Approve all these'): acceptance scripts, repo map, label audit, test-first bugs and second reader, rework tracker, CI skip, regression canary, needs-owner queue and digest, event triggers, wider auto-merge",
+ "status": "unverified",
+ "note": "from from owner, Claude chat 5 Dec 2026; issue #694; tickets #696-#705"
+}

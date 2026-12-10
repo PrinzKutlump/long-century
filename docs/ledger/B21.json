@@ -1,0 +1,8 @@
+{
+ "id": "B21",
+ "ask": "Claude may implement game code as well as plan and audit (owner, 27 Nov 2026); AI Studio work goes through a branch and PR, never straight to main",
+ "status": "done",
+ "note": "from owner, Claude chat 27 Nov 2026; CLAUDE.md and AGENTS.md updated (PR #77); branch protection without bypass set by the owner 27 Nov",
+ "done": "2026-11-27",
+ "nosrc": true
+}

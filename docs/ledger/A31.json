@@ -1,0 +1,8 @@
+{
+ "id": "A31",
+ "ask": "Autosave, save slots, export and import",
+ "status": "done",
+ "probe": "ui5.js::autosave|export",
+ "done": "2026-11-25",
+ "note": "IndexedDB store, Worker pack, Save to file: merged PR #34 (ticket #4)"
+}

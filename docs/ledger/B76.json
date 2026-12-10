@@ -1,0 +1,7 @@
+{
+ "id": "B76",
+ "ask": "Complete project review with recommended fixes (owner's words: 'Do a complete review and recommend fixes')",
+ "status": "partial",
+ "note": "from owner, Claude chat 29 Nov 2026, #348; review in PR #362 (docs/retro/PROJECT_REVIEW_2026-11-29.md); fixes in tickets #349, #350, #353-#360 (#351 folded into #141, #352 into #102)",
+ "nosrc": true
+}

@@ -1,0 +1,8 @@
+{
+ "id": "A6",
+ "ask": "Trade, resource extraction, industry that produces",
+ "status": "done",
+ "note": "AUD4 (#73) on 26b4e11: GBR/FRA/RUS industrial output rose from 1.36M to 1.40M across the first 24 months; mine output was 294,327.",
+ "probe": "econ.js::function econMonth",
+ "done": "2026-11-28"
+}

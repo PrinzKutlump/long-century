@@ -1,0 +1,7 @@
+{
+ "id": "B109",
+ "ask": "Audit the whole repo and clear the dead code and obsolete data; check for old data not needed; strategize the board and plans to streamline the work flow (owner's words, 4 Dec 2026)",
+ "status": "partial",
+ "note": "from owner, Claude chat, 2026-12-04, #654; dead code and stale files cleared by CLEAN1 (#655, PR #656); board and plan streamlining is open as ticket #657 (WORKFLOW1)",
+ "nosrc": true
+}
