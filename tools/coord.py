@@ -11,6 +11,7 @@ GitHub calls go through the `gh` CLI (preinstalled on Actions runners; set GH_TO
 import json, os, re, subprocess, sys, time
 from datetime import datetime, timezone
 
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 REPO = os.environ.get("GITHUB_REPOSITORY", "PrinzKutlump/long-century")
 BOARD = 1
 LEDGER = "docs/LEDGER.json"
@@ -327,6 +328,12 @@ def cmd_audit():
     missing = plan_ids_missing()
     for i in missing:
         print(f"GAP plan id {i} (MASTER_PLAN) is missing from docs/ROADMAP.md")
+    repomap_rc = subprocess.run(
+        [sys.executable, os.path.join(ROOT, "tools", "repomap.py"), "--check"],
+        capture_output=True, text=True,
+    ).returncode
+    if repomap_rc:
+        print("GAP docs/REPOMAP.md is missing or stale (run: python3 tools/repomap.py)")
     # Stale claims and file overlaps are reported but do not fail the audit.
     for t, agent, branch, hours, _ in stale_claims(tickets):
         print(f"STALE #{t['number']} {agent} `{branch}` no sign of life for {hours:.0f} h (run: coord.py stale --notify)")
@@ -338,7 +345,7 @@ def cmd_audit():
                                  "files": {f["filename"] for f in (gh(f"repos/{REPO}/pulls/{p['number']}/files?per_page=100") or [])}}
     for line in file_overlaps(claimed, pr_files):
         print(f"OVERLAP {line}")
-    n = len(no_ticket) + len(no_row) + len(bad_row) + len(asks) + len(inbox) + len(missing)
+    n = len(no_ticket) + len(no_row) + len(bad_row) + len(asks) + len(inbox) + len(missing) + (1 if repomap_rc else 0)
     print(f"{n} item(s)" if n else "audit ok")
     return 1 if n else 0
 
