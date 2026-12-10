@@ -26,10 +26,10 @@ public static partial class Theatre
     public static void ExecuteNavalOrders(State state, JsObject country, string region) =>
         ExecuteNavalOrders(state, country, region, SyncFleets(state, Js.Str(country.Get("tag"))));
 
-    private static void ExecuteNavalOrders(State state, JsObject country, string region, JsObject[] fleets)
+    private static void ExecuteNavalOrders(State state, JsObject country, object? region, JsObject[] fleets)
     {
         var tag = Js.Str(country.Get("tag"));
-        var station = GetStation(state, tag, region, true)!;
+        var station = GetStation(state, tag, Js.Str(region), true)!;
         var mission = station.Get("m");
         var enemies = Foes(state, tag).ToHashSet();
         var assigned = fleets.Where(a => Js.StrictEquals(a.Get("sr"), region)).ToArray();
@@ -49,7 +49,7 @@ public static partial class Theatre
 
         void ReturnToBase(JsObject fleet)
         {
-            var port = NavalBase(state, country, ArmyStrength(state, fleet), region);
+            var port = NavalBase(state, country, ArmyStrength(state, fleet), region as string);
             if (port is not null && port != Location(fleet)) Military.OrderMove(state, fleet, port);
         }
 
@@ -58,7 +58,7 @@ public static partial class Theatre
         {
             var targetOwner = station.Get("tg");
             var owners = Js.Truthy(targetOwner) && enemies.Contains(targetOwner) ? new HashSet<object?> { targetOwner } : enemies;
-            var ports = state.PList.Where(p => IsEnemyHomePort(p, owners) && SeaRegionOf(Js.Str(p.Get("id"))) == region).ToList();
+            var ports = state.PList.Where(p => IsEnemyHomePort(p, owners) && Js.StrictEquals(SeaRegionValue(Js.Str(p.Get("id"))), region)).ToList();
             World.JsSort(ports, (a, b) => Js.Num(b.Get("pop")) - Js.Num(a.Get("pop")));
             var portIds = ports.Select(p => Js.Str(p.Get("id"))).ToHashSet();
             foreach (var fleet in assigned)
@@ -102,7 +102,7 @@ public static partial class Theatre
             {
                 var path = ArmyPath(army);
                 var destination = Js.Str(path[0]);
-                if (SeaRegionOf(destination) != region || taken.Contains(destination)) continue;
+                if (!Js.StrictEquals(SeaRegionValue(destination), region) || taken.Contains(destination)) continue;
                 if (landing is not null && RegionOf(Js.Str(path[^1])) != landing && RegionOf(destination) != landing) continue;
                 var fleet = idle.Find(a => ArmyPath(a).Count == 0 && Location(a) != destination);
                 if (fleet is null) break;
@@ -115,7 +115,7 @@ public static partial class Theatre
                 foreach (var id in RegionProvinces(landing))
                 {
                     var province = Helpers.P(state, id)!;
-                    if (!Js.Truthy(province.Get("sea")) || SeaRegionOf(id) != region || Js.Truthy(province.Get("waste")) || !HasSeaLane(id)) continue;
+                    if (!Js.Truthy(province.Get("sea")) || !Js.StrictEquals(SeaRegionValue(id), region) || Js.Truthy(province.Get("waste")) || !HasSeaLane(id)) continue;
                     if (destination is null || (enemies.Contains(province.Get("ctl")) && !enemies.Contains(Helpers.P(state, destination)!.Get("ctl"))))
                         destination = id;
                 }
@@ -130,7 +130,7 @@ public static partial class Theatre
             {
                 if (ArmyPath(fleet).Count > 0) continue;
                 var location = Location(fleet);
-                if (!taken.Contains(location) && !(landing is not null && SeaRegionOf(location) == region &&
+                if (!taken.Contains(location) && !(landing is not null && Js.StrictEquals(SeaRegionValue(location), region) &&
                     Js.Truthy(Helpers.P(state, location)!.Get("sea")) && RegionOf(location) == landing))
                     ReturnToBase(fleet);
             }
@@ -144,7 +144,7 @@ public static partial class Theatre
             foreach (var (port, value) in enemyFleets)
             {
                 var strength = Js.Num(value);
-                if (SeaRegionOf(port) != region || !(strength > strongest)) continue;
+                if (!Js.StrictEquals(SeaRegionValue(port), region) || !(strength > strongest)) continue;
                 target = port;
                 strongest = strength;
             }
@@ -192,7 +192,7 @@ public static partial class Theatre
         object? HomeRegion(JsObject fleet)
         {
             var home = NavalBase(state, country, ArmyStrength(state, fleet));
-            return home is null ? fleet.Get("sr") : SeaRegionOf(home);
+            return home is null ? fleet.Get("sr") : SeaRegionValue(home);
         }
         var enemyPower = Helpers.Sum(enemies.Where(t => Helpers.C(state, Js.Str(t)) is not null), t => StationNavalPower(state, Js.Str(t)));
         if (enemies.Count == 0 || StationNavalPower(state, tag) < enemyPower * 1.15)
@@ -254,8 +254,8 @@ public static partial class Theatre
 
         foreach (var army in ArmiesWithSeaLeg(state, tag))
         {
-            var region = SeaRegionOf(Js.Str(ArmyPath(army)[0]));
-            var station = GetStation(state, tag, region, true)!;
+            var region = SeaRegionValue(Js.Str(ArmyPath(army)[0]));
+            var station = GetStation(state, tag, Js.Str(region), true)!;
             if (!Js.StrictEquals(station.Get("m"), "port")) continue;
             var available = Array.Find(fleets, f => committed.GetValueOrDefault(Js.Str(f.Get("sr"))) == 0 &&
                 ArmyPath(f).Count == 0 && !Js.StrictEquals(f.Get("sr"), region));
@@ -275,7 +275,7 @@ public static partial class Theatre
         var fleets = SyncFleets(state, Js.Str(country.Get("tag")));
         if (fleets.Length == 0) return;
         if (Js.Truthy(country.Get("ai"))) ApplyAiStations(state, country, fleets);
-        foreach (var region in fleets.Select(f => Js.Str(f.Get("sr"))).Distinct())
+        foreach (var region in fleets.Select(f => f.Get("sr")).Distinct())
             ExecuteNavalOrders(state, country, region, fleets);
     }
 }

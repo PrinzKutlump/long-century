@@ -266,5 +266,70 @@
       "ns": {"HOM":{"balt":{"m":"blockade","tg":"FOE"}}},
       "nextArmyId": 3
     }
+  },
+  {
+    "name": "AI at an unmapped naval base",
+    "action": "run",
+    "before": {
+      "t": 20,
+      "seed": 7,
+      "player": "HOM",
+      "c": {"HOM":{"tag":"HOM","cap":"HNV","war":[],"ally":[],"tech":{},"ai":1},"FOE":{"tag":"FOE","cap":"COP","war":[1],"ally":[],"tech":{}}},
+      "armies": [
+        {
+          "id": "a1",
+          "o": "HOM",
+          "loc": "HNV",
+          "u": [{"k":"frig","str":1,"org":1},{"k":"frig","str":1,"org":1},{"k":"frig","str":1,"org":1}],
+          "naval": true,
+          "dest": null,
+          "path": [],
+          "eta": 0,
+          "siege": 0,
+          "gen": null
+        }
+      ],
+      "wars": [{"id":1,"att":["HOM"],"def":["FOE"]}],
+      "msgs": [],
+      "prov": {
+        "LON": {"id":"LON","n":"LON","o":"HOM","ctl":"HOM","t":"p","sea":1,"pop":90,"x":0,"y":0,"port":2,"rail":0,"fort":0},
+        "COP": {"id":"COP","n":"COP","o":"FOE","ctl":"FOE","t":"p","sea":1,"pop":120,"x":30,"y":0,"port":2,"rail":0,"fort":0},
+        "PAR": {"id":"PAR","n":"PAR","o":"FOE","ctl":"FOE","t":"p","sea":1,"pop":150,"x":40,"y":0,"port":2,"rail":0,"fort":0},
+        "HNV": {"id":"HNV","n":"HNV","o":"HOM","ctl":"HOM","t":"p","sea":1,"pop":100,"x":20,"y":0,"port":2,"rail":0,"fort":0}
+      },
+      "nextArmyId": 2
+    },
+    "result": null,
+    "after": {
+      "t": 20,
+      "seed": 7,
+      "player": "HOM",
+      "c": {"HOM":{"tag":"HOM","cap":"HNV","war":[],"ally":[],"tech":{},"ai":1},"FOE":{"tag":"FOE","cap":"COP","war":[1],"ally":[],"tech":{}}},
+      "armies": [
+        {
+          "id": "a1",
+          "o": "HOM",
+          "loc": "HNV",
+          "u": [{"k":"frig","str":1,"org":1},{"k":"frig","str":1,"org":1},{"k":"frig","str":1,"org":1}],
+          "naval": true,
+          "dest": null,
+          "path": [],
+          "eta": 0,
+          "siege": 0,
+          "gen": null,
+          "ms": "port"
+        }
+      ],
+      "wars": [{"id":1,"att":["HOM"],"def":["FOE"]}],
+      "msgs": [],
+      "prov": {
+        "LON": {"id":"LON","n":"LON","o":"HOM","ctl":"HOM","t":"p","sea":1,"pop":90,"x":0,"y":0,"port":2,"rail":0,"fort":0},
+        "COP": {"id":"COP","n":"COP","o":"FOE","ctl":"FOE","t":"p","sea":1,"pop":120,"x":30,"y":0,"port":2,"rail":0,"fort":0},
+        "PAR": {"id":"PAR","n":"PAR","o":"FOE","ctl":"FOE","t":"p","sea":1,"pop":150,"x":40,"y":0,"port":2,"rail":0,"fort":0},
+        "HNV": {"id":"HNV","n":"HNV","o":"HOM","ctl":"HOM","t":"p","sea":1,"pop":100,"x":20,"y":0,"port":2,"rail":0,"fort":0}
+      },
+      "ns": {"HOM":{"undefined":{"m":"port","tg":""}}},
+      "nextArmyId": 2
+    }
   }
 ]
