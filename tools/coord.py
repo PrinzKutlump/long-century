@@ -311,6 +311,20 @@ def cmd_board(write):
         sys.stdout.write(body)
 
 
+def missing_ticket_labels(tickets):
+    """Return (no_model, no_lane) for active open tickets missing model: or safe-lane labels."""
+    no_model, no_lane = [], []
+    for t in tickets:
+        ls = labels(t)
+        if "paused:js" in ls:
+            continue
+        if not any(l.startswith("model:") for l in ls):
+            no_model.append(t)
+        if "auto-safe" not in ls and "needs-owner" not in ls:
+            no_lane.append(t)
+    return no_model, no_lane
+
+
 def cmd_audit():
     issues, prs, tickets, asks = gather()
     no_ticket, no_row, bad_row, asks, inbox = gaps(load_ledger(), tickets, asks)
@@ -327,6 +341,11 @@ def cmd_audit():
     missing = plan_ids_missing()
     for i in missing:
         print(f"GAP plan id {i} (MASTER_PLAN) is missing from docs/ROADMAP.md")
+    no_model, no_lane = missing_ticket_labels(tickets)
+    for t in no_model:
+        print(f"LABEL #{t['number']} missing model: label")
+    for t in no_lane:
+        print(f"LABEL #{t['number']} missing safe-lane label (auto-safe or needs-owner)")
     # Stale claims and file overlaps are reported but do not fail the audit.
     for t, agent, branch, hours, _ in stale_claims(tickets):
         print(f"STALE #{t['number']} {agent} `{branch}` no sign of life for {hours:.0f} h (run: coord.py stale --notify)")
