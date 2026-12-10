@@ -1,0 +1,194 @@
+{
+  "step": "armyMonth",
+  "state": {
+    "t": 31,
+    "seed": 2098155156,
+    "player": "HOM",
+    "c": {
+      "HOM": {
+        "tag": "HOM",
+        "cap": "MID",
+        "n": "HOM",
+        "war": [1],
+        "ally": [],
+        "civ": 1,
+        "tech": {},
+        "alive": 1,
+        "stat": {"pop":100,"N":{}},
+        "fill": {"arms":0.4,"ammo":0.6,"canned":0.7,"timber":0.5},
+        "sp": {"mil":0.6},
+        "we": 1.7200543085714286,
+        "leaders": [],
+        "recq": [],
+        "blk": {"share":0,"by":null},
+        "access": 1,
+        "blkIn": 2,
+        "lead": 0
+      },
+      "FOE": {
+        "tag": "FOE",
+        "cap": "LON",
+        "n": "FOE",
+        "war": [1],
+        "ally": [],
+        "civ": 1,
+        "tech": {},
+        "alive": 1,
+        "stat": {"pop":100,"N":{}},
+        "fill": {"arms":0.4,"ammo":0.6,"canned":0.7,"timber":0.5},
+        "sp": {"mil":0.6},
+        "we": 3.08,
+        "leaders": [],
+        "blk": {"share":1,"by":"HOM"},
+        "access": 0.15000000000000002,
+        "lead": 0
+      }
+    },
+    "armies": [
+      {
+        "id": "a1",
+        "o": "HOM",
+        "loc": "MID",
+        "u": [{"k":"inf","str":1,"org":1},{"k":"inf","str":0.675,"org":0.596}],
+        "naval": false,
+        "dest": null,
+        "path": [],
+        "eta": 0,
+        "siege": 0,
+        "gen": {"n":"Assigned","atk":3,"def":0,"age":60.16666666666667,"id":"g1"},
+        "th": "brit",
+        "it": 1,
+        "pri": 2,
+        "dc": 3,
+        "_fought": 0,
+        "_lost": 0,
+        "bt": 0,
+        "dig": 2,
+        "_mv": 0,
+        "cut": 0
+      },
+      {
+        "id": "a2",
+        "o": "HOM",
+        "loc": "MID",
+        "u": [{"k":"cav","str":1,"org":1}],
+        "naval": false,
+        "dest": null,
+        "path": [],
+        "eta": 0,
+        "siege": 0,
+        "gen": {"n":"Replaced","atk":0,"def":0,"age":40.16666666666667,"id":"g2"},
+        "th": "res",
+        "xf": null,
+        "_fought": 0,
+        "_lost": 0,
+        "bt": 0,
+        "dig": 2,
+        "_mv": 0,
+        "cut": 0
+      },
+      {
+        "id": "a4",
+        "o": "HOM",
+        "loc": "LON",
+        "u": [{"k":"frig","str":1,"org":1}],
+        "naval": true,
+        "dest": null,
+        "path": [],
+        "eta": 0,
+        "siege": 0,
+        "gen": null,
+        "sr": "nort",
+        "ms": "port",
+        "_fought": 0,
+        "_lost": 0,
+        "bt": 0,
+        "_mv": 0
+      },
+      {
+        "id": "a5",
+        "o": "HOM",
+        "loc": "LON",
+        "u": [
+          {"k":"inf","str":0.49977371428571427,"org":0.5851108571428572},
+          {"k":"inf","str":0.9997737142857143,"org":1},
+          {"k":"inf","str":0.9997737142857143,"org":1},
+          {"k":"inf","str":0.9997737142857143,"org":1}
+        ],
+        "naval": false,
+        "dest": null,
+        "path": [],
+        "eta": 0,
+        "siege": 0.5823473929194734,
+        "gen": null,
+        "th": "brit",
+        "it": 1,
+        "pri": 2,
+        "dc": 3,
+        "_fought": 0,
+        "_lost": 0,
+        "bt": 0,
+        "dig": 1,
+        "_mv": 0,
+        "_ic": null,
+        "lnd": 0,
+        "cut": 0
+      }
+    ],
+    "wars": [{"id":1,"att":["HOM"],"def":["FOE"],"ws":3,"goal":{"prov":"LON"}}],
+    "msgs": [{"t":30,"cat":"war","txt":"Our fleet now blockades FOE."},{"t":30,"cat":"war","txt":"Battle of LON: HOM defeats FOE (0k against 0k lost)."}],
+    "battles": [{"t":30,"p":"LON","n":"Battle of LON","w":"HOM","l":"FOE","la":0,"ld":0,"m":1}],
+    "prov": {
+      "MID": {"id":"MID","n":"MID","o":"HOM","ctl":"HOM","t":"p","rail":0,"fort":0,"sea":0,"pop":100,"x":0,"y":0,"pops":[{"t":"SOL","n":14.998642285714286}],"un":3},
+      "LON": {"id":"LON","n":"LON","o":"FOE","ctl":"FOE","t":"p","rail":0,"fort":0,"sea":1,"pop":100,"x":0,"y":0,"pops":[{"t":"SOL","n":15}],"un":3},
+      "SCO": {"id":"SCO","n":"SCO","o":"HOM","ctl":"HOM","t":"p","rail":0,"fort":0,"sea":0,"pop":100,"x":0,"y":0,"pops":[{"t":"SOL","n":14.998642285714286}],"un":3}
+    },
+    "th": {"HOM":{"brit":{"st":"attack","ob":"LON","it":1,"pr":2,"t0":30,"gen":"g1"}},"FOE":{"brit":{"st":"hold","ob":"","it":1,"pr":1,"t0":30}}},
+    "thr": {
+      "HOM": {
+        "fresh": {"t":6},
+        "brit": {
+          "t": 30,
+          "fr": {
+            "brit": {
+              "b": 1,
+              "w": 1,
+              "l": 0,
+              "lost": {"inf":0.0009051428571428571,"cav":0,"art":0},
+              "kill": {"inf":0,"cav":0,"art":0},
+              "taken": [],
+              "lostP": [],
+              "why": "outnumbered them 4.0 to 1 on the plains",
+              "wt": 5,
+              "sg": 0
+            }
+          }
+        }
+      },
+      "FOE": {
+        "brit": {
+          "t": 30,
+          "fr": {
+            "brit": {
+              "b": 1,
+              "w": 0,
+              "l": 1,
+              "lost": {"inf":0,"cav":0,"art":0},
+              "kill": {"inf":0.0009051428571428571,"cav":0,"art":0},
+              "taken": [],
+              "lostP": [],
+              "why": "outnumbered 4.0 to 1 on the plains",
+              "wt": 5,
+              "sg": 0
+            }
+          }
+        }
+      }
+    },
+    "gid": 2,
+    "ns": {"HOM":{"nort":{"m":"port","tg":""}}},
+    "bt": [],
+    "bs": {"n":1,"m":1},
+    "nextArmyId": 6
+  }
+}

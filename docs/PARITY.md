@@ -96,3 +96,19 @@ python3 tools/parity.py --seed 7 --months 120 --require 0
 ```
 
 The whole-month comparison first differs at month 1, field `t` (JS 1, C# 0). The C# turn remains a stub. Military monthly integration is tracked in #914.
+
+## Military monthly phase (GD12, #968)
+
+`Turn.MilitaryPhase` runs rival strength, theatre planning, AI fleet planning, mobilization and recruitment, then the army month. The building action runs after military preparation for each eligible AI country, as in `monthTick`. The full campaign turn calls this phase when GD17 wires the remaining simulation modules.
+
+```sh
+dotnet test sim/LongCentury.Tests --filter FullyQualifiedName~MilitaryMonthTests
+for month in 12 60 120; do
+  for step in thSync thMonth armyMonth; do
+    python3 tools/parity.py --seed 7 --step "$step" --at "$month"
+  done
+done
+python3 tools/parity.py --seed 7 --months 120 --require 0
+```
+
+The integrated frozen-JS fixtures cover phase order, theatre assignment, movement, battle, blockade, supply, reinforcement, recruitment, leadership, rebel control, and save/resume. The first end-to-end campaign difference remains month 1, `t: 1 vs 0`, while the full C# turn loop is pending in GD17.

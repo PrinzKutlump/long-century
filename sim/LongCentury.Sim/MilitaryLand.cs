@@ -231,19 +231,15 @@ public static partial class Military
             ((List<object?>)partner["war"]!).Contains(id));
     }
 
-    public static int? LandSupplyHops(State state, JsObject army)
+    public static int? LandSupplyHops(State state, JsObject army) =>
+        LandSupplyHops(state, army, new SupplySnapshot(state));
+
+    private static int? LandSupplyHops(State state, JsObject army, SupplySnapshot snapshot)
     {
         var tag = Js.Str(army.Get("o"));
         var location = Js.Str(army.Get("loc"));
-        var armies = BattleArray(state.G, "armies").Cast<JsObject>()
-            .Where(other => BrigadeCount(other) > 0 && !Js.Truthy(other.Get("reb"))).ToArray();
-        var enemies = armies.Where(other => !Js.Truthy(other.Get("naval")) &&
-                War.Hostile(state, tag, Js.Str(other.Get("o"))))
-            .Select(other => Js.Str(other.Get("loc"))).ToHashSet(StringComparer.Ordinal);
-        var fleets = armies.Where(other => Js.Truthy(other.Get("naval"))).ToArray();
-        var hostileStations = fleets.Where(fleet => War.Hostile(state, tag, Js.Str(fleet.Get("o"))) &&
-                BattleArray(fleet, "path").Count == 0 && BattleUnits(fleet).Any(IsWarship))
-            .Select(fleet => Js.Str(fleet.Get("loc"))).ToHashSet(StringComparer.Ordinal);
+        var key = tag + location;
+        if (snapshot.Hops.TryGetValue(key, out var cached)) return cached;
 
         int? coast = null;
         var seen = new HashSet<string>(StringComparer.Ordinal) { location };
@@ -253,34 +249,34 @@ public static partial class Military
         {
             var province = Helpers.P(state, current.Province)!;
             var controller = province["ctl"] as string;
-            if (!string.IsNullOrEmpty(controller) && FriendlyLand(state, tag, controller)) return current.Hops;
+            if (!string.IsNullOrEmpty(controller) && FriendlyLand(state, tag, controller)) return snapshot.Hops[key] = current.Hops;
             if (coast is null && Js.Truthy(province.Get("sea")) && World.Map.SeaAdj[current.Province].Count > 0 &&
-                !hostileStations.Contains(current.Province))
+                !HostileSupplyPosition(state, tag, snapshot.NavalAt, current.Province))
                 coast = current.Hops;
             foreach (var next in World.Map.Adj[current.Province])
             {
-                if (seen.Contains(next) || enemies.Contains(next) ||
-                    !CanEnterLand(state, tag, Helpers.P(state, next)!)) continue;
+                if (seen.Contains(next) || !CanEnterLand(state, tag, Helpers.P(state, next)!) ||
+                    HostileSupplyPosition(state, tag, snapshot.LandAt, next)) continue;
                 seen.Add(next);
                 queue.Enqueue((next, current.Hops + 1));
             }
         }
 
-        return coast is not null && CoastalSupplyOpen(state, tag, fleets) ? coast + 3 : null;
+        return snapshot.Hops[key] = coast is not null && CoastalSupplyOpen(state, tag, snapshot.NavalPower) ? coast + 3 : null;
     }
 
     internal static bool IsWarship(JsObject unit) => Js.Or0(BattleUnitDefinition(unit).Get("a")) > 0;
 
-    private static bool CoastalSupplyOpen(State state, string tag, IEnumerable<JsObject> fleets)
+    private static bool HostileSupplyPosition(State state, string tag, Dictionary<string, List<string>> positions, string id) =>
+        positions.TryGetValue(id, out var owners) && owners.Any(owner => War.Hostile(state, tag, owner));
+
+    private static bool CoastalSupplyOpen(State state, string tag, JsObject navalPower)
     {
         var friendlyPower = 0.0;
         var hostilePower = 0.0;
-        foreach (var fleetGroup in fleets.GroupBy(fleet => Js.Str(fleet.Get("o"))))
+        foreach (var (owner, value) in navalPower)
         {
-            var owner = fleetGroup.Key;
-            var country = Helpers.C(state, owner);
-            var power = Helpers.Sum(fleetGroup.SelectMany(BattleUnits).Where(IsWarship), unit =>
-                MilitaryUnitStrength(country, unit));
+            var power = Num(value);
             if (FriendlyLand(state, tag, owner)) friendlyPower += power;
             else if (War.Hostile(state, tag, owner)) hostilePower += power;
         }
