@@ -62,6 +62,10 @@ Rule (owner, 5 Dec 2026): Haiku is the default; Sonnet only where the work needs
 
 Briefs: about 300 words. Ticket number, files, acceptance checks, "run only tests for touched files", report in 100 to 150 words. Read-only searches go to the Explore agent. Run agents in parallel only when their ticket Files do not overlap. A failed ticket is retried once with a sharper brief, then moved up one label; never looped.
 
+### Repo agent definitions and the read guard (AGT1, #712)
+
+`.claude/agents/` routes Claude Code sessions the same way without restating prompts: `searcher` and `test-runner` on haiku, `implementer` and `reviewer` on sonnet, each under 30 lines. `.claude/settings.json` installs a `PreToolUse` hook, `.claude/hooks/read_guard.mjs`, that denies a Read of a whole `src/*.js` file (no offset or limit) and a `cat` of one, and points at `tools/fn.py`; line-range reads pass. The hook is local policy, not a substitute for review.
+
 ## 7. Unattended loop (works without the owner)
 
 Scheduled Claude tasks run the loop; each run is a fresh session and reads only the board, the ledger and its own ticket.
