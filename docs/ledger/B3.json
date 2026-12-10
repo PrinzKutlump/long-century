@@ -1,0 +1,7 @@
+{
+ "id": "B3",
+ "ask": "Flags for every nation",
+ "status": "done",
+ "probe": "flags.js::flag",
+ "done": "2026-11-25"
+}

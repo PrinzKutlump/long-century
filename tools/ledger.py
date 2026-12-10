@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Feature ledger tool. Source of truth: docs/LEDGER.json. docs/LEDGER.md is generated.
+"""Feature ledger tool. Source of truth: docs/ledger/*.json (per-row files). docs/LEDGER.md is generated.
 
   python3 tools/ledger.py --open      list open items (read this at the start of every session)
   python3 tools/ledger.py --check     validate; fail on removed ids, stale md, dead probes
@@ -11,19 +11,54 @@ A done or partial row needs a probe (or nosrc:true for process rows): a regex th
 feature, the probe stops matching and --check fails, so features cannot vanish silently.
 """
 import json, re, subprocess, sys, glob, os
+
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+DIR = os.path.join(ROOT, "docs", "ledger")
+META = os.path.join(DIR, "_meta.json")
 JS = os.path.join(ROOT, "docs", "LEDGER.json")
 MD = os.path.join(ROOT, "docs", "LEDGER.md")
 STATUS = ["done", "partial", "missing", "unverified", "closed"]
 OPEN = ["partial", "missing", "unverified"]
 
+
+def _sort_key(row_id):
+    m = re.match(r"^([A-Za-z]+)(\d+)(.*)$", row_id)
+    return (m.group(1), int(m.group(2)), m.group(3)) if m else (row_id, 0, "")
+
+
 def load(path=JS):
+    if os.path.exists(META):
+        with open(META, encoding="utf-8") as f:
+            meta = json.load(f)
+        items = []
+        for p in sorted(glob.glob(os.path.join(DIR, "*.json"))):
+            if os.path.basename(p) == "_meta.json":
+                continue
+            with open(p, encoding="utf-8") as f:
+                items.append(json.load(f))
+        items.sort(key=lambda r: _sort_key(r["id"]))
+        meta["items"] = items
+        return meta
     with open(path, encoding="utf-8") as f:
         return json.load(f)
 
+
+def save_row(row):
+    os.makedirs(DIR, exist_ok=True)
+    p = os.path.join(DIR, f"{row['id']}.json")
+    with open(p, "w", encoding="utf-8") as f:
+        json.dump(row, f, indent=1, ensure_ascii=False)
+        f.write("\n")
+
+
 def render(d):
-    out = ["# Feature ledger", "", "Generated from docs/LEDGER.json by tools/ledger.py. Do not edit by hand.",
-           "Rules: docs/DEV_WORKFLOW.md section 'Feature ledger'. Done rows stay forever for later audits.", ""]
+    out = [
+        "# Feature ledger",
+        "",
+        "Generated from docs/ledger/*.json by tools/ledger.py. Do not edit by hand.",
+        "Rules: docs/DEV_WORKFLOW.md section 'Feature ledger'. Done rows stay forever for later audits.",
+        "",
+    ]
     n = {s: sum(1 for r in d["items"] if r["status"] == s) for s in STATUS}
     out.append("Totals: " + ", ".join(f"{s} {n[s]}" for s in STATUS) + "  (audited " + d["audited"] + ")")
     for g in d["groups"]:
@@ -32,6 +67,7 @@ def render(d):
             if r["id"].startswith(g["id"]):
                 out.append(f"| {r['id']} | {r['ask']} | {r['status']} | {r.get('note','')} | {r.get('done','')} |")
     return "\n".join(out) + "\n"
+
 
 def src_text():
     t = {}
@@ -43,12 +79,29 @@ def src_text():
             t[os.path.basename(p)] = content
     return t
 
+
+def load_git_items(ref="origin/main"):
+    ls = subprocess.run(["git", "ls-tree", "-r", "--name-only", ref, "docs/ledger"], cwd=ROOT, capture_output=True, text=True)
+    if ls.returncode == 0 and ls.stdout.strip():
+        out = {}
+        for path in ls.stdout.splitlines():
+            if not path.endswith(".json") or path.endswith("/_meta.json"):
+                continue
+            show = subprocess.run(["git", "show", f"{ref}:{path}"], cwd=ROOT, capture_output=True, text=True)
+            if show.returncode == 0:
+                r = json.loads(show.stdout)
+                out[r["id"]] = r
+        return out
+    s = subprocess.run(["git", "show", f"{ref}:docs/LEDGER.json"], cwd=ROOT, capture_output=True, text=True)
+    return {r["id"]: r for r in json.loads(s.stdout)["items"]} if s.returncode == 0 else {}
+
+
 def base_ids():
     try:
-        s = subprocess.run(["git", "show", "origin/main:docs/LEDGER.json"], cwd=ROOT, capture_output=True, text=True)
-        return {r["id"]: r for r in json.loads(s.stdout)["items"]} if s.returncode == 0 else {}
+        return load_git_items("origin/main")
     except Exception:
         return {}
+
 
 def check():
     d, bad = load(), []
@@ -83,6 +136,7 @@ def check():
     print("ledger ok" if not bad else f"{len(bad)} problem(s)")
     return 1 if bad else 0
 
+
 def main(a):
     if "--render" in a:
         open(MD, "w", encoding="utf-8").write(render(load()))
@@ -90,17 +144,24 @@ def main(a):
     if "--check" in a:
         return check()
     if "--add" in a:
-        i = a.index("--add"); d = load()
+        i = a.index("--add")
+        d = load()
         src = a[a.index("--src") + 1] if "--src" in a else ""
-        d["items"].append({"id": a[i + 1], "ask": a[i + 2], "status": "unverified", "note": "from " + src})
-        json.dump(d, open(JS, "w", encoding="utf-8"), indent=1, ensure_ascii=False)
+        row = {"id": a[i + 1], "ask": a[i + 2], "status": "unverified", "note": "from " + src}
+        if os.path.exists(META):
+            save_row(row)
+            d = load()
+        else:
+            d["items"].append(row)
+            json.dump(d, open(JS, "w", encoding="utf-8"), indent=1, ensure_ascii=False)
         open(MD, "w", encoding="utf-8").write(render(d))
         return 0
     d = load()
     for r in d["items"]:
-        if r["status"] in OPEN:
+        if r["status"] in OPEN or "--all" in a:
             print(f"{r['id']:5} {r['status']:10} {r['ask'][:80]}  [{r.get('note','')[:40]}]")
     return 0
+
 
 if __name__ == "__main__":
     sys.exit(main(sys.argv[1:]))

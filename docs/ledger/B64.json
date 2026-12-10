@@ -1,0 +1,8 @@
+{
+ "id": "B64",
+ "ask": "Owner downloads of free resources the agents cannot fetch (list in Claude doc 'Free Resources to Download'); first batch: Natural Earth 10m physical vectors and 50m relief rasters",
+ "status": "done",
+ "note": "from owner, Claude chat 28 Nov; done: PR #202, data/raw/geo/natural_earth/; later download batches get new rows",
+ "done": "2026-11-28",
+ "nosrc": true
+}

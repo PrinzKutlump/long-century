@@ -1,0 +1,7 @@
+{
+ "id": "A24",
+ "ask": "Great works by history, renovation of old works, historic buildings",
+ "status": "partial",
+ "note": "34 great works, no renovation path",
+ "probe": "build.js::great"
+}

@@ -1,0 +1,8 @@
+{
+ "id": "A2",
+ "ask": "Cheat button in Settings, +100M per press",
+ "status": "done",
+ "probe": "ui.js::cheat:\\(\\)=>",
+ "done": "2026-11-25",
+ "note": "; owner 27 Nov (B51): test builds only, removed from the public Play release"
+}

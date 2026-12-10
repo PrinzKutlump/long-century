@@ -1,0 +1,8 @@
+{
+ "id": "B65",
+ "ask": "Codex setup: GitHub access, one-time environment setup (Node packages, Playwright, Chrome), internet limited to package sites, automatic PR review if the plan offers it",
+ "status": "done",
+ "note": "done 29 Nov 2026 (#203 closed): Codex pushes t/ branches and opens PRs through the GitHub connector (gh pr create is blocked by GraphQL), Node 24 environment with the tools, internet limited to package domains plus github.com, automatic review on",
+ "nosrc": true,
+ "done": "2026-11-29"
+}

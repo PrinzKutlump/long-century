@@ -1,0 +1,6 @@
+{
+ "id": "B13",
+ "ask": "Fix Germany forming too early; one economy for all; 130 ms and 1 MB budgets",
+ "status": "unverified",
+ "note": "Germany forms Mar 1868 (seed 7), Jul 1869 (seed 11): ticket #49; FX and SV tickets for budgets"
+}

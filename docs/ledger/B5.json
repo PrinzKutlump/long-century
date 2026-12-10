@@ -1,0 +1,7 @@
+{
+ "id": "B5",
+ "ask": "Buildings, great works, decisions the player can use",
+ "status": "partial",
+ "note": "Build mode and Works board exist; #31 (PR #32, closed 28 Nov) added quick orders and fixed completion, and the owner saw queued buildings complete on the A56; historical great projects landed as draft data in #150 (PR #395), engine work pending.",
+ "probe": "ui8.js::undo"
+}

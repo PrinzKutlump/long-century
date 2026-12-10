@@ -1,0 +1,7 @@
+{
+ "id": "A4",
+ "ask": "Build railways",
+ "status": "done",
+ "probe": "econ.js::RAILK",
+ "done": "2026-11-25"
+}

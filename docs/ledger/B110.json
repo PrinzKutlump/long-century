@@ -1,0 +1,6 @@
+{
+ "id": "B110",
+ "ask": "Set up Blender for the project; all asset types (units, ships, buildings, flags, icons) connect to it (owner's words: 'how to setup blender for project', 'all of them connect to it')",
+ "status": "unverified",
+ "note": "from owner, Claude chat 4 Dec 2026; issue #659; tickets #561-#565, #660"
+}

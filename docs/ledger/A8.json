@@ -1,0 +1,8 @@
+{
+ "id": "A8",
+ "ask": "Buttons must not jump the page scroll",
+ "status": "done",
+ "note": "Settings sheet keeps scroll, merged PR #50; Economy page ok",
+ "probe": "ui.js::scrollTop",
+ "done": "2026-11-25"
+}

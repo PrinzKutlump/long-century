@@ -1,0 +1,8 @@
+{
+ "id": "B23",
+ "ask": "One GitHub-based coordination system for every AI and the owner: master plan and tickets on a claims board, agents take unclaimed tickets, no feature or planned feature goes missing, a new ask in any tool (AI Studio, Codex, Claude) is recorded in the repo before work, no independent streaks",
+ "status": "done",
+ "note": "from owner, Claude chat 27 Nov 2026; docs/COORDINATION.md, tools/coord.py, coord.yml (PR COORD1); merged PR #87; /claim and board refresh verified live on #88",
+ "done": "2026-11-27",
+ "nosrc": true
+}
