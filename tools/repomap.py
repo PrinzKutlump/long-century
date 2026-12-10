@@ -14,6 +14,7 @@ import sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, "docs", "REPOMAP.md")
 FN_PY = os.path.join(ROOT, "tools", "fn.py")
+WRAP = 118  # wrap target for generated lists, so the map keeps short lines and one page
 
 TICKET_PREFIXES = [
     ("GD", "Godot port (map, UI, simulation)"),
@@ -65,6 +66,21 @@ def _tools_list():
     return rows
 
 
+def _bullet(prefix, items):
+    """Return one list item, wrapped at WRAP with two-space continuation lines."""
+    out = []
+    line = prefix
+    for i, item in enumerate(items):
+        piece = item + (", " if i < len(items) - 1 else "")
+        if line != prefix and len(line) + len(piece) > WRAP:
+            out.append(line.rstrip())
+            line = "  " + piece
+        else:
+            line += piece
+    out.append(line)
+    return out
+
+
 def render():
     """Return the deterministic markdown content for docs/REPOMAP.md."""
     lines = [
@@ -76,11 +92,10 @@ def render():
         "",
     ]
     for rel, items in _src_functions():
-        summary = ", ".join(items) if items else "(none)"
-        lines.append(f"- **`{rel}`**: {summary}")
+        lines.extend(_bullet(f"- **`{rel}`**: ", items or ["(none)"]))
     lines.extend(["", "## `tools/`", ""])
     for rel, purpose in _tools_list():
-        lines.append(f"- **`{rel}`**: {purpose}")
+        lines.extend(_bullet(f"- **`{rel}`**: ", [purpose]))
     lines.extend(["", "## Ticket prefixes", ""])
     for prefix, desc in TICKET_PREFIXES:
         lines.append(f"- **`{prefix}`**: {desc}")
