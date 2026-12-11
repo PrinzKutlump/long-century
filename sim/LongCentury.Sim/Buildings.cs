@@ -115,6 +115,222 @@ public static class Buildings
             (country, province, kind) => StartBld(state, country, province, kind),
             (country, pid, kind) => BqAdd(state, country, pid, kind));
 
+    /// <summary>bqMonth(c): take the first queued order when a slot frees up (src/build.js 67-68).</summary>
+    public static void BqMonth(State state, JsObject c)
+    {
+        if (c.Get("bq") is not List<object?> queue || queue.Count == 0 ||
+            BldActive(state, c) >= BuildSlots(state, c)) return;
+        var it = (JsObject)queue[0]!;
+        var p = Helpers.P(state, Js.Str(it.Get("p")))!;
+        var r = StartBld(state, c, p, Js.Str(it.Get("b")), false,
+            Js.Str(c.Get("tag")) + "/" + Js.Str(it.Get("id")));
+        var player = Js.StrictEquals(c.Get("tag"), state.G.Get("player"));
+        if (Js.Truthy(r.Get("ok")))
+        {
+            if (it.Get("orderId") is not null and not JsUndefined)
+                ((JsObject)Projects.Items(p, "build")[^1]!)["orderId"] = it["orderId"];
+            queue.RemoveAt(0);
+            if (player) Money.Msg(state, "economy", Js.Str(r.Get("txt")));
+        }
+        else if (!Js.Truthy(r.Get("full")))
+        {
+            queue.RemoveAt(0);
+            if (player) Money.Msg(state, "economy", "A queued project was dropped: " +
+                Js.Str(Projects.Row("BLD", Js.Str(it.Get("b"))).Get("n")) + " in " + Js.Str(p.Get("n")) + ". " +
+                Js.Str(r.Get("why")));
+        }
+    }
+
+    /// <summary>bxAgg(): the per-nation building bonus totals in c._bx (src/build.js 69-72).</summary>
+    public static void BxAgg(State state)
+    {
+        foreach (var (_, row) in state.Nations)
+            if (Js.Truthy(((JsObject)row!).Get("alive")))
+                ((JsObject)row)["_bx"] = new JsObject
+                {
+                    ["admin"] = 0.0, ["inv"] = 0.0, ["cust"] = 0.0, ["pres"] = 0.0, ["rp"] = 0.0, ["up"] = 0.0,
+                };
+        var bld = (JsObject)Tables.Get("BLD");
+        foreach (var p in state.PList)
+        {
+            if (!Js.Truthy(p.Get("o")) || !Js.Truthy(p.Get("bx"))) continue;
+            var c = state.Nations.Get(Js.Str(p.Get("o"))) as JsObject;
+            var a = c?.Get("_bx") as JsObject;
+            if (a == null) continue;
+            foreach (var (k, raw) in (JsObject)p["bx"]!)
+            {
+                if (!Js.Truthy(raw) || !bld.ContainsKey(k)) continue;
+                var l = Js.Num(raw);
+                a["up"] = Js.Num(a.Get("up")) + Js.Num(((JsObject)bld[k]!).Get("upk")) * l;
+                if (!Js.StrictEquals(p.Get("ctl"), p.Get("o"))) continue;
+                if (k == "telegraph") a["admin"] = Js.Num(a.Get("admin")) + .02 * l;
+                else if (k == "court") a["admin"] = Js.Num(a.Get("admin")) + .01 * l;
+                else if (k == "customs") a["cust"] = Js.Num(a.Get("cust")) + .08 * l;
+                else if (k == "bank") a["inv"] = Js.Num(a.Get("inv")) + .06 * l;
+                else if (k == "exchange") a["inv"] = Js.Num(a.Get("inv")) + .15 * l;
+                else if (k == "theatre") a["pres"] = Js.Num(a.Get("pres")) + .003 * l;
+                else if (k == "college") a["rp"] = Js.Num(a.Get("rp")) + 3 * l;
+            }
+        }
+        foreach (var (_, row) in state.Nations)
+        {
+            if (((JsObject)row!).Get("_bx") is not JsObject a) continue;
+            a["admin"] = Js.Min(.1, Js.Num(a.Get("admin")));
+            a["cust"] = Js.Min(.3, Js.Num(a.Get("cust")));
+            a["inv"] = Js.Min(.4, Js.Num(a.Get("inv")));
+            a["pres"] = Js.Min(.012, Js.Num(a.Get("pres")));
+        }
+    }
+
+    /// <summary>bldMoney(C): the cost of a building in pounds (src/build.js 47).</summary>
+    public static double BldMoney(State state, JsObject cost)
+    {
+        var price = (JsObject)state.G["price"]!;
+        double value = 0;
+        foreach (var (good, amount) in cost) value += Js.Num(amount) * Js.Num(price.Get(good));
+        return value;
+    }
+
+    /// <summary>bldVal(c,p,k): the monthly payoff of one more level, in pounds (src/build.js 76-103).</summary>
+    public static JsObject BldVal(State state, JsObject c, JsObject p, string k)
+    {
+        var u = Js.Num(p.Get("pop")) * 10;
+        var lit = PopAvg(p, "lit");
+        var mil = PopAvg(p, "mil");
+        var stat = c.Get("stat") as JsObject ?? new JsObject();
+        var inc = Js.Or0(stat.Get("inc"));
+        var hb = HostBorder(state, c, p);
+        var war = (c.Get("war") as List<object?>)?.Count > 0;
+        var cap = Js.StrictEquals(p.Get("id"), c.Get("cap"));
+        var lv = Level(p, k);
+        var tech = c.Get("tech") as JsObject ?? new JsObject();
+        double v = 0;
+        var t = "";
+        switch (k)
+        {
+            case "fort":
+                v = (hb ? 70 : Js.StrictEquals(p.Get("t"), "m") ? 20 : 8) * (war ? 1.5 : 1);
+                t = hb ? "it faces a rival" : "a safe stronghold";
+                break;
+            case "port":
+                v = Js.Truthy(p.Get("sea"))
+                    ? cap && Js.Truthy(tech.Get("ironclad")) && Projects.Or(p.Get("port"), 0) < 2 ? 90 : 25
+                    : 0;
+                t = "supplies fleets";
+                break;
+            case "uni": v = u * .0015 + 30; t = "research"; break;
+            case "hosp": v = u * .003; t = "healthier people"; break;
+            case "irr": v = Js.Or0((p.Get("_out") as JsObject)?.Get("farm")) * Price(state, Good(p, "farm", "grain")) * .12;
+                t = "farm output"; break;
+            case "minew": v = Js.Or0((p.Get("_out") as JsObject)?.Get("mine")) * Price(state, Good(p, "mine", "coal")) * .15;
+                t = "mine output"; break;
+            case "depot": v = 60 * (hb ? 2.5 : 1) * (war ? 1.5 : 1) + u * .0005;
+                t = hb ? "it faces a rival" : "supply and marching"; break;
+            case "barracks": v = (hb ? 90 : 35) * (war ? 1.4 : 1); t = "more men to call up"; break;
+            case "arsenal": v = (cap ? 80 : 12) * (Js.Or0(c.Get("rivalStr")) > 0 ? 1.5 : 1); t = "cheaper brigades"; break;
+            case "dock":
+            {
+                var f = FleetBuildingStats(state, c);
+                var fn = Js.Num(f.Get("n"));
+                v = ((Js.Truthy(tech.Get("dread")) && lv == 0 ? 130 : 35) * (cap ? 1.3 : .7) +
+                    fn * (lv == 0 ? 14 : 6) * (Projects.Or(p.Get("port"), 0) >= 2 ? 1 : .4)) * (fn > 0 ? 1 : .5);
+                t = fn > 0 ? "it mends and builds our " + Js.Str(fn) + " warships" : "mends and builds ships";
+                break;
+            }
+            case "coal":
+            {
+                var f = FleetBuildingStats(state, c);
+                var fn = Js.Num(f.Get("n"));
+                var coast = Js.StrictEquals(p.Get("col"), 0.0);
+                v = ((coast ? 60 : 25) * (Js.Truthy(tech.Get("cruiser")) ? 1.3 : 1) + fn * 5 +
+                    Js.Num(f.Get("far")) * (coast ? 10 : 4)) * (Js.Truthy(lv) ? .7 : 1);
+                t = "steam fleets keep their strength";
+                break;
+            }
+            case "telegraph":
+                v = inc * .0025 * Nat(Js.Or0((c.Get("_bx") as JsObject)?.Get("admin")), .1, .02) / .02;
+                t = "a better run state"; break;
+            case "customs":
+                v = Js.Or0(stat.Get("tariffs")) * .08 * (Js.Num(p.Get("pop")) / Js.Max(1, Helpers.Sum(
+                    Helpers.ProvsOf(state, Js.Str(c.Get("tag"))).Where(x => Js.Truthy(x.Get("sea"))),
+                    x => Js.Num(x.Get("pop")))));
+                t = "tariff income"; break;
+            case "bank": v = Js.Or0(c.Get("_cpAvg")) * .06 * .5; t = "more capital to invest"; break;
+            case "exchange": v = Js.Or0(c.Get("_cpAvg")) * .15 * .5; t = "more capital to invest"; break;
+            case "school": v = u * .002 * (1 - lit); t = "more people who can read"; break;
+            case "college": v = u * .002 * lit + 25; t = "research"; break;
+            case "silo":
+                v = u * .002 * (1 + 4 * Js.Max(0, .95 - ((c.Get("fill") as JsObject)?.Get("grain") is double g ? g : 1)));
+                t = "protection from hunger"; break;
+            case "water": v = u * .004; t = "faster growth"; break;
+            case "power":
+            {
+                double o = 0;
+                foreach (var f in Factories(p)) o += Js.Or0(f.Get("_out")) * Price(state, Js.Str(f.Get("g")));
+                v = o * .08; t = "more factory output"; break;
+            }
+            case "police": v = u * .003 * (mil / 5) + Js.Num(p.Get("un")) * 2; t = "calmer streets"; break;
+            case "court": v = u * .002 + Js.Num(p.Get("un")) * u * .0004 + inc * .0005; t = "order and administration"; break;
+            case "worship": v = u * .003 * (mil / 5); t = "calmer people"; break;
+            case "theatre": v = (cap ? 150 : 60) * (1 - lv * .3); t = "prestige"; break;
+            case "press": v = u * .0015 * lit; t = "more political awareness"; break;
+        }
+        return new JsObject { ["v"] = Js.Max(0, v), ["t"] = t };
+    }
+
+    /// <summary>bldPay(c,p,k): cost, payoff, net, years and score for one more level (src/build.js 104).</summary>
+    public static JsObject BldPay(State state, JsObject c, JsObject p, string k)
+    {
+        var cost = BldCost(p, k);
+        var money = BldMoney(state, cost);
+        var w = BldVal(state, c, p, k);
+        var val = Js.Num(w.Get("v"));
+        var net = val - Js.Num(Projects.Row("BLD", k).Get("upk"));
+        return new JsObject
+        {
+            ["cost"] = money, ["val"] = val, ["net"] = net, ["why"] = w.Get("t"),
+            ["yrs"] = net > 0 ? money / (net * 12) : 99.0, ["score"] = net > 0 ? net / money : 0.0, ["C"] = cost,
+        };
+    }
+
+    /// <summary>fleetBuildingStats(c): ships and far colonies for the naval building payoff.</summary>
+    private static JsObject FleetBuildingStats(State state, JsObject c)
+    {
+        if (c.Get("_fl") is JsObject cached && Js.StrictEquals(cached.Get("t"), state.G.Get("t"))) return cached;
+        double n = 0;
+        foreach (var a in ((List<object?>)state.G["armies"]!).OfType<JsObject>())
+            if (Js.StrictEquals(a.Get("o"), c.Get("tag")) && Js.Truthy(a.Get("naval")) && !Js.Truthy(a.Get("reb")))
+                n += ((List<object?>)a["u"]!).Count;
+        double far = 0;
+        foreach (var p in state.PList)
+            if (Js.StrictEquals(p.Get("o"), c.Get("tag")) && Js.StrictEquals(p.Get("col"), 0.0)) far++;
+        var fl = new JsObject { ["t"] = state.G.Get("t"), ["n"] = n, ["far"] = far };
+        c["_fl"] = fl;
+        return fl;
+    }
+
+    /// <summary>hostBorder(c,p): a land neighbour is hostile or at war.</summary>
+    private static bool HostBorder(State state, JsObject c, JsObject p)
+    {
+        if (!World.Map.Adj.TryGetValue(Js.Str(p.Get("id")), out var adj)) return false;
+        var rel = c.Get("rel") as JsObject;
+        foreach (var id in adj)
+        {
+            var o = Helpers.P(state, id)?.Get("o");
+            if (!Js.Truthy(o) || Js.StrictEquals(o, c.Get("tag"))) continue;
+            var other = state.Nations.Get(Js.Str(o)) as JsObject;
+            if (Js.Or0(rel?.Get(Js.Str(o))) < -30 || (other != null && Investment.AtWarWith(c, other))) return true;
+        }
+        return false;
+    }
+
+    private static double Price(State state, string good) => Js.Num(((JsObject)state.G["price"]!).Get(good));
+
+    private static string Good(JsObject p, string field, string fallback) =>
+        p.Get(field) is string id && id.Length > 0 ? id : fallback;
+
+    private static double Nat(double cur, double cap, double per) => Js.Max(0, Js.Min(per, cap - cur));
+
     private static string? OkWhy(JsObject p, string k) => k switch
     {
         "port" => Js.Truthy(p.Get("sea")) ? null : "Needs a coast.",
