@@ -1,6 +1,8 @@
 {
  "id": "B191",
  "ask": "GD15b-1: regional dispatches, Lahore Settlement and Revenue and Sovereignty (regional.js 41-52); part 1 of #1055",
- "status": "unverified",
- "note": "from planner, split of #1055, 11 Dec 2026"
+ "status": "done",
+ "note": "done 11 Dec 2026: Lahore Settlement and Revenue and Sovereignty dispatches merged in PR 1084 (aeccc5d)",
+ "done": "2026-12-11",
+ "nosrc": true
 }

@@ -1,0 +1,6 @@
+{
+ "id": "B198",
+ "ask": "Planner: move every remaining open Godot port ticket from Codex to the DeepSeek queue (docs/DEEPSEEK_PORT_PROMPT.md) in dependency order; Codex keeps only in-flight work (#1078, PR 1084; claimed #1048, #1055)",
+ "status": "unverified",
+ "note": "from owner via coordinator, 11 Dec 2026 (project thread: 'assign DeepSeek on all remaining tickets')"
+}
