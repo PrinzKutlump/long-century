@@ -49,6 +49,8 @@ public sealed class RegionalCourtTests
         }
         else
         {
+            // The earlier Punjab Trade dispatch changes relations and can present its own card.
+            ((JsObject)state.G["ev"]!)["punjabTrade"] = 122.0;
             Events.EventsMonth(state);
             Assert.Equal(122.0, ((JsObject)state.G["ev"]!).Get("companyLahore"));
         }
