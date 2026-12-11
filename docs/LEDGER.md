@@ -226,7 +226,7 @@ Totals: done 64, partial 25, missing 9, unverified 128, closed 2  (audited 2026-
 | B180 | GD19b: nation sheet in Godot; part 2 of #752 | unverified | from planner, split of #752, 11 Dec 2026 |  |
 | B181 | GD22a: build mode in Godot; part 1 of #755 | unverified | from planner, split of #755, 11 Dec 2026 |  |
 | B182 | GD22b: Works board in Godot; part 2 of #755 | unverified | from planner, split of #755, 11 Dec 2026 |  |
-| B183 | GD24a: export the nation flags to Godot; part 1 of #757 | done | done 11 Dec 2026: duplicate of GD24F (#821, PR 822, merged 6 Dec); #1069 closed as duplicate |  |
+| B183 | GD24a: export the nation flags to Godot; part 1 of #757 | done | done 11 Dec 2026: duplicate of GD24F (#821, PR 822, merged 6 Dec); #1069 closed as duplicate | 2026-12-11 |
 | B184 | GD24b: title screen and settings in Godot, no cheat; part 2 of #757 | unverified | from planner, split of #757, 11 Dec 2026 |  |
 | B185 | GD24c: settings cheat (100 million per press) in test builds; part 3 of #757 | unverified | from planner, split of #757, 11 Dec 2026 |  |
 | B186 | GD28a: armies and fleets on the Godot map; part 1 of #761 | unverified | from planner, split of #761, 11 Dec 2026 |  |
@@ -238,7 +238,7 @@ Totals: done 64, partial 25, missing 9, unverified 128, closed 2  (audited 2026-
 | B192 | GD15b-2: regional dispatches, Bombay, the depot option and Independent Finances (regional.js 19-40 and 53-58), after GD16a; part 2 of #1055 | unverified | from planner, split of #1055, 11 Dec 2026 |  |
 | B193 | GD15b-3: regional dispatches, Wichale and Brazil (regional.js 59-82); part 3 of #1055 | unverified | from planner, split of #1055, 11 Dec 2026 |  |
 | B194 | GD15b-4: regional dispatches, Siam and Pacific (regional.js 83-125); part 4 of #1055 | unverified | from planner, split of #1055, 11 Dec 2026 |  |
-| B195 | Planner: split GD15b regional dispatches into four parts (#1078 to #1081) | done | done 11 Dec 2026: split of GD15b into four parts (#1078 to #1081); superseded by the DeepSeek queue move, planner PR for B198 |  |
-| B196 | Planner: narrow GD15b-1 (#1078) to Lahore dispatches and move Independent Finances to GD15b-2 (#1081) | done | done 11 Dec 2026: GD15b-1 narrowed to Lahore dispatches (#1078); Independent Finances moved to #1081 |  |
-| B197 | Owner ask #1086 (Codex continues through its queue): Codex queue made current, one PR at a time | done | done 11 Dec 2026: superseded by B198; Codex has no new tickets beyond in-flight PRs |  |
+| B195 | Planner: split GD15b regional dispatches into four parts (#1078 to #1081) | done | done 11 Dec 2026: split of GD15b into four parts (#1078 to #1081); superseded by the DeepSeek queue move, planner PR for B198 | 2026-12-11 |
+| B196 | Planner: narrow GD15b-1 (#1078) to Lahore dispatches and move Independent Finances to GD15b-2 (#1081) | done | done 11 Dec 2026: GD15b-1 narrowed to Lahore dispatches (#1078); Independent Finances moved to #1081 | 2026-12-11 |
+| B197 | Owner ask #1086 (Codex continues through its queue): Codex queue made current, one PR at a time | done | done 11 Dec 2026: superseded by B198; Codex has no new tickets beyond in-flight PRs | 2026-12-11 |
 | B198 | Planner: move every remaining open Godot port ticket from Codex to the DeepSeek queue (docs/DEEPSEEK_PORT_PROMPT.md) in dependency order; Codex keeps only in-flight work (#1078, PR 1084; claimed #1048, #1055) | unverified | from owner via coordinator, 11 Dec 2026 (project thread: 'assign DeepSeek on all remaining tickets') |  |
