@@ -13,7 +13,7 @@ READ FIRST (once per session): docs/AGENT_QUICKSTART.md, CLAUDE.md, docs/COORDIN
 WORKING LOOP (repeat for each ticket)
 1. `git checkout main && git pull --rebase origin main`. Never work on main.
 2. Run `python3 tools/ledger.py --open` and `python3 tools/coord.py audit`. Report the last line. If audit has FAIL lines for your ticket, stop.
-3. Take the NEXT ticket in the QUEUE below whose dependencies are all merged. Check dependencies with `gh api repos/PrinzKutlump/long-century/pulls?state=closed` (merged_at set) or the issue's closed state. If a dependency is not merged, skip to the next ticket that is ready. If none is ready, stop and report.
+3. Take the NEXT ticket in the QUEUE below whose dependencies are all merged. Skip any ticket labelled `paused:port-first` (owner freeze, 11 Dec 2026). Check dependencies with `gh api repos/PrinzKutlump/long-century/pulls?state=closed` (merged_at set) or the issue's closed state. If a dependency is not merged, skip to the next ticket that is ready. If none is ready, stop and report.
 4. Check the ticket has no claim, branch or open PR yet: `gh api repos/PrinzKutlump/long-century/issues/<n>/comments` and look for "/claim" or "Claimed by". If claimed, skip it.
 5. Claim: comment `/claim deepseek t/<ticket-id>-<slug>` on the ticket issue. Create the branch with that exact name: `git checkout -b t/<id>-<slug>`.
 6. Plan in five lines or fewer: the files you will touch (only those the ticket lists), the functions you port, and the check for each.

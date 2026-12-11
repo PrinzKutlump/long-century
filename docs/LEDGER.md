@@ -3,7 +3,7 @@
 Generated from docs/ledger/*.json by tools/ledger.py. Do not edit by hand.
 Rules: docs/DEV_WORKFLOW.md section 'Feature ledger'. Done rows stay forever for later audits.
 
-Totals: done 56, partial 25, missing 10, unverified 106, closed 2  (audited 2026-11-25)
+Totals: done 56, partial 25, missing 10, unverified 107, closed 2  (audited 2026-11-25)
 
 ## A. Devlet-i Aliyye asks (Ottoman 1911+ game) as carried into the Long Century
 
@@ -213,3 +213,4 @@ Totals: done 56, partial 25, missing 10, unverified 106, closed 2  (audited 2026
 | B167 | Owner (11 Dec 2026, project thread via coordinator): "Send some port work to codex". Route GD14 remainder (#747, split #1019 to #1022), then GD15 #748 and GD16 #749, to Codex. DeepSeek keeps #978, #757, GD17 and screens. | done | ticket #1038; PR for #1038 updates docs/DEEPSEEK_PORT_PROMPT.md, docs/CODEX_PROMPT.md and labels | 2026-12-11 |
 | B168 | Owner (11 Dec 2026, 08:51 UTC, project thread): "Approve split" for #747 (GD14). Part 1 stays on #747: six panic events with relief choices, Gold Standard, New Deal. Part 2 is #1044: Zollverein, Polish Uprising, Meiji, Congo reform, Washington Naval Conference. | missing | ticket #1044 (part 2) and #747 (part 1); claim part 1 first, part 2 after it merges |  |
 | B169 | GD14 part 3 (#1048): port the player cards that events.js attaches to ten AI events already ported (famine, y1848, taiping, italy1, italy3, germany1-4, civilwar); split of #747 | unverified | from planner, split of #747, 11 Dec 2026, Codex PR 1047 leaves these open |  |
+| B170 | Owner (11 Dec 2026, 11:04 UTC): hard freeze, only Godot port work until the port completes. Non-port tickets and PRs labelled paused:port-first; workers never claim them (ticket #1052). | unverified | from owner, project thread, 11 Dec 2026 |  |

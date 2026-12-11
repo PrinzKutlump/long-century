@@ -13,6 +13,7 @@ The game moves to Godot; plan and phases in [GODOT_PLAN.md](GODOT_PLAN.md). Coor
 - JS tickets and PRs are labelled `paused:js` and lose `ready`. Do not claim them. The owner decides which to close; a paused ticket returns only as a Godot ticket.
 - Engine rule 4 below applies to the JS reference as "the JS hashes never change". A Godot port PR states its lockstep parity result (`tools/parity.py`: matches to month N, or the first differing month and field) instead.
 - Gates G1 to G6 in GODOT_PLAN.md §6 decide when the next phase's tickets get `ready`.
+- **Port-first freeze (owner, 11 Dec 2026, #1052).** Every open ticket and PR that is not a port ticket (GD1-GD30 and their splits, and the worker tooling they need) is labelled `paused:port-first`. No agent claims a `paused:port-first` ticket, and none starts work on its branch. Only the owner lifts the label, after the Godot port completes.
 
 ## 2. The four records
 
