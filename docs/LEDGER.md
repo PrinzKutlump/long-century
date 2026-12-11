@@ -3,7 +3,7 @@
 Generated from docs/ledger/*.json by tools/ledger.py. Do not edit by hand.
 Rules: docs/DEV_WORKFLOW.md section 'Feature ledger'. Done rows stay forever for later audits.
 
-Totals: done 49, partial 25, missing 9, unverified 98, closed 2  (audited 2026-11-25)
+Totals: done 49, partial 25, missing 9, unverified 99, closed 2  (audited 2026-11-25)
 
 ## A. Devlet-i Aliyye asks (Ottoman 1911+ game) as carried into the Long Century
 
@@ -197,3 +197,4 @@ Totals: done 49, partial 25, missing 9, unverified 98, closed 2  (audited 2026-1
 | B151 | Owner (via coordinator, 7 Dec 2026): make DeepSeek runs safe to leave unattended: permission mode, allow and deny lists, runner brief, hard guards outside Claude, and honest risks. Owner decides before any settings change. | unverified | from project thread 'Make DeepSeek safe for unattended runs', coordinator note 7 Dec 2026 |  |
 | B152 | Codex stops mid-ticket again and again; make the fix permanent (owner, 7 Dec 2026, Owner's exact words: 'codex stops working gain and again. solve it permannetly. I treated your earlier messages as status checks, so I checked GitHub without resuming implementation.') | unverified | from project thread 'Stop Codex stalling on port tickets', 7 Dec 2026 |  |
 | B153 | Owner, 7 Dec 2026: guide me step by step to create the Codex work environment for this repo (cloud, ChatGPT app on phone and PC); write the setup guide into the repo | unverified | from project thread 'Guide new Codex work environment setup' |  |
+| B163 | Owner request #953: Complete all military task (Godot port), start from Codex; existing work #912, #933, #936-#939 closed, #754 and #1002 open; no new feature scope | unverified | from owner, project thread, 11 Dec 2026; #953 (ticket #1007) |  |
