@@ -1,6 +1,6 @@
 # DeepSeek port prompt: copy-paste for claude-ds (auto mode)
 
-Owner-approved direction (11 Dec 2026): DeepSeek does ALL remaining Godot port work in the queue below. Claude plans, reviews and takes a ticket only after two DeepSeek failures on it. Codex takes the GD14 remainder (#1019 to #1022, then #747), GD15 #748 and GD16 #749, in that order (owner, 11 Dec 2026). DeepSeek must not take those tickets. #1018 (PR #1035) stays with DeepSeek until it merges. The 415-shape map stays approved only as a plan until the port is complete (owner decision). The phone tests GD5 (#738) and GD30 (#763) are owner-only, at the end.
+Owner-approved direction (11 Dec 2026): DeepSeek does ALL remaining Godot port work in the queue below. Claude plans, reviews and takes a ticket only after two DeepSeek failures on it. Codex takes the GD14 remainder (#1019 to #1022, then #747 and #1044), GD15 #748 and GD16 #749, in that order (owner, 11 Dec 2026). DeepSeek must not take those tickets. #1018 (PR #1035) stays with DeepSeek until it merges. The 415-shape map stays approved only as a plan until the port is complete (owner decision). The phone tests GD5 (#738) and GD30 (#763) are owner-only, at the end.
 
 Paste everything between the two lines into claude-ds.
 
