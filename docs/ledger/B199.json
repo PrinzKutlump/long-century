@@ -2,5 +2,8 @@
  "id": "B199",
  "ask": "Planner: DeepSeek port queue order (#1063 first; orderRegionalBuilding moved into #1063; the GD15c chain waits on #1055) and claim comments that register on the board (#1070, #1079, 11 Dec)",
  "status": "done",
- "note": "from coordinator note, 11 Dec 2026 (thread: What deepseek is working on). Done in planner PR for ticket #1091; docs and ticket text only, no code."
+ "note": "from coordinator note, 11 Dec 2026 (thread: What deepseek is working on). Done in planner PR for ticket #1091; docs and ticket text only, no code.",
+ "done": "2026-12-11",
+ "probe": "docs and ledger only; tools/coord.py audit ok, tools/ledger.py --check ok",
+ "nosrc": true
 }
