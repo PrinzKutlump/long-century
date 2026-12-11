@@ -149,6 +149,76 @@ public sealed class HistoryEngineTests
         Assert.Equal(0.0, country.Get("pres"));
     }
 
+    [Theory]
+    [InlineData("brazilAbolition", "BRA", "GBR", 628, "slavery", 2.0)]
+    [InlineData("brazilRepublic", "BRA", "GBR", 646, "gov", "dem")]
+    [InlineData("dreyfus", "FRA", "GBR", 707, "tr", 95.0)]
+    [InlineData("adwa", "ETH", "SAR", 722, "pres", 16.0)]
+    [InlineData("fashoda", "FRA", "GBR", 752, "pres", 8.0)]
+    [InlineData("russian1905", "RUS", "GBR", 837, "gov", "const")]
+    [InlineData("persianConstitution", "PER", "GBR", 847, "gov", "const")]
+    [InlineData("youngTurks", "OTT", "GBR", 870, "gov", "const")]
+    [InlineData("mexicanRevolution", "MEX", "GBR", 898, "vote", 1.0)]
+    [InlineData("xinhai", "CHI", "GBR", 909, "gov", "dem")]
+    [InlineData("texasAdmission", "USA", "TEX", 110, "owner", "USA")]
+    public void LateDecisionsRegisterAndRun(string id, string tag, string other, int month, string effect, object expected)
+    {
+        var state = MakeState(tag, other, month);
+        var country = Helpers.C(state, tag)!;
+        var neighbour = Helpers.C(state, other)!;
+        var handler = Events.Handlers[id];
+        country["gov"] = "abs";
+        if (id is "adwa" or "texasAdmission")
+            Assert.False(handler.Condition!(state));
+
+        if (id == "adwa")
+        {
+            neighbour["formed"] = "ITA";
+            state.G["regionalChoices"] = new JsObject { ["wichale"] = "signed" };
+        }
+        if (id == "fashoda")
+        {
+            country["war"] = new List<object?> { 1.0 };
+            neighbour["war"] = new List<object?> { 1.0 };
+            Assert.False(handler.Condition!(state));
+            ((List<object?>)neighbour["war"]!).Clear();
+        }
+
+        if (id == "texasAdmission")
+        {
+            var province = Helpers.P(state, "P2")!;
+            province["id"] = "TEX";
+            province["build"] = new List<object?>();
+            state.Prov.Remove("P2");
+            state.Prov["TEX"] = province;
+            neighbour["cap"] = "TEX";
+            state.RebuildPList();
+        }
+
+        var row = Assert.Single(Tables.List("EVENTS").OfType<JsObject>(), row => Equals(row.Get("id"), id));
+        Assert.Equal((double)month, row.Get("date"));
+        Assert.Equal(new[] { tag }, handler.Who!(state));
+        Assert.True(handler.Condition!(state));
+        Assert.Equal(2, ((List<object?>)Events.EventChoiceBuilders[id](state)!["opts"]!).Count);
+
+        handler.Run(state);
+
+        var actual = effect switch
+        {
+            "slavery" or "vote" => ((JsObject)country["reforms"]!).Get(effect),
+            "owner" => Helpers.P(state, "TEX")!.Get("o"),
+            _ => country.Get(effect),
+        };
+        Assert.Equal(expected, actual);
+        if (id == "fashoda")
+            Assert.Equal(30.0, ((JsObject)country["rel"]!).Get("GBR"));
+        if (id == "texasAdmission")
+        {
+            Assert.Equal(false, neighbour.Get("alive"));
+            Assert.False(handler.Condition(state));
+        }
+    }
+
     [Fact]
     public void RefusingPerryRecordsTheFollowUpAndUpdatesBothCountries()
     {
