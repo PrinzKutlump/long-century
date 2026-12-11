@@ -1,0 +1,240 @@
+{
+  "before": {
+    "t": 10,
+    "seed": 7,
+    "player": "AAA",
+    "c": {
+      "AAA": {
+        "tag": "AAA",
+        "n": "AAA",
+        "alive": 1,
+        "civ": 1,
+        "cul": "test",
+        "tech": {},
+        "war": [],
+        "truce": {},
+        "rel": {"BBB":5},
+        "ally": [],
+        "guar": [],
+        "infamy": 0,
+        "pres": 20,
+        "tr": 5000,
+        "stat": {"inc":100}
+      },
+      "BBB": {
+        "tag": "BBB",
+        "n": "BBB",
+        "alive": 1,
+        "civ": 1,
+        "cul": "test",
+        "tech": {},
+        "war": [],
+        "truce": {},
+        "rel": {"AAA":5},
+        "ally": [],
+        "guar": [],
+        "infamy": 0,
+        "pres": 20,
+        "tr": 5000,
+        "stat": {"inc":100}
+      }
+    },
+    "wars": [],
+    "armies": [],
+    "prov": {},
+    "msgs": [],
+    "log": [],
+    "gp": ["AAA","BBB"]
+  },
+  "afterOpen": {
+    "t": 10,
+    "seed": 1892583,
+    "player": "AAA",
+    "c": {
+      "AAA": {
+        "tag": "AAA",
+        "n": "AAA",
+        "alive": 1,
+        "civ": 1,
+        "cul": "test",
+        "tech": {},
+        "war": [],
+        "truce": {},
+        "rel": {"BBB":5},
+        "ally": [],
+        "guar": [],
+        "infamy": 0,
+        "pres": 20,
+        "tr": 5000,
+        "stat": {"inc":100}
+      },
+      "BBB": {
+        "tag": "BBB",
+        "n": "BBB",
+        "alive": 1,
+        "civ": 1,
+        "cul": "test",
+        "tech": {},
+        "war": [],
+        "truce": {},
+        "rel": {"AAA":5},
+        "ally": [],
+        "guar": [],
+        "infamy": 0,
+        "pres": 20,
+        "tr": 5000,
+        "stat": {"inc":100}
+      }
+    },
+    "wars": [],
+    "armies": [],
+    "prov": {},
+    "msgs": [{"t":10,"cat":"politics","txt":"A decision awaits: Crisis: AAA and BBB."}],
+    "log": [],
+    "gp": ["AAA","BBB"],
+    "card": {
+      "t": 10,
+      "kind": "cong",
+      "title": "Crisis: AAA and BBB",
+      "txt": "AAA is ready to go to war against BBB (humiliate). The Great Powers call a congress first. Backing AAA: no one. Backing BBB: no one. Estimated odds that AAA wins a war: 0%.",
+      "opts": [
+        {"k":"down","label":"Back down","txt":"No war. We lose 4 prestige and cannot press this claim for two years."},
+        {
+          "k": "comp",
+          "label": "Propose a compromise",
+          "txt": "We ask only for payment: BBB pays us a share of its income for two years and loses a little face. 25% chance they accept; if not, war."
+        },
+        {"k":"fight","label":"Fight","txt":"War begins. Odds of winning about 0%. Powers backing us join in most cases."}
+      ],
+      "def": "fight",
+      "ctx": {"att":"AAA","def":"BBB","goal":{"k":"humble","tag":"BBB","prov":null,"cul":null,"fab":false},"backA":[],"backD":[],"p":0,"pl":1,"acc":0.25}
+    },
+    "congN": 1
+  },
+  "afterDown": {
+    "t": 10,
+    "seed": 1892583,
+    "player": "AAA",
+    "c": {
+      "AAA": {
+        "tag": "AAA",
+        "n": "AAA",
+        "alive": 1,
+        "civ": 1,
+        "cul": "test",
+        "tech": {},
+        "war": [],
+        "truce": {"BBB":34},
+        "rel": {"BBB":-20},
+        "ally": [],
+        "guar": [],
+        "infamy": 0,
+        "pres": 24,
+        "tr": 5000,
+        "stat": {"inc":100}
+      },
+      "BBB": {
+        "tag": "BBB",
+        "n": "BBB",
+        "alive": 1,
+        "civ": 1,
+        "cul": "test",
+        "tech": {},
+        "war": [],
+        "truce": {},
+        "rel": {"AAA":5},
+        "ally": [],
+        "guar": [],
+        "infamy": 0,
+        "pres": 14,
+        "tr": 5000,
+        "stat": {"inc":100},
+        "owes": [{"to":"AAA","share":0.15,"until":46}]
+      }
+    },
+    "wars": [],
+    "armies": [],
+    "prov": {},
+    "msgs": [
+      {"t":10,"cat":"war","txt":"A congress meets. BBB bows to AAA and agrees to pay reparations."},
+      {"t":10,"cat":"politics","txt":"A decision awaits: Crisis: AAA and BBB."}
+    ],
+    "log": [{"t":10,"txt":"A congress meets. BBB bows to AAA and agrees to pay reparations."}],
+    "gp": ["AAA","BBB"],
+    "card": {
+      "t": 10,
+      "kind": "cong",
+      "title": "Crisis: AAA and BBB",
+      "txt": "AAA is ready to go to war against BBB (humiliate). The Great Powers call a congress first. Backing AAA: no one. Backing BBB: no one. Estimated odds that AAA wins a war: 0%.",
+      "opts": [
+        {"k":"down","label":"Back down","txt":"No war. We lose 4 prestige and cannot press this claim for two years."},
+        {
+          "k": "comp",
+          "label": "Propose a compromise",
+          "txt": "We ask only for payment: BBB pays us a share of its income for two years and loses a little face. 25% chance they accept; if not, war."
+        },
+        {"k":"fight","label":"Fight","txt":"War begins. Odds of winning about 0%. Powers backing us join in most cases."}
+      ],
+      "def": "fight",
+      "ctx": {"att":"AAA","def":"BBB","goal":{"k":"humble","tag":"BBB","prov":null,"cul":null,"fab":false},"backA":[],"backD":[],"p":0,"pl":1,"acc":0.25}
+    },
+    "congN": 1,
+    "congDown": 1,
+    "congLog": [{"t":10,"att":"AAA","def":"BBB","out":"down"}]
+  },
+  "afterFight": {
+    "t": 10,
+    "seed": 1892583,
+    "player": "AAA",
+    "c": {
+      "AAA": {
+        "tag": "AAA",
+        "n": "AAA",
+        "alive": 1,
+        "civ": 1,
+        "cul": "test",
+        "tech": {},
+        "war": ["w100"],
+        "truce": {},
+        "rel": {"BBB":-80},
+        "ally": [],
+        "guar": [],
+        "infamy": 0.8,
+        "pres": 20,
+        "tr": 5000,
+        "stat": {"inc":100}
+      },
+      "BBB": {
+        "tag": "BBB",
+        "n": "BBB",
+        "alive": 1,
+        "civ": 1,
+        "cul": "test",
+        "tech": {},
+        "war": ["w100"],
+        "truce": {},
+        "rel": {"AAA":-80.8},
+        "ally": [],
+        "guar": [],
+        "infamy": 0,
+        "pres": 20,
+        "tr": 5000,
+        "stat": {"inc":100}
+      }
+    },
+    "wars": [{"id":"w100","att":["AAA"],"def":["BBB"],"goal":{"k":"humble","tag":"BBB","cul":null,"fab":false,"cong":1},"ws":0,"start":10}],
+    "armies": [],
+    "prov": {},
+    "msgs": [
+      {"t":10,"cat":"war","txt":"AAA declares war on BBB (humiliate)."},
+      {"t":10,"cat":"war","txt":"The congress breaks up without agreement; AAA and BBB go to war."},
+      {"t":10,"cat":"politics","txt":"A decision awaits: Crisis: AAA and BBB."}
+    ],
+    "log": [{"t":10,"txt":"AAA declares war on BBB (humiliate)."}],
+    "gp": ["AAA","BBB"],
+    "card": null,
+    "congN": 1,
+    "congLog": [{"t":10,"att":"AAA","def":"BBB","out":"fight"}],
+    "nextWarId": 101
+  }
+}

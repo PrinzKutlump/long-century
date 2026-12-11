@@ -27,6 +27,10 @@ public static class Steps
         ["peaceMonth"] = (state, _) => Diplomacy.PeaceMonth(state),
         ["coalMonth"] = (state, _) => Diplomacy.CoalitionMonth(state),
         ["aiGuarantees"] = (state, _) => Diplomacy.AiGuarantees(state),
+        ["colonizeMonth"] = (state, _) => Diplomacy.ColonizeMonth(state),
+        ["aiWarMonth"] = (state, _) => Diplomacy.AiWarMonth(state),
+        ["crisisResolve"] = (state, args) => Diplomacy.ResolveCongress(state, (JsObject)args[0]!, Js.Str(args[1]),
+            args.Count > 2 ? (int)Js.Num(args[2]) : 0),
         ["purgeWars"] = (state, _) => Diplomacy.PurgeWars(state),
         ["declareWar"] = (state, args) => Diplomacy.DeclareWar(state, Js.Str(args[0]), Js.Str(args[1]), args.Count > 2 ? args[2] : null),
         ["endWar"] = (state, args) =>
