@@ -1,6 +1,8 @@
 {
  "id": "B153",
  "ask": "Owner, 7 Dec 2026: guide me step by step to create the Codex work environment for this repo (cloud, ChatGPT app on phone and PC); write the setup guide into the repo",
- "status": "unverified",
- "note": "from project thread 'Guide new Codex work environment setup'"
+ "status": "done",
+ "note": "done: Codex work environment setup guide (PR #941, commit a14864d on main)",
+ "nosrc": true,
+ "done": "2026-12-07"
 }
