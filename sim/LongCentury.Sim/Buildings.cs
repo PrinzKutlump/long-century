@@ -115,6 +115,59 @@ public static class Buildings
             (country, province, kind) => StartBld(state, country, province, kind),
             (country, pid, kind) => BqAdd(state, country, pid, kind));
 
+    /// <summary>railCan(c,p,destination): can a railway be started here (src/build.js 108-117)?</summary>
+    public static JsObject RailCan(JsObject c, JsObject p, string? destination = null)
+    {
+        if (destination != null && !(World.Map.RailAdj.TryGetValue(Js.Str(p.Get("id")), out var adj) &&
+            adj.Contains(destination))) return Fail(RailNoLand);
+        if (!Js.StrictEquals(p.Get("o"), c.Get("tag")) || !Js.StrictEquals(p.Get("ctl"), p.Get("o")))
+            return Fail("Only in provinces we hold.");
+        var max = RailMax(c);
+        if (Js.Num(p.Get("rail")) >= max)
+            return Fail(Js.Truthy(max) ? "Our technology allows railways up to level " + Js.Str(max) + "."
+                : "We need railway technology.");
+        if (Projects.Items(p, "build").OfType<JsObject>().Any(b => Js.StrictEquals(b.Get("k"), "rail")))
+            return Fail("Already under construction.");
+        return new JsObject { ["ok"] = true };
+    }
+
+    /// <summary>railMax(c): civ or reform e3 gives 1, then the best rail tech (src/state.js 65).</summary>
+    public static double RailMax(JsObject c)
+    {
+        double max = Js.Truthy(c.Get("civ")) || Bonuses.ModHas(c, "e3") ? 1 : 0;
+        if (c.Get("tech") is JsObject tech)
+            foreach (var (id, _) in tech)
+            {
+                var fx = TechRow(id)?.Get("fx") as JsObject;
+                if (Js.Truthy(fx?.Get("rail"))) max = Js.Max(max, Js.Num(fx!.Get("rail")));
+            }
+        return max;
+    }
+
+    /// <summary>addLane(a,b,m): a sea lane used by the great works (src/build.js 173).</summary>
+    public static void AddLane(State state, string a, string b, double months)
+    {
+        var sea = World.Map.SeaAdj;
+        if (sea[a].Any(edge => edge.To == b)) return;
+        sea[a].Add((b, months));
+        sea[b].Add((a, months));
+        if (state.G.Get("lanes") is not List<object?> lanes)
+        {
+            lanes = new List<object?>();
+            state.G["lanes"] = lanes;
+        }
+        lanes.Add(new List<object?> { a, b, months });
+    }
+
+    private const string RailNoLand = "These provinces are not joined by land, and railways do not cross the sea.";
+
+    private static JsObject? TechRow(string id)
+    {
+        foreach (var t in Tables.List("TECHS").OfType<JsObject>())
+            if (Js.StrictEquals(t.Get("id"), id)) return t;
+        return null;
+    }
+
     /// <summary>bqMonth(c): take the first queued order when a slot frees up (src/build.js 67-68).</summary>
     public static void BqMonth(State state, JsObject c)
     {
@@ -291,6 +344,117 @@ public static class Buildings
             ["cost"] = money, ["val"] = val, ["net"] = net, ["why"] = w.Get("t"),
             ["yrs"] = net > 0 ? money / (net * 12) : 99.0, ["score"] = net > 0 ? net / money : 0.0, ["C"] = cost,
         };
+    }
+
+    /// <summary>bldBest(c,k): the best province for one kind, or null (src/build.js 106).</summary>
+    public static JsObject? BldBest(State state, JsObject c, string k)
+    {
+        JsObject? best = null;
+        foreach (var p in Helpers.ProvsOf(state, Js.Str(c.Get("tag"))))
+        {
+            if (!Js.Truthy(BldCan(state, c, p, k).Get("ok"))) continue;
+            var y = BldPay(state, c, p, k);
+            if (Js.Num(y.Get("net")) > 0 && (best == null ||
+                Js.Num(y.Get("score")) > Js.Num(((JsObject)best["y"]!).Get("score"))))
+                best = new JsObject { ["p"] = p, ["k"] = k, ["y"] = y };
+        }
+        return best;
+    }
+
+    /// <summary>bldBestAll(c,lim): every building's best province, ranked by score (src/build.js 107).</summary>
+    public static List<JsObject> BldBestAll(State state, JsObject c, double? lim = null)
+    {
+        var list = new List<JsObject>();
+        foreach (var (k, _) in (JsObject)Tables.Get("BLD"))
+        {
+            var b = BldBest(state, c, k);
+            if (b != null) list.Add(b);
+        }
+        var sorted = list.OrderByDescending(b => Js.Num(((JsObject)b["y"]!).Get("score"))).ToList();
+        return lim is double n && Js.Truthy(n) ? sorted.Take((int)n).ToList() : sorted;
+    }
+
+    /// <summary>navBld(c): the harbour or coaling order a naval power asks for first (src/build.js 225-229).</summary>
+    public static JsObject? NavBld(State state, JsObject c)
+    {
+        var f = FleetBuildingStats(state, c);
+        var fn = Js.Num(f.Get("n"));
+        var tech = c.Get("tech") as JsObject ?? new JsObject();
+        if (fn < 6 || !Js.Truthy(tech.Get("ironclad"))) return null;
+        var tag = Js.Str(c.Get("tag"));
+        var my = Helpers.ProvsOf(state, tag).Where(p => Js.StrictEquals(p.Get("ctl"), p.Get("o"))).ToList();
+        double L(string k) => Helpers.Sum(my, p => Projects.Bxl(p, k));
+        var capP = Helpers.P(state, Js.Str(c.Get("cap")));
+        JsObject? hb = capP != null && Js.Truthy(capP.Get("sea")) &&
+            Js.StrictEquals(capP.Get("ctl"), c.Get("tag")) ? capP
+            : my.Where(p => Js.Truthy(p.Get("sea")) && Js.Truthy(p.Get("col")))
+                .OrderByDescending(p => Projects.Or(p.Get("port"), 0))
+                .ThenByDescending(p => Js.Num(p.Get("pop"))).FirstOrDefault();
+        var want = new List<(JsObject P, string K)>();
+        if (hb != null)
+        {
+            if (Projects.Or(hb.Get("port"), 0) < 2) want.Add((hb, "port"));
+            else if (Projects.Bxl(hb, "dock") < 1 && (Js.Truthy(tech.Get("dread")) || fn >= 12)) want.Add((hb, "dock"));
+        }
+        if (fn >= 8 && L("coal") < Js.Min(3, 1 + Math.Floor(Js.Num(f.Get("far")) / 4)))
+        {
+            var cs = my.Where(p => Js.Truthy(p.Get("sea")) && Projects.Bxl(p, "coal") < 1)
+                .OrderBy(p => Js.StrictEquals(p.Get("col"), 0.0) ? 0 : 1)
+                .ThenByDescending(p => Js.Num(p.Get("pop"))).FirstOrDefault();
+            if (cs != null) want.Add((cs, "coal"));
+        }
+        foreach (var (p, k) in want)
+        {
+            if (!Js.Truthy(BldCan(state, c, p, k).Get("ok"))) continue;
+            var y = BldPay(state, c, p, k);
+            if (Js.Num(y.Get("net")) > 0 && BldMoney(state, (JsObject)y["C"]!) <= Js.Num(c.Get("tr")) * .25)
+                return new JsObject { ["p"] = p, ["k"] = k };
+        }
+        return null;
+    }
+
+    /// <summary>aiBld(c,aiOrder): one AI building order (src/build.js 230-234); the caller is GD16b (#1064).</summary>
+    public static void AiBld(State state, JsObject c, Action<JsObject> aiOrder)
+    {
+        var stat = c.Get("stat") as JsObject ?? new JsObject();
+        var inc = Js.Truthy(stat.Get("inc")) ? Js.Num(stat.Get("inc")) : 1;
+        var tag = Js.Str(c.Get("tag"));
+        if (!Js.Truthy(c.Get("civ")) || state.T % 6 != (int)tag[1] % 6 || Js.Num(c.Get("tr")) < inc * 4) return;
+        var ps = Helpers.ProvsOf(state, tag).Where(p => Js.StrictEquals(p.Get("ctl"), p.Get("o"))).ToList();
+        if (Helpers.Sum(ps, p => ((List<object?>)p["build"]!).Count) >= 2 + Math.Floor(ps.Count / 3.0) ||
+            BldActive(state, c) >= BuildSlots(state, c)) return;
+        if (Js.Truthy(c.Get("_bx")) && Js.Num(((JsObject)c["_bx"]!).Get("up")) > inc * .03) return;
+        var fill = c.Get("fill") as JsObject;
+        var tight = (fill?.Get("machinery") is double m && m < .9) ||
+            (Js.Truthy((state.G.Get("tight") as JsObject)?.Get("machinery"))
+                ? Js.Num(((JsObject)state.G["tight"]!).Get("machinery")) : 1) > 1.08;
+        var nb = NavBld(state, c);
+        if (nb != null)
+        {
+            var k = Js.Str(nb.Get("k"));
+            var b = Projects.Row("BLD", k);
+            if (Helpers.Rng(state) < .5 && !(tight && Projects.Or(((JsObject)b["cost"]!).Get("machinery"), 0) > 40))
+            {
+                aiOrder(new JsObject { ["kind"] = "building", ["province"] = ((JsObject)nb["p"]!).Get("id"),
+                    ["building"] = k });
+                return;
+            }
+        }
+        JsObject? best = null;
+        foreach (var p in ps)
+            foreach (var (k, _) in (JsObject)Tables.Get("BLD"))
+            {
+                if (tight && Projects.Or(((JsObject)Projects.Row("BLD", k)["cost"]!).Get("machinery"), 0) > 40) continue;
+                if (!Js.Truthy(BldCan(state, c, p, k).Get("ok"))) continue;
+                var y = BldPay(state, c, p, k);
+                if (Js.Num(y.Get("net")) <= 0 || BldMoney(state, (JsObject)y["C"]!) > Js.Num(c.Get("tr")) * .25) continue;
+                var sc = Js.Num(y.Get("score")) * (.8 + .4 * Helpers.Rng(state));
+                if (best == null || sc > Js.Num(best.Get("sc")))
+                    best = new JsObject { ["p"] = p, ["k"] = k, ["sc"] = sc };
+            }
+        if (best != null && Helpers.Rng(state) < .3)
+            aiOrder(new JsObject { ["kind"] = "building", ["province"] = ((JsObject)best["p"]!).Get("id"),
+                ["building"] = best.Get("k") });
     }
 
     /// <summary>fleetBuildingStats(c): ships and far colonies for the naval building payoff.</summary>
