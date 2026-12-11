@@ -1,6 +1,8 @@
 {
- "id": "B164",
- "ask": "Owner (11 Dec 2026, project thread): cancel Codex and DeepSeek pay-as-you-go; use OpenCode Go as the bulk code writer (DeepSeek-family models); Claude is supervisor and auditor; Codex no longer a worker or reviewer",
- "status": "unverified",
- "note": "from owner, project thread, 11 Dec 2026"
+  "id": "B164",
+  "ask": "Owner (11 Dec 2026, project thread): cancel Codex and DeepSeek pay-as-you-go; use OpenCode Go as the bulk code writer (DeepSeek-family models); Claude is supervisor and auditor; Codex no longer a worker or reviewer",
+  "status": "done",
+  "note": "from owner, project thread, 11 Dec 2026; merged PR #1026 (ticket #1024); Codex role corrected by B165",
+  "nosrc": true,
+  "done": "2026-12-11"
 }

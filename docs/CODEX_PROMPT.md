@@ -1,4 +1,4 @@
-> **Retired 11 Dec 2026 (ledger B164).** Codex no longer works tickets or reviews PRs. Port tickets go to OpenCode with [OPENCODE_PORT_PROMPT.md](OPENCODE_PORT_PROMPT.md); Claude reviews. This file is kept as history only.
+> **Successor: OpenCode (ledger B164, B165).** Codex stays active as a worker until its credits drain (11 Dec 2026); it is not a reviewer. Then this file is history. See docs/COORDINATION.md §6.
 
 # Standing prompt for Codex on Godot port tickets
 

@@ -1,6 +1,6 @@
 # Coordination: one system for every contributor
 
-Status: adopted 27 Nov 2026 (owner, ledger B23); roles updated 11 Dec 2026 (ledger B164): Codex is no longer a worker or reviewer, OpenCode is the bulk worker (section 6). Applies to the owner, Claude, OpenCode and Google AI Studio alike. Where another document disagrees about *who works on what and how work is tracked*, this file wins.
+Status: adopted 27 Nov 2026 (owner, ledger B23); roles updated 11 Dec 2026 (ledger B164, B165): Claude reviews every PR; Codex and DeepSeek stay active as workers until their credits drain; OpenCode Go is the successor bulk worker once the owner subscribes (section 6). Applies to the owner, Claude, OpenCode and Google AI Studio alike. Where another document disagrees about *who works on what and how work is tracked*, this file wins.
 
 ## 1. Why
 
@@ -68,8 +68,9 @@ Release a claim you cannot finish: `/release <what is done, what is left>`. A ti
 | Agent | Reads at start | Writes | Notes |
 |---|---|---|---|
 | Claude | `CLAUDE.md`, board | issues, branches, PRs, reviews; planner and triage | Scheduled review runs `tools/coord.py audit` and triages the inbox |
-| OpenCode (bulk worker, DeepSeek-family models, owner subscription; B164) | `docs/OPENCODE_PORT_PROMPT.md`, board | branches and PRs for tickets it claims; `needs:claude` after two failures | Labelled `for:opencode`; the owner's setup is in `docs/OPENCODE_SETUP.md`. Retired Codex and DeepSeek pay-as-you-go workers: no new claims |
-| Codex/GPT | none (retired as worker and reviewer, 11 Dec 2026) | nothing new | Old branches and PRs stay as history; `codex` is still accepted in `coord` so they pass |
+| OpenCode (successor bulk worker, DeepSeek-family models; not yet subscribed as of 11 Dec 2026, B164/B165) | `docs/OPENCODE_PORT_PROMPT.md`, board | branches and PRs for tickets it claims; `needs:claude` after two failures | Labelled `for:opencode`; the owner's setup is in `docs/OPENCODE_SETUP.md`. Retired Codex and DeepSeek pay-as-you-go workers: no new claims |
+| Codex/GPT | `AGENTS.md`, board | branches and PRs for tickets it claims | Active as a worker until its credits drain (B165); not a reviewer. Then retired; `codex` stays accepted in `coord` for history |
+| DeepSeek (pay-as-you-go via `claude-ds`) | `docs/DEEPSEEK_PORT_PROMPT.md`, board | branches and PRs for its queue | Active until its credits drain (B165); not a reviewer; same queue order |
 | Google AI Studio | `docs/AI_STUDIO.md` (paste into its system instructions) | its own branch only; asks go in `docs/inbox/` | If its GitHub sync can only push to `main`, branch protection refuses it; then download the zip and give it to Claude or Codex, who open the PR |
 | Owner | the board | decisions, merges, `owner-ask` issues | Can type `/release`, `/blocked`, set priority labels |
 
