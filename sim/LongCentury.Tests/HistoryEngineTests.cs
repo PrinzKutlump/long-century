@@ -219,6 +219,121 @@ public sealed class HistoryEngineTests
         }
     }
 
+    [Theory]
+    [InlineData("mexicanSettlement", "USA", "MEX", 124, 0)]
+    [InlineData("reconstruction", "USA", "GBR", 351, 0)]
+    [InlineData("korea1894", "JAP", "CHI", 702, 0)]
+    [InlineData("hague1899", "RUS", "GBR", 760, 0)]
+    [InlineData("norway1905", "SWE", "GBR", 833, 0)]
+    [InlineData("tripoli1911", "OTT", "SAR", 908, 1)]
+    [InlineData("july1914", "AUS", "SER", 942, 1)]
+    [InlineData("suffrage", "GBR", "FRA", 985, 0)]
+    public void FinalDecisionsRegisterAndApplyTheirEffects(string id, string tag, string other, int month, int option)
+    {
+        var state = MakeState(tag, other, month);
+        var country = Helpers.C(state, tag)!;
+        var neighbour = Helpers.C(state, other)!;
+        var reforms = (JsObject)country["reforms"]!;
+        reforms["vote"] = 2.0;
+        var handler = Events.Handlers[id];
+
+        switch (id)
+        {
+            case "mexicanSettlement":
+                Assert.False(handler.Condition!(state));
+                MoveTestProvince(state, "P1", "TEX");
+                MoveTestProvince(state, "P2", "SFO");
+                country["cap"] = "TEX";
+                neighbour["cap"] = "SFO";
+                break;
+            case "reconstruction":
+                Assert.False(handler.Condition!(state));
+                MoveTestProvince(state, "P1", "RIC");
+                country["cap"] = "RIC";
+                ((JsObject)state.G["ev"]!)["civilwar"] = 1.0;
+                reforms["slavery"] = 2.0;
+                break;
+            case "korea1894":
+                Assert.False(handler.Condition!(state));
+                state.Nations["KOR"] = new JsObject { ["tag"] = "KOR", ["alive"] = true, ["rel"] = new JsObject() };
+                break;
+            case "norway1905":
+            case "tripoli1911":
+                Assert.False(handler.Condition!(state));
+                neighbour["formed"] = "ITA";
+                var provinceId = id == "norway1905" ? "NOR" : "TRP";
+                var province = MoveTestProvince(state, "P2", provinceId);
+                province["o"] = tag;
+                province["ctl"] = tag;
+                break;
+        }
+
+        var row = Assert.Single(Tables.List("EVENTS").OfType<JsObject>(), row => Equals(row.Get("id"), id));
+        Assert.Equal((double)month, row.Get("date"));
+        if (id == "reconstruction")
+            Assert.Equal((double)month + 120, row.Get("until"));
+        if (id == "july1914")
+            Assert.Equal((double)month + 11, row.Get("until"));
+        Assert.Equal(new[] { tag }, handler.Who!(state));
+        Assert.True(handler.Condition!(state));
+        var options = (List<object?>)Events.EventChoiceBuilders[id](state)!["opts"]!;
+        Assert.Equal(2, options.Count);
+
+        ((Action)((JsObject)options[option]!)["run"]!)();
+
+        switch (id)
+        {
+            case "mexicanSettlement":
+                var war = (JsObject)Assert.Single((List<object?>)state.G["wars"]!)!;
+                Assert.Equal("SFO", ((JsObject)war["goal"]!).Get("prov"));
+                Assert.Equal(new object?[] { "MEX" }, (List<object?>)war["def"]!);
+                break;
+            case "reconstruction":
+                var richmond = Helpers.P(state, "RIC")!;
+                Assert.Equal(4.0, ((JsObject)((List<object?>)richmond["pops"]!)[0]!).Get("mil"));
+                Assert.Equal(80.0, country.Get("tr"));
+                break;
+            case "korea1894":
+                Assert.Equal(-25.0, ((JsObject)country["rel"]!).Get("CHI"));
+                Assert.Equal(15.0, ((JsObject)country["rel"]!).Get("KOR"));
+                break;
+            case "hague1899":
+                Assert.Equal(15.0, country.Get("pres"));
+                Assert.Equal(95.0, country.Get("tr"));
+                break;
+            case "norway1905":
+                Assert.True(Events.Alive(state, "NOR"));
+                Assert.Equal("const", Helpers.C(state, "NOR")!.Get("gov"));
+                Assert.Equal("NOR", Helpers.P(state, "NOR")!.Get("o"));
+                break;
+            case "tripoli1911":
+                Assert.Equal("SAR", Helpers.P(state, "TRP")!.Get("o"));
+                break;
+            case "july1914":
+                var julyWar = (JsObject)Assert.Single((List<object?>)state.G["wars"]!)!;
+                var july = (JsObject)julyWar["july"]!;
+                Assert.Equal(false, july.Get("general"));
+                Assert.Empty((JsObject)july["answers"]!);
+                Assert.Equal(new[] { "AUS", "SER" }, ((JsObject)july["wear"]!).Keys);
+                break;
+            case "suffrage":
+                Assert.Equal(3.0, reforms.Get("vote"));
+                Assert.False(handler.Condition(state));
+                break;
+        }
+    }
+
+    private static JsObject MoveTestProvince(State state, string from, string to)
+    {
+        var province = Helpers.P(state, from)!;
+        state.Prov.Remove(from);
+        state.Prov[to] = province;
+        province["id"] = to;
+        province["build"] = new List<object?>();
+        state.RebuildPList();
+        return province;
+    }
+
     [Fact]
     public void RefusingPerryRecordsTheFollowUpAndUpdatesBothCountries()
     {
