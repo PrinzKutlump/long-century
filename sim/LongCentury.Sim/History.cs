@@ -10,7 +10,7 @@ namespace LongCentury.Sim;
 /// The history dispatch engine from src/history.js (GD14c, split of #747). The per-decision definitions are added by the
 /// GD14d-g batches through <see cref="Dispatch"/>, which registers them with the events engine.
 /// </summary>
-public static class History
+public static partial class History
 {
     /// <summary>historicalAdvice[id](c): the cabinet's preferred option and the reason it goes in the log.</summary>
     public sealed record Advice(int Option, string Reason);
