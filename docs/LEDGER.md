@@ -3,7 +3,7 @@
 Generated from docs/ledger/*.json by tools/ledger.py. Do not edit by hand.
 Rules: docs/DEV_WORKFLOW.md section 'Feature ledger'. Done rows stay forever for later audits.
 
-Totals: done 58, partial 25, missing 9, unverified 112, closed 2  (audited 2026-11-25)
+Totals: done 58, partial 25, missing 9, unverified 126, closed 2  (audited 2026-11-25)
 
 ## A. Devlet-i Aliyye asks (Ottoman 1911+ game) as carried into the Long Century
 
@@ -220,3 +220,17 @@ Totals: done 58, partial 25, missing 9, unverified 112, closed 2  (audited 2026-
 | B174 | GD15d: port the July Crisis outbreak (AI alignment, July 1914 dispatch override, entry and refusal cards) with isolated event-step tests; part 3 of #748 | unverified | from planner, split of #748, 11 Dec 2026 |  |
 | B175 | GD15e: port the Great War exits (separate peace, armistice, wear and player choices) with state-transition tests; part 4 of #748 | unverified | from planner, split of #748, 11 Dec 2026 |  |
 | B176 | GD15f: port Great War monthly processing and conferences, finish the orchestration, record parent acceptance evidence for #748; part 5 of #748 | unverified | from planner, split of #748, 11 Dec 2026 |  |
+| B177 | GD16a: port build.js (buildings) to C# Buildings.cs; part 1 of #749 | unverified | from planner, split of #749, 11 Dec 2026 |  |
+| B178 | GD16b: port ai.js budget and campaign.js to C#; part 2 of #749 | unverified | from planner, split of #749, 11 Dec 2026 |  |
+| B179 | GD19a: province sheet and tooltips in Godot; part 1 of #752 | unverified | from planner, split of #752, 11 Dec 2026 |  |
+| B180 | GD19b: nation sheet in Godot; part 2 of #752 | unverified | from planner, split of #752, 11 Dec 2026 |  |
+| B181 | GD22a: build mode in Godot; part 1 of #755 | unverified | from planner, split of #755, 11 Dec 2026 |  |
+| B182 | GD22b: Works board in Godot; part 2 of #755 | unverified | from planner, split of #755, 11 Dec 2026 |  |
+| B183 | GD24a: export the nation flags to Godot; part 1 of #757 | unverified | from planner, split of #757, 11 Dec 2026 |  |
+| B184 | GD24b: title screen and settings in Godot, no cheat; part 2 of #757 | unverified | from planner, split of #757, 11 Dec 2026 |  |
+| B185 | GD24c: settings cheat (100 million per press) in test builds; part 3 of #757 | unverified | from planner, split of #757, 11 Dec 2026 |  |
+| B186 | GD28a: armies and fleets on the Godot map; part 1 of #761 | unverified | from planner, split of #761, 11 Dec 2026 |  |
+| B187 | GD28b: buildings on the Godot map; part 2 of #761 | unverified | from planner, split of #761, 11 Dec 2026 |  |
+| B188 | GD29a: Godot parity audit of done ledger rows, A rows and B below B100; part 1 of #762 | unverified | from planner, split of #762, 11 Dec 2026 |  |
+| B189 | GD29b: Godot parity audit of done ledger rows, B100 and later; part 2 of #762 | unverified | from planner, split of #762, 11 Dec 2026 |  |
+| B190 | Planner: pre-split all remaining Godot port tickets so no worker asks the owner about splits; owner ask (Tipu, 11 Dec 2026 12:51 UTC) | unverified | from planner, ticket #1076, 11 Dec 2026 |  |

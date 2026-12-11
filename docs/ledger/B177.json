@@ -1,0 +1,6 @@
+{
+ "id": "B177",
+ "ask": "GD16a: port build.js (buildings) to C# Buildings.cs; part 1 of #749",
+ "status": "unverified",
+ "note": "from planner, split of #749, 11 Dec 2026"
+}
