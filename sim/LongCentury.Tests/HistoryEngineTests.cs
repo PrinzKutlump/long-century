@@ -68,6 +68,87 @@ public sealed class HistoryEngineTests
             Assert.False(handler.Condition(state));
     }
 
+    [Theory]
+    [InlineData("perryReturn", "JAP", "USA", 217, "pres", 8.0)]
+    [InlineData("kansasNebraska", "USA", "GBR", 220, "mil", 5.6)]
+    [InlineData("serfEmancipation", "RUS", "GBR", 302, "farmCap", 110.0)]
+    [InlineData("selfStrengthening", "CHI", "GBR", 307, "rp", 165.0)]
+    [InlineData("ausgleich", "AUS", "GBR", 373, "mil", 4.0)]
+    [InlineData("iwakura", "JAP", "USA", 431, "rp", 185.0)]
+    [InlineData("parisCommune", "FRA", "PRU", 422, "tr", 90.0)]
+    [InlineData("ottomanDebt", "OTT", "GBR", 477, "pres", 13.0)]
+    [InlineData("ottomanConstitution", "OTT", "GBR", 491, "gov", "const")]
+    [InlineData("egyptDebt", "EGY", "FRA", 484, "pres", 7.0)]
+    [InlineData("suezShares", "GBR", "EGY", 478, "tr", 70.0)]
+    public void MidCenturyDecisionsRegisterAndRun(string id, string tag, string other, int month, string effect, object expected)
+    {
+        var state = MakeState(tag, other, month);
+        var country = Helpers.C(state, tag)!;
+        var province = Helpers.P(state, "P1")!;
+        var pop = (JsObject)((List<object?>)province["pops"]!)[0]!;
+        var handler = Events.Handlers[id];
+        if (id is "perryReturn" or "ausgleich" or "ottomanDebt" or "suezShares")
+            Assert.False(handler.Condition!(state));
+
+        state.G["perryRefused"] = true;
+        state.G["gwDone"] = new JsObject { ["suez"] = true };
+        country["gov"] = id == "parisCommune" ? "dem" : "abs";
+        country["debt"] = 31.0;
+        province["farmCap"] = 100.0;
+        pop["c"] = "hungarian";
+        pop["t"] = "FAR";
+
+        var row = Assert.Single(Tables.List("EVENTS").OfType<JsObject>(), row => Equals(row.Get("id"), id));
+        Assert.Equal((double)month, row.Get("date"));
+        Assert.Equal(new[] { tag }, handler.Who!(state));
+        Assert.True(handler.Condition!(state));
+        Assert.Equal(2, ((List<object?>)Events.EventChoiceBuilders[id](state)!["opts"]!).Count);
+
+        handler.Run(state);
+
+        var actual = effect switch
+        {
+            "mil" => pop.Get(effect),
+            "farmCap" => province.Get(effect),
+            _ => country.Get(effect),
+        };
+        if (expected is double number)
+            Assert.Equal(number, Js.Num(actual), 10);
+        else
+            Assert.Equal(expected, actual);
+
+        if (id == "serfEmancipation")
+        {
+            Assert.Equal(3.0, pop.Get("mil"));
+            Assert.False(handler.Condition(state));
+        }
+        if (id == "ausgleich")
+            Assert.Contains("hungarian", (List<object?>)country["acc"]!);
+        if (id is "egyptDebt" or "perryReturn")
+            Assert.Equal(5.0 + (id == "egyptDebt" ? 20 : 25), ((JsObject)country["rel"]!).Get(other));
+        if (id == "suezShares")
+        {
+            Assert.Equal(20.0, ((JsObject)country["rel"]!).Get(other));
+            Assert.Equal(other, Helpers.P(state, "P2")!.Get("o"));
+        }
+    }
+
+    [Fact]
+    public void SuspendingOttomanPaymentsUsesVoluntaryDefault()
+    {
+        var state = MakeState("OTT", "GBR", 477);
+        var country = Helpers.C(state, "OTT")!;
+        country["debt"] = 100.0;
+        var card = Events.EventChoiceBuilders["ottomanDebt"](state)!;
+        var suspend = (JsObject)((List<object?>)card["opts"]!)[1]!;
+
+        ((Action)suspend["run"]!)();
+
+        Assert.Equal(0.0, country.Get("debt"));
+        Assert.Equal(597.0, country.Get("noBorrow"));
+        Assert.Equal(0.0, country.Get("pres"));
+    }
+
     [Fact]
     public void RefusingPerryRecordsTheFollowUpAndUpdatesBothCountries()
     {
