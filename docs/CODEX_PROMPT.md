@@ -4,7 +4,12 @@
 
 Owner-approved (6 Dec 2026, coordinator thread "Save agent prompts in the repo"). Read with [AGENT_QUICKSTART.md](AGENT_QUICKSTART.md), [CLAUDE.md](../CLAUDE.md), [COORDINATION.md](COORDINATION.md) and [PARITY.md](PARITY.md). Companion brief for Claude: [CLAUDE_PROMPT.md](CLAUDE_PROMPT.md).
 
-Scope (updated 11 Dec 2026, ticket #1038): Codex reads AGENT_QUICKSTART, CLAUDE.md, COORDINATION, PARITY and only its ticket. Current Codex queue, in order, one PR at a time: #1019 (GD14d), #1020 (GD14e), #1021 (GD14f), #1022 (GD14g), then #747 (GD14 part 1: panic events, Gold Standard, New Deal), then #1044 (GD14 part 2: five political decisions, after #747 merges), #1054 (GD15a), then #1078 (GD15b-1, Punjab), then #1079 (GD15b-3, Wichale and Brazil) and #1080 (GD15b-4, Siam and Pacific), then #1056 (GD15c). #1081 (GD15b-2, Bombay and depot) is held until #1063 (GD16a) merges; it does not gate #1056 onward, #1057 (GD15d), #1058 (GD15e), #1059 (GD15f, closes #748), then #1063 (GD16a, build.js) and #1064 (GD16b, ai.js and campaign.js), which replace #749 (split by the planner, 11 Dec 2026). #748 is the parent; take its parts in order, one PR at a time, and do not claim the next part until the previous one has merged. Start #1019 only after PR #1035 (#1018, GD14c, DeepSeek) has merged. Each ticket must be merged before the next one is claimed. Never ask the owner about splits or routine blockers: if a ticket looks too big, comment `/blocked <reason>` on it and the planner splits it. Ask the owner only about how the game plays, irreversible steps or phone tests. Whichever worker is free takes GD17a-c (#996 to #998) after #749 merges. DeepSeek keeps the other queue in docs/DEEPSEEK_PORT_PROMPT.md. Earlier GD11 to GD27 ordering is history.
+Scope (updated 11 Dec 2026, planner ticket #1088, ledger B198): Codex has NO new tickets. Every remaining port ticket moves to DeepSeek's single queue in docs/DEEPSEEK_PORT_PROMPT.md. Codex finishes only its in-flight work:
+- #1078 (GD15b-1, Punjab dispatches): draft PR 1084 is in flight. Finish it under Codex. Hand it over only if Codex stops and the planner says so.
+- #1048 (GD14 part 3, player cards): claimed; blocked on a split proposal on the ticket. Do not start a new part without a planner reply.
+- #1055 (GD15b parent, claimed): its parts are #1078 to #1081; #1081 is now DeepSeek's.
+
+Codex does not claim anything else. If the owner names a ticket for Codex, the planner records it first. Never ask the owner about splits or routine blockers: comment `/blocked <reason>` on the ticket. Ask the owner only about how the game plays, irreversible steps or phone tests. Earlier queue orderings are history.
 
 ## Resume rule (owner, 7 Dec 2026, ledger B152)
 

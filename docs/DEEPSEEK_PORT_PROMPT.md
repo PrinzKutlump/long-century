@@ -1,6 +1,8 @@
 # DeepSeek port prompt: copy-paste for claude-ds (auto mode)
 
-Owner-approved direction (11 Dec 2026): DeepSeek does ALL remaining Godot port work in the queue below. Claude plans, reviews and takes a ticket only after two DeepSeek failures on it. Codex takes the GD14 remainder (#1019 to #1022, then #747 and #1044), GD15 #748 and GD16 #749, in that order (owner, 11 Dec 2026). DeepSeek must not take those tickets. #1018 (PR #1035) stays with DeepSeek until it merges. The 415-shape map stays approved only as a plan until the port is complete (owner decision). The phone tests GD5 (#738) and GD30 (#763) are owner-only, at the end.
+Owner-approved direction (11 Dec 2026, planner ticket #1088, ledger B198): DeepSeek works ONE continuous queue of every remaining Godot port ticket, in dependency order (QUEUE below). Codex has no new tickets: it finishes only its in-flight work (#1078 on PR 1084; #1048 and #1055 are claimed). Claude plans, reviews and takes a ticket only after two DeepSeek failures on it. The phone tests GD5 (#738) and GD30 (#763) are owner-only, at the end. The 415-shape map stays a plan until the port is complete.
+
+Queue status and dependencies are read live from GitHub (merged PRs and closed issues); the queue order is the planner's choice. A ticket labelled `for:deepseek` with an unmerged dependency is queued, not ready: skip it.
 
 Paste everything between the two lines into claude-ds.
 
@@ -13,7 +15,7 @@ READ FIRST (once per session): docs/AGENT_QUICKSTART.md, CLAUDE.md, docs/COORDIN
 WORKING LOOP (repeat for each ticket)
 1. `git checkout main && git pull --rebase origin main`. Never work on main.
 2. Run `python3 tools/ledger.py --open` and `python3 tools/coord.py audit`. Report the last line. If audit has FAIL lines for your ticket, stop.
-3. Take the NEXT ticket in the QUEUE below whose dependencies are all merged. Skip any ticket labelled `paused:port-first` (owner freeze, 11 Dec 2026). Check dependencies with `gh api repos/PrinzKutlump/long-century/pulls?state=closed` (merged_at set) or the issue's closed state. If a dependency is not merged, skip to the next ticket that is ready. If none is ready, comment on the planner ticket #1076 that the queue is blocked, and stop. Do not ask the owner.
+3. Take the NEXT ticket in the QUEUE below whose dependencies are all merged. Skip any ticket labelled `paused:port-first` (owner freeze, 11 Dec 2026). Check dependencies with `gh api repos/PrinzKutlump/long-century/pulls?state=closed` (merged_at set) or the issue's closed state. If a dependency is not merged, skip to the next ticket that is ready. If none is ready, comment on the planner ticket that names the current queue (today #1088) that the queue is blocked, and stop. Do not ask the owner.
 4. Check the ticket has no claim, branch or open PR yet: `gh api repos/PrinzKutlump/long-century/issues/<n>/comments` and look for "/claim" or "Claimed by". If claimed, skip it.
 5. Claim: comment `/claim deepseek t/<ticket-id>-<slug>` on the ticket issue. Create the branch with that exact name: `git checkout -b t/<id>-<slug>`.
 6. Plan in five lines or fewer: the files you will touch (only those the ticket lists), the functions you port, and the check for each.
@@ -59,43 +61,37 @@ ANDROID TICKETS (GD27, GD24 flag export)
 - Never change the signing key in this queue. KEY1 (#368) owns signing. An item that needs it stays open in the PR body.
 - Settings cheat (100 million per press) is part of GD24 and waits for GD17. Do not build it before GD17 is merged.
 
-QUEUE (in this order; skip any whose dependencies are not merged). The planner pre-split the big port tickets on 11 Dec 2026 (ticket #1076); every ticket below is one PR's worth of work.
-1. #978 GD27 Android polish. This is an open PR on t/760-gd27-android, not a new ticket. Fix it on that same branch, and push only to that branch. Fix: (a) wire compute_safe_margins into a real screen or move it to the ticket that owns the shell; (b) confirm screen/edge_to_edge and screen/immersive_mode are valid for Godot 4.5.1; (c) run the lifecycle test in CI or state where it runs. Leave the signing and APK size items open and say so in the PR body.
-2. #1069 GD24a flag export (tools/export_flags.mjs, godot/art/flags/*). No dependency. The Settings cheat is NOT in this ticket.
-3. #997 GD17b monthTick order in Turn.cs. Depends on #1063 and #1064 (GD16, Codex) merged. The India concession check is a flag set from data, not a nation tag (see NATION-NAME RULE).
-4. #996 GD17a execCommand orders in Commands.cs. Depends on #1063 and #1064 merged.
-5. #998 GD17c advanceCampaign and campaignView, plus the 130 ms CI check. Depends on #996 and #997.
-6. #1065 GD19a province sheet and tooltips. Depends on #751 (merged) and #998.
-7. #1066 GD19b nation sheet. Depends on #1065.
-8. #999 GD20a economy sheet. Depends on #1066 and #998.
-9. #1000 GD20b trade and research sheets. Depends on #1066 and #998.
-10. #1001 GD21a politics and diplomacy sheets. Depends on #1066 and #998.
-11. #1002 GD21b military sheet and war theatres. Depends on #1066, #998 and GD12 (#745, merged).
-12. #1067 GD22a Build mode. Depends on #751 and #998.
-13. #1068 GD22b Works board. Depends on #1067.
-14. #1070 GD24b title and settings (no cheat). Depends on #1069.
-15. #1071 GD24c settings cheat, test builds only. Depends on #998 and #1070.
-16. #1003 GD23a dispatch and event card screens. Depends on #751 and #998.
-17. #1004 GD23b guide, news and ledger pages. Depends on #751 and #998.
-18. #1072 GD28a armies and fleets on the map. Depends on #998.
-19. #1073 GD28b buildings on the map. Depends on #1072.
-20. #1074 GD29a parity audit of done ledger rows (A rows and B below B100). Depends on every GD16 to GD28 part merged.
-21. #1075 GD29b parity audit of done ledger rows (B100 and later). Depends on #1074.
-Not in this queue: #1063 and #1064 (GD16, Codex), GD14 and GD15 (Codex), GD30 #763 and GD5 #738 (owner phone tests).
+QUEUE (in this order; take the first ticket whose dependencies are all merged; skip the rest)
+1. #1079 GD15b-3, regional dispatches, Wichale and Brazil. Depends on #1078 (Codex, PR 1084) merged. Ledger B193.
+2. #1080 GD15b-4, regional dispatches, Siam and Pacific. Depends on #1079. Ledger B194.
+3. #1056 GD15c, regional dispatches batch 3 and event overrides. Depends on #1078, #1079, #1080 merged. Ledger B173.
+4. #1057 GD15d, July Crisis outbreak. Depends on #1056. Ledger B174.
+5. #1058 GD15e, Great War exits. Depends on #1057. Ledger B175.
+6. #1059 GD15f, Great War monthly processing and conferences. Depends on #1058. Ledger B176.
+7. #1063 GD16a, port build.js (buildings) to C# Buildings.cs. Depends on #1059 merged. Ledger B177.
+8. #1081 GD15b-2, regional dispatches, Bombay, the depot option and Independent Finances. Depends on #1063 merged (and #1054, merged). Ledger B192.
+9. #1064 GD16b, port ai.js budget and campaign.js to C#. Depends on #1063 merged. Ledger B178.
+10. #996 GD17a, ExecCommand, player and AI orders in C#. Depends on GD16 (#749; parts #1063 and #1064) merged. Ledger B154.
+11. #997 GD17b, monthTick order in Turn.cs. Depends on #749 parts merged. Ledger B155. NATION-NAME RULE applies (see below).
+12. #998 GD17c, advance campaign, campaign view, 130 ms CI check. Depends on #996 and #997. Ledger B156.
+13. #1065 GD19a, province sheet and tooltips in Godot. Depends on #751 (merged) and #998. Ledger B179.
+14. #1066 GD19b, nation sheet in Godot. Depends on #1065. Ledger B180.
+15. #999 GD20a, economy sheet in Godot. Depends on #1066 and #998. Ledger B157.
+16. #1000 GD20b, trade and research sheets in Godot. Depends on #1066 and #998. Ledger B158.
+17. #1001 GD21a, politics and diplomacy sheets in Godot. Depends on #1066 and #998. Ledger B159.
+18. #1002 GD21b, military sheet and war theatres in Godot. Depends on #1066, #998 and GD12 (#745 or its parts #911 to #914) merged; check GD12 first. Ledger B160.
+19. #1067 GD22a, build mode in Godot. Depends on #751 and #998. Ledger B181.
+20. #1068 GD22b, Works board in Godot. Depends on #1067. Ledger B182.
+21. #1003 GD23a, dispatch and event card screens in Godot. Depends on #751 and #998. Ledger B161.
+22. #1004 GD23b, guide, news and ledger pages in Godot. Depends on #751 and #998. Ledger B162.
+23. #1070 GD24b, title screen and settings in Godot (no cheat). Depends on #751 and GD24F (#821, merged). Ledger B184.
+24. #1071 GD24c, settings cheat (100 million per press) in test builds only. Depends on #998 and #1070. Ledger B185.
+25. #1072 GD28a, armies and fleets on the Godot map. Depends on #998 and GD3 (merged). Ledger B186.
+26. #1073 GD28b, buildings on the Godot map. Depends on #1072. Ledger B187.
+27. #1074 GD29a, parity audit of done ledger rows (A rows and early B rows). Depends on every GD16 to GD28 part merged. Ledger B188.
+28. #1075 GD29b, parity audit of done ledger rows (B100 and later). Depends on #1074. Ledger B189.
 
-NATION-NAME RULE).
-4. #996 GD17a execCommand orders in Commands.cs. Depends on #749.
-5. #998 GD17c advanceCampaign and campaignView, plus the 130 ms CI check. Depends on #996 and #997.
-6. #752 GD19 province sheet, tooltips, nation sheet. Depends on #751 (merged) and #998.
-7. #999 GD20a economy sheet. Depends on #752 and #998.
-8. #1000 GD20b trade and research sheets. Depends on #752 and #998.
-9. #1001 GD21a politics and diplomacy sheets. Depends on #752 and #998.
-10. #1002 GD21b military sheet and war theatres. Depends on #752, #998 and GD12 (merged).
-11. #755 GD22 build mode and works board. Depends on #751 and #998.
-12. #1003 GD23a dispatch and event card screens. Depends on #751 and #998.
-13. #1004 GD23b guide, news and ledger pages. Depends on #751 and #998.
-14. #761 GD28 armies, fleets and buildings on the map. Depends on #998.
-15. #762 GD29 parity audit of every done ledger row. Last. Depends on all of the above.
+Not in this queue (do not take): #1078 (Codex, PR 1084 in flight), #1048 and #1055 (claimed by Codex), #738 GD5 and #763 GD30 (owner phone tests), #1013 NAVAL1 (naval units, post-1.0), every `paused:port-first` ticket, and parent tickets #749, #750, #752, #753, #754, #755, #756, #757, #761, #762 (their parts are the queue).
 
 NATION-NAME RULE
 - The JS India concession check reads a nation tag. Port it as a flag on the nation record, loaded from the data tables. The rule reads the flag. No tag is written in C# logic. The flag is added in the first GD17b PR, with a test that uses a test nation and the flag, not a tag branch.

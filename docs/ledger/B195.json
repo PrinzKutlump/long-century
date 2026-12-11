@@ -1,6 +1,6 @@
 {
  "id": "B195",
  "ask": "Planner: split GD15b regional dispatches into four parts (#1078 to #1081)",
- "status": "unverified",
- "note": "from planner, ticket #1082, 11 Dec 2026"
+ "status": "done",
+ "note": "done 11 Dec 2026: split of GD15b into four parts (#1078 to #1081); superseded by the DeepSeek queue move, planner PR for B198"
 }
