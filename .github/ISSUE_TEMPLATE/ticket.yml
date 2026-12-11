@@ -34,6 +34,22 @@ body:
       options: [engine, ui, art, balance, bug]
     validations:
       required: true
+  - type: dropdown
+    id: model
+    attributes:
+      label: Model
+      description: Suggested model label (model:haiku, model:sonnet, or model:opus).
+      options: [model:haiku, model:sonnet, model:opus]
+    validations:
+      required: true
+  - type: dropdown
+    id: safe_lane
+    attributes:
+      label: Safe lane
+      description: Whether this ticket is safe for unattended workers (auto-safe) or needs an owner decision (needs-owner).
+      options: [auto-safe, needs-owner]
+    validations:
+      required: true
   - type: textarea
     id: goal
     attributes:
