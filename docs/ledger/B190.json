@@ -2,5 +2,7 @@
  "id": "B190",
  "ask": "Planner: pre-split all remaining Godot port tickets so no worker asks the owner about splits; owner ask (Tipu, 11 Dec 2026 12:51 UTC)",
  "status": "done",
- "note": "done 11 Dec 2026: planner split merged in PR 1077 (e705c57)"
+ "note": "done 11 Dec 2026: planner split merged in PR 1077 (e705c57)",
+ "done": "2026-12-11",
+ "nosrc": true
 }
