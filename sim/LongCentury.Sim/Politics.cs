@@ -464,7 +464,7 @@ public static partial class Politics
         return nation;
     }
 
-    private static JsObject CopyObject(object? value)
+    internal static JsObject CopyObject(object? value)
     {
         var result = new JsObject();
         if (value is JsObject source)
