@@ -125,4 +125,72 @@ public sealed class BuildingsTests
         Assert.Equal("Already in the queue.",
             Js.Str(Buildings.OrderRegional(t, tc, tp, "hosp").Get("txt")));
     }
+
+    [Fact]
+    public void BqMonthDrainsTheQueue()
+    {
+        var s = NewState();
+        var c = Helpers.C(s, "AAA")!;
+        var p = Helpers.P(s, "P1")!;
+        c["bq"] = new List<object?>
+            { new JsObject { ["p"] = "P1", ["b"] = "school", ["id"] = "q1", ["orderId"] = 5.0 } };
+        Buildings.BqMonth(s, c);
+        Assert.Equal(1, Build(p).Count);
+        var project = (JsObject)Build(p)[0]!;
+        Assert.Equal("AAA/q1", Js.Str(project.Get("pid")));
+        Assert.Equal(5.0, Js.Num(project.Get("orderId")));
+        Assert.Empty((List<object?>)c["bq"]!);
+        Assert.Equal("Work begins on a school in Port.",
+            Js.Str(((JsObject)((List<object?>)s.G["msgs"]!)[0]!).Get("txt")));
+    }
+
+    [Fact]
+    public void BxAggTotalsBonuses()
+    {
+        var s = NewState();
+        var c = Helpers.C(s, "AAA")!;
+        c["alive"] = true;
+        Helpers.P(s, "P1")!["bx"] = new JsObject
+            { ["telegraph"] = 2.0, ["school"] = 1.0, ["college"] = 1.0 };
+        s.Prov["P2"] = (JsObject)Canon.Parse(
+            "{\"id\":\"P2\",\"o\":\"AAA\",\"ctl\":\"BBB\",\"bx\":{\"telegraph\":1}}")!;
+        s.RebuildPList();
+        Buildings.BxAgg(s);
+        var bx = (JsObject)c["_bx"]!;
+        Assert.Equal(.04, Js.Num(bx.Get("admin")));
+        Assert.Equal(3.0, Js.Num(bx.Get("rp")));
+        JsObject Row(string k) => (JsObject)((JsObject)Tables.Get("BLD"))[k]!;
+        Assert.Equal(Js.Num(Row("telegraph").Get("upk")) * 3 + Js.Num(Row("school").Get("upk")) +
+            Js.Num(Row("college").Get("upk")), Js.Num(bx.Get("up")));
+    }
+
+    [Fact]
+    public void BldValAndPaySamples()
+    {
+        var s = new State((JsObject)Canon.Parse("{\"t\":24,\"player\":\"AAA\"," +
+            "\"price\":{\"grain\":2,\"timber\":1,\"cement\":1,\"paper\":1}," +
+            "\"c\":{\"AAA\":{\"tag\":\"AAA\",\"n\":\"Aland\",\"tech\":{},\"cap\":\"P1\"," +
+            "\"stat\":{\"inc\":10,\"tariffs\":100},\"war\":[],\"rel\":{}}}," +
+            "\"prov\":{\"P1\":{\"id\":\"P1\",\"n\":\"Port\",\"o\":\"AAA\",\"ctl\":\"AAA\",\"col\":1," +
+            "\"pop\":5000,\"sea\":true,\"build\":[],\"factories\":[],\"pops\":[{\"n\":1,\"lit\":0.5,\"mil\":5}]}}}")!);
+        var c = Helpers.C(s, "AAA")!;
+        var p = Helpers.P(s, "P1")!;
+        p["_out"] = new JsObject { ["farm"] = 1000.0 };
+        AssertValue(s, c, p, "school", 50, "more people who can read");
+        AssertValue(s, c, p, "uni", 105, "research");
+        AssertValue(s, c, p, "irr", 240, "farm output");
+        AssertValue(s, c, p, "fort", 8, "a safe stronghold");
+        var pay = Buildings.BldPay(s, c, p, "school");
+        Assert.Equal(290.0, Js.Num(pay.Get("cost")));
+        Assert.Equal(50.0, Js.Num(pay.Get("val")));
+        Assert.Equal(50.0 - Js.Num(((JsObject)((JsObject)Tables.Get("BLD"))["school"]!).Get("upk")),
+            Js.Num(pay.Get("net")));
+    }
+
+    private static void AssertValue(State s, JsObject c, JsObject p, string k, double value, string why)
+    {
+        var w = Buildings.BldVal(s, c, p, k);
+        Assert.Equal(value, Js.Num(w.Get("v")));
+        Assert.Equal(why, Js.Str(w.Get("t")));
+    }
 }
