@@ -1,3 +1,5 @@
+> **Retired 11 Dec 2026 (ledger B164).** Codex is no longer a worker or reviewer. Start from [COORDINATION.md](COORDINATION.md) §6 instead. Kept as history.
+
 # Codex: start here
 
 You implement every ticket of The Long Century. Claude plans, writes ticket issues and audits your PRs; the owner decides and playtests. Read `AGENTS.md`, `CLAUDE.md`, then `docs/MASTER_PLAN.md` (read §1, §3 and the rows of your ticket only) and the matching section of `docs/DESIGN.md`.

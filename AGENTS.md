@@ -1,3 +1,5 @@
+> **Retired 11 Dec 2026 (ledger B164).** Codex no longer works tickets or reviews PRs. Work is claimed as `opencode` (bulk) or `claude` (planner, reviewer): see docs/COORDINATION.md §6. This file is history for Codex.
+
 # Working on The Long Century
 
 Order of work: [docs/PLAN_1_0.md](docs/PLAN_1_0.md) (27 Nov 2026, ledger B59). Take the first Ready ticket labelled `for:codex` in the lowest open milestone (`M0` first), p1 before p2. Before new work, read the latest morning report on the Night report issue (#167) and fix red night jobs first. Review AI Studio PRs that touch `src/` against their acceptance checks (APPROVE or numbered CHANGES). [EXECUTION_STRATEGY](docs/EXECUTION_STRATEGY.md) is history for acceptance evidence only.

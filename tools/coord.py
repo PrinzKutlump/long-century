@@ -17,7 +17,7 @@ BOARD = 1
 LEDGER = "docs/LEDGER.json"
 INBOX = "docs/inbox"
 OPEN = {"partial", "missing", "unverified"}
-AGENTS = {"claude", "codex", "gpt", "kimi", "aistudio", "owner", "deepseek"}
+AGENTS = {"claude", "codex", "gpt", "kimi", "aistudio", "owner", "deepseek", "opencode"}  # codex: history only (11 Dec 2026)
 STALE_DAYS = 3
 STALE_HOURS = 6  # a claimed ticket with no push, comment or claim for this long is stale (B152)
 STALE_NOTE = "**Stale claim**"
@@ -299,7 +299,7 @@ def render(ledger, issues, prs, tickets, asks):
             ". Full list: [docs/LEDGER.md](https://github.com/" + REPO + "/blob/main/docs/LEDGER.md).", "",
             "## Commands (comment on a ticket)", "",
             "`/claim <agent> <branch>` · `/release <what is done, what is left>` · `/blocked <reason>` · `/unblock`  ",
-            "Agents: claude, codex, kimi, aistudio, owner. History of claims before 27 Nov 2026 is in the comments below."]
+            "Agents: claude, opencode, kimi, aistudio, owner. History of claims before 27 Nov 2026 is in the comments below."]
     return "\n".join(out) + "\n"
 
 
@@ -423,8 +423,8 @@ def cmd_pr_check(pr_no):
             problems.append(f"#{n} is not an issue labelled `ticket`")
     if not ledger_ids(body) and not re.search(r"^\s*\**Ledger\**\s*:\s*plan\b", body, re.I | re.M):
         problems.append("the body has no `Ledger: <id>` (or `Ledger: plan <PLAN-ID>`) line")
-    if not re.search(r"^\s*\**Agent\**\s*:\s*(codex|claude|kimi|aistudio|deepseek|owner)\b", body, re.I | re.M):
-        problems.append("the body has no `Agent: codex|claude|kimi|aistudio|deepseek|owner` line")
+    if not re.search(r"^\s*\**Agent\**\s*:\s*(codex|claude|kimi|aistudio|deepseek|opencode|owner)\b", body, re.I | re.M):
+        problems.append("the body has no `Agent: claude|opencode|kimi|aistudio|owner` line")
     import ledger as _ledger
     base_items = list(_ledger.load_git_items(f"origin/{pr['base']['ref']}").values())
     if base_items and "Owner-approved ledger change" not in body:

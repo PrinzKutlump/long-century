@@ -1,6 +1,6 @@
 # Coordination: one system for every contributor
 
-Status: adopted 27 Nov 2026 (owner, ledger B23). Applies to the owner, Claude, Codex/GPT and Google AI Studio alike. Where another document disagrees about *who works on what and how work is tracked*, this file wins.
+Status: adopted 27 Nov 2026 (owner, ledger B23); roles updated 11 Dec 2026 (ledger B164): Codex is no longer a worker or reviewer, OpenCode is the bulk worker (section 6). Applies to the owner, Claude, OpenCode and Google AI Studio alike. Where another document disagrees about *who works on what and how work is tracked*, this file wins.
 
 ## 1. Why
 
@@ -35,10 +35,10 @@ For M1, each step closes only after the owner check is complete and a filled Pho
    - It cannot use GitHub issues (AI Studio): it writes a file `docs/inbox/<yyyy-mm-dd>-<slug>.md` with the owner's words, on its own branch, and opens or asks the owner to open a PR.
 3. **Triage (planner, at least once a day).** Each `owner-ask` issue or inbox file becomes a ledger row plus one or more tickets with acceptance checks and a priority. The `owner-ask` issue is closed with links; the inbox file is deleted in the same PR. Nothing is dropped: an ask the owner later cancels becomes a `closed` ledger row with the owner's note.
 4. **Claim.** An agent picks the **first unclaimed ticket in Ready** that it can do (priority `p1` before `p2` before `p3`, then lowest number), and comments on the ticket:
-   `/claim <agent> <branch>` (for example `/claim codex t/a5-oil-wells`). The workflow labels it `claimed` and `agent:<agent>` and the board shows it. One active claim per ticket; the earliest comment wins.
+   `/claim <agent> <branch>` (for example `/claim opencode t/a5-oil-wells`). The workflow labels it `claimed` and `agent:<agent>` and the board shows it. One active claim per ticket; the earliest comment wins.
 5. **Work** on branch `t/<id>-<slug>` from `main`, never on `main`. Push often: a branch push is the sign of life.
 6. **Pull request** with `Closes #<ticket>` and `Ledger: <id>` in the body. CI's `coord` job fails a PR without them, from a branch not named `t/...`, or that removes or weakens a ledger row.
-7. **Review.** Another agent (by default Claude) audits the PR; the owner merges. The board shows it under In review.
+7. **Review.** Claude audits every PR against its ticket's acceptance checks (no other agent reviews); the owner merges. The board shows it under In review. Claude may not merge its own PRs, and the owner merges all of them (ledger B164).
 8. **Done.** Merging closes the ticket. The PR sets the ledger row to `done` with date and probe, or leaves it `partial` and names the follow-up ticket.
 
 Release a claim you cannot finish: `/release <what is done, what is left>`. A ticket can be marked `/blocked <reason>`; `/unblock` returns it to Ready. A claim with no branch push for 3 days is shown as **stale** on the board; anyone may then ask for a handoff on the ticket, and the owner can `/release` it.
@@ -59,8 +59,8 @@ Release a claim you cannot finish: `/release <what is done, what is left>`. A ti
 1. Read the board (issue #1).
 2. `python3 tools/ledger.py --open` (or read `docs/LEDGER.md`).
 3. Do intake for any ask the owner gave you in this session (§3 step 2).
-4. Resume your own claimed ticket if you have one; otherwise claim the first Ready ticket (label `ready`, about 12 on the board) labelled `for:<you>` (`for:claude`, `for:codex`, `for:aistudio`; the board's For column), p1 before p2 before p3. Take another agent's ticket only if it has waited a week or the owner says so.
-4a. Every PR body has an `Agent: codex|claude|kimi|aistudio|deepseek|owner` line (checked by `coord`), so each agent's work can be counted.
+4. Resume your own claimed ticket if you have one; otherwise claim the first Ready ticket (label `ready`, about 12 on the board) labelled `for:<you>` (`for:claude`, `for:opencode`, `for:aistudio`; the board's For column), p1 before p2 before p3. Take another agent's ticket only if it has waited a week or the owner says so.
+4a. Every PR body has an `Agent: claude|opencode|kimi|aistudio|owner` line (checked by `coord`), so each agent's work can be counted.
 5. Token use (full rules in docs/AGENT_OPS.md): one ticket at a time; read the ticket, CLAUDE.md's source rules and only the functions you change (`tools/fn.py`); run only the tests for those files; short PR reports (CLAUDE.md report format).
 
 ## 6. Agents and how each one connects
@@ -68,7 +68,8 @@ Release a claim you cannot finish: `/release <what is done, what is left>`. A ti
 | Agent | Reads at start | Writes | Notes |
 |---|---|---|---|
 | Claude | `CLAUDE.md`, board | issues, branches, PRs, reviews; planner and triage | Scheduled review runs `tools/coord.py audit` and triages the inbox |
-| Codex/GPT | `AGENTS.md`, board | issues, branches, PRs | Same claim commands |
+| OpenCode (bulk worker, DeepSeek-family models, owner subscription; B164) | `docs/OPENCODE_PORT_PROMPT.md`, board | branches and PRs for tickets it claims; `needs:claude` after two failures | Labelled `for:opencode`; the owner's setup is in `docs/OPENCODE_SETUP.md`. Retired Codex and DeepSeek pay-as-you-go workers: no new claims |
+| Codex/GPT | none (retired as worker and reviewer, 11 Dec 2026) | nothing new | Old branches and PRs stay as history; `codex` is still accepted in `coord` so they pass |
 | Google AI Studio | `docs/AI_STUDIO.md` (paste into its system instructions) | its own branch only; asks go in `docs/inbox/` | If its GitHub sync can only push to `main`, branch protection refuses it; then download the zip and give it to Claude or Codex, who open the PR |
 | Owner | the board | decisions, merges, `owner-ask` issues | Can type `/release`, `/blocked`, set priority labels |
 
