@@ -1,0 +1,452 @@
+{
+  "monthStart": {
+    "t": 24,
+    "player": "AAA",
+    "c": {
+      "AAA": {
+        "tag": "AAA",
+        "n": "AAA",
+        "tr": 0,
+        "alive": 1,
+        "war": [
+          "w119"
+        ],
+        "truce": {},
+        "pres": 10,
+        "stat": {
+          "inc": 100
+        },
+        "we": 75
+      },
+      "BBB": {
+        "tag": "BBB",
+        "n": "BBB",
+        "tr": 0,
+        "alive": 1,
+        "war": [
+          "w119"
+        ],
+        "truce": {},
+        "pres": 10,
+        "stat": {
+          "inc": 100
+        },
+        "overlord": "AAA",
+        "subjectAgreement": {
+          "ruler": "AAA",
+          "until": 12,
+          "share": 0.2
+        },
+        "owes": [
+          {
+            "to": "CCC",
+            "until": 10,
+            "share": 0.8
+          },
+          {
+            "to": "CCC",
+            "until": 10,
+            "share": 0.3
+          }
+        ],
+        "we": 80
+      },
+      "CCC": {
+        "tag": "CCC",
+        "n": "CCC",
+        "tr": 68,
+        "alive": 1,
+        "war": [],
+        "truce": {},
+        "pres": 10,
+        "stat": {
+          "inc": 100
+        }
+      },
+      "DDD": {
+        "tag": "DDD",
+        "n": "DDD",
+        "tr": 100,
+        "alive": 0,
+        "war": [],
+        "truce": {},
+        "pres": 10,
+        "stat": {
+          "inc": 100
+        }
+      }
+    },
+    "wars": [
+      {
+        "id": "w119",
+        "att": [
+          "AAA"
+        ],
+        "def": [
+          "BBB"
+        ],
+        "goal": {
+          "k": "humble",
+          "tag": "BBB"
+        },
+        "ws": 0,
+        "start": 0,
+        "stalemate": 4
+      }
+    ],
+    "armies": [],
+    "prov": {
+      "P": {
+        "id": "P",
+        "o": "BBB",
+        "ctl": "AAA",
+        "n": "Test",
+        "pop": 100,
+        "pops": []
+      }
+    },
+    "msgs": [],
+    "log": [],
+    "nextWarId": 122
+  },
+  "months": [
+    {
+      "t": 24,
+      "player": "AAA",
+      "c": {
+        "AAA": {
+          "tag": "AAA",
+          "n": "AAA",
+          "tr": 0,
+          "alive": 1,
+          "war": [
+            "w119"
+          ],
+          "truce": {},
+          "pres": 10,
+          "stat": {
+            "inc": 100
+          },
+          "we": 75
+        },
+        "BBB": {
+          "tag": "BBB",
+          "n": "BBB",
+          "tr": 0,
+          "alive": 1,
+          "war": [
+            "w119"
+          ],
+          "truce": {},
+          "pres": 10,
+          "stat": {
+            "inc": 100
+          },
+          "overlord": "AAA",
+          "subjectAgreement": {
+            "ruler": "AAA",
+            "until": 12,
+            "share": 0.2
+          },
+          "owes": [
+            {
+              "to": "CCC",
+              "until": 10,
+              "share": 0.8
+            },
+            {
+              "to": "CCC",
+              "until": 10,
+              "share": 0.3
+            }
+          ],
+          "we": 80
+        },
+        "CCC": {
+          "tag": "CCC",
+          "n": "CCC",
+          "tr": 68,
+          "alive": 1,
+          "war": [],
+          "truce": {},
+          "pres": 10,
+          "stat": {
+            "inc": 100
+          }
+        },
+        "DDD": {
+          "tag": "DDD",
+          "n": "DDD",
+          "tr": 100,
+          "alive": 0,
+          "war": [],
+          "truce": {},
+          "pres": 10,
+          "stat": {
+            "inc": 100
+          }
+        }
+      },
+      "wars": [
+        {
+          "id": "w119",
+          "att": [
+            "AAA"
+          ],
+          "def": [
+            "BBB"
+          ],
+          "goal": {
+            "k": "humble",
+            "tag": "BBB"
+          },
+          "ws": 0,
+          "start": 0,
+          "stalemate": 5,
+          "lastStalemateMonth": 24
+        }
+      ],
+      "armies": [],
+      "prov": {
+        "P": {
+          "id": "P",
+          "o": "BBB",
+          "ctl": "AAA",
+          "n": "Test",
+          "pop": 100,
+          "pops": []
+        }
+      },
+      "msgs": [],
+      "log": [],
+      "nextWarId": 122
+    },
+    {
+      "t": 24,
+      "player": "AAA",
+      "c": {
+        "AAA": {
+          "tag": "AAA",
+          "n": "AAA",
+          "tr": 0,
+          "alive": 1,
+          "war": [
+            "w119"
+          ],
+          "truce": {},
+          "pres": 10,
+          "stat": {
+            "inc": 100
+          },
+          "we": 75
+        },
+        "BBB": {
+          "tag": "BBB",
+          "n": "BBB",
+          "tr": 0,
+          "alive": 1,
+          "war": [
+            "w119"
+          ],
+          "truce": {},
+          "pres": 10,
+          "stat": {
+            "inc": 100
+          },
+          "overlord": "AAA",
+          "subjectAgreement": {
+            "ruler": "AAA",
+            "until": 12,
+            "share": 0.2
+          },
+          "owes": [
+            {
+              "to": "CCC",
+              "until": 10,
+              "share": 0.8
+            },
+            {
+              "to": "CCC",
+              "until": 10,
+              "share": 0.3
+            }
+          ],
+          "we": 80
+        },
+        "CCC": {
+          "tag": "CCC",
+          "n": "CCC",
+          "tr": 68,
+          "alive": 1,
+          "war": [],
+          "truce": {},
+          "pres": 10,
+          "stat": {
+            "inc": 100
+          }
+        },
+        "DDD": {
+          "tag": "DDD",
+          "n": "DDD",
+          "tr": 100,
+          "alive": 0,
+          "war": [],
+          "truce": {},
+          "pres": 10,
+          "stat": {
+            "inc": 100
+          }
+        }
+      },
+      "wars": [
+        {
+          "id": "w119",
+          "att": [
+            "AAA"
+          ],
+          "def": [
+            "BBB"
+          ],
+          "goal": {
+            "k": "humble",
+            "tag": "BBB"
+          },
+          "ws": 0,
+          "start": 0,
+          "stalemate": 5,
+          "lastStalemateMonth": 24
+        }
+      ],
+      "armies": [],
+      "prov": {
+        "P": {
+          "id": "P",
+          "o": "BBB",
+          "ctl": "AAA",
+          "n": "Test",
+          "pop": 100,
+          "pops": []
+        }
+      },
+      "msgs": [],
+      "log": [],
+      "nextWarId": 122
+    },
+    {
+      "t": 25,
+      "player": "AAA",
+      "c": {
+        "AAA": {
+          "tag": "AAA",
+          "n": "AAA",
+          "tr": 0,
+          "alive": 1,
+          "war": [],
+          "truce": {
+            "BBB": 85
+          },
+          "pres": 10,
+          "stat": {
+            "inc": 100
+          },
+          "we": 75,
+          "lastWar": {
+            "BBB": {
+              "t": 25,
+              "res": "draw"
+            }
+          }
+        },
+        "BBB": {
+          "tag": "BBB",
+          "n": "BBB",
+          "tr": 0,
+          "alive": 1,
+          "war": [],
+          "truce": {
+            "AAA": 85
+          },
+          "pres": 10,
+          "stat": {
+            "inc": 100
+          },
+          "overlord": "AAA",
+          "subjectAgreement": {
+            "ruler": "AAA",
+            "until": 12,
+            "share": 0.2
+          },
+          "owes": [
+            {
+              "to": "CCC",
+              "until": 10,
+              "share": 0.8
+            },
+            {
+              "to": "CCC",
+              "until": 10,
+              "share": 0.3
+            }
+          ],
+          "we": 80,
+          "lastWar": {
+            "AAA": {
+              "t": 25,
+              "res": "draw"
+            }
+          }
+        },
+        "CCC": {
+          "tag": "CCC",
+          "n": "CCC",
+          "tr": 68,
+          "alive": 1,
+          "war": [],
+          "truce": {},
+          "pres": 10,
+          "stat": {
+            "inc": 100
+          }
+        },
+        "DDD": {
+          "tag": "DDD",
+          "n": "DDD",
+          "tr": 100,
+          "alive": 0,
+          "war": [],
+          "truce": {},
+          "pres": 10,
+          "stat": {
+            "inc": 100
+          }
+        }
+      },
+      "wars": [],
+      "armies": [],
+      "prov": {
+        "P": {
+          "id": "P",
+          "o": "BBB",
+          "ctl": "BBB",
+          "n": "Test",
+          "pop": 100,
+          "pops": []
+        }
+      },
+      "msgs": [
+        {
+          "t": 25,
+          "cat": "diplomacy",
+          "txt": "AAA and BBB make peace, status quo."
+        }
+      ],
+      "log": [
+        {
+          "t": 25,
+          "txt": "AAA and BBB make peace, status quo."
+        }
+      ],
+      "nextWarId": 122
+    }
+  ]
+}
