@@ -1,6 +1,9 @@
 {
  "id": "B202",
  "ask": "Fix stale lines in docs/OPENCODE_SETUP.md: first trial is the first ticket whose dependencies are merged (no hard-coded number); desktop app vs command-line wording made consistent; warning never to run OpenCode and claude-ds on the same queue; owner-verified setup screen noted (11 Dec 2026)",
- "status": "unverified",
- "note": "from coordinator note, 11 Dec 2026 (thread: Fix stale lines in OpenCode setup guide)"
+ "status": "done",
+ "note": "from coordinator note, 11 Dec 2026 (thread: Fix stale lines in OpenCode setup guide). Done: PR 1110 merged (squash 0c018e2); ticket #1108.",
+ "done": "2026-12-11",
+ "probe": "docs and ledger only; tools/coord.py audit ok for B202",
+ "nosrc": true
 }
