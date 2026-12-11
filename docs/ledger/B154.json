@@ -1,0 +1,6 @@
+{
+ "id": "B154",
+ "ask": "GD17a: Port execCommand (player and AI orders) to C# Commands.cs, one ExecCommand path (split from GD17 #750)",
+ "status": "unverified",
+ "note": "from planner, split of #750, 11 Dec 2026"
+}

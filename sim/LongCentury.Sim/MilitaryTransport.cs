@@ -14,9 +14,12 @@ public static partial class Military
         return Helpers.Sum(units, u => Js.Or0(BattleUnitDefinition(u).Get("cap")) * Num(u.Get("str")));
     }
 
+    internal static List<string>? MovementPath(State state, JsObject army, string destination) =>
+        FindMovementPath(state, army, destination, landOnly: false);
+
     public static bool OrderMove(State state, JsObject army, string destination)
     {
-        var route = FindMovementPath(state, army, destination, landOnly: false);
+        var route = MovementPath(state, army, destination);
         if (route is null) return false;
         army["path"] = route.Cast<object?>().ToList();
         army["dest"] = destination;
@@ -112,7 +115,7 @@ public static partial class Military
         return false;
     }
 
-    private static double MovementEdgeTime(State state, JsObject army, string next)
+    internal static double MovementEdgeTime(State state, JsObject army, string next)
     {
         var location = Js.Str(army.Get("loc"));
         if (World.Map.Adj[location].Contains(next)) return LandEdgeTime(state, army, next);

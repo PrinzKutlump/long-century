@@ -231,8 +231,9 @@ public static partial class Military
             var location = Js.StrictEquals(Helpers.P(state, site)!.Get("o"), tag) ? site : Js.Str(country.Get("cap"));
             var naval = !Js.Truthy(unit.Get("land"));
             var army = StationaryArmy(state, tag, location, naval);
-            ((List<object?>)army["u"]!).Add(new JsObject { ["k"] = kind, ["str"] = .6, ["org"] = .5 });
-            // Theatre destination dispatch is wired when the theatre orders and movement rules land (GD12d).
+            var recruit = new JsObject { ["k"] = kind, ["str"] = .6, ["org"] = .5 };
+            ((List<object?>)army["u"]!).Add(recruit);
+            Theatre.DispatchRecruit(state, country, army, recruit, unit);
             order["done"] = 1.0;
         }
 
@@ -247,15 +248,17 @@ public static partial class Military
             Js.Truthy(candidate.Get("naval")) == naval && ((List<object?>)candidate["path"]!).Count == 0 &&
             !Js.Truthy(candidate.Get("reb")));
         if (army is not null) return army;
-        army = new JsObject
-        {
-            ["id"] = "a" + Js.Str(state.Uid++), ["o"] = tag, ["loc"] = location,
-            ["u"] = new List<object?>(), ["naval"] = naval, ["dest"] = null,
-            ["path"] = new List<object?>(), ["eta"] = 0.0, ["siege"] = 0.0, ["gen"] = null,
-        };
+        army = NewArmy(state, tag, location, naval);
         armies.Add(army);
         return army;
     }
+
+    internal static JsObject NewArmy(State state, string tag, string location, bool naval) => new()
+    {
+        ["id"] = "a" + Js.Str(state.Uid++), ["o"] = tag, ["loc"] = location,
+        ["u"] = new List<object?>(), ["naval"] = naval, ["dest"] = null,
+        ["path"] = new List<object?>(), ["eta"] = 0.0, ["siege"] = 0.0, ["gen"] = null,
+    };
 
     // Historical fleet targets from aiRecruit in the frozen reference.
     private static readonly Dictionary<string, int> FleetTargets = new() { ["GBR"] = 60 };
@@ -364,7 +367,7 @@ public static partial class Military
             Js.Truthy(((JsObject)units[Js.Str(order.Get("k"))]!).Get("cap")));
     }
 
-    private static double SupplyLimit(JsObject province)
+    internal static double SupplyLimit(JsObject province)
     {
         var terrain = (JsObject)((JsObject)Tables.Get("TERRAIN")!)[Js.Str(province.Get("t"))]!;
         var baseLimit = Js.Truthy(terrain.Get("sup")) ? Num(terrain.Get("sup")) : 6;

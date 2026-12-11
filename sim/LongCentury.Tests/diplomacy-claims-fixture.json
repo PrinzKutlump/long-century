@@ -1,0 +1,237 @@
+{
+  "before": {
+    "t": 3,
+    "seed": 7,
+    "player": "GBR",
+    "c": {
+      "GBR": {
+        "tag": "GBR",
+        "n": "GBR",
+        "alive": 1,
+        "civ": 1,
+        "cul": "test",
+        "tech": {},
+        "war": [],
+        "truce": {},
+        "rel": {},
+        "ally": [],
+        "guar": [],
+        "infamy": 0,
+        "pres": 20,
+        "tr": 5000,
+        "stat": {"inc":100}
+      },
+      "FOE": {
+        "tag": "FOE",
+        "n": "FOE",
+        "alive": 1,
+        "civ": 1,
+        "cul": "test",
+        "tech": {},
+        "war": [],
+        "truce": {},
+        "rel": {},
+        "ally": [],
+        "guar": [],
+        "infamy": 0,
+        "pres": 20,
+        "tr": 5000,
+        "stat": {"inc":100}
+      }
+    },
+    "wars": [],
+    "armies": [],
+    "prov": {
+      "LON": {"id":"LON","n":"LON","o":"GBR","ctl":"GBR","f":"","core":["GBR"],"pop":100,"t":"p","c":"foreign","pops":[{"n":100,"c":"foreign","cash":3}]},
+      "MID": {"id":"MID","n":"MID","o":null,"ctl":null,"f":"U","core":[],"pop":100,"t":"p","c":"foreign","pops":[{"n":100,"c":"foreign","cash":3}]},
+      "SCO": {"id":"SCO","n":"SCO","o":"FOE","ctl":"FOE","f":"","core":["GBR"],"pop":100,"t":"p","c":"foreign","pops":[{"n":100,"c":"foreign","cash":3}]}
+    },
+    "msgs": [],
+    "log": [],
+    "gp": []
+  },
+  "initialClaims": [{"t":"FOE","k":"conquer","prov":"SCO","why":"Our core"}],
+  "request": {"ok":true,"txt":"Our agents begin to build a claim on SCO."},
+  "afterClaim": {
+    "t": 3,
+    "seed": 7,
+    "player": "GBR",
+    "c": {
+      "GBR": {
+        "tag": "GBR",
+        "n": "GBR",
+        "alive": 1,
+        "civ": 1,
+        "cul": "test",
+        "tech": {},
+        "war": [],
+        "truce": {},
+        "rel": {},
+        "ally": [],
+        "guar": [],
+        "infamy": 0,
+        "pres": 20,
+        "tr": 5000,
+        "stat": {"inc":100},
+        "fab": [{"t":"FOE","prov":"SCO","left":10}]
+      },
+      "FOE": {
+        "tag": "FOE",
+        "n": "FOE",
+        "alive": 1,
+        "civ": 1,
+        "cul": "test",
+        "tech": {},
+        "war": [],
+        "truce": {},
+        "rel": {},
+        "ally": [],
+        "guar": [],
+        "infamy": 0,
+        "pres": 20,
+        "tr": 5000,
+        "stat": {"inc":100}
+      }
+    },
+    "wars": [],
+    "armies": [],
+    "prov": {
+      "LON": {"id":"LON","n":"LON","o":"GBR","ctl":"GBR","f":"","core":["GBR"],"pop":100,"t":"p","c":"foreign","pops":[{"n":100,"c":"foreign","cash":3}]},
+      "MID": {"id":"MID","n":"MID","o":null,"ctl":null,"f":"U","core":[],"pop":100,"t":"p","c":"foreign","pops":[{"n":100,"c":"foreign","cash":3}]},
+      "SCO": {"id":"SCO","n":"SCO","o":"FOE","ctl":"FOE","f":"","core":["GBR"],"pop":100,"t":"p","c":"foreign","pops":[{"n":100,"c":"foreign","cash":3}]}
+    },
+    "msgs": [],
+    "log": [],
+    "gp": []
+  },
+  "order": {"ok":true,"txt":"Settlers set out for MID."},
+  "afterOrder": {
+    "t": 3,
+    "seed": 7,
+    "player": "GBR",
+    "c": {
+      "GBR": {
+        "tag": "GBR",
+        "n": "GBR",
+        "alive": 1,
+        "civ": 1,
+        "cul": "test",
+        "tech": {},
+        "war": [],
+        "truce": {},
+        "rel": {},
+        "ally": [],
+        "guar": [],
+        "infamy": 0,
+        "pres": 20,
+        "tr": 1950,
+        "stat": {"inc":100},
+        "fab": [{"t":"FOE","prov":"SCO","left":10}]
+      },
+      "FOE": {
+        "tag": "FOE",
+        "n": "FOE",
+        "alive": 1,
+        "civ": 1,
+        "cul": "test",
+        "tech": {},
+        "war": [],
+        "truce": {},
+        "rel": {},
+        "ally": [],
+        "guar": [],
+        "infamy": 0,
+        "pres": 20,
+        "tr": 5000,
+        "stat": {"inc":100}
+      }
+    },
+    "wars": [],
+    "armies": [],
+    "prov": {
+      "LON": {"id":"LON","n":"LON","o":"GBR","ctl":"GBR","f":"","core":["GBR"],"pop":100,"t":"p","c":"foreign","pops":[{"n":100,"c":"foreign","cash":3}]},
+      "MID": {
+        "id": "MID",
+        "n": "MID",
+        "o": null,
+        "ctl": null,
+        "f": "U",
+        "core": [],
+        "pop": 100,
+        "t": "p",
+        "c": "foreign",
+        "pops": [{"n":100,"c":"foreign","cash":3}],
+        "colz": {"tag":"GBR","left":18}
+      },
+      "SCO": {"id":"SCO","n":"SCO","o":"FOE","ctl":"FOE","f":"","core":["GBR"],"pop":100,"t":"p","c":"foreign","pops":[{"n":100,"c":"foreign","cash":3}]}
+    },
+    "msgs": [],
+    "log": [],
+    "gp": []
+  },
+  "afterColony": {
+    "t": 3,
+    "seed": 7,
+    "player": "GBR",
+    "c": {
+      "GBR": {
+        "tag": "GBR",
+        "n": "GBR",
+        "alive": 1,
+        "civ": 1,
+        "cul": "test",
+        "tech": {},
+        "war": [],
+        "truce": {},
+        "rel": {},
+        "ally": [],
+        "guar": [],
+        "infamy": 0,
+        "pres": 22,
+        "tr": 1950,
+        "stat": {"inc":100},
+        "fab": [{"t":"FOE","prov":"SCO","left":10}]
+      },
+      "FOE": {
+        "tag": "FOE",
+        "n": "FOE",
+        "alive": 1,
+        "civ": 1,
+        "cul": "test",
+        "tech": {},
+        "war": [],
+        "truce": {},
+        "rel": {},
+        "ally": [],
+        "guar": [],
+        "infamy": 0,
+        "pres": 20,
+        "tr": 5000,
+        "stat": {"inc":100}
+      }
+    },
+    "wars": [],
+    "armies": [],
+    "prov": {
+      "LON": {"id":"LON","n":"LON","o":"GBR","ctl":"GBR","f":"","core":["GBR"],"pop":100,"t":"p","c":"foreign","pops":[{"n":100,"c":"foreign","cash":3}]},
+      "MID": {
+        "id": "MID",
+        "n": "MID",
+        "o": "GBR",
+        "ctl": "GBR",
+        "f": "U",
+        "core": [],
+        "pop": 100,
+        "t": "p",
+        "c": "foreign",
+        "pops": [{"n":100,"c":"foreign","cash":1}],
+        "colz": null,
+        "col": 0
+      },
+      "SCO": {"id":"SCO","n":"SCO","o":"FOE","ctl":"FOE","f":"","core":["GBR"],"pop":100,"t":"p","c":"foreign","pops":[{"n":100,"c":"foreign","cash":3}]}
+    },
+    "msgs": [{"t":3,"cat":"diplomacy","txt":"GBR claims MID as a colony."}],
+    "log": [],
+    "gp": []
+  }
+}
