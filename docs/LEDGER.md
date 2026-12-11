@@ -3,7 +3,7 @@
 Generated from docs/ledger/*.json by tools/ledger.py. Do not edit by hand.
 Rules: docs/DEV_WORKFLOW.md section 'Feature ledger'. Done rows stay forever for later audits.
 
-Totals: done 67, partial 25, missing 9, unverified 126, closed 2  (audited 2026-11-25)
+Totals: done 68, partial 25, missing 9, unverified 126, closed 2  (audited 2026-11-25)
 
 ## A. Devlet-i Aliyye asks (Ottoman 1911+ game) as carried into the Long Century
 
@@ -243,3 +243,4 @@ Totals: done 67, partial 25, missing 9, unverified 126, closed 2  (audited 2026-
 | B197 | Owner ask #1086 (Codex continues through its queue): Codex queue made current, one PR at a time | done | done 11 Dec 2026: superseded by B198; Codex has no new tickets beyond in-flight PRs | 2026-12-11 |
 | B198 | Planner: move every remaining open Godot port ticket from Codex to the DeepSeek queue (docs/DEEPSEEK_PORT_PROMPT.md) in dependency order; Codex keeps only in-flight work (#1078, PR 1084; claimed #1048, #1055) | done | from owner via coordinator, 11 Dec 2026 (project thread: 'assign DeepSeek on all remaining tickets'). Done: PR 1089 merged (queue moved to DeepSeek); ticket #1088 closed. | 2026-12-11 |
 | B199 | Planner: DeepSeek port queue order (#1063 first; orderRegionalBuilding moved into #1063; the GD15c chain waits on #1055) and claim comments that register on the board (#1070, #1079, 11 Dec) | done | from coordinator note, 11 Dec 2026 (thread: What deepseek is working on). Done in planner PR for ticket #1091; docs and ticket text only, no code. | 2026-12-11 |
+| B200 | Check docs/OPENCODE_SETUP.md against the OpenCode Go console and docs: model names, permissions syntax, queue start line, Git Bash claim prefix (11 Dec 2026) | done | from coordinator note, 11 Dec 2026 (thread: Check OpenCode Go setup guide is ready). Docs and ledger only; ticket #1093. | 2026-12-11 |
