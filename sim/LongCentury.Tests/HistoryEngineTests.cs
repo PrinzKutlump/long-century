@@ -235,6 +235,9 @@ public sealed class HistoryEngineTests
         var neighbour = Helpers.C(state, other)!;
         var reforms = (JsObject)country["reforms"]!;
         reforms["vote"] = 2.0;
+        state.G["wars"] = new List<object?>();
+        country["ally"] = new List<object?>();
+        neighbour["ally"] = new List<object?>();
         var handler = Events.Handlers[id];
 
         switch (id)
