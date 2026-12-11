@@ -106,6 +106,87 @@ public sealed class EventsMonthTests
         }
     }
 
+    [Theory]
+    [InlineData("famine", "GBR", 108, "market", 10, 100, 60)]
+    [InlineData("famine", "GBR", 108, "relief", 10, 40, 24)]
+    [InlineData("y1848", "GBR", 144, "ride", 10, 100, 3.5)]
+    [InlineData("y1848", "GBR", 144, "const", 7, 100, 0)]
+    [InlineData("y1848", "GBR", 144, "crush", 13, 100, 4.5)]
+    [InlineData("taiping", "CHI", 168, "fight", 10, 100, 55)]
+    [InlineData("taiping", "CHI", 168, "relief", 10, 40, 27)]
+    [InlineData("taiping", "CHI", 168, "west", 10, 60, 63)]
+    [InlineData("civilwar", "USA", 300, "mob", 10, 100, 1)]
+    [InlineData("civilwar", "USA", 300, "fight", 10, 100, 1)]
+    [InlineData("civilwar", "USA", 300, "go", 0, 100, 0)]
+    public void DomesticCardChoicesRunThroughTheEventLoop(string id, string player, int month,
+        string option, int prestige, int treasury, double effect)
+    {
+        var state = MakeState();
+        state.G["t"] = (double)month;
+        state.G["player"] = player;
+        var country = Helpers.C(state, player)!;
+        country["ai"] = false;
+        country["pres"] = 10.0;
+        country["tr"] = 100.0;
+        ((JsObject)country["stat"]!)["inc"] = 10.0;
+
+        var ireland = Helpers.P(state, "IRE")!;
+        var pop = (JsObject)((List<object?>)ireland["pops"]!)[0]!;
+        if (id == "y1848")
+        {
+            country["civ"] = true;
+            country["gov"] = "abs";
+            ireland["x"] = 1400.0;
+            ireland["y"] = 400.0;
+            pop["t"] = "CRA";
+        }
+        if (id == "civilwar")
+        {
+            Helpers.P(state, "NYC")!["waste"] = true;
+            foreach (var province in new[] { "RIC", "NOL" })
+                state.Prov[province] = new JsObject
+                {
+                    ["id"] = province, ["o"] = "USA", ["ctl"] = "USA", ["core"] = new List<object?> { "USA" },
+                    ["build"] = new List<object?>(), ["pop"] = 10.0, ["pops"] = new List<object?>(),
+                };
+            state.RebuildPList();
+        }
+
+        var seen = (JsObject)state.G["ev"]!;
+        foreach (var row in Tables.List("EVENTS").OfType<JsObject>())
+        {
+            var other = Js.Str(row.Get("id"));
+            if (other != id) seen[other] = true;
+        }
+        Events.EventsMonth(state);
+
+        Assert.Equal(id, Assert.IsType<JsObject>(state.G["card"]).Get("id"));
+        Assert.Equal(option, Events.CardChoose(state, option)?.Get("k"));
+        Assert.Equal((double)prestige, country.Get("pres"));
+        Assert.Equal((double)treasury, country.Get("tr"));
+
+        switch (id)
+        {
+            case "famine":
+                Assert.Equal(month + effect, ((JsObject)state.G["famine"]!).Get("until"));
+                break;
+            case "y1848":
+                Assert.Equal(effect, pop.Get("mil"));
+                Assert.Equal(option == "const" ? "const" : "abs", country.Get("gov"));
+                break;
+            case "taiping":
+                var units = ((List<object?>)state.G["armies"]!).OfType<JsObject>()
+                    .Sum(army => ((List<object?>)army["u"]!).Count);
+                Assert.Equal((int)effect, units);
+                break;
+            case "civilwar":
+                Assert.True(Events.Alive(state, "CSA"));
+                Assert.Equal((int)effect, ((List<object?>)state.G["wars"]!).Count);
+                Assert.Equal(option == "mob", country.Get("mob") is JsObject);
+                break;
+        }
+    }
+
     [Fact]
     public void EventsMonthDoesNothingBeforeTheFirstYear()
     {
