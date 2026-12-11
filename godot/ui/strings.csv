@@ -4,3 +4,16 @@ UI_CLOSE,Close
 UI_DATE,Date
 UI_TREASURY,Treasury
 UI_UNAVAILABLE,—
+UI_TITLE,The Long Century
+UI_TITLE_KICKER,A chronicle of the long nineteenth century
+UI_TITLE_SUBTITLE,A hundred years of change
+UI_TITLE_INTRO,"January 1836. The railways are only beginning, the great empires are old, and the factory is a new thing. Within a century the world will be unrecognizable. Lead one of sixty-two nations through industry, reform and war, and try to leave yours stronger than you found it."
+UI_NEW_GAME,New game
+UI_SETTINGS,Settings
+UI_SOUND,Sound
+UI_TEXT_SIZE,Text size
+UI_SMALL,Small
+UI_MEDIUM,Medium
+UI_LARGE,Large
+UI_TEXT_125,125%
+UI_TEXT_150,150%
