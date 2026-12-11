@@ -2,6 +2,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Runtime.CompilerServices;
 
 namespace LongCentury.Sim;
 
@@ -29,6 +30,17 @@ public static class History
         Func<State, JsObject, bool>? eligible = null, int span = 24)
     {
         var date = (year - 1836) * 12 + month - 1;
+        RegisterDispatch(id, tag, title, situation, history, options, eligible);
+        Tables.List("EVENTS").Add(new JsObject
+        {
+            ["id"] = id, ["y"] = (double)year, ["date"] = (double)date, ["until"] = (double)(date + span),
+            ["history"] = history, ["title"] = title,
+        });
+    }
+
+    private static void RegisterDispatch(string id, string tag, string title, string situation, string history,
+        IReadOnlyList<DispatchOption> options, Func<State, JsObject, bool>? eligible = null)
+    {
         bool Eligible(State current, JsObject country) => eligible is null || eligible(current, country);
 
         JsObject Build(State current)
@@ -83,6 +95,7 @@ public static class History
             return null;
         }
 
+        Events.EventChoiceBuilders[id] = Build;
         Events.Handlers[id] = new Events.EventHandler
         {
             Condition = current => Events.Alive(current, tag) && Helpers.C(current, tag) is { } country &&
@@ -91,11 +104,180 @@ public static class History
             Build = Build,
             Run = Run,
         };
-        Tables.List("EVENTS").Add(new JsObject
-        {
-            ["id"] = id, ["y"] = (double)year, ["date"] = (double)date, ["until"] = (double)(date + span),
-            ["history"] = history, ["title"] = title,
-        });
+    }
+
+    // These events already have rows in the exported EVENTS table. Register their code without adding duplicate rows.
+#pragma warning disable CA2255
+    [ModuleInitializer]
+#pragma warning restore CA2255
+    internal static void RegisterEarlyDecisions()
+    {
+        RegisterDispatch("chartism", "GBR", "The People's Charter",
+            "A mass movement demands a broader franchise and a more representative Parliament.",
+            "The Charter was published in 1838. Parliament rejected the major Chartist petitions.",
+            [
+                new("Hear the petitioners", "Spend half a month’s revenue. Capital militancy falls by 1.",
+                    PublicProgramme(.5, 0, 0, -1)),
+                new("Reject the petition", "Save the money. Capital militancy rises by 1.",
+                    PublicProgramme(0, 0, 0, 1)),
+            ]);
+
+        RegisterDispatch("belgianNeutrality", "GBR", "The Treaty of London",
+            "The powers are asked to recognize Belgian neutrality.",
+            "The 1839 treaty recognized Belgian independence and neutrality.",
+            [
+                new("Guarantee Belgium", "Guarantee Belgian independence. Relations improve by 25.", (state, c) =>
+                {
+                    var guarantees = c.Get("guar") as List<object?> ?? [];
+                    c["guar"] = guarantees.Append("BEL").Distinct().ToList();
+                    HistoricalRelations("BEL", 25)(state, c);
+                }),
+                new("Recognize without a guarantee", "Improve relations by 10 with no guarantee.",
+                    HistoricalRelations("BEL", 10)),
+            ], (state, _) => Events.Alive(state, "BEL"));
+
+        RegisterDispatch("tanzimatEdict", "OTT", "The Edict of Gülhane",
+            "Officials propose a programme of legal, fiscal and administrative reform.",
+            "The 1839 edict inaugurated the Tanzimat reform era.",
+            [
+                new("Back the reformers",
+                    "Open the Tanzimat programme with momentum and the officials' support (the edict itself is a programme card on the Government page).",
+                    (_, c) =>
+                    {
+                        var programme = Tanzimat(c);
+                        if (programme is null || Js.Truthy(programme.Get("done"))) return;
+                        programme["momentum"] = Helpers.Clamp(Js.Num(programme.Get("momentum")) + 10, 0, 100);
+                        var support = (JsObject)programme["support"]!;
+                        var bureaucrats = support.Get("bureaucrats");
+                        support["bureaucrats"] = Helpers.Clamp((Js.Truthy(bureaucrats) ? Js.Num(bureaucrats) : 50) + 8, 0, 100);
+                    }),
+                new("Defer implementation", "Save the money. Lose 2 prestige.", PublicProgramme(0, -2, 0, 0)),
+            ], (_, c) => Tanzimat(c) is { } programme && Js.StrictEquals(programme.Get("phase"), 0.0) &&
+                !Js.Truthy(programme.Get("done")));
+
+        RegisterDispatch("opiumCrisis", "CHI", "The Canton Trade Crisis",
+            "The Qing crackdown on the opium trade has brought a confrontation with Britain.",
+            "The seizure and destruction of opium in 1839 preceded the First Opium War.",
+            [
+                new("Hold to the prohibition", "Relations with Britain fall by 30.", HistoricalRelations("GBR", -30)),
+                new("Open trade talks", "Relations with Britain rise by 15 at a cost of 2 prestige.", (state, c) =>
+                {
+                    PublicProgramme(0, -2, 0, 0)(state, c);
+                    HistoricalRelations("GBR", 15)(state, c);
+                }),
+            ], (state, _) => Events.Alive(state, "GBR"));
+
+        RegisterDispatch("oregon", "USA", "The Oregon Boundary",
+            "London and Washington can settle their overlapping claims by treaty.",
+            "The 1846 Oregon Treaty extended the boundary along the 49th parallel to the Pacific region, with an exception for Vancouver Island.",
+            [
+                new("Sign the compromise", "British relations rise by 30.", HistoricalRelations("GBR", 30)),
+                new("Maintain the wider claim", "Gain 2 prestige. British relations fall by 25.", (state, c) =>
+                {
+                    PublicProgramme(0, 2, 0, 0)(state, c);
+                    HistoricalRelations("GBR", -25)(state, c);
+                }),
+            ], (state, _) => Events.Alive(state, "GBR"));
+
+        RegisterDispatch("cornLawsDispatch", "GBR", "The Corn Laws",
+            "Parliament is divided over the duties on imported grain.",
+            "Parliament enacted repeal in 1846, with duties phased out.",
+            [
+                new("Repeal the Corn Laws", "Switch to free trade and a 5% tariff. Workers are calmer and landowners more militant.", RepealCornLaws),
+                new("Keep tariff protection", "Capital militancy rises by 0.5.", PublicProgramme(0, 0, 0, .5)),
+            ], (state, c) => CornLawsTaken(state, c)?.Contains("corn") != true);
+
+        RegisterDispatch("sonderbund", "SWI", "After the Sonderbund",
+            "The cantons must decide how to rebuild the confederation.",
+            "The short Sonderbund War in 1847 preceded the Swiss federal constitution of 1848.",
+            [
+                new("Fund federal institutions", "Spend one month’s revenue. Gain 3 prestige and reduce capital militancy by 0.8.",
+                    PublicProgramme(1, 3, 0, -.8)),
+                new("Keep authority with the cantons", "Preserve the treasury. Capital militancy rises by 0.5.",
+                    PublicProgramme(0, 0, 0, .5)),
+            ]);
+
+        RegisterDispatch("secondRepublic", "FRA", "The February Revolution",
+            "The monarchy is losing its hold on Paris.",
+            "Louis-Philippe abdicated in February 1848 and the Second Republic was proclaimed.",
+            [
+                new("Proclaim a republic", "Change government to a republic and reduce capital militancy by 1.", (state, c) =>
+                {
+                    c["gov"] = "dem";
+                    PublicProgramme(0, 0, 0, -1)(state, c);
+                }),
+                new("Retain the crown", "Keep the present government. Capital militancy rises by 1.5.",
+                    PublicProgramme(0, 0, 0, 1.5)),
+            ], (_, c) => !Js.StrictEquals(c.Get("gov"), "dem"));
+
+        RegisterDispatch("californiaGold", "USA", "California Gold Rush",
+            "The discovery of gold has drawn newcomers west. Settlements need public services.",
+            "Gold was discovered at Sutter’s Mill in 1848. Large-scale migration followed in 1849.",
+            [
+                new("Fund the new settlements", "Spend one month’s revenue. Improve California's gold works where the map supports gold extraction.",
+                    (state, c) =>
+                    {
+                        PublicProgramme(1, 2, 0, 0)(state, c);
+                        var province = Helpers.P(state, "SFO");
+                        if (province is not null && Js.StrictEquals(province.Get("o"), c.Get("tag")) &&
+                            Js.StrictEquals(province.Get("mine"), "gold"))
+                            province["minew"] = Math.Min(3, Js.Or0(province.Get("minew")) + 1);
+                    }),
+                new("Leave development to the prospectors", "Keep the treasury intact.", PublicProgramme(0, 0, 0, 0)),
+            ], (state, c) => Helpers.ProvsOf(state, Js.Str(c.Get("tag"))).Any(p =>
+                Js.Str(p.Get("n")).Contains("California", StringComparison.OrdinalIgnoreCase)));
+
+        RegisterDispatch("perry", "JAP", "Perry's Expedition",
+            "American ships demand access. The shogunate must decide whether to negotiate.",
+            "Perry arrived in 1853. The Convention of Kanagawa followed in 1854.",
+            [
+                new("Negotiate limited access", "Improve American relations by 25 and gain 60 research progress.", (state, c) =>
+                {
+                    HistoricalRelations("USA", 25)(state, c);
+                    PublicProgramme(0, 0, 60, 0)(state, c);
+                }),
+                new("Refuse the demands", "American relations fall by 25. Record the refusal for the next dispatch.", (state, c) =>
+                {
+                    HistoricalRelations("USA", -25)(state, c);
+                    state.G["perryRefused"] = true;
+                }),
+            ], (state, _) => Events.Alive(state, "USA"));
+    }
+
+    private static JsObject? Tanzimat(JsObject country) =>
+        (country.Get("prog") as JsObject)?.Get("tanzimat") as JsObject;
+
+    private static List<object?>? CornLawsTaken(State state, JsObject country) =>
+        (state.G.Get("decDone") as JsObject)?.Get(Js.Str(country.Get("tag"))) as List<object?>;
+
+    private static void RepealCornLaws(State state, JsObject country)
+    {
+        if (state.T < (1846 - 1836) * 12 || CornLawsTaken(state, country)?.Contains("corn") == true) return;
+        var tag = Js.Str(country.Get("tag"));
+        country["trade"] = "free";
+        country["tariff"] = .05;
+        var popTypes = (JsObject)Tables.Get("PTYPES");
+        foreach (var province in Helpers.ProvsOf(state, tag))
+            foreach (var item in (List<object?>)province["pops"]!)
+            {
+                var pop = (JsObject)item!;
+                var type = Js.Str(pop.Get("t"));
+                var militancy = Js.Num(pop.Get("mil"));
+                if (Js.StrictEquals(((JsObject)popTypes[type]!).Get("s"), 0.0))
+                    pop["mil"] = Math.Max(0, militancy - 1);
+                if (type == "ARI")
+                    pop["mil"] = Math.Min(10, Js.Num(pop.Get("mil")) + 2);
+            }
+
+        var completed = state.G.Get("decDone") as JsObject ?? new JsObject();
+        var decisions = CornLawsTaken(state, country) ?? [];
+        decisions.Add("corn");
+        completed[tag] = decisions;
+        state.G["decDone"] = completed;
+        var message = Js.Str(country.Get("n")) + " enacts: Repeal the Corn Laws.";
+        Money.Msg(state, "politics", message);
+        ((List<object?>)state.G["log"]!).Insert(0, new JsObject { ["t"] = (double)state.T, ["txt"] = message });
+        state.G["popV"] = Js.Or0(state.G.Get("popV")) + 1;
     }
 
     /// <summary>publicProgramme(months,prestige,research,militancy): treasury, prestige, research and capital militancy.</summary>
