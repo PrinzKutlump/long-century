@@ -25,10 +25,52 @@ public static class Regional
                     MakeLahoreOffer),
                 new("Keep existing terms", "Leave territory, taxation and commercial rights as they stand.",
                     (state, _) => RememberChoice(state, "companyLahore", "hold")),
-            ], (state, _) => Events.Alive(state, PunjabSeat) && Js.StrictEquals(Helpers.P(state, "LAH")?.Get("o"), PunjabSeat) &&
+            ], (state, _) => Events.Alive(state, PunjabSeat) && PunjabOwnsLahore(state) &&
                 ((List<object?>)Tables.Get("COMPANY_DISTRICTS")).Any(id =>
                     LandRevenue.IndiaAdministrator(state, Helpers.P(state, Js.Str(id))) == "East India Company"));
     }
+
+#pragma warning disable CA2255
+    [ModuleInitializer]
+#pragma warning restore CA2255
+    internal static void RegisterPunjabDispatches()
+    {
+        History.RegisterDispatch("punjabTrade", PunjabSeat, "The Lahore Settlement",
+            "The Sikh state faces pressure from the British East India Company. You can open talks or retain a more independent policy.",
+            "The Treaty of Lahore ended the First Anglo-Sikh War in 1846. Another war ended with British annexation of Punjab in 1849.",
+            [
+                new("Negotiate with the Company", "Improve British relations by 20. This opens a later option for fiscal concessions.", (state, c) =>
+                {
+                    History.HistoricalRelations(CompanySeat, 20)(state, c);
+                    RememberChoice(state, "lahore", "talk");
+                }),
+                new("Insist on independence", "Gain 2 prestige and reduce British relations by 20.", (state, c) =>
+                {
+                    History.PublicProgramme(0, 2, 0, 0)(state, c);
+                    History.HistoricalRelations(CompanySeat, -20)(state, c);
+                    RememberChoice(state, "lahore", "hold");
+                }),
+            ], (state, _) => PunjabCanNegotiate(state));
+
+        History.RegisterDispatch("punjab1849", PunjabSeat, "Revenue and Sovereignty",
+            "You previously opened talks. The Company now asks for concessions in exchange for continued cooperation.",
+            "In actual history the British annexed the Punjab in March 1849. This settlement is a counterfactual.",
+            [
+                new("Reduce duties", "Lower tariffs by 10 percentage points and improve British relations by 20.", (state, c) =>
+                {
+                    c["tariff"] = Math.Max(0, Js.Num(c.Get("tariff")) - .1);
+                    History.HistoricalRelations(CompanySeat, 20)(state, c);
+                }),
+                new("Reject further concessions", "Keep the current tariff. British relations fall by 20.",
+                    History.HistoricalRelations(CompanySeat, -20)),
+            ], (state, _) => PunjabCanNegotiate(state) &&
+                state.G.Get("regionalChoices") is JsObject choices && Js.StrictEquals(choices.Get("lahore"), "talk"));
+    }
+
+    private static bool PunjabCanNegotiate(State state) =>
+        Events.Alive(state, CompanySeat) && PunjabOwnsLahore(state);
+
+    private static bool PunjabOwnsLahore(State state) => Js.StrictEquals(Helpers.P(state, "LAH")?.Get("o"), PunjabSeat);
 
     public static JsObject OrderBuilding(State state, JsObject country, JsObject province, string kind,
         Func<JsObject, JsObject, string, JsObject> startBuilding, Func<JsObject, string, string, JsObject> queueBuilding)
