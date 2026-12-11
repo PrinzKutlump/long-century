@@ -4,5 +4,5 @@
  "status": "done",
  "note": "done 11 Dec 2026: narrowing and Independent Finances move in #1085 (closed), reflected in #1081",
  "done": "2026-12-11",
- "probe": "docs/CODEX_PROMPT.md::Rules for every run"
+ "nosrc": true
 }
