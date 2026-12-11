@@ -72,7 +72,7 @@ QUEUE (in this order; take the first ticket whose dependencies are all merged; s
 3. #1081 GD15b-2, regional dispatches, Bombay, the depot option and Independent Finances. Depends on #1063 merged and #1054 (merged). Ledger B192.
 4. #1080 GD15b-4, regional dispatches, Siam and Pacific. Depends on #1079 merged. Ledger B194.
 5. #1064 GD16b, port ai.js budget and campaign.js to C#. Depends on #1063 merged. Ledger B178.
-6. #1056 GD15c, regional dispatches batch 3 and event overrides. Depends on #1055 merged (Codex-claimed, see the note below) and #1079, #1080 merged. Ledger B173.
+6. #1056 GD15c, regional dispatches batch 3 and event overrides. Depends on #1078 (merged), #1079 and #1080 merged. #1055 is superseded by the split #1078 to #1081 and is not a dependency. Ledger B173.
 7. #1057 GD15d, July Crisis outbreak. Depends on #1056. Ledger B174.
 8. #1058 GD15e, Great War exits. Depends on #1057. Ledger B175.
 9. #1059 GD15f, Great War monthly processing and conferences. Depends on #1058. Ledger B176.
@@ -96,7 +96,7 @@ QUEUE (in this order; take the first ticket whose dependencies are all merged; s
 27. #1074 GD29a, parity audit of done ledger rows (A rows and early B rows). Depends on every GD16 to GD28 part merged. Ledger B188.
 28. #1075 GD29b, parity audit of done ledger rows (B100 and later). Depends on #1074. Ledger B189.
 
-NOTE ON #1055 (planner, 11 Dec 2026): #1055 is Codex's old GD15b ticket. It was split into #1078 to #1081 (PR 1083), and #1078 is merged. #1056 still names #1055 as a dependency, so the GD15c chain (#1056 to #1059) stays blocked until the planner settles #1055. Skip that chain while it is blocked and go on to the next ticket that is ready.
+NOTE ON #1055 (planner, 11 Dec 2026): #1055 is Codex's old GD15b ticket, superseded by the split #1078 to #1081 (PR 1083). #1056 no longer depends on it. Its real dependencies are #1079 and #1080.
 
 Not in this queue (do not take): #1048 and #1055 (claimed by Codex), #738 GD5 and #763 GD30 (owner phone tests), #1013 NAVAL1 (naval units, post-1.0), every `paused:port-first` ticket, and parent tickets #749, #750, #752, #753, #754, #755, #756, #757, #761, #762 (their parts are the queue).
 
