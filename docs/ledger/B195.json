@@ -1,6 +1,8 @@
 {
  "id": "B195",
  "ask": "Planner: split GD15b regional dispatches into four parts (#1078 to #1081)",
- "status": "unverified",
- "note": "from planner, ticket #1082, 11 Dec 2026"
+ "status": "done",
+ "note": "done 11 Dec 2026: split merged in PR 1083 (c29ca2b), tickets #1078 to #1081",
+ "done": "2026-12-11",
+ "probe": "docs/CODEX_PROMPT.md"
 }

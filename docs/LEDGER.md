@@ -3,7 +3,7 @@
 Generated from docs/ledger/*.json by tools/ledger.py. Do not edit by hand.
 Rules: docs/DEV_WORKFLOW.md section 'Feature ledger'. Done rows stay forever for later audits.
 
-Totals: done 60, partial 25, missing 9, unverified 130, closed 2  (audited 2026-11-25)
+Totals: done 60, partial 25, missing 9, unverified 131, closed 2  (audited 2026-11-25)
 
 ## A. Devlet-i Aliyye asks (Ottoman 1911+ game) as carried into the Long Century
 
@@ -240,3 +240,4 @@ Totals: done 60, partial 25, missing 9, unverified 130, closed 2  (audited 2026-
 | B194 | GD15b-4: regional dispatches, Siam and Pacific (regional.js 83-125); part 4 of #1055 | unverified | from planner, split of #1055, 11 Dec 2026 |  |
 | B195 | Planner: split GD15b regional dispatches into four parts (#1078 to #1081) | unverified | from planner, ticket #1082, 11 Dec 2026 |  |
 | B196 | Planner: narrow GD15b-1 (#1078) to Lahore dispatches and move Independent Finances to GD15b-2 (#1081) | unverified | from planner, ticket #1085, 11 Dec 2026 |  |
+| B197 | Owner (Tipu, 11 Dec): Codex isn't continuing automatically after each PR; make the Codex queue continue (ticket #1086) | unverified | from planner, ticket #1086, 11 Dec 2026 |  |

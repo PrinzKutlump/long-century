@@ -1,6 +1,8 @@
 {
  "id": "B196",
  "ask": "Planner: narrow GD15b-1 (#1078) to Lahore dispatches and move Independent Finances to GD15b-2 (#1081)",
- "status": "unverified",
- "note": "from planner, ticket #1085, 11 Dec 2026"
+ "status": "done",
+ "note": "done 11 Dec 2026: narrowing and Independent Finances move in #1085 (closed), reflected in #1081",
+ "done": "2026-12-11",
+ "probe": "docs/CODEX_PROMPT.md"
 }
