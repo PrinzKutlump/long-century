@@ -471,6 +471,16 @@ public static partial class History
             ["id"] = id, ["y"] = (double)year, ["date"] = (double)date, ["until"] = (double)(date + 11),
             ["history"] = history, ["title"] = title,
         });
+        RegisterFinancialPanic(id, title, history, duration, rate, worldwide);
+        Tables.List("EVENTS").Add(new JsObject
+        {
+            ["id"] = id + "Relief", ["y"] = (double)year, ["date"] = (double)date,
+            ["until"] = (double)(date + duration - 1), ["history"] = history, ["title"] = title + ": Emergency Credit",
+        });
+    }
+
+    private static void RegisterFinancialPanic(string id, string title, string history, int duration, double rate, bool worldwide)
+    {
         Events.Handlers[id] = new Events.EventHandler
         {
             Run = current =>
@@ -484,21 +494,17 @@ public static partial class History
                 return null;
             },
         };
-        Dispatch(state, id + "Relief", year, month, "USA", title + ": Emergency Credit",
+        RegisterDispatch(id + "Relief", "USA", title + ": Emergency Credit",
             "The government must decide whether to support private lending.", history,
             new[]
             {
                 new DispatchOption("Back emergency lending",
                     "Spend one month’s revenue and halve the domestic investment penalty during this panic.",
-                    (current, country) =>
-                    {
-                        PublicProgramme(1, 0, 0, 0)(current, country);
-                        country["creditRelief"] = ((JsObject)current.G["creditShock"]!).Get("until");
-                    }),
+                    EaseCredit),
                 new DispatchOption("Leave recovery to the banks",
                     "Keep the treasury intact and take the full investment penalty.", PublicProgramme(0, 0, 0, 0)),
             },
             (current, _) => current.G.Get("creditShock") is JsObject shock &&
-                Js.Num(shock.Get("until")) > current.T, duration - 1);
+                Js.Num(shock.Get("until")) > current.T);
     }
 }

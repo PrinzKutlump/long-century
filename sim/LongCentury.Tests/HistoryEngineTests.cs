@@ -337,6 +337,75 @@ public sealed class HistoryEngineTests
         return province;
     }
 
+    [Theory]
+    [InlineData("panic1837", 16, 12, .18, false)]
+    [InlineData("panic1857", 259, 10, .16, true)]
+    [InlineData("panic1873", 452, 18, .24, true)]
+    [InlineData("panic1893", 688, 14, .22, false)]
+    [InlineData("panic1907", 861, 8, .20, false)]
+    [InlineData("crash1929", 1125, 30, .34, true)]
+    public void FinancialPanicRowsPreserveOrderAndApplyRelief(string id, int month, int duration, double rate, bool worldwide)
+    {
+        var state = MakeState("USA", "GBR", month);
+        var rows = Tables.List("EVENTS");
+        var panic = Assert.Single(rows.OfType<JsObject>(), row => Equals(row.Get("id"), id));
+        var relief = Assert.Single(rows.OfType<JsObject>(), row => Equals(row.Get("id"), id + "Relief"));
+        Assert.Equal(rows.IndexOf(panic) + 1, rows.IndexOf(relief));
+        Assert.Equal((double)month, panic.Get("date"));
+        Assert.Equal((double)(month + 11), panic.Get("until"));
+        Assert.Equal((double)(month + duration - 1), relief.Get("until"));
+
+        var reliefHandler = Events.Handlers[id + "Relief"];
+        Assert.False(reliefHandler.Condition!(state));
+        Events.Handlers[id].Run(state);
+
+        var shock = (JsObject)state.G["creditShock"]!;
+        Assert.Equal((double)(month + duration), shock.Get("until"));
+        Assert.Equal(rate, shock.Get("rate"));
+        Assert.Equal(worldwide, shock.Get("worldwide"));
+        Assert.True(reliefHandler.Condition(state));
+
+        reliefHandler.Run(state);
+        var country = Helpers.C(state, "USA")!;
+        Assert.Equal(90.0, country.Get("tr"));
+        Assert.Equal((double)(month + duration), country.Get("creditRelief"));
+    }
+
+    [Fact]
+    public void SterlingRequiresAnActiveWorldwideShock()
+    {
+        var state = MakeState("GBR", "USA", 1148);
+        var shock = new JsObject { ["until"] = 1149.0, ["worldwide"] = false };
+        state.G["creditShock"] = shock;
+        var handler = Events.Handlers["gold1931"];
+        Assert.False(handler.Condition!(state));
+        shock["worldwide"] = true;
+        Assert.True(handler.Condition(state));
+
+        handler.Run(state);
+
+        var country = Helpers.C(state, "GBR")!;
+        Assert.Equal(90.0, country.Get("tr"));
+        Assert.Equal(1149.0, country.Get("creditRelief"));
+        state.G["t"] = 1149.0;
+        Assert.False(handler.Condition(state));
+    }
+
+    [Fact]
+    public void NewDealRequiresTheCrashAndReducesCapitalMilitancy()
+    {
+        var state = MakeState("USA", "GBR", 1166);
+        var handler = Events.Handlers["newDeal"];
+        Assert.False(handler.Condition!(state));
+        ((JsObject)state.G["ev"]!)["crash1929"] = 1125.0;
+        Assert.True(handler.Condition(state));
+
+        handler.Run(state);
+
+        Assert.Equal(80.0, Helpers.C(state, "USA")!.Get("tr"));
+        Assert.Equal(3.5, ((JsObject)((List<object?>)Helpers.P(state, "P1")!["pops"]!)[0]!).Get("mil"));
+    }
+
     [Fact]
     public void RefusingPerryRecordsTheFollowUpAndUpdatesBothCountries()
     {
