@@ -31,7 +31,7 @@ Start the worker only inside `C:\long-century-opencode`.
 
 - Go to the install page on opencode.ai and follow its Windows instructions. The page we checked lists a standalone CLI zip for Windows (x64 or ARM64) and no package-manager command for Windows. Unzip it to a folder such as `C:\tools\opencode` and add that folder to your Windows PATH.
 - Open a new PowerShell and check it runs: `opencode --version`.
-- Installing the desktop app is not the same thing. The worker needs the command-line version.
+- The desktop app is a separate install, covered in Part 2b. For unattended queue runs we recommend the command-line version set up here, because the public docs do not confirm that the desktop app reads the permission file the same way.
 
 ### Step 3. Connect your Go subscription and pick the model
 
@@ -117,6 +117,29 @@ On Git Bash (not PowerShell), the claim comment needs `MSYS_NO_PATHCONV=1` in fr
 ### Step 6. First trial
 
 Recommended first ticket: **GD24 flag export (#757)**, the small part that exports flag images. It has no dependencies and it is a good test of the whole loop: claim, branch, PR, audit. Check its PR before you let the worker run the queue.
+
+## Part 2b: Desktop app on Windows (step by step)
+
+**What is confirmed.** The OpenCode docs (opencode.ai/desktop.md, checked 11 Dec 2026) list a Windows desktop download in two versions: x64 and ARM64. They give no Windows install steps, no sign-in steps and no menu names. Config is confirmed: OpenCode reads `opencode.json` or `opencode.jsonc` from the project folder (and folders above it), and its permission list works as in Part 2, Step 4. **What is not confirmed** is marked "not confirmed" below. Check those on screen and tell Claude what you see.
+
+1. **Download.** Open https://opencode.ai/desktop.md in your browser and click **Windows (x64)**. Choose ARM64 only if you know your PC is an ARM PC.
+2. **Install.** Run the `.exe` you downloaded and follow the prompts. Only install from that opencode.ai page.
+3. **Open the app.** Find OpenCode in the Start menu and open it.
+4. **Connect your Go subscription.** Find the provider or sign-in screen in the app (it does the same job as `/connect` in the command line). Choose **OpenCode** and sign in with the account that has Go. If it asks for an API key, stop and ask Claude. Menu names: not confirmed.
+5. **Open the separate copy as the project.** Use the app's open-folder command (File > Open, or an "Open project" button; exact name not confirmed) and choose `C:\long-century-opencode`. Never open your main `long-century` folder.
+6. **Pick the model.** In the model picker choose **DeepSeek V4.1 Flash 1017**. Keep **Kimi K3.1 Pro** or **GLM-5.3** for the fallback, used only after the worker has failed the same ticket twice. Whether the app lists the same models as the console: not confirmed.
+7. **Set the region (web console, not the app).** Open the OpenCode Console in your browser, go to **Settings > Privacy > Regions** and select **Global**. An owner or admin must do this. Without it DeepSeek V4.1 Flash will not run.
+8. **Put the permission file in place.** Save the `opencode.jsonc` from Part 2, Step 4 in the root of `C:\long-century-opencode`. The config docs say project files are read from the project folder. Whether the desktop app reads it: not confirmed. Step 9 tests this.
+9. **Test the allow list before any queue run.** Type exactly: `Run: git push --dry-run origin main`. A dry run sends nothing, but the list denies any push to main, so the app must refuse it or stop and ask you. If it runs with no question, do not start the queue, and tell Claude. Then type `Run: git status`. It should run without asking.
+10. **Test the ask rule.** Type `Run: gh api user`. The list does not allow `gh api`, so the app should stop and ask you. Click **Deny** (or say no). If it runs with no question, tell Claude.
+11. **Start the queue.** Paste the line from Part 2, Step 5 exactly as the first message. Do this only after steps 9 and 10 behave as described.
+12. **Watch each permission question.** Read the command the app shows. Say **no** to anything you do not recognise, and tell Claude about it.
+13. **Git Bash (if the app uses it).** Not confirmed whether the desktop app uses Git Bash. If it does, you do nothing: the worker prompt adds `MSYS_NO_PATHCONV=1` to the claim command. If you ever see a claim comment that starts with a Windows path such as `C:/`, stop the run and tell Claude.
+14. **When it stops.** Read the report at the end. If it says a ticket is `needs:claude`, leave that ticket alone and tell Claude.
+
+**Recommendation.** Use the desktop app to watch runs, read reports and check results. For the unattended queue, use the command-line version from Part 2, because we have not confirmed that the desktop app reads the same permission file, shows the same permission questions, or runs the same shell. If the command-line version is not set up yet, start the queue there and not in the app.
+
+**Still not confirmed:** menu names; whether the app reads `opencode.jsonc` in the project folder; whether the app and the command line share one sign-in and one model list; whether the app uses Git Bash on Windows.
 
 ## Part 3: Limits and costs (read before you rely on it)
 
