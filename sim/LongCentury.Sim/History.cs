@@ -185,7 +185,7 @@ public static class History
             [
                 new("Repeal the Corn Laws", "Switch to free trade and a 5% tariff. Workers are calmer and landowners more militant.", RepealCornLaws),
                 new("Keep tariff protection", "Capital militancy rises by 0.5.", PublicProgramme(0, 0, 0, .5)),
-            ], (state, c) => CornLawsTaken(state, c)?.Contains("corn") != true);
+            ], (state, c) => DecisionsTaken(state, c)?.Contains("corn") != true);
 
         RegisterDispatch("sonderbund", "SWI", "After the Sonderbund",
             "The cantons must decide how to rebuild the confederation.",
@@ -244,15 +244,163 @@ public static class History
             ], (state, _) => Events.Alive(state, "USA"));
     }
 
+    // These definitions also use the existing exported rows, including Perry's extended date window.
+#pragma warning disable CA2255
+    [ModuleInitializer]
+#pragma warning restore CA2255
+    internal static void RegisterMidCenturyDecisions()
+    {
+        RegisterDispatch("perryReturn", "JAP", "The Return to Edo Bay",
+            "Washington renews pressure after the first demands were refused.",
+            "Perry returned in 1854 and secured the Convention of Kanagawa.",
+            [
+                new("Accept limited access", "Improve American relations by 25. Lose 2 prestige.", (state, c) =>
+                {
+                    HistoricalRelations("USA", 25)(state, c);
+                    PublicProgramme(0, -2, 0, 0)(state, c);
+                }),
+                new("Maintain the closed ports", "American relations fall by a further 20.", HistoricalRelations("USA", -20)),
+            ], (state, _) => Events.Alive(state, "USA") && Js.Truthy(state.G.Get("perryRefused")));
+
+        RegisterDispatch("kansasNebraska", "USA", "Kansas and Nebraska",
+            "Congress debates whether settlers should determine the status of slavery in new territories.",
+            "The 1854 act repealed the Missouri Compromise restriction and intensified the sectional crisis.",
+            [
+                new("Accept popular sovereignty", "Capital militancy rises by 0.6.", PublicProgramme(0, 0, 0, .6)),
+                new("Oppose the bill", "Lose 2 prestige. Capital militancy falls by 0.2.", PublicProgramme(0, -2, 0, -.2)),
+            ], (_, c) => c.Get("reforms") is JsObject reforms && Js.Num(reforms.Get("slavery")) < 2);
+
+        RegisterDispatch("serfEmancipation", "RUS", "Emancipation of the Serfs",
+            "The crown must choose whether to fund the administrative work of rural reform.",
+            "Alexander II promulgated emancipation in 1861. The terms imposed redemption payments and left many peasants with limited land.",
+            [
+                new("Enact emancipation", "Increase agricultural capacity by 10%. Peasants are calmer and nobles more militant.", EmancipateSerfs),
+                new("Leave settlement to landowners", "Capital militancy rises by 0.8.", PublicProgramme(0, 0, 0, .8)),
+            ], (state, c) => DecisionsTaken(state, c)?.Contains("serfs") != true);
+
+        RegisterDispatch("selfStrengthening", "CHI", "Self-Strengthening",
+            "Officials seek funds for technical schools and industrial missions.",
+            "The Self-Strengthening Movement began in the 1860s and pursued selective technological and industrial modernization.",
+            [
+                new("Fund technical missions", "Spend two months’ revenue for 160 research progress.", PublicProgramme(2, 0, 160, 0)),
+                new("Keep funds in the provinces", "Gain no research progress or expense.", PublicProgramme(0, 0, 0, 0)),
+            ]);
+
+        RegisterDispatch("ausgleich", "AUS", "The Austro-Hungarian Compromise",
+            "Hungarian leaders demand a constitutional settlement within the monarchy.",
+            "The 1867 Compromise created the Dual Monarchy of Austria-Hungary.",
+            [
+                new("Accept the Compromise", "Accept Hungarian culture and reduce the militancy of Hungarian people by 1.", (state, c) =>
+                {
+                    var accepted = (List<object?>)c["acc"]!;
+                    if (!accepted.Contains("hungarian")) accepted.Add("hungarian");
+                    foreach (var pop in OwnedPops(state, c).Where(IsHungarian))
+                        pop["mil"] = Math.Max(0, Js.Num(pop.Get("mil")) - 1);
+                }),
+                new("Retain central government", "Gain 2 prestige. Capital militancy rises by 1.", PublicProgramme(0, 2, 0, 1)),
+            ], (state, c) => OwnedPops(state, c).Any(IsHungarian));
+
+        RegisterDispatch("iwakura", "JAP", "The Iwakura Mission",
+            "A delegation proposes studying institutions and industry overseas.",
+            "The Iwakura Mission travelled to the United States and Europe between 1871 and 1873.",
+            [
+                new("Send the delegation", "Spend two months’ revenue. Gain 180 research progress and 3 prestige.",
+                    PublicProgramme(2, 3, 180, 0)),
+                new("Focus on domestic reform", "Reduce capital militancy by 0.3 without spending.", PublicProgramme(0, 0, 0, -.3)),
+            ]);
+
+        RegisterDispatch("parisCommune", "FRA", "The Paris Commune",
+            "Conflict between the government and the capital threatens the new political order.",
+            "The Paris Commune governed the capital for about two months in 1871 before being suppressed.",
+            [
+                new("Negotiate with municipal leaders", "Spend one month’s revenue. Capital militancy falls by 1.2.", PublicProgramme(1, 0, 0, -1.2)),
+                new("Refuse concessions", "Lose 2 prestige. Capital militancy rises by 1.2.", PublicProgramme(0, -2, 0, 1.2)),
+            ], (_, c) => Js.StrictEquals(c.Get("gov"), "dem") ||
+                (c.Get("lastWar") is JsObject wars && Js.Truthy(wars.Get("PRU"))));
+
+        RegisterDispatch("ottomanDebt", "OTT", "The Ottoman Debt Crisis",
+            "Servicing the debt is straining the treasury.",
+            "The Ottoman government suspended full debt payments in 1875. The Public Debt Administration followed in 1881.",
+            [
+                new("Fund a settlement", "Spend two months’ revenue. Gain 3 prestige.", PublicProgramme(2, 3, 0, 0)),
+                new("Suspend payments", "Use the existing sovereign default rules.", (state, c) => Money.DefaultDebt(state, c, true)),
+            ], (_, c) => Js.Num(c.Get("debt")) > Events.IncOf(c) * 3);
+
+        RegisterDispatch("ottomanConstitution", "OTT", "The First Ottoman Constitution",
+            "Reformers ask the Sultan to establish a parliament.",
+            "The constitution was promulgated in 1876. Parliament was suspended in 1878.",
+            [
+                new("Promulgate the constitution", "Move to constitutional monarchy and reduce capital militancy by 1.", (state, c) =>
+                {
+                    c["gov"] = "const";
+                    PublicProgramme(0, 2, 0, -1)(state, c);
+                }),
+                new("Retain absolute rule", "Capital militancy rises by 1.", PublicProgramme(0, 0, 0, 1)),
+            ], (_, c) => Js.StrictEquals(c.Get("gov"), "abs"));
+
+        RegisterDispatch("egyptDebt", "EGY", "Egypt's Public Debt",
+            "External creditors are pressing for supervision of Egyptian finances.",
+            "International debt supervision was established in 1876.",
+            [
+                new("Negotiate supervision", "Improve British and French relations by 20 at a cost of 3 prestige.", (state, c) =>
+                {
+                    HistoricalRelations("GBR", 20)(state, c);
+                    HistoricalRelations("FRA", 20)(state, c);
+                    PublicProgramme(0, -3, 0, 0)(state, c);
+                }),
+                new("Resist supervision", "Relations with both creditors fall by 20.", (state, c) =>
+                {
+                    HistoricalRelations("GBR", -20)(state, c);
+                    HistoricalRelations("FRA", -20)(state, c);
+                }),
+            ]);
+
+        RegisterDispatch("suezShares", "GBR", "Shares in the Suez Canal",
+            "Egypt's financial difficulties create an opportunity to buy into the canal company.",
+            "Britain bought the Khedive's Suez Canal shares in 1875.",
+            [
+                new("Buy the shares", "Spend three months’ revenue for 8 prestige and 15 Egyptian relations. Canal ownership stays with its current owner.",
+                    (state, c) =>
+                    {
+                        PublicProgramme(3, 8, 0, 0)(state, c);
+                        HistoricalRelations("EGY", 15)(state, c);
+                    }),
+                new("Keep the funds", "Preserve the treasury.", PublicProgramme(0, 0, 0, 0)),
+            ], (state, _) => Events.Alive(state, "EGY") &&
+                state.G.Get("gwDone") is JsObject wonders && Js.Truthy(wonders.Get("suez")));
+    }
+
+    private static IEnumerable<JsObject> OwnedPops(State state, JsObject country) =>
+        Helpers.ProvsOf(state, Js.Str(country.Get("tag"))).SelectMany(p => ((List<object?>)p["pops"]!).Cast<JsObject>());
+
+    private static bool IsHungarian(JsObject pop) => Js.StrictEquals(pop.Get("c"), "hungarian");
+
+    private static void EmancipateSerfs(State state, JsObject country)
+    {
+        if (Helpers.YearOf(state.T) < 1855 || DecisionsTaken(state, country)?.Contains("serfs") == true) return;
+        foreach (var province in Helpers.ProvsOf(state, Js.Str(country.Get("tag"))))
+        {
+            province["farmCap"] = Js.Num(province.Get("farmCap")) * 1.1;
+            foreach (var pop in ((List<object?>)province["pops"]!).Cast<JsObject>())
+            {
+                var militancy = Js.Num(pop.Get("mil"));
+                if (Js.StrictEquals(pop.Get("t"), "FAR")) pop["mil"] = Math.Max(0, militancy - 2);
+                if (Js.StrictEquals(pop.Get("t"), "ARI")) pop["mil"] = Math.Min(10, militancy + 3);
+            }
+        }
+        country["pres"] = Js.Num(country.Get("pres")) + 5;
+        RecordDecision(state, country, "serfs", "Emancipate the serfs");
+    }
+
     private static JsObject? Tanzimat(JsObject country) =>
         (country.Get("prog") as JsObject)?.Get("tanzimat") as JsObject;
 
-    private static List<object?>? CornLawsTaken(State state, JsObject country) =>
+    private static List<object?>? DecisionsTaken(State state, JsObject country) =>
         (state.G.Get("decDone") as JsObject)?.Get(Js.Str(country.Get("tag"))) as List<object?>;
 
     private static void RepealCornLaws(State state, JsObject country)
     {
-        if (state.T < (1846 - 1836) * 12 || CornLawsTaken(state, country)?.Contains("corn") == true) return;
+        if (state.T < (1846 - 1836) * 12 || DecisionsTaken(state, country)?.Contains("corn") == true) return;
         var tag = Js.Str(country.Get("tag"));
         country["trade"] = "free";
         country["tariff"] = .05;
@@ -269,12 +417,18 @@ public static class History
                     pop["mil"] = Math.Min(10, Js.Num(pop.Get("mil")) + 2);
             }
 
+        RecordDecision(state, country, "corn", "Repeal the Corn Laws");
+    }
+
+    private static void RecordDecision(State state, JsObject country, string id, string label)
+    {
+        var tag = Js.Str(country.Get("tag"));
         var completed = state.G.Get("decDone") as JsObject ?? new JsObject();
-        var decisions = CornLawsTaken(state, country) ?? [];
-        decisions.Add("corn");
+        var decisions = DecisionsTaken(state, country) ?? [];
+        decisions.Add(id);
         completed[tag] = decisions;
         state.G["decDone"] = completed;
-        var message = Js.Str(country.Get("n")) + " enacts: Repeal the Corn Laws.";
+        var message = Js.Str(country.Get("n")) + " enacts: " + label + ".";
         Money.Msg(state, "politics", message);
         ((List<object?>)state.G["log"]!).Insert(0, new JsObject { ["t"] = (double)state.T, ["txt"] = message });
         state.G["popV"] = Js.Or0(state.G.Get("popV")) + 1;
