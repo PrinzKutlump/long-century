@@ -1,6 +1,6 @@
 # OpenCode setup on the owner's Windows PC (plain steps)
 
-Ledger B200. Companion to [OPENCODE_PORT_PROMPT.md](OPENCODE_PORT_PROMPT.md), which tells the worker how to work. This page tells you how to set it up so it cannot damage the project. It replaces the DeepSeek pay-as-you-go setup in [DEEPSEEK_SETUP.md](DEEPSEEK_SETUP.md). Checked on 11 Dec 2026 against the OpenCode Go docs (opencode.ai/docs/go and /docs/permissions) and the Go console screenshots the owner shared.
+Ledger B200 and B202 (this fix, ticket #1108). Companion to [OPENCODE_PORT_PROMPT.md](OPENCODE_PORT_PROMPT.md), which tells the worker how to work. This page tells you how to set it up so it cannot damage the project. It replaces the DeepSeek pay-as-you-go setup in [DEEPSEEK_SETUP.md](DEEPSEEK_SETUP.md). Checked on 11 Dec 2026 against the OpenCode Go docs (opencode.ai/docs/go and /docs/permissions) and the Go console screenshots the owner shared.
 
 The idea in one sentence: the worker works in its own separate copy of the project, with a limited GitHub key, and it can only open pull requests. Claude reviews each one, and you merge.
 
@@ -37,7 +37,7 @@ Start the worker only inside `C:\long-century-opencode`.
 
 1. Start OpenCode inside `C:\long-century-opencode`: type `opencode` and press Enter.
 2. Type `/connect`, choose **OpenCode**, and sign in with your OpenCode account. The docs describe no API key step for this; if the screen asks for a key, stop and ask Claude.
-3. Type `/models` and pick **DeepSeek V4.1 Flash 1017** (the name shown in the Go console). This is the default for bulk port tickets.
+3. Type `/models` and pick **DeepSeek V4.1 Flash 1017** (the name shown in the Go console). This is the default for bulk port tickets. The owner verified this setup screen on 11 Dec 2026: provider OpenCode Go, model DeepSeek V4.1 Flash 1017, project `C:\long-century-opencode`.
 4. Keep these as the fallback. Use one only after the worker has failed the same ticket twice:
    - **Kimi K3.1 Pro**, or
    - **GLM-5.3**.
@@ -114,9 +114,11 @@ The same queue prompt works in any coding tool that can run git, gh and python, 
 
 On Git Bash (not PowerShell), the claim comment needs `MSYS_NO_PATHCONV=1` in front of `gh api`, or Git Bash turns `/claim` into a file path. The worker prompt includes this.
 
+**Warning: never run OpenCode and `claude-ds` (DeepSeek) on the same queue at the same time.** Both would claim the same tickets. Stop one before you start the other.
+
 ### Step 6. First trial
 
-Recommended first ticket: **GD24 flag export (#757)**, the small part that exports flag images. It has no dependencies and it is a good test of the whole loop: claim, branch, PR, audit. Check its PR before you let the worker run the queue.
+Use the first ticket in the queue whose dependencies are merged. The queue order is in `docs/DEEPSEEK_PORT_PROMPT.md`. Watch its pull request from start to finish, and check it before you let the worker run the rest of the queue.
 
 ## Part 2b: Desktop app on Windows (step by step)
 
@@ -158,4 +160,4 @@ Recommended first ticket: **GD24 flag export (#757)**, the small part that expor
 
 1. Confirm the OpenCode subscription is set up and tell Claude which model you chose.
 2. Approve the allow list above, or ask for changes.
-3. Approve the GD24 trial before the queue starts.
+3. Approve the first trial ticket (Step 6) before the queue starts.
