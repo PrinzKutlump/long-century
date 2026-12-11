@@ -1,0 +1,81 @@
+extends Control
+
+## Port of the JavaScript title page (GD24b). Landscape-safe, string-table text.
+
+const SHELL_SCENE := "res://ui/shell.tscn"
+const SETTINGS_SCENE = preload("res://ui/settings.tscn")
+const ENGLISH = preload("res://ui/strings.en.translation")
+const PAGE_WIDTH := 560.0
+const TOUCH_SIZE := Vector2(140, 44)
+
+var _settings: Node
+
+
+func _ready() -> void:
+	TranslationServer.add_translation(ENGLISH)
+	var background := ColorRect.new()
+	background.color = Color(0.957, 0.925, 0.847)
+	background.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	background.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	add_child(background)
+	var margin := MarginContainer.new()
+	margin.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	for side: String in ["left", "top", "right", "bottom"]:
+		margin.add_theme_constant_override("margin_" + side, 16)
+	add_child(margin)
+	var center := CenterContainer.new()
+	margin.add_child(center)
+	var page := VBoxContainer.new()
+	page.custom_minimum_size = Vector2(PAGE_WIDTH, 0)
+	page.add_theme_constant_override("separation", 10)
+	center.add_child(page)
+	page.add_child(_label("Kicker", "UI_TITLE_KICKER", true))
+	page.add_child(_label("Heading", "UI_TITLE", false, 44))
+	page.add_child(_label("Subtitle", "UI_TITLE_SUBTITLE"))
+	page.add_child(_label("Intro", "UI_TITLE_INTRO", true))
+	var buttons := HBoxContainer.new()
+	buttons.alignment = BoxContainer.ALIGNMENT_CENTER
+	buttons.add_theme_constant_override("separation", 12)
+	page.add_child(buttons)
+	buttons.add_child(_button("NewGame", "UI_NEW_GAME", _start_game))
+	buttons.add_child(_button("Settings", "UI_SETTINGS", _open_settings))
+
+
+func _label(node_name: String, key: String, wrap := false, font_size := 0) -> Label:
+	var label := Label.new()
+	label.name = node_name
+	label.text = tr(key)
+	label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	if wrap:
+		label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	if font_size > 0:
+		label.add_theme_font_size_override("font_size", font_size)
+	return label
+
+
+func _button(node_name: String, key: String, action: Callable) -> Button:
+	var button := Button.new()
+	button.name = node_name
+	button.text = tr(key)
+	button.custom_minimum_size = TOUCH_SIZE
+	button.pressed.connect(action)
+	return button
+
+
+func _start_game() -> void:
+	if ResourceLoader.exists(SHELL_SCENE):
+		get_tree().change_scene_to_file(SHELL_SCENE)
+
+
+func _open_settings() -> void:
+	if is_instance_valid(_settings):
+		return
+	_settings = SETTINGS_SCENE.instantiate()
+	_settings.connect("closed", _close_settings)
+	add_child(_settings)
+
+
+func _close_settings() -> void:
+	if is_instance_valid(_settings):
+		_settings.queue_free()
+	_settings = null
