@@ -23,6 +23,7 @@ public static class Steps
         ["thMonth"] = (state, _) => Theatre.Month(state),
         ["armyMonth"] = (state, _) => Military.ArmyMonth(state),
         ["rankPowers"] = (state, _) => Diplomacy.RankPowers(state),
+        ["diploMonth"] = (state, _) => Diplomacy.Month(state),
         ["owesMonth"] = (state, _) => Diplomacy.PaymentsMonth(state),
         ["peaceMonth"] = (state, _) => Diplomacy.PeaceMonth(state),
         ["coalMonth"] = (state, _) => Diplomacy.CoalitionMonth(state),
