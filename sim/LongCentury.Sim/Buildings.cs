@@ -115,6 +115,59 @@ public static class Buildings
             (country, province, kind) => StartBld(state, country, province, kind),
             (country, pid, kind) => BqAdd(state, country, pid, kind));
 
+    /// <summary>railCan(c,p,destination): can a railway be started here (src/build.js 108-117)?</summary>
+    public static JsObject RailCan(JsObject c, JsObject p, string? destination = null)
+    {
+        if (destination != null && !(World.Map.RailAdj.TryGetValue(Js.Str(p.Get("id")), out var adj) &&
+            adj.Contains(destination))) return Fail(RailNoLand);
+        if (!Js.StrictEquals(p.Get("o"), c.Get("tag")) || !Js.StrictEquals(p.Get("ctl"), p.Get("o")))
+            return Fail("Only in provinces we hold.");
+        var max = RailMax(c);
+        if (Js.Num(p.Get("rail")) >= max)
+            return Fail(Js.Truthy(max) ? "Our technology allows railways up to level " + Js.Str(max) + "."
+                : "We need railway technology.");
+        if (Projects.Items(p, "build").OfType<JsObject>().Any(b => Js.StrictEquals(b.Get("k"), "rail")))
+            return Fail("Already under construction.");
+        return new JsObject { ["ok"] = true };
+    }
+
+    /// <summary>railMax(c): civ or reform e3 gives 1, then the best rail tech (src/state.js 65).</summary>
+    public static double RailMax(JsObject c)
+    {
+        double max = Js.Truthy(c.Get("civ")) || Bonuses.ModHas(c, "e3") ? 1 : 0;
+        if (c.Get("tech") is JsObject tech)
+            foreach (var (id, _) in tech)
+            {
+                var fx = TechRow(id)?.Get("fx") as JsObject;
+                if (Js.Truthy(fx?.Get("rail"))) max = Js.Max(max, Js.Num(fx!.Get("rail")));
+            }
+        return max;
+    }
+
+    /// <summary>addLane(a,b,m): a sea lane used by the great works (src/build.js 173).</summary>
+    public static void AddLane(State state, string a, string b, double months)
+    {
+        var sea = World.Map.SeaAdj;
+        if (sea[a].Any(edge => edge.To == b)) return;
+        sea[a].Add((b, months));
+        sea[b].Add((a, months));
+        if (state.G.Get("lanes") is not List<object?> lanes)
+        {
+            lanes = new List<object?>();
+            state.G["lanes"] = lanes;
+        }
+        lanes.Add(new List<object?> { a, b, months });
+    }
+
+    private const string RailNoLand = "These provinces are not joined by land, and railways do not cross the sea.";
+
+    private static JsObject? TechRow(string id)
+    {
+        foreach (var t in Tables.List("TECHS").OfType<JsObject>())
+            if (Js.StrictEquals(t.Get("id"), id)) return t;
+        return null;
+    }
+
     /// <summary>bqMonth(c): take the first queued order when a slot frees up (src/build.js 67-68).</summary>
     public static void BqMonth(State state, JsObject c)
     {

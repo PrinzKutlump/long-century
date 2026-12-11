@@ -165,6 +165,56 @@ public sealed class BuildingsTests
     }
 
     [Fact]
+    public void RailCanChecksTechnologyOwnershipAndBuilds()
+    {
+        var s = NewState();
+        var c = Helpers.C(s, "AAA")!;
+        var p = Helpers.P(s, "P1")!;
+        p["rail"] = 0.0;
+        Assert.Equal("We need railway technology.", Js.Str(Buildings.RailCan(c, p).Get("why")));
+        c["civ"] = true;
+        Assert.True(Js.Truthy(Buildings.RailCan(c, p).Get("ok")));
+        p["rail"] = 1.0;
+        Assert.Equal("Our technology allows railways up to level 1.", Js.Str(Buildings.RailCan(c, p).Get("why")));
+        ((JsObject)c["tech"]!)["rail2"] = true;
+        Assert.Equal(2.0, Buildings.RailMax(c));
+        Assert.True(Js.Truthy(Buildings.RailCan(c, p).Get("ok")));
+        p["o"] = "BBB";
+        Assert.Equal("Only in provinces we hold.", Js.Str(Buildings.RailCan(c, p).Get("why")));
+        p["o"] = "AAA";
+        p["ctl"] = "BBB";
+        Assert.Equal("Only in provinces we hold.", Js.Str(Buildings.RailCan(c, p).Get("why")));
+        p["ctl"] = "AAA";
+        p["rail"] = 0.0;
+        Build(p).Add(new JsObject { ["k"] = "rail" });
+        Assert.Equal("Already under construction.", Js.Str(Buildings.RailCan(c, p).Get("why")));
+    }
+
+    [Fact]
+    public void RailCanRequiresALandLink()
+    {
+        var s = NewState();
+        var c = Helpers.C(s, "AAA")!;
+        c["civ"] = true;
+        Assert.Equal("These provinces are not joined by land, and railways do not cross the sea.",
+            Js.Str(Buildings.RailCan(c, Helpers.P(s, "P1")!, "P2").Get("why")));
+    }
+
+    [Fact]
+    public void RailMaxUsesCivReformAndTech()
+    {
+        var c = (JsObject)Canon.Parse("{\"tag\":\"AAA\",\"tech\":{}}")!;
+        Assert.Equal(0.0, Buildings.RailMax(c));
+        c["civ"] = true;
+        Assert.Equal(1.0, Buildings.RailMax(c));
+        ((JsObject)c["tech"]!)["rail3"] = true;
+        Assert.Equal(3.0, Buildings.RailMax(c));
+        c["civ"] = false;
+        c["modRef"] = new List<object?> { "e3" };
+        Assert.Equal(3.0, Buildings.RailMax(c));
+    }
+
+    [Fact]
     public void BldValAndPaySamples()
     {
         var s = new State((JsObject)Canon.Parse("{\"t\":24,\"player\":\"AAA\"," +
