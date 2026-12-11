@@ -49,11 +49,8 @@ public static partial class History
             "The imperial court challenges the shogunate and proposes a new government.",
             "The Restoration returned governing authority to the emperor in 1868. The Meiji Constitution came later, in 1889.",
             [
-                new("Back the Restoration", "Enact the existing Restoration decision and begin modernization.", (state, c) =>
-                {
-                    var decision = Tables.List("DEC").Cast<JsObject>().First(row => Js.StrictEquals(row.Get("id"), "meiji"));
-                    Politics.TakeMeijiDecision(state, c, decision);
-                }),
+                new("Back the Restoration", "Enact the existing Restoration decision and begin modernization.",
+                    (state, c) => Events.RestoreMeiji(state, c)),
                 new("Retain the shogunate", "Keep the current institutions and reduce capital militancy by 0.4.", (state, c) =>
                 {
                     c["hold"] = (double)state.T + 120;

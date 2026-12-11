@@ -33,6 +33,79 @@ public sealed class EventsMonthTests
         return new State(g);
     }
 
+    [Theory]
+    [InlineData("crimea", "RUS", 204, "talk", 8, 100)]
+    [InlineData("mutiny", "GBR", 252, "troops", 10, 80)]
+    [InlineData("meiji", "JAP", 384, "old", 14, 100)]
+    [InlineData("berlin", "GBR", 576, "fair", 13, 100)]
+    [InlineData("rjwar", "JAP", 816, "talk", 10, 100)]
+    [InlineData("balkan", "AUS", 912, "conf", 7, 100)]
+    [InlineData("boxers", "CHI", 768, "help", 5, 100)]
+    public void HistoricalCardsOpenAndApplyTheChosenOption(string id, string player, int month, string option,
+        int prestige, int treasury)
+    {
+        var state = MakeState();
+        state.G["t"] = (double)month;
+        state.G["player"] = player;
+        state.G["gp"] = new List<object?> { "GBR", "FRA", "AUS", "RUS" };
+        foreach (var tag in new[] { "GBR", "CHI", "RUS", "OTT", "JAP", "AUS", "FRA" })
+            state.Nations[tag] = new JsObject
+            {
+                ["tag"] = tag, ["n"] = tag, ["alive"] = true, ["ai"] = tag != player,
+                ["civ"] = id == "rjwar", ["rel"] = new JsObject { ["OTT"] = 0.0 },
+                ["war"] = new List<object?>(), ["truce"] = new JsObject(), ["pres"] = 10.0,
+                ["tr"] = 100.0, ["stat"] = new JsObject { ["inc"] = 10.0 },
+            };
+        state.Prov["DEL"] = new JsObject { ["id"] = "DEL", ["o"] = "GBR" };
+        state.Prov["CAL"] = new JsObject { ["id"] = "CAL", ["o"] = "GBR" };
+        state.Prov["PEK"] = new JsObject { ["id"] = "PEK", ["o"] = "CHI" };
+        state.Prov["SEN"] = new JsObject { ["id"] = "SEN", ["f"] = "U", ["pop"] = 2.0 };
+        state.Prov["LAG"] = new JsObject { ["id"] = "LAG", ["f"] = "U", ["pop"] = 1.0 };
+        state.RebuildPList();
+        var seen = (JsObject)state.G["ev"]!;
+        foreach (var row in Tables.List("EVENTS").OfType<JsObject>())
+        {
+            var other = Js.Str(row.Get("id"));
+            if (other != id) seen[other] = true;
+        }
+        if (id == "meiji") seen.Remove("meijiChoice");
+
+        Events.EventsMonth(state);
+
+        var card = Assert.IsType<JsObject>(state.G["card"]);
+        Assert.Equal(id, card.Get("id"));
+        Assert.NotNull(Events.CardChoose(state, option));
+        var country = Helpers.C(state, player)!;
+        Assert.Equal((double)prestige, country.Get("pres"));
+        Assert.Equal((double)treasury, country.Get("tr"));
+        switch (id)
+        {
+            case "crimea":
+                Assert.Equal(25.0, ((JsObject)country["rel"]!).Get("OTT"));
+                break;
+            case "mutiny":
+                var reinforcements = ((List<object?>)state.G["armies"]!).OfType<JsObject>()
+                    .Single(army => Equals(army.Get("o"), player));
+                Assert.Equal(10, ((List<object?>)reinforcements["u"]!).Count);
+                break;
+            case "meiji":
+                Assert.Equal((double)month + 120, country.Get("hold"));
+                break;
+            case "berlin":
+                Assert.Equal("GBR", ((JsObject)((JsObject)state.Prov["SEN"]!)["colz"]!).Get("tag"));
+                break;
+            case "rjwar":
+                Assert.Equal(25.0, ((JsObject)country["rel"]!).Get("RUS"));
+                break;
+            case "balkan":
+                Assert.Equal(15.0, ((JsObject)country["rel"]!).Get("RUS"));
+                break;
+            case "boxers":
+                Assert.Equal(10.0, ((JsObject)country["rel"]!).Get("GBR"));
+                break;
+        }
+    }
+
     [Fact]
     public void EventsMonthDoesNothingBeforeTheFirstYear()
     {

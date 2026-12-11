@@ -9,7 +9,7 @@ namespace LongCentury.Sim;
 /// Event helpers from src/events.js (GD14a, split of #747). Card choices, the nation factory, eventsMonth and the
 /// EVENTS rows are ported in GD14b; this file holds only the helpers that need no unported module.
 /// </summary>
-public static class Events
+public static partial class Events
 {
     // mkNation's reform tables in src/state.js.
     private static readonly string[] SlaveryList1 =
@@ -153,13 +153,16 @@ public static class Events
         }
     }
 
+    private static IEnumerable<JsObject> FreeAfrica(State state) =>
+        state.PList.Where(province => !Js.Truthy(province.Get("o")) &&
+            !Js.Truthy(province.Get("waste")) && !Js.Truthy(province.Get("colz")) &&
+            province.Get("f") is string flags && flags.Contains('U') &&
+            Diplomacy.AfricaColonies.Contains(Js.Str(province.Get("id"))));
+
     /// <summary>claimAfrica(c,n): claim up to n free African provinces, richest first.</summary>
     public static int ClaimAfrica(State state, JsObject country, double n)
     {
-        var free = state.PList.Where(province => !Js.Truthy(province.Get("o")) &&
-            !Js.Truthy(province.Get("waste")) && !Js.Truthy(province.Get("colz")) &&
-            province.Get("f") is string flags && flags.Contains('U') &&
-            Diplomacy.AfricaColonies.Contains(Js.Str(province.Get("id")))).ToList();
+        var free = FreeAfrica(state).ToList();
         World.JsSort(free, (a, b) => Js.Num(b.Get("pop")) - Js.Num(a.Get("pop")));
         var claimed = 0;
         foreach (var province in free)

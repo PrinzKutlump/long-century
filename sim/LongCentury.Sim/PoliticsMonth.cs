@@ -104,7 +104,7 @@ public static partial class Politics
         }
     }
 
-    internal static void TakeMeijiDecision(State state, JsObject country, JsObject decision)
+    internal static bool TakeMeijiDecision(State state, JsObject country, JsObject decision)
     {
         if (state.G["decDone"] is not JsObject decisions)
             state.G["decDone"] = decisions = new JsObject();
@@ -112,7 +112,7 @@ public static partial class Politics
         var id = Js.Str(decision.Get("id"));
         var done = decisions[tag] as List<object?>;
         if (done?.Contains(id) == true || Helpers.YearOf(state.T) < Js.Num(decision.Get("y")) ||
-            Js.Truthy(country.Get("civ")) || Js.Num(country.Get("hold")) > state.T) return;
+            Js.Truthy(country.Get("civ")) || Js.Num(country.Get("hold")) > state.T) return false;
 
         var modernReforms = (JsObject)Tables.Get("MOD_BY");
         foreach (var reform in new[] { "d1", "d2", "d3" })
@@ -147,5 +147,6 @@ public static partial class Politics
         Money.Msg(state, "politics", message);
         ((List<object?>)state.G["log"]!).Insert(0, new JsObject { ["t"] = (double)state.T, ["txt"] = message });
         state.G["popV"] = Js.Or0(state.G.Get("popV")) + 1;
+        return true;
     }
 }
