@@ -3,7 +3,7 @@
 Generated from docs/ledger/*.json by tools/ledger.py. Do not edit by hand.
 Rules: docs/DEV_WORKFLOW.md section 'Feature ledger'. Done rows stay forever for later audits.
 
-Totals: done 49, partial 25, missing 9, unverified 96, closed 2  (audited 2026-11-25)
+Totals: done 49, partial 25, missing 9, unverified 98, closed 2  (audited 2026-11-25)
 
 ## A. Devlet-i Aliyye asks (Ottoman 1911+ game) as carried into the Long Century
 
@@ -141,6 +141,8 @@ Totals: done 49, partial 25, missing 9, unverified 96, closed 2  (audited 2026-1
 | B94 | Owner approved all decisions D1-D7 of the direction review (4 Dec 2026): presentation reset first (map, units, screens); Figma for every screen; Blender for units, ships, buildings, terrain via night job; nation AI (AI1-AI6) now; agents start from GitHub; auto-merge for green hash-neutral PRs; process freeze until A56 sign-off. Owner's words: 'Yes to all'. | unverified | from owner, Claude chat, 2026-12-04; direction review PR #557; tickets #558-#573 open; plan in MASTER_PLAN 3.0 |  |
 | B95 | Clean up and start Codex assignments; do the map tickets first; start and complete #144, #114, #561, #568, #571, #572 now (owner's words, issues #575, #580, #582, 4 Dec 2026). | unverified | from owner, GitHub issues #575 #580 #582; Codex asked to take the six tickets; #144 and #114 have PRs #583 and #581; covered by B94 |  |
 | B96 | Start all remaining Wave 1 tasks through agents, keep tokens efficient, report when Wave 1 is complete, find fixes if trouble (owner's words, issue #518, 1 Dec 2026). | unverified | from owner, issue #518; held behind the presentation reset (B94) until the owner signs off on the A56; Wave 1 leftovers stay on the board |  |
+| B97 | Design philosophy: the UI should give maximum information without clutter or confusing the player; v2 map-first Victorian design approved as a start (owner's words, Claude chat, 4 Dec 2026). | unverified | from owner, Claude chat, 2026-12-04; docs/FIGMA.md |  |
+| B98 | Buttons and menus are boxy and without soul; recheck the Figma work and refine; check the strategy-game competition for inspiration and design philosophy (owner's words, Claude chat, 4 Dec 2026). | unverified | from owner, Claude chat, 2026-12-04; docs/FIGMA.md v3 |  |
 | B99 | Detailed plan after research on UI, UX, map, menus, icons, other graphics and frontend parts of the genre, to be assigned to Sonnet and implemented with Haiku and Sonnet agents (owner's words, Claude chat, 4 Dec 2026). | unverified | from owner, Claude chat, 2026-12-04; docs/FRONTEND_PLAN.md |  |
 | B100 | Approve the frontend plan to be executed through agents; not satisfied with the map work being done by Codex (owner's words, Claude chat, 4 Dec 2026). | unverified | from owner, Claude chat, 2026-12-04; docs/FRONTEND_PLAN.md |  |
 | B101 | Empire 1836 plan harvest: province-ID map, free GIS pipeline, world-market fallback, production methods, JSON trigger rules, border replay, DOM binder; Blitz mode deferred (owner, 4 Dec 2026) | unverified | from owner, Claude chat, 2026-12-04, #551 |  |
