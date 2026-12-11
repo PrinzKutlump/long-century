@@ -23,6 +23,12 @@ public static class Steps
         ["thMonth"] = (state, _) => Theatre.Month(state),
         ["armyMonth"] = (state, _) => Military.ArmyMonth(state),
         ["rankPowers"] = (state, _) => Diplomacy.RankPowers(state),
+        ["owesMonth"] = (state, _) => Diplomacy.PaymentsMonth(state),
+        ["endWar"] = (state, args) =>
+        {
+            var war = War.WarOf(state, ((JsObject)args[0]!).Get("id"));
+            if (war is not null) Diplomacy.EndWar(state, war, Js.Str(args[1]));
+        },
         ["nsTransfer"] = (state, args) => Theatre.TransferFleet(state, Js.Str(args[0]), Js.Str(args[1]), Js.Str(args[2]), Js.Num(args[3]),
             args.Count > 4 && Js.Truthy(args[4])),
         ["theatreOrders"] = (state, args) => Theatre.ExecuteOrders(state, Js.Str(args[0]), Js.Str(args[1])),
