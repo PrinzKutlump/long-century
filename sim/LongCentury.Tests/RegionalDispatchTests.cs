@@ -119,7 +119,7 @@ public sealed class RegionalDispatchTests
         var state = DispatchState(EthBase, "wichaleUnsigned", 685);
         state.G["regionalChoices"] = new JsObject { ["wichale"] = "unsigned" };
         Choose(state, "wichaleUnsigned", option);
-        Assert.Equal(change, Js.Num(((JsObject)Helpers.C(state, "ETH")!["rel"]!).Get("FRA")));
+        Assert.Equal(change, Js.Or0(((JsObject)Helpers.C(state, "ETH")!["rel"]!).Get("FRA")));
         Assert.Equal(10.0 + prestige, Js.Num(Helpers.C(state, "ETH")!.Get("pres")));
     }
 
