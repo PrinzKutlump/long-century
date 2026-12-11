@@ -1,3 +1,5 @@
+> **Retired 11 Dec 2026 (ledger B164).** Codex no longer works tickets or reviews PRs. Port tickets go to OpenCode with [OPENCODE_PORT_PROMPT.md](OPENCODE_PORT_PROMPT.md); Claude reviews. This file is kept as history only.
+
 # Standing prompt for Codex on Godot port tickets
 
 Owner-approved (6 Dec 2026, coordinator thread "Save agent prompts in the repo"). Read with [AGENT_QUICKSTART.md](AGENT_QUICKSTART.md), [CLAUDE.md](../CLAUDE.md), [COORDINATION.md](COORDINATION.md) and [PARITY.md](PARITY.md). Companion brief for Claude: [CLAUDE_PROMPT.md](CLAUDE_PROMPT.md).

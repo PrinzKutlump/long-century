@@ -3,7 +3,7 @@
 Generated from docs/ledger/*.json by tools/ledger.py. Do not edit by hand.
 Rules: docs/DEV_WORKFLOW.md section 'Feature ledger'. Done rows stay forever for later audits.
 
-Totals: done 53, partial 25, missing 9, unverified 104, closed 2  (audited 2026-11-25)
+Totals: done 53, partial 25, missing 9, unverified 105, closed 2  (audited 2026-11-25)
 
 ## A. Devlet-i Aliyye asks (Ottoman 1911+ game) as carried into the Long Century
 
@@ -207,3 +207,4 @@ Totals: done 53, partial 25, missing 9, unverified 104, closed 2  (audited 2026-
 | B161 | GD23a: Port the dispatch and event card screens to Godot (split from GD23 #756) | unverified | from planner, split of #756, 11 Dec 2026 |  |
 | B162 | GD23b: Port the guide, news and ledger pages to Godot (split from GD23 #756) | unverified | from planner, split of #756, 11 Dec 2026 |  |
 | B163 | Owner request #953: Complete all military task (Godot port), start from Codex; existing work #912, #933, #936-#939 closed, #754 and #1002 open; no new feature scope | unverified | from owner, project thread, 11 Dec 2026; #953 (ticket #1007) |  |
+| B164 | Owner (11 Dec 2026, project thread): cancel Codex and DeepSeek pay-as-you-go; use OpenCode Go as the bulk code writer (DeepSeek-family models); Claude is supervisor and auditor; Codex no longer a worker or reviewer | unverified | from owner, project thread, 11 Dec 2026 |  |
