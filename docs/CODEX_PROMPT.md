@@ -4,8 +4,8 @@
 
 Owner-approved (6 Dec 2026, coordinator thread "Save agent prompts in the repo"). Read with [AGENT_QUICKSTART.md](AGENT_QUICKSTART.md), [CLAUDE.md](../CLAUDE.md), [COORDINATION.md](COORDINATION.md) and [PARITY.md](PARITY.md). Companion brief for Claude: [CLAUDE_PROMPT.md](CLAUDE_PROMPT.md).
 
-Scope (updated 11 Dec 2026, planner ticket #1088, ledger B198): Codex has NO new tickets. Every remaining port ticket moves to DeepSeek's single queue in docs/DEEPSEEK_PORT_PROMPT.md. Codex finishes only its in-flight work:
-- #1078 (GD15b-1, Punjab dispatches): draft PR 1084 is in flight. Finish it under Codex. Hand it over only if Codex stops and the planner says so.
+Scope (updated 11 Dec 2026, planner ticket #1088, ledger B198): Codex has NO new tickets. Every remaining port ticket moves to DeepSeek's single queue in docs/DEEPSEEK_PORT_PROMPT.md. Codex finishes only its remaining claimed work:
+- #1078 (GD15b-1, Punjab dispatches): merged in PR 1084 (aeccc5d). Nothing left to do.
 - #1048 (GD14 part 3, player cards): claimed; blocked on a split proposal on the ticket. Do not start a new part without a planner reply.
 - #1055 (GD15b parent, claimed): its parts are #1078 to #1081; #1081 is now DeepSeek's.
 

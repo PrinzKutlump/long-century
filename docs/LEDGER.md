@@ -3,7 +3,7 @@
 Generated from docs/ledger/*.json by tools/ledger.py. Do not edit by hand.
 Rules: docs/DEV_WORKFLOW.md section 'Feature ledger'. Done rows stay forever for later audits.
 
-Totals: done 64, partial 25, missing 9, unverified 128, closed 2  (audited 2026-11-25)
+Totals: done 65, partial 25, missing 9, unverified 127, closed 2  (audited 2026-11-25)
 
 ## A. Devlet-i Aliyye asks (Ottoman 1911+ game) as carried into the Long Century
 
@@ -234,11 +234,11 @@ Totals: done 64, partial 25, missing 9, unverified 128, closed 2  (audited 2026-
 | B188 | GD29a: Godot parity audit of done ledger rows, A rows and B below B100; part 1 of #762 | unverified | from planner, split of #762, 11 Dec 2026 |  |
 | B189 | GD29b: Godot parity audit of done ledger rows, B100 and later; part 2 of #762 | unverified | from planner, split of #762, 11 Dec 2026 |  |
 | B190 | Planner: pre-split all remaining Godot port tickets so no worker asks the owner about splits; owner ask (Tipu, 11 Dec 2026 12:51 UTC) | done | done 11 Dec 2026: planner split merged in PR 1077 (e705c57) | 2026-12-11 |
-| B191 | GD15b-1: regional dispatches, Lahore Settlement and Revenue and Sovereignty (regional.js 41-52); part 1 of #1055 | unverified | from planner, split of #1055, 11 Dec 2026 |  |
+| B191 | GD15b-1: regional dispatches, Lahore Settlement and Revenue and Sovereignty (regional.js 41-52); part 1 of #1055 | done | done 11 Dec 2026: Lahore Settlement and Revenue and Sovereignty dispatches merged in PR 1084 (aeccc5d) | 2026-12-11 |
 | B192 | GD15b-2: regional dispatches, Bombay, the depot option and Independent Finances (regional.js 19-40 and 53-58), after GD16a; part 2 of #1055 | unverified | from planner, split of #1055, 11 Dec 2026 |  |
 | B193 | GD15b-3: regional dispatches, Wichale and Brazil (regional.js 59-82); part 3 of #1055 | unverified | from planner, split of #1055, 11 Dec 2026 |  |
 | B194 | GD15b-4: regional dispatches, Siam and Pacific (regional.js 83-125); part 4 of #1055 | unverified | from planner, split of #1055, 11 Dec 2026 |  |
-| B195 | Planner: split GD15b regional dispatches into four parts (#1078 to #1081) | done | done 11 Dec 2026: split of GD15b into four parts (#1078 to #1081); superseded by the DeepSeek queue move, planner PR for B198 | 2026-12-11 |
-| B196 | Planner: narrow GD15b-1 (#1078) to Lahore dispatches and move Independent Finances to GD15b-2 (#1081) | done | done 11 Dec 2026: GD15b-1 narrowed to Lahore dispatches (#1078); Independent Finances moved to #1081 | 2026-12-11 |
+| B195 | Planner: split GD15b regional dispatches into four parts (#1078 to #1081) | done | done 11 Dec 2026: split merged in PR 1083 (c29ca2b), tickets #1078 to #1081 | 2026-12-11 |
+| B196 | Planner: narrow GD15b-1 (#1078) to Lahore dispatches and move Independent Finances to GD15b-2 (#1081) | done | done 11 Dec 2026: narrowing and Independent Finances move in #1085 (closed), reflected in #1081 | 2026-12-11 |
 | B197 | Owner ask #1086 (Codex continues through its queue): Codex queue made current, one PR at a time | done | done 11 Dec 2026: superseded by B198; Codex has no new tickets beyond in-flight PRs | 2026-12-11 |
 | B198 | Planner: move every remaining open Godot port ticket from Codex to the DeepSeek queue (docs/DEEPSEEK_PORT_PROMPT.md) in dependency order; Codex keeps only in-flight work (#1078, PR 1084; claimed #1048, #1055) | unverified | from owner via coordinator, 11 Dec 2026 (project thread: 'assign DeepSeek on all remaining tickets') |  |

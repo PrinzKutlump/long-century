@@ -1,6 +1,6 @@
 # DeepSeek port prompt: copy-paste for claude-ds (auto mode)
 
-Owner-approved direction (11 Dec 2026, planner ticket #1088, ledger B198): DeepSeek works ONE continuous queue of every remaining Godot port ticket, in dependency order (QUEUE below). Codex has no new tickets: it finishes only its in-flight work (#1078 on PR 1084; #1048 and #1055 are claimed). Claude plans, reviews and takes a ticket only after two DeepSeek failures on it. The phone tests GD5 (#738) and GD30 (#763) are owner-only, at the end. The 415-shape map stays a plan until the port is complete.
+Owner-approved direction (11 Dec 2026, planner ticket #1088, ledger B198): DeepSeek works ONE continuous queue of every remaining Godot port ticket, in dependency order (QUEUE below). Codex has no new tickets. #1078 merged (PR 1084); #1048 and #1055 stay claimed by Codex. Claude plans, reviews and takes a ticket only after two DeepSeek failures on it. The phone tests GD5 (#738) and GD30 (#763) are owner-only, at the end. The 415-shape map stays a plan until the port is complete.
 
 Queue status and dependencies are read live from GitHub (merged PRs and closed issues); the queue order is the planner's choice. A ticket labelled `for:deepseek` with an unmerged dependency is queued, not ready: skip it.
 
@@ -62,7 +62,7 @@ ANDROID TICKETS (GD27, GD24 flag export)
 - Settings cheat (100 million per press) is part of GD24 and waits for GD17. Do not build it before GD17 is merged.
 
 QUEUE (in this order; take the first ticket whose dependencies are all merged; skip the rest)
-1. #1079 GD15b-3, regional dispatches, Wichale and Brazil. Depends on #1078 (Codex, PR 1084) merged. Ledger B193.
+1. #1079 GD15b-3, regional dispatches, Wichale and Brazil. Depends on #1078 merged (done: PR 1084, aeccc5d). Ledger B193.
 2. #1080 GD15b-4, regional dispatches, Siam and Pacific. Depends on #1079. Ledger B194.
 3. #1056 GD15c, regional dispatches batch 3 and event overrides. Depends on #1078, #1079, #1080 merged. Ledger B173.
 4. #1057 GD15d, July Crisis outbreak. Depends on #1056. Ledger B174.
@@ -91,7 +91,7 @@ QUEUE (in this order; take the first ticket whose dependencies are all merged; s
 27. #1074 GD29a, parity audit of done ledger rows (A rows and early B rows). Depends on every GD16 to GD28 part merged. Ledger B188.
 28. #1075 GD29b, parity audit of done ledger rows (B100 and later). Depends on #1074. Ledger B189.
 
-Not in this queue (do not take): #1078 (Codex, PR 1084 in flight), #1048 and #1055 (claimed by Codex), #738 GD5 and #763 GD30 (owner phone tests), #1013 NAVAL1 (naval units, post-1.0), every `paused:port-first` ticket, and parent tickets #749, #750, #752, #753, #754, #755, #756, #757, #761, #762 (their parts are the queue).
+Not in this queue (do not take): #1078 (merged in PR 1084), #1048 and #1055 (claimed by Codex), #738 GD5 and #763 GD30 (owner phone tests), #1013 NAVAL1 (naval units, post-1.0), every `paused:port-first` ticket, and parent tickets #749, #750, #752, #753, #754, #755, #756, #757, #761, #762 (their parts are the queue).
 
 NATION-NAME RULE
 - The JS India concession check reads a nation tag. Port it as a flag on the nation record, loaded from the data tables. The rule reads the flag. No tag is written in C# logic. The flag is added in the first GD17b PR, with a test that uses a test nation and the flag, not a tag branch.
