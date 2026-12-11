@@ -1,6 +1,6 @@
 # OpenCode setup on the owner's Windows PC (plain steps)
 
-Ledger B164. Companion to [OPENCODE_PORT_PROMPT.md](OPENCODE_PORT_PROMPT.md), which tells the worker how to work. This page tells you how to set it up so it cannot damage the project. It replaces the DeepSeek pay-as-you-go setup in [DEEPSEEK_SETUP.md](DEEPSEEK_SETUP.md).
+Ledger B200. Companion to [OPENCODE_PORT_PROMPT.md](OPENCODE_PORT_PROMPT.md), which tells the worker how to work. This page tells you how to set it up so it cannot damage the project. It replaces the DeepSeek pay-as-you-go setup in [DEEPSEEK_SETUP.md](DEEPSEEK_SETUP.md). Checked on 11 Dec 2026 against the OpenCode Go docs (opencode.ai/docs/go and /docs/permissions) and the Go console screenshots the owner shared.
 
 The idea in one sentence: the worker works in its own separate copy of the project, with a limited GitHub key, and it can only open pull requests. Claude reviews each one, and you merge.
 
@@ -8,7 +8,7 @@ Times are in PKT (UTC+5).
 
 ## Part 1: What you must do yourself
 
-1. **Subscribe to OpenCode Go** at opencode.ai (plan price $10 a month, as listed on the Go page). Add a spend limit if the console offers one.
+1. **Subscribe to OpenCode Go** at opencode.ai (Go is $10 a month). Sign in to the Console, open the Go tab, and add billing details. Add a spend limit if the console offers one.
 2. **Make a separate copy of the project** for the worker, so it never runs in your main `long-century` folder.
 3. **Create a limited GitHub key** (fine-grained token) for this one repository only, and store it in Windows, not in chat.
 
@@ -33,19 +33,29 @@ Start the worker only inside `C:\long-century-opencode`.
 - Open a new PowerShell and check it runs: `opencode --version`.
 - Installing the desktop app is not the same thing. The worker needs the command-line version.
 
-### Step 3. Connect your Go subscription
+### Step 3. Connect your Go subscription and pick the model
 
-1. Start OpenCode inside `C:\long-century-opencode`.
-2. Type `/connect`, choose **OpenCode**, and sign in.
-3. Type `/models` and pick a Go model. The recommendation:
-   - **Bulk port tickets:** DeepSeek V4.1 Flash.
-   - **Hard tickets only, sparingly:** GLM-5.3 or MiniMax M3.
-   - **Avoid for bulk:** Kimi K3 and Grok. They cost more of your allowance.
-4. For DeepSeek models, the Go page says **Global** must be turned on under Settings, then Privacy, in the OpenCode console. Without it DeepSeek V4.1 Flash will not run.
+1. Start OpenCode inside `C:\long-century-opencode`: type `opencode` and press Enter.
+2. Type `/connect`, choose **OpenCode**, and sign in with your OpenCode account. The docs describe no API key step for this; if the screen asks for a key, stop and ask Claude.
+3. Type `/models` and pick **DeepSeek V4.1 Flash 1017** (the name shown in the Go console). This is the default for bulk port tickets.
+4. Keep these as the fallback. Use one only after the worker has failed the same ticket twice:
+   - **Kimi K3.1 Pro**, or
+   - **GLM-5.3**.
+5. Do not type a model ID by hand. Use `/models` and the names above. The docs give only one example ID (`opencode-go/kimi-k3`), so we have not confirmed the exact ID for each model.
+6. For DeepSeek models, the Go docs say the **Global** region must be on. In the OpenCode Console: Settings, then Privacy, then Regions, select **Global**. An owner or admin must do this. Without it DeepSeek V4.1 Flash will not run.
+
+The console lists 31 models. The public docs name other models (GLM-5.4, MiniMax M4, Kimi K3). Use the console's list for choices; the docs may be behind it.
 
 ### Step 4. Permissions (the allow list)
 
-The worker may only do what the list allows, the same idea as the old `.claude/settings.local.json`. OpenCode reads a permissions list from a config file named `opencode.jsonc`. Put this in the root of `C:\long-century-opencode` (the docs do not say the exact folder, so check it on first run; if OpenCode ignores the file, ask Claude):
+The worker may only do what the list allows. OpenCode's permissions docs say:
+
+- Rules go in an ordered `permissions` list in `opencode.jsonc`, with `action`, `resource` and `effect`.
+- The shell action is `shell` (not `bash`).
+- Effects are `allow`, `ask` or `deny`. The **last** matching rule wins, so the denies go after the allows.
+- If no rule matches, OpenCode asks. So any command not on the list, including the `gh api` calls that claim tickets and open pull requests, will stop and ask you. That is deliberate for now.
+
+Put this in `opencode.jsonc` in the root of `C:\long-century-opencode`. The docs example places the file in the project folder; if OpenCode ignores it, ask Claude:
 
 ```jsonc
 {
@@ -64,7 +74,7 @@ The worker may only do what the list allows, the same idea as the old `.claude/s
     { "action": "shell", "resource": "py -3 tools/ledger.py *", "effect": "allow" },
     { "action": "shell", "resource": "py -3 tools/coord.py *", "effect": "allow" },
     { "action": "shell", "resource": "git push origin t/*", "effect": "allow" },
-    { "action": "shell", "resource": "git push origin HEAD:main", "effect": "deny" },
+    { "action": "shell", "resource": "git push -u origin t/*", "effect": "allow" },
     { "action": "shell", "resource": "git push *main*", "effect": "deny" },
     { "action": "shell", "resource": "git push *--force*", "effect": "deny" },
     { "action": "shell", "resource": "git push *-f *", "effect": "deny" },
@@ -86,21 +96,34 @@ The worker may only do what the list allows, the same idea as the old `.claude/s
 ```
 
 Notes:
-- The last matching rule wins, so the denies come after the allows.
-- The pattern rules are a first draft. Before the first unattended run, open a test session and try `git push origin main` (it must be refused) and `git status` (it must run without asking). Report any that behave differently.
-- Pushing with `gh api` for a PR is not in the list, so the worker will ask you each time. That is deliberate for now.
+- `git push -u origin t/*` is added because the worker's push command uses `-u`. Without it, that push would ask every time.
+- The `*main*` deny is broader than the earlier `HEAD:main` rule, so it also blocks pushes to main by name.
+- Before the first unattended run, open a test session and try `git push origin main` (it must be refused) and `git status` (it must run without asking). If either behaves differently, tell Claude.
+- Opening a pull request and posting ticket claims use `gh api`, which is not on the list, so the worker will ask you each time. Keep it that way until Claude has reviewed a few runs.
 - Do not put your GitHub or OpenCode keys in this file.
 
-### Step 5. First trial
+### Step 5. Start the queue
 
-Recommended first ticket: **GD24 flag export (#757)**, the small part that exports flag images. It has no dependencies and it is a good test of the whole loop: claim, branch, PR, audit. Start the worker with the prompt from [OPENCODE_PORT_PROMPT.md](OPENCODE_PORT_PROMPT.md) and check its PR before you let it run the queue.
+In `C:\long-century-opencode`, run `opencode`, then paste this as the first message, exactly:
+
+```
+Open docs/OPENCODE_PORT_PROMPT.md and follow it exactly. Its queue is in docs/DEEPSEEK_PORT_PROMPT.md. Start with the first ticket whose dependencies are merged. Stop and report when it says to.
+```
+
+The same queue prompt works in any coding tool that can run git, gh and python, so the worker can be switched without changing the queue. The queue itself is in `docs/DEEPSEEK_PORT_PROMPT.md`.
+
+On Git Bash (not PowerShell), the claim comment needs `MSYS_NO_PATHCONV=1` in front of `gh api`, or Git Bash turns `/claim` into a file path. The worker prompt includes this.
+
+### Step 6. First trial
+
+Recommended first ticket: **GD24 flag export (#757)**, the small part that exports flag images. It has no dependencies and it is a good test of the whole loop: claim, branch, PR, audit. Check its PR before you let the worker run the queue.
 
 ## Part 3: Limits and costs (read before you rely on it)
 
-- The Go page lists **limits as shares of your monthly allowance**: 20% per rolling 5 hours, 50% per week (week resets Monday 00:00 UTC), and the full monthly allowance. It does not give dollar figures on the page we checked. The console has per-model numbers. If the dollar limits matter to you, read them there before you plan a long run.
+- The Go docs give limits as shares of your monthly allowance: 20% per rolling 5 hours, 50% per week (week resets Monday 00:00 UTC), and the full monthly allowance. They give no dollar figures. The console has the per-model numbers (the screenshot shows about 43,300 requests per 5 hours for DeepSeek V4.1 Flash 1017 at $100 monthly usage). Read those before you plan a long run.
 - Earlier notes quoted "about $3 per 5 hours and $7.50 per week". We could not confirm those figures on the official page, so do not plan on them.
+- Decision and embedding models have a monthly limit of $10 on Go. Keep the worker on the bulk models.
 - We could not confirm from the official pages that DeepSeek costs double in some weekday hours. Check the console before you rely on it.
-- Decision and embedding models are billed at list price, with no Go discount. Keep the worker on the bulk models.
 
 ## Part 4: What Claude does
 

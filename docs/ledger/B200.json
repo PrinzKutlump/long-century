@@ -1,0 +1,9 @@
+{
+ "id": "B200",
+ "ask": "Check docs/OPENCODE_SETUP.md against the OpenCode Go console and docs: model names, permissions syntax, queue start line, Git Bash claim prefix (11 Dec 2026)",
+ "status": "done",
+ "note": "from coordinator note, 11 Dec 2026 (thread: Check OpenCode Go setup guide is ready). Docs and ledger only; ticket #1093.",
+ "done": "2026-12-11",
+ "probe": "docs and ledger only; tools/coord.py audit ok, tools/ledger.py --check ok",
+ "nosrc": true
+}
