@@ -104,7 +104,7 @@ public static partial class Politics
         }
     }
 
-    private static void TakeMeijiDecision(State state, JsObject country, JsObject decision)
+    internal static void TakeMeijiDecision(State state, JsObject country, JsObject decision)
     {
         if (state.G["decDone"] is not JsObject decisions)
             state.G["decDone"] = decisions = new JsObject();
