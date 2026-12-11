@@ -1,0 +1,6 @@
+{
+ "id": "B122",
+ "ask": "Move The Long Century to Godot (owner's words: 'lets go for godot'), replacing B20 (keep the JS engine; Godot only if the map failed the A56 test). Plan: docs/GODOT_PLAN.md",
+ "status": "unverified",
+ "note": "from owner, Claude chat 5 Dec 2026, #730, after the cost review on #729; owner chose C# for the simulation and GDScript for screens and map (5 Dec 2026, decision in the Claude thread)"
+}

@@ -1,5 +1,34 @@
 # The Long Century: master plan v3.1 (rules, waves, tickets, targets)
 
+> **Godot, v4 of this plan (owner, 5 Dec 2026, ledger B122 and B123, #730; reworked by GD31 #733).** Read §G first. The rules in §1, the targets in §T and the design behind every ticket still apply; the waves (§3), the ticket rows' build steps (§4) and the lanes are now the Godot ones in §G. Where a row below names PixiJS, Vite, Capacitor, a worker, IndexedDB or the WebView, it is a **JS reference** record, not an instruction.
+
+## G. The plan in Godot (v4, 5 Dec 2026)
+
+**Phases instead of waves.** Waves 0–4 and stages S0–S8 are replaced by phases G0–G7 of [GODOT_PLAN.md](GODOT_PLAN.md) §6: records (G0), map prototype on the A56 (G1), parity tools (G2), the simulation in C# (G3), screens (G4), saves, sound and Android (G5), parity and switch (G6), then the features not built yet and the release (G7). The owner play session of §3.5 stays at every gate.
+
+**Ticket families in Godot.** Each §4 family reaches Godot as follows (ticket by ticket: [GODOT_TICKET_MAP.md](GODOT_TICKET_MAP.md)).
+
+| §4 family | Godot ticket | What changes |
+|---|---|---|
+| QA, FX, CA | GD8, GD29, GD102, GD112 | Stress and calibration run on the C# engine through `dotnet test` and the seeds workflow; fixes come after parity |
+| PL, PB | GD1, GD2, GD102 | Godot project, pinned version, C# library, CI tiers; public repo rules unchanged |
+| SV | GD25 | New save format from the first Godot save; no old-save import (B123) |
+| PF | GD17 | 130 ms per month at 1936 measured on C#; PF2/PF3 only if Gate 2 misses |
+| MP, WD, NF | GD6, GD108 | Data exported once to `data/export/*.json`; province rollout after parity |
+| DM, FD, TR, FI, EC, SO, PO, RS, DP, NV, MI, HI | GD9–GD16, then GD103–GD107 | Port what is built exactly; unbuilt tickets become post-parity Godot tickets |
+| AI | GD16, GD106 | AI budget ported; evaluator after parity |
+| UI, AR | GD18–GD24, GD28, GD109 | Screens as Godot scenes on one Theme; art files carry over |
+| AN, MD, RL | GD1, GD27, GD26, GD111 | Godot Android export, audio, closed test |
+| DAY, MAP | GD101, GD3–GD5, GD28 | Map first (G1); daily clock after parity |
+| AIS, REV | GD110 | Online extras, never inside the simulation |
+| Port tickets GD0–GD31 | as GODOT_PLAN §8 | The port itself |
+
+**Rules that read differently in Godot.** Rule 5: the game is the Godot Android app; the JS builds are kept only as the reference. Rule 7: the C# `Rng` copies the JS xorshift32 draw for draw. Rule 14: budgets are measured on the C# engine (CI) and the Godot APK on the A56. Rule 15: a port PR states the JS hash (unchanged) and its lockstep parity result. Rule 16: the port copies the monthly step exactly; `dt` steps start with GD101. Rule 17: new state is added after parity, as optional fields with defaults in the C# state classes.
+
+**Lanes in Godot** (replace §6 for new work). S simulation: `sim/` (C#) and its tests. G Godot: `godot/` scenes, GDScript, shaders, theme. D data and tools: `data/`, `tools/` export, dump and parity scripts, `art/geo/`. Q quality: stress, seeds, docs. R reference: `src/`, `ui*.js`, `century.js`, frozen except read-only export tools (CLAUDE.md). A ticket that needs S and G is split, simulation first.
+
+**Review routine** (§7) adds one step: every port PR is checked against its lockstep diff (`tools/parity.py`) and the JS hash pins must be unchanged.
+
 Status: v3.2, 2 Dec 2026 (ledger B89: lessons from an external audit, additive); v3.1 1 Dec 2026 (owner approved; ledger B88). Re-sequences v2 into four waves with checkpoints; no ticket cut. What changed: §0.
 
 Status: plan, 24 Nov 2026 (Claude), after a full audit, a cleanup of all plans and a 316-century stress run. **Supersedes** master plan v1 and every plan now in `docs/archive/` (GPT plan, engine plan, UI/art plan, civilising plan, PLAN.md, checkpoint plans, the 24 Nov review). Detail that still applies is cited as "[archive: file §]". Game design: `docs/DESIGN.md`. Verified state and stress results: `docs/STATUS.md`. Map detail: `docs/MAP_PROVINCES_PLAN.md`, `docs/ART_MAP_GPT_PLAN.md` (their rules sections yield to §1 below).
@@ -7,6 +36,8 @@ Status: plan, 24 Nov 2026 (Claude), after a full audit, a cleanup of all plans a
 Roles (owner, 27 Nov 2026, ledger B21): Codex, Claude and Google AI Studio may all implement tickets; Claude also plans, writes ticket issues, audits PRs and maintains docs and the stress tier; the owner decides, plays and merges. **Order of work: plan v3 (`docs/PLAN_V3.md`, approved 27 Nov 2026, ledger B58) governs milestones and 1.0 scope; this file remains the ticket catalogue and targets.**
 
 ## 0. What changed in v3.1 (owner approved, 1 Dec 2026, ledger B88)
+
+> **JS reference note.** §0 and §0.1 record the v3.1 and v3.2 changes for the JavaScript build. v4 (Godot) is §G.
 
 The work is re-sequenced into four waves with checkpoints; **no ticket is cut**. §2, §4, §T, §R, §6 and §7 carry over from v2 word for word (§6 and §4 gain lines, nothing is removed). Rules 14 and 15 are extended and rules 16–19 added.
 
@@ -39,7 +70,7 @@ The owner asked for the review to sharpen the plan, not to order changes. Nothin
 2. **Game theory on every major decision**: one evaluator for adviser and AI (DESIGN §10).
 3. **War by theatre**: no selecting or dragging individual armies; infantry, cavalry and artillery stay distinct; armies are visible and move on the map, and theatre orders are given with easy map controls (owner 27 Nov, B57; LIVING_WORLD §3.2).
 4. **Phone, landscape only** (owner, 28 Nov 2026, B67): test at 915x412 and 640x360, 100% and 125% text, 44 px targets, no overflow, map ≥ 55% of the width with a panel open, rail plus top strip ≤ 15%. Rules: docs/LANDSCAPE.md.
-5. **Offline first** (owner 27 Nov, B41): the whole game works without a connection; online extras (ads, cloud saves, the Historian, store) are welcome but never inside the simulation. **Full app** (B20, B46): the Vite multi-file build is the game (web app and Capacitor Android); `build.py`'s single HTML file stays only for tests and tools until PL9 moves them. Plain global JavaScript in the engine for now (modules: PL3a), wrapper-safe (no `document.write`, no `document.body.innerHTML=`).
+5. **Offline first** (owner 27 Nov, B41): the whole game works without a connection; online extras (ads, cloud saves, the Historian, store) are welcome but never inside the simulation. **Full app** (B20, B46, B122): the Godot Android app is the game (simulation in C#, screens in GDScript). JS reference note: until G6 the Vite and single-file builds of the JavaScript game are kept only as the reference for parity.
 6. **Saves**: old saves need not load until the first alpha (owner, 24 Nov). A save made by a build must load in that build and continue **exactly** (the stress tier checks this). From the alpha on, saves of the same release line load (SV5).
 7. **Randomness only from `rng()`**; previews never draw from it. No scratch value is read in a month in which it was not recomputed.
 8. **Stated effects are applied effects**, no more and no less.
@@ -48,7 +79,7 @@ The owner asked for the review to sharpen the plan, not to order changes. Nothin
 11. **Art from allowed sources only**: our own, AI-made with prompt on record (owner 27 Nov, B42), PD, CC0, OFL, MIT, ISC, Apache-2.0 or BSD, each in `docs/ASSETS.md`. No raw Correlates of War files in the public repository.
 12. **Plain English** on screen; a disabled button says why.
 13. **Owner's standing wishes**: nation flags; a Settings cheat adding £100 million per press in **test builds only**, removed from the public release (B51, CHEAT1); Android first (B20, replaces "web only, no APK"); a modern UI with the Devlet-i Âliyye old-book look as an optional theme (A18).
-14. **Budgets** (until PL8 measures a phone; rewritten for the daily clock by DAY0/DAY9): simulation ≤ 4 ms per day in Node at 1926–36 (today ≤ 90 ms per month median on CI, browser ≤ 130 ms); map frame ≤ 17 ms median, ≤ 25 ms p95 on the A56; app package within Google Play's limits (base module ≤ 200 MB compressed; large media in asset packs or loaded on demand; owner 27 Nov, B50: no 3 MB cap), kept as small as practical because big installs lose players; save ≤ 300 ms blocked screen and load ≤ 3 s (the old 1 MB save cap retires with SV1/SV3). Baseline 1 Dec 2026, seed 7 SWI: worst month 87 ms, largest save 955,898 B. If PF0 chooses the monthly fallback, the per-day budget is replaced by ≤ 130 ms worst month.
+14. **Budgets** (until PL8 measures a phone; rewritten for the daily clock by DAY0/DAY9): simulation ≤ 4 ms per day at 1926–36 on the C# engine (JS reference today ≤ 90 ms per month median on CI; Godot Gate 2: ≤ 130 ms per month at 1936); map frame ≤ 17 ms median, ≤ 25 ms p95 on the A56; app package within Google Play's limits (base module ≤ 200 MB compressed; large media in asset packs or loaded on demand; owner 27 Nov, B50: no 3 MB cap), kept as small as practical because big installs lose players; save ≤ 300 ms blocked screen and load ≤ 3 s (the old 1 MB save cap retires with SV1/SV3). Baseline 1 Dec 2026, seed 7 SWI: worst month 87 ms, largest save 955,898 B. If PF0 chooses the monthly fallback, the per-day budget is replaced by ≤ 130 ms worst month.
 15. **Process**: one ticket, one branch `t/<id>-<slug>`, one PR; a ticket names its state-hash change and why; CI decides pass or fail; no merge with a red stress run on the same base (from QA1). Engine PRs also state `stateCoreHash` before and after; an additive ticket leaves it unchanged with its flag off (QA7).
 16. **Clock-agnostic systems** (v3.1): a system written or rewritten from now on is a step `step(state, dt)`, `dt` being the fraction of a month (1 today, 1/30 after DAY1). Rates are per month times `dt`; thresholds use accumulators, never `t%n`. A fixture runs each new system at `dt=1` and at thirty steps of `dt=1/30`; totals agree within 1%.
 17. **Additive state** (v3.1): new state lives under `ext` (`G.ext`, `c.ext`, `p.ext`; `p.x` is the map coordinate), gets its default in `ensureExt`, and is switched on by a flag in `G.ext.rules`. No field is renamed, retyped or removed except by a ticket that says so and migrates saves.
@@ -70,7 +101,7 @@ The owner asked for the review to sharpen the plan, not to order changes. Nothin
 
 ## 3. Waves and gates (v3.1; replaces stages S0–S8)
 
-> Ticket-by-ticket order: `docs/ROADMAP.md` §2, to be regenerated from this section (ticket on the plan PR). Every gate also needs §3.5 (owner play session).
+> **JS reference note.** Waves 0–4 below were the order of work for the JavaScript build; in Godot they are replaced by phases G0–G7 (§G). Ticket-by-ticket order: `docs/ROADMAP.md` §2, to be regenerated from this section (ticket on the plan PR). Every gate also needs §3.5 (owner play session).
 
 | Old stage | Now |
 |---|---|
@@ -153,6 +184,8 @@ The owner plays one campaign of at least 30 minutes on the A56 build of the gate
 - **1.1, 1.2, 1.3:** Wave 3B, Wave 3C, then the Wave 4 flavour, media and online extras, as updates. Saves of the same release line load (SV5).
 
 ## 4. Tickets
+
+> **JS reference note.** These rows describe each ticket as planned for the JavaScript build; build steps that name PixiJS, Vite, Capacitor, Playwright, IndexedDB, the worker or the WebView are reference only. The design and acceptance intent carries to the Godot successor in §G and GODOT_TICKET_MAP.md.
 
 Size: S under 60k tokens; M one day; L split first. "After": tickets that must merge first. A ticket becomes a GitHub issue labelled `ticket` when its "after" list has merged. ✔ done, ◐ PR open.
 
@@ -525,6 +558,8 @@ Size: S under 60k tokens; M one day; L split first. "After": tickets that must m
 
 ## 5. Order and pace (v3.1)
 
+> **JS reference note.** Order and pace in Godot: GODOT_PLAN §6 (launch estimate about September 2027). The list below is the JS order of 1 Dec 2026.
+
 1. **Now (Wave 0):** merge #471 and every green PR; PB2 settings.
 2. **Wave 1:** FX1 (#27) and SV6 in the engine lane, FX6 in the interface lane, QA6 and QA7 so every later PR is gated, AND3 (first APK to the A56), the split script, then PL3a/PL3b; VM1, AND7, MAP0.
 3. **Wave 2:** PF0 before DAY3–DAY7; map and evaluator in parallel lanes; alpha.
@@ -534,6 +569,8 @@ Size: S under 60k tokens; M one day; L split first. "After": tickets that must m
 Pace: estimated from the merge rate measured over the previous two weeks, re-estimated at each review (§7). The v2 figure (7–9 weeks for ~150 tickets) is withdrawn as unmeasured.
 
 ## 6. Lanes
+
+> **JS reference note.** Lanes for the JavaScript files; Godot lanes are in §G.
 
 | Lane | Owns | Never touches |
 |---|---|---|

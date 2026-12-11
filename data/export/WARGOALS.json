@@ -1,0 +1,37 @@
+{
+ "conquer": {
+  "n": "Take a province",
+  "inf": 5,
+  "ws": 30
+ },
+ "puppet": {
+  "n": "Make a vassal",
+  "inf": 8,
+  "ws": 70
+ },
+ "humble": {
+  "n": "Humiliate",
+  "inf": 2,
+  "ws": 20
+ },
+ "free": {
+  "n": "Free a people",
+  "inf": 2,
+  "ws": 40
+ },
+ "colony": {
+  "n": "Take a colony",
+  "inf": 3,
+  "ws": 25
+ },
+ "contain": {
+  "n": "Contain the aggressor",
+  "inf": 0,
+  "ws": 35
+ },
+ "annex": {
+  "n": "Annex the state",
+  "inf": 6,
+  "ws": 60
+ }
+}

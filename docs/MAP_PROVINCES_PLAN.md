@@ -1,5 +1,7 @@
 # Map and provinces plan: true borders, then targeted provinces
 
+> **Godot (owner, 5 Dec 2026, ledger B122 and B123, #730; reworked by GD31 #733).** The evidence rules, batch rules and calibration checks here apply to the Godot game. The province rollout to the historical count is post-parity ticket GD108 (it changes the game, so it waits until Godot plays the same century as the JS reference). Province data is read from `data/` by both engines (GD6). Rows about localStorage, IndexedDB, `src/world.js` generation and save migration are a **JS reference** record: Godot saves are new (GD25) and old saves are not imported (B123).
+
 > Current rules, ticket ids and order: `docs/MASTER_PLAN.md` (v2). Where this plan's rules or ticket names differ, the master plan wins; this file keeps the map and art detail.
 
 Status: proposal for owner approval, revision 4 (24 Nov 2026). Revision 4: the owner dropped compatibility with existing saves, so ids may be renumbered and split migration of old saves is no longer required; ticket ids now follow `docs/MASTER_PLAN.md` (MP, FD, SV). Revision 2 adopted the first Codex/GPT review (finish at 184, pilot 186, evidence-led batches). Revision 3 adopts the second: saves move off localStorage, no lossy save changes, freight by distance, and the province range is decided after the pilot, not before. Replaces the "184 ids" scope of M2b in `docs/ART_MAP_GPT_PLAN.md`; M2a (crosswalk) stands.

@@ -1,0 +1,177 @@
+[
+  {
+    "name": "coastal landing",
+    "active": {"LON":{"o":"FOE","ctl":"FOE","sea":1},"MID":{"o":"FOE","ctl":"FOE"}},
+    "forces": [{"o":"HOM","loc":"LON","path":[],"u":[{"k":"inf"}]}],
+    "c": {
+      "HOM": {"ally":["ALLY"],"war":[1],"tech":{}},
+      "FOE": {"ally":[],"war":[1],"tech":{}},
+      "ALLY": {"ally":[],"war":[],"tech":{}}
+    },
+    "wars": [{"id":1,"att":["HOM"],"def":["FOE"]}],
+    "expected": 3
+  },
+  {
+    "name": "inland march to coast",
+    "active": {"LON":{"o":"FOE","ctl":"FOE","sea":1},"MID":{"o":"FOE","ctl":"FOE"}},
+    "forces": [{"o":"HOM","loc":"MID","path":[],"u":[{"k":"inf"}]}],
+    "c": {
+      "HOM": {"ally":["ALLY"],"war":[1],"tech":{}},
+      "FOE": {"ally":[],"war":[1],"tech":{}},
+      "ALLY": {"ally":[],"war":[],"tech":{}}
+    },
+    "wars": [{"id":1,"att":["HOM"],"def":["FOE"]}],
+    "expected": 4
+  },
+  {
+    "name": "friendly land route preferred",
+    "active": {"LON":{"o":"FOE","ctl":"FOE","sea":1},"MID":{"o":"FOE","ctl":"HOM"}},
+    "forces": [{"o":"HOM","loc":"LON","path":[],"u":[{"k":"inf"}]}],
+    "c": {
+      "HOM": {"ally":["ALLY"],"war":[1],"tech":{}},
+      "FOE": {"ally":[],"war":[1],"tech":{}},
+      "ALLY": {"ally":[],"war":[],"tech":{}}
+    },
+    "wars": [{"id":1,"att":["HOM"],"def":["FOE"]}],
+    "expected": 1
+  },
+  {
+    "name": "hostile stationary warship",
+    "active": {"LON":{"o":"FOE","ctl":"FOE","sea":1},"MID":{"o":"FOE","ctl":"FOE"}},
+    "forces": [
+      {"o":"HOM","loc":"LON","path":[],"u":[{"k":"inf"}]},
+      {"o":"FOE","loc":"LON","path":[],"naval":1,"u":[{"k":"frig","str":1,"org":1}]}
+    ],
+    "c": {
+      "HOM": {"ally":["ALLY"],"war":[1],"tech":{}},
+      "FOE": {"ally":[],"war":[1],"tech":{}},
+      "ALLY": {"ally":[],"war":[],"tech":{}}
+    },
+    "wars": [{"id":1,"att":["HOM"],"def":["FOE"]}],
+    "expected": null
+  },
+  {
+    "name": "hostile transport does not close port",
+    "active": {"LON":{"o":"FOE","ctl":"FOE","sea":1},"MID":{"o":"FOE","ctl":"FOE"}},
+    "forces": [
+      {"o":"HOM","loc":"LON","path":[],"u":[{"k":"inf"}]},
+      {"o":"FOE","loc":"LON","path":[],"naval":1,"u":[{"k":"clip","str":1,"org":1}]}
+    ],
+    "c": {
+      "HOM": {"ally":["ALLY"],"war":[1],"tech":{}},
+      "FOE": {"ally":[],"war":[1],"tech":{}},
+      "ALLY": {"ally":[],"war":[],"tech":{}}
+    },
+    "wars": [{"id":1,"att":["HOM"],"def":["FOE"]}],
+    "expected": 3
+  },
+  {
+    "name": "moving warship does not close port",
+    "active": {"LON":{"o":"FOE","ctl":"FOE","sea":1},"MID":{"o":"FOE","ctl":"FOE"}},
+    "forces": [
+      {"o":"HOM","loc":"LON","path":[],"u":[{"k":"inf"}]},
+      {"o":"FOE","loc":"LON","path":["PAR"],"naval":1,"u":[{"k":"frig","str":1,"org":1}]}
+    ],
+    "c": {
+      "HOM": {"ally":["ALLY"],"war":[1],"tech":{}},
+      "FOE": {"ally":[],"war":[1],"tech":{}},
+      "ALLY": {"ally":[],"war":[],"tech":{}}
+    },
+    "wars": [{"id":1,"att":["HOM"],"def":["FOE"]}],
+    "expected": 3
+  },
+  {
+    "name": "hostile sea power cuts supply",
+    "active": {"LON":{"o":"FOE","ctl":"FOE","sea":1},"MID":{"o":"FOE","ctl":"FOE"}},
+    "forces": [
+      {"o":"HOM","loc":"LON","path":[],"u":[{"k":"inf"}]},
+      {
+        "o": "FOE",
+        "loc": "PAR",
+        "path": [],
+        "naval": 1,
+        "u": [
+          {"k":"frig","str":1,"org":1},
+          {"k":"frig","str":1,"org":1},
+          {"k":"frig","str":1,"org":1},
+          {"k":"frig","str":1,"org":1},
+          {"k":"frig","str":1,"org":1},
+          {"k":"frig","str":1,"org":1},
+          {"k":"frig","str":1,"org":1},
+          {"k":"frig","str":1,"org":1},
+          {"k":"frig","str":1,"org":1},
+          {"k":"frig","str":1,"org":1}
+        ]
+      }
+    ],
+    "c": {
+      "HOM": {"ally":["ALLY"],"war":[1],"tech":{}},
+      "FOE": {"ally":[],"war":[1],"tech":{}},
+      "ALLY": {"ally":[],"war":[],"tech":{}}
+    },
+    "wars": [{"id":1,"att":["HOM"],"def":["FOE"]}],
+    "expected": null
+  },
+  {
+    "name": "allied sea power supports supply",
+    "active": {"LON":{"o":"FOE","ctl":"FOE","sea":1},"MID":{"o":"FOE","ctl":"FOE"}},
+    "forces": [
+      {"o":"HOM","loc":"LON","path":[],"u":[{"k":"inf"}]},
+      {
+        "o": "FOE",
+        "loc": "PAR",
+        "path": [],
+        "naval": 1,
+        "u": [
+          {"k":"frig","str":1,"org":1},
+          {"k":"frig","str":1,"org":1},
+          {"k":"frig","str":1,"org":1},
+          {"k":"frig","str":1,"org":1},
+          {"k":"frig","str":1,"org":1},
+          {"k":"frig","str":1,"org":1},
+          {"k":"frig","str":1,"org":1},
+          {"k":"frig","str":1,"org":1},
+          {"k":"frig","str":1,"org":1},
+          {"k":"frig","str":1,"org":1}
+        ]
+      },
+      {
+        "o": "ALLY",
+        "loc": "PAR",
+        "path": [],
+        "naval": 1,
+        "u": [
+          {"k":"frig","str":1,"org":1},
+          {"k":"frig","str":1,"org":1},
+          {"k":"frig","str":1,"org":1},
+          {"k":"frig","str":1,"org":1},
+          {"k":"frig","str":1,"org":1},
+          {"k":"frig","str":1,"org":1},
+          {"k":"frig","str":1,"org":1},
+          {"k":"frig","str":1,"org":1},
+          {"k":"frig","str":1,"org":1},
+          {"k":"frig","str":1,"org":1}
+        ]
+      }
+    ],
+    "c": {
+      "HOM": {"ally":["ALLY"],"war":[1],"tech":{}},
+      "FOE": {"ally":[],"war":[1],"tech":{}},
+      "ALLY": {"ally":[],"war":[],"tech":{}}
+    },
+    "wars": [{"id":1,"att":["HOM"],"def":["FOE"]}],
+    "expected": 3
+  },
+  {
+    "name": "hostile land army blocks access",
+    "active": {"LON":{"o":"FOE","ctl":"FOE","sea":1},"MID":{"o":"FOE","ctl":"FOE"}},
+    "forces": [{"o":"HOM","loc":"MID","path":[],"u":[{"k":"inf"}]},{"o":"FOE","loc":"LON","path":[],"u":[{"k":"inf"}]}],
+    "c": {
+      "HOM": {"ally":["ALLY"],"war":[1],"tech":{}},
+      "FOE": {"ally":[],"war":[1],"tech":{}},
+      "ALLY": {"ally":[],"war":[],"tech":{}}
+    },
+    "wars": [{"id":1,"att":["HOM"],"def":["FOE"]}],
+    "expected": null
+  }
+]

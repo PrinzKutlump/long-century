@@ -1,0 +1,16 @@
+{
+ "queueRemove": "queueRemove",
+ "bqdel": "queueRemove",
+ "queueMove": "queueMove",
+ "bqmv": "queueMove",
+ "rail": "rail",
+ "factory": "factory",
+ "building": "building",
+ "queue": "queue",
+ "subject": "subject",
+ "research": "research",
+ "researchQueue": "researchQueue",
+ "reform": "reform",
+ "programme": "programme",
+ "repayall": "repayall"
+}

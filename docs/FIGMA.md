@@ -17,6 +17,18 @@ Measured against the rules:
 
 At 640x360 the chrome share is over 15%. Fixing it needs a rail under 48 px or a strip under 32 px, which breaks the 44 px tap rule; **owner decided 4 Dec 2026: 18% is allowed at 640x360** (the 15% rule stays for 915x412).
 
+## Icon set FE3 (#598, B99)
+
+Frame "Icon set FE3" on page "Design System", node id `43:10` (https://www.figma.com/design/tLo35jE5dCcfGmdLxDPT5A?node-id=43-10). 40 original line icons, each a 24x24 component named `Icon/<name>`: 1.8 px round stroke, single colour ink `#2c221e` (bound to the Color Day "ink" variable), small solid accents only. Tint on walnut with `#f0dc8c` by overriding the stroke; the frame has a 20 px walnut preview band. Drawn by hand as SVG, no third-party set. Owner approval pending in Figma.
+
+- Rail (6): map-globe, nation-crown, trade-scales, army-sabres, envoys-letter, study-book
+- Goods (12): grain, cotton, cloth, coal, iron, steel, timber, wine, tea, machinery, arms, luxury
+- Units (6): infantry, cavalry, artillery, ironclad, sailship, transport
+- Buildings (8): factory, mine, farm, port, fort, railway-station, university, barracks
+- Alerts and states (8): war, unrest, famine, debt, trend-up, trend-down, warning, locked
+
+Weakest at 20 px: army-sabres, cavalry, railway-station.
+
 ## Screens (FIG2 #559 and FIG3 #560, drafted 4 Dec 2026)
 
 Page "Screens" in the same file: https://www.figma.com/design/tLo35jE5dCcfGmdLxDPT5A?node-id=5-46. All frames are 915x412, built from the FIG1 components and variables (sample numbers, not real game data).

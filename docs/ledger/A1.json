@@ -1,0 +1,8 @@
+{
+ "id": "A1",
+ "ask": "Month turns, selectable decisions, comprehensive dashboard",
+ "status": "done",
+ "note": "Phase 1 simulation engine, causal breakdowns, price/access clamps & state management complete",
+ "probe": "turn.js::function monthTick",
+ "done": "2026-11-26"
+}

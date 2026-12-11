@@ -1,0 +1,8 @@
+{
+ "id": "B2",
+ "ask": "Theatre command with infantry, cavalry, artillery; no army selection",
+ "status": "done",
+ "note": "AUD4 (#73) on 26b4e11: cavalry and artillery changed combat outcomes. Theatre commands remain the interface; map and control upgrades are in B56/B57.",
+ "probe": "ui6.js::function drawTheatres",
+ "done": "2026-11-28"
+}

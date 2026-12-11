@@ -1,0 +1,416 @@
+id,name,polity_1836,method,approximate,terrain,area_km2
+ADD,Abyssinia (Ethiopia),Ethiopian Empire,single_polity,False,colonizable,249640
+ADE,Aden & Hadhramaut,,modern_ne_admin1:`Adan,True,colonizable,555
+ADN,Adana & Cilicia,Muhammad Ali Dynasty,ne_admin1_nearest_anchor+remainder_nearest_anchor,True,colonizable,15159
+AGR,Agra & Middle Doab,British East India Company,ne_admin1_containing_anchor,True,colonizable,49687
+AKM,Central Kazakh Steppe (Akmolinsk),Kazakh Khanate,ne_admin1_nearest_anchor+remainder_nearest_anchor,True,colonizable,2861298
+ALB,Albania,Ottoman Empire,ne_admin1_nearest_anchor+remainder_nearest_anchor,True,colonizable,91632
+ALG,Algeria,(Bourbon Kingdom of France),anchor_snap_port,True,colonizable,20871
+ALL,Allahabad & Benares,British East India Company,ne_admin1_containing_anchor,True,colonizable,88206
+ALM,Alabama & Mississippi,United States of America,ne_admin1_nearest_anchor+remainder_nearest_anchor,True,colonizable,341449
+ALP,Aleppo & Alexandretta,Muhammad Ali Dynasty,ne_admin1_nearest_anchor+remainder_nearest_anchor,True,colonizable,70812
+ALS,Alsace,Bourbon Kingdom of France,ne_admin1_nearest_anchor+remainder_nearest_anchor,True,colonizable,16536
+AMI,Amazonia,Empire of Brazil,ne_admin1_nearest_anchor+remainder_nearest_anchor,True,colonizable,2547557
+AND,Andalusia,Kingdom of Spain,ne_admin1_nearest_anchor+remainder_nearest_anchor,True,colonizable,92087
+ANH,Anhalt & Brunswick,Duchy of Anhalt,single_polity,False,colonizable,3518
+ANK,Central Anatolia (Ankara),Ottoman Empire,ne_admin1_nearest_anchor+remainder_nearest_anchor,True,colonizable,107423
+ANP,Anhui,Qing Dynasty,ne_admin1_nearest_anchor+remainder_nearest_anchor,True,colonizable,182276
+APU,Apulia & Basilicata,Kingdom of the Two Sicilies,ne_admin1_nearest_anchor+remainder_nearest_anchor,True,colonizable,41323
+ARA,Aragon,Kingdom of Spain,ne_admin1_nearest_anchor+remainder_nearest_anchor,True,colonizable,82801
+ARC,Canadian Arctic & Alaska,Russian Empire,ne_admin1_nearest_anchor+remainder_nearest_anchor,True,inhospitable,607916
+ARK,Russian North,Russian Empire,ne_admin1_nearest_anchor+remainder_nearest_anchor,True,colonizable,1803227
+ARM,Eastern Armenia & Kars,Russian Empire,ne_admin1_nearest_anchor+remainder_nearest_anchor,True,colonizable,74529
+ASM,Assam Valley,British East India Company,ne_admin1_nearest_anchor+remainder_nearest_anchor,True,colonizable,119889
+ASU,Paraguay,Paraguay,single_polity,False,colonizable,374948
+ASW,Upper Egypt,Muhammad Ali Dynasty,ne_admin1_nearest_anchor+remainder_nearest_anchor,True,colonizable,630720
+ATH,Attica & Central Greece,Kingdom of Greece,ne_admin1_nearest_anchor+remainder_nearest_anchor,True,colonizable,7334
+AUI,Central Australia & Outback,,modern_ne_admin1:Northern Territory,True,colonizable,1397135
+AUV,Auvergne & Limousin,Bourbon Kingdom of France,ne_admin1_nearest_anchor+remainder_nearest_anchor,True,colonizable,123582
+AVA,Upper Burma (Ava),Burma,ne_admin1_nearest_anchor+remainder_nearest_anchor,True,colonizable,327210
+AZB,Azerbaijan & Dagestan,Russian Empire,ne_admin1_nearest_anchor+remainder_nearest_anchor,True,colonizable,70971
+AZR,Iranian Azerbaijan,Qajar Dynasty,ne_admin1_nearest_anchor+remainder_nearest_anchor,True,colonizable,191983
+BAD,Baden,Grand Duchy of Baden,voronoi_fallback_no_admin1,True,colonizable,18384
+BAG,Baghdad,Ottoman Empire,ne_admin1_nearest_anchor+remainder_nearest_anchor,True,colonizable,159878
+BAH,Bahia & Pernambuco,Empire of Brazil,ne_admin1_nearest_anchor+remainder_nearest_anchor,True,colonizable,839557
+BCN,British Columbia,,modern_ne_admin1:British Columbia,True,colonizable,2170393
+BDX,Guyenne & Gascony,Bourbon Kingdom of France,ne_admin1_nearest_anchor+remainder_nearest_anchor,True,colonizable,107911
+BER,Brandenburg,German Confederation,ne_admin1_nearest_anchor+remainder_nearest_anchor,True,colonizable,72403
+BIH,Bihar,British East India Company,ne_admin1_nearest_anchor+remainder_nearest_anchor,True,colonizable,111954
+BKH,Bukhara,Emirate of Bukhara,single_polity,False,colonizable,400909
+BKK,Central & Southern Siam,Rattanakosin Kingdom,single_polity,False,colonizable,655362
+BKV,Bukovina,Austrian Empire,ne_admin1_nearest_anchor+remainder_nearest_anchor,True,colonizable,82921
+BLC,Baluchistan & Kalat,Talpur Dynasty,ne_admin1_nearest_anchor+remainder_nearest_anchor,True,colonizable,420523
+BLM,Grão-Pará,Empire of Brazil,ne_admin1_nearest_anchor+remainder_nearest_anchor,True,colonizable,1687520
+BNT,Banat & Vojvodina,Austrian Empire,ne_admin1_nearest_anchor+remainder_nearest_anchor,True,colonizable,96598
+BOG,New Granada (Bogotá),Republic of New Granada,ne_admin1_nearest_anchor+remainder_nearest_anchor,True,colonizable,1282962
+BOH,Bohemia,Austrian Empire,ne_admin1_nearest_anchor+remainder_nearest_anchor,True,colonizable,94324
+BOM,Bombay & the Konkan,(British Empire),anchor_snap_port,True,colonizable,165328
+BOR,Borneo,(Netherlands),ne_admin1_containing_anchor,True,colonizable,148646
+BRB,Southern Netherlands,Netherlands,ne_admin1_nearest_anchor+remainder_nearest_anchor,True,colonizable,22877
+BRG,Burgundy & Franche-Comté,Bourbon Kingdom of France,ne_admin1_nearest_anchor+remainder_nearest_anchor,True,colonizable,62863
+BRR,Khandesh & Berar,GBR,ne_admin1_containing_anchor,True,colonizable,103123
+BRS,Hüdavendigâr (Bursa),Ottoman Empire,ne_admin1_nearest_anchor+remainder_nearest_anchor,True,colonizable,78771
+BRT,Brittany,Bourbon Kingdom of France,ne_admin1_nearest_anchor+remainder_nearest_anchor,True,colonizable,82886
+BRU,Brabant & Wallonia,Kingdom of Belgium,ne_admin1_nearest_anchor+remainder_nearest_anchor,True,colonizable,35325
+BSB,Bessarabia,Russian Empire,ne_admin1_nearest_anchor+remainder_nearest_anchor,True,colonizable,66316
+BSN,Bosnia,Ottoman Empire,ne_admin1_nearest_anchor+remainder_nearest_anchor,True,colonizable,57958
+BSQ,Basque Country & Navarre,Kingdom of Spain,ne_admin1_nearest_anchor+remainder_nearest_anchor,True,colonizable,68758
+BSR,Basra,Ottoman Empire,ne_admin1_nearest_anchor+remainder_nearest_anchor,True,colonizable,88502
+BUC,Wallachia,Principality of Wallachia,ne_admin1_nearest_anchor+remainder_nearest_anchor,True,colonizable,105167
+BUE,Buenos Aires & the Pampas,Argentine Confederation,ne_admin1_nearest_anchor+remainder_nearest_anchor,True,colonizable,97912
+CAI,Lower Egypt,Muhammad Ali Dynasty,ne_admin1_nearest_anchor+remainder_nearest_anchor,True,colonizable,239411
+CAL,Calcutta & Presidency,Danish India,single_polity,False,colonizable,2016
+CAN,Guangdong,Qing Dynasty,ne_admin1_nearest_anchor+remainder_nearest_anchor,True,colonizable,207859
+CAT,Catalonia,(Spanish Empire),anchor_snap_port,True,colonizable,70596
+CCS,Venezuela (Caracas),Venezuela,single_polity,False,colonizable,951166
+CEJ,Maranhão & Ceará,Empire of Brazil,ne_admin1_nearest_anchor+remainder_nearest_anchor,True,colonizable,739892
+CEY,Maritime Ceylon,British East India Company,ne_admin1_nearest_anchor+remainder_nearest_anchor,True,colonizable,13341
+CGO,The Congo Basin,Kingdom of Lunda,single_polity,False,colonizable,113432
+CGR,Chhattisgarh,British East India Company,ne_admin1_nearest_anchor+remainder_nearest_anchor,True,colonizable,151523
+CHB,Chubu,Tokugawa Shogunate,ne_admin1_nearest_anchor+remainder_nearest_anchor,True,colonizable,83760
+CHG,Sichuan,Qing Dynasty,ne_admin1_nearest_anchor+remainder_nearest_anchor,True,colonizable,619203
+CHH,Northern Mexico,Centralist Republic of Mexico,ne_admin1_nearest_anchor+remainder_nearest_anchor,True,colonizable,1901482
+CHM,Champagne,Bourbon Kingdom of France,ne_admin1_nearest_anchor+remainder_nearest_anchor,True,colonizable,67283
+CHP,Southern Chile (Araucanía),Republic of Chile,ne_admin1_nearest_anchor+remainder_nearest_anchor,True,colonizable,127872
+CHR,Chernigov & Poltava,Russian Empire,ne_admin1_nearest_anchor+remainder_nearest_anchor,True,colonizable,205324
+CHT,Chota Nagpur,British East India Company,ne_admin1_nearest_anchor+remainder_nearest_anchor,True,colonizable,89997
+CHU,Chugoku,Tokugawa Shogunate,ne_admin1_nearest_anchor+remainder_nearest_anchor,True,colonizable,61237
+CIN,Ohio & Indiana,United States of America,ne_admin1_nearest_anchor+remainder_nearest_anchor,True,colonizable,314863
+CIR,Northern Circars,British East India Company,ne_admin1_containing_anchor,True,colonizable,171120
+CIS,Cis-Sutlej & Patiala,British East India Company,ne_admin1_nearest_anchor+remainder_nearest_anchor,True,colonizable,134221
+CLB,Calabria,Kingdom of the Two Sicilies,ne_admin1_nearest_anchor+remainder_nearest_anchor,True,colonizable,22851
+CMB,Cambodia & Laos,Cambodia,single_polity,False,colonizable,119724
+COP,Denmark Proper,Denmark,ne_admin1_containing_anchor,True,colonizable,6209
+COR,Córdoba & the Interior,Argentine Confederation,ne_admin1_nearest_anchor+remainder_nearest_anchor,True,colonizable,1175150
+CPT,Cape Colony,British Cape Colony,single_polity,False,colonizable,844902
+CRK,Carpathian Ruthenia & Bihar,Austrian Empire,ne_admin1_nearest_anchor+remainder_nearest_anchor,True,colonizable,55538
+CRM,Crimea & Taurida,Russian Empire,ne_admin1_nearest_anchor+remainder_nearest_anchor,True,colonizable,129012
+CRN,Carniola & the Littoral,Austrian Empire,ne_admin1_nearest_anchor+remainder_nearest_anchor,True,colonizable,67761
+CRO,Croatia & Slavonia,Austrian Empire,ne_admin1_nearest_anchor+remainder_nearest_anchor,True,colonizable,72489
+CRS,Corsica,Bourbon Kingdom of France,ne_admin1_nearest_anchor+remainder_nearest_anchor,True,colonizable,16684
+CRT,Crete,Ottoman Empire,ne_admin1_nearest_anchor+remainder_nearest_anchor,True,colonizable,7332
+CUZ,Southern Peru (Cuzco),Peru-Bolivian Confederation,ne_admin1_nearest_anchor+remainder_nearest_anchor,True,colonizable,688421
+CYP,Cyprus,Ottoman Empire,ne_admin1_nearest_anchor+remainder_nearest_anchor,True,colonizable,35062
+DAL,Dalmatia,Austrian Empire,ne_admin1_nearest_anchor+remainder_nearest_anchor,True,colonizable,28459
+DAM,Syria & Damascus,Muhammad Ali Dynasty,ne_admin1_nearest_anchor+remainder_nearest_anchor,True,colonizable,133503
+DAN,West Prussia,German Confederation,ne_admin1_nearest_anchor+remainder_nearest_anchor,True,colonizable,81954
+DEL,Delhi & Upper Doab,Mughal Empire,single_polity,False,colonizable,543
+DER,Derajat & Bahawalpur,Sikh Empire,ne_admin1_containing_anchor,True,colonizable,18154
+DES,Pune & the Deccan Desh,British East India Company,ne_admin1_nearest_anchor+remainder_nearest_anchor,True,colonizable,141760
+DIY,Diyarbekir & Upper Jazira,Ottoman Empire,ne_admin1_nearest_anchor+remainder_nearest_anchor,True,colonizable,208398
+DOB,Dobruja,Principality of Wallachia,ne_admin1_nearest_anchor+remainder_nearest_anchor,True,colonizable,22200
+DOM,Santo Domingo,Republic of Haiti,ne_admin1_nearest_anchor+remainder_nearest_anchor,True,colonizable,40296
+DON,Don & Kuban,Russian Empire,ne_admin1_nearest_anchor+remainder_nearest_anchor,True,colonizable,768637
+DRE,Kingdom of Saxony,Kingdom of Saxony,single_polity,False,colonizable,37756
+DUN,Western Hungary (Dunántúl),Austrian Empire,ne_admin1_nearest_anchor+remainder_nearest_anchor,True,colonizable,43365
+EAN,East Anglia,United Kingdom,ne_admin1_nearest_anchor+remainder_nearest_anchor,True,colonizable,21553
+EBG,Eastern Bengal (Dacca),British East India Company,ne_admin1_nearest_anchor+remainder_nearest_anchor,True,colonizable,115369
+EDO,Kanto,Tokugawa Shogunate,ne_admin1_nearest_anchor+remainder_nearest_anchor,True,colonizable,55165
+ERU,Eastern Rumelia,Ottoman Empire,ne_admin1_nearest_anchor+remainder_nearest_anchor,True,colonizable,132477
+ERZ,Erzurum & Western Armenia,Ottoman Empire,ne_admin1_nearest_anchor+remainder_nearest_anchor,True,colonizable,98158
+EST,Estonia,Russian Empire,ne_admin1_nearest_anchor+remainder_nearest_anchor,True,colonizable,118970
+EXT,Extremadura,Kingdom of Spain,ne_admin1_nearest_anchor+remainder_nearest_anchor,True,colonizable,63211
+EZO,Ezo (Hokkaido),Tokugawa Shogunate,ne_admin1_nearest_anchor+remainder_nearest_anchor,True,colonizable,26939
+FIN,Southern Finland,Russian Empire,anchor_snap_port,True,colonizable,325753
+FLA,Flanders,Kingdom of Belgium,ne_admin1_nearest_anchor+remainder_nearest_anchor,True,colonizable,14769
+FRI,Northern Netherlands,Netherlands,ne_admin1_nearest_anchor+remainder_nearest_anchor,True,colonizable,26882
+FRN,Franconia,Kingdom of Bavaria,ne_admin1_containing_anchor,True,colonizable,65300
+FUZ,Fujian,Qing Dynasty,ne_admin1_nearest_anchor+remainder_nearest_anchor,True,colonizable,151039
+GAL,West Galicia,Free City of Krakow,single_polity,False,colonizable,2893
+GDL,Western Mexico (Jalisco),Centralist Republic of Mexico,ne_admin1_nearest_anchor+remainder_nearest_anchor,True,colonizable,532827
+GEN,Liguria & Genoa,Kingdom of Sardinia,anchor_snap_port,True,colonizable,12611
+GEO,Georgia & Florida,United States of America,ne_admin1_nearest_anchor+remainder_nearest_anchor,True,colonizable,499032
+GIL,Gilan & Mazandaran,Qajar Dynasty,ne_admin1_nearest_anchor+remainder_nearest_anchor,True,colonizable,100128
+GLC,Galicia & Asturias,Kingdom of Spain,ne_admin1_nearest_anchor+remainder_nearest_anchor,True,colonizable,51158
+GLD,Gold Coast & Ashanti,Dutch Gold Coast,single_polity,False,colonizable,8800
+GNS,Gansu,Qing Dynasty,ne_admin1_nearest_anchor+remainder_nearest_anchor,True,colonizable,595880
+GOT,Götaland & Scania,United Kingdoms of Sweden and Norway,ne_admin1_nearest_anchor+remainder_nearest_anchor,True,colonizable,192939
+GRL,Greenland,Greenland,single_polity,False,inhospitable,381249
+GRO,Grodno & Brest,Russian Empire,ne_admin1_containing_anchor,True,colonizable,30738
+GUA,Guatemala & El Salvador,United Provinces of Central America,ne_admin1_nearest_anchor+remainder_nearest_anchor,True,colonizable,131132
+GUJ,Gujarat & Baroda,British East India Company,ne_admin1_nearest_anchor+remainder_nearest_anchor,True,colonizable,94450
+GUY,Guayana & the Guianas,British Colonial Empire,ne_admin1_nearest_anchor+remainder_nearest_anchor,True,colonizable,136267
+GVA,Western & Alpine Switzerland,Kingdom of Sardinia,ne_admin1_nearest_anchor+remainder_nearest_anchor,True,colonizable,8648
+GWL,Gwalior & Bundelkhand,British East India Company,ne_admin1_nearest_anchor+remainder_nearest_anchor,True,colonizable,170097
+GXI,Guangxi,Qing Dynasty,ne_admin1_nearest_anchor+remainder_nearest_anchor,True,colonizable,272681
+GZH,Guizhou,Qing Dynasty,ne_admin1_nearest_anchor+remainder_nearest_anchor,True,colonizable,138067
+GZS,Guizhou Southwest,Qing Dynasty,ne_admin1_containing_anchor,True,colonizable,73479
+HAI,Haiti,Republic of Haiti,ne_admin1_nearest_anchor+remainder_nearest_anchor,True,colonizable,52306
+HAM,Hamburg & Lübeck,Free City of Hamburg,single_polity,False,colonizable,2947
+HAV,Cuba,Spanish Empire,ne_admin1_nearest_anchor+remainder_nearest_anchor,True,colonizable,148764
+HBW,Hubei West,Qing Dynasty,ne_admin1_containing_anchor,True,colonizable,140558
+HES,Hesse-Darmstadt & Nassau,Grand Duchy of Hesse,single_polity,False,colonizable,18071
+HIG,Highlands & Islands,United Kingdom,ne_admin1_nearest_anchor+remainder_nearest_anchor,True,colonizable,106471
+HLJ,Heilongjiang,Qing Dynasty,ne_admin1_nearest_anchor+remainder_nearest_anchor,True,colonizable,2010439
+HLS,Holstein & Lauenburg,Denmark,ne_admin1_nearest_anchor+remainder_nearest_anchor,True,colonizable,22752
+HNA,Hunan,Qing Dynasty,ne_admin1_containing_anchor,True,colonizable,133259
+HNL,Hainan,Qing Dynasty,ne_admin1_nearest_anchor+remainder_nearest_anchor,True,colonizable,45230
+HNN,Henan,Qing Dynasty,ne_admin1_containing_anchor,True,colonizable,108128
+HNS,Henan South,Qing Dynasty,ne_admin1_nearest_anchor+remainder_nearest_anchor,True,colonizable,117253
+HNV,Hanover,British Empire,ne_admin1_nearest_anchor+remainder_nearest_anchor,True,colonizable,82491
+HNX,Hunan West,Qing Dynasty,ne_admin1_nearest_anchor+remainder_nearest_anchor,True,colonizable,124757
+HOL,Holland & Utrecht,Netherlands,ne_admin1_nearest_anchor+remainder_nearest_anchor,True,colonizable,31082
+HRZ,Herzegovina & Montenegro,Ottoman Empire,ne_admin1_nearest_anchor+remainder_nearest_anchor,True,colonizable,36808
+HSA,Al-Hasa & Gulf Coast,Emirate of Nejd,ne_admin1_nearest_anchor+remainder_nearest_anchor,True,colonizable,117143
+HUE,Annam (Hue),Nguyễn Dynasty,ne_admin1_nearest_anchor+remainder_nearest_anchor,True,colonizable,74549
+HUN,Central Hungary,Austrian Empire,ne_admin1_nearest_anchor+remainder_nearest_anchor,True,colonizable,127406
+HYD,Hyderabad & Telangana,British East India Company,ne_admin1_containing_anchor,True,colonizable,124760
+ICE,Iceland & Faroes,Denmark,ne_admin1_nearest_anchor+remainder_nearest_anchor,True,colonizable,432251
+ILL,Illinois & Great Lakes,United States of America,ne_admin1_containing_anchor,True,colonizable,100267
+IRE,Leinster & Dublin,United Kingdom,ne_admin1_nearest_anchor+remainder_nearest_anchor,True,colonizable,59348
+IRK,Irkutsk & Lake Baikal,Russian Empire,ne_admin1_nearest_anchor+remainder_nearest_anchor,True,colonizable,2059645
+IST,Constantinople & Thrace,Ottoman Empire,anchor_snap_port,True,colonizable,84883
+JAM,West Indies & Puerto Rico,British Colonial Empire,ne_admin1_nearest_anchor+remainder_nearest_anchor,True,colonizable,57790
+JAV,Java,Dutch East Indies,ne_admin1_nearest_anchor+remainder_nearest_anchor,True,colonizable,54118
+JER,Palestine & Jerusalem,Muhammad Ali Dynasty,ne_admin1_nearest_anchor+remainder_nearest_anchor,True,colonizable,82385
+JIL,Jilin & Heilongjiang,Qing Dynasty,ne_admin1_nearest_anchor+remainder_nearest_anchor,True,colonizable,320593
+JIN,Shandong,Qing Dynasty,ne_admin1_nearest_anchor+remainder_nearest_anchor,True,colonizable,115334
+JMU,Jammu & Ladakh,Sikh Empire,ne_admin1_containing_anchor,True,colonizable,24183
+JPR,Jaipur & Eastern Rajputana,British East India Company,ne_admin1_containing_anchor,True,colonizable,154220
+JSN,Jiangsu North (Huai),Qing Dynasty,ne_admin1_nearest_anchor+remainder_nearest_anchor,True,colonizable,81646
+JUL,Jullundur & Bist Doab,Sikh Empire,ne_admin1_nearest_anchor+remainder_nearest_anchor,True,colonizable,50305
+JVC,Java Central & East,Dutch East Indies,ne_admin1_nearest_anchor+remainder_nearest_anchor,True,colonizable,93996
+JXI,Jiangxi,Qing Dynasty,ne_admin1_nearest_anchor+remainder_nearest_anchor,True,colonizable,204435
+KAB,Afghanistan,Emirate of Afghanistan,single_polity,False,colonizable,996627
+KAL,The Kalahari & SWA,,modern_ne_admin1:Khomas,True,colonizable,42065
+KAS,Kashmir & Gilgit,Sikh Empire,ne_admin1_nearest_anchor+remainder_nearest_anchor,True,colonizable,109474
+KAZ,Kazan & Middle Volga,Russian Empire,ne_admin1_nearest_anchor+remainder_nearest_anchor,True,colonizable,2486976
+KEN,East African Great Lakes,,modern_ne_admin1:Nairobi,True,colonizable,702
+KHA,The Sudan,Muhammad Ali Dynasty,ne_admin1_nearest_anchor+remainder_nearest_anchor,True,colonizable,1040692
+KHK,Kharkov & Sloboda Ukraine,Russian Empire,ne_admin1_nearest_anchor+remainder_nearest_anchor,True,colonizable,357623
+KHP,Upper Sindh & Khairpur,Talpur Dynasty,ne_admin1_nearest_anchor+remainder_nearest_anchor,True,colonizable,94694
+KHS,Khorasan,Qajar Dynasty,ne_admin1_nearest_anchor+remainder_nearest_anchor,True,colonizable,228705
+KHV,Khiva & Transcaspia,Khanate of Khiva,single_polity,False,colonizable,1335400
+KHZ,Khuzestan & Luristan,Qajar Dynasty,ne_admin1_nearest_anchor+remainder_nearest_anchor,True,colonizable,342520
+KND,Highland Ceylon (Kandy),British East India Company,ne_admin1_nearest_anchor+remainder_nearest_anchor,True,colonizable,60405
+KNY,Konya,Ottoman Empire,ne_admin1_nearest_anchor+remainder_nearest_anchor,True,colonizable,166277
+KOK,Kokand (Fergana),Khanate of Kokand,single_polity,False,colonizable,788433
+KON,East Prussia,German Confederation,ne_admin1_nearest_anchor+remainder_nearest_anchor,True,colonizable,95684
+KRA,Lesser Poland & Lublin,Russian Empire,ne_admin1_nearest_anchor+remainder_nearest_anchor,True,colonizable,85103
+KRM,Kerman & Persian Baluchistan,Qajar Dynasty,ne_admin1_nearest_anchor+remainder_nearest_anchor,True,colonizable,729246
+KSL,Hesse-Kassel,British Empire,ne_admin1_nearest_anchor+remainder_nearest_anchor,True,colonizable,6000
+KST,Kastamonu,Ottoman Empire,ne_admin1_nearest_anchor+remainder_nearest_anchor,True,colonizable,69703
+KTH,Kathiawar & Kutch,British East India Company,ne_admin1_containing_anchor,True,colonizable,109280
+KUE,Yunnan East,Qing Dynasty,ne_admin1_containing_anchor,True,colonizable,103134
+KUM,Kumaon & Tehri Garhwal,British East India Company,ne_admin1_nearest_anchor+remainder_nearest_anchor,True,colonizable,69156
+KUN,Yunnan,Qing Dynasty,ne_admin1_nearest_anchor+remainder_nearest_anchor,True,colonizable,348749
+KYU,Kyushu & Ryukyu,Tokugawa Shogunate,ne_admin1_nearest_anchor+remainder_nearest_anchor,True,colonizable,55639
+LAG,Yoruba & Niger Delta,,ne_admin1_containing_anchor,True,colonizable,3599
+LAH,Lahore & Bari Doab,Sikh Empire,ne_admin1_containing_anchor,True,colonizable,112972
+LBN,Beirut & Mount Lebanon,Muhammad Ali Dynasty,ne_admin1_nearest_anchor+remainder_nearest_anchor,True,colonizable,15268
+LHA,Tibet,Qing Dynasty,ne_admin1_nearest_anchor+remainder_nearest_anchor,True,colonizable,2505424
+LIM,Northern & Central Peru,Peru-Bolivian Confederation,ne_admin1_nearest_anchor+remainder_nearest_anchor,True,colonizable,940025
+LIN,Liaoning South (Liaodong),Qing Dynasty,ne_admin1_nearest_anchor+remainder_nearest_anchor,True,colonizable,153721
+LIS,Lisbon & Southern Portugal,Kingdom of Portugal,ne_admin1_nearest_anchor+remainder_nearest_anchor,True,colonizable,91334
+LNA,Northern Siam & Isan,Nakhon Chiang Mai,single_polity,False,colonizable,71599
+LNC,Lancashire & Cheshire,United Kingdom,ne_admin1_nearest_anchor+remainder_nearest_anchor,True,colonizable,44670
+LNG,Languedoc & Roussillon,Bourbon Kingdom of France,ne_admin1_nearest_anchor+remainder_nearest_anchor,True,colonizable,98243
+LOD,Greater & Central Poland,Russian Empire,ne_admin1_nearest_anchor+remainder_nearest_anchor,True,colonizable,74980
+LOM,Lombardy,Austrian Empire,ne_admin1_nearest_anchor+remainder_nearest_anchor,True,colonizable,37559
+LON,London & Home Counties,United Kingdom,ne_admin1_nearest_anchor+remainder_nearest_anchor,True,colonizable,62818
+LOR,Lorraine,Bourbon Kingdom of France,ne_admin1_nearest_anchor+remainder_nearest_anchor,True,colonizable,55752
+LPZ,Upper Bolivia (Altiplano),Peru-Bolivian Confederation,ne_admin1_nearest_anchor+remainder_nearest_anchor,True,colonizable,626189
+LRE,Loire & Poitou,Bourbon Kingdom of France,ne_admin1_nearest_anchor+remainder_nearest_anchor,True,colonizable,52089
+LTU,Lithuania,Russian Empire,ne_admin1_nearest_anchor+remainder_nearest_anchor,True,colonizable,133331
+LUA,Angola,Kingdom of Portugal,ne_admin1_nearest_anchor+remainder_nearest_anchor,True,colonizable,25751
+LUX,Luxembourg,Kingdom of Belgium,ne_admin1_nearest_anchor+remainder_nearest_anchor,True,colonizable,18924
+LVA,Livonia & Courland,Russian Empire,ne_admin1_nearest_anchor+remainder_nearest_anchor,True,colonizable,183770
+LVM,East Galicia,Austrian Empire,ne_admin1_nearest_anchor+remainder_nearest_anchor,True,colonizable,77741
+LYO,Lyonnais & Dauphiné,Bourbon Kingdom of France,ne_admin1_nearest_anchor+remainder_nearest_anchor,True,colonizable,54106
+MAD,New Castile,Kingdom of Spain,ne_admin1_nearest_anchor+remainder_nearest_anchor,True,colonizable,147255
+MAG,Prussian Saxony,German Confederation,ne_admin1_nearest_anchor+remainder_nearest_anchor,True,colonizable,57322
+MCK,Mecklenburg,Duchy of Mecklenburg,single_polity,False,colonizable,25693
+MDR,Madras & the Carnatic,British East India Company,ne_admin1_containing_anchor,True,colonizable,135074
+MEC,The Hejaz,Muhammad Ali Dynasty,ne_admin1_nearest_anchor+remainder_nearest_anchor,True,colonizable,356048
+MEW,Mewar & Southern Rajputana,British East India Company,ne_admin1_containing_anchor,True,colonizable,73200
+MEX,Central Mexico,Centralist Republic of Mexico,ne_admin1_nearest_anchor+remainder_nearest_anchor,True,colonizable,346524
+MID,The Midlands,United Kingdom,ne_admin1_nearest_anchor+remainder_nearest_anchor,True,colonizable,35423
+MIN,Minnesota & Dakota,,modern_ne_admin1:Minnesota,True,colonizable,400678
+MLB,Malabar & South Kanara,British East India Company,ne_admin1_nearest_anchor+remainder_nearest_anchor,True,colonizable,25886
+MLD,Moldavia,Principality of Moldavia,single_polity,False,colonizable,76588
+MLW,Malwa & Bhopal,British East India Company,ne_admin1_containing_anchor,True,colonizable,187408
+MLY,Malaya & Singapore,(British Empire),ne_admin1_nearest_anchor+remainder_nearest_anchor,True,colonizable,71430
+MNL,Luzon,Spanish Empire,ne_admin1_nearest_anchor+remainder_nearest_anchor,True,colonizable,141908
+MNP,Manipur & Lushai Hills,British East India Company,ne_admin1_nearest_anchor+remainder_nearest_anchor,True,colonizable,161725
+MNS,Munster & Connacht,United Kingdom,ne_admin1_nearest_anchor+remainder_nearest_anchor,True,colonizable,103151
+MOD,Modena,Duchy of Modena and Reggio,single_polity,False,colonizable,11991
+MOG,The Horn of Africa,,modern_ne_admin1:Banaadir,True,colonizable,99
+MOR,Morocco,Sharifian Empire,single_polity,False,colonizable,506950
+MOS,Moscow & Vladimir,Russian Empire,ne_admin1_nearest_anchor+remainder_nearest_anchor,True,colonizable,689077
+MOZ,Mozambique,(Portuguese Empire),anchor_snap_port,True,colonizable,85654
+MRM,Maritimes & Newfoundland,British Colonial Empire,ne_admin1_nearest_anchor+remainder_nearest_anchor,True,colonizable,737739
+MRS,Provence,(Bourbon Kingdom of France),anchor_snap_port,True,colonizable,58111
+MRV,Moravia & Austrian Silesia,Austrian Empire,ne_admin1_nearest_anchor+remainder_nearest_anchor,True,colonizable,66666
+MSK,Minsk & Central Belarus,Russian Empire,ne_admin1_nearest_anchor+remainder_nearest_anchor,True,colonizable,205648
+MSL,Mosul,Ottoman Empire,ne_admin1_nearest_anchor+remainder_nearest_anchor,True,colonizable,154475
+MUK,Fengtian (Liaoning),Qing Dynasty,ne_admin1_containing_anchor,True,colonizable,83459
+MUL,Multan,Sikh Empire,ne_admin1_nearest_anchor+remainder_nearest_anchor,True,colonizable,116023
+MUN,Old Bavaria,Kingdom of Bavaria,ne_admin1_nearest_anchor+remainder_nearest_anchor,True,colonizable,45025
+MUS,Oman & Muscat,Sultanate of Oman,ne_admin1_nearest_anchor+remainder_nearest_anchor,True,colonizable,153445
+MVD,Uruguay,Oriental Republic of Uruguay,single_polity,False,colonizable,238752
+MWR,Marwar & Bikaner,British East India Company,ne_admin1_nearest_anchor+remainder_nearest_anchor,True,colonizable,184469
+MYS,Mysore & Coorg,British East India Company,ne_admin1_containing_anchor,True,colonizable,74469
+NAG,Nagpur & Vidarbha,GBR,ne_admin1_containing_anchor,True,colonizable,57680
+NAN,Jiangsu,Qing Dynasty,ne_admin1_containing_anchor,True,colonizable,55685
+NAP,Naples & Abruzzo,Kingdom of the Two Sicilies,anchor_snap_port,True,colonizable,56746
+NAT,Zululand & Natal,,modern_ne_admin1:KwaZulu-Natal,True,colonizable,116359
+NBG,Northern Bengal & Cooch Behar,British East India Company,ne_admin1_nearest_anchor+remainder_nearest_anchor,True,colonizable,40620
+NCR,The Carolinas,United States of America,ne_admin1_nearest_anchor+remainder_nearest_anchor,True,colonizable,180659
+NEN,Southern New England,United States of America,ne_admin1_nearest_anchor+remainder_nearest_anchor,True,colonizable,232965
+NEP,Nepal,Kingdom of Nepal,single_polity,False,colonizable,182666
+NIC,"Honduras, Nicaragua & Costa Rica",United Provinces of Central America,ne_admin1_nearest_anchor+remainder_nearest_anchor,True,colonizable,334812
+NIS,Southern Serbia & Morava,Principality of Serbia,ne_admin1_nearest_anchor+remainder_nearest_anchor,True,colonizable,30046
+NKJ,Northern Korea,Joseon,ne_admin1_nearest_anchor+remainder_nearest_anchor,True,colonizable,176513
+NMD,Normandy,Bourbon Kingdom of France,ne_admin1_nearest_anchor+remainder_nearest_anchor,True,colonizable,86695
+NMX,New Mexico & Rockies,Argentine Confederation,ne_admin1_nearest_anchor+remainder_nearest_anchor,True,colonizable,523085
+NOL,Louisiana & Arkansas,United States of America,ne_admin1_nearest_anchor+remainder_nearest_anchor,True,colonizable,162434
+NOR,Southern Norway,United Kingdoms of Sweden and Norway,ne_admin1_nearest_anchor+remainder_nearest_anchor,True,colonizable,583669
+NOV,Novgorod & Pskov,Russian Empire,ne_admin1_nearest_anchor+remainder_nearest_anchor,True,colonizable,544702
+NRR,Norrland,United Kingdoms of Sweden and Norway,ne_admin1_nearest_anchor+remainder_nearest_anchor,True,colonizable,1206783
+NTH,Northumbria & Cumbria,United Kingdom,ne_admin1_nearest_anchor+remainder_nearest_anchor,True,colonizable,21585
+NXA,Ningxia & Gansu East,Qing Dynasty,ne_admin1_nearest_anchor+remainder_nearest_anchor,True,colonizable,75398
+NYC,New York,United States of America,ne_admin1_nearest_anchor+remainder_nearest_anchor,True,colonizable,238400
+NZL,New Zealand,,ne_admin1_containing_anchor,True,colonizable,6626
+OCL,Old Castile & León,Kingdom of Spain,ne_admin1_nearest_anchor+remainder_nearest_anchor,True,colonizable,128591
+ODE,New Russia (Odessa),Russian Empire,ne_admin1_nearest_anchor+remainder_nearest_anchor,True,colonizable,149901
+OLD,Oldenburg & Bremen,Duchy of Oldenburg,single_polity,False,colonizable,10712
+OMS,Western Siberia (Tobolsk),Russian Empire,ne_admin1_nearest_anchor+remainder_nearest_anchor,True,colonizable,5836369
+OPO,Northern Portugal,Kingdom of Portugal,ne_admin1_nearest_anchor+remainder_nearest_anchor,True,colonizable,66317
+ORE,Western Kazakh Steppe (Turgai),Russian Empire,ne_admin1_nearest_anchor+remainder_nearest_anchor,True,colonizable,645179
+ORG,Oregon Country,British Colonial Empire,ne_admin1_nearest_anchor+remainder_nearest_anchor,True,colonizable,39341
+ORS,Orissa,British East India Company,ne_admin1_nearest_anchor+remainder_nearest_anchor,True,colonizable,178105
+OSA,Kansai (Kinai),Tokugawa Shogunate,ne_admin1_nearest_anchor+remainder_nearest_anchor,True,colonizable,40394
+OSL,Upper Silesia,German Confederation,ne_admin1_nearest_anchor+remainder_nearest_anchor,True,colonizable,29665
+OUD,Oudh (Lucknow),British East India Company,ne_admin1_nearest_anchor+remainder_nearest_anchor,True,colonizable,85222
+OUL,Ostrobothnia & Lapland,Russian Empire,ne_admin1_nearest_anchor+remainder_nearest_anchor,True,colonizable,712354
+PAL,Sicily,Kingdom of the Two Sicilies,ne_admin1_nearest_anchor+remainder_nearest_anchor,True,colonizable,19169
+PAN,Panama & Antioquia,Republic of New Granada,ne_admin1_nearest_anchor+remainder_nearest_anchor,True,colonizable,153460
+PAR,Île-de-France,Bourbon Kingdom of France,ne_admin1_nearest_anchor+remainder_nearest_anchor,True,colonizable,59936
+PAT,Patagonia,Argentine Confederation,ne_admin1_nearest_anchor+remainder_nearest_anchor,True,colonizable,2644
+PEK,Zhili & Beijing,Qing Dynasty,ne_admin1_nearest_anchor+remainder_nearest_anchor,True,colonizable,2283701
+PEL,Peloponnese & Aegean,Kingdom of Greece,anchor_snap_port,True,colonizable,58180
+PEN,Pennsylvania,United States of America,ne_admin1_nearest_anchor+remainder_nearest_anchor,True,colonizable,193441
+PES,Peshawar & Hazara,Sikh Empire,ne_admin1_containing_anchor,True,colonizable,76501
+PFZ,Bavarian Palatinate,Grand Duchy of Baden,voronoi_fallback_no_admin1,True,colonizable,8198
+PGO,Lower Burma (Pegu & Arakan),Burma,ne_admin1_nearest_anchor+remainder_nearest_anchor,True,colonizable,118700
+PIC,Picardy & Artois,Bourbon Kingdom of France,ne_admin1_nearest_anchor+remainder_nearest_anchor,True,colonizable,39516
+PIE,Piedmont,Kingdom of Sardinia,ne_admin1_nearest_anchor+remainder_nearest_anchor,True,colonizable,53273
+PLN,The Great Plains,United States of America,ne_admin1_containing_anchor,True,colonizable,316463
+POA,Southern Brazil,Riograndense Republic,single_polity,False,colonizable,361641
+POM,Pomerania,German Confederation,ne_admin1_nearest_anchor+remainder_nearest_anchor,True,colonizable,102922
+PRM,Parma,Duchy of Parma and Piacenza,single_polity,False,colonizable,12006
+PSN,Posen,German Confederation,ne_admin1_nearest_anchor+remainder_nearest_anchor,True,colonizable,51187
+QUE,Lower Canada (Quebec),British Colonial Empire,ne_admin1_nearest_anchor+remainder_nearest_anchor,True,colonizable,269967
+QUI,Ecuador (Quito),Republic of Ecuador,single_polity,False,colonizable,263126
+RAY,Rayalaseema (Ceded Districts),British East India Company,ne_admin1_nearest_anchor+remainder_nearest_anchor,True,colonizable,129961
+RHN,Rhine Province,German Confederation,ne_admin1_containing_anchor,True,colonizable,40720
+RIC,Virginia & Maryland,United States of America,ne_admin1_nearest_anchor+remainder_nearest_anchor,True,colonizable,293043
+RIO,Rio de Janeiro & Minas Gerais,Empire of Brazil,ne_admin1_nearest_anchor+remainder_nearest_anchor,True,colonizable,741122
+RIY,Nejd & Shammar,Emirate of Nejd,ne_admin1_nearest_anchor+remainder_nearest_anchor,True,colonizable,548479
+RMG,Romagna,Papal States,ne_admin1_nearest_anchor+remainder_nearest_anchor,True,colonizable,13583
+ROH,Rohilkhand & Rampur,British East India Company,ne_admin1_containing_anchor,True,colonizable,67686
+ROM,Lazio & Rome,Papal States,ne_admin1_nearest_anchor+remainder_nearest_anchor,True,colonizable,26535
+RUB,The Empty Quarter,Sultanate of Oman,ne_admin1_nearest_anchor+remainder_nearest_anchor,True,inhospitable,43333
+RUP,Rupert's Land,(British Empire),ne_admin1_containing_anchor,True,colonizable,1575308
+RWP,Rawalpindi & Potohar,Sikh Empire,anchor_snap_port,True,colonizable,24841
+SAE,The Libyan Desert,,modern_ne_admin1:Al Kufrah,True,inhospitable,455834
+SAH,The Western Sahara,,modern_ne_admin1:Murzuq,True,inhospitable,325261
+SAL,Macedonia,Ottoman Empire,ne_admin1_nearest_anchor+remainder_nearest_anchor,True,colonizable,47833
+SAM,Lower Volga & Astrakhan,Russian Empire,ne_admin1_nearest_anchor+remainder_nearest_anchor,True,colonizable,558773
+SAP,São Paulo & Paraná,Empire of Brazil,ne_admin1_nearest_anchor+remainder_nearest_anchor,True,colonizable,1299279
+SAV,Savoy & Nice,Kingdom of Sardinia,ne_admin1_nearest_anchor+remainder_nearest_anchor,True,colonizable,14473
+SCE,Sichuan East (Chongqing),Qing Dynasty,ne_admin1_nearest_anchor+remainder_nearest_anchor,True,colonizable,104143
+SCL,Central & Northern Chile,Republic of Chile,ne_admin1_nearest_anchor+remainder_nearest_anchor,True,colonizable,270005
+SCO,Lowland Scotland,United Kingdom,ne_admin1_nearest_anchor+remainder_nearest_anchor,True,colonizable,94260
+SDE,Shandong East,Qing Dynasty,ne_admin1_containing_anchor,True,colonizable,107595
+SEM,Semirechye,Kazakh Khanate,ne_admin1_nearest_anchor+remainder_nearest_anchor,True,colonizable,487461
+SEN,Senegambia & Western Sudan,(Bourbon Kingdom of France),anchor_snap_port,True,colonizable,92609
+SEO,Central Korea (Hanseong),Joseon,ne_admin1_nearest_anchor+remainder_nearest_anchor,True,colonizable,89314
+SFO,Alta California,Centralist Republic of Mexico,ne_admin1_nearest_anchor+remainder_nearest_anchor,True,colonizable,143267
+SGN,Cochinchina (Saigon),Nguyễn Dynasty,ne_admin1_nearest_anchor+remainder_nearest_anchor,True,colonizable,120823
+SHI,Fars & Persian Gulf Coast,Qajar Dynasty,ne_admin1_nearest_anchor+remainder_nearest_anchor,True,colonizable,284744
+SHK,Shikoku,Tokugawa Shogunate,ne_admin1_nearest_anchor+remainder_nearest_anchor,True,colonizable,27127
+SHN,Shan & Kachin States,Burma,ne_admin1_nearest_anchor+remainder_nearest_anchor,True,colonizable,178936
+SHX,Shanxi,Qing Dynasty,ne_admin1_nearest_anchor+remainder_nearest_anchor,True,colonizable,179774
+SIL,Lower Silesia,German Confederation,ne_admin1_nearest_anchor+remainder_nearest_anchor,True,colonizable,40636
+SIN,Kamchatka & Siberian North,Russian Empire,ne_admin1_nearest_anchor+remainder_nearest_anchor,True,colonizable,5534489
+SIV,Sivas,Ottoman Empire,ne_admin1_nearest_anchor+remainder_nearest_anchor,True,colonizable,186720
+SKJ,Southern Korea (Samnam),Joseon,ne_admin1_nearest_anchor+remainder_nearest_anchor,True,colonizable,77417
+SLH,Schleswig,Denmark,ne_admin1_containing_anchor,True,colonizable,17820
+SLO,Upper Hungary (Slovakia),Austrian Empire,ne_admin1_nearest_anchor+remainder_nearest_anchor,True,colonizable,104248
+SMO,Smolensk & Mogilev,Russian Empire,ne_admin1_nearest_anchor+remainder_nearest_anchor,True,colonizable,265470
+SMY,Western Anatolia (Aydin),Ottoman Empire,ne_admin1_nearest_anchor+remainder_nearest_anchor,True,colonizable,102219
+SND,Lower Sindh,British East India Company,ne_admin1_sindh_polygon,False,colonizable,107805
+SOF,Danube Bulgaria,Ottoman Empire,ne_admin1_nearest_anchor+remainder_nearest_anchor,True,colonizable,77419
+SOK,Sokoto Caliphate,Sokoto Caliphate,single_polity,False,colonizable,827358
+SPB,St Petersburg & Ingria,Russian Empire,ne_admin1_nearest_anchor+remainder_nearest_anchor,True,colonizable,619759
+SRB,Central Serbia,Principality of Serbia,ne_admin1_nearest_anchor+remainder_nearest_anchor,True,colonizable,39632
+SRD,Sardinia,Kingdom of Sardinia,ne_admin1_nearest_anchor+remainder_nearest_anchor,True,colonizable,41267
+STL,Missouri & Iowa,United States of America,ne_admin1_nearest_anchor+remainder_nearest_anchor,True,colonizable,579582
+STO,Svealand & Stockholm,United Kingdoms of Sweden and Norway,ne_admin1_nearest_anchor+remainder_nearest_anchor,True,colonizable,253159
+STU,Württemberg,Kingdom of Württemberg,single_polity,False,colonizable,32153
+STY,Styria & Carinthia,Austrian Empire,ne_admin1_nearest_anchor+remainder_nearest_anchor,True,colonizable,60747
+SUC,Eastern Bolivia (Chaco-Beni),Peru-Bolivian Confederation,ne_admin1_nearest_anchor+remainder_nearest_anchor,True,colonizable,1115838
+SUL,Sulawesi & the Moluccas,Dutch East Indies,ne_admin1_nearest_anchor+remainder_nearest_anchor,True,colonizable,153448
+SUM,Sumatra,Dutch East Indies,ne_admin1_nearest_anchor+remainder_nearest_anchor,True,colonizable,153438
+SWB,Bavarian Swabia & Oberpfalz,Kingdom of Bavaria,ne_admin1_containing_anchor,True,colonizable,24911
+SXN,Shanxi North,Qing Dynasty,ne_admin1_containing_anchor,True,colonizable,48156
+SXS,Shaanxi South,Qing Dynasty,ne_admin1_containing_anchor,True,colonizable,64768
+SYD,Eastern Australia,British Colonial Empire,ne_admin1_nearest_anchor+remainder_nearest_anchor,True,colonizable,284507
+SYL,Surma Valley & Sylhet,British East India Company,ne_admin1_nearest_anchor+remainder_nearest_anchor,True,colonizable,26276
+TAI,Taiwan,Qing Dynasty,ne_admin1_nearest_anchor+remainder_nearest_anchor,True,colonizable,46083
+TAN,Madagascar,Merina Kingdom,single_polity,False,colonizable,434056
+TEH,Tehran & Persian Iraq,Qajar Dynasty,ne_admin1_nearest_anchor+remainder_nearest_anchor,True,colonizable,270032
+TEX,Texas,Republic of Texas,single_polity,False,colonizable,483636
+THE,Thessaly & Epirus,Ottoman Empire,ne_admin1_nearest_anchor+remainder_nearest_anchor,True,colonizable,46694
+THU,Thuringia,Grand Duchy of Saxe-Weimar-Eisenach,single_polity,False,colonizable,5279
+TIF,Georgia & Ciscaucasia,Russian Empire,ne_admin1_nearest_anchor+remainder_nearest_anchor,True,colonizable,581883
+TKY,Tennessee & Kentucky,United States of America,ne_admin1_nearest_anchor+remainder_nearest_anchor,True,colonizable,153481
+TNK,Tonkin,Nguyễn Dynasty,ne_admin1_nearest_anchor+remainder_nearest_anchor,True,colonizable,127830
+TOH,Tohoku,Tokugawa Shogunate,ne_admin1_nearest_anchor+remainder_nearest_anchor,True,colonizable,108654
+TOM,Tomsk & Altai,Russian Empire,ne_admin1_nearest_anchor+remainder_nearest_anchor,True,colonizable,2262076
+TOR,Upper Canada (Ontario),(British Empire),ne_admin1_containing_anchor,True,colonizable,2170068
+TRB,Trebizond & Pontus,Ottoman Empire,anchor_snap_port,True,colonizable,56104
+TRD,Trøndelag & Northern Norway,United Kingdoms of Sweden and Norway,ne_admin1_nearest_anchor+remainder_nearest_anchor,True,colonizable,632677
+TRJ,Transjordan,Muhammad Ali Dynasty,ne_admin1_nearest_anchor+remainder_nearest_anchor,True,colonizable,87961
+TRP,Tripolitania & Cyrenaica,Ottoman Empire,ne_admin1_nearest_anchor+remainder_nearest_anchor,True,colonizable,34354
+TRS,Transylvania,Austrian Empire,ne_admin1_nearest_anchor+remainder_nearest_anchor,True,colonizable,95017
+TRV,The Highveld,,modern_ne_admin1:Gauteng,True,colonizable,21803
+TRZ,Transbaikalia & Amur,Russian Empire,ne_admin1_nearest_anchor+remainder_nearest_anchor,True,colonizable,1815391
+TUN,Tunis,Beylik of Tunis,single_polity,False,colonizable,121851
+TUS,Tuscany,Austrian Empire,ne_admin1_nearest_anchor+remainder_nearest_anchor,True,colonizable,42452
+TVN,Travancore & Cochin,British East India Company,ne_admin1_containing_anchor,True,colonizable,16139
+TYR,Tyrol & Vorarlberg,Austrian Empire,ne_admin1_nearest_anchor+remainder_nearest_anchor,True,colonizable,54086
+UKR,Kiev & Right-Bank Ukraine,Russian Empire,ne_admin1_nearest_anchor+remainder_nearest_anchor,True,colonizable,100508
+ULA,Mongolia,Qing Dynasty,ne_admin1_nearest_anchor+remainder_nearest_anchor,True,colonizable,1961007
+ULS,Ulster,United Kingdom,ne_admin1_nearest_anchor+remainder_nearest_anchor,True,colonizable,77158
+UMB,Umbria & the Marches,Papal States,anchor_snap_port,True,colonizable,24575
+URA,The Urals (Perm & Ufa),Russian Empire,ne_admin1_nearest_anchor+remainder_nearest_anchor,True,colonizable,2271203
+URU,Xinjiang,Qing Dynasty,ne_admin1_nearest_anchor+remainder_nearest_anchor,True,colonizable,4094082
+VAL,Valencia & Murcia,Kingdom of Spain,ne_admin1_nearest_anchor+remainder_nearest_anchor,True,colonizable,83280
+VAN,Van & Bitlis,Ottoman Empire,ne_admin1_nearest_anchor+remainder_nearest_anchor,True,colonizable,85401
+VBG,Karelia & Viipuri,Russian Empire,anchor_snap_port,True,colonizable,244890
+VEN,Venetia,Austrian Empire,anchor_snap_port,True,colonizable,34872
+VER,Veracruz & Gulf Coast,Centralist Republic of Mexico,ne_admin1_nearest_anchor+remainder_nearest_anchor,True,colonizable,294376
+VIE,Austria Proper,Austrian Empire,ne_admin1_nearest_anchor+remainder_nearest_anchor,True,colonizable,45150
+VIS,Visayas & Mindanao,Spanish Empire,ne_admin1_nearest_anchor+remainder_nearest_anchor,True,colonizable,205185
+VLD,Primorye & Vladivostok,Qing Dynasty,ne_admin1_nearest_anchor+remainder_nearest_anchor,True,colonizable,722798
+VOL,Volhynia & Podolia,Russian Empire,ne_admin1_nearest_anchor+remainder_nearest_anchor,True,colonizable,207002
+VTM,Northern New England,United States of America,ne_admin1_nearest_anchor+remainder_nearest_anchor,True,colonizable,82532
+WAL,Wales,United Kingdom,ne_admin1_nearest_anchor+remainder_nearest_anchor,True,colonizable,74985
+WAR,Mazovia & Warsaw,Russian Empire,ne_admin1_nearest_anchor+remainder_nearest_anchor,True,colonizable,97305
+WAU,Western Australia,British Colonial Empire,ne_admin1_nearest_anchor+remainder_nearest_anchor,True,colonizable,12225
+WBG,Western Bengal (Burdwan),British East India Company,ne_admin1_nearest_anchor+remainder_nearest_anchor,True,colonizable,96091
+WEX,Wessex & West Country,United Kingdom,ne_admin1_nearest_anchor+remainder_nearest_anchor,True,colonizable,27185
+WST,Westphalia,German Confederation,ne_admin1_nearest_anchor+remainder_nearest_anchor,True,colonizable,33636
+WUH,Hubei,Qing Dynasty,ne_admin1_nearest_anchor+remainder_nearest_anchor,True,colonizable,98024
+XIA,Shaanxi,Qing Dynasty,ne_admin1_nearest_anchor+remainder_nearest_anchor,True,colonizable,221715
+YAK,Yakutsk,Russian Empire,ne_admin1_nearest_anchor+remainder_nearest_anchor,True,inhospitable,13675064
+YAR,Upper Volga & Yaroslavl,Russian Empire,ne_admin1_nearest_anchor+remainder_nearest_anchor,True,colonizable,1023974
+YEM,Yemen & Asir,Imamate of Yemen,single_polity,False,colonizable,101733
+YEN,Yeniseysk (Central Siberia),Russian Empire,ne_admin1_nearest_anchor+remainder_nearest_anchor,True,colonizable,10240441
+YOR,Yorkshire,United Kingdom,ne_admin1_nearest_anchor+remainder_nearest_anchor,True,colonizable,59048
+YUC,Yucatán & Oaxaca,Centralist Republic of Mexico,ne_admin1_nearest_anchor+remainder_nearest_anchor,True,colonizable,190473
+ZAN,Zanzibar & Swahili Coast,Omani Slave Coast,single_polity,False,colonizable,64982
+ZHE,Zhejiang,Qing Dynasty,ne_admin1_nearest_anchor+remainder_nearest_anchor,True,colonizable,139952
+ZUR,Northern Switzerland,Swiss Confederation,single_polity,False,colonizable,73165

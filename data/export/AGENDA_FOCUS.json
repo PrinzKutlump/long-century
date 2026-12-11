@@ -1,0 +1,82 @@
+{
+ "GBR": [
+  "fleet",
+  "Keep the fleet ready"
+ ],
+ "FRA": [
+  "universities",
+  "Build a centre of learning"
+ ],
+ "PRU": [
+  "rail",
+  "Connect the Prussian provinces"
+ ],
+ "SAR": [
+  "rail",
+  "Connect the Piedmontese economy"
+ ],
+ "AUS": [
+  "schools",
+  "Teach across the provinces"
+ ],
+ "RUS": [
+  "rail",
+  "Extend the imperial railways"
+ ],
+ "USA": [
+  "factories",
+  "Expand American manufacturing"
+ ],
+ "OTT": [
+  "schools",
+  "Train a new generation"
+ ],
+ "CHI": [
+  "research",
+  "Develop technical expertise"
+ ],
+ "JAP": [
+  "research",
+  "Study new technologies"
+ ],
+ "PUN": [
+  "reserve",
+  "Build a treasury reserve"
+ ],
+ "PER": [
+  "schools",
+  "Expand public education"
+ ],
+ "EGY": [
+  "irrigation",
+  "Improve irrigation"
+ ],
+ "ETH": [
+  "schools",
+  "Expand public education"
+ ],
+ "BRA": [
+  "irrigation",
+  "Improve agricultural output"
+ ],
+ "MEX": [
+  "reserve",
+  "Rebuild the treasury"
+ ],
+ "BEL": [
+  "factories",
+  "Expand Belgian manufacturing"
+ ],
+ "CHL": [
+  "reserve",
+  "Build a treasury reserve"
+ ],
+ "PEU": [
+  "irrigation",
+  "Develop agriculture"
+ ],
+ "SIA": [
+  "schools",
+  "Expand public education"
+ ]
+}

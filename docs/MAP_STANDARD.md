@@ -2,6 +2,8 @@
 
 Ticket MAPSTD1 #389, ledger B81, owner request #388. The owner said (29 Nov 2026): the game is played on the map, everything else comes later, and the current map is "bare bone and not up to standards". This page says in numbers what "good" means, so the map tickets can be built and checked against it. Anything not on the map waits behind it in M1.
 
+> **Godot (owner, 5 Dec 2026, ledger B122 and B123, #730; reworked by GD31 #733).** The 16 checks in §2 are the acceptance standard for the Godot map (GD3, GD4, GD28) and Gate 1 (GD5). §1 describes the JS map and is a **JS reference** record; §5 gives the Godot order.
+
 ## 1. Why the map looks cartoonish today (the real causes)
 
 | What the owner sees | Real cause | Fix (ticket) |
@@ -38,13 +40,13 @@ Ticket MAPSTD1 #389, ledger B81, owner request #388. The owner said (29 Nov 2026
 
 ### Data
 15. **Province count.** Provinces move towards the historical count (about 400); the map must still meet lines 9 to 12 at that count (HP2 #148 tests it). Old saves load (SAVEMIG1 #353).
-16. **Probes.** `tools/map_probe.py` and `tools/tap_probe.py` run on the PixiJS map in CI and check: no label overlaps, no fleet on land, no rail across water, tap hits the right province.
+16. **Probes.** Godot scene tests for the map (GD3, GD4; JS reference: `tools/map_probe.py` and `tools/tap_probe.py`) run in CI and check: no label overlaps, no fleet on land, no rail across water, tap hits the right province.
 
 ## 3. What to copy from other games (research, 29 Nov 2026 and earlier reviews)
 - **Victoria 3** draws the world with shaded terrain and soft, thin borders, and gives every Lens its own map mode with a list twin (Paradox dev diary 29). We copy the terrain-under-colour look and the lens-with-list idea.
 - **Europa Universalis IV** colours provinces by effectiveness of an investment and builds from the map (EU4 macrobuilder dev diaries). Already in BUILD2.
 - **Civilization VI** shows good and blocked spots before you choose (Civilopedia on district placement). Used by the Build lens.
-- **PixiJS on mid-range Android:** keep draw calls low, reuse sprites and text objects, cache static layers as textures, use a lower resolution on weak phones (PixiJS performance tips; M0 retro research). These are MAPPERF1 and MAPPERF2.
+- **Godot on mid-range Android:** one shader for the province fill, few draw calls, reused nodes for pieces and labels, static layers baked to textures, a lower render scale on weak phones. Measured at Gate 1 (GD5). JS reference: the same advice for PixiJS was MAPPERF1 and MAPPERF2.
 - **Still to check in detail before MAP1 is reviewed:** how Victoria 3 and Humankind label nations on curves, and one phone strategy game's map at middle zoom.
 
 ## 3b. Owner's reference pictures (29 Nov 2026)
@@ -69,6 +71,9 @@ All three use the same real shapes and terrain data; only the look differs. AI S
 Recommendation: **B at middle and close zoom, with A's paper edge and sea at far zoom** (a mix of B and A), because the owner asked for terrain and a natural feel, and the UI is already paper and ink.
 
 ## 5. Order of work (map first)
+
+In Godot: GD3 (province map, taps), GD4 (borders, labels, relief, tilt), GD5 (A56 test), then GD28 (pieces, railways, buildings) after the war and building modules are ported. The list below is the JS order (**JS reference**).
+
 1. Save fixed (SAVEBUG1 #372) and the measure tools (FPS1 #364), because nothing can be judged without them.
 2. The real map: PB4 #14, MAPDATA1 #144, MAP1 #114, MAPLOOK1 #374, MAPFEEL1 #373, MAPPERF1 #349, MAPPERF2 #350, NAVBUG1 #379, RAILBUG1 #380.
 3. Calm screen: UIDENSITY1 #375, so the map has the room.

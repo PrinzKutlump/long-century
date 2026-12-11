@@ -1,0 +1,11 @@
+{
+ "$set": [
+  "USA",
+  "ARG",
+  "BRA",
+  "URU",
+  "CHL",
+  "TEX",
+  "CSA"
+ ]
+}

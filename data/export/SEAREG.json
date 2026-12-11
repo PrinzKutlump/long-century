@@ -1,0 +1,65 @@
+{
+ "nort": {
+  "$ref": "SEAREGS/0"
+ },
+ "balt": {
+  "$ref": "SEAREGS/1"
+ },
+ "bisc": {
+  "$ref": "SEAREGS/2"
+ },
+ "wmed": {
+  "$ref": "SEAREGS/3"
+ },
+ "cmed": {
+  "$ref": "SEAREGS/4"
+ },
+ "adri": {
+  "$ref": "SEAREGS/5"
+ },
+ "emed": {
+  "$ref": "SEAREGS/6"
+ },
+ "blks": {
+  "$ref": "SEAREGS/7"
+ },
+ "redg": {
+  "$ref": "SEAREGS/8"
+ },
+ "afat": {
+  "$ref": "SEAREGS/9"
+ },
+ "eafr": {
+  "$ref": "SEAREGS/10"
+ },
+ "indi": {
+  "$ref": "SEAREGS/11"
+ },
+ "seas": {
+  "$ref": "SEAREGS/12"
+ },
+ "chin": {
+  "$ref": "SEAREGS/13"
+ },
+ "aust": {
+  "$ref": "SEAREGS/14"
+ },
+ "arct": {
+  "$ref": "SEAREGS/15"
+ },
+ "naat": {
+  "$ref": "SEAREGS/16"
+ },
+ "napa": {
+  "$ref": "SEAREGS/17"
+ },
+ "carb": {
+  "$ref": "SEAREGS/18"
+ },
+ "saat": {
+  "$ref": "SEAREGS/19"
+ },
+ "sapa": {
+  "$ref": "SEAREGS/20"
+ }
+}

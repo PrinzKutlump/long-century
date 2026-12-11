@@ -1,0 +1,8 @@
+{
+ "id": "B74",
+ "ask": "M0 retrospective: what went wrong, what worked, changes for M1 to M4 (owner's audit prompt)",
+ "status": "done",
+ "note": "from owner, Claude chat 29 Nov 2026, #344; ticket #345, PR #347: docs/retro/M0_RETRO.md",
+ "nosrc": true,
+ "done": "2026-11-29"
+}

@@ -1,0 +1,8 @@
+{
+ "id": "B26",
+ "ask": "Whole future plan streamlined into features, mechanics and tickets; nothing forgotten or missed",
+ "status": "done",
+ "note": "from owner, Claude chat 27 Nov 2026; docs/ROADMAP.md merged in PR #103; tools/coord.py audit checks plan coverage",
+ "done": "2026-11-27",
+ "nosrc": true
+}

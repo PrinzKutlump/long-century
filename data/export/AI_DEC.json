@@ -1,0 +1,15 @@
+{
+ "tanzimat": 0.05,
+ "corn": 0.03,
+ "serfs": 0.02,
+ "zoll": 0.2,
+ "monroe": 0.05,
+ "destiny": 0.05,
+ "meiji": 0.04,
+ "bank": 0.05,
+ "annex": 0.02,
+ "italy": 0.1,
+ "germany": 0.1,
+ "const": 0.003,
+ "slavery": 0.004
+}

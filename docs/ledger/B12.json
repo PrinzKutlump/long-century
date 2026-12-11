@@ -1,0 +1,7 @@
+{
+ "id": "B12",
+ "ask": "Mobilisation strength and general selection",
+ "status": "done",
+ "probe": "mil.js::mobili",
+ "done": "2026-11-25"
+}

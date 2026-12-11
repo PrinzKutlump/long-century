@@ -1,0 +1,235 @@
+[
+  {
+    "name": "preview",
+    "region": "brit",
+    "target": "LON",
+    "dry": true,
+    "recruit": false,
+    "before": {
+      "t": 12,
+      "seed": 7,
+      "player": "HOM",
+      "c": {"HOM":{"tag":"HOM","cap":"LON","war":[],"ally":[],"tech":{},"rdest":"res"}},
+      "armies": [
+        {
+          "id": "a1",
+          "o": "HOM",
+          "loc": "MID",
+          "u": [{"k":"inf","str":1,"org":1},{"k":"inf","str":1,"org":1},{"k":"cav","str":1,"org":1}],
+          "naval": false,
+          "dest": null,
+          "path": [],
+          "eta": 0,
+          "siege": 0,
+          "gen": null,
+          "th": "brit"
+        }
+      ],
+      "msgs": [],
+      "wars": [],
+      "prov": {
+        "MID": {"id":"MID","n":"MID","o":"HOM","ctl":"HOM","t":"p","rail":0,"fort":0,"pop":100,"x":0,"y":0},
+        "LON": {"id":"LON","n":"LON","o":"HOM","ctl":"HOM","t":"p","rail":0,"fort":0,"pop":100,"x":10,"y":0}
+      },
+      "nextArmyId": 2
+    },
+    "objectives": [["LON","LON"],["MID","MID"]],
+    "result": {"ok":1,"n":1,"eta":1,"txt":""},
+    "after": {
+      "t": 12,
+      "seed": 7,
+      "player": "HOM",
+      "c": {"HOM":{"tag":"HOM","cap":"LON","war":[],"ally":[],"tech":{},"rdest":"res"}},
+      "armies": [
+        {
+          "id": "a1",
+          "o": "HOM",
+          "loc": "MID",
+          "u": [{"k":"inf","str":1,"org":1},{"k":"inf","str":1,"org":1},{"k":"cav","str":1,"org":1}],
+          "naval": false,
+          "dest": null,
+          "path": [],
+          "eta": 0,
+          "siege": 0,
+          "gen": null,
+          "th": "brit"
+        }
+      ],
+      "msgs": [],
+      "wars": [],
+      "prov": {
+        "MID": {"id":"MID","n":"MID","o":"HOM","ctl":"HOM","t":"p","rail":0,"fort":0,"pop":100,"x":0,"y":0},
+        "LON": {"id":"LON","n":"LON","o":"HOM","ctl":"HOM","t":"p","rail":0,"fort":0,"pop":100,"x":10,"y":0}
+      },
+      "nextArmyId": 3
+    }
+  },
+  {
+    "name": "split and march",
+    "region": "brit",
+    "target": "LON",
+    "dry": false,
+    "recruit": false,
+    "before": {
+      "t": 12,
+      "seed": 7,
+      "player": "HOM",
+      "c": {"HOM":{"tag":"HOM","cap":"LON","war":[],"ally":[],"tech":{},"rdest":"res"}},
+      "armies": [
+        {
+          "id": "a3",
+          "o": "HOM",
+          "loc": "MID",
+          "u": [{"k":"inf","str":1,"org":1},{"k":"inf","str":1,"org":1},{"k":"cav","str":1,"org":1}],
+          "naval": false,
+          "dest": null,
+          "path": [],
+          "eta": 0,
+          "siege": 0,
+          "gen": null,
+          "th": "brit"
+        }
+      ],
+      "msgs": [],
+      "wars": [],
+      "prov": {
+        "MID": {"id":"MID","n":"MID","o":"HOM","ctl":"HOM","t":"p","rail":0,"fort":0,"pop":100,"x":0,"y":0},
+        "LON": {"id":"LON","n":"LON","o":"HOM","ctl":"HOM","t":"p","rail":0,"fort":0,"pop":100,"x":10,"y":0}
+      },
+      "nextArmyId": 4
+    },
+    "objectives": [["LON","LON"],["MID","MID"]],
+    "result": {"ok":1,"n":1,"eta":1,"txt":""},
+    "after": {
+      "t": 12,
+      "seed": 7,
+      "player": "HOM",
+      "c": {"HOM":{"tag":"HOM","cap":"LON","war":[],"ally":[],"tech":{},"rdest":"res"}},
+      "armies": [
+        {
+          "id": "a3",
+          "o": "HOM",
+          "loc": "MID",
+          "u": [{"k":"inf","str":1,"org":1},{"k":"cav","str":1,"org":1}],
+          "naval": false,
+          "dest": null,
+          "path": [],
+          "eta": 0,
+          "siege": 0,
+          "gen": null,
+          "th": "brit"
+        },
+        {
+          "id": "a4",
+          "o": "HOM",
+          "loc": "MID",
+          "u": [{"k":"inf","str":1,"org":1}],
+          "naval": false,
+          "dest": "LON",
+          "path": ["LON"],
+          "eta": 1,
+          "siege": 0,
+          "gen": null,
+          "th": "res",
+          "xf": {"to":"LON","t":12}
+        }
+      ],
+      "msgs": [],
+      "wars": [],
+      "prov": {
+        "MID": {"id":"MID","n":"MID","o":"HOM","ctl":"HOM","t":"p","rail":0,"fort":0,"pop":100,"x":0,"y":0},
+        "LON": {"id":"LON","n":"LON","o":"HOM","ctl":"HOM","t":"p","rail":0,"fort":0,"pop":100,"x":10,"y":0}
+      },
+      "nextArmyId": 5
+    }
+  },
+  {
+    "name": "route recruitment",
+    "region": "brit",
+    "target": "LON",
+    "dry": false,
+    "recruit": true,
+    "before": {
+      "t": 12,
+      "seed": 7,
+      "player": "HOM",
+      "c": {
+        "HOM": {
+          "tag": "HOM",
+          "cap": "LON",
+          "war": [],
+          "ally": [],
+          "tech": {},
+          "rdest": "res",
+          "recq": [{"k":"inf","pid":"MID","left":{}}]
+        }
+      },
+      "armies": [
+        {
+          "id": "a5",
+          "o": "HOM",
+          "loc": "MID",
+          "u": [{"k":"inf","str":1,"org":1},{"k":"inf","str":1,"org":1},{"k":"cav","str":1,"org":1}],
+          "naval": false,
+          "dest": null,
+          "path": [],
+          "eta": 0,
+          "siege": 0,
+          "gen": null,
+          "th": "brit"
+        }
+      ],
+      "msgs": [],
+      "wars": [],
+      "prov": {
+        "MID": {"id":"MID","n":"MID","o":"HOM","ctl":"HOM","t":"p","rail":0,"fort":0,"pop":100,"x":0,"y":0},
+        "LON": {"id":"LON","n":"LON","o":"HOM","ctl":"HOM","t":"p","rail":0,"fort":0,"pop":100,"x":10,"y":0}
+      },
+      "nextArmyId": 6
+    },
+    "objectives": [["LON","LON"],["MID","MID"]],
+    "result": null,
+    "after": {
+      "t": 12,
+      "seed": 7,
+      "player": "HOM",
+      "c": {"HOM":{"tag":"HOM","cap":"LON","war":[],"ally":[],"tech":{},"rdest":"res","recq":[]}},
+      "armies": [
+        {
+          "id": "a5",
+          "o": "HOM",
+          "loc": "MID",
+          "u": [{"k":"inf","str":1,"org":1},{"k":"inf","str":1,"org":1},{"k":"cav","str":1,"org":1}],
+          "naval": false,
+          "dest": null,
+          "path": [],
+          "eta": 0,
+          "siege": 0,
+          "gen": null,
+          "th": "brit"
+        },
+        {
+          "id": "a6",
+          "o": "HOM",
+          "loc": "MID",
+          "u": [{"k":"inf","str":0.6,"org":0.5}],
+          "naval": false,
+          "dest": "LON",
+          "path": ["LON"],
+          "eta": 1,
+          "siege": 0,
+          "gen": null,
+          "th": "res",
+          "xf": {"to":"LON","t":12}
+        }
+      ],
+      "msgs": [],
+      "wars": [],
+      "prov": {
+        "MID": {"id":"MID","n":"MID","o":"HOM","ctl":"HOM","t":"p","rail":0,"fort":0,"pop":100,"x":0,"y":0},
+        "LON": {"id":"LON","n":"LON","o":"HOM","ctl":"HOM","t":"p","rail":0,"fort":0,"pop":100,"x":10,"y":0}
+      },
+      "nextArmyId": 7
+    }
+  }
+]

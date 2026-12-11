@@ -1,5 +1,7 @@
 # Frontend plan: map, menus, icons, graphics (UIPLAN1, ledger B99)
 
+> **Godot (owner, 5 Dec 2026, ledger B122 and B123, #730; reworked by GD31 #733).** The look, the principles (§2) and the work packages (§5) stand; they are now built as Godot scenes in GDScript on one Theme, in phase G4 of [GODOT_PLAN.md](GODOT_PLAN.md). §3 is the Godot architecture. Each FE package names its Godot ticket in §5; the FE issues stay paused until that ticket opens ([GODOT_TICKET_MAP.md](GODOT_TICKET_MAP.md)).
+
 Status: **approved by the owner, 4 Dec 2026 (ledger B100)**; written by Claude Opus. To be carried out by a **Sonnet lead** that hands work packages to **Haiku and Sonnet agents**.
 Read with `docs/FIGMA.md` (design rules and v3 look), `docs/MAP_STANDARD.md` (16 map checks), `docs/LANDSCAPE.md` (layout budgets) and `CLAUDE.md` (coding rules).
 
@@ -17,7 +19,7 @@ Goal: the player opens the game on the Galaxy A56 and sees a living Victorian at
 | Victoria 3 dev diary 74 | Map mode transitions fade; colour-blind modes; more information exposed in lists. | 200 ms fade between lenses; three colour-blind palettes. |
 | Civilization VI interviews (Firaxis) | Keep the game on the map; pull gameplay out of panels into the map; distinct silhouettes keep units readable. | Units as shaped seals; map-first sheets. |
 | Imperator: Rome border work (Intel paper) and hobby renderers | Smooth borders from distance fields need very large textures and can stutter when a province changes owner. | We have vector shapes: precomputed polylines, no 8k textures. |
-| PixiJS v8 docs | Culling is built in but off by default; BitmapText for text that changes often; spritesheets cut texture swaps; filters are expensive. | Cull map layers; BitmapText for numbers on the map; one atlas per layer; no runtime filters on the map. |
+| PixiJS v8 docs (JS reference) and Godot 2D docs | Culling, few texture swaps and cheap text decide frame time on a phone; full-screen post effects are expensive. | Godot: one province shader instead of many meshes, visibility culling, MSDF fonts for map labels, one atlas per layer, no full-screen post effects on the map. |
 | Mobile HUD guidance (Epic, thumb-zone research) | About 5 to 6 active controls; primary actions where thumbs reach; in landscape that is the side edges and the bottom. | Rail left, speed and dispatch bottom, sheet actions at the sheet bottom; at most 6 map controls. |
 
 Sources: see section 9.
@@ -39,23 +41,22 @@ Sources: see section 9.
 
 ---
 
-## 3. Target architecture (what the code will look like)
+## 3. Target architecture in Godot (what the code will look like)
 
-- **Tokens:** `src/styles/tokens.css` holds every colour, gradient, radius, spacing and font as CSS custom properties, Day and Night sets, generated from the Figma variables. No hex colour in any other CSS file after FE1.
-- **UI kit:** `src/ui_kit.js` and `src/ui_kit.css` build the Figma v3 components as small functions returning DOM nodes: `plate()`, `medallion()`, `indexTabs()`, `gauge()`, `ribbon()`, `sheet()`, `row()`, `chevronSeal()`, `dial()`, `tooltip()`, `dispatch()`, `legend()`.
-Screens are composed only from these.
-- **Shell:** one layout module (rail, top bar, map viewport, sheet host, dispatch line, speed) replaces the old jump bar and page system.
-- **Map:** PixiJS layers in a fixed order: sea, land fill (province palette), relief (near), paper symbols (far), borders, rail and roads, labels, buildings, units, selection, paths. Each layer states which zoom levels draw it. Map modes change only the province palette and legend.
-- **Icons:** original SVGs drawn in Figma, stored in `assets/icons/*.svg`, built into one sprite (DOM) and one texture atlas (PixiJS) by `tools/icons_build.mjs`.
-- **New files** must be added to `vite.config.js`, `build.mjs` and `build.py` (CLAUDE.md). Files under 600 lines, lines under 300 characters.
-- **Engine untouched.** All packages are presentation only: both state hash pins stay unchanged. Explanations for tooltips come from read-only functions; if one is missing, the package stops and asks for an engine ticket.
-
----
+- **Theme:** one Godot `Theme` resource (`godot/ui/theme/long_century.tres`) holds every colour, style box, radius, spacing and font, with Day and Night variants generated from the Figma variables by a tool in `tools/`. No colour literal in a scene or script outside the theme (a CI grep check). JS reference: `tokens.css`.
+- **UI kit:** the 12 Figma v3 components as small reusable scenes in `godot/ui/kit/`: `Plate`, `Medallion`, `IndexTabs`, `Gauge`, `Ribbon`, `Sheet`, `Row`, `ChevronSeal`, `Dial`, `Tooltip`, `Dispatch`, `Legend`. Screens are composed only from these.
+- **Shell:** one scene `godot/ui/shell.tscn` (rail, top bar, map viewport, sheet host, dispatch line, speed) with safe-area margins from `DisplayServer`. There are no old pages to replace.
+- **Map:** `godot/map/`: one shader draws the 16-bit province-ID texture with a palette texture (a map-mode change is one palette update); then layers as `CanvasLayer`/`Node2D` children in a fixed order: relief (near), paper symbols (far), borders, rail and roads, labels, buildings, units, selection, paths. Each layer states which zoom levels draw it. The gentle tilt is a camera over a flat plane (GODOT_PLAN §3.2).
+- **Icons:** original SVGs drawn in Figma, stored in `assets/icons/*.svg`, imported by Godot at fixed sizes into one atlas.
+- **Text:** every string through the string table, exported to Godot translation CSV (GD18); fonts as `FontFile` with OFL licences.
+- **Data in, orders out:** screens read only the `CampaignView` snapshot and send orders only through `ExecCommand` (GODOT_PLAN §3.1). Explanations for tooltips come from read-only C# functions; if one is missing, the package stops and asks for a simulation ticket.
+- Files under 600 lines, lines under 300 characters. A new scene needs no build list: Godot finds it.
+- **Simulation untouched.** All packages are presentation only: the lockstep parity result and the JS hash pins stay unchanged.
 
 ## 4. Agents and how work is split
 
 **Sonnet lead (one session):** owns this plan, claims tickets, writes each brief (about 300 words, pointing at the ticket),
-starts agents, reviews every PR against the acceptance checks, runs the touched tests and `tools/layout_check.py`, takes at most one screenshot per review, merges nothing (the owner merges).
+starts agents, reviews every PR against the acceptance checks, runs the touched tests and the Godot layout scene test (GD18; JS reference: `tools/layout_check.py`), takes at most one screenshot per review, merges nothing (the owner merges).
 
 **Haiku agents (H):** mechanical, fully specified work: token conversion, file moves, wiring rows to existing components, probes and tests from a spec, build scripts, docs. Rule for Haiku: never invent a design or a value; if the spec does not say, stop and report.
 
@@ -63,7 +64,7 @@ starts agents, reviews every PR against the acceptance checks, runs the touched 
 
 **Design (D):** a Sonnet agent with the Figma tools draws missing frames and icons first; the owner approves in Figma; only then code starts.
 
-**Concurrency:** at most 3 agents at once, each in its own worktree and `t/fe<n>-<slug>` branch. Map packages never run two at a time (same files).
+**Concurrency:** at most 3 agents at once, each in its own worktree and `t/gd<n>-<slug>` branch (FE packages are done inside their GD ticket). Map packages never run two at a time (same files).
 
 **Escalate to the owner** (plain words, options with pros and cons): any change to how the game plays, any new screen not in Figma, any licence question, any budget miss on the A56.
 
@@ -71,12 +72,12 @@ starts agents, reviews every PR against the acceptance checks, runs the touched 
 
 **Brief template (lead to agent):**
 ```
-Ticket #<n> FE<k> <title>. Branch t/fe<k>-<slug> in your own worktree.
-Read: docs/FRONTEND_PLAN.md section 5, row FE<k>; docs/FIGMA.md; CLAUDE.md source rules.
-Figma frame: <link or "none">. Files you may change: <list>.
-Do: <3-6 steps>. Do not: change engine files, invent colours or sizes, read whole src files.
-Done when: <acceptance checks from the row>. Tests: <node test_x.js>, python3 tools/layout_check.py.
-PR: Closes #<n>, Ledger: B99, hash unchanged, one screenshot at 915x412.
+Ticket #<n> GD<m> (FE<k>) <title>. Branch t/gd<m>-<slug> in your own worktree.
+Read: docs/FRONTEND_PLAN.md section 3 and section 5, row FE<k>; docs/FIGMA.md; GODOT_PLAN.md section 7.
+Figma frame: <link or "none">. Files you may change: <list under godot/>.
+Do: <3-6 steps>. Do not: change sim/ or the JS reference, invent colours or sizes.
+Done when: <acceptance checks from the row>. Tests: the Godot scene test for the screen, layout test at both sizes.
+PR: Closes #<n>, Ledger: B99, JS hash unchanged, parity unchanged, one screenshot at 915x412.
 ```
 
 ---
@@ -84,6 +85,8 @@ PR: Closes #<n>, Ledger: B99, hash unchanged, one screenshot at 915x412.
 ## 5. Work packages
 
 Size: S (under a day of agent work), M (one to two days), L (split before starting). Agent: H Haiku, S Sonnet, D design in Figma.
+
+**Godot tickets:** FE0–FE8 in GD18 (UI foundation and shell); FE11 in GD3, FE12–FE14 and FE16 in GD4 (map); FE15 in GD28 (markers); FE9, FE17, FE18 in GD19; FE20, FE22 in GD20; FE19, FE21 in GD21; FE10, FE23 in GD23; FE24 in GD24; FE28 in GD5 and GD30; after parity FE25 and FE26 accessibility (GD112) and FE27 motion (GD109); FE29 is not needed (no old pages in Godot). **JS reference note:** cells below that name CSS, DOM, `ui_kit.js`, BitmapText, the PixiJS atlas, `ui_audio.js`, `execCommand` or `tools/layout_check.py` read in Godot as the Theme, kit scenes, MSDF fonts, the Godot icon atlas, the Godot audio bus, `ExecCommand` and the Godot layout scene test (§3).
 
 ### Phase A: foundations
 | ID | Package | Agent | Size | Needs | Done when |
@@ -145,7 +148,7 @@ Size: S (under a day of agent work), M (one to two days), L (split before starti
 4. **Phase D** in the order 17, 18, 19, then 20 to 24 as frames are approved.
 5. **Phase E.**
 
-**Gate P (presentation sign-off, MASTER_PLAN 3.0):** after FE16 and FE19: an APK on the A56;
+**Gate P (presentation sign-off):** in Godot this is Gate 1 for the map (GD5) and the G4 screen check for the sheets: a Godot APK on the A56;
  the owner plays 30 minutes and answers yes or no to: map looks like a Victorian atlas; pan and zoom feel smooth; a new player finds treasury, a threat and a province owner in five seconds; any action within two taps.
 No Phase E work before the yes.
 
@@ -153,10 +156,10 @@ No Phase E work before the yes.
 
 ## 7. Checks every PR must pass
 
-- Hash pins unchanged (presentation only). Report format of CLAUDE.md.
-- `python3 tools/layout_check.py` at 915x412 and 640x360; `python3 tools/vite_smoke.py` when a file is added.
+- JS hash pins and the lockstep parity result unchanged (presentation only). Report format of CLAUDE.md.
+- The Godot layout scene test (GD18) at 915x412 and 640x360.
 - Tap targets 44 px, text 14 px (labels 11 px minimum), map share and chrome share rules.
-- No hex colour outside `tokens.css`; no font outside the three OFL families; no icon not in `assets/icons/`.
+- No colour literal outside the Theme; no font outside the three OFL families; no icon not in `assets/icons/`.
 - One screenshot at 915x412 in the PR; the lead compares it with the Figma frame.
 - Assets: only original, AI with prompt recorded, CC0 or public domain (`docs/ASSETS.md`). Icon sets under CC BY (for example game-icons.net) are not allowed; draw our own.
 
@@ -166,12 +169,12 @@ No Phase E work before the yes.
 
 | Risk | Answer |
 |---|---|
-| Codex and the FE lead build the same map code | Lead checks claims first; FE map rows are specs for existing tickets |
+| Two agents build the same map code | Lead checks claims first; FE map rows are specs inside GD3, GD4 and GD28 |
 | Haiku makes subtle layout mistakes | Haiku gets only fully specified rows; lead reviews every PR with one screenshot |
-| PixiJS too slow on the A56 with relief, symbols and labels | Culling, atlases, BitmapText, no filters; FE28 measures; Godot stays the fallback (B20) |
+| Godot map too slow on the A56 with relief, symbols and labels | One shader, culling, atlases, MSDF labels, no post effects; GD5 measures at Gate 1 and the renderer is fixed before anything else |
 | Free Figma plan: 3 pages, one colour mode per collection | Keep 2 pages (Design System, Screens); Day and Night as two collections |
 | Ornament creeps into lists and slows reading | Ornament budget in every review |
-| Old pages break done features when removed | FE29 runs last, behind the done-feature CI probe |
+| A done JS feature is missing in Godot | GD29 audits every done ledger row before the switch (Gate 3) |
 
 ---
 

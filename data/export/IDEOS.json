@@ -1,0 +1,37 @@
+{
+ "REA": {
+  "n": "Reactionary",
+  "c": "#5a4636",
+  "y": 0
+ },
+ "CON": {
+  "n": "Conservative",
+  "c": "#3f6f8f",
+  "y": 0
+ },
+ "LIB": {
+  "n": "Liberal",
+  "c": "#d4a537",
+  "y": 0
+ },
+ "SOC": {
+  "n": "Socialist",
+  "c": "#c0507a",
+  "y": 1848
+ },
+ "ANL": {
+  "n": "Anarcho-liberal",
+  "c": "#8a9a5b",
+  "y": 1848
+ },
+ "COM": {
+  "n": "Communist",
+  "c": "#8b1a1a",
+  "y": 1875
+ },
+ "FAS": {
+  "n": "Fascist",
+  "c": "#3a3a3a",
+  "y": 1905
+ }
+}

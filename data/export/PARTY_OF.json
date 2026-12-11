@@ -1,0 +1,37 @@
+{
+ "REA": {
+  "econ": "inter",
+  "trade": "prot",
+  "cit": "culture"
+ },
+ "CON": {
+  "econ": "inter",
+  "trade": "prot",
+  "cit": "limited"
+ },
+ "LIB": {
+  "econ": "laissez",
+  "trade": "free",
+  "cit": "res"
+ },
+ "SOC": {
+  "econ": "state",
+  "trade": "prot",
+  "cit": "res"
+ },
+ "ANL": {
+  "econ": "laissez",
+  "trade": "free",
+  "cit": "res"
+ },
+ "COM": {
+  "econ": "planned",
+  "trade": "prot",
+  "cit": "res"
+ },
+ "FAS": {
+  "econ": "state",
+  "trade": "prot",
+  "cit": "culture"
+ }
+}

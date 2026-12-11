@@ -9,6 +9,7 @@ Owner ask 29 Nov 2026, ledger B73. Short on purpose: agents read it by section, 
 | Plan, triage, review PRs, docs, ledger, stress tier | Claude (this Project, cloud) | claude.ai | Reads GitHub by API; cheap for reading and judging |
 | Small engine or UI tickets, one file at a time | Codex (cloud) | chatgpt.com/codex | Opens PRs by connector; automatic review on every PR |
 | Work that needs the owner's PC (Windows builds, `adb`, git cleanup) | Claude Code (Code tab, Documents\long-century) | owner's PC | Has the files and a shell; use `py -3` for Python |
+| Small, well-bounded tickets labelled `for:kimi` (docs, tests, one UI file, data checks) | Kimi (Moonshot, GitHub connection) | kimi.com | Opens PRs by its GitHub connection; start at `docs/KIMI_START.md`; Claude audits every PR; no engine change until its first two PRs are accepted |
 | Art, audio, data packs, big generated assets | Google AI Studio | aistudio.google.com | Cannot push; delivers a zip, Claude or Codex opens the PR |
 | Phone playtests, merges, repo settings | Owner | A56 and GitHub | Nobody else can |
 
@@ -61,6 +62,10 @@ Rule (owner, 5 Dec 2026): Haiku is the default; Sonnet only where the work needs
 
 Briefs: about 300 words. Ticket number, files, acceptance checks, "run only tests for touched files", report in 100 to 150 words. Read-only searches go to the Explore agent. Run agents in parallel only when their ticket Files do not overlap. A failed ticket is retried once with a sharper brief, then moved up one label; never looped.
 
+### Repo agent definitions and the read guard (AGT1, #712)
+
+`.claude/agents/` routes Claude Code sessions the same way without restating prompts: `searcher` and `test-runner` on haiku, `implementer` and `reviewer` on sonnet, each under 30 lines. `.claude/settings.json` installs a `PreToolUse` hook, `.claude/hooks/read_guard.mjs`, that denies a Read of a whole `src/*.js` file (no offset or limit) and a `cat` of one, and points at `tools/fn.py`; line-range reads pass. The hook is local policy, not a substitute for review.
+
 ## 7. Unattended loop (works without the owner)
 
 Scheduled Claude tasks run the loop; each run is a fresh session and reads only the board, the ledger and its own ticket.
@@ -70,6 +75,7 @@ Scheduled Claude tasks run the loop; each run is a fresh session and reads only 
 | Morning triage | sonnet (judgement), Haiku subagents for lookups | `coord.py audit`, turns `owner-ask` issues and inbox files into ledger rows and tickets with a `model:` label, refreshes the board |
 | Ticket worker | sonnet orchestrator; Haiku subagents do searches, test runs, `model:haiku` tickets | Claims the first Ready ticket labelled `for:claude` that passes the safe-lane test, one ticket per run, opens the PR |
 | PR audit | sonnet (Haiku gathers CI status) | Audits each open PR against its ticket's acceptance checks and comments the result |
+| Routing stats (weekly, with triage) | — | `tools/agent_stats.py` prints one table of merged, reworked and rejected PRs per `model:` label and ticket type for the last 30 days, so Haiku and Sonnet routing is tuned on data. |
 
 Safe-lane test (all must hold): the ticket changes no game rule or balance, needs no owner look-and-feel choice, has no `ui`, `balance` or `blocked` label, and both state hash pins stay unchanged. Anything else waits for the owner.
 
@@ -77,15 +83,68 @@ Quality and tokens (owner, 5 Dec 2026: no compromise on quality, fewer tokens): 
 
 Stop conditions: a red `quick` or `coord` check after one fix attempt, a hash pin change, a ticket touching `.github/`, an irreversible step, or a design question. The run then comments what it found on the ticket, adds `blocked`, and moves to the next ticket. Agents never merge and never push to `main`; the owner (or the owner-approved merge workflow) merges.
 
+## 8. Tickets, reviews and reports (DOC1, owner request #694, ledger B114)
+
+**a. Bug tickets start with a failing test.** A bug ticket names the failing test file and assertion. The agent adds or fixes that test first, sees it fail for the stated reason, then changes code until it passes. No bug PR without a red-then-green test; give the command and both results in the PR report.
+
+**b. Second reader for engine PRs.** Before an engine PR merges, a different model from the author answers one question: "what could this break?" It lists every caller of the changed functions, which state hash pins could move, and which existing tests cover them, then comments the findings on the PR. The author answers or fixes each finding; the reviewer does not edit the branch. Skip a finding only with a one-line reason.
+
+**c. Fixed templates.** Use these instead of writing the format fresh each time:
+- [BRIEF.md](templates/BRIEF.md): the about 300-word ticket brief.
+- [PR_REPORT.md](templates/PR_REPORT.md): the about 100-word PR report.
+- [HANDOFF.md](templates/HANDOFF.md): the end-of-session handoff comment.
+
 ## 9. Worker rules (owner, 5 Dec 2026, ledger B115)
 
 1. **Finish before starting.** At session start, move one open PR of your agent forward first: fix a failed check, answer a review comment, or verify an acceptance check. If the remaining step belongs to the owner or another reviewer, skip it. Claim a new ticket only after that.
 2. **Review only the new diff.** Every audit comment ends with `Reviewed-SHA: <sha>`. The next audit reads only the diff since that commit, the unresolved findings and the affected tests. Review the whole PR again if `engine-files.json`, `state.js`, `turn.js` or a shared helper changed.
 3. **Round cap.** After two review rounds without passing, stop editing: label the PR or ticket `needs-owner` with a one-line question and two options.
 4. **Escalation packet.** When two fix attempts give the same failure, hand the next model only: the failing example (a replay save once SAVE1 #710 lands), the first observable difference, and both rejected explanations. Ask for the smallest experiment that tells the remaining causes apart.
-5. **Count what finishes.** STAT1 (#700) records review rounds, owner retests and reopens per ticket and model; a model is judged by cost per accepted change, not cost per attempt.
+5. **Count what finishes.** STAT1 (#700) records merged, reworked and rejected PRs per ticket type and model (`tools/agent_stats.py`); a model is judged by cost per accepted change, not cost per attempt.
 6. **One change at a time.** Trial new workflow rules on one stream of work first (the map look PR #591), so a change in results has one cause.
 
 ## 5. Where each agent starts
 
 Claude: `CLAUDE.md`. Codex: `AGENTS.md`. Claude Code: `CLAUDE.md` (same file). AI Studio: `docs/AI_STUDIO.md`. All four then follow `docs/COORDINATION.md` section 5.
+
+## Reference: JS file map, tools, builds, and budgets (moved from CLAUDE.md, CTX1 #713)
+
+### Frozen JS reference builds and simulation
+- Plain JS game with a few TypeScript engine files (`src/engine/*.ts`, transpiled by `scripts/transpile-engine.cjs`, Node 22.13+).
+- `python3 build.py` (or `node build.mjs`): single file `dist/long-century.html`.
+- `npx vite build`: multi-file app in `dist/` (file list in `vite.config.js`, `build.mjs`, `build.py`; check with `python3 tools/vite_smoke.py`). `dist/`, `dev-dist/`, and `android/app/src/main/assets/public` are generated and untracked.
+- Outcome validation: behavior-preserving refactors keep both state hash pins unchanged; intentional balance changes explain new pins and include the 8-seed `seeds` workflow (`balance` label).
+- Century run: `node century.js <seed> <player> [--quiet]` (about 70 s for seed 7; records in `/tmp/lc_last_run.txt`).
+
+### File map (`src/`, engine-files.json order)
+- `world.js`: WORLD data (provinces, coordinates, farms, populations; 83k-char line).
+- `defs.js`: goods, prices, base tables (`GOODS`).
+- `state.js`: global `G`, helpers (`clamp`, `rng`, `pick`, `P`, `yearOf`, `dateStr`, `provsOf`, `popOf`).
+- `econ.js`: economy (production, trade, prices, treasury, railways `RAILK`).
+- `society.js`: society and research (`rpOf`, `techCost`, `researchMonth`), emigration (`EMIG_DEST`).
+- `politics.js`: politics, revolts, nations that can appear.
+- `mil.js`: military (`MEN`, armies, recruitment, combat).
+- `theatre.js`: war theatres W1–W3, stances (`STANCES`), player and AI commands.
+- `diplo.js`: the powers (industry, diplomacy, relations).
+- `events.js`: historical events (`WARGOALS`).
+- `history.js`: dispatches and historical anchors (`HISTORY_DISPATCHES`, `historyDispatch`, `financialPanic`).
+- `regional.js`: regional and Indian administration (`orderRegionalBuilding`, `governedIndia`, `companyBudget`).
+- `greatwar.js`: July crisis and Great War diplomacy (`julyMonth`, `startJulyWar`, `julyArmistice`).
+- `build.js`: province buildings (`BLD`, `bldCan`, `bldPay`, `startBld`, `railCan`, `bldCost`).
+- `ai.js`: AI budget and building (`aiBudget`, `aiMonth`, `aiBuild`).
+- `campaign.js`: player campaign (`beginAgenda`, `agendaMonth`, `advanceStop`).
+- `turn.js`: one month (`monthTick`, `advanceCampaign`, `issueCampaignCommand`, `campaignView`) and `execCommand(actor, command, options)`.
+- UI & flags: `flags.js`, `ui.js`, `ui2.js`–`ui9.js`, `ui.css`, `ui3.css`, `vendor/pako.js`.
+
+### Tools
+- `tools/ledger.py`: feature ledger (`--open`, `--check`, `--render`, `--add`).
+- `tools/coord.py`: coordination board, gap audit, claims, PR check (`board`, `audit`, `pr-check`).
+- `tools/fn.py`: print one function (`--list <file>` or `<name> [file]`).
+- `tools/layout_check.py`: Playwright sheet/modal check (Chrome `/usr/bin/google-chrome`, `--no-sandbox`).
+- `tools/works_board_test.py`, `tools/build_mode_test.py`: acceptance tests for `ui9.js` and `ui8.js`.
+- `tools/shots.py`, `tools/map_probe.py`, `tools/tap_probe.py`: screenshots and Atlas probes.
+
+### Budgets
+- Sim speed: at most 130 ms/month at 1936 (`century.js msPerMonth`); 4 ms/day after DAY9.
+- Save file: no fixed size cap (B70); save <= 300 ms, load <= 3 s; report size in every PR.
+- Landscape only (B67, `docs/LANDSCAPE.md`): test at `915x412` and `640x360`, map >= 55% width when a panel is open, rail + top strip <= 15% of screen.

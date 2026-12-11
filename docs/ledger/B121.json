@@ -1,0 +1,7 @@
+{
+ "id": "B121",
+ "ask": "Prepare a comprehensive phone test when current changes are complete",
+ "status": "unverified",
+ "note": "from owner, chat 5 Dec 2026 (#725)",
+ "waits": "Owner runs the full phone round after the 5 Dec PRs land; plan in ticket #725 (closed)."
+}

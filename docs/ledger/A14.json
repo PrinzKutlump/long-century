@@ -1,0 +1,7 @@
+{
+ "id": "A14",
+ "ask": "Modernise administration, army, navy, education, constitution with historical projects",
+ "status": "partial",
+ "note": "modern.js and prog_tanzimat.js exist; navy, education, constitution unverified",
+ "probe": "modern.js::moderni"
+}

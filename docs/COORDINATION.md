@@ -6,6 +6,14 @@ Status: adopted 27 Nov 2026 (owner, ledger B23). Applies to the owner, Claude, C
 
 Work was lost or duplicated because each AI worked from its own chat: AI Studio pushed a rewrite straight to `main`, plans were rewritten from the newest chat only, and asks made in one tool never reached the others. The fix is that **GitHub is the only shared memory**. A chat is never the record; if it is not in the repo or an issue, it does not exist.
 
+## 1a. Engine switch (owner, 5 Dec 2026, B122, B123)
+
+The game moves to Godot; plan and phases in [GODOT_PLAN.md](GODOT_PLAN.md). Coordination is unchanged except:
+- Godot tickets use ids `GD<n>` and branches `t/gd<n>-<slug>`.
+- JS tickets and PRs are labelled `paused:js` and lose `ready`. Do not claim them. The owner decides which to close; a paused ticket returns only as a Godot ticket.
+- Engine rule 4 below applies to the JS reference as "the JS hashes never change". A Godot port PR states its lockstep parity result (`tools/parity.py`: matches to month N, or the first differing month and field) instead.
+- Gates G1 to G6 in GODOT_PLAN.md §6 decide when the next phase's tickets get `ready`.
+
 ## 2. The four records
 
 | Record | Where | What it holds | Who writes it |
@@ -35,6 +43,8 @@ For M1, each step closes only after the owner check is complete and a filled Pho
 
 Release a claim you cannot finish: `/release <what is done, what is left>`. A ticket can be marked `/blocked <reason>`; `/unblock` returns it to Ready. A claim with no branch push for 3 days is shown as **stale** on the board; anyone may then ask for a handoff on the ticket, and the owner can `/release` it.
 
+**Stalled runs (B152).** `tools/coord.py audit` lists a claim with no push, comment or claim for 6 hours as `STALE`. The audit does not fail on it. `tools/coord.py stale --notify` posts one "Stale claim" comment on that ticket, so the planner can reassign it. An agent that stops mid-ticket posts `/release` with what is done and what is left. Each run ends with a checkpoint comment (CODEX_PROMPT "Resume rule").
+
 ## 4. Rules that stop solo streaks
 
 1. **Nothing reaches `main` except a reviewed PR.** Branch protection on `main`: require a pull request and the `quick` and `coord` checks, and do **not** allow administrators to bypass (AI Studio pushes with the owner's account, so a bypass lets it through). Owner action, see §7.
@@ -50,7 +60,7 @@ Release a claim you cannot finish: `/release <what is done, what is left>`. A ti
 2. `python3 tools/ledger.py --open` (or read `docs/LEDGER.md`).
 3. Do intake for any ask the owner gave you in this session (§3 step 2).
 4. Resume your own claimed ticket if you have one; otherwise claim the first Ready ticket (label `ready`, about 12 on the board) labelled `for:<you>` (`for:claude`, `for:codex`, `for:aistudio`; the board's For column), p1 before p2 before p3. Take another agent's ticket only if it has waited a week or the owner says so.
-4a. Every PR body has an `Agent: codex|claude|aistudio|owner` line (checked by `coord`), so each agent's work can be counted.
+4a. Every PR body has an `Agent: codex|claude|kimi|aistudio|deepseek|owner` line (checked by `coord`), so each agent's work can be counted.
 5. Token use (full rules in docs/AGENT_OPS.md): one ticket at a time; read the ticket, CLAUDE.md's source rules and only the functions you change (`tools/fn.py`); run only the tests for those files; short PR reports (CLAUDE.md report format).
 
 ## 6. Agents and how each one connects

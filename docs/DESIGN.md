@@ -1,5 +1,7 @@
 # The Long Century: game design (every system and how they connect)
 
+> **Engine switch (owner, 5 Dec 2026, ledger B122 and B123, #730):** the game moves to Godot and work on the JavaScript game has stopped. [GODOT_PLAN.md](GODOT_PLAN.md) is now the top plan and wins wherever this file talks about the JS engine, PixiJS, Vite, Capacitor, the web build or old saves. The game design, history and balance targets here still apply. Detailed rework: ticket GD31.
+
 Status: canonical design, 24 Nov 2026 (Claude). It replaces the design parts of `docs/plans/*` (now in `docs/archive/`). Delivery order, tickets and targets are in `docs/MASTER_PLAN.md`; verified state in `docs/STATUS.md`. Where this file and an archived plan disagree, this file wins.
 
 Numbers marked *now* are measured on `main` (f6d0973) and by the stress tier (316 centuries, 24 Nov).

@@ -1,0 +1,462 @@
+{
+  "target": "MID",
+  "initial": {
+    "prov": {
+      "LON": {
+        "id": "LON",
+        "n": "LON",
+        "o": "ATK",
+        "ctl": "ATK",
+        "t": "p",
+        "rail": 0,
+        "fort": 0,
+        "un": 3,
+        "pop": 100,
+        "pops": [{"t":"SOL","n":15}]
+      },
+      "MID": {
+        "id": "MID",
+        "n": "MID",
+        "o": "DEF",
+        "ctl": "DEF",
+        "t": "p",
+        "rail": 0,
+        "fort": 0,
+        "un": 3,
+        "pop": 100,
+        "pops": [{"t":"SOL","n":15}]
+      },
+      "SCO": {
+        "id": "SCO",
+        "n": "SCO",
+        "o": "DEF",
+        "ctl": "DEF",
+        "t": "p",
+        "rail": 0,
+        "fort": 0,
+        "un": 3,
+        "pop": 100,
+        "pops": [{"t":"SOL","n":15}]
+      }
+    },
+    "t": 17,
+    "seed": 7,
+    "player": "ATK",
+    "c": {
+      "ATK": {"n":"Attackers","civ":1,"ally":[],"war":[1],"tech":{},"we":0,"stat":{"pop":100}},
+      "DEF": {"n":"Defenders","civ":1,"ally":[],"war":[1],"tech":{},"we":0,"stat":{"pop":100}}
+    },
+    "armies": [
+      {
+        "o": "ATK",
+        "loc": "LON",
+        "path": [],
+        "hold": 0,
+        "dig": 0,
+        "siege": 0,
+        "u": [
+          {"k":"inf","str":1,"org":1},
+          {"k":"inf","str":1,"org":1},
+          {"k":"inf","str":1,"org":1},
+          {"k":"inf","str":1,"org":1},
+          {"k":"inf","str":1,"org":1}
+        ]
+      },
+      {"o":"DEF","loc":"MID","path":[],"hold":0,"dig":0,"siege":0,"u":[{"k":"inf","str":0.1,"org":0}]}
+    ],
+    "wars": [{"id":1,"att":["ATK"],"def":["DEF"],"ws":0}],
+    "msgs": [],
+    "battles": []
+  },
+  "ordered": {
+    "prov": {
+      "LON": {
+        "id": "LON",
+        "n": "LON",
+        "o": "ATK",
+        "ctl": "ATK",
+        "t": "p",
+        "rail": 0,
+        "fort": 0,
+        "un": 3,
+        "pop": 100,
+        "pops": [{"t":"SOL","n":15}]
+      },
+      "MID": {
+        "id": "MID",
+        "n": "MID",
+        "o": "DEF",
+        "ctl": "DEF",
+        "t": "p",
+        "rail": 0,
+        "fort": 0,
+        "un": 3,
+        "pop": 100,
+        "pops": [{"t":"SOL","n":15}]
+      },
+      "SCO": {
+        "id": "SCO",
+        "n": "SCO",
+        "o": "DEF",
+        "ctl": "DEF",
+        "t": "p",
+        "rail": 0,
+        "fort": 0,
+        "un": 3,
+        "pop": 100,
+        "pops": [{"t":"SOL","n":15}]
+      }
+    },
+    "t": 17,
+    "seed": 7,
+    "player": "ATK",
+    "c": {
+      "ATK": {"n":"Attackers","civ":1,"ally":[],"war":[1],"tech":{},"we":0,"stat":{"pop":100}},
+      "DEF": {"n":"Defenders","civ":1,"ally":[],"war":[1],"tech":{},"we":0,"stat":{"pop":100}}
+    },
+    "armies": [
+      {
+        "o": "ATK",
+        "loc": "LON",
+        "path": ["MID"],
+        "hold": 0,
+        "dig": 0,
+        "siege": 0,
+        "u": [
+          {"k":"inf","str":1,"org":1},
+          {"k":"inf","str":1,"org":1},
+          {"k":"inf","str":1,"org":1},
+          {"k":"inf","str":1,"org":1},
+          {"k":"inf","str":1,"org":1}
+        ],
+        "dest": "MID",
+        "eta": 1
+      },
+      {"o":"DEF","loc":"MID","path":[],"hold":0,"dig":0,"siege":0,"u":[{"k":"inf","str":0.1,"org":0}]}
+    ],
+    "wars": [{"id":1,"att":["ATK"],"def":["DEF"],"ws":0}],
+    "msgs": [],
+    "battles": []
+  },
+  "months": [
+    {
+      "state": {
+        "prov": {
+          "LON": {
+            "id": "LON",
+            "n": "LON",
+            "o": "ATK",
+            "ctl": "ATK",
+            "t": "p",
+            "rail": 0,
+            "fort": 0,
+            "un": 3,
+            "pop": 100,
+            "pops": [{"t":"SOL","n":14.99728457142857}]
+          },
+          "MID": {
+            "id": "MID",
+            "n": "MID",
+            "o": "DEF",
+            "ctl": "DEF",
+            "t": "p",
+            "rail": 0,
+            "fort": 0,
+            "un": 3,
+            "pop": 100,
+            "pops": [{"t":"SOL","n":15}]
+          },
+          "SCO": {
+            "id": "SCO",
+            "n": "SCO",
+            "o": "DEF",
+            "ctl": "DEF",
+            "t": "p",
+            "rail": 0,
+            "fort": 0,
+            "un": 3,
+            "pop": 100,
+            "pops": [{"t":"SOL","n":15}]
+          }
+        },
+        "t": 17,
+        "seed": 2854842367,
+        "player": "ATK",
+        "c": {
+          "ATK": {
+            "n": "Attackers",
+            "civ": 1,
+            "ally": [],
+            "war": [1],
+            "tech": {},
+            "we": 0.00005430857142857143,
+            "stat": {"pop":100}
+          },
+          "DEF": {"n":"Defenders","civ":1,"ally":[],"war":[1],"tech":{},"we":0,"stat":{"pop":100}}
+        },
+        "armies": [
+          {
+            "o": "ATK",
+            "loc": "MID",
+            "path": [],
+            "hold": 0,
+            "dig": 0,
+            "siege": 0.7279342411493417,
+            "u": [
+              {"k":"inf","str":0.9998189714285715,"org":0.9945142857142857},
+              {"k":"inf","str":0.9998189714285715,"org":0.9945142857142857},
+              {"k":"inf","str":0.9998189714285715,"org":0.9945142857142857},
+              {"k":"inf","str":0.9998189714285715,"org":0.9945142857142857},
+              {"k":"inf","str":0.9998189714285715,"org":0.9945142857142857}
+            ],
+            "dest": null,
+            "eta": 0,
+            "_fought": 1,
+            "_lost": 0,
+            "bt": 0,
+            "_mv": 1,
+            "_ic": null,
+            "lnd": 0
+          },
+          {
+            "o": "DEF",
+            "loc": "SCO",
+            "path": [],
+            "hold": 0,
+            "dig": 0,
+            "siege": 0,
+            "u": [{"k":"inf","str":0.1,"org":0}],
+            "_fought": 1,
+            "_lost": 1,
+            "bt": 0,
+            "lnd": 0
+          }
+        ],
+        "wars": [{"id":1,"att":["ATK"],"def":["DEF"],"ws":1}],
+        "msgs": [{"t":17,"cat":"war","txt":"Battle of MID: Attackers defeats Defenders (0k against 0k lost)."}],
+        "battles": [{"t":17,"p":"MID","n":"Battle of MID","w":"ATK","l":"DEF","la":0,"ld":0,"m":1}],
+        "bt": [],
+        "bs": {"n":1,"m":1},
+        "thr": {
+          "ATK": {
+            "brit": {
+              "t": 17,
+              "fr": {
+                "brit": {
+                  "b": 1,
+                  "w": 1,
+                  "l": 0,
+                  "lost": {"inf":0.0009051428571428571,"cav":0,"art":0},
+                  "kill": {"inf":0,"cav":0,"art":0},
+                  "taken": [],
+                  "lostP": [],
+                  "why": "outnumbered them 5.0 to 1 on the plains",
+                  "wt": 6,
+                  "sg": 0
+                }
+              }
+            }
+          },
+          "DEF": {
+            "brit": {
+              "t": 17,
+              "fr": {
+                "brit": {
+                  "b": 1,
+                  "w": 0,
+                  "l": 1,
+                  "lost": {"inf":0,"cav":0,"art":0},
+                  "kill": {"inf":0.0009051428571428571,"cav":0,"art":0},
+                  "taken": [],
+                  "lostP": [],
+                  "why": "outnumbered 5.0 to 1 on the plains",
+                  "wt": 6,
+                  "sg": 0
+                }
+              }
+            }
+          }
+        }
+      },
+      "hops": [1,0]
+    },
+    {
+      "state": {
+        "prov": {
+          "LON": {
+            "id": "LON",
+            "n": "LON",
+            "o": "ATK",
+            "ctl": "ATK",
+            "t": "p",
+            "rail": 0,
+            "fort": 0,
+            "un": 3,
+            "pop": 100,
+            "pops": [{"t":"SOL","n":14.99728457142857}]
+          },
+          "MID": {
+            "id": "MID",
+            "n": "MID",
+            "o": "DEF",
+            "ctl": "ATK",
+            "t": "p",
+            "rail": 0,
+            "fort": 0,
+            "un": 13,
+            "pop": 100,
+            "pops": [{"t":"SOL","n":15}]
+          },
+          "SCO": {
+            "id": "SCO",
+            "n": "SCO",
+            "o": "DEF",
+            "ctl": "DEF",
+            "t": "p",
+            "rail": 0,
+            "fort": 0,
+            "un": 3,
+            "pop": 100,
+            "pops": [{"t":"SOL","n":15}]
+          }
+        },
+        "t": 18,
+        "seed": 2098155156,
+        "player": "ATK",
+        "c": {
+          "ATK": {
+            "n": "Attackers",
+            "civ": 1,
+            "ally": [],
+            "war": [1],
+            "tech": {},
+            "we": 0.00005430857142857143,
+            "stat": {"pop":100}
+          },
+          "DEF": {"n":"Defenders","civ":1,"ally":[],"war":[1],"tech":{},"we":0,"stat":{"pop":100}}
+        },
+        "armies": [
+          {
+            "o": "ATK",
+            "loc": "MID",
+            "path": [],
+            "hold": 0,
+            "dig": 0,
+            "siege": 0,
+            "u": [
+              {"k":"inf","str":0.9998189714285715,"org":0.9945142857142857},
+              {"k":"inf","str":0.9998189714285715,"org":0.9945142857142857},
+              {"k":"inf","str":0.9998189714285715,"org":0.9945142857142857},
+              {"k":"inf","str":0.9998189714285715,"org":0.9945142857142857},
+              {"k":"inf","str":0.9998189714285715,"org":0.9945142857142857}
+            ],
+            "dest": null,
+            "eta": 0,
+            "_fought": 0,
+            "_lost": 0,
+            "bt": 0,
+            "_mv": 1,
+            "_ic": null,
+            "lnd": 0
+          },
+          {
+            "o": "DEF",
+            "loc": "SCO",
+            "path": [],
+            "hold": 0,
+            "dig": 0,
+            "siege": 0,
+            "u": [{"k":"inf","str":0.1,"org":0}],
+            "_fought": 0,
+            "_lost": 0,
+            "bt": 0,
+            "lnd": 0
+          }
+        ],
+        "wars": [{"id":1,"att":["ATK"],"def":["DEF"],"ws":26}],
+        "msgs": [
+          {"t":18,"cat":"war","txt":"MID falls to Attackers."},
+          {"t":17,"cat":"war","txt":"Battle of MID: Attackers defeats Defenders (0k against 0k lost)."}
+        ],
+        "battles": [{"t":17,"p":"MID","n":"Battle of MID","w":"ATK","l":"DEF","la":0,"ld":0,"m":1}],
+        "bt": [],
+        "bs": {"n":1,"m":1},
+        "thr": {
+          "ATK": {
+            "brit": {
+              "t": 18,
+              "fr": {
+                "brit": {
+                  "b": 0,
+                  "w": 0,
+                  "l": 0,
+                  "lost": {"inf":0,"cav":0,"art":0},
+                  "kill": {"inf":0,"cav":0,"art":0},
+                  "taken": ["MID"],
+                  "lostP": [],
+                  "why": "",
+                  "wt": 0,
+                  "sg": 0
+                }
+              },
+              "pv": {
+                "t": 17,
+                "fr": {
+                  "brit": {
+                    "b": 1,
+                    "w": 1,
+                    "l": 0,
+                    "lost": {"inf":0.0009051428571428571,"cav":0,"art":0},
+                    "kill": {"inf":0,"cav":0,"art":0},
+                    "taken": [],
+                    "lostP": [],
+                    "why": "outnumbered them 5.0 to 1 on the plains",
+                    "wt": 6,
+                    "sg": 0
+                  }
+                }
+              }
+            }
+          },
+          "DEF": {
+            "brit": {
+              "t": 18,
+              "fr": {
+                "brit": {
+                  "b": 0,
+                  "w": 0,
+                  "l": 0,
+                  "lost": {"inf":0,"cav":0,"art":0},
+                  "kill": {"inf":0,"cav":0,"art":0},
+                  "taken": [],
+                  "lostP": ["MID"],
+                  "why": "",
+                  "wt": 0,
+                  "sg": 0
+                }
+              },
+              "pv": {
+                "t": 17,
+                "fr": {
+                  "brit": {
+                    "b": 1,
+                    "w": 0,
+                    "l": 1,
+                    "lost": {"inf":0,"cav":0,"art":0},
+                    "kill": {"inf":0.0009051428571428571,"cav":0,"art":0},
+                    "taken": [],
+                    "lostP": [],
+                    "why": "outnumbered 5.0 to 1 on the plains",
+                    "wt": 6,
+                    "sg": 0
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "hops": [0,0]
+    }
+  ]
+}

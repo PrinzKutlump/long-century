@@ -9,11 +9,13 @@ test_d1.js
 test_d4.js
 test_e4.js
 test_e6.js
+test_export_data.js
 test_m0.js
 test_m1.js
 test_rail_links.js
 test_research_queue.js
 test_save_resume_quick.js
+test_state_dump.js
 test_w1.js
 test_w5.js
 test_works_planner.js

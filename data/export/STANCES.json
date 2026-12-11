@@ -1,0 +1,32 @@
+[
+ [
+  "attack",
+  "Attack",
+  "Push into enemy ground on the objective. Plainly hopeless attacks are refused unless the push is all-out."
+ ],
+ [
+  "probe",
+  "Probe",
+  "Small attacks on weak spots only, with few losses."
+ ],
+ [
+  "hold",
+  "Hold",
+  "Stay where the men are and fight off attacks."
+ ],
+ [
+  "dig",
+  "Dig in",
+  "Hold, build trenches (about 15% better defence than a plain hold after a few months) and use less supply."
+ ],
+ [
+  "fall",
+  "Fall back",
+  "Give ground slowly toward our hub or a line we name, rather than fight a stronger enemy."
+ ],
+ [
+  "garr",
+  "Garrison",
+  "Keep watch over our land, hunt rebels, and return to the hub when there is nothing to do."
+ ]
+]
