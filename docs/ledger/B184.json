@@ -1,6 +1,8 @@
 {
  "id": "B184",
  "ask": "GD24b: title screen and settings in Godot, no cheat; part 2 of #757",
- "status": "unverified",
- "note": "from planner, split of #757, 11 Dec 2026"
+ "status": "done",
+ "note": "done 11 Dec 2026: merged as PR 1090 (#1070, squash 893929a); title and settings scenes on main, no cheat",
+ "done": "2026-12-11",
+ "nosrc": true
 }
