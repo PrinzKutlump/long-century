@@ -24,6 +24,10 @@ public static class Steps
         ["armyMonth"] = (state, _) => Military.ArmyMonth(state),
         ["rankPowers"] = (state, _) => Diplomacy.RankPowers(state),
         ["owesMonth"] = (state, _) => Diplomacy.PaymentsMonth(state),
+        ["peaceMonth"] = (state, _) => Diplomacy.PeaceMonth(state),
+        ["coalMonth"] = (state, _) => Diplomacy.CoalitionMonth(state),
+        ["purgeWars"] = (state, _) => Diplomacy.PurgeWars(state),
+        ["declareWar"] = (state, args) => Diplomacy.DeclareWar(state, Js.Str(args[0]), Js.Str(args[1]), args.Count > 2 ? args[2] : null),
         ["endWar"] = (state, args) =>
         {
             var war = War.WarOf(state, ((JsObject)args[0]!).Get("id"));

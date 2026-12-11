@@ -12,6 +12,20 @@ public sealed class WarBookkeepingTests
     private static string Here([CallerFilePath] string path = "") => Path.GetDirectoryName(path)!;
 
     [Fact]
+    public void StalemateCountsEachMonthOnceBeforeWhitePeace()
+    {
+        var fixture = (JsObject)Canon.Parse(File.ReadAllText(Path.Combine(Here(), "peace-month-fixture.json")))!;
+        var state = State.FromCore(Canon.Write(fixture["monthStart"]));
+        foreach (var expected in (List<object?>)fixture["months"]!)
+        {
+            var snapshot = State.FromCore(Canon.Write(expected));
+            state.G["t"] = snapshot.G["t"];
+            Steps.Ported["peaceMonth"](state, []);
+            Assert.Equal(snapshot.FullText(), state.FullText());
+        }
+    }
+
+    [Fact]
     public void WarIdsParticipantsAndPaymentsMatchFrozenReference()
     {
         var fixture = (JsObject)Canon.Parse(File.ReadAllText(Path.Combine(Here(), "war-bookkeeping-fixture.json")))!;
@@ -30,5 +44,13 @@ public sealed class WarBookkeepingTests
         Assert.Equal(State.FromCore(Canon.Write(fixture["after"])).FullText(), state.FullText());
         Diplomacy.EndWar(state, war, "att");
         Assert.Equal(State.FromCore(Canon.Write(fixture["afterPeace"])).FullText(), state.FullText());
+
+        state = State.FromCore(Canon.Write(fixture["after"]));
+        war = War.WarOf(state, "w119")!;
+        string[] keys = ["reps", "hum"];
+        Assert.Equal(Canon.Write(fixture["menu"]), Canon.Write(Diplomacy.PeaceTerms(state, war, 1).ConvertAll(x => (object?)x)));
+        Assert.Equal(Canon.Write(fixture["verdict"]), Canon.Write(Diplomacy.JudgePeaceDeal(state, war, 1, keys)));
+        Assert.Equal(Canon.Write(fixture["offer"]), Canon.Write(Diplomacy.OfferPeace(state, war, "deal", keys)));
+        Assert.Equal(State.FromCore(Canon.Write(fixture["afterDeal"])).FullText(), state.FullText());
     }
 }
