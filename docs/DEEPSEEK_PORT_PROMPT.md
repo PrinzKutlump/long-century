@@ -1,6 +1,6 @@
 # DeepSeek port prompt: copy-paste for claude-ds (auto mode)
 
-Owner-approved direction (11 Dec 2026): DeepSeek does ALL remaining Godot port work in the queue below. Claude plans, reviews and takes a ticket only after two DeepSeek failures on it. Codex is not assigned port work. The 415-shape map stays approved only as a plan until the port is complete (owner decision). The phone tests GD5 (#738) and GD30 (#763) are owner-only, at the end.
+Owner-approved direction (11 Dec 2026): DeepSeek does ALL remaining Godot port work in the queue below. Claude plans, reviews and takes a ticket only after two DeepSeek failures on it. Codex takes the GD14 remainder (#1019 to #1022, then #747), GD15 #748 and GD16 #749, in that order (owner, 11 Dec 2026). DeepSeek must not take those tickets. #1018 (PR #1035) stays with DeepSeek until it merges. The 415-shape map stays approved only as a plan until the port is complete (owner decision). The phone tests GD5 (#738) and GD30 (#763) are owner-only, at the end.
 
 Paste everything between the two lines into claude-ds.
 
@@ -61,23 +61,20 @@ ANDROID TICKETS (GD27, GD24 flag export)
 
 QUEUE (in this order; skip any whose dependencies are not merged)
 1. #978 GD27 Android polish. This is an open PR on t/760-gd27-android, not a new ticket. Fix it on that same branch, and push only to that branch. Fix: (a) wire compute_safe_margins into a real screen or move it to the ticket that owns the shell; (b) confirm screen/edge_to_edge and screen/immersive_mode are valid for Godot 4.5.1; (c) run the lifecycle test in CI or state where it runs. Leave the signing and APK size items open and say so in the PR body.
-2. #747 GD14 events, dispatches, history anchors. Depends on GD13 (merged).
-3. #757 GD24, flag export part ONLY (tools/export_flags.mjs, godot/art/flags/*). No dependency. The Settings cheat part is a later ticket after GD17.
-4. #748 GD15 regional administration and Great War. Depends on #747.
-5. #749 GD16 buildings, AI budget, campaign. Depends on #748.
-6. #997 GD17b monthTick order in Turn.cs. Depends on #749. The India concession check is a flag set from data, not a nation tag (see NATION-NAME RULE).
-7. #996 GD17a execCommand orders in Commands.cs. Depends on #749.
-8. #998 GD17c advanceCampaign and campaignView, plus the 130 ms CI check. Depends on #996 and #997.
-9. #752 GD19 province sheet, tooltips, nation sheet. Depends on #751 (merged) and #998.
-10. #999 GD20a economy sheet. Depends on #752 and #998.
-11. #1000 GD20b trade and research sheets. Depends on #752 and #998.
-12. #1001 GD21a politics and diplomacy sheets. Depends on #752 and #998.
-13. #1002 GD21b military sheet and war theatres. Depends on #752, #998 and GD12 (merged).
-14. #755 GD22 build mode and works board. Depends on #751 and #998.
-15. #1003 GD23a dispatch and event card screens. Depends on #751 and #998.
-16. #1004 GD23b guide, news and ledger pages. Depends on #751 and #998.
-17. #761 GD28 armies, fleets and buildings on the map. Depends on #998.
-18. #762 GD29 parity audit of every done ledger row. Last. Depends on all of the above.
+2. #757 GD24, flag export part ONLY (tools/export_flags.mjs, godot/art/flags/*). No dependency. The Settings cheat part is a later ticket after GD17.
+3. #997 GD17b monthTick order in Turn.cs. Depends on #749 (Codex, not yet merged). Whichever worker is free takes GD17a-c after #749 merges; the first /claim comment decides. The India concession check is a flag set from data, not a nation tag (see NATION-NAME RULE).
+4. #996 GD17a execCommand orders in Commands.cs. Depends on #749.
+5. #998 GD17c advanceCampaign and campaignView, plus the 130 ms CI check. Depends on #996 and #997.
+6. #752 GD19 province sheet, tooltips, nation sheet. Depends on #751 (merged) and #998.
+7. #999 GD20a economy sheet. Depends on #752 and #998.
+8. #1000 GD20b trade and research sheets. Depends on #752 and #998.
+9. #1001 GD21a politics and diplomacy sheets. Depends on #752 and #998.
+10. #1002 GD21b military sheet and war theatres. Depends on #752, #998 and GD12 (merged).
+11. #755 GD22 build mode and works board. Depends on #751 and #998.
+12. #1003 GD23a dispatch and event card screens. Depends on #751 and #998.
+13. #1004 GD23b guide, news and ledger pages. Depends on #751 and #998.
+14. #761 GD28 armies, fleets and buildings on the map. Depends on #998.
+15. #762 GD29 parity audit of every done ledger row. Last. Depends on all of the above.
 
 NATION-NAME RULE
 - The JS India concession check reads a nation tag. Port it as a flag on the nation record, loaded from the data tables. The rule reads the flag. No tag is written in C# logic. The flag is added in the first GD17b PR, with a test that uses a test nation and the flag, not a tag branch.
