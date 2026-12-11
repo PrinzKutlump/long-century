@@ -1,0 +1,6 @@
+{
+ "id": "B169",
+ "ask": "GD14 part 3 (#1048): port the player cards that events.js attaches to ten AI events already ported (famine, y1848, taiping, italy1, italy3, germany1-4, civilwar); split of #747",
+ "status": "unverified",
+ "note": "from planner, split of #747, 11 Dec 2026, Codex PR 1047 leaves these open"
+}
