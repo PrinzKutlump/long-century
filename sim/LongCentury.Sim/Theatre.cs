@@ -42,15 +42,20 @@ public static partial class Theatre
     private static IEnumerable<JsObject> AssignedArmies(State state, string tag, string region) =>
         LandArmies(state, tag).Where(army => Js.StrictEquals(army.Get("th"), region));
 
+    private static string BrigadeKind(JsObject unit)
+    {
+        var kind = Js.Str(unit.Get("k"));
+        var definition = (JsObject)((JsObject)Tables.Get("UNITS"))[kind]!;
+        return kind == "cav" ? "cav" : Js.StrictEquals(definition.Get("sup2"), 1.0) ? "art" : "inf";
+    }
+
     public static JsObject BrigadeCounts(State state, string tag, string region)
     {
         var result = new JsObject { ["inf"] = 0.0, ["cav"] = 0.0, ["art"] = 0.0, ["con"] = 0.0, ["n"] = 0.0, ["mv"] = 0.0 };
         foreach (var army in AssignedArmies(state, tag, region))
         foreach (var unit in ((List<object?>)army["u"]!).Cast<JsObject>())
         {
-            var kind = Js.Str(unit.Get("k"));
-            var definition = (JsObject)((JsObject)Tables.Get("UNITS"))[kind]!;
-            var group = kind == "cav" ? "cav" : Js.StrictEquals(definition.Get("sup2"), 1.0) ? "art" : "inf";
+            var group = BrigadeKind(unit);
             result[group] = Js.Num(result[group]) + 1;
             if (Js.Truthy(unit.Get("mob"))) result["con"] = Js.Num(result["con"]) + 1;
             result["n"] = Js.Num(result["n"]) + 1;

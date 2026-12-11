@@ -1,0 +1,6 @@
+{
+ "id": "B28",
+ "ask": "AI Studio's six platform fixes approved by the owner: multi-file app, larger saves, graphics-chip map, code modules, simulation in a background worker, Android app",
+ "status": "unverified",
+ "note": "from owner, Claude chat 27 Nov 2026; 1 multi-file app, 2 saves (already IndexedDB, A31) and 6 Android project done as scaffolding (PR #77); 3 map, 4 modules, 5 worker open"
+}

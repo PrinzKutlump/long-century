@@ -1,0 +1,531 @@
+{
+  "before": {
+    "t": 3,
+    "seed": 7,
+    "player": "AAA",
+    "c": {
+      "AAA": {"tag":"AAA","n":"AAA","alive":1,"civ":1,"war":[],"truce":{},"rel":{"BBB":70},"ally":[],"guar":[],"pres":75,"tr":5000,"stat":{"inc":100},"infPts":10},
+      "BBB": {"tag":"BBB","n":"BBB","alive":1,"civ":1,"war":[],"truce":{},"rel":{"AAA":10},"ally":[],"guar":[],"pres":75,"tr":5000,"stat":{"inc":100},"inf":{"AAA":50}},
+      "CCC": {"tag":"CCC","n":"CCC","alive":1,"civ":1,"war":[],"truce":{},"rel":{"BBB":-40},"ally":[],"guar":[],"pres":75,"tr":5000,"stat":{"inc":100}}
+    },
+    "wars": [],
+    "armies": [],
+    "prov": {},
+    "msgs": [],
+    "log": [],
+    "gp": ["AAA","CCC"]
+  },
+  "checkpoints": [
+    {
+      "name": "guarantee preview",
+      "result": {"ok":true,"why":"Would accept gladly: relations with them +15. Rivals who eye them (CCC) think less of us. If it is attacked we go to war."},
+      "state": {
+        "t": 3,
+        "seed": 7,
+        "player": "AAA",
+        "c": {
+          "AAA": {"tag":"AAA","n":"AAA","alive":1,"civ":1,"war":[],"truce":{},"rel":{"BBB":70},"ally":[],"guar":[],"pres":75,"tr":5000,"stat":{"inc":100},"infPts":10},
+          "BBB": {"tag":"BBB","n":"BBB","alive":1,"civ":1,"war":[],"truce":{},"rel":{"AAA":10},"ally":[],"guar":[],"pres":75,"tr":5000,"stat":{"inc":100},"inf":{"AAA":50}},
+          "CCC": {"tag":"CCC","n":"CCC","alive":1,"civ":1,"war":[],"truce":{},"rel":{"BBB":-40},"ally":[],"guar":[],"pres":75,"tr":5000,"stat":{"inc":100}}
+        },
+        "wars": [],
+        "armies": [],
+        "prov": {},
+        "msgs": [],
+        "log": [],
+        "gp": ["AAA","CCC"]
+      }
+    },
+    {
+      "name": "guarantee",
+      "result": {"ok":true,"txt":"AAA guarantees the independence of BBB."},
+      "state": {
+        "t": 3,
+        "seed": 7,
+        "player": "AAA",
+        "c": {
+          "AAA": {"tag":"AAA","n":"AAA","alive":1,"civ":1,"war":[],"truce":{},"rel":{"BBB":70},"ally":[],"guar":["BBB"],"pres":75,"tr":5000,"stat":{"inc":100},"infPts":10},
+          "BBB": {"tag":"BBB","n":"BBB","alive":1,"civ":1,"war":[],"truce":{},"rel":{"AAA":25},"ally":[],"guar":[],"pres":75,"tr":5000,"stat":{"inc":100},"inf":{"AAA":50}},
+          "CCC": {"tag":"CCC","n":"CCC","alive":1,"civ":1,"war":[],"truce":{},"rel":{"BBB":-40,"AAA":-5},"ally":[],"guar":[],"pres":75,"tr":5000,"stat":{"inc":100}}
+        },
+        "wars": [],
+        "armies": [],
+        "prov": {},
+        "msgs": [{"t":3,"cat":"diplomacy","txt":"AAA guarantees the independence of BBB."}],
+        "log": [{"t":3,"txt":"AAA guarantees the independence of BBB."}],
+        "gp": ["AAA","CCC"]
+      }
+    },
+    {
+      "name": "facts",
+      "result": {"rel":70,"relBack":25,"ally":false,"weGuar":true,"guarBy":[],"theyGuarUs":false,"sphere":null,"overlord":null,"truce":0,"last":null,"infamy":0,"coal":[],"atWar":false,"allies":[],"wars":[]},
+      "state": {
+        "t": 3,
+        "seed": 7,
+        "player": "AAA",
+        "c": {
+          "AAA": {"tag":"AAA","n":"AAA","alive":1,"civ":1,"war":[],"truce":{},"rel":{"BBB":70},"ally":[],"guar":["BBB"],"pres":75,"tr":5000,"stat":{"inc":100},"infPts":10},
+          "BBB": {"tag":"BBB","n":"BBB","alive":1,"civ":1,"war":[],"truce":{},"rel":{"AAA":25},"ally":[],"guar":[],"pres":75,"tr":5000,"stat":{"inc":100},"inf":{"AAA":50}},
+          "CCC": {"tag":"CCC","n":"CCC","alive":1,"civ":1,"war":[],"truce":{},"rel":{"BBB":-40,"AAA":-5},"ally":[],"guar":[],"pres":75,"tr":5000,"stat":{"inc":100}}
+        },
+        "wars": [],
+        "armies": [],
+        "prov": {},
+        "msgs": [{"t":3,"cat":"diplomacy","txt":"AAA guarantees the independence of BBB."}],
+        "log": [{"t":3,"txt":"AAA guarantees the independence of BBB."}],
+        "gp": ["AAA","CCC"]
+      }
+    },
+    {
+      "name": "withdraw",
+      "result": null,
+      "state": {
+        "t": 3,
+        "seed": 7,
+        "player": "AAA",
+        "c": {
+          "AAA": {"tag":"AAA","n":"AAA","alive":1,"civ":1,"war":[],"truce":{},"rel":{"BBB":70},"ally":[],"guar":[],"pres":75,"tr":5000,"stat":{"inc":100},"infPts":10},
+          "BBB": {"tag":"BBB","n":"BBB","alive":1,"civ":1,"war":[],"truce":{},"rel":{"AAA":5},"ally":[],"guar":[],"pres":75,"tr":5000,"stat":{"inc":100},"inf":{"AAA":50}},
+          "CCC": {"tag":"CCC","n":"CCC","alive":1,"civ":1,"war":[],"truce":{},"rel":{"BBB":-40,"AAA":-5},"ally":[],"guar":[],"pres":75,"tr":5000,"stat":{"inc":100}}
+        },
+        "wars": [],
+        "armies": [],
+        "prov": {},
+        "msgs": [{"t":3,"cat":"diplomacy","txt":"AAA withdraws its guarantee of BBB."},{"t":3,"cat":"diplomacy","txt":"AAA guarantees the independence of BBB."}],
+        "log": [{"t":3,"txt":"AAA guarantees the independence of BBB."}],
+        "gp": ["AAA","CCC"]
+      }
+    },
+    {
+      "name": "improve",
+      "result": {"ok":true,"txt":"Relations with BBB improve."},
+      "state": {
+        "t": 3,
+        "seed": 7,
+        "player": "AAA",
+        "c": {
+          "AAA": {"tag":"AAA","n":"AAA","alive":1,"civ":1,"war":[],"truce":{},"rel":{"BBB":85},"ally":[],"guar":[],"pres":75,"tr":4000,"stat":{"inc":100},"infPts":10},
+          "BBB": {"tag":"BBB","n":"BBB","alive":1,"civ":1,"war":[],"truce":{},"rel":{"AAA":20},"ally":[],"guar":[],"pres":75,"tr":5000,"stat":{"inc":100},"inf":{"AAA":50}},
+          "CCC": {"tag":"CCC","n":"CCC","alive":1,"civ":1,"war":[],"truce":{},"rel":{"BBB":-40,"AAA":-5},"ally":[],"guar":[],"pres":75,"tr":5000,"stat":{"inc":100}}
+        },
+        "wars": [],
+        "armies": [],
+        "prov": {},
+        "msgs": [{"t":3,"cat":"diplomacy","txt":"AAA withdraws its guarantee of BBB."},{"t":3,"cat":"diplomacy","txt":"AAA guarantees the independence of BBB."}],
+        "log": [{"t":3,"txt":"AAA guarantees the independence of BBB."}],
+        "gp": ["AAA","CCC"]
+      }
+    },
+    {
+      "name": "influence preview",
+      "result": {"ok":true,"why":"Influence 50 to 60 of 60 for a sphere."},
+      "state": {
+        "t": 3,
+        "seed": 7,
+        "player": "AAA",
+        "c": {
+          "AAA": {"tag":"AAA","n":"AAA","alive":1,"civ":1,"war":[],"truce":{},"rel":{"BBB":85},"ally":[],"guar":[],"pres":75,"tr":4000,"stat":{"inc":100},"infPts":10},
+          "BBB": {"tag":"BBB","n":"BBB","alive":1,"civ":1,"war":[],"truce":{},"rel":{"AAA":20},"ally":[],"guar":[],"pres":75,"tr":5000,"stat":{"inc":100},"inf":{"AAA":50}},
+          "CCC": {"tag":"CCC","n":"CCC","alive":1,"civ":1,"war":[],"truce":{},"rel":{"BBB":-40,"AAA":-5},"ally":[],"guar":[],"pres":75,"tr":5000,"stat":{"inc":100}}
+        },
+        "wars": [],
+        "armies": [],
+        "prov": {},
+        "msgs": [{"t":3,"cat":"diplomacy","txt":"AAA withdraws its guarantee of BBB."},{"t":3,"cat":"diplomacy","txt":"AAA guarantees the independence of BBB."}],
+        "log": [{"t":3,"txt":"AAA guarantees the independence of BBB."}],
+        "gp": ["AAA","CCC"]
+      }
+    },
+    {
+      "name": "influence",
+      "result": {"ok":true,"txt":"BBB joins our sphere."},
+      "state": {
+        "t": 3,
+        "seed": 7,
+        "player": "AAA",
+        "c": {
+          "AAA": {"tag":"AAA","n":"AAA","alive":1,"civ":1,"war":[],"truce":{},"rel":{"BBB":85},"ally":[],"guar":[],"pres":75,"tr":4000,"stat":{"inc":100},"infPts":0},
+          "BBB": {"tag":"BBB","n":"BBB","alive":1,"civ":1,"war":[],"truce":{},"rel":{"AAA":20},"ally":[],"guar":[],"pres":75,"tr":5000,"stat":{"inc":100},"inf":{"AAA":60},"sphere":"AAA"},
+          "CCC": {"tag":"CCC","n":"CCC","alive":1,"civ":1,"war":[],"truce":{},"rel":{"BBB":-40,"AAA":-5},"ally":[],"guar":[],"pres":75,"tr":5000,"stat":{"inc":100}}
+        },
+        "wars": [],
+        "armies": [],
+        "prov": {},
+        "msgs": [{"t":3,"cat":"diplomacy","txt":"AAA withdraws its guarantee of BBB."},{"t":3,"cat":"diplomacy","txt":"AAA guarantees the independence of BBB."}],
+        "log": [{"t":3,"txt":"AAA guarantees the independence of BBB."}],
+        "gp": ["AAA","CCC"]
+      }
+    },
+    {
+      "name": "fiscal compact",
+      "result": "BBB and AAA agree to a two-year fiscal compact. The ruler contributes up to 2% of monthly income.",
+      "state": {
+        "t": 3,
+        "seed": 7,
+        "player": "AAA",
+        "c": {
+          "AAA": {
+            "tag": "AAA",
+            "n": "AAA",
+            "alive": 1,
+            "civ": 1,
+            "war": [],
+            "truce": {},
+            "rel": {"BBB":85},
+            "ally": [],
+            "guar": [],
+            "pres": 75,
+            "tr": 4000,
+            "stat": {"inc":100},
+            "infPts": 0,
+            "cabinetTreaties": [{"t":3,"txt":"BBB and AAA agree to a two-year fiscal compact. The ruler contributes up to 2% of monthly income."}]
+          },
+          "BBB": {
+            "tag": "BBB",
+            "n": "BBB",
+            "alive": 1,
+            "civ": 1,
+            "war": [],
+            "truce": {},
+            "rel": {"AAA":20},
+            "ally": [],
+            "guar": [],
+            "pres": 75,
+            "tr": 5000,
+            "stat": {"inc":100},
+            "inf": {"AAA":60},
+            "sphere": "AAA",
+            "overlord": "AAA",
+            "subjectAgreement": {"ruler":"AAA","until":27,"share":0.02}
+          },
+          "CCC": {"tag":"CCC","n":"CCC","alive":1,"civ":1,"war":[],"truce":{},"rel":{"BBB":-40,"AAA":-5},"ally":[],"guar":[],"pres":75,"tr":5000,"stat":{"inc":100}}
+        },
+        "wars": [],
+        "armies": [],
+        "prov": {},
+        "msgs": [
+          {"t":3,"cat":"diplomacy","txt":"BBB and AAA agree to a two-year fiscal compact. The ruler contributes up to 2% of monthly income."},
+          {"t":3,"cat":"diplomacy","txt":"AAA withdraws its guarantee of BBB."},
+          {"t":3,"cat":"diplomacy","txt":"AAA guarantees the independence of BBB."}
+        ],
+        "log": [{"t":3,"txt":"BBB and AAA agree to a two-year fiscal compact. The ruler contributes up to 2% of monthly income."},{"t":3,"txt":"AAA guarantees the independence of BBB."}],
+        "gp": ["AAA","CCC"]
+      }
+    },
+    {
+      "name": "failed release",
+      "result": "A fiscal agreement is already in effect.",
+      "state": {
+        "t": 3,
+        "seed": 7,
+        "player": "AAA",
+        "c": {
+          "AAA": {
+            "tag": "AAA",
+            "n": "AAA",
+            "alive": 1,
+            "civ": 1,
+            "war": [],
+            "truce": {},
+            "rel": {"BBB":85},
+            "ally": [],
+            "guar": [],
+            "pres": 75,
+            "tr": 4000,
+            "stat": {"inc":100},
+            "infPts": 0,
+            "cabinetTreaties": [{"t":3,"txt":"BBB and AAA agree to a two-year fiscal compact. The ruler contributes up to 2% of monthly income."}]
+          },
+          "BBB": {
+            "tag": "BBB",
+            "n": "BBB",
+            "alive": 1,
+            "civ": 1,
+            "war": [],
+            "truce": {},
+            "rel": {"AAA":20},
+            "ally": [],
+            "guar": [],
+            "pres": 75,
+            "tr": 5000,
+            "stat": {"inc":100},
+            "inf": {"AAA":60},
+            "sphere": "AAA",
+            "overlord": "AAA",
+            "subjectAgreement": {"ruler":"AAA","until":27,"share":0.02}
+          },
+          "CCC": {"tag":"CCC","n":"CCC","alive":1,"civ":1,"war":[],"truce":{},"rel":{"BBB":-40,"AAA":-5},"ally":[],"guar":[],"pres":75,"tr":5000,"stat":{"inc":100}}
+        },
+        "wars": [],
+        "armies": [],
+        "prov": {},
+        "msgs": [
+          {"t":3,"cat":"diplomacy","txt":"BBB and AAA agree to a two-year fiscal compact. The ruler contributes up to 2% of monthly income."},
+          {"t":3,"cat":"diplomacy","txt":"AAA withdraws its guarantee of BBB."},
+          {"t":3,"cat":"diplomacy","txt":"AAA guarantees the independence of BBB."}
+        ],
+        "log": [{"t":3,"txt":"BBB and AAA agree to a two-year fiscal compact. The ruler contributes up to 2% of monthly income."},{"t":3,"txt":"AAA guarantees the independence of BBB."}],
+        "gp": ["AAA","CCC"]
+      }
+    },
+    {
+      "name": "release",
+      "result": "BBB and AAA agree to independence with a two-year truce.",
+      "state": {
+        "t": 27,
+        "seed": 7,
+        "player": "AAA",
+        "c": {
+          "AAA": {
+            "tag": "AAA",
+            "n": "AAA",
+            "alive": 1,
+            "civ": 1,
+            "war": [],
+            "truce": {"BBB":51},
+            "rel": {"BBB":85},
+            "ally": [],
+            "guar": [],
+            "pres": 75,
+            "tr": 4000,
+            "stat": {"inc":100},
+            "infPts": 0,
+            "cabinetTreaties": [
+              {"t":3,"txt":"BBB and AAA agree to a two-year fiscal compact. The ruler contributes up to 2% of monthly income."},
+              {"t":27,"txt":"BBB and AAA agree to independence with a two-year truce."}
+            ]
+          },
+          "BBB": {
+            "tag": "BBB",
+            "n": "BBB",
+            "alive": 1,
+            "civ": 1,
+            "war": [],
+            "truce": {"AAA":51},
+            "rel": {"AAA":20},
+            "ally": [],
+            "guar": [],
+            "pres": 75,
+            "tr": 5000,
+            "stat": {"inc":100},
+            "inf": {"AAA":60},
+            "sphere": null,
+            "overlord": null,
+            "subjectAgreement": {"ruler":"AAA","until":27,"share":0.02}
+          },
+          "CCC": {"tag":"CCC","n":"CCC","alive":1,"civ":1,"war":[],"truce":{},"rel":{"BBB":-40,"AAA":-5},"ally":[],"guar":[],"pres":75,"tr":5000,"stat":{"inc":100}}
+        },
+        "wars": [],
+        "armies": [],
+        "prov": {},
+        "msgs": [
+          {"t":27,"cat":"diplomacy","txt":"BBB and AAA agree to independence with a two-year truce."},
+          {"t":3,"cat":"diplomacy","txt":"BBB and AAA agree to a two-year fiscal compact. The ruler contributes up to 2% of monthly income."},
+          {"t":3,"cat":"diplomacy","txt":"AAA withdraws its guarantee of BBB."},
+          {"t":3,"cat":"diplomacy","txt":"AAA guarantees the independence of BBB."}
+        ],
+        "log": [
+          {"t":27,"txt":"BBB and AAA agree to independence with a two-year truce."},
+          {"t":3,"txt":"BBB and AAA agree to a two-year fiscal compact. The ruler contributes up to 2% of monthly income."},
+          {"t":3,"txt":"AAA guarantees the independence of BBB."}
+        ],
+        "gp": ["AAA","CCC"]
+      }
+    },
+    {
+      "name": "transit",
+      "result": "Commercial transit agreed for 24 months.",
+      "state": {
+        "t": 27,
+        "seed": 7,
+        "player": "AAA",
+        "c": {
+          "AAA": {
+            "tag": "AAA",
+            "n": "AAA",
+            "alive": 1,
+            "civ": 1,
+            "war": [],
+            "truce": {"BBB":51},
+            "rel": {"BBB":85},
+            "ally": [],
+            "guar": [],
+            "pres": 75,
+            "tr": 4000,
+            "stat": {"inc":100},
+            "infPts": 0,
+            "cabinetTreaties": [
+              {"t":3,"txt":"BBB and AAA agree to a two-year fiscal compact. The ruler contributes up to 2% of monthly income."},
+              {"t":27,"txt":"BBB and AAA agree to independence with a two-year truce."}
+            ],
+            "commercialRoute": {"seller":"BBB","good":"grain","until":51,"rights":["trade"]}
+          },
+          "BBB": {
+            "tag": "BBB",
+            "n": "BBB",
+            "alive": 1,
+            "civ": 1,
+            "war": [],
+            "truce": {"AAA":51},
+            "rel": {"AAA":20},
+            "ally": [],
+            "guar": [],
+            "pres": 75,
+            "tr": 5000,
+            "stat": {"inc":100},
+            "inf": {"AAA":60},
+            "sphere": null,
+            "overlord": null,
+            "subjectAgreement": {"ruler":"AAA","until":27,"share":0.02}
+          },
+          "CCC": {"tag":"CCC","n":"CCC","alive":1,"civ":1,"war":[],"truce":{},"rel":{"BBB":-40,"AAA":-5},"ally":[],"guar":[],"pres":75,"tr":5000,"stat":{"inc":100}}
+        },
+        "wars": [],
+        "armies": [],
+        "prov": {},
+        "msgs": [
+          {"t":27,"cat":"diplomacy","txt":"BBB and AAA agree to independence with a two-year truce."},
+          {"t":3,"cat":"diplomacy","txt":"BBB and AAA agree to a two-year fiscal compact. The ruler contributes up to 2% of monthly income."},
+          {"t":3,"cat":"diplomacy","txt":"AAA withdraws its guarantee of BBB."},
+          {"t":3,"cat":"diplomacy","txt":"AAA guarantees the independence of BBB."}
+        ],
+        "log": [
+          {"t":27,"txt":"BBB and AAA agree to independence with a two-year truce."},
+          {"t":3,"txt":"BBB and AAA agree to a two-year fiscal compact. The ruler contributes up to 2% of monthly income."},
+          {"t":3,"txt":"AAA guarantees the independence of BBB."}
+        ],
+        "gp": ["AAA","CCC"]
+      }
+    },
+    {
+      "name": "early renewal",
+      "result": "Renewal opens in the last year of the agreement.",
+      "state": {
+        "t": 27,
+        "seed": 7,
+        "player": "AAA",
+        "c": {
+          "AAA": {
+            "tag": "AAA",
+            "n": "AAA",
+            "alive": 1,
+            "civ": 1,
+            "war": [],
+            "truce": {"BBB":51},
+            "rel": {"BBB":85},
+            "ally": [],
+            "guar": [],
+            "pres": 75,
+            "tr": 4000,
+            "stat": {"inc":100},
+            "infPts": 0,
+            "cabinetTreaties": [
+              {"t":3,"txt":"BBB and AAA agree to a two-year fiscal compact. The ruler contributes up to 2% of monthly income."},
+              {"t":27,"txt":"BBB and AAA agree to independence with a two-year truce."}
+            ],
+            "commercialRoute": {"seller":"BBB","good":"grain","until":51,"rights":["trade"]}
+          },
+          "BBB": {
+            "tag": "BBB",
+            "n": "BBB",
+            "alive": 1,
+            "civ": 1,
+            "war": [],
+            "truce": {"AAA":51},
+            "rel": {"AAA":20},
+            "ally": [],
+            "guar": [],
+            "pres": 75,
+            "tr": 5000,
+            "stat": {"inc":100},
+            "inf": {"AAA":60},
+            "sphere": null,
+            "overlord": null,
+            "subjectAgreement": {"ruler":"AAA","until":27,"share":0.02}
+          },
+          "CCC": {"tag":"CCC","n":"CCC","alive":1,"civ":1,"war":[],"truce":{},"rel":{"BBB":-40,"AAA":-5},"ally":[],"guar":[],"pres":75,"tr":5000,"stat":{"inc":100}}
+        },
+        "wars": [],
+        "armies": [],
+        "prov": {},
+        "msgs": [
+          {"t":27,"cat":"diplomacy","txt":"BBB and AAA agree to independence with a two-year truce."},
+          {"t":3,"cat":"diplomacy","txt":"BBB and AAA agree to a two-year fiscal compact. The ruler contributes up to 2% of monthly income."},
+          {"t":3,"cat":"diplomacy","txt":"AAA withdraws its guarantee of BBB."},
+          {"t":3,"cat":"diplomacy","txt":"AAA guarantees the independence of BBB."}
+        ],
+        "log": [
+          {"t":27,"txt":"BBB and AAA agree to independence with a two-year truce."},
+          {"t":3,"txt":"BBB and AAA agree to a two-year fiscal compact. The ruler contributes up to 2% of monthly income."},
+          {"t":3,"txt":"AAA guarantees the independence of BBB."}
+        ],
+        "gp": ["AAA","CCC"]
+      }
+    },
+    {
+      "name": "renew",
+      "result": "Commercial transit agreed for 24 months.",
+      "state": {
+        "t": 40,
+        "seed": 7,
+        "player": "AAA",
+        "c": {
+          "AAA": {
+            "tag": "AAA",
+            "n": "AAA",
+            "alive": 1,
+            "civ": 1,
+            "war": [],
+            "truce": {"BBB":51},
+            "rel": {"BBB":85},
+            "ally": [],
+            "guar": [],
+            "pres": 75,
+            "tr": 4000,
+            "stat": {"inc":100},
+            "infPts": 0,
+            "cabinetTreaties": [
+              {"t":3,"txt":"BBB and AAA agree to a two-year fiscal compact. The ruler contributes up to 2% of monthly income."},
+              {"t":27,"txt":"BBB and AAA agree to independence with a two-year truce."}
+            ],
+            "commercialRoute": {"seller":"BBB","good":"grain","until":64,"rights":["trade"]}
+          },
+          "BBB": {
+            "tag": "BBB",
+            "n": "BBB",
+            "alive": 1,
+            "civ": 1,
+            "war": [],
+            "truce": {"AAA":51},
+            "rel": {"AAA":20},
+            "ally": [],
+            "guar": [],
+            "pres": 75,
+            "tr": 5000,
+            "stat": {"inc":100},
+            "inf": {"AAA":60},
+            "sphere": null,
+            "overlord": null,
+            "subjectAgreement": {"ruler":"AAA","until":27,"share":0.02}
+          },
+          "CCC": {"tag":"CCC","n":"CCC","alive":1,"civ":1,"war":[],"truce":{},"rel":{"BBB":-40,"AAA":-5},"ally":[],"guar":[],"pres":75,"tr":5000,"stat":{"inc":100}}
+        },
+        "wars": [],
+        "armies": [],
+        "prov": {},
+        "msgs": [
+          {"t":27,"cat":"diplomacy","txt":"BBB and AAA agree to independence with a two-year truce."},
+          {"t":3,"cat":"diplomacy","txt":"BBB and AAA agree to a two-year fiscal compact. The ruler contributes up to 2% of monthly income."},
+          {"t":3,"cat":"diplomacy","txt":"AAA withdraws its guarantee of BBB."},
+          {"t":3,"cat":"diplomacy","txt":"AAA guarantees the independence of BBB."}
+        ],
+        "log": [
+          {"t":27,"txt":"BBB and AAA agree to independence with a two-year truce."},
+          {"t":3,"txt":"BBB and AAA agree to a two-year fiscal compact. The ruler contributes up to 2% of monthly income."},
+          {"t":3,"txt":"AAA guarantees the independence of BBB."}
+        ],
+        "gp": ["AAA","CCC"]
+      }
+    }
+  ]
+}

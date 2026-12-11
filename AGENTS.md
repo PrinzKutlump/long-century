@@ -1,3 +1,5 @@
+> **Successor: OpenCode (ledger B164, B166).** Codex stays active as a worker until its credits drain (11 Dec 2026); it is not a reviewer. Then this file is history. See docs/COORDINATION.md §6.
+
 # Working on The Long Century
 
 Order of work: [docs/PLAN_1_0.md](docs/PLAN_1_0.md) (27 Nov 2026, ledger B59). Take the first Ready ticket labelled `for:codex` in the lowest open milestone (`M0` first), p1 before p2. Before new work, read the latest morning report on the Night report issue (#167) and fix red night jobs first. Review AI Studio PRs that touch `src/` against their acceptance checks (APPROVE or numbered CHANGES). [EXECUTION_STRATEGY](docs/EXECUTION_STRATEGY.md) is history for acceptance evidence only.

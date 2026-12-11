@@ -1,0 +1,8 @@
+{
+ "id": "B17",
+ "ask": "Branch protection and CI that does not starve (admin bypass, light stress on push)",
+ "status": "done",
+ "done": "2026-11-25",
+ "nosrc": true,
+ "note": "PR #51; owner set bypass"
+}

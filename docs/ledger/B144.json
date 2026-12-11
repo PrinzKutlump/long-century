@@ -1,0 +1,8 @@
+{
+ "id": "B144",
+ "ask": "Province research 1836-1936: dated territorial transfers list (165 rows); licence record for borders data (Natural Earth, OpenHistoricalMap CC0, Cliopatria CC BY 4.0, CShapes excluded as GPL); sizing note and plan audit for the 415 count",
+ "status": "done",
+ "note": "done: GIS1d (#859) boundary and source assessment, GIS1e (#864) Cliopatria polity borders, GIS1f (#884) 415 list reconciled; sub-tickets #848, #852, #856 closed",
+ "nosrc": true,
+ "done": "2026-12-06"
+}

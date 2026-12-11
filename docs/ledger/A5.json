@@ -1,0 +1,7 @@
+{
+ "id": "A5",
+ "ask": "Build oil wells",
+ "status": "partial",
+ "note": "oil good exists, no well building found; needs ticket",
+ "probe": "defs.js::oil"
+}

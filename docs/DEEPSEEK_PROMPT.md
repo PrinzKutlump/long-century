@@ -52,3 +52,12 @@ Stop and report (do not guess) when:
 - or the work needs a decision about how the game plays.
 
 Plain words in reports: the owner is not a programmer. Times in PKT (UTC+5).
+
+## Tailored brief from the 11 Dec 2026 review (in force)
+
+The full review and the current queue are in [DEEPSEEK_REVIEW_2026-12-11.md](DEEPSEEK_REVIEW_2026-12-11.md). The rules there override the step list above where they differ:
+- Catch specific exceptions only. Never `catch (Exception)` with an empty body.
+- Every new helper has a caller in the same PR, or the PR names the ticket that will call it.
+- Keep each PR under about 300 new lines. Ask for a split when bigger.
+- Godot changes: name the exact test command and where CI runs it.
+- Sim changes: seed-7 state hash before and after in the PR body.

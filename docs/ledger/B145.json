@@ -1,0 +1,8 @@
+{
+ "id": "B145",
+ "ask": "Record Cliopatria historical polities (Seshat, CC BY 4.0) with credit line, for the 415-province map and research threads",
+ "status": "done",
+ "nosrc": true,
+ "done": "2026-12-07",
+ "note": "Cliopatria CC BY 4.0 credit in NOTICE.md, merged in PR 902 (ticket #875). UMN terms check is a separate open item, not part of this row."
+}

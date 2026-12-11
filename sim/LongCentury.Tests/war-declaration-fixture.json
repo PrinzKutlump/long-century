@@ -1,0 +1,141 @@
+{
+  "before": {
+    "t": 3,
+    "seed": 7,
+    "player": "DDD",
+    "c": {
+      "AAA": {"tag":"AAA","n":"AAA","alive":1,"civ":1,"war":[],"truce":{},"rel":{"BBB":5},"ally":[],"guar":[],"infamy":28,"pres":15},
+      "BBB": {"tag":"BBB","n":"BBB","alive":1,"civ":1,"war":[],"truce":{},"rel":{},"ally":["CCC"],"guar":[],"infamy":0,"pres":15},
+      "CCC": {"tag":"CCC","n":"CCC","alive":1,"civ":1,"war":[],"truce":{},"rel":{},"ally":[],"guar":[],"infamy":0,"pres":15},
+      "DDD": {"tag":"DDD","n":"DDD","alive":1,"civ":1,"war":[],"truce":{},"rel":{},"ally":[],"guar":[],"infamy":0,"pres":15},
+      "EEE": {"tag":"EEE","n":"EEE","alive":1,"civ":1,"war":[],"truce":{},"rel":{},"ally":[],"guar":["BBB"],"infamy":0,"pres":15}
+    },
+    "wars": [],
+    "armies": [],
+    "prov": {},
+    "msgs": [],
+    "log": [],
+    "gp": ["AAA","BBB","DDD"]
+  },
+  "afterCoalition": {
+    "t": 3,
+    "seed": 7,
+    "player": "DDD",
+    "c": {
+      "AAA": {"tag":"AAA","n":"AAA","alive":1,"civ":1,"war":[],"truce":{},"rel":{"BBB":-15,"DDD":-20},"ally":[],"guar":[],"infamy":28,"pres":15},
+      "BBB": {"tag":"BBB","n":"BBB","alive":1,"civ":1,"war":[],"truce":{},"rel":{"DDD":10,"AAA":-20},"ally":["CCC"],"guar":[],"infamy":0,"pres":15},
+      "CCC": {"tag":"CCC","n":"CCC","alive":1,"civ":1,"war":[],"truce":{},"rel":{},"ally":[],"guar":[],"infamy":0,"pres":15},
+      "DDD": {"tag":"DDD","n":"DDD","alive":1,"civ":1,"war":[],"truce":{},"rel":{"BBB":10,"AAA":-20},"ally":[],"guar":[],"infamy":0,"pres":15},
+      "EEE": {"tag":"EEE","n":"EEE","alive":1,"civ":1,"war":[],"truce":{},"rel":{},"ally":[],"guar":["BBB"],"infamy":0,"pres":15}
+    },
+    "wars": [],
+    "armies": [],
+    "prov": {},
+    "msgs": [{"t":3,"cat":"diplomacy","txt":"A coalition forms against AAA (BBB, DDD)."}],
+    "log": [{"t":3,"txt":"A coalition forms against AAA (BBB, DDD)."}],
+    "gp": ["AAA","BBB","DDD"],
+    "coal": {"AAA":{"t0":3,"mem":["BBB","DDD"]}},
+    "coalN": 1
+  },
+  "invalid": null,
+  "afterInvalid": {
+    "t": 3,
+    "seed": 7,
+    "player": "DDD",
+    "c": {
+      "AAA": {"tag":"AAA","n":"AAA","alive":1,"civ":1,"war":[],"truce":{},"rel":{"BBB":-15,"DDD":-20},"ally":[],"guar":[],"infamy":28,"pres":15},
+      "BBB": {"tag":"BBB","n":"BBB","alive":1,"civ":1,"war":[],"truce":{},"rel":{"DDD":10,"AAA":-20},"ally":["CCC"],"guar":[],"infamy":0,"pres":15},
+      "CCC": {"tag":"CCC","n":"CCC","alive":1,"civ":1,"war":[],"truce":{},"rel":{},"ally":[],"guar":[],"infamy":0,"pres":15},
+      "DDD": {"tag":"DDD","n":"DDD","alive":1,"civ":1,"war":[],"truce":{},"rel":{"BBB":10,"AAA":-20},"ally":[],"guar":[],"infamy":0,"pres":15},
+      "EEE": {"tag":"EEE","n":"EEE","alive":1,"civ":1,"war":[],"truce":{},"rel":{},"ally":[],"guar":["BBB"],"infamy":0,"pres":15}
+    },
+    "wars": [],
+    "armies": [],
+    "prov": {},
+    "msgs": [
+      {"t":3,"cat":"diplomacy","txt":"War declaration refused: invalid war goal or target province."},
+      {"t":3,"cat":"diplomacy","txt":"A coalition forms against AAA (BBB, DDD)."}
+    ],
+    "log": [{"t":3,"txt":"A coalition forms against AAA (BBB, DDD)."}],
+    "gp": ["AAA","BBB","DDD"],
+    "coal": {"AAA":{"t0":3,"mem":["BBB","DDD"]}},
+    "coalN": 1
+  },
+  "war": {"id":"w100","att":["AAA"],"def":[],"goal":{"k":"humble","cong":1,"tag":"BBB"},"ws":0,"start":3},
+  "afterDeclaration": {
+    "t": 3,
+    "seed": 3882205507,
+    "player": "DDD",
+    "c": {
+      "AAA": {"tag":"AAA","n":"AAA","alive":1,"civ":1,"war":["w100"],"truce":{},"rel":{"BBB":-80,"DDD":-20},"ally":[],"guar":[],"infamy":28.8,"pres":15},
+      "BBB": {"tag":"BBB","n":"BBB","alive":1,"civ":1,"war":["w100"],"truce":{},"rel":{"DDD":10,"AAA":-80.8},"ally":["CCC"],"guar":[],"infamy":0,"pres":15},
+      "CCC": {"tag":"CCC","n":"CCC","alive":1,"civ":1,"war":["w100"],"truce":{},"rel":{"AAA":-0.8},"ally":[],"guar":[],"infamy":0,"pres":15},
+      "DDD": {"tag":"DDD","n":"DDD","alive":1,"civ":1,"war":[],"truce":{},"rel":{"BBB":10,"AAA":-20.8},"ally":[],"guar":[],"infamy":0,"pres":15},
+      "EEE": {"tag":"EEE","n":"EEE","alive":1,"civ":1,"war":[],"truce":{},"rel":{"BBB":-30,"AAA":-0.8},"ally":[],"guar":["BBB"],"infamy":0,"pres":13}
+    },
+    "wars": [{"id":"w100","att":["AAA"],"def":["BBB","CCC"],"goal":{"k":"humble","cong":1,"tag":"BBB"},"ws":0,"start":3}],
+    "armies": [],
+    "prov": {},
+    "msgs": [
+      {"t":3,"cat":"war","txt":"AAA declares war on BBB (humiliate)."},
+      {"t":3,"cat":"politics","txt":"A decision awaits: Called into a war."},
+      {"t":3,"cat":"diplomacy","txt":"War declaration refused: invalid war goal or target province."},
+      {"t":3,"cat":"diplomacy","txt":"A coalition forms against AAA (BBB, DDD)."}
+    ],
+    "log": [{"t":3,"txt":"AAA declares war on BBB (humiliate)."},{"t":3,"txt":"A coalition forms against AAA (BBB, DDD)."}],
+    "gp": ["AAA","BBB","DDD"],
+    "coal": {"AAA":{"t0":3,"mem":["BBB","DDD"]}},
+    "coalN": 1,
+    "nextWarId": 101,
+    "card": {
+      "t": 3,
+      "kind": "dec",
+      "ctx": {"a":"join","w":"w100","t":"DDD","side":2},
+      "title": "Called into a war",
+      "txt": "AAA and BBB are at war, and BBB calls on us.",
+      "def": "yes",
+      "opts": [
+        {"k":"yes","label":"Join the war","txt":"We enter the war on BBB's side, as an allied nation would."},
+        {"k":"no","label":"Stay out","txt":"We stay neutral. No war, no gains."}
+      ]
+    }
+  },
+  "afterPurge": {
+    "t": 3,
+    "seed": 3882205507,
+    "player": "DDD",
+    "c": {
+      "AAA": {"tag":"AAA","n":"AAA","alive":1,"civ":1,"war":[],"truce":{},"rel":{"BBB":-80,"DDD":-20},"ally":[],"guar":[],"infamy":28.8,"pres":15},
+      "BBB": {"tag":"BBB","n":"BBB","alive":0,"civ":1,"war":[],"truce":{},"rel":{"DDD":10,"AAA":-80.8},"ally":["CCC"],"guar":[],"infamy":0,"pres":15},
+      "CCC": {"tag":"CCC","n":"CCC","alive":0,"civ":1,"war":[],"truce":{},"rel":{"AAA":-0.8},"ally":[],"guar":[],"infamy":0,"pres":15},
+      "DDD": {"tag":"DDD","n":"DDD","alive":1,"civ":1,"war":[],"truce":{},"rel":{"BBB":10,"AAA":-20.8},"ally":[],"guar":[],"infamy":0,"pres":15},
+      "EEE": {"tag":"EEE","n":"EEE","alive":0,"civ":1,"war":[],"truce":{},"rel":{"BBB":-30,"AAA":-0.8},"ally":[],"guar":["BBB"],"infamy":0,"pres":13}
+    },
+    "wars": [],
+    "armies": [],
+    "prov": {},
+    "msgs": [
+      {"t":3,"cat":"war","txt":"AAA declares war on BBB (humiliate)."},
+      {"t":3,"cat":"politics","txt":"A decision awaits: Called into a war."},
+      {"t":3,"cat":"diplomacy","txt":"War declaration refused: invalid war goal or target province."},
+      {"t":3,"cat":"diplomacy","txt":"A coalition forms against AAA (BBB, DDD)."}
+    ],
+    "log": [{"t":3,"txt":"AAA declares war on BBB (humiliate)."},{"t":3,"txt":"A coalition forms against AAA (BBB, DDD)."}],
+    "gp": ["AAA","BBB","DDD"],
+    "coal": {"AAA":{"t0":3,"mem":["BBB","DDD"]}},
+    "coalN": 1,
+    "nextWarId": 101,
+    "card": {
+      "t": 3,
+      "kind": "dec",
+      "ctx": {"a":"join","w":"w100","t":"DDD","side":2},
+      "title": "Called into a war",
+      "txt": "AAA and BBB are at war, and BBB calls on us.",
+      "def": "yes",
+      "opts": [
+        {"k":"yes","label":"Join the war","txt":"We enter the war on BBB's side, as an allied nation would."},
+        {"k":"no","label":"Stay out","txt":"We stay neutral. No war, no gains."}
+      ]
+    }
+  }
+}

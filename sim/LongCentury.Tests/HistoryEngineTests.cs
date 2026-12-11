@@ -1,0 +1,254 @@
+#nullable enable
+using System.Collections.Generic;
+using System;
+using System.Linq;
+using LongCentury.Sim;
+using Xunit;
+
+namespace LongCentury.Tests;
+
+/// <summary>GD14c: historyDispatch, advice, publicProgramme, historicalRelations and financialPanic.</summary>
+public sealed class HistoryEngineTests
+{
+    private static State MakeState(string tag, string other, int month = 768)
+    {
+        var template = """
+        {"t":MONTH,"seed":1,"player":null,"price":{},"msgs":[],"log":[],"armies":[],"ev":{},"gp":[],"c":{
+         "TAG":{"tag":"TAG","n":"Aland","alive":true,"ai":true,"cap":"P1","tr":100,"pres":10,"rp":5,
+                "rel":{"OTHER":5},"stat":{"inc":10},"reforms":{"slavery":1},"tech":{},
+                "acc":[],"war":[],"truce":{}},
+         "OTHER":{"tag":"OTHER","n":"Bland","alive":true,"ai":true,"cap":"P2","tr":100,"pres":10,"rp":5,
+                  "rel":{"TAG":5},"stat":{"inc":10},"reforms":{},"tech":{},
+                  "acc":[],"war":[],"truce":{}}},
+         "prov":{
+          "P1":{"id":"P1","n":"One","o":"TAG","ctl":"TAG","core":["TAG"],"build":[],"pop":10,"f":"",
+                "pops":[{"t":"LAB","c":"x","n":10,"lit":.5,"mil":5,"con":2,"cash":0,"inc":0,
+                         "ld":1,"ed":.5,"xd":.1,"job":1,"id":{}}]},
+          "P2":{"id":"P2","n":"Two","o":"OTHER","ctl":"OTHER","core":["OTHER"],"build":[],"pop":1,"f":""}}}
+        """;
+        var json = template.Replace("TAG", tag).Replace("OTHER", other)
+            .Replace("MONTH", month.ToString(System.Globalization.CultureInfo.InvariantCulture));
+        return new State((JsObject)Canon.Parse(json)!);
+    }
+
+    [Theory]
+    [InlineData("chartism", "GBR", "BEL", 28, "tr", 95.0)]
+    [InlineData("belgianNeutrality", "GBR", "BEL", 39, "rel.BEL", 30.0)]
+    [InlineData("tanzimatEdict", "OTT", "GBR", 46, "prog.tanzimat.momentum", 100.0)]
+    [InlineData("opiumCrisis", "CHI", "GBR", 41, "rel.GBR", -25.0)]
+    [InlineData("oregon", "USA", "GBR", 125, "rel.GBR", 35.0)]
+    [InlineData("cornLawsDispatch", "GBR", "BEL", 125, "tariff", .05)]
+    [InlineData("sonderbund", "SWI", "FRA", 142, "pres", 13.0)]
+    [InlineData("secondRepublic", "FRA", "SWI", 145, "gov", "dem")]
+    [InlineData("californiaGold", "USA", "GBR", 156, "tr", 90.0)]
+    [InlineData("perry", "JAP", "USA", 210, "rp", 65.0)]
+    public void EarlyDecisionsRegisterAndRun(string id, string tag, string other, int month, string effect, object expected)
+    {
+        var state = MakeState(tag, other, month);
+        var country = Helpers.C(state, tag)!;
+        Helpers.P(state, "P1")!["n"] = "California";
+        country["prog"] = Canon.Parse("""
+            {"tanzimat":{"phase":0,"done":false,"momentum":96,"support":{"bureaucrats":0}}}
+            """);
+
+        var row = Assert.Single(Tables.List("EVENTS").OfType<JsObject>(), row => Equals(row.Get("id"), id));
+        Assert.Equal((double)month, row.Get("date"));
+        var handler = Events.Handlers[id];
+        Assert.Equal(new[] { tag }, handler.Who!(state));
+        Assert.True(handler.Condition!(state));
+        Assert.Equal(2, ((List<object?>)Events.EventChoiceBuilders[id](state)!["opts"]!).Count);
+
+        handler.Run(state);
+
+        object? actual = country;
+        foreach (var field in effect.Split('.'))
+            actual = ((JsObject)actual!).Get(field);
+        Assert.Equal(expected, actual);
+        if (id == "cornLawsDispatch")
+            Assert.False(handler.Condition(state));
+    }
+
+    [Theory]
+    [InlineData("perryReturn", "JAP", "USA", 217, "pres", 8.0)]
+    [InlineData("kansasNebraska", "USA", "GBR", 220, "mil", 5.6)]
+    [InlineData("serfEmancipation", "RUS", "GBR", 302, "farmCap", 110.0)]
+    [InlineData("selfStrengthening", "CHI", "GBR", 307, "rp", 165.0)]
+    [InlineData("ausgleich", "AUS", "GBR", 373, "mil", 4.0)]
+    [InlineData("iwakura", "JAP", "USA", 431, "rp", 185.0)]
+    [InlineData("parisCommune", "FRA", "PRU", 422, "tr", 90.0)]
+    [InlineData("ottomanDebt", "OTT", "GBR", 477, "pres", 13.0)]
+    [InlineData("ottomanConstitution", "OTT", "GBR", 491, "gov", "const")]
+    [InlineData("egyptDebt", "EGY", "FRA", 484, "pres", 7.0)]
+    [InlineData("suezShares", "GBR", "EGY", 478, "tr", 70.0)]
+    public void MidCenturyDecisionsRegisterAndRun(string id, string tag, string other, int month, string effect, object expected)
+    {
+        var state = MakeState(tag, other, month);
+        var country = Helpers.C(state, tag)!;
+        var province = Helpers.P(state, "P1")!;
+        var pop = (JsObject)((List<object?>)province["pops"]!)[0]!;
+        var handler = Events.Handlers[id];
+        if (id is "perryReturn" or "ausgleich" or "ottomanDebt" or "suezShares")
+            Assert.False(handler.Condition!(state));
+
+        state.G["perryRefused"] = true;
+        state.G["gwDone"] = new JsObject { ["suez"] = true };
+        country["gov"] = id == "parisCommune" ? "dem" : "abs";
+        country["debt"] = 31.0;
+        province["farmCap"] = 100.0;
+        pop["c"] = "hungarian";
+        pop["t"] = "FAR";
+
+        var row = Assert.Single(Tables.List("EVENTS").OfType<JsObject>(), row => Equals(row.Get("id"), id));
+        Assert.Equal((double)month, row.Get("date"));
+        Assert.Equal(new[] { tag }, handler.Who!(state));
+        Assert.True(handler.Condition!(state));
+        Assert.Equal(2, ((List<object?>)Events.EventChoiceBuilders[id](state)!["opts"]!).Count);
+
+        handler.Run(state);
+
+        var actual = effect switch
+        {
+            "mil" => pop.Get(effect),
+            "farmCap" => province.Get(effect),
+            _ => country.Get(effect),
+        };
+        if (expected is double number)
+            Assert.Equal(number, Js.Num(actual), 10);
+        else
+            Assert.Equal(expected, actual);
+
+        if (id == "serfEmancipation")
+        {
+            Assert.Equal(3.0, pop.Get("mil"));
+            Assert.False(handler.Condition(state));
+        }
+        if (id == "ausgleich")
+            Assert.Contains("hungarian", (List<object?>)country["acc"]!);
+        if (id is "egyptDebt" or "perryReturn")
+            Assert.Equal(5.0 + (id == "egyptDebt" ? 20 : 25), ((JsObject)country["rel"]!).Get(other));
+        if (id == "suezShares")
+        {
+            Assert.Equal(20.0, ((JsObject)country["rel"]!).Get(other));
+            Assert.Equal(other, Helpers.P(state, "P2")!.Get("o"));
+        }
+    }
+
+    [Fact]
+    public void SuspendingOttomanPaymentsUsesVoluntaryDefault()
+    {
+        var state = MakeState("OTT", "GBR", 477);
+        var country = Helpers.C(state, "OTT")!;
+        country["debt"] = 100.0;
+        var card = Events.EventChoiceBuilders["ottomanDebt"](state)!;
+        var suspend = (JsObject)((List<object?>)card["opts"]!)[1]!;
+
+        ((Action)suspend["run"]!)();
+
+        Assert.Equal(0.0, country.Get("debt"));
+        Assert.Equal(597.0, country.Get("noBorrow"));
+        Assert.Equal(0.0, country.Get("pres"));
+    }
+
+    [Fact]
+    public void RefusingPerryRecordsTheFollowUpAndUpdatesBothCountries()
+    {
+        var state = MakeState("JAP", "USA", 210);
+        var card = Events.EventChoiceBuilders["perry"](state)!;
+        var refuse = (JsObject)((List<object?>)card["opts"]!)[1]!;
+
+        ((Action)refuse["run"]!)();
+
+        Assert.Equal(true, state.G.Get("perryRefused"));
+        Assert.Equal(-20.0, ((JsObject)Helpers.C(state, "JAP")!["rel"]!).Get("USA"));
+        Assert.Equal(-20.0, ((JsObject)Helpers.C(state, "USA")!["rel"]!).Get("JAP"));
+    }
+
+    [Fact]
+    public void DispatchRunsTheDefaultOption()
+    {
+        var state = MakeState("T1", "O1");
+        History.Dispatch(state, "testdec1", 1900, 1, "T1", "Test Decision", "Situation", "Hist",
+            new[]
+            {
+                new History.DispatchOption("A", "do A", (_, country) => country["pres"] = Js.Num(country.Get("pres")) + 5),
+                new History.DispatchOption("B", "do B", (_, country) => country["pres"] = Js.Num(country.Get("pres")) - 5),
+            });
+        Assert.True(Events.Handlers.ContainsKey("testdec1"));
+        Events.EventsMonth(state);
+        Assert.Equal(15.0, Js.Num(Helpers.C(state, "T1")!.Get("pres")));
+        Assert.Equal(768.0, Js.Num(((JsObject)state.G["ev"]!).Get("testdec1")));
+        Assert.Contains("Test Decision: A.", Js.Str(((JsObject)((List<object?>)state.G["msgs"]!)[0]!).Get("txt")));
+    }
+
+    [Fact]
+    public void AdvicePicksItsOptionAndWritesTheReason()
+    {
+        var state = MakeState("T2", "O2");
+        History.AdviceById["testadv2"] = (_, _) => new History.Advice(1, "wisdom from the cabinet");
+        History.Dispatch(state, "testadv2", 1900, 1, "T2", "Advised", "Situation", "Hist",
+            new[]
+            {
+                new History.DispatchOption("A", "do A", (_, country) => country["pres"] = Js.Num(country.Get("pres")) + 5),
+                new History.DispatchOption("B", "do B", (_, country) => country["tr"] = Js.Num(country.Get("tr")) - 40),
+            });
+        Events.EventsMonth(state);
+        Assert.Equal(60.0, Js.Num(Helpers.C(state, "T2")!.Get("tr")));
+        Assert.Equal(10.0, Js.Num(Helpers.C(state, "T2")!.Get("pres")));
+        Assert.Contains("wisdom from the cabinet",
+            Js.Str(((JsObject)((List<object?>)state.G["log"]!)[0]!).Get("txt")));
+    }
+
+    [Fact]
+    public void EligibilityCanWithholdTheEvent()
+    {
+        var state = MakeState("T3", "O3");
+        History.Dispatch(state, "testdec3", 1900, 1, "T3", "Blocked", "Situation", "Hist",
+            new[] { new History.DispatchOption("A", "do A", (_, country) => country["pres"] = 99.0) },
+            (_, _) => false);
+        Events.EventsMonth(state);
+        Assert.Equal(10.0, Js.Num(Helpers.C(state, "T3")!.Get("pres")));
+        Assert.False(Js.Truthy(((JsObject)state.G["ev"]!).Get("testdec3")));
+    }
+
+    [Fact]
+    public void PublicProgrammeSpendsRevenueAndStirsTheCapital()
+    {
+        var state = MakeState("T4", "O4");
+        var country = Helpers.C(state, "T4")!;
+        History.PublicProgramme(2, 3, 4, 1)(state, country);
+        Assert.Equal(80.0, Js.Num(country.Get("tr")));
+        Assert.Equal(13.0, Js.Num(country.Get("pres")));
+        Assert.Equal(9.0, Js.Num(country.Get("rp")));
+        var group = (JsObject)((List<object?>)Helpers.P(state, "P1")!["pops"]!)[0]!;
+        Assert.Equal(6.0, Js.Num(group.Get("mil")));
+    }
+
+    [Fact]
+    public void HistoricalRelationsMoveBothSidesAndClamp()
+    {
+        var state = MakeState("T5", "O5");
+        var country = Helpers.C(state, "T5")!;
+        History.HistoricalRelations("O5", 10)(state, country);
+        Assert.Equal(15.0, Js.Num(((JsObject)country["rel"]!).Get("O5")));
+        Assert.Equal(15.0, Js.Num(((JsObject)Helpers.C(state, "O5")!["rel"]!).Get("T5")));
+        History.HistoricalRelations("O5", 300)(state, country);
+        Assert.Equal(200.0, Js.Num(((JsObject)country["rel"]!).Get("O5")));
+        Assert.Equal(200.0, Js.Num(((JsObject)Helpers.C(state, "O5")!["rel"]!).Get("T5")));
+    }
+
+    [Fact]
+    public void FinancialPanicRaisesTheShockAndItsReliefDecision()
+    {
+        var state = MakeState("USA", "O6", 780);
+        History.FinancialPanic(state, "panic6", 1901, 1, "Panic", "Hist", 6, .5, true);
+        Assert.True(Events.Handlers.ContainsKey("panic6"));
+        Assert.True(Events.Handlers.ContainsKey("panic6Relief"));
+        Events.EventsMonth(state);
+        var shock = (JsObject)state.G["creditShock"]!;
+        Assert.Equal(786.0, Js.Num(shock.Get("until")));
+        Assert.Equal(.5, Js.Num(shock.Get("rate")), 10);
+        Assert.True(Js.Truthy(shock.Get("worldwide")));
+        Assert.Equal(786.0, Js.Num(Helpers.C(state, "USA")!.Get("creditRelief")));
+        Assert.Equal(90.0, Js.Num(Helpers.C(state, "USA")!.Get("tr")));
+    }
+}

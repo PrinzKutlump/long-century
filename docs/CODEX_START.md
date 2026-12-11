@@ -1,3 +1,5 @@
+> **Successor: OpenCode (ledger B164, B166).** Codex stays active as a worker until its credits drain (11 Dec 2026); it is not a reviewer. Then this file is history. See docs/COORDINATION.md §6.
+
 # Codex: start here
 
 You implement every ticket of The Long Century. Claude plans, writes ticket issues and audits your PRs; the owner decides and playtests. Read `AGENTS.md`, `CLAUDE.md`, then `docs/MASTER_PLAN.md` (read §1, §3 and the rows of your ticket only) and the matching section of `docs/DESIGN.md`.

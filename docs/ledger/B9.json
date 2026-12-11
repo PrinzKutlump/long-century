@@ -1,0 +1,8 @@
+{
+ "id": "B9",
+ "ask": "About 90 events plus chronicle",
+ "status": "done",
+ "note": "104 events, 79 dispatches (PR #53); more events: ticket #56",
+ "probe": "events.js::EVENTS",
+ "done": "2026-11-25"
+}

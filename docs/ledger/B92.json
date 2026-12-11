@@ -1,0 +1,8 @@
+{
+ "id": "B92",
+ "ask": "Assess Blender Agent Skills (EL4CTEO/blender-skills) for the project (owner's words: 'How can this help my project'). Issue #549; answered in docs/retro/DIRECTION_2026-12-04.md section 5, ticket #556",
+ "status": "done",
+ "note": "answered in docs/retro/DIRECTION_2026-12-04.md section 5 (ticket #556); Blender work runs under B94 and ticket #561",
+ "nosrc": true,
+ "done": "2026-12-04"
+}

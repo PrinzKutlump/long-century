@@ -1,0 +1,8 @@
+{
+ "id": "B103",
+ "ask": "Gemini automatic review of every pull request, free tier, pinned and owner-safe (owner, 4 Dec 2026)",
+ "status": "done",
+ "note": "from owner, Claude chat, 2026-12-04, #627; Gemini review workflow merged (GEM1, pinned, no tools, skips without a key)",
+ "done": "2026-12-05",
+ "nosrc": true
+}

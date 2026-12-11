@@ -1,0 +1,7 @@
+{
+ "id": "B11",
+ "ask": "Naval war: interception, blockade by port, generals, supply",
+ "status": "done",
+ "probe": "mil.js::blockade",
+ "done": "2026-11-25"
+}

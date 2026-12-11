@@ -13,11 +13,38 @@ public static class Steps
 {
     public static readonly Dictionary<string, Action<State, List<object?>>> Ported = new(StringComparer.Ordinal)
     {
+        ["eventsMonth"] = (state, _) => Events.EventsMonth(state),
         ["battleTick"] = (state, _) => Military.BattleTick(state),
         ["siegeTick"] = (state, _) => Military.SiegeTick(state),
         ["moveTick"] = (state, _) => Military.MoveArmies(state),
         ["blockadeMonth"] = (state, _) => Military.BlockadeMonth(state),
         ["thGet"] = (state, args) => Theatre.Get(state, Js.Str(args[0]), Js.Str(args[1]), args.Count > 2 && Js.Truthy(args[2])),
+        ["navRun"] = (state, args) => Theatre.RunNavalOrders(state, Helpers.C(state, Js.Str(((JsObject)args[0]!).Get("tag"))!)!),
+        ["thSync"] = (state, _) => Theatre.Synchronize(state),
+        ["thMonth"] = (state, _) => Theatre.Month(state),
+        ["armyMonth"] = (state, _) => Military.ArmyMonth(state),
+        ["rankPowers"] = (state, _) => Diplomacy.RankPowers(state),
+        ["diploMonth"] = (state, _) => Diplomacy.Month(state),
+        ["owesMonth"] = (state, _) => Diplomacy.PaymentsMonth(state),
+        ["peaceMonth"] = (state, _) => Diplomacy.PeaceMonth(state),
+        ["coalMonth"] = (state, _) => Diplomacy.CoalitionMonth(state),
+        ["aiGuarantees"] = (state, _) => Diplomacy.AiGuarantees(state),
+        ["colonizeMonth"] = (state, _) => Diplomacy.ColonizeMonth(state),
+        ["aiWarMonth"] = (state, _) => Diplomacy.AiWarMonth(state),
+        ["crisisResolve"] = (state, args) => Diplomacy.ResolveCongress(state, (JsObject)args[0]!, Js.Str(args[1]),
+            args.Count > 2 ? (int)Js.Num(args[2]) : 0),
+        ["purgeWars"] = (state, _) => Diplomacy.PurgeWars(state),
+        ["declareWar"] = (state, args) => Diplomacy.DeclareWar(state, Js.Str(args[0]), Js.Str(args[1]), args.Count > 2 ? args[2] : null),
+        ["endWar"] = (state, args) =>
+        {
+            var war = War.WarOf(state, ((JsObject)args[0]!).Get("id"));
+            if (war is not null) Diplomacy.EndWar(state, war, Js.Str(args[1]));
+        },
+        ["nsTransfer"] = (state, args) => Theatre.TransferFleet(state, Js.Str(args[0]), Js.Str(args[1]), Js.Str(args[2]), Js.Num(args[3]),
+            args.Count > 4 && Js.Truthy(args[4])),
+        ["theatreOrders"] = (state, args) => Theatre.ExecuteOrders(state, Js.Str(args[0]), Js.Str(args[1])),
+        ["thTransfer"] = (state, args) => Theatre.Transfer(state, Js.Str(args[0]), Js.Str(args[1]), Js.Str(args[2]), (JsObject)args[3]!,
+            args.Count > 4 && Js.Truthy(args[4]), args.Count > 5 ? args[5] as string : null),
         ["mobMonth"] = (state, args) =>
         {
             var country = (JsObject)args[0]!;

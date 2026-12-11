@@ -7,19 +7,23 @@ GitHub calls go through the `gh` CLI (preinstalled on Actions runners; set GH_TO
   python3 tools/coord.py pr-check <pr-number>             PR rules; exit 1 on a breach
   python3 tools/coord.py stale [--notify]                 claims with no sign of life for STALE_HOURS;
                                                           --notify posts one "Stale claim" comment each
+  python3 tools/coord.py digest [--sample FILE|-]          about 100 words: merged, blocked, waiting on
+                                                          the owner; --sample runs offline on fixture JSON
 """
 import json, os, re, subprocess, sys, time
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 REPO = os.environ.get("GITHUB_REPOSITORY", "PrinzKutlump/long-century")
 BOARD = 1
 LEDGER = "docs/LEDGER.json"
 INBOX = "docs/inbox"
 OPEN = {"partial", "missing", "unverified"}
-AGENTS = {"claude", "codex", "gpt", "kimi", "aistudio", "owner", "deepseek"}
+AGENTS = {"claude", "codex", "gpt", "kimi", "aistudio", "owner", "deepseek", "opencode"}  # codex: history only (11 Dec 2026)
 STALE_DAYS = 3
 STALE_HOURS = 6  # a claimed ticket with no push, comment or claim for this long is stale (B152)
 STALE_NOTE = "**Stale claim**"
+NEEDS_OWNER = "needs-owner"  # blocked work waiting for an owner decision (B114, QUE1)
 # `Ledger: A5` in a body, or the issue form's "### Ledger" heading followed by its answer
 LEDGER_RE = re.compile(r"^\s*(?:\**Ledger\**\s*:|###\s*Ledger\s*\n+)\s*(?:Ledger\s*:\s*)?(.+)$", re.I | re.M)
 ID_RE = re.compile(r"\b([AB]\d{1,3})\b")
@@ -70,7 +74,8 @@ def labels(issue):
 
 
 def load_ledger():
-    return json.load(open(LEDGER, encoding="utf-8"))["items"]
+    import ledger as _ledger
+    return _ledger.load()["items"]
 
 
 def inbox_files():
@@ -182,6 +187,89 @@ def prio(t):
     return 4
 
 
+def needs_owner(issues):
+    """Open issues waiting for an owner decision, lowest number first."""
+    return sorted((i for i in issues if NEEDS_OWNER in labels(i)), key=lambda i: i["number"])
+
+
+def owner_question(issue):
+    """The one-line question in a needs-owner issue body: `Question:` first, else the first `?` line."""
+    lines = [l.strip().strip("*#-> ").strip() for l in (issue.get("body") or "").splitlines()]
+    for s in lines:
+        if s.lower().startswith("question:"):
+            q = s.split(":", 1)[1].strip(" *").strip()
+            if q:
+                return q
+    for s in lines:
+        if s.endswith("?") and len(s) <= 200:
+            return s
+    return ""
+
+
+def owner_options(issue):
+    """The `Option A:` / `Option B:` lines in a needs-owner issue body."""
+    out = []
+    for line in (issue.get("body") or "").splitlines():
+        s = line.strip().strip("*#-> ").strip()
+        if re.match(r"(?i)^option\s*[ab12]\s*:", s):
+            out.append(s.split(":", 1)[1].strip(" *").strip())
+    return out
+
+
+def bad_owner(issues):
+    """needs-owner issues without a one-line question and two options (B114, QUE1)."""
+    return [i for i in needs_owner(issues) if not owner_question(i) or len(owner_options(i)) < 2]
+
+
+def digest_text(issues, prs, merged_prs, now=None):
+    """About 100 words: PRs merged in the last day, blocked tickets, questions waiting on the owner."""
+    now = now or datetime.now(timezone.utc)
+
+    def stamp(value):
+        try:
+            return datetime.fromisoformat((value or "").replace("Z", "+00:00"))
+        except ValueError:
+            return None
+
+    cutoff = now - timedelta(seconds=86400)
+    merged = [p for p in merged_prs if stamp(p.get("merged_at")) and stamp(p.get("merged_at")) >= cutoff]
+    tickets = [i for i in issues if "ticket" in labels(i)]
+    claimed = [i for i in issues if "claimed" in labels(i)]
+    blocked = [i for i in issues if "blocked" in labels(i)]
+    waiting = needs_owner(issues)
+    review_n = set()
+    for p in prs:
+        review_n |= {int(n) for n in re.findall(r"(?:close[sd]?|fix(?:e[sd])?|resolve[sd]?)\s+#(\d+)", p.get("body") or "", re.I)}
+    claimed_n, blocked_n = {i["number"] for i in claimed}, {i["number"] for i in blocked}
+    review = [t for t in tickets if t["number"] in review_n]
+    ready = sorted((t for t in tickets if "ready" in labels(t) and t["number"] not in claimed_n
+                    and t["number"] not in blocked_n and t["number"] not in review_n), key=lambda t: (prio(t), t["number"]))
+
+    def ids(items, limit=5):
+        return ", ".join(f"#{x['number']}" for x in items[:limit]) + ("…" if len(items) > limit else "")
+
+    def n(count, word):
+        return f"{count} {word}{'' if count == 1 else 's'}"
+
+    asks = [i for i in issues if "owner-ask" in labels(i)]
+    covered = claimed_n | blocked_n | review_n | {t["number"] for t in ready}
+    backlog = [t for t in tickets if t["number"] not in covered]
+    oldest = max(waiting, key=lambda i: stamp(i.get("created_at")) or now) if waiting else None
+    old_days = (now - stamp(oldest.get("created_at"))).days if oldest and stamp(oldest.get("created_at")) else 0
+    parts = [
+        f"Coordination digest for {now:%Y-%m-%d}.",
+        f"Merged in the last day: {n(len(merged), 'PR')}" + (f" ({ids(merged)})." if merged else "."),
+        f"Blocked: {n(len(blocked), 'ticket')}" + (f" ({ids(blocked)})." if blocked else "."),
+        f"Waiting on the owner: {n(len(waiting), 'question')}" + (f", oldest #{oldest['number']} ({old_days} d)." if oldest else "."),
+        f"Open now: {len(ready)} Ready, {len(claimed)} claimed, {len(review)} in review, "
+        f"{len(backlog)} in Backlog, {n(len(asks), 'new owner ask')}.",
+        f"Top Ready: #{ready[0]['number']} {ready[0]['title']}." if ready else "No Ready ticket.",
+        "Next action: triage the owner queue first, then take the first Ready ticket labelled for your agent; "
+        "one ticket per branch and PR, and post what is done on the ticket at session end.",
+    ]
+    return " ".join(parts)
+
+
 def ticket_files(issue):
     """Paths from the ticket's `Files:` line (backticks, notes and trailing dots removed)."""
     m = FILES_RE.search(issue.get("body") or "")
@@ -256,6 +344,16 @@ def render(ledger, issues, prs, tickets, asks):
         "comment `/claim <agent> t/<id>-<slug>` on the ticket. Never push to `main`.",
         "",
     ]
+    owners = needs_owner(issues)
+    malformed = {i["number"] for i in bad_owner(issues)}
+    out += [f"## Needs owner ({len(owners)}): waiting on a decision", ""]
+    for i in owners:
+        q = owner_question(i)
+        if not q or i["number"] in malformed:
+            q = (q + " · " if q else "") + "**needs a one-line question and two options**"
+        out.append(f"- {row(i)} — {q}")
+    out += ["- none"] if not owners else []
+    out.append("")
     missing = plan_ids_missing()
     if no_ticket or no_row or bad_row or asks or inbox or missing:
         out += ["## ⚠️ Gaps to fix first (planner)", ""]
@@ -297,7 +395,7 @@ def render(ledger, issues, prs, tickets, asks):
             ". Full list: [docs/LEDGER.md](https://github.com/" + REPO + "/blob/main/docs/LEDGER.md).", "",
             "## Commands (comment on a ticket)", "",
             "`/claim <agent> <branch>` · `/release <what is done, what is left>` · `/blocked <reason>` · `/unblock`  ",
-            "Agents: claude, codex, kimi, aistudio, owner. History of claims before 27 Nov 2026 is in the comments below."]
+            "Agents: claude, opencode, kimi, aistudio, owner. History of claims before 27 Nov 2026 is in the comments below."]
     return "\n".join(out) + "\n"
 
 
@@ -309,6 +407,20 @@ def cmd_board(write):
         print("board written")
     else:
         sys.stdout.write(body)
+
+
+def missing_ticket_labels(tickets):
+    """Return (no_model, no_lane) for active open tickets missing model: or safe-lane labels."""
+    no_model, no_lane = [], []
+    for t in tickets:
+        ls = labels(t)
+        if "paused:js" in ls:
+            continue
+        if not any(l.startswith("model:") for l in ls):
+            no_model.append(t)
+        if "auto-safe" not in ls and "needs-owner" not in ls:
+            no_lane.append(t)
+    return no_model, no_lane
 
 
 def cmd_audit():
@@ -327,7 +439,18 @@ def cmd_audit():
     missing = plan_ids_missing()
     for i in missing:
         print(f"GAP plan id {i} (MASTER_PLAN) is missing from docs/ROADMAP.md")
-    # Stale claims and file overlaps are reported but do not fail the audit.
+    no_model, no_lane = missing_ticket_labels(tickets)
+    for t in no_model:
+        print(f"LABEL #{t['number']} missing model: label")
+    for t in no_lane:
+        print(f"LABEL #{t['number']} missing safe-lane label (auto-safe or needs-owner)")
+    repomap_rc = subprocess.run(
+        [sys.executable, os.path.join(ROOT, "tools", "repomap.py"), "--check"],
+        capture_output=True, text=True,
+    ).returncode
+    if repomap_rc:
+        print("GAP docs/REPOMAP.md is missing or stale (run: python3 tools/repomap.py)")
+    # Stale claims, malformed needs-owner bodies and file overlaps are shown but do not fail the audit.
     for t, agent, branch, hours, _ in stale_claims(tickets):
         print(f"STALE #{t['number']} {agent} `{branch}` no sign of life for {hours:.0f} h (run: coord.py stale --notify)")
     claimed = [t for t in tickets if "claimed" in labels(t)]
@@ -338,7 +461,7 @@ def cmd_audit():
                                  "files": {f["filename"] for f in (gh(f"repos/{REPO}/pulls/{p['number']}/files?per_page=100") or [])}}
     for line in file_overlaps(claimed, pr_files):
         print(f"OVERLAP {line}")
-    n = len(no_ticket) + len(no_row) + len(bad_row) + len(asks) + len(inbox) + len(missing)
+    n = len(no_ticket) + len(no_row) + len(bad_row) + len(asks) + len(inbox) + len(missing) + (1 if repomap_rc else 0)
     print(f"{n} item(s)" if n else "audit ok")
     return 1 if n else 0
 
@@ -415,15 +538,31 @@ def cmd_pr_check(pr_no):
             problems.append(f"#{n} is not an issue labelled `ticket`")
     if not ledger_ids(body) and not re.search(r"^\s*\**Ledger\**\s*:\s*plan\b", body, re.I | re.M):
         problems.append("the body has no `Ledger: <id>` (or `Ledger: plan <PLAN-ID>`) line")
-    if not re.search(r"^\s*\**Agent\**\s*:\s*(codex|claude|kimi|aistudio|deepseek|owner)\b", body, re.I | re.M):
-        problems.append("the body has no `Agent: codex|claude|kimi|aistudio|deepseek|owner` line")
-    base = subprocess.run(["git", "show", f"origin/{pr['base']['ref']}:{LEDGER}"], capture_output=True, text=True)
-    if base.returncode == 0 and "Owner-approved ledger change" not in body:
-        problems += removed_or_weakened(json.loads(base.stdout)["items"], load_ledger())
+    if not re.search(r"^\s*\**Agent\**\s*:\s*(codex|claude|kimi|aistudio|deepseek|opencode|owner)\b", body, re.I | re.M):
+        problems.append("the body has no `Agent: claude|opencode|kimi|aistudio|owner` line")
+    import ledger as _ledger
+    base_items = list(_ledger.load_git_items(f"origin/{pr['base']['ref']}").values())
+    if base_items and "Owner-approved ledger change" not in body:
+        problems += removed_or_weakened(base_items, load_ledger())
     for p in problems:
         print("FAIL", p)
     print("pr-check ok" if not problems else f"{len(problems)} problem(s); rules in docs/COORDINATION.md §3")
     return 1 if problems else 0
+
+
+def cmd_digest(sample=None):
+    """Print the daily summary. With --sample FILE (or `-` for stdin) read fixture JSON and make no gh calls."""
+    if sample:
+        text = sys.stdin.read() if sample == "-" else open(sample, encoding="utf-8").read()
+        data = json.loads(text)
+        issues, prs = data.get("issues") or [], data.get("prs") or []
+        merged = data.get("merged_prs") or data.get("merged") or []
+    else:
+        issues, prs, _, _ = gather()
+        merged = [p for p in (gh(f"repos/{REPO}/pulls?state=closed&sort=updated&direction=desc&per_page=100") or [])
+                  if p.get("merged_at")]
+    print(digest_text(issues, prs, merged))
+    return 0
 
 
 def main(a):
@@ -433,6 +572,11 @@ def main(a):
         return cmd_board("--write" in a) or 0
     if a[0] == "audit":
         return cmd_audit()
+    if a[0] == "digest":
+        rest = a[a.index("--sample") + 1:] if "--sample" in a else []
+        if "--sample" in a and not rest:
+            print("digest: --sample needs a file path or -"); return 2
+        return cmd_digest(rest[0] if rest else None)
     if a[0] == "command":
         return cmd_command(a[1], a[2])
     if a[0] == "stale":
