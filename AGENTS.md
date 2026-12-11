@@ -1,4 +1,4 @@
-> **Retired 11 Dec 2026 (ledger B164).** Codex no longer works tickets or reviews PRs. Work is claimed as `opencode` (bulk) or `claude` (planner, reviewer): see docs/COORDINATION.md §6. This file is history for Codex.
+> **Successor: OpenCode (ledger B164, B166).** Codex stays active as a worker until its credits drain (11 Dec 2026); it is not a reviewer. Then this file is history. See docs/COORDINATION.md §6.
 
 # Working on The Long Century
 

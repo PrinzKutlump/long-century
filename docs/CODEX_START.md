@@ -1,4 +1,4 @@
-> **Retired 11 Dec 2026 (ledger B164).** Codex is no longer a worker or reviewer. Start from [COORDINATION.md](COORDINATION.md) §6 instead. Kept as history.
+> **Successor: OpenCode (ledger B164, B166).** Codex stays active as a worker until its credits drain (11 Dec 2026); it is not a reviewer. Then this file is history. See docs/COORDINATION.md §6.
 
 # Codex: start here
 
