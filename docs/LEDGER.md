@@ -3,7 +3,7 @@
 Generated from docs/ledger/*.json by tools/ledger.py. Do not edit by hand.
 Rules: docs/DEV_WORKFLOW.md section 'Feature ledger'. Done rows stay forever for later audits.
 
-Totals: done 60, partial 25, missing 9, unverified 131, closed 2  (audited 2026-11-25)
+Totals: done 62, partial 25, missing 9, unverified 129, closed 2  (audited 2026-11-25)
 
 ## A. Devlet-i Aliyye asks (Ottoman 1911+ game) as carried into the Long Century
 
@@ -238,6 +238,6 @@ Totals: done 60, partial 25, missing 9, unverified 131, closed 2  (audited 2026-
 | B192 | GD15b-2: regional dispatches, Bombay, the depot option and Independent Finances (regional.js 19-40 and 53-58), after GD16a; part 2 of #1055 | unverified | from planner, split of #1055, 11 Dec 2026 |  |
 | B193 | GD15b-3: regional dispatches, Wichale and Brazil (regional.js 59-82); part 3 of #1055 | unverified | from planner, split of #1055, 11 Dec 2026 |  |
 | B194 | GD15b-4: regional dispatches, Siam and Pacific (regional.js 83-125); part 4 of #1055 | unverified | from planner, split of #1055, 11 Dec 2026 |  |
-| B195 | Planner: split GD15b regional dispatches into four parts (#1078 to #1081) | unverified | from planner, ticket #1082, 11 Dec 2026 |  |
-| B196 | Planner: narrow GD15b-1 (#1078) to Lahore dispatches and move Independent Finances to GD15b-2 (#1081) | unverified | from planner, ticket #1085, 11 Dec 2026 |  |
+| B195 | Planner: split GD15b regional dispatches into four parts (#1078 to #1081) | done | done 11 Dec 2026: split merged in PR 1083 (c29ca2b), tickets #1078 to #1081 | 2026-12-11 |
+| B196 | Planner: narrow GD15b-1 (#1078) to Lahore dispatches and move Independent Finances to GD15b-2 (#1081) | done | done 11 Dec 2026: narrowing and Independent Finances move in #1085 (closed), reflected in #1081 | 2026-12-11 |
 | B197 | Owner (Tipu, 11 Dec): Codex isn't continuing automatically after each PR; make the Codex queue continue (ticket #1086) | unverified | from planner, ticket #1086, 11 Dec 2026 |  |
