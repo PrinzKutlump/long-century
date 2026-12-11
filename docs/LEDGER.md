@@ -3,7 +3,7 @@
 Generated from docs/ledger/*.json by tools/ledger.py. Do not edit by hand.
 Rules: docs/DEV_WORKFLOW.md section 'Feature ledger'. Done rows stay forever for later audits.
 
-Totals: done 55, partial 25, missing 9, unverified 105, closed 2  (audited 2026-11-25)
+Totals: done 56, partial 25, missing 9, unverified 105, closed 2  (audited 2026-11-25)
 
 ## A. Devlet-i Aliyye asks (Ottoman 1911+ game) as carried into the Long Century
 
@@ -210,3 +210,4 @@ Totals: done 55, partial 25, missing 9, unverified 105, closed 2  (audited 2026-
 | B164 | Owner (11 Dec 2026, project thread): cancel Codex and DeepSeek pay-as-you-go; use OpenCode Go as the bulk code writer (DeepSeek-family models); Claude is supervisor and auditor; Codex no longer a worker or reviewer | done | from owner, project thread, 11 Dec 2026; merged PR #1026 (ticket #1024); Codex role corrected by B166 | 2026-12-11 |
 | B165 | Extra automatic CI checks on worker PRs (Agent: opencode or deepseek): seed-7 hash lines, ticket Files list, diff size up to 300 lines, no nation-tag branch, line length up to 300 | unverified | from owner approved via coordinator, project thread, 11 Dec 2026; ticket for B165 |  |
 | B166 | Owner (11 Dec 2026, 05:42 UTC, via coordinator): not subscribed to OpenCode Go yet. Codex and DeepSeek stay active as workers until their credits drain, then OpenCode takes over. Claude still reviews all PRs; queue order unchanged. Corrects B164 on Codex. | done | from owner via coordinator, project thread, 11 Dec 2026; merged PR #1033 (ticket #1032) | 2026-12-11 |
+| B167 | Owner (11 Dec 2026, project thread via coordinator): "Send some port work to codex". Route GD14 remainder (#747, split #1019 to #1022), then GD15 #748 and GD16 #749, to Codex. DeepSeek keeps #978, #757, GD17 and screens. | done | ticket #1038; PR for #1038 updates docs/DEEPSEEK_PORT_PROMPT.md, docs/CODEX_PROMPT.md and labels | 2026-12-11 |
