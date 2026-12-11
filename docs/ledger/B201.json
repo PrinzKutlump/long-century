@@ -1,6 +1,9 @@
 {
  "id": "B201",
  "ask": "Owner (11 Dec 2026, via coordinator): step-by-step guide for the OpenCode Windows desktop app, added to docs/OPENCODE_SETUP.md, with the app-vs-CLI gaps stated",
- "status": "unverified",
- "note": "from owner, project thread, 11 Dec 2026"
+ "status": "done",
+ "note": "from owner, project thread, 11 Dec 2026. Done: PR 1107 merged (squash 2245346); ticket #1106 closed.",
+ "done": "2026-12-11",
+ "probe": "docs and ledger only; tools/coord.py audit ok for B201",
+ "nosrc": true
 }
