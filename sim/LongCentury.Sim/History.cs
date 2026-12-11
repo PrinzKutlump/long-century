@@ -38,7 +38,7 @@ public static partial class History
         });
     }
 
-    private static void RegisterDispatch(string id, string tag, string title, string situation, string history,
+    internal static void RegisterDispatch(string id, string tag, string title, string situation, string history,
         IReadOnlyList<DispatchOption> options, Func<State, JsObject, bool>? eligible = null)
     {
         bool Eligible(State current, JsObject country) => eligible is null || eligible(current, country);
