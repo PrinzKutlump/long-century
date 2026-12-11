@@ -1,5 +1,7 @@
 #nullable enable
 using System.Collections.Generic;
+using System;
+using System.Linq;
 using LongCentury.Sim;
 using Xunit;
 
@@ -27,6 +29,57 @@ public sealed class HistoryEngineTests
         var json = template.Replace("TAG", tag).Replace("OTHER", other)
             .Replace("MONTH", month.ToString(System.Globalization.CultureInfo.InvariantCulture));
         return new State((JsObject)Canon.Parse(json)!);
+    }
+
+    [Theory]
+    [InlineData("chartism", "GBR", "BEL", 28, "tr", 95.0)]
+    [InlineData("belgianNeutrality", "GBR", "BEL", 39, "rel.BEL", 30.0)]
+    [InlineData("tanzimatEdict", "OTT", "GBR", 46, "prog.tanzimat.momentum", 100.0)]
+    [InlineData("opiumCrisis", "CHI", "GBR", 41, "rel.GBR", -25.0)]
+    [InlineData("oregon", "USA", "GBR", 125, "rel.GBR", 35.0)]
+    [InlineData("cornLawsDispatch", "GBR", "BEL", 125, "tariff", .05)]
+    [InlineData("sonderbund", "SWI", "FRA", 142, "pres", 13.0)]
+    [InlineData("secondRepublic", "FRA", "SWI", 145, "gov", "dem")]
+    [InlineData("californiaGold", "USA", "GBR", 156, "tr", 90.0)]
+    [InlineData("perry", "JAP", "USA", 210, "rp", 65.0)]
+    public void EarlyDecisionsRegisterAndRun(string id, string tag, string other, int month, string effect, object expected)
+    {
+        var state = MakeState(tag, other, month);
+        var country = Helpers.C(state, tag)!;
+        Helpers.P(state, "P1")!["n"] = "California";
+        country["prog"] = Canon.Parse("""
+            {"tanzimat":{"phase":0,"done":false,"momentum":96,"support":{"bureaucrats":0}}}
+            """);
+
+        var row = Assert.Single(Tables.List("EVENTS").OfType<JsObject>(), row => Equals(row.Get("id"), id));
+        Assert.Equal((double)month, row.Get("date"));
+        var handler = Events.Handlers[id];
+        Assert.Equal(new[] { tag }, handler.Who!(state));
+        Assert.True(handler.Condition!(state));
+        Assert.Equal(2, ((List<object?>)Events.EventChoiceBuilders[id](state)!["opts"]!).Count);
+
+        handler.Run(state);
+
+        object? actual = country;
+        foreach (var field in effect.Split('.'))
+            actual = ((JsObject)actual!).Get(field);
+        Assert.Equal(expected, actual);
+        if (id == "cornLawsDispatch")
+            Assert.False(handler.Condition(state));
+    }
+
+    [Fact]
+    public void RefusingPerryRecordsTheFollowUpAndUpdatesBothCountries()
+    {
+        var state = MakeState("JAP", "USA", 210);
+        var card = Events.EventChoiceBuilders["perry"](state)!;
+        var refuse = (JsObject)((List<object?>)card["opts"]!)[1]!;
+
+        ((Action)refuse["run"]!)();
+
+        Assert.Equal(true, state.G.Get("perryRefused"));
+        Assert.Equal(-20.0, ((JsObject)Helpers.C(state, "JAP")!["rel"]!).Get("USA"));
+        Assert.Equal(-20.0, ((JsObject)Helpers.C(state, "USA")!["rel"]!).Get("JAP"));
     }
 
     [Fact]
