@@ -85,6 +85,8 @@ Model routing per ticket (`model:haiku|sonnet|opus` label) and the unattended lo
 - `tools/coord.py board [--write]`: render the board from issues, PRs and the ledger (`--write` updates issue #1).
 - `tools/coord.py audit`: ledger rows without a ticket, tickets without a ledger row, inbox files, stale claims. Exit code 1 if any gap.
 - `tools/coord.py pr-check`: the PR rules in §3 step 6 (used by CI).
+- `tools/coord.py digest [--sample FILE|-]`: about 100 words for the morning triage post on #1: merged in 24 h, blocked, owner questions with the oldest age, Ready/claimed/in-review/backlog counts and the top Ready ticket. `--sample` reads fixture JSON and makes no GitHub calls.
+- `needs-owner` label: blocked work waiting for an owner decision. Each such issue carries a one-line `Question:` and `Option A:` / `Option B:`; the board lists these first and marks a body that lacks them.
 - `.github/workflows/coord.yml`: runs the claim commands, refreshes the board on every issue, comment and PR event and nightly, and runs `pr-check` on pull requests.
 
 ## Owner-approved automatic merges

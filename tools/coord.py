@@ -7,9 +7,11 @@ GitHub calls go through the `gh` CLI (preinstalled on Actions runners; set GH_TO
   python3 tools/coord.py pr-check <pr-number>             PR rules; exit 1 on a breach
   python3 tools/coord.py stale [--notify]                 claims with no sign of life for STALE_HOURS;
                                                           --notify posts one "Stale claim" comment each
+  python3 tools/coord.py digest [--sample FILE|-]          about 100 words: merged, blocked, waiting on
+                                                          the owner; --sample runs offline on fixture JSON
 """
 import json, os, re, subprocess, sys, time
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 REPO = os.environ.get("GITHUB_REPOSITORY", "PrinzKutlump/long-century")
@@ -21,6 +23,7 @@ AGENTS = {"claude", "codex", "gpt", "kimi", "aistudio", "owner", "deepseek"}
 STALE_DAYS = 3
 STALE_HOURS = 6  # a claimed ticket with no push, comment or claim for this long is stale (B152)
 STALE_NOTE = "**Stale claim**"
+NEEDS_OWNER = "needs-owner"  # blocked work waiting for an owner decision (B114, QUE1)
 # `Ledger: A5` in a body, or the issue form's "### Ledger" heading followed by its answer
 LEDGER_RE = re.compile(r"^\s*(?:\**Ledger\**\s*:|###\s*Ledger\s*\n+)\s*(?:Ledger\s*:\s*)?(.+)$", re.I | re.M)
 ID_RE = re.compile(r"\b([AB]\d{1,3})\b")
@@ -184,6 +187,89 @@ def prio(t):
     return 4
 
 
+def needs_owner(issues):
+    """Open issues waiting for an owner decision, lowest number first."""
+    return sorted((i for i in issues if NEEDS_OWNER in labels(i)), key=lambda i: i["number"])
+
+
+def owner_question(issue):
+    """The one-line question in a needs-owner issue body: `Question:` first, else the first `?` line."""
+    lines = [l.strip().strip("*#-> ").strip() for l in (issue.get("body") or "").splitlines()]
+    for s in lines:
+        if s.lower().startswith("question:"):
+            q = s.split(":", 1)[1].strip(" *").strip()
+            if q:
+                return q
+    for s in lines:
+        if s.endswith("?") and len(s) <= 200:
+            return s
+    return ""
+
+
+def owner_options(issue):
+    """The `Option A:` / `Option B:` lines in a needs-owner issue body."""
+    out = []
+    for line in (issue.get("body") or "").splitlines():
+        s = line.strip().strip("*#-> ").strip()
+        if re.match(r"(?i)^option\s*[ab12]\s*:", s):
+            out.append(s.split(":", 1)[1].strip(" *").strip())
+    return out
+
+
+def bad_owner(issues):
+    """needs-owner issues without a one-line question and two options (B114, QUE1)."""
+    return [i for i in needs_owner(issues) if not owner_question(i) or len(owner_options(i)) < 2]
+
+
+def digest_text(issues, prs, merged_prs, now=None):
+    """About 100 words: PRs merged in the last day, blocked tickets, questions waiting on the owner."""
+    now = now or datetime.now(timezone.utc)
+
+    def stamp(value):
+        try:
+            return datetime.fromisoformat((value or "").replace("Z", "+00:00"))
+        except ValueError:
+            return None
+
+    cutoff = now - timedelta(seconds=86400)
+    merged = [p for p in merged_prs if stamp(p.get("merged_at")) and stamp(p.get("merged_at")) >= cutoff]
+    tickets = [i for i in issues if "ticket" in labels(i)]
+    claimed = [i for i in issues if "claimed" in labels(i)]
+    blocked = [i for i in issues if "blocked" in labels(i)]
+    waiting = needs_owner(issues)
+    review_n = set()
+    for p in prs:
+        review_n |= {int(n) for n in re.findall(r"(?:close[sd]?|fix(?:e[sd])?|resolve[sd]?)\s+#(\d+)", p.get("body") or "", re.I)}
+    claimed_n, blocked_n = {i["number"] for i in claimed}, {i["number"] for i in blocked}
+    review = [t for t in tickets if t["number"] in review_n]
+    ready = sorted((t for t in tickets if "ready" in labels(t) and t["number"] not in claimed_n
+                    and t["number"] not in blocked_n and t["number"] not in review_n), key=lambda t: (prio(t), t["number"]))
+
+    def ids(items, limit=5):
+        return ", ".join(f"#{x['number']}" for x in items[:limit]) + ("…" if len(items) > limit else "")
+
+    def n(count, word):
+        return f"{count} {word}{'' if count == 1 else 's'}"
+
+    asks = [i for i in issues if "owner-ask" in labels(i)]
+    covered = claimed_n | blocked_n | review_n | {t["number"] for t in ready}
+    backlog = [t for t in tickets if t["number"] not in covered]
+    oldest = max(waiting, key=lambda i: stamp(i.get("created_at")) or now) if waiting else None
+    old_days = (now - stamp(oldest.get("created_at"))).days if oldest and stamp(oldest.get("created_at")) else 0
+    parts = [
+        f"Coordination digest for {now:%Y-%m-%d}.",
+        f"Merged in the last day: {n(len(merged), 'PR')}" + (f" ({ids(merged)})." if merged else "."),
+        f"Blocked: {n(len(blocked), 'ticket')}" + (f" ({ids(blocked)})." if blocked else "."),
+        f"Waiting on the owner: {n(len(waiting), 'question')}" + (f", oldest #{oldest['number']} ({old_days} d)." if oldest else "."),
+        f"Open now: {len(ready)} Ready, {len(claimed)} claimed, {len(review)} in review, "
+        f"{len(backlog)} in Backlog, {n(len(asks), 'new owner ask')}.",
+        f"Top Ready: #{ready[0]['number']} {ready[0]['title']}." if ready else "No Ready ticket.",
+        "Next action: triage the owner queue first, then take the first Ready ticket labelled for your agent; "
+        "one ticket per branch and PR, and post what is done on the ticket at session end.",
+    ]
+    return " ".join(parts)
+
+
 def ticket_files(issue):
     """Paths from the ticket's `Files:` line (backticks, notes and trailing dots removed)."""
     m = FILES_RE.search(issue.get("body") or "")
@@ -258,6 +344,16 @@ def render(ledger, issues, prs, tickets, asks):
         "comment `/claim <agent> t/<id>-<slug>` on the ticket. Never push to `main`.",
         "",
     ]
+    owners = needs_owner(issues)
+    malformed = {i["number"] for i in bad_owner(issues)}
+    out += [f"## Needs owner ({len(owners)}): waiting on a decision", ""]
+    for i in owners:
+        q = owner_question(i)
+        if not q or i["number"] in malformed:
+            q = (q + " · " if q else "") + "**needs a one-line question and two options**"
+        out.append(f"- {row(i)} — {q}")
+    out += ["- none"] if not owners else []
+    out.append("")
     missing = plan_ids_missing()
     if no_ticket or no_row or bad_row or asks or inbox or missing:
         out += ["## ⚠️ Gaps to fix first (planner)", ""]
@@ -335,7 +431,7 @@ def cmd_audit():
     ).returncode
     if repomap_rc:
         print("GAP docs/REPOMAP.md is missing or stale (run: python3 tools/repomap.py)")
-    # Stale claims and file overlaps are reported but do not fail the audit.
+    # Stale claims, malformed needs-owner bodies and file overlaps are shown but do not fail the audit.
     for t, agent, branch, hours, _ in stale_claims(tickets):
         print(f"STALE #{t['number']} {agent} `{branch}` no sign of life for {hours:.0f} h (run: coord.py stale --notify)")
     claimed = [t for t in tickets if "claimed" in labels(t)]
@@ -435,6 +531,21 @@ def cmd_pr_check(pr_no):
     return 1 if problems else 0
 
 
+def cmd_digest(sample=None):
+    """Print the daily summary. With --sample FILE (or `-` for stdin) read fixture JSON and make no gh calls."""
+    if sample:
+        text = sys.stdin.read() if sample == "-" else open(sample, encoding="utf-8").read()
+        data = json.loads(text)
+        issues, prs = data.get("issues") or [], data.get("prs") or []
+        merged = data.get("merged_prs") or data.get("merged") or []
+    else:
+        issues, prs, _, _ = gather()
+        merged = [p for p in (gh(f"repos/{REPO}/pulls?state=closed&sort=updated&direction=desc&per_page=100") or [])
+                  if p.get("merged_at")]
+    print(digest_text(issues, prs, merged))
+    return 0
+
+
 def main(a):
     if not a:
         print(__doc__); return 2
@@ -442,6 +553,11 @@ def main(a):
         return cmd_board("--write" in a) or 0
     if a[0] == "audit":
         return cmd_audit()
+    if a[0] == "digest":
+        rest = a[a.index("--sample") + 1:] if "--sample" in a else []
+        if "--sample" in a and not rest:
+            print("digest: --sample needs a file path or -"); return 2
+        return cmd_digest(rest[0] if rest else None)
     if a[0] == "command":
         return cmd_command(a[1], a[2])
     if a[0] == "stale":
