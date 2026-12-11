@@ -5,8 +5,7 @@ using System.Linq;
 
 namespace LongCentury.Sim;
 
-/// <summary>Province buildings, GD16a-1: src/build.js 46-66 and orderRegionalBuilding (src/regional.js 3-13). BLD rows</summary>
-/// <summary>come from Tables; their exported ok/chk/lv/up entries are $fn sources, so levels and conditions are hand-ported.</summary>
+/// <summary>Province buildings, GD16a-1: src/build.js 46-66 and orderRegionalBuilding (src/regional.js 3-13).</summary>
 public static class Buildings
 {
     public static JsObject BldCan(State state, JsObject c, JsObject p, string k)
@@ -63,7 +62,7 @@ public static class Buildings
             var why = Level(p, k) >= max ? "At the highest level." : "Existing orders already reach the highest level.";
             return new JsObject { ["ok"] = false, ["why"] = why, ["txt"] = why };
         }
-        if (waiting > 0) return Fail("Already in the queue.");
+        if (waiting > 0) return new JsObject { ["ok"] = false, ["why"] = "Already in the queue.", ["txt"] = "Already in the queue." };
         if (c.Get("bq") is not List<object?> queue)
         {
             queue = new List<object?>();
@@ -163,7 +162,8 @@ public static class Buildings
 
     private static string NeedT(string id)
     {
-        var name = Js.Str(Projects.Row("TF", id).Get("n"));
+        var name = Js.Str(Tables.List("TECHS").OfType<JsObject>()
+            .First(t => Js.StrictEquals(t.Get("id"), id)).Get("n"));
         return "Needs " + (name.StartsWith("The ", StringComparison.Ordinal) ? "the " + name[4..] : name) + ".";
     }
 
