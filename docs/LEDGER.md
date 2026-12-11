@@ -3,7 +3,7 @@
 Generated from docs/ledger/*.json by tools/ledger.py. Do not edit by hand.
 Rules: docs/DEV_WORKFLOW.md section 'Feature ledger'. Done rows stay forever for later audits.
 
-Totals: done 53, partial 25, missing 9, unverified 95, closed 2  (audited 2026-11-25)
+Totals: done 53, partial 25, missing 9, unverified 104, closed 2  (audited 2026-11-25)
 
 ## A. Devlet-i Aliyye asks (Ottoman 1911+ game) as carried into the Long Century
 
@@ -197,4 +197,13 @@ Totals: done 53, partial 25, missing 9, unverified 95, closed 2  (audited 2026-1
 | B151 | Owner (via coordinator, 7 Dec 2026): make DeepSeek runs safe to leave unattended: permission mode, allow and deny lists, runner brief, hard guards outside Claude, and honest risks. Owner decides before any settings change. | unverified | from project thread 'Make DeepSeek safe for unattended runs', coordinator note 7 Dec 2026 |  |
 | B152 | Codex stops mid-ticket again and again; make the fix permanent (owner, 7 Dec 2026, Owner's exact words: 'codex stops working gain and again. solve it permannetly. I treated your earlier messages as status checks, so I checked GitHub without resuming implementation.') | done | done: Codex resume rules and stale-claim check (#932, commit 43a26d6 on main) | 2026-12-07 |
 | B153 | Owner, 7 Dec 2026: guide me step by step to create the Codex work environment for this repo (cloud, ChatGPT app on phone and PC); write the setup guide into the repo | done | done: Codex work environment setup guide (PR #941, commit a14864d on main) | 2026-12-07 |
+| B154 | GD17a: Port execCommand (player and AI orders) to C# Commands.cs, one ExecCommand path (split from GD17 #750) | unverified | from planner, split of #750, 11 Dec 2026 |  |
+| B155 | GD17b: Port monthTick order into Turn.cs: wire the existing C# month steps in JS order (split from GD17 #750) | unverified | from planner, split of #750, 11 Dec 2026 |  |
+| B156 | GD17c: Port advanceCampaign and campaignView to C# CampaignView.cs; CI timing check at 130 ms per month (split from GD17 #750) | unverified | from planner, split of #750, 11 Dec 2026 |  |
+| B157 | GD20a: Port the economy sheet to Godot (split from GD20 #753) | unverified | from planner, split of #753, 11 Dec 2026 |  |
+| B158 | GD20b: Port the trade and research sheets to Godot (split from GD20 #753) | unverified | from planner, split of #753, 11 Dec 2026 |  |
+| B159 | GD21a: Port the politics and diplomacy sheets to Godot (split from GD21 #754) | unverified | from planner, split of #754, 11 Dec 2026 |  |
+| B160 | GD21b: Port the military sheet and war theatre controls to Godot (split from GD21 #754) | unverified | from planner, split of #754, 11 Dec 2026 |  |
+| B161 | GD23a: Port the dispatch and event card screens to Godot (split from GD23 #756) | unverified | from planner, split of #756, 11 Dec 2026 |  |
+| B162 | GD23b: Port the guide, news and ledger pages to Godot (split from GD23 #756) | unverified | from planner, split of #756, 11 Dec 2026 |  |
 | B163 | Owner request #953: Complete all military task (Godot port), start from Codex; existing work #912, #933, #936-#939 closed, #754 and #1002 open; no new feature scope | unverified | from owner, project thread, 11 Dec 2026; #953 (ticket #1007) |  |
