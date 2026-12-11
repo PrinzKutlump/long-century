@@ -26,7 +26,7 @@ Owner resume paste for any ticket (one line for the owner to send):
 
 Process:
 1. Check for an existing claim, branch or PR on the ticket. If one exists, stop and report.
-2. Claim with `/claim codex t/<id>-<slug>` on the ticket. Never push to main.
+2. Claim with `/claim codex t/<id>-<slug>` on the ticket. Never push to main. Never claim a ticket labelled `paused:port-first` (owner freeze, 11 Dec 2026).
 3. Touch only the ticket's files.
 4. Port one function at a time and check with `tools/parity.py --step` at seed 7 and whole months. Copy JS rounding and Math.pow via the existing sim/ helpers.
 5. Never change the JS or the answer key.
