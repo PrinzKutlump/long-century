@@ -13,6 +13,7 @@ public static class Steps
 {
     public static readonly Dictionary<string, Action<State, List<object?>>> Ported = new(StringComparer.Ordinal)
     {
+        ["eventsMonth"] = (state, _) => Events.EventsMonth(state),
         ["battleTick"] = (state, _) => Military.BattleTick(state),
         ["siegeTick"] = (state, _) => Military.SiegeTick(state),
         ["moveTick"] = (state, _) => Military.MoveArmies(state),
