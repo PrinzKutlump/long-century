@@ -77,7 +77,7 @@ public static class Society
         }
     }
 
-    private static JsObject FindOrCreatePop(JsObject p, JsObject source, string type, bool copyLivingConditions = false)
+    internal static JsObject FindOrCreatePop(JsObject p, JsObject source, string type, bool copyLivingConditions = false)
     {
         var culture = S(source, "c");
         var existing = Pops(p).FirstOrDefault(q => S(q, "t") == type && S(q, "c") == culture);
