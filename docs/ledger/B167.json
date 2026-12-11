@@ -1,0 +1,8 @@
+{
+  "id": "B167",
+  "ask": "Owner (11 Dec 2026, project thread via coordinator): \"Send some port work to codex\". Route GD14 remainder (#747, split #1019 to #1022), then GD15 #748 and GD16 #749, to Codex. DeepSeek keeps #978, #757, GD17 and screens.",
+  "status": "done",
+  "note": "ticket #1038; PR for #1038 updates docs/DEEPSEEK_PORT_PROMPT.md, docs/CODEX_PROMPT.md and labels",
+  "nosrc": true,
+  "done": "2026-12-11"
+}
