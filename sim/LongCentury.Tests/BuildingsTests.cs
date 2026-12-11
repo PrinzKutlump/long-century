@@ -237,6 +237,52 @@ public sealed class BuildingsTests
             Js.Num(pay.Get("net")));
     }
 
+    [Fact]
+    public void BldBestRanksProvinces()
+    {
+        var s = NewState();
+        s.G["price"] = new JsObject
+            { ["timber"] = 1.0, ["cement"] = 1.0, ["paper"] = 1.0, ["grain"] = 1.0, ["coal"] = 1.0 };
+        s.G["armies"] = new List<object?>();
+        var c = Helpers.C(s, "AAA")!;
+        var best = Buildings.BldBest(s, c, "school");
+        Assert.NotNull(best);
+        Assert.Equal("school", Js.Str(best!.Get("k")));
+        Assert.Equal("P1", Js.Str(((JsObject)best!["p"]!).Get("id")));
+        Assert.True(Js.Num(((JsObject)best["y"]!).Get("net")) > 0);
+        Assert.NotEmpty(Buildings.BldBestAll(s, c));
+        Assert.Single(Buildings.BldBestAll(s, c, 1));
+    }
+
+    [Fact]
+    public void NavBldAsksForAPort()
+    {
+        var s = AiState();
+        var nb = Buildings.NavBld(s, Helpers.C(s, "AAA")!);
+        Assert.NotNull(nb);
+        var entry = nb!;
+        Assert.Equal("P1", Js.Str(((JsObject)entry["p"]!).Get("id")));
+        Assert.Equal("port", Js.Str(entry.Get("k")));
+    }
+
+    [Fact]
+    public void AiBldEmitsOneOrder()
+    {
+        var s = AiState();
+        var commands = new List<JsObject>();
+        Buildings.AiBld(s, Helpers.C(s, "AAA")!, commands.Add);
+        Assert.Single(commands);
+        Assert.Equal("{\"kind\":\"building\",\"province\":\"P1\",\"building\":\"port\"}", Canon.Write(commands[0]));
+    }
+
+    private static State AiState() => new((JsObject)Canon.Parse("{\"t\":5,\"seed\":7,\"player\":\"AAA\"," +
+        "\"price\":{\"timber\":1,\"cement\":1,\"machinery\":1,\"paper\":1,\"grain\":1,\"coal\":1}," +
+        "\"c\":{\"AAA\":{\"tag\":\"AAA\",\"n\":\"Aland\",\"tech\":{\"ironclad\":true},\"cap\":\"P1\"," +
+        "\"civ\":true,\"stat\":{\"inc\":10},\"tr\":10000,\"fill\":{\"machinery\":1}}}," +
+        "\"armies\":[{\"o\":\"AAA\",\"naval\":true,\"u\":[1,2,3,4,5,6]}]," +
+        "\"prov\":{\"P1\":{\"id\":\"P1\",\"n\":\"Port\",\"o\":\"AAA\",\"ctl\":\"AAA\",\"col\":1,\"pop\":5000," +
+        "\"sea\":true,\"port\":0,\"build\":[],\"factories\":[],\"pops\":[{\"n\":1,\"lit\":0.5,\"mil\":5}]}}}")!);
+
     private static void AssertValue(State s, JsObject c, JsObject p, string k, double value, string why)
     {
         var w = Buildings.BldVal(s, c, p, k);
