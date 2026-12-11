@@ -3,7 +3,7 @@
 Generated from docs/ledger/*.json by tools/ledger.py. Do not edit by hand.
 Rules: docs/DEV_WORKFLOW.md section 'Feature ledger'. Done rows stay forever for later audits.
 
-Totals: done 52, partial 25, missing 9, unverified 96, closed 2  (audited 2026-11-25)
+Totals: done 53, partial 25, missing 9, unverified 95, closed 2  (audited 2026-11-25)
 
 ## A. Devlet-i Aliyye asks (Ottoman 1911+ game) as carried into the Long Century
 
@@ -149,7 +149,7 @@ Totals: done 52, partial 25, missing 9, unverified 96, closed 2  (audited 2026-1
 | B102 | Merge the useful shared agent rules into CLAUDE.md and AGENTS.md, add GEMINI.md; keep the current claims system, not folder ownership (owner, 4 Dec 2026) | done | from owner, Claude chat, 2026-12-04, #627; merged in PR #639 (ticket #637) | 2026-12-04 |
 | B103 | Gemini automatic review of every pull request, free tier, pinned and owner-safe (owner, 4 Dec 2026) | done | from owner, Claude chat, 2026-12-04, #627; Gemini review workflow merged (GEM1, pinned, no tools, skips without a key) | 2026-12-05 |
 | B104 | Claude owns every map and look ticket and writes full briefs so the owner can assign Claude Sonnet and Haiku agents (supersedes 29 Nov: Claude takes no build tickets in M1) | done | from owner, Claude chat, 2026-12-04, #643; written into MASTER_PLAN 3.0 and docs/MAP_LOOK_ORDER.md (PR #646) | 2026-12-04 |
-| B105 | Redesign the Figma map frame as a real atlas (relief, coasts, rivers, cities, tabletop armies) before other look work | unverified | from owner, Claude chat, 2026-12-04, #643 |  |
+| B105 | Redesign the Figma map frame as a real atlas (relief, coasts, rivers, cities, tabletop armies) before other look work | done | closed as superseded by the Godot map (GD3, GD4, owner decision 11 Dec 2026): the atlas look now comes from the Godot map, not the Figma frame | 2026-12-11 |
 | B106 | Until Friday 11 Dec 2026: at least 7 of every 10 merged changes must be visible on the phone | unverified | from owner, Claude chat, 2026-12-04, #643 |  |
 | B107 | Armies drawn as 45-degree tabletop pieces instead of shield seals; fleets keep hull seals | unverified | from owner, Claude chat, 2026-12-04, #642 |  |
 | B108 | Map option B: flat antique atlas zoomed out, map leans back up to about 30 degrees when zoomed in; labels, pieces and buildings upright; Options switch; auto-off below 30 fps; buildings as small Blender models | unverified | from owner, Claude chat, 2026-12-04, #647 |  |
