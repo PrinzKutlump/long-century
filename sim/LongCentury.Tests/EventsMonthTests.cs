@@ -187,6 +187,102 @@ public sealed class EventsMonthTests
         }
     }
 
+    [Theory]
+    [InlineData("italy1", "SAR", 276, "france", "war")]
+    [InlineData("italy1", "SAR", 276, "alone", "war")]
+    [InlineData("italy1", "SAR", 276, "wait", "delay")]
+    [InlineData("italy1", "AUS", 276, "fight", "war")]
+    [InlineData("italy1", "AUS", 276, "cede", "transfer")]
+    [InlineData("italy3", "SAR", 360, "renew", "war")]
+    [InlineData("italy3", "SAR", 360, "wait", "delay")]
+    [InlineData("italy3", "AUS", 360, "fight", "war")]
+    [InlineData("italy3", "AUS", 360, "cede", "transfer")]
+    [InlineData("germany1", "PRU", 336, "both", "war")]
+    [InlineData("germany1", "PRU", 336, "alone", "war")]
+    [InlineData("germany1", "PRU", 336, "drop", "prestige")]
+    [InlineData("germany1", "DEN", 336, "fight", "war")]
+    [InlineData("germany1", "DEN", 336, "cede", "transfer")]
+    [InlineData("germany1", "DEN", 336, "help", "war")]
+    [InlineData("germany2", "PRU", 360, "war", "war")]
+    [InlineData("germany2", "PRU", 360, "wait", "delay")]
+    [InlineData("germany2", "AUS", 360, "war", "war")]
+    [InlineData("germany2", "AUS", 360, "yield", "sphere")]
+    [InlineData("germany3", "PRU", 408, "war", "war")]
+    [InlineData("germany3", "PRU", 408, "peace", "delay")]
+    [InlineData("germany3", "FRA", 408, "war", "war")]
+    [InlineData("germany3", "FRA", 408, "back", "prestige")]
+    [InlineData("germany4", "PRU", 384, "war", "war")]
+    [InlineData("germany4", "PRU", 384, "wait", "delay")]
+    [InlineData("germany4", "AUS", 384, "war", "war")]
+    [InlineData("germany4", "AUS", 384, "yield", "sphere")]
+    public void UnificationChoicesApplyThroughEventsMonth(string id, string player, int month, string option, string effect)
+    {
+        var state = MakeState();
+        state.G["t"] = (double)month;
+        state.G["player"] = player;
+        foreach (var tag in new[] { "AUS", "DEN", "FRA", "PRU", "SAR", "SAX" })
+            state.Nations[tag] = new JsObject
+            {
+                ["tag"] = tag, ["n"] = tag, ["alive"] = true, ["ai"] = tag != player, ["civ"] = true,
+                ["rel"] = new JsObject(), ["truce"] = new JsObject(), ["pres"] = 20.0,
+                ["war"] = new List<object?>(), ["ally"] = new List<object?>(),
+            };
+        foreach (var (province, owner) in new[] { ("LOM", "AUS"), ("SLH", "DEN"), ("LOR", "FRA"), ("CPH", "DEN") })
+            state.Prov[province] = new JsObject
+            {
+                ["id"] = province, ["n"] = province, ["o"] = owner, ["ctl"] = owner,
+                ["core"] = new List<object?> { owner }, ["build"] = new List<object?>(), ["pop"] = 10.0,
+            };
+        state.RebuildPList();
+        var seen = (JsObject)state.G["ev"]!;
+        foreach (var row in Tables.List("EVENTS").OfType<JsObject>())
+        {
+            var other = Js.Str(row.Get("id"));
+            if (other != id) seen[other] = true;
+        }
+
+        Events.EventsMonth(state);
+        Assert.Equal(id, Assert.IsType<JsObject>(state.G["card"]).Get("id"));
+        Assert.Equal(option, Events.CardChoose(state, option)?.Get("k"));
+        var wars = (List<object?>)state.G["wars"]!;
+        var country = Helpers.C(state, player)!;
+
+        switch (effect)
+        {
+            case "war":
+                var war = Assert.IsType<JsObject>(Assert.Single(wars));
+                var (attacker, defender) = id switch
+                {
+                    "italy1" or "italy3" => ("SAR", "AUS"), "germany1" => ("PRU", "DEN"),
+                    "germany3" => ("PRU", "FRA"), _ => ("PRU", "AUS"),
+                };
+                Assert.Equal(attacker, ((List<object?>)war["att"]!)[0]);
+                Assert.Equal(defender, ((List<object?>)war["def"]!)[0]);
+                if (id == "italy1" && option == "alone") Assert.Equal(23.0, country.Get("pres"));
+                return;
+            case "delay":
+                Assert.False(seen.ContainsKey(id));
+                Assert.Equal((double)month + (id is "germany2" or "germany4" ? 36 : 24), ((JsObject)state.G["evWait"]!).Get(id));
+                break;
+            case "transfer":
+                var italy = id is "italy1" or "italy3";
+                Assert.Equal(italy ? "SAR" : "PRU", Helpers.P(state, italy ? "LOM" : "SLH")!.Get("o"));
+                Assert.Equal(15.0, country.Get("pres"));
+                if (italy) Assert.Equal("SAR", ((JsObject)state.G["unif"]!).Get("ITA"));
+                break;
+            case "sphere":
+                Assert.Equal("PRU", Helpers.C(state, "SAX")!.Get("sphere"));
+                Assert.Equal("PRU", ((JsObject)state.G["unif"]!).Get("GER"));
+                Assert.Equal((double)month + 60, ((JsObject)country["truce"]!).Get("PRU"));
+                Assert.Equal(10.0, country.Get("pres"));
+                break;
+            case "prestige":
+                Assert.Equal(option == "drop" ? 17.0 : 15.0, country.Get("pres"));
+                break;
+        }
+        Assert.Empty(wars);
+    }
+
     [Fact]
     public void EventsMonthDoesNothingBeforeTheFirstYear()
     {
