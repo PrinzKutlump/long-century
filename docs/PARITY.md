@@ -97,6 +97,8 @@ python3 tools/parity.py --seed 7 --months 120 --require 0
 
 The whole-month comparison first differs at month 1, field `t` (JS 1, C# 0). The C# turn remains a stub. Military monthly integration is tracked in #914.
 
+Expected, not a bug (planner, 12 Dec 2026): the `t` field is the month counter that the JS turn advances in `monthTick`. The C# turn loop does not call `monthTick` until #997 (GD17b) and #998 (GD17c) merge, so `t` stays 0 at month 1. Every whole-month comparison fails at month 1 until then. The isolated step checks above are the ones to trust before that.
+
 ## Military monthly phase (GD12, #968)
 
 `Turn.MilitaryPhase` runs rival strength, theatre planning, AI fleet planning, mobilization and recruitment, then the army month. The building action runs after military preparation for each eligible AI country, as in `monthTick`. The full campaign turn calls this phase when GD17 wires the remaining simulation modules.

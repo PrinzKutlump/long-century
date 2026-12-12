@@ -1,46 +1,69 @@
-# Godot port: ready pool (planner, 12 Dec 2026, ledger B207)
+# Godot port: ready pool (planner, 12 Dec 2026, ledger B213)
 
-Owner (12 Dec 2026): no worker labels. The first agent to `/claim` a ready ticket takes it, and a ticket is claimed by one agent at a time. Ready tickets are listed here without a worker. Dependencies are merged.
+Owner (12 Dec 2026): no worker labels. The first agent to `/claim` a ready ticket takes it, and a ticket is claimed by one agent at a time. Two tickets that name the same file never run at once.
 
-## Why the chains were slow
+A ticket is in the pool when it has the `ready` label, no `blocked` or `claimed` label, every `Depends on` issue is closed, and its Files do not overlap an active claim or another pool ticket. `tools/coord.py audit` now reads bold `**Files:**` and `**Dependencies:**` lines too (B213).
 
-38 of 44 port tickets waited on a chain. The screens (GD19 to GD24, GD28) all waited on GD17c #998, which waits on GD16 and GD17a/b. The fix: the screens read a frozen view contract and a JS answer-key fixture (B208, #1120), so they no longer wait for the C# turn loop.
+## Counts
 
-## Ready now (view extension merged, #1128 / B209)
+- Before this pass (12 Dec, 04:00 UTC): 0 ready port tickets. The audit warned that the pool was empty.
+- After this pass: 7 tickets in the pool. 2 more are labelled `ready` and wait only for a file claim to clear. 1 that looked ready (#999) was checked against their real dependencies and are blocked again. The audit's ready-pool warning is gone.
 
-No worker labels (owner rule). First agent to `/claim` takes it.
+## Ready now (the pool)
 
-| Ticket | Files (disjoint) | Depends on |
-|---|---|---|
-| #1081 GD15b-2 Bombay, depot option (B192) | sim/LongCentury.Sim/Regional.cs, RegionalDispatchTests.cs | #1093, #1094 (closed) |
-| #1067 GD22a build mode (B181) | godot/ui/build_mode.* | #1120 (merged) |
-| #1003 GD23a dispatch and event cards (B161) | godot/ui/dispatch.*, event_card.* | #1120 (merged) |
-| #1000 GD20b trade and research sheets (B158) | godot/ui/trade_sheet.*, research_sheet.* | #1128 (merged) |
-| #1001 GD21a politics and diplomacy sheets (B159) | godot/ui/politics_sheet.*, diplomacy_sheet.* | #1128 (merged) |
-| #1002 GD21b military sheet, theatres (B160) | godot/ui/military_sheet.*, godot/map/theatres.gd | #1128 (merged), GD12 (#745 closed; parts #911 to #914 merged) |
-| #1072 GD28a armies and fleets on the map (B186) | godot/map/units.gd | #1128 (merged) |
-| #1004 GD23b guide, news, ledger pages (B162) | godot/ui/guide.*, news.*, ledger_page.* | #1128 (merged) |
+| Ticket | What it does | What it needs | Ready now |
+|---|---|---|---|
+| #1000 GD20b | Trade and research sheets | #751, #1120, #1128 (merged) | yes |
+| #1001 GD21a | Politics and diplomacy sheets | #751, #1120, #1128 (merged) | yes |
+| #1002 GD21b | Military sheet and war theatres | #751, #1120, #1128 (merged), GD12 parts (merged) | yes |
+| #1003 GD23a | Dispatch and event card screens | #751, #1120 (merged) | yes |
+| #1004 GD23b | Guide, news and ledger pages | #751, #1120 (merged) | yes |
+| #1065 GD19a | Province sheet and tooltips | #751, #1120, #1141 (merged: province block in the fixture) | yes |
+| #1067 GD22a | Build mode | #751, #1120 (merged) | yes |
+| #1072 GD28a | Armies and fleets on the map | #1120, #1128 (merged), GD3 (merged) | yes |
 
-## Still waiting
+The seven files do not overlap, so these can all run at once.
 
-- #999 GD20a economy sheet (B157): waits on GD19 (#752) and GD17c (#998), not only the view.
-- #1065 GD19a province sheet and tooltips (B179): needs province fields, which the extension does not cover yet (nation and units only). Needs a follow-up contract ticket for province data.
+## Ready label, not in the unclaimed pool
 
-Count: 8 ready now. 2 still waiting (#1065 after #1141; #999 after GD19 and GD17c).
+#1096 was claimed by DeepSeek after PR 1132 merged (12 Dec). It is in progress.
 
-## Sim chain (one file at a time)
+| Ticket | What it does | Real blocker | What unblocks it |
+|---|---|---|---|
+| #1081 GD15b-2 | Bombay and the depot option, Regional.cs | none now: PR 1137 merged (12 Dec); unclaimed, in the pool | nothing |
 
-- #1080 GD15b-4 (Regional.cs) waits on #1081.
-- #1056 to #1059 (Regional.cs, GreatWar.cs) run in order after #1080.
-- #1096, #1104, #1114 (Buildings.cs) run in order; #1104 is claimed.
-- #1064 GD16b (Ai.cs, Campaign.cs) waits on the GD16a children.
-- #996, #997, #998 (Commands.cs, Turn.cs, CampaignView.cs) wait on GD16 (#749). #998 is the Gate 2 step; screens no longer wait for it.
-- #1066 nation sheet waits on #1065. #1068 waits on #1067. #1071 waits on #1070 and #998. #1073 waits on #1072.
-- #1074, #1075 parity audits wait on everything. #738 GD5 and #763 GD30 are owner phone tests.
+## Waiting on a real dependency
+
+| Ticket | What it does | Real blocker | What unblocks it |
+|---|---|---|---|
+| #1066 GD19b | Nation sheet | #1065 | #1065 merges |
+| #1068 GD22b | Works board | #1067 | #1067 merges |
+| #1073 GD28b | Buildings on the map | #1072 | #1072 merges |
+| #1056 GD15c | Regional dispatches, batch 3 | #1080 (same file, Regional.cs) | PR 1137 merges |
+| #1057, #1058, #1059 GD15d to f | July Crisis, Great War exits and monthly | Each waits on the one before (Regional.cs, GreatWar.cs) | #1056 merges, then in order |
+| #1064 GD16b | AI budget and campaign to C# | #1096 (src/ai.js factory orders) | #1096 merges |
+| #996 GD17a | Player and AI orders | #1064 and #1114 | both merge |
+| #997 GD17b | Month tick in Turn.cs | #1064 and #1114 (gwMonth in src/turn.js) | both merge |
+| #998 GD17c | Advance campaign, campaign view, 130 ms check | #996 and #997 | both merge |
+| #1071 GD24c | Settings cheat, 100 million per press | #998 | #998 merges |
+| #1074 GD29a | Parity audit, A and early B rows | Audits the ported modules, so needs them | GD16 to GD28 parts merge |
+| #1075 GD29b | Parity audit, B100 and later | #1074 | #1074 merges |
+| #999 GD20a | Economy sheet | #752 (GD19) and #998 (GD17c) are open. The view-contract thread restored them; #751 and #1128 are merged | GD17c and GD19 merge |
+
+## Not work tickets
+
+- Parents: #749, #750, #752, #753, #754, #755, #756, #761, #762. Their children carry the work and close the parent when done.
+- Owner phone tests: #738 (GD5) and #763 (GD30). Owner only.
+- Claimed and in flight: #1114 (PR 1132), #1080 (PR 1137). Do not touch.
+
+## Gaps found, not fixed here
+
+- Flags are already done: 78 SVGs are tracked in `godot/art/flags/`, and `node tools/export_flags.mjs --check` passes. An earlier draft of this PR said they were missing. That was a mistake from a truncated listing.
+- Dependency text of #1080 now says it does not wait on #1081. #1081 follows #1080 on Regional.cs through the file claim.
+- Worker-label checks (`for:codex`, `for:opencode`) still warn until PR 1133 (first claim wins) merges.
 
 ## Rules
 
-- Two tickets that name the same file never run at once. Take the first ready, unclaimed ticket in the order above.
 - Claim with `/claim <worker> t/<id>-<slug>`. Release with `/release` if you stop before any commit.
-- Answer keys: the screens test numbers against `godot/tests/fixtures/campaign_view_seed7.json`; sim tickets state the `tools/state_dump.mjs` and `tools/parity.py` result in the PR.
+- Answer keys: the screens test numbers against `godot/tests/fixtures/campaign_view_seed7.json`. Sim tickets state the `tools/state_dump.mjs` and `tools/parity.py` result in the PR.
 - `paused:port-first` tickets are not in this pool.
