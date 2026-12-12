@@ -44,6 +44,10 @@ func _check_view(view: Dictionary, target: Vector2i, scale: float) -> void:
 	trade.set_campaign_view(view)
 	_expect(trade.get_child(1).text == "Imports £14k a month", "JS imports total")
 	_expect(trade.get_child(2).text == "Exports £1.3k a month", "JS exports total")
+	_expect(trade.get_child(4).text == "Grain · £4.0k", "JS top import valued at world price")
+	_expect(trade.get_child(5).text == "Timber · £2.8k", "JS second import ranked by value")
+	_expect(trade.get_child(12).text == "Fabric · £13k", "JS top export valued at world price")
+	_expect(trade.get_child(14).text == "Clothes · £1.1k\nTo sphere partner. No tariff.", "JS sphere export threshold")
 	await process_frame
 	_check_width(trade, target)
 	trade.free()
@@ -54,12 +58,15 @@ func _check_view(view: Dictionary, target: Vector2i, scale: float) -> void:
 	research.set_campaign_view(view)
 	_expect(research.get_child(1).text == "Research points 18.8 a month", "JS monthly points")
 	_expect(research.get_child(2).text == "Banked 21289 points", "JS banked points")
-	_expect(research.get_child(3).text == "Known studies 3", "JS known studies")
+	_expect(research.get_child(3).text == "Known studies 3 of 69", "JS known studies")
 	_expect(research.get_child(5).text == "Queue (0 of 5)", "JS queue capacity")
 
 	var with_queue := view.duplicate(true)
 	with_queue.nation.resQ = ["mil_drill", "army_mass"]
-	research.set_campaign_view(with_queue, {"mil_drill": "Post-Napoleonic drill", "army_mass": "Mass conscription"})
+	research.set_campaign_view(with_queue)
+	_expect(research.get_child(6).text == "1. Post-Napoleonic drill · 400 points", "JS queued study cost")
+	_expect(_has_label(research, "Mechanized spinning · 1836 · 400 points · Minister’s pick"), "JS minister's study")
+	_expect(_has_label(research, "Private banking · 1836 · Known"), "JS completed study")
 	await process_frame
 	_check_width(research, target)
 	var first_row: HBoxContainer = research.get_child(7)
@@ -81,6 +88,13 @@ func _check_width(sheet: Control, target: Vector2i) -> void:
 	_expect(rect.position.x >= 0 and rect.end.x <= bounds.end.x, "%s horizontal fit" % target)
 	for row: Control in sheet.get_children():
 		_expect(row.get_global_rect().end.x <= rect.end.x, "%s row horizontal fit" % target)
+
+
+func _has_label(sheet: Control, expected: String) -> bool:
+	for child in sheet.get_children():
+		if child is Label and child.text == expected:
+			return true
+	return false
 
 
 func _record_order(order: Dictionary) -> Dictionary:
