@@ -1,6 +1,8 @@
 {
  "id": "B178",
  "ask": "GD16b: port ai.js budget and campaign.js to C#; part 2 of #749",
- "status": "unverified",
- "note": "from planner, split of #749, 11 Dec 2026"
+ "status": "done",
+ "note": "Done: GD16b ported in #1064 (closed); parent #749 stays open for the other parts.",
+ "done": "2026-12-12",
+ "nosrc": true
 }
