@@ -843,8 +843,8 @@ public static class Buildings
         if (cap < .3) return Fail("No literate workers here: people must learn to read first (build a school).");
         if (level >= cap)
             return Fail("No literate workers to spare: this province can staff " + ToFixed2(cap) + " levels of mills.");
-        if (Js.Num(counts.Get("CRA")) - level * Economy.FacWork * .9 +
-            (Js.Num(counts.Get("FAR")) + Js.Num(counts.Get("LAB"))) * .012 < Economy.FacWork * .6)
+        if (Js.Num(counts.Get("CRA")) - level * Calibration.FacWork * .9 +
+            (Js.Num(counts.Get("FAR")) + Js.Num(counts.Get("LAB"))) * .012 < Calibration.FacWork * .6)
             return Fail("No free craftsmen: everyone here who can work a mill is already employed.");
         var fill = c.Get("fill") as JsObject;
         foreach (var (input, _) in (JsObject)RecipeRow(g)["I"]!)
