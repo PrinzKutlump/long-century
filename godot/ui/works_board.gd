@@ -3,6 +3,7 @@ extends ScrollContainer
 ## command-and-estimate rows as Build mode. The issuer routes through ExecCommand.
 
 signal basket_changed(orders: Array[Dictionary])
+signal province_requested(province: String)
 
 var _rows := VBoxContainer.new()
 var _basket: Array[Dictionary] = []
@@ -13,6 +14,12 @@ var _exec_command: Callable
 var _status := ""
 var _treasury := 0.0
 var _current_kind := ""
+var _month := 0
+var _country := ""
+var _showing_orders := false
+var _provinces := {}
+var _construction := {}
+var _recent: Array = []
 
 
 func _ready() -> void:
@@ -34,6 +41,25 @@ func set_candidates(candidates: Array[Dictionary], treasury: float) -> void:
 	_treasury = treasury
 	_review_rows.clear()
 	_render()
+
+
+func set_campaign_view(view: Dictionary) -> void:
+	_country = view["country"]
+	_month = int(view["month"])
+	_treasury = float(view["treasury"])
+	_construction = view["construction"].duplicate(true)
+	var nation: Dictionary = view["nation"]
+	_recent = nation.get("completedWorks", []).duplicate(true)
+	_provinces.clear()
+	for province: Dictionary in view["provinces"]:
+		_provinces[province["id"]] = province.duplicate()
+	_review_rows.clear()
+	_render()
+
+
+func show_orders(visible_orders: bool) -> void:
+	_showing_orders = visible_orders
+	_close_review()
 
 
 func choose_building(kind: String) -> void:
@@ -122,8 +148,16 @@ func _render() -> void:
 		_rows.remove_child(child)
 		child.queue_free()
 	_label("Works")
+	if not _construction.is_empty():
+		if _showing_orders:
+			_button("Plan works", show_orders.bind(false))
+		else:
+			_button("Orders", show_orders.bind(true))
 	if not _status.is_empty():
 		_label(_status)
+	if _showing_orders:
+		_render_orders()
+		return
 	if not _review_rows.is_empty():
 		_render_review()
 		return
@@ -149,6 +183,85 @@ func _render() -> void:
 		_button("Clear basket", clear_basket)
 		if _preview.is_valid():
 			_button("Review orders", review_orders)
+
+
+func _render_orders() -> void:
+	var queue: Array = _construction.get("queue", [])
+	var buildings: Dictionary = _construction.get("buildings", {})
+	var ledger: Dictionary = _construction.get("ledger", {})
+	var active := 0
+	_label("Treasury £%.2f · %d waiting" % [_treasury, queue.size()])
+	_label("Under way")
+	for province: String in buildings:
+		if _provinces.get(province, {}).get("owner") != _country:
+			continue
+		for project: Dictionary in buildings[province]:
+			if project["k"] == "upg":
+				continue
+			active += 1
+			var ledger_id: Variant = project.get("ledgerId")
+			var account: Dictionary = ledger.get(str(int(ledger_id)), {}) if ledger_id != null else {}
+			var caption := "Building · £%.2f paid" % account.get("paid", project.get("paid", 0))
+			var costs: Dictionary = project.get("cost", {})
+			if not costs.is_empty():
+				var total := 0.0
+				var left := 0.0
+				for good: String in costs:
+					total += float(costs[good])
+					left += maxf(0, float(project["left"].get(good, 0)))
+				if total > 0:
+					caption += " · %d%%" % roundi(100 * clampf(1 - left / total, 0, 1))
+			_order_province(province, project.get("b", project.get("g", project["k"])), caption)
+	if active == 0:
+		_label("Nothing is being built.")
+
+	_label("Waiting in the queue")
+	if queue.is_empty():
+		_label("Nothing is waiting.")
+	for index in queue.size():
+		var order: Dictionary = queue[index]
+		_order_province(order["p"], order["b"], "Waiting, place %d of %d · £0.00 paid" % [index + 1, queue.size()])
+		if not _exec_command.is_valid():
+			continue
+		if index > 0:
+			_button("Move up", _queue_command.bind({"kind": "queueMove", "id": order["id"], "direction": -1}))
+		if index < queue.size() - 1:
+			_button("Move down", _queue_command.bind({"kind": "queueMove", "id": order["id"], "direction": 1}))
+		_button("Remove queued order", _queue_command.bind({"kind": "queueRemove", "id": order["id"]}))
+
+	_label("Finished in the last 12 months")
+	var completed := false
+	for index in range(_recent.size() - 1, -1, -1):
+		var work: Dictionary = _recent[index]
+		if int(work["t"]) < _month - 12:
+			continue
+		completed = true
+		var paid: float = work.get("paid", 0)
+		if work.get("orderId") != null:
+			for entry: Dictionary in ledger.values():
+				if entry.get("orderId") == work["orderId"] and entry.get("province") == work["province"] \
+						and entry.get("owner") == _country and entry.get("status") == "Completed":
+					paid = entry["paid"]
+					break
+		_order_province(work["province"], work["kind"], "Finished · £%.2f paid" % paid)
+	if not completed:
+		_label("Nothing finished in the last 12 months.")
+
+
+func _order_province(province: String, kind: String, detail: String) -> void:
+	var title := "Railway" if kind == "rail" else kind.capitalize()
+	var name: String = _provinces.get(province, {}).get("name", province)
+	_button("%s in %s" % [title, name], func(): province_requested.emit(province))
+	_label(detail)
+
+
+func _queue_command(command: Dictionary) -> void:
+	var result: Dictionary = _exec_command.call(command.duplicate())
+	_status = result.get("txt", "Queue updated.") if result.get("ok") else result.get("why", "The queue could not be updated.")
+	if result.get("view") is Dictionary:
+		set_campaign_view(result["view"])
+	else:
+		_render()
 
 
 func _render_review() -> void:

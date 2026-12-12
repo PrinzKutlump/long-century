@@ -1,8 +1,10 @@
 extends SceneTree
 
 const BOARD = preload("res://ui/works_board.gd")
+const CAMPAIGN_FIXTURE := "res://tests/fixtures/campaign_view_seed7.json"
 var _commands: Array[Dictionary] = []
 var _failures := 0
+var _province_requested := ""
 
 
 func _initialize() -> void:
@@ -13,6 +15,7 @@ func _run() -> void:
 	for target in [Vector2i(915, 412), Vector2i(640, 360)]:
 		for font_size in [16, 20]:
 			await _check(target, font_size)
+	_check_construction_view()
 	print("Works board: %d failures" % _failures)
 	quit(0 if _failures == 0 else 1)
 
@@ -63,6 +66,69 @@ func _check(target: Vector2i, font_size: int) -> void:
 	_expect(board._status == "Started 5, queued 1, skipped 0", "Confirmation reports actual results")
 	_expect(board._basket.is_empty(), "Confirmation clears the basket")
 	viewport.queue_free()
+
+
+func _check_construction_view() -> void:
+	var view: Variant = JSON.parse_string(FileAccess.get_file_as_string(CAMPAIGN_FIXTURE))
+	if not view is Dictionary or not view.get("construction") is Dictionary:
+		_expect(false, "Campaign fixture includes construction")
+		return
+	var board = BOARD.new()
+	root.add_child(board)
+	board.configure(_preview, _issue)
+	board.set_campaign_view(view)
+	board.show_orders(true)
+	_expect(_has_caption(board, "Nothing is being built."), "Player has no active projects in the fixture")
+	_expect(_has_caption(board, "Nothing is waiting."), "Player queue is empty in the fixture")
+	_expect(_has_caption(board, "Nothing finished in the last 12 months."), "Historical projects stay out of recent orders")
+
+	# Use the fixture’s Paris project to exercise active orders independently of the empty player queue.
+	for province: Dictionary in view["provinces"]:
+		if province["id"] == "PAR":
+			view["country"] = province["owner"]
+			break
+	board.set_campaign_view(view)
+	var project := _find_button(board, "Power in Île-de-France & Picardy")
+	_expect(project != null, "The Paris project comes from the frozen construction view")
+	_expect(_has_caption(board, "Building · £2658.08 paid · 58%"), "Active project reports fixture paid amount and progress")
+	board.province_requested.connect(func(province: String): _province_requested = province)
+	if project != null:
+		project.pressed.emit()
+	_expect(_province_requested == "PAR", "Province button sends the map selection request")
+
+	# Month 1200 has no queued or recent works; exercise those controls with deterministic additions.
+	view["construction"]["queue"] = [{"id": 41, "b": "school", "p": "PAR"}, {"id": 42, "b": "hosp", "p": "PAR"}]
+	view["nation"]["completedWorks"] = [{"t": 1199, "kind": "school", "province": "PAR", "paid": 80}]
+	board.set_campaign_view(view)
+	_expect(_has_caption(board, "Waiting, place 2 of 2 · £0.00 paid"), "Queued row shows its current place")
+	_expect(_has_caption(board, "Finished · £80.00 paid"), "Recent completed project shows paid amount")
+	_commands.clear()
+	var move := _find_button(board, "Move up")
+	var remove := _find_button(board, "Remove queued order")
+	_expect(move != null and remove != null, "A modifiable queue offers reorder and remove controls")
+	if move != null:
+		move.pressed.emit()
+	if remove != null:
+		remove.pressed.emit()
+	_expect(_commands == [
+		{"kind": "queueMove", "id": 42, "direction": -1},
+		{"kind": "queueRemove", "id": 41},
+	], "Queue actions route through the command issuer")
+	board.queue_free()
+
+
+func _find_button(board: Control, caption: String) -> Button:
+	for row in board._rows.get_children():
+		if row is Button and row.text == caption:
+			return row
+	return null
+
+
+func _has_caption(board: Control, caption: String) -> bool:
+	for row in board._rows.get_children():
+		if row is Label and row.text == caption:
+			return true
+	return false
 
 
 func _candidate(kind: String, title: String, province: String, eligible: bool, level: int) -> Dictionary:
