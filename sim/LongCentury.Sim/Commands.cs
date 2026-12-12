@@ -40,12 +40,75 @@ public static class Commands
             "repayall" => RepayAllLoans(country),
             "research" => Research.Order(state, country, command, start: true),
             "researchQueue" => Research.Order(state, country, command, start: false),
+            "rail" or "factory" or "building" => Build(state, country, command),
             _ => Refuse("Unknown campaign order."),
         };
 
         if (!auto && Js.Truthy(result.Get("ok")))
+        {
             CommitActorSerial(state, actor!, serial);
+            if (command.Get("kind") is "rail" or "factory" or "building")
+            {
+                var province = Helpers.P(state, (string)command["province"]!)!;
+                ((JsObject)Projects.Items(province, "build")[^1]!)["orderId"] = serial;
+            }
+        }
         return result;
+    }
+
+    private static JsObject Build(State state, JsObject country, JsObject command)
+    {
+        var province = command.Get("province") is string id ? Helpers.P(state, id) : null;
+        var tag = country.Get("tag");
+        if (province is null || !Js.StrictEquals(province.Get("o"), tag) || !Js.StrictEquals(province.Get("ctl"), tag))
+            return Refuse("We do not control this province.");
+
+        var kind = (string)command["kind"]!;
+        var project = new JsObject();
+        JsObject verdict;
+        JsObject materials;
+        if (kind == "rail")
+        {
+            verdict = Buildings.RailCan(country, province, command.Get("target") as string);
+            if (!Js.Truthy(verdict.Get("ok"))) return verdict;
+            project["k"] = "rail";
+            materials = Projects.RailCost();
+        }
+        else if (kind == "factory")
+        {
+            if (command.Get("good") is not string good || !((JsObject)Tables.Get("RECIPE")).ContainsKey(good))
+                return Refuse("Unknown factory type.");
+            verdict = Buildings.FactoryCan(country, province, good);
+            if (!Js.Truthy(verdict.Get("ok"))) return verdict;
+            project["k"] = "fac";
+            materials = Projects.BuildCost();
+            var premium = Projects.FacPrem(country);
+            foreach (var goodKey in materials.Keys)
+                materials[goodKey] = Helpers.Round(Js.Num(materials[goodKey]) * premium);
+        }
+        else
+        {
+            if (command.Get("building") is not string building || !((JsObject)Tables.Get("BLD")).ContainsKey(building))
+                return Refuse("Unknown building.");
+            verdict = Buildings.BldCan(state, country, province, building);
+            if (!Js.Truthy(verdict.Get("ok"))) return verdict;
+            project["k"] = "bld";
+            project["b"] = building;
+            materials = Buildings.BldCost(province, building);
+            project["cost"] = materials;
+        }
+
+        var prices = (JsObject)country["bp"]!;
+        double bill = 0;
+        foreach (var (good, _) in Projects.CostOf(project))
+            bill += Math.Min(Js.Num(materials[good]), Projects.MonthlyOrder(project, good)) * Js.Or0(prices.Get(good));
+        if (!(Js.Num(country.Get("tr")) >= bill))
+            return Refuse($"The treasury cannot pay the first month's materials (£{Js.Str(Helpers.Round(bill))}).");
+
+        if (kind == "building") return Buildings.StartBld(state, country, province, (string)command["building"]!);
+        if (kind == "rail") Projects.StartRail(state, province);
+        else Projects.StartFactory(state, country, province, (string)command["good"]!, true);
+        return new() { ["ok"] = true };
     }
 
     private static double ActorSerial(State state, string? actor)

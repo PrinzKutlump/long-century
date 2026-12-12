@@ -55,7 +55,7 @@ export function parseArgs(argv) {
   if (+options.at >= +months) throw new Error("--at must be before the last month dumped.");
   options.at = +options.at;
  }
- if (options.commandCase !== null && (options.step !== "execCommand" || !["queueRemove", "queueMove", "repayall", "research", "researchQueue", "subject"].includes(options.commandCase))) {
+ if (options.commandCase !== null && (options.step !== "execCommand" || !["queueRemove", "queueMove", "repayall", "research", "researchQueue", "subject", "rail", "factory", "building"].includes(options.commandCase))) {
   throw new Error("--command-case expects a supported campaign order with --step execCommand.");
  }
  return { ...options, seed: +seed, months: +months, out: options.out || `/tmp/lc_state_dump/seed-${seed}` };
@@ -106,6 +106,18 @@ export function runDump({ seed, months, player, start, step = null, at = null, c
      country.war = [];
      order.target = subject.tag;
      order.term = "compact";
+    } else if (["rail", "factory", "building"].includes(order.kind)) {
+     country.tr = 1e9;
+     const provinces = G.plist.filter(p => p.o === country.tag && p.ctl === country.tag);
+     if (order.kind === "rail") {
+      order.province = provinces.find(p => railCan(country, p).ok).id;
+     } else {
+      const keys = Object.keys(order.kind === "factory" ? RECIPE : BLD);
+      const checks = order.kind === "factory" ? facCan : bldCan;
+      const province = provinces.find(p => keys.some(key => checks(country, p, key).ok));
+      order.province = province.id;
+      order[order.kind === "factory" ? "good" : "building"] = keys.find(key => checks(country, province, key).ok);
+     }
     } else {
      country.bq = [
       { id: 1, p: country.cap, b: "school" },

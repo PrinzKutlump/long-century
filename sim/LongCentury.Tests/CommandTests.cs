@@ -60,6 +60,44 @@ public sealed class CommandTests
         Assert.Equal(1.0, state.G["commandSerial"]);
     }
 
+    [Fact]
+    public void RailOrderChecksFundsAndRecordsManualSerial()
+    {
+        var state = Campaign();
+        var country = Helpers.C(state, "AAA")!;
+        country["tag"] = "AAA";
+        country["civ"] = true;
+        country["tr"] = 0.0;
+        country["bp"] = new JsObject { ["timber"] = 1.0, ["cement"] = 1.0, ["steel"] = 1.0 };
+        var projects = new List<object?>();
+        var province = new JsObject { ["id"] = "TEST", ["o"] = "AAA", ["ctl"] = "AAA", ["rail"] = 0.0, ["build"] = projects };
+        ((JsObject)state.G["prov"]!)["TEST"] = province;
+        var order = Order(state, "AAA", "rail");
+        order["province"] = "TEST";
+
+        Assert.Equal("The treasury cannot pay the first month's materials (£295).", Commands.ExecCommand(state, "AAA", order)["why"]);
+        Assert.Empty(projects);
+        Assert.False(state.G.ContainsKey("commandSerial"));
+        country["tr"] = 295.0;
+        Assert.Equal(true, Commands.ExecCommand(state, "AAA", order)["ok"]);
+        Assert.Equal(1.0, Assert.IsType<JsObject>(Assert.Single(projects))["orderId"]);
+    }
+
+    [Theory]
+    [InlineData("factory", "good", "Unknown factory type.")]
+    [InlineData("building", "building", "Unknown building.")]
+    public void ConstructionRejectsUnknownType(string kind, string field, string refusal)
+    {
+        var state = Campaign();
+        Helpers.C(state, "AAA")!["tag"] = "AAA";
+        ((JsObject)state.G["prov"]!)["TEST"] = new JsObject { ["o"] = "AAA", ["ctl"] = "AAA" };
+        var order = Order(state, "AAA", kind);
+        order["province"] = "TEST";
+        order[field] = "unknown";
+        Assert.Equal(refusal, Commands.ExecCommand(state, "AAA", order)["why"]);
+        Assert.False(state.G.ContainsKey("commandSerial"));
+    }
+
     private static double[] QueueIds(State state) =>
         ((List<object?>)Helpers.C(state, "AAA")!["bq"]!).Cast<JsObject>().Select(row => (double)row["id"]!).ToArray();
 
