@@ -23,7 +23,7 @@ jobs:
     if: >-
       github.ref == 'refs/heads/main' &&
       (github.event_name == 'workflow_dispatch' || github.event.action == 'opened' ||
-      (github.event_name == 'issues' && contains(fromJSON('["ready","for:codex","for:jules"]'), github.event.label.name)) ||
+      (github.event_name == 'issues' && contains(fromJSON('["ready","for:jules"]'), github.event.label.name)) ||
       (github.event_name == 'issue_comment' && startsWith(github.event.comment.body, '/resume')))
     runs-on: ubuntu-latest
     timeout-minutes: 5

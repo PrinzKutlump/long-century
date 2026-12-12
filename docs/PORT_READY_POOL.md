@@ -60,7 +60,7 @@ The seven files do not overlap, so these can all run at once.
 
 - Flags are already done: 78 SVGs are tracked in `godot/art/flags/`, and `node tools/export_flags.mjs --check` passes. An earlier draft of this PR said they were missing. That was a mistake from a truncated listing.
 - Dependency text of #1080 now says it does not wait on #1081. #1081 follows #1080 on Regional.cs through the file claim.
-- Worker-label checks (`for:codex`, `for:opencode`) still warn until PR 1133 (first claim wins) merges.
+- Worker-label checks were removed in PR 1133 (first claim wins, B211). The pool is one list.
 
 ## Rules
 
