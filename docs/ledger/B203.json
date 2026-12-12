@@ -1,6 +1,8 @@
 {
  "id": "B203",
  "ask": "Set up two overnight OpenCode workers: widen the allow list (claim, release, push t/*, open and edit PRs, read), main push and merge stay blocked, second clone, first-ready-ticket rule, 6+ ready gate for a third worker, escalation to Kimi K3.1 Pro or GLM-5.3 then Claude, 2-hour stale-claim release, setup frozen until the port completes (coordinator note, 12 Dec 2026)",
- "status": "unverified",
- "note": "from coordinator relay, owner 'Do all that you recommend' (12 Dec 2026)"
+ "status": "done",
+ "note": "Planner check (12 Dec 2026): set up in PR 1118, ticket #1117 closed on merge. Row closed by the audit-gap ticket #1126.",
+ "done": "2026-12-12",
+ "nosrc": true
 }
