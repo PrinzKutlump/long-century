@@ -3,7 +3,7 @@
 Generated from docs/ledger/*.json by tools/ledger.py. Do not edit by hand.
 Rules: docs/DEV_WORKFLOW.md section 'Feature ledger'. Done rows stay forever for later audits.
 
-Totals: done 88, partial 25, missing 9, unverified 123, closed 2  (audited 2026-11-25)
+Totals: done 88, partial 25, missing 9, unverified 130, closed 2  (audited 2026-11-25)
 
 ## A. Devlet-i Aliyye asks (Ottoman 1911+ game) as carried into the Long Century
 
@@ -261,3 +261,10 @@ Totals: done 88, partial 25, missing 9, unverified 123, closed 2  (audited 2026-
 | B216 | Owner (12 Dec 2026, coordinator): follow-ups to B211. Drop the for:codex routing from agent-dispatch.yml; pool doc no longer lists worker-label checks | done | ticket closed; PR merged on main (planner audit, 12 Dec 2026) | 12 Dec 2026 |
 | B217 | Owner (12 Dec 2026): six Codex tasks finished locally but never pushed or opened PRs; the brief must end each task with a pushed t/ branch and a PR that passes coord (ticket #1151) | done | ticket closed; PR merged on main (planner audit, 12 Dec 2026) | 12 Dec 2026 |
 | B218 | Owner (12 Dec 2026, 'Keep auto review and merge to stop blockage'): planner and coordinator review and squash-merge green, reviewed PRs on a schedule without per-PR approval; the rule is written in docs/COORDINATION.md. Not a game change; seed-7 hash unchanged. | done | ticket closed; PR merged on main (planner audit, 12 Dec 2026) | 12 Dec 2026 |
+| B219 | Owner (12 Dec 2026, Merge and split): create backlog tickets for live wiring of the six Codex port drafts (planner ticket #1177) | unverified | from owner card via coordinator, 12 Dec 2026 |  |
+| B220 | GD28b: live unit hookup and GPU timing (split from #1072, ticket #1171) | unverified | from planner, split of #1072, 12 Dec 2026 |  |
+| B221 | GD23c: live event and dispatch wiring (split from #1003, ticket #1172) | unverified | from planner, split of #1003, 12 Dec 2026 |  |
+| B222 | GD22b: live build commands, rail data and Works page (split from #1067, ticket #1173) | unverified | from planner, split of #1067, 12 Dec 2026 |  |
+| B223 | GD20c: world prices, research previews and live routing (split from #1000, ticket #1174) | unverified | from planner, split of #1000, 12 Dec 2026 |  |
+| B224 | GD21b: global diplomacy and politics data, stance routing (split from #1001, ticket #1175) | unverified | from planner, split of #1001, 12 Dec 2026 |  |
+| B225 | GD23d: shell navigation with live news, battle and ranking data (split from #1004, ticket #1176) | unverified | from planner, split of #1004, 12 Dec 2026 |  |
