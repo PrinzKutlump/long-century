@@ -124,7 +124,7 @@ def run(cmd, allow=()):
 def step_parity(args):
     work = args.work or tempfile.mkdtemp(prefix="lc_step_")
     if args.step == "execCommand":
-        cases = ("queueRemove", "queueMove", "repayall")
+        cases = ("queueRemove", "queueMove", "repayall", "research", "researchQueue", "subject")
         return max(check_step(args, os.path.join(work, kind), kind) for kind in cases)
     return check_step(args, work)
 

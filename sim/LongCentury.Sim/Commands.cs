@@ -4,7 +4,7 @@ using System.Collections.Generic;
 
 namespace LongCentury.Sim;
 
-/// <summary>Campaign order dispatch from src/turn.js. The first slice handles queue edits and debt repayment.</summary>
+/// <summary>Campaign order dispatch from src/turn.js.</summary>
 public static class Commands
 {
     public static JsObject IssueCampaignCommand(State state, string? actor = null)
@@ -24,11 +24,22 @@ public static class Commands
             !Js.StrictEquals(command.Get("serial"), serial)))
             return Refuse("This order has expired or already been used.");
 
+        if (Js.StrictEquals(command.Get("kind"), "subject"))
+        {
+            var partner = command.Get("target") is string target ? Helpers.C(state, target) : null;
+            if (partner is null || command.Get("term") is not string term || term is not ("compact" or "release"))
+                return Refuse("Unknown treaty terms.");
+            if (!auto) CommitActorSerial(state, actor!, serial);
+            return new() { ["ok"] = true, ["txt"] = Diplomacy.ProposeSubjectAgreement(state, country, partner, term) };
+        }
+
         var result = command.Get("kind") switch
         {
             "queueRemove" or "bqdel" => EditQueue(country, command, move: false),
             "queueMove" or "bqmv" => EditQueue(country, command, move: true),
             "repayall" => RepayAllLoans(country),
+            "research" => Research.Order(state, country, command, start: true),
+            "researchQueue" => Research.Order(state, country, command, start: false),
             _ => Refuse("Unknown campaign order."),
         };
 
