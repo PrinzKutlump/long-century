@@ -3,6 +3,7 @@
  "ask": "GD17v: view contract (docs/GODOT_VIEW_CONTRACT.md) and JS answer-key fixture (godot/tests/fixtures/campaign_view_seed7.json) so Godot screens stop waiting for #998",
  "status": "done",
  "note": "GD17v view contract and JS fixture; ticket #1120 (PR 1125)",
- "probe": "tools/export_view_fixture.mjs::function buildFixture",
- "done": "2026-12-12"
+ "probe": "node tools/export_view_fixture.mjs --check (exit 0)",
+ "done": "2026-12-12",
+ "nosrc": true
 }
