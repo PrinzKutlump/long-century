@@ -7,14 +7,12 @@ A ticket is in the pool when it has the `ready` label, no `blocked` or `claimed`
 ## Counts
 
 - Before this pass (12 Dec, 04:00 UTC): 0 ready port tickets. The audit warned that the pool was empty.
-- After this pass: 9 tickets in the pool. 2 more are labelled `ready` and wait only for a file claim to clear. The audit's ready-pool warning is gone.
+- After this pass: 7 tickets in the pool. 2 more are labelled `ready` and wait only for a file claim to clear. 2 that looked ready (#999, #1065) were checked against their real dependencies and are blocked again. The audit's ready-pool warning is gone.
 
 ## Ready now (the pool)
 
 | Ticket | What it does | What it needs | Ready now |
 |---|---|---|---|
-| #1065 GD19a | Province sheet and tooltips | #751, #1120 (merged) | yes |
-| #999 GD20a | Economy sheet | #751, #1128 (merged today, PR 1136) | yes |
 | #1000 GD20b | Trade and research sheets | #751, #1120, #1128 (merged) | yes |
 | #1001 GD21a | Politics and diplomacy sheets | #751, #1120, #1128 (merged) | yes |
 | #1002 GD21b | Military sheet and war theatres | #751, #1120, #1128 (merged), GD12 parts (merged) | yes |
@@ -23,7 +21,7 @@ A ticket is in the pool when it has the `ready` label, no `blocked` or `claimed`
 | #1067 GD22a | Build mode | #751, #1120 (merged) | yes |
 | #1072 GD28a | Armies and fleets on the map | #1120, #1128 (merged), GD3 (merged) | yes |
 
-The nine files do not overlap, so these can all run at once.
+The seven files do not overlap, so these can all run at once.
 
 ## Ready label, waiting for a file to free up
 
@@ -48,6 +46,8 @@ The nine files do not overlap, so these can all run at once.
 | #1071 GD24c | Settings cheat, 100 million per press | #998 | #998 merges |
 | #1074 GD29a | Parity audit, A and early B rows | Audits the ported modules, so needs them | GD16 to GD28 parts merge |
 | #1075 GD29b | Parity audit, B100 and later | #1074 | #1074 merges |
+| #999 GD20a | Economy sheet | #752 (GD19) and #998 (GD17c) are open. The view-contract thread restored them; #751 and #1128 are merged | GD17c and GD19 merge |
+| #1065 GD19a | Province sheet and tooltips | The fixture has no province block, so the sheet cannot be checked. A province-fields contract ticket is being planned (not yet numbered) | that contract ticket merges |
 
 ## Not work tickets
 
@@ -57,7 +57,7 @@ The nine files do not overlap, so these can all run at once.
 
 ## Gaps found, not fixed here
 
-- Flags: `tools/export_flags.mjs` exists and `godot/art/flags/` is empty. No open child ticket owns the flag export that #757 names. A new ticket is needed (not created in this pass).
+- Flags are already done: 78 SVGs are tracked in `godot/art/flags/`, and `node tools/export_flags.mjs --check` passes. An earlier draft of this PR said they were missing. That was a mistake from a truncated listing.
 - Dependency text of #1080 now says it does not wait on #1081. #1081 follows #1080 on Regional.cs through the file claim.
 - Worker-label checks (`for:codex`, `for:opencode`) still warn until PR 1133 (first claim wins) merges.
 
