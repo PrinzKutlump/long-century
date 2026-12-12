@@ -107,3 +107,74 @@ GN_GUIDE_NEWS_BODY,"Dispatches collects letters that matter: events that need yo
 GN_GUIDE_NEWS_ACTION,Open Dispatches
 GN_ASCENDING,Low to high
 GN_DESCENDING,High to low
+TRADE_TITLE,Trade
+TRADE_IMPORTS,Imports %s a month
+TRADE_EXPORTS,Exports %s a month
+RESEARCH_TITLE,Research
+RESEARCH_MONTHLY_POINTS,Research points %.1f a month
+RESEARCH_BANKED_POINTS,Banked %d points
+RESEARCH_IDLE,The scholars sit idle.
+RESEARCH_CURRENT,Under way %s
+RESEARCH_QUEUE,Queue (%d of %d)
+RESEARCH_REMOVE,Remove
+RESEARCH_FIRST,This study is already first.
+RESEARCH_LAST,This study is already last.
+RESEARCH_UP,Move up
+RESEARCH_DOWN,Move down
+RESEARCH_ORDERS_UNAVAILABLE,Research orders are unavailable in this campaign view.
+GD20B_GOOD_GRAIN,Grain
+GD20B_GOOD_FRUIT,Fruit
+GD20B_GOOD_LIVESTOCK,Livestock
+GD20B_GOOD_FISH,Fish
+GD20B_GOOD_WOOL,Wool
+GD20B_GOOD_COTTON,Cotton
+GD20B_GOOD_TOBACCO,Tobacco
+GD20B_GOOD_COFFEE,Coffee and tea
+GD20B_GOOD_SUGAR,Sugar
+GD20B_GOOD_TIMBER,Timber
+GD20B_GOOD_RUBBER,Rubber
+GD20B_GOOD_COAL,Coal
+GD20B_GOOD_IRON,Iron
+GD20B_GOOD_OIL,Oil
+GD20B_GOOD_GOLD,Precious metal
+GD20B_GOOD_FABRIC,Fabric
+GD20B_GOOD_CLOTHES,Clothes
+GD20B_GOOD_LIQUOR,Liquor
+GD20B_GOOD_CANNED,Canned food
+GD20B_GOOD_FURNITURE,Furniture
+GD20B_GOOD_PAPER,Paper
+GD20B_GOOD_CEMENT,Cement
+GD20B_GOOD_LUXURIES,Luxuries
+GD20B_GOOD_STEEL,Steel
+GD20B_GOOD_MACHINERY,Machine parts
+GD20B_GOOD_ARMS,Arms
+GD20B_GOOD_AMMO,Ammunition
+GD20B_GOOD_SHIPS,Ships
+GD20B_GOOD_FUEL,Fuel
+GD20B_GOOD_ELECTRIC,Electric gear
+GD20B_GOOD_CARS,Automobiles
+TRADE_BOUGHT,Bought from abroad
+TRADE_SOLD,Sold abroad
+TRADE_NO_FLOW,None.
+TRADE_FROM_SPHERE,From sphere partner. No tariff.
+TRADE_TO_SPHERE,To sphere partner. No tariff.
+TRADE_ROW,%s · %s
+RESEARCH_KNOWN_TOTAL,Known studies %d of %d
+RESEARCH_COST,%d points
+RESEARCH_COMPLETE,Known
+RESEARCH_LATER,From %d
+RESEARCH_IN_PROGRESS,Under way
+RESEARCH_MINISTER_PICK,Minister’s pick
+RESEARCH_START,Study
+RESEARCH_ENQUEUE,Queue
+RESEARCH_QUEUED,This study is already queued.
+RESEARCH_QUEUE_FULL,The research queue is full.
+RESEARCH_PROGRESS,Progress %d of %d
+RESEARCH_MONTHS_LEFT,About %d months at this pace.
+RESEARCH_MONTH_LEFT,About 1 month at this pace.
+RESEARCH_DONE_NEXT,Done next month.
+RESEARCH_ARMY,Army
+RESEARCH_NAVY,Navy
+RESEARCH_COM,Commerce
+RESEARCH_CUL,Culture
+RESEARCH_IND,Industry
