@@ -4,7 +4,9 @@
 //   node tools/export_view_fixture.mjs --check    exit 1 if the fixture differs from a fresh export
 // The game plays seed 7 as nation SWI for 1200 months (the same month loop as test_export_data.js and
 // tools/state_dump.mjs), then the view is read with the JS campaignView() from src/turn.js.
-// Field list and JS source lines: docs/GODOT_VIEW_CONTRACT.md.
+// Field list and JS source lines: docs/GODOT_VIEW_CONTRACT.md. GD17w (#1128) adds two read-only blocks:
+// "nation" (a copy of the player's country object, the fields the economy, trade, research, politics,
+// diplomacy and military screens read) and "units" (one summary per army or fleet in G.armies).
 import { writeFileSync, readFileSync, mkdirSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -23,14 +25,20 @@ const RUN = `api.view = (player, seed, months) => {
   if (player && G.c[player].alive) advanceCampaign(month); else monthTick();
   if (G.t !== month + 1) throw new Error("Month did not advance: " + month);
  }
- return campaignView();
+ const view = campaignView();
+ const c = G.c[player];
+ const plain = x => JSON.parse(JSON.stringify(x, (k, v) => typeof v === "number" && !Number.isFinite(v) ? String(v) : v));
+ const kinds = u => { const k = {}; for (const x of u) k[x.k] = (k[x.k] || 0) + 1; return Object.fromEntries(Object.entries(k).sort()); };
+ const units = G.armies.map(a => ({ id: a.id, owner: a.o, loc: a.loc, naval: !!a.naval, rebel: !!a.reb,
+  count: a.u.length, kinds: kinds(a.u), strength: plain(a.u.reduce((t, x) => t + x.str, 0)), organisation: plain(a.u.reduce((t, x) => t + x.org, 0)) }));
+ return { view, nation: plain(c), units: plain(units) };
 };`;
 
 // The fixture text: the view as JSON, keys in the order the JS builds them, one trailing newline.
 export function buildFixture() {
- const view = loadEngine(RUN).view(PLAYER, SEED, MONTH);
+ const { view, nation, units } = loadEngine(RUN).view(PLAYER, SEED, MONTH);
  if (!view) throw new Error("campaignView() returned null: no player in the game");
- return JSON.stringify(view, null, 1) + "\n";
+ return JSON.stringify({ ...view, nation, units }, null, 1) + "\n";
 }
 
 if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
