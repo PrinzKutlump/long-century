@@ -5,8 +5,8 @@ using System.Collections.Generic;
 namespace LongCentury.Sim;
 
 /// <summary>
-/// The monthTick orchestration from src/turn.js. Modernisation and programmes run when
-/// their module ports register the matching steps. GD17a supplies the actor-aware AI order handler.
+/// The monthTick orchestration from src/turn.js. Modernisation runs when
+/// its module port registers the matching step. GD17a supplies the actor-aware AI order handler.
 /// </summary>
 public static class Turn
 {
@@ -15,6 +15,7 @@ public static class Turn
         Steps.Ported["roundHouseholdState"] = (state, _) => RoundHouseholdState(state);
         Steps.Ported["monthTick"] = (state, _) => Month(state);
         Steps.Ported["decMonth"] = (state, _) => History.AiDecisionsMonth(state);
+        Steps.Ported["progMonth"] = (state, _) => ProgrammeMonth.Run(state);
     }
 
     /// <summary>Makes sure the static constructor has registered this file's steps.</summary>
@@ -48,7 +49,7 @@ public static class Turn
             var province = Helpers.P(state, Js.Str(command.Get("province")));
             return Order(Helpers.C(state, Js.Str(province?.Get("o"))), command);
         });
-        RunPendingPort("progMonth");
+        ProgrammeMonth.Run(state);
         if (month % 12 == 6) Society.AcceptCultures(state);
         if (month % 12 == 0) Money.HistYear(state);
         RoundHouseholdState(state);
