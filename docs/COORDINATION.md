@@ -104,6 +104,7 @@ The Owner-approved merge workflow evaluates same-repository `t/` PRs into `main`
 - Merge only when the required checks (quick, full, coord, worker checks) are all green. The known-red gemini review and apk checks are ignored.
 - The reviewer checks the diff against the ticket's acceptance checks and posts a short note on the PR before merging. Planner PRs merge in dependency order, rebasing after each merge.
 - Never push to `main` directly, never force-push, never merge a PR that changes game rules or the seed-7 hash unless its ticket says so (a changed hash is held and reported), and never use Overlap-approved override lines.
+- Worker checks (`tools/worker_pr_check.py`, 12 Dec 2026): the Files line may be bold and may use glob patterns such as `godot/ui/province_sheet.*`. A planner can add `Size-approved: yes` to a worker PR body when one coherent change cannot be split; this skips only the 300-line limit. The worker never adds it.
 - Stuck PRs: re-run cancelled checks, fix mechanical gaps (missing `Closes`/`Ledger` lines, ledger ID collisions, behind `main`), and note real failures on the ticket.
 - Only a PR that needs the owner, or a decision, is posted to the project; a merge gets one short summary line. A merge call blocked by auto mode is reported with the exact command.
 

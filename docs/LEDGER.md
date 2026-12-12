@@ -3,7 +3,7 @@
 Generated from docs/ledger/*.json by tools/ledger.py. Do not edit by hand.
 Rules: docs/DEV_WORKFLOW.md section 'Feature ledger'. Done rows stay forever for later audits.
 
-Totals: done 83, partial 25, missing 9, unverified 127, closed 2  (audited 2026-11-25)
+Totals: done 88, partial 25, missing 9, unverified 123, closed 2  (audited 2026-11-25)
 
 ## A. Devlet-i Aliyye asks (Ottoman 1911+ game) as carried into the Long Century
 
@@ -253,10 +253,11 @@ Totals: done 83, partial 25, missing 9, unverified 127, closed 2  (audited 2026-
 | B208 | GD17v: view contract (docs/GODOT_VIEW_CONTRACT.md) and JS answer-key fixture (godot/tests/fixtures/campaign_view_seed7.json) so Godot screens stop waiting for #998 | done | GD17v view contract and JS fixture; ticket #1120 (PR 1125) | 2026-12-12 |
 | B209 | GD17w: extend the view fixture with economy, politics, military and army/fleet fields that the Godot screens read (contract gap from B208) | done | GD17w: nation and units blocks in the view fixture; ticket #1128; province fields still open (#1065) | 2026-12-12 |
 | B210 | Planner: ready split after the view contract (B208): docs/PORT_READY_POOL.md, B209 row, ticket #1128 | done | from planner, 12 Dec 2026, ticket #1130; PR 1129 merged | 2026-12-12 |
-| B211 | Owner (12 Dec 2026): tickets must not carry for:codex or for:opencode. Whoever claims a ticket first and starts work takes it. Remove those labels, use one ready pool (warn below 9), drop per-label pools | unverified | from owner via coordinator, 12 Dec 2026 |  |
-| B212 | Fix quick-tier failure: EventsMonth enumerates the live EVENTS list while History.Dispatch adds rows to it (Collection was modified), test HistoricalCardsOpenAndApplyTheChosenOption | unverified | from planner, 12 Dec 2026, failing quick check on main-based PRs |  |
+| B211 | Owner (12 Dec 2026): tickets must not carry for:codex or for:opencode. Whoever claims a ticket first and starts work takes it. Remove those labels, use one ready pool (warn below 9), drop per-label pools | done | ticket closed; PR merged on main (planner audit, 12 Dec 2026) | 12 Dec 2026 |
+| B212 | Fix quick-tier failure: EventsMonth enumerates the live EVENTS list while History.Dispatch adds rows to it (Collection was modified), test HistoricalCardsOpenAndApplyTheChosenOption | done | ticket closed; PR merged on main (planner audit, 12 Dec 2026) | 12 Dec 2026 |
 | B213 | Owner (12 Dec 2026, 'We have so many port tickets why are they not open'): open the blocked Godot port tickets. Remove stale blocked labels and false dependency lines, add ready labels, fix coord.py so bold Files and Dependencies lines count, write the plain-words table in docs/PORT_READY_POOL.md. Seed-7 hash unchanged (docs and labels only). | done | PR 1139 merged; ticket #1138 closed | 2026-12-12 |
 | B214 | Planner: remove duplicate ready section from the port pool; #1065 waits on #1141 | done | ticket #1143 | 2026-12-12 |
 | B215 | GD17x: province fields in the view fixture (provinces block) for the province sheet and tooltips (#1065) | done | provinces block in the view fixture; ticket #1141 | 2026-12-12 |
-| B216 | Owner (12 Dec 2026, coordinator): follow-ups to B211. Drop the for:codex routing from agent-dispatch.yml; pool doc no longer lists worker-label checks | unverified | from owner via coordinator, 12 Dec 2026 |  |
-| B218 | Owner (12 Dec 2026, 'Keep auto review and merge to stop blockage'): planner and coordinator review and squash-merge green, reviewed PRs on a schedule without per-PR approval; the rule is written in docs/COORDINATION.md. Not a game change; seed-7 hash unchanged. | unverified | from owner, thread Set up automatic review and merge (12 Dec 2026) |  |
+| B216 | Owner (12 Dec 2026, coordinator): follow-ups to B211. Drop the for:codex routing from agent-dispatch.yml; pool doc no longer lists worker-label checks | done | ticket closed; PR merged on main (planner audit, 12 Dec 2026) | 12 Dec 2026 |
+| B217 | Owner (12 Dec 2026): six Codex tasks finished locally but never pushed or opened PRs; the brief must end each task with a pushed t/ branch and a PR that passes coord (ticket #1151) | done | ticket closed; PR merged on main (planner audit, 12 Dec 2026) | 12 Dec 2026 |
+| B218 | Owner (12 Dec 2026, 'Keep auto review and merge to stop blockage'): planner and coordinator review and squash-merge green, reviewed PRs on a schedule without per-PR approval; the rule is written in docs/COORDINATION.md. Not a game change; seed-7 hash unchanged. | done | ticket closed; PR merged on main (planner audit, 12 Dec 2026) | 12 Dec 2026 |
