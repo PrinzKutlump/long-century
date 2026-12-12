@@ -20,6 +20,10 @@ public static class Regional
     private const string ChileSeat = "CHL";
     private const string BoliviaSeat = "BOL";
     private const string PeruSeat = "PEU";
+    private const string PersiaSeat = "PER";
+    private const string KoreaSeat = "KOR";
+    private const string JapanSeat = "JAP";
+    private const string ChinaSeat = "CHI";
 
 #pragma warning disable CA2255
     [ModuleInitializer]
@@ -269,6 +273,88 @@ public static class Regional
 
     private static bool Owns(State state, string tag, string id) =>
         Js.StrictEquals(Helpers.P(state, id)?.Get("o"), tag);
+
+#pragma warning disable CA2255
+    [ModuleInitializer]
+#pragma warning restore CA2255
+    internal static void RegisterPersiaAndKoreaDispatches()
+    {
+        History.RegisterDispatch("persianBudget", PersiaSeat, "Who approves the budget?",
+            "The cabinet must decide whether to bring its accounts before the assembly.",
+            "In the constitutional period, the Majles asserted authority over state expenditure.",
+            [
+                new("Submit the accounts", "Spend half a month's revenue on oversight and ease unrest in the capital.",
+                    (state, c) =>
+                    {
+                        History.PublicProgramme(.5, 0, 0, -1)(state, c);
+                        c["parliamentaryAccounts"] = true;
+                    }),
+                new("Keep spending under the crown", "Preserve funds and increase unrest in the capital.",
+                    History.PublicProgramme(0, 0, 0, .8)),
+            ], (state, c) => Js.StrictEquals(c.Get("gov"), "const"));
+
+        History.RegisterDispatch("persianPetition", PersiaSeat, "An accounting petition",
+            "With the crown retaining authority, merchants petition for published accounts.",
+            "The conflict over constitutional authority intensified in 1908. This petition represents an alternative course.",
+            [
+                new("Publish the accounts", "Spend a quarter of one month's revenue to ease unrest.",
+                    History.PublicProgramme(.25, 0, 0, -.6)),
+                new("Reject the petition", "Preserve funds and increase unrest.",
+                    History.PublicProgramme(0, 0, 0, .9)),
+            ], (state, c) => Js.StrictEquals(c.Get("gov"), "abs") &&
+                (Js.Truthy(c.Get("assemblyRefused")) || HasChoice(state, "persianConstitution", "1")));
+
+        History.RegisterDispatch("koreanNeutrality", KoreaSeat, "Korea between two powers",
+            "The cabinet must decide how it will respond to pressure from its neighbors.",
+            "Japan and Qing China went to war in 1894 amid competition over Korea.",
+            [
+                new("Seek recognition of neutrality", "Spend half a month's revenue and improve relations with both neighbors.",
+                    (state, c) =>
+                    {
+                        History.PublicProgramme(.5, 0, 0, 0)(state, c);
+                        History.HistoricalRelations(JapanSeat, 12)(state, c);
+                        History.HistoricalRelations(ChinaSeat, 12)(state, c);
+                    }),
+                new("Seek Chinese diplomatic backing", "Improve relations with China and worsen relations with Japan.",
+                    (state, c) =>
+                    {
+                        History.HistoricalRelations(ChinaSeat, 20)(state, c);
+                        History.HistoricalRelations(JapanSeat, -15)(state, c);
+                    }),
+            ], (state, c) => !Js.Truthy(c.Get("overlord")) && Owns(state, KoreaSeat, Js.Str(c.Get("cap"))) &&
+                Events.Alive(state, JapanSeat) && Events.Alive(state, ChinaSeat));
+
+        History.RegisterDispatch("koreanMovement", JapanSeat, "Petitions for Korean independence",
+            "Korean organizers demand self-government. The cabinet must decide whether to hear their representatives.",
+            "The March First movement publicly demanded Korean independence from Japanese colonial rule in 1919.",
+            [
+                new("Hear local representatives",
+                    "Spend one month's revenue and reduce militancy in Japanese-governed Korea.",
+                    (state, c) =>
+                    {
+                        History.PublicProgramme(1, 0, 0, 0)(state, c);
+                        KoreanMilitancy(state, c, -1, 0, 100);
+                    }),
+                new("Refuse talks", "Keep the funds. Militancy in Japanese-governed Korea rises.",
+                    (state, c) => KoreanMilitancy(state, c, 1, -100, 10)),
+            ], (state, c) => Helpers.ProvsOf(state, Js.Str(c.Get("tag"))).Any(p =>
+                Js.StrictEquals(p.Get("c"), "korean")));
+    }
+
+    private static bool HasChoice(State state, string id, string key) =>
+        state.G.Get("choices") is List<object?> choices && choices.OfType<JsObject>().Any(choice =>
+            Js.StrictEquals(choice.Get("id"), id) && Js.StrictEquals(choice.Get("k"), key));
+
+    private static void KoreanMilitancy(State state, JsObject c, double delta, double low, double high)
+    {
+        foreach (var p in Helpers.ProvsOf(state, Js.Str(c.Get("tag"))))
+            if (Js.StrictEquals(p.Get("c"), "korean"))
+                foreach (var item in (List<object?>)p["pops"]!)
+                {
+                    var group = (JsObject)item!;
+                    group["mil"] = Helpers.Clamp(Js.Num(group.Get("mil")) + delta, low, high);
+                }
+    }
 
     private static bool Chose(State state, string key, string value) =>
         state.G.Get("regionalChoices") is JsObject choices && Js.StrictEquals(choices.Get(key), value);
