@@ -495,6 +495,138 @@ public static class Buildings
 
     private static double Nat(double cur, double cap, double per) => Js.Max(0, Js.Min(per, cap - cur));
 
+    /// <summary>gwState(c,w): done, building, date, cond or ok (src/build.js 174).</summary>
+    public static string GwState(State state, JsObject c, JsObject w)
+    {
+        var id = Js.Str(w.Get("id"));
+        var done = state.G.Get("gwDone") as JsObject;
+        if (done?.Get(id) is List<object?> list &&
+            (Js.Truthy(w.Get("uniq")) || list.Any(x => Js.StrictEquals(x, c.Get("tag"))))) return "done";
+        if ((c.Get("gw") as JsObject)?.ContainsKey(id) == true) return "building";
+        if (Helpers.YearOf(state.T) < Js.Num(w.Get("y"))) return "date";
+        return GwOk(state, c, id) ? "ok" : "cond";
+    }
+
+    /// <summary>startGW(c,id): begin a great work (src/build.js 175).</summary>
+    public static JsObject GwStart(State state, JsObject c, string id)
+    {
+        var w = GwRow(id);
+        var st = GwState(state, c, w);
+        if (st != "ok")
+            return new JsObject
+            {
+                ["ok"] = false,
+                ["txt"] = st switch
+                {
+                    "done" => "Already built.",
+                    "date" => "Not before " + Js.Str(w.Get("y")) + ".",
+                    "building" => "Already under way.",
+                    _ => "We do not meet the conditions.",
+                },
+            };
+        if (c.Get("gw") is not JsObject works)
+        {
+            works = new JsObject();
+            c["gw"] = works;
+        }
+        var months = Js.Num(w.Get("m"));
+        works[id] = new JsObject { ["left"] = months, ["pay"] = Js.Num(w.Get("cost")) / months };
+        return new JsObject
+            { ["ok"] = true, ["txt"] = Js.Str(w.Get("n")) + ": work begins. " + Js.Str(months) + " months." };
+    }
+
+    private static readonly string[] SuezPowers = { "GBR", "FRA" };
+
+    private static JsObject GwRow(string id) =>
+        Tables.List("GW").OfType<JsObject>().First(w => Js.StrictEquals(w.Get("id"), id));
+
+    private static bool GwOk(State state, JsObject c, string id)
+    {
+        var tag = Js.Str(c.Get("tag"));
+        var civ = Js.Truthy(c.Get("civ"));
+        bool Tech(string t) => Js.Truthy((c.Get("tech") as JsObject)?.Get(t));
+        bool Own(string pid) => Js.StrictEquals(Helpers.P(state, pid)?.Get("o"), tag);
+        bool Any(params string[] ids) => ids.Any(Own);
+        bool All(params string[] ids) => ids.All(Own);
+        bool Free() => Diplomacy.IsGreatPower(state, tag) || !Js.Truthy(c.Get("ai"));
+        switch (id)
+        {
+            case "exhib": return civ && CapPop(state, c) > 2000 && Free();
+            case "telegraph": return civ && Any("LON", "NYC", "QUE");
+            case "suez": return civ && SuezEligible(state, tag);
+            case "transcon": return civ && Own("STL") && Any("SFO", "ORG", "PLN");
+            case "capital": return civ;
+            case "metro": return civ && CapPop(state, c) > 4000;
+            case "gotthard": return civ && Any("ZUR", "PIE", "LOM");
+            case "kiel": return civ && Own("SLH");
+            case "eiffel": return civ && CapPop(state, c) > 3000 && Free();
+            case "baghdad": return civ && All("IST", "BAG");
+            case "transsib": return civ && All("URA", "OMS", "IRK");
+            case "panama": return civ && PanamaEligible(state, tag);
+            case "univ": return true;
+            case "mtcenis": return civ && Tech("rail1") && Any("PIE", "LYO");
+            case "ring": return civ && Tech("realism") && Own("VIE");
+            case "tokyo": return civ && Tech("rail1") && Own("EDO");
+            case "india": return civ && Tech("rail1") && All("CAL", "DEL", "BOM");
+            case "brooklyn": return civ && Tech("bessemer") && Own("NYC");
+            case "liberty": return civ && Tech("bessemer") && Own("NYC");
+            case "cpr": return civ && Tech("rail2") && All("TOR", "RUP", "ORG");
+            case "aswan": return civ && Tech("bessemer") && Own("ASW");
+            case "nobel": return civ && Tech("darwin") && Own("STO");
+            case "hejaz": return civ && Tech("rail3") && All("DAM", "MEC");
+            case "cape":
+                return civ && Tech("rail3") &&
+                    GwOwn(state, tag, "CPT", "TRV", "KEN", "KHA", "ASW", "CAI").Count() == 6;
+            case "austral": return civ && Tech("rail3") && All("SYD", "WAU");
+            case "natbank": return civ && Tech("central");
+            default:
+                return id.StartsWith("fair", StringComparison.Ordinal) && civ && CapPop(state, c) > 2000 &&
+                    !GwHost(state, tag) && Free();
+        }
+    }
+
+    private static bool SuezEligible(State state, string tag)
+    {
+        var owner = Helpers.P(state, "CAI")?.Get("o");
+        if (!Js.Truthy(owner)) return false;
+        if (Js.StrictEquals(owner, tag)) return true;
+        var nation = state.Nations.Get(Js.Str(owner)) as JsObject;
+        if (nation != null && Js.StrictEquals(nation.Get("sphere"), tag)) return true;
+        return SuezPowers.Contains(tag) && nation != null &&
+            Js.Or0((nation.Get("rel") as JsObject)?.Get(tag)) > -20;
+    }
+
+    private static bool PanamaEligible(State state, string tag)
+    {
+        var bog = Helpers.P(state, "BOG")?.Get("o");
+        if (Js.StrictEquals(bog, tag) || Js.StrictEquals(Helpers.P(state, "GUA")?.Get("o"), tag)) return true;
+        if (!Js.Truthy(bog)) return false;
+        var nation = state.Nations.Get(Js.Str(bog)) as JsObject;
+        return nation != null && Js.StrictEquals(nation.Get("sphere"), tag);
+    }
+
+    private static double CapPop(State state, JsObject c) =>
+        Js.Num(Helpers.P(state, Js.Str(c.Get("cap")))?.Get("pop"));
+
+    private static IEnumerable<string> GwOwn(State state, string tag, params string[] ids) =>
+        ids.Where(id =>
+        {
+            var owner = Helpers.P(state, id)?.Get("o");
+            if (!Js.Truthy(owner)) return false;
+            if (Js.StrictEquals(owner, tag)) return true;
+            var nation = state.Nations.Get(Js.Str(owner)) as JsObject;
+            return nation != null && Js.StrictEquals(nation.Get("sphere"), tag);
+        });
+
+    private static bool GwHost(State state, string tag)
+    {
+        if (state.G.Get("gwDone") is not JsObject done) return false;
+        foreach (var (id, entry) in done)
+            if (id.StartsWith("fair", StringComparison.Ordinal) && entry is List<object?> list &&
+                list.Any(x => Js.StrictEquals(x, tag))) return true;
+        return false;
+    }
+
     private static string? OkWhy(JsObject p, string k) => k switch
     {
         "port" => Js.Truthy(p.Get("sea")) ? null : "Needs a coast.",
