@@ -104,6 +104,60 @@ public static partial class Politics
         }
     }
 
+    public static JsObject ModernisationOrder(State state, JsObject country, string? id)
+    {
+        const int gap = 6;
+        var reforms = (JsObject)Tables.Get("MOD_BY");
+        if (id is null || reforms.Get(id) is not JsObject reform) return RefuseModernisation("Unknown reform.");
+        if (Js.Truthy(country.Get("civ"))) return RefuseModernisation("We are already a modern state.");
+        if (Bonuses.ModHas(country, id)) return RefuseModernisation("Already enacted.");
+        if (country.Get("modLast") is not (null or JsUndefined) && state.T - Js.Num(country.Get("modLast")) < gap)
+        {
+            var remaining = gap - (state.T - Js.Num(country.Get("modLast")));
+            return RefuseModernisation($"One reform every {gap} months; next in {Js.Str(remaining)}.");
+        }
+        var points = Js.Num(country.Get("rp"));
+        var cost = Js.Num(reform.Get("cost"));
+        if (points < cost) return RefuseModernisation($"Needs {Js.Str(cost)} research points; we hold {Js.Str(Math.Floor(points))}.");
+
+        var tag = Js.Str(country.Get("tag"));
+        country["rp"] = points - cost;
+        var completed = country.Get("modRef") as List<object?> ?? [];
+        country["modRef"] = new List<object?>(completed) { id };
+        country["modern"] = Math.Min(100, Js.Or0(country.Get("modern")) + Js.Num(reform.Get("pr")));
+        country["modLast"] = (double)state.T;
+        foreach (var province in Helpers.ProvsOf(state, tag))
+            foreach (var pop in Entries(province, "pops"))
+                foreach (var resistance in (List<object?>)reform["res"]!)
+                {
+                    var row = (List<object?>)resistance!;
+                    if (Js.StrictEquals(pop.Get("t"), row[0]))
+                        pop["mil"] = Helpers.Clamp(Js.Num(pop.Get("mil")) + Js.Num(row[1]), 0, 10);
+                }
+
+        ApplyModernisationEffect(country, id);
+        var name = Js.Str(reform.Get("n"));
+        var progress = Js.Str(Helpers.Round(Js.Num(country["modern"])));
+        var text = $"{country["n"]} enacts: {name} (modernisation {progress}%).";
+        if (tag == state.Player) Money.Msg(state, "politics", text);
+        else if (state.G.Get("log") is List<object?> log)
+            log.Insert(0, new JsObject { ["t"] = (double)state.T, ["txt"] = text });
+        return new() { ["ok"] = true, ["txt"] = name + "." };
+    }
+
+    private static JsObject RefuseModernisation(string why) => new() { ["ok"] = false, ["why"] = why };
+
+    private static void ApplyModernisationEffect(JsObject country, string id)
+    {
+        if (id == "d2")
+        {
+            if (country["gwx"] is not JsObject bonuses)
+                country["gwx"] = bonuses = new JsObject();
+            bonuses["tax"] = Js.Or0(bonuses.Get("tax")) + .1;
+        }
+        if (id == "d3") country["pres"] = Js.Or0(country.Get("pres")) + 2;
+    }
+
     internal static bool TakeMeijiDecision(State state, JsObject country, JsObject decision)
     {
         if (state.G["decDone"] is not JsObject decisions)
@@ -123,13 +177,7 @@ public static partial class Politics
             completed.Add(reform);
             var data = (JsObject)modernReforms[reform]!;
             country["modern"] = Math.Min(100, Js.Or0(country.Get("modern")) + Js.Num(data.Get("pr")));
-            if (reform == "d2")
-            {
-                if (country["gwx"] is not JsObject bonuses)
-                    country["gwx"] = bonuses = new JsObject();
-                bonuses["tax"] = Js.Or0(bonuses.Get("tax")) + .1;
-            }
-            if (reform == "d3") country["pres"] = Js.Or0(country.Get("pres")) + 2;
+            ApplyModernisationEffect(country, reform);
         }
 
         country["gov"] = "const";

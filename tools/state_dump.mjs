@@ -55,7 +55,7 @@ export function parseArgs(argv) {
   if (+options.at >= +months) throw new Error("--at must be before the last month dumped.");
   options.at = +options.at;
  }
- if (options.commandCase !== null && (options.step !== "execCommand" || !["queueRemove", "queueMove", "repayall", "research", "researchQueue", "subject", "rail", "factory", "building"].includes(options.commandCase))) {
+ if (options.commandCase !== null && (options.step !== "execCommand" || !["queueRemove", "queueMove", "repayall", "research", "researchQueue", "subject", "rail", "factory", "building", "queue", "reform", "programme"].includes(options.commandCase))) {
   throw new Error("--command-case expects a supported campaign order with --step execCommand.");
  }
  return { ...options, seed: +seed, months: +months, out: options.out || `/tmp/lc_state_dump/seed-${seed}` };
@@ -106,7 +106,23 @@ export function runDump({ seed, months, player, start, step = null, at = null, c
      country.war = [];
      order.target = subject.tag;
      order.term = "compact";
-    } else if (["rail", "factory", "building"].includes(order.kind)) {
+    } else if (order.kind === "programme") {
+     const definition = Object.values(PROGRAMMES)[0];
+     country.prog = {[definition.id]: {phase:0,start:month,momentum:50,support:{...definition.groups},
+      flags:{},stall:0,done:"",hist:[]}};
+     country.war = [];
+     country.we = 0;
+     country.tr = 1e9;
+     country.rp = 1000;
+     order.id = definition.id;
+     order.choice = definition.phases[0].choices[0].id;
+    } else if (order.kind === "reform") {
+     country.civ = false;
+     country.modRef = [];
+     country.modLast = null;
+     country.rp = 1000;
+     order.reform = "d2";
+    } else if (["rail", "factory", "building", "queue"].includes(order.kind)) {
      country.tr = 1e9;
      const provinces = G.plist.filter(p => p.o === country.tag && p.ctl === country.tag);
      if (order.kind === "rail") {

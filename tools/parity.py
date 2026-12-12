@@ -124,20 +124,21 @@ def run(cmd, allow=()):
 def step_parity(args):
     work = args.work or tempfile.mkdtemp(prefix="lc_step_")
     if args.step == "execCommand":
-        cases = ("queueRemove", "queueMove", "repayall", "research", "researchQueue", "subject", "rail", "factory", "building")
+        cases = ("queueRemove", "queueMove", "repayall", "research", "researchQueue", "subject", "rail", "factory", "building", "queue", "reform", "programme")
         return max(check_step(args, os.path.join(work, kind), kind) for kind in cases)
     return check_step(args, work)
 
 
 def check_step(args, work, command_case=None):
     js_dir, cs_dir = os.path.join(work, "js"), os.path.join(work, "cs")
-    js_command = ["node", "tools/state_dump.mjs", str(args.seed), str(args.at + 1), "--hashes-only", "--player", args.player,
-                  "--step", args.step, "--at", str(args.at), "--out", js_dir]
+    at = max(args.at, 36) if command_case == "programme" else args.at
+    js_command = ["node", "tools/state_dump.mjs", str(args.seed), str(at + 1), "--hashes-only", "--player", args.player,
+                  "--step", args.step, "--at", str(at), "--out", js_dir]
     if command_case:
         js_command.extend(["--command-case", command_case])
     run(js_command)
     result = run(["dotnet", "run", "--project", DUMP_PROJECT, "-c", "Release", "--", "--step-from", js_dir, "--out", cs_dir], allow=(3,))
-    label = f"parity seed {args.seed} {args.player}: step {args.step} at month {args.at}"
+    label = f"parity seed {args.seed} {args.player}: step {args.step} at month {at}"
     if command_case:
         label += f" ({command_case})"
     if result.returncode == 3:
