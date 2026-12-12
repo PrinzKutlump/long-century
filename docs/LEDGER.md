@@ -3,7 +3,7 @@
 Generated from docs/ledger/*.json by tools/ledger.py. Do not edit by hand.
 Rules: docs/DEV_WORKFLOW.md section 'Feature ledger'. Done rows stay forever for later audits.
 
-Totals: done 83, partial 25, missing 9, unverified 127, closed 2  (audited 2026-11-25)
+Totals: done 83, partial 25, missing 9, unverified 128, closed 2  (audited 2026-11-25)
 
 ## A. Devlet-i Aliyye asks (Ottoman 1911+ game) as carried into the Long Century
 
@@ -259,4 +259,5 @@ Totals: done 83, partial 25, missing 9, unverified 127, closed 2  (audited 2026-
 | B214 | Planner: remove duplicate ready section from the port pool; #1065 waits on #1141 | done | ticket #1143 | 2026-12-12 |
 | B215 | GD17x: province fields in the view fixture (provinces block) for the province sheet and tooltips (#1065) | done | provinces block in the view fixture; ticket #1141 | 2026-12-12 |
 | B216 | Owner (12 Dec 2026, coordinator): follow-ups to B211. Drop the for:codex routing from agent-dispatch.yml; pool doc no longer lists worker-label checks | unverified | from owner via coordinator, 12 Dec 2026 |  |
+| B217 | Owner (12 Dec 2026): six Codex tasks finished locally but never pushed or opened PRs; the brief must end each task with a pushed t/ branch and a PR that passes coord (ticket #1151) | unverified | from planner, 12 Dec 2026, coordinator thread |  |
 | B218 | Owner (12 Dec 2026, 'Keep auto review and merge to stop blockage'): planner and coordinator review and squash-merge green, reviewed PRs on a schedule without per-PR approval; the rule is written in docs/COORDINATION.md. Not a game change; seed-7 hash unchanged. | unverified | from owner, thread Set up automatic review and merge (12 Dec 2026) |  |
