@@ -1,6 +1,6 @@
 {
  "id": "B216",
- "ask": "Owner (12 Dec 2026, 'Keep auto review and merge to stop blockage'): planner and coordinator review and squash-merge green, reviewed PRs on a schedule without per-PR approval; the rule is written in docs/COORDINATION.md. Not a game change; seed-7 hash unchanged.",
+ "ask": "Owner (12 Dec 2026, coordinator): follow-ups to B211. Drop the for:codex routing from agent-dispatch.yml; pool doc no longer lists worker-label checks",
  "status": "unverified",
- "note": "from owner, thread Set up automatic review and merge (12 Dec 2026)"
+ "note": "from owner via coordinator, 12 Dec 2026"
 }
