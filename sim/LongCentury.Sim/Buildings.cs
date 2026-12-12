@@ -822,6 +822,7 @@ public static class Buildings
         }
     }
 
+<<<<<<< HEAD
     /// <summary>facCan(c,p,g): can a mill of good g be built here (src/build.js 236-248)?</summary>
     public static JsObject FactoryCan(JsObject c, JsObject p, string g)
     {
@@ -869,6 +870,8 @@ public static class Buildings
     private static string ToFixed2(double x) =>
         (Math.Floor(x * 100 + .5) / 100).ToString("0.00", System.Globalization.CultureInfo.InvariantCulture);
 
+=======
+>>>>>>> origin/main
     private static string? OkWhy(JsObject p, string k) => k switch
     {
         "port" => Js.Truthy(p.Get("sea")) ? null : "Needs a coast.",
