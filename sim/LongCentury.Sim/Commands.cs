@@ -40,13 +40,17 @@ public static class Commands
             "repayall" => RepayAllLoans(country),
             "research" => Research.Order(state, country, command, start: true),
             "researchQueue" => Research.Order(state, country, command, start: false),
-            "rail" or "factory" or "building" => Build(state, country, command),
+            "rail" or "factory" or "building" or "queue" => Build(state, country, command),
+            "reform" => Politics.ModernisationOrder(state, country, command.Get("reform") as string),
+            "programme" => Programmes.Order(state, country, command),
             _ => Refuse("Unknown campaign order."),
         };
 
         if (!auto && Js.Truthy(result.Get("ok")))
         {
             CommitActorSerial(state, actor!, serial);
+            if (Js.StrictEquals(command.Get("kind"), "queue"))
+                ((JsObject)Projects.Items(country, "bq")[^1]!)["orderId"] = serial;
             if (command.Get("kind") is "rail" or "factory" or "building")
             {
                 var province = Helpers.P(state, (string)command["province"]!)!;
@@ -92,6 +96,7 @@ public static class Commands
                 return Refuse("Unknown building.");
             verdict = Buildings.BldCan(state, country, province, building);
             if (!Js.Truthy(verdict.Get("ok"))) return verdict;
+            if (kind == "queue") return Buildings.BqAdd(state, country, (string)province["id"]!, building);
             project["k"] = "bld";
             project["b"] = building;
             materials = Buildings.BldCost(province, building);

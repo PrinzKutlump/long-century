@@ -98,6 +98,82 @@ public sealed class CommandTests
         Assert.False(state.G.ContainsKey("commandSerial"));
     }
 
+    [Fact]
+    public void QueueOrderAddsProjectWithoutChargingConstructionMaterialsYet()
+    {
+        var state = Campaign();
+        var country = Helpers.C(state, "AAA")!;
+        country["tag"] = "AAA";
+        country["tr"] = 0.0;
+        country.Remove("bq");
+        ((JsObject)state.G["prov"]!)["TEST"] = new JsObject
+        {
+            ["id"] = "TEST", ["n"] = "Test province", ["o"] = "AAA", ["ctl"] = "AAA", ["fort"] = 0.0, ["build"] = new List<object?>(),
+        };
+        var order = Order(state, "AAA", "queue");
+        order["province"] = "TEST";
+        order["building"] = "fort";
+        Assert.Equal(true, Commands.ExecCommand(state, "AAA", order)["ok"]);
+        var queued = Assert.IsType<JsObject>(Assert.Single((List<object?>)country["bq"]!));
+        Assert.Equal(1.0, queued["orderId"]);
+        Assert.Equal(0.0, country["tr"]);
+    }
+
+    [Fact]
+    public void ModernisationOrdersSpendPointsAndRespectTheGap()
+    {
+        var state = Campaign();
+        state.G["msgs"] = new List<object?>();
+        var country = Helpers.C(state, "AAA")!;
+        country["tag"] = "AAA";
+        country["n"] = "Test nation";
+        country["rp"] = 1000.0;
+        var order = Order(state, "AAA", "reform");
+        order["reform"] = "d2";
+        Assert.Equal(true, Commands.ExecCommand(state, "AAA", order)["ok"]);
+        Assert.Equal(750.0, country["rp"]);
+        Assert.Equal(10.0, country["modern"]);
+        Assert.Equal(.1, Assert.IsType<JsObject>(country["gwx"])["tax"]);
+        var next = Order(state, "AAA", "reform");
+        next["reform"] = "d3";
+        Assert.Equal("One reform every 6 months; next in 6.", Commands.ExecCommand(state, "AAA", next)["why"]);
+        Assert.Equal(1.0, state.G["commandSerial"]);
+    }
+
+    [Fact]
+    public void ProgrammeOrderRejectsUnknownChoiceBeforeRolling()
+    {
+        var state = Campaign();
+        state.G["t"] = 36.0;
+        state.G["msgs"] = new List<object?>();
+        state.G["seed"] = 7.0;
+        var country = Helpers.C(state, "AAA")!;
+        country["tag"] = "AAA";
+        country["n"] = "Test nation";
+        country["tr"] = 20000.0;
+        country["rp"] = 100.0;
+        var progress = new JsObject
+        {
+            ["phase"] = 0.0, ["momentum"] = 50.0, ["support"] = new JsObject(), ["flags"] = new JsObject(),
+            ["stall"] = 0.0, ["hist"] = new List<object?>(), ["done"] = "",
+        };
+        country["prog"] = new JsObject { ["tanzimat"] = progress };
+        var order = Order(state, "AAA", "programme");
+        order["id"] = "tanzimat";
+        order["choice"] = "invalid";
+        Assert.Equal("Unknown choice.", Commands.ExecCommand(state, "AAA", order)["why"]);
+        Assert.Equal(7.0, state.G["seed"]);
+        Assert.False(state.G.ContainsKey("commandSerial"));
+
+        order["choice"] = "full";
+        var result = Commands.ExecCommand(state, "AAA", order);
+        Assert.Equal(true, result["ok"]);
+        Assert.Equal(8000.0, country["tr"]);
+        Assert.Equal(40.0, country["rp"]);
+        Assert.Single((List<object?>)progress["hist"]!);
+        Assert.Equal(1.0, state.G["commandSerial"]);
+    }
+
     private static double[] QueueIds(State state) =>
         ((List<object?>)Helpers.C(state, "AAA")!["bq"]!).Cast<JsObject>().Select(row => (double)row["id"]!).ToArray();
 
