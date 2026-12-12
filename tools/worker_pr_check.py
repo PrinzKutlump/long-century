@@ -12,8 +12,14 @@ agent is skipped and passes, so Claude and owner PRs are unaffected.
   4. Only files listed on the ticket's `Files:` line change, plus ledger files.
   5. No nation-tag branch (`== "GBR"`) in added code lines of sim/, src/ or godot/.
   6. No added line is longer than MAX_LINE characters.
+
+Ticket parsing (12 Dec 2026, same rules as tools/coord_checks.py): the Files line may be bold
+(`**Files:**`) and may name glob patterns such as `godot/ui/province_sheet.*`.
+Size override (planner, 12 Dec 2026): a PR body with a `Size-approved: yes` line skips check 3
+and check 6 is unchanged. Use it only for a single coherent change that cannot be split; the
+planner adds the line, not the worker.
 """
-import json, os, re, subprocess, sys
+import fnmatch, json, os, re, subprocess, sys
 
 REPO = os.environ.get("GITHUB_REPOSITORY", "PrinzKutlump/long-century")
 MAX_ADDED = 300
@@ -22,7 +28,8 @@ WORKER_RE = re.compile(r"^\s*\**Agent\**\s*:\s*(opencode|deepseek)\b", re.I | re
 HASH_BEFORE_RE = re.compile(r"State hash, seed 7, before\s*:", re.I)
 HASH_AFTER_RE = re.compile(r"State hash, seed 7, after\s*:", re.I)
 CLOSES_RE = re.compile(r"\b(?:closes|fixes|resolves)\s+#(\d+)", re.I)
-FILES_RE = re.compile(r"^\s*Files\s*:\s*(.+)$", re.I | re.M)
+FILES_RE = re.compile(r"^\s*\**Files\**\s*:\s*(.+)$", re.I | re.M)
+SIZE_OK_RE = re.compile(r"^\s*\**Size-approved\**\s*:\s*yes\b", re.I | re.M)
 NATION_RE = re.compile(r"[=!]==?\s*\"[A-Z]{3}\"")
 CODE_DIRS = ("sim/", "src/", "godot/")
 CODE_EXT = (".cs", ".gd", ".js", ".mjs", ".cjs", ".ts")
@@ -36,7 +43,8 @@ def ticket_paths(body):
         return set()
     out = set()
     for part in re.split(r",|\band\b", m.group(1)):
-        path = part.split(" (")[0].strip().rstrip(".").strip("`*; ")  # keep a leading dot, as in .github
+        path = part.split(" (")[0].strip(" `;")
+        path = re.sub(r"^\*\*|\*\*$", "", path).strip(" `;").rstrip(".").strip(" `;")  # bold markers only; `*` in a glob stays
         if path and ("/" in path or "." in path):
             out.add(path)
     return out
@@ -46,6 +54,8 @@ def path_allowed(path, allowed):
     if path.startswith(LEDGER_OK):
         return True
     for a in allowed:
+        if any(c in a for c in "*?[") and fnmatch.fnmatchcase(path, a):
+            return True  # a glob such as godot/ui/province_sheet.*
         folder = a.rstrip("/")
         if "." not in folder.rsplit("/", 1)[-1] and path.startswith(folder + "/"):
             return True  # a folder named without a file extension, such as .github/ISSUE_TEMPLATE
@@ -81,7 +91,11 @@ def check_pr(body, ticket_body, ticket_ok, files):
            "body has seed-7 state hash lines (before and after)" + ("" if code_changed else " (not needed: no code changed)"))
     report(ticket_ok, "body names an open ticket labelled `ticket`")
     total = sum(int(f.get("additions", 0)) for f in files)
-    report(total <= MAX_ADDED, f"adds {total} lines (limit {MAX_ADDED})")
+    size_ok = bool(SIZE_OK_RE.search(body or ""))
+    if size_ok:
+        report(True, f"adds {total} lines; size approved by the planner (Size-approved: yes)")
+    else:
+        report(total <= MAX_ADDED, f"adds {total} lines (limit {MAX_ADDED})")
     allowed = ticket_paths(ticket_body)
     report(bool(allowed), "ticket has a Files: line")
     off = [f["filename"] for f in files if not path_allowed(f["filename"], allowed)]
@@ -161,6 +175,13 @@ def selftest():
     assert path_allowed("docs/x/y.md", {"docs/x.md"}) is False
     assert path_allowed(".github/ISSUE_TEMPLATE/ticket.yml", {".github/ISSUE_TEMPLATE"}) is True
     assert ".github/ISSUE_TEMPLATE" in ticket_paths("Files: tools/coord.py, .github/ISSUE_TEMPLATE (owner reviews).")
+    _, f9 = check_pr(good_body + "Size-approved: yes\n", ticket, True, [dict(ok_file, additions=450)])
+    assert f9 is False, "planner size approval should pass a large PR"
+    assert ticket_paths("**Files:** godot/ui/province_sheet.*, godot/ui/tooltip.*, godot/tests/province_sheet_test.gd") == \
+        {"godot/ui/province_sheet.*", "godot/ui/tooltip.*", "godot/tests/province_sheet_test.gd"}
+    assert path_allowed("godot/ui/province_sheet.gd", {"godot/ui/province_sheet.*"})
+    assert not path_allowed("godot/ui/other.gd", {"godot/ui/province_sheet.*"})
+    assert ticket_paths("Files: sim/a.cs, sim/b.cs.") == {"sim/a.cs", "sim/b.cs"}
     _, f8 = check_pr("Agent: opencode\nCloses #5\n", ticket, True, [{"filename": "docs/ledger/B9.json", "additions": 2, "patch": ""}])
     assert f8 is False, "docs-only worker PR needs no hash lines"
     print("selftest ok")
