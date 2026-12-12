@@ -17,6 +17,7 @@ func _run() -> void:
 		for text_scale in [1.0, 1.25]:
 			await _check_build_mode(target, text_scale)
 	_check_fixture_materials()
+	_check_live_view()
 	print("Build mode: %d failures" % failures)
 	quit(0 if failures == 0 else 1)
 
@@ -101,6 +102,44 @@ func _check_fixture_materials() -> void:
 		_expect(review.split("\n").has(line), "Fixture project materials include " + line)
 	_expect(not mode._confirm_button.visible, "A fixture-only preview cannot dispatch commands")
 	_expect(not mode._undo_button.visible, "An empty fixture queue has no undo action")
+	mode.queue_free()
+
+
+func _check_live_view() -> void:
+	var view: Variant = JSON.parse_string(FileAccess.get_file_as_string(CAMPAIGN_FIXTURE))
+	if not (view is Dictionary):
+		_expect(false, "Live CampaignView fixture could not be read")
+		return
+	commands.clear()
+	var mode = BUILD_MODE.new()
+	root.add_child(mode)
+	mode.configure(Callable(), _exec_command)
+	mode.set_campaign_view(view)
+	_expect(mode.rail_max() == 1, "Civ Switzerland has railway level 1 and no rail technology")
+	var price: Dictionary = view["world"]["price"]
+	var school := 150.0 * float(price["timber"]) + 60.0 * float(price["cement"]) + 80.0 * float(price["paper"])
+	mode.choose_project("school", "School")
+	mode.toggle_province("ZUR")
+	mode.review_selection()
+	_expect(mode._detail.text.begins_with("Estimated total at today's prices: £%.2f" % school),
+		"Live school cost uses today's prices")
+	_expect(commands.is_empty(), "A live review is read-only")
+	mode.confirm_review()
+	_expect(commands == [{"kind": "building", "province": "ZUR", "building": "school"}],
+		"A live building order goes through ExecCommand")
+	mode.choose_project("rail", "Railway")
+	mode.toggle_province("ZUR")
+	_expect(mode._detail.text.begins_with("Our technology allows railways up to level 1."),
+		"Live rail data refuses the technology cap")
+	_expect(commands.size() == 1, "A refused rail order sends nothing")
+	mode.choose_project("school", "School")
+	mode.toggle_province("PAR")
+	_expect(mode._detail.text.begins_with("Only in provinces we hold."),
+		"Construction data refuses a province we do not hold")
+	var rows: Array = mode.construction_rows("PAR")
+	_expect(rows.size() == 1 and rows[0]["b"] == "power", "Construction rows come from the live view")
+	var summary: Dictionary = mode.works_summary()
+	_expect(summary["ledger"] > 0 and summary["queued"] == 0, "Works summary reads the live construction ledger")
 	mode.queue_free()
 
 
