@@ -356,6 +356,110 @@ public static class Regional
                 }
     }
 
+#pragma warning disable CA2255
+    [ModuleInitializer]
+#pragma warning restore CA2255
+    internal static void RegisterLateRegionalDispatches()
+    {
+        History.RegisterDispatch("pacific1883Claims", ChileSeat, "The Cost of the Dispute",
+            "You pressed the disputed claims. The domestic industry now needs investment.",
+            "The nitrate economy became a major source of export revenue in Chile after the War of the Pacific.",
+            [
+                new("Expand mine works", "Commission mine works in Chile at normal construction costs.",
+                    (state, c) => Buildings.OrderRegional(state, c, Helpers.P(state, "SCL")!, "minew")),
+                new("Keep the reserve", "Save the treasury funds for future negotiations.",
+                    History.PublicProgramme(0, 0, 0, 0)),
+            ], (state, c) => Chose(state, "pacific", "claims") &&
+                Js.Truthy(Buildings.BldCan(state, c, Helpers.P(state, "SCL")!, "minew").Get("ok")));
+
+        History.RegisterDispatch("ethiopianMissions", EthiopiaSeat, "Ethiopia’s foreign missions",
+            "The cabinet has an opportunity to expand independent diplomatic ties.",
+            "Ethiopia pursued international recognition of its sovereignty in the 1890s. This choice represents diplomacy without a live Italian treaty dispute.",
+            [
+                new("Fund a French mission", "Spend half a month’s revenue and gain 15 French relations.",
+                    (state, c) =>
+                    {
+                        History.PublicProgramme(.5, 0, 0, 0)(state, c);
+                        History.HistoricalRelations(FranceSeat, 15)(state, c);
+                    }),
+                new("Keep funds at home", "Retain the treasury reserve.",
+                    History.PublicProgramme(0, 0, 0, 0)),
+            ], (state, c) => Events.Alive(state, FranceSeat) &&
+                !(Events.Alive(state, SardiniaSeat) &&
+                  Js.StrictEquals(Helpers.C(state, SardiniaSeat)?.Get("formed"), ItalyTag) &&
+                  Chose(state, "wichale", "signed")));
+
+        History.RegisterDispatch("saltProtests", CompanySeat, "Civil disobedience in India",
+            "Protesters challenge the salt tax. The cabinet decides whether to negotiate with local representatives.",
+            "The Salt March of 1930 challenged the British monopoly and tax on salt.",
+            [
+                new("Open negotiations", "Spend half a month’s revenue to open talks.",
+                    (state, c) =>
+                    {
+                        History.PublicProgramme(.5, 0, 0, 0)(state, c);
+                        RememberChoice(state, "salt", "talk");
+                    }),
+                new("Keep the present arrangements", "Preserve funds. Militancy rises in the affected provinces.",
+                    (state, c) =>
+                    {
+                        RememberChoice(state, "salt", "refuse");
+                        SaltMilitancy(state, c, .7);
+                    }),
+            ], (state, c) => GovernedIndia(state, c).Count > 0);
+
+        History.RegisterDispatch("indiaTalks", CompanySeat, "The terms of negotiation",
+            "Representatives ask for concessions in return for suspending civil disobedience.",
+            "The Gandhi–Irwin Pact of 1931 allowed negotiations to proceed after the civil disobedience campaign.",
+            [
+                new("Fund a local concession",
+                    "Spend one month’s revenue and reduce militancy in British-administered Delhi and Bombay over the next year.",
+                    (state, c) =>
+                    {
+                        History.PublicProgramme(1, 0, 0, 0)(state, c);
+                        c["indiaConcessionUntil"] = (double)state.T + 12;
+                    }),
+                new("End the talks", "Preserve funds and accept continuing unrest.",
+                    History.PublicProgramme(0, 0, 0, 0)),
+            ], (state, c) => GovernedIndia(state, c).Count > 0 && Chose(state, "salt", "talk"));
+
+        History.RegisterDispatch("chileDepression", ChileSeat, "Relief during the export downturn",
+            "The cabinet weighs household support against preserving what remains of the treasury.",
+            "The Depression severely affected Chile's export industries and employment.",
+            [
+                new("Fund temporary relief",
+                    "Spend one month’s revenue. Support household purchasing power for twelve months, with larger payments in a more export-dependent economy.",
+                    (state, c) =>
+                    {
+                        History.PublicProgramme(1, 0, 0, 0)(state, c);
+                        var stat = c.Get("stat") as JsObject;
+                        c["exportRelief"] = new JsObject
+                        {
+                            ["until"] = (double)state.T + 12,
+                            ["exposure"] = Helpers.Clamp(Js.Or0(c.Get("exportValue")) /
+                                Js.Max(1, Js.Or0(stat?.Get("gdp"))), 0, 1),
+                        };
+                    }),
+                new("Preserve the treasury", "Spend nothing and leave households to absorb the downturn.",
+                    History.PublicProgramme(0, 0, 0, 0)),
+            ], (state, c) => state.G.Get("creditShock") is JsObject shock &&
+                Js.Truthy(shock.Get("worldwide")) && Js.Num(shock.Get("until")) > state.T);
+    }
+
+    private static List<JsObject> GovernedIndia(State state, JsObject c) =>
+        new[] { "DEL", "BOM" }.Select(id => Helpers.P(state, id)).Where(p => p != null &&
+            Js.StrictEquals(p!.Get("o"), c.Get("tag")) && Js.StrictEquals(p.Get("ctl"), c.Get("tag")))
+            .Cast<JsObject>().ToList();
+
+    private static void SaltMilitancy(State state, JsObject c, double change)
+    {
+        foreach (var p in GovernedIndia(state, c))
+            foreach (var item in (List<object?>)p["pops"]!)
+            {
+                var group = (JsObject)item!;
+                group["mil"] = Js.Min(10, Js.Num(group.Get("mil")) + change);
+            }
+    }
+
     private static bool Chose(State state, string key, string value) =>
         state.G.Get("regionalChoices") is JsObject choices && Js.StrictEquals(choices.Get(key), value);
 
