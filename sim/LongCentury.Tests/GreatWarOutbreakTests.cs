@@ -28,15 +28,15 @@ public sealed class GreatWarOutbreakTests
             Assert.Equal(new object?[] { "AUS" }, (List<object?>)war["att"]!);
             Assert.Equal(new object?[] { "SER" }, (List<object?>)war["def"]!);
             var july = Assert.IsType<JsObject>(war.Get("july"));
-            Assert.Equal(0.0, ((JsObject)july["wear"]!).Get("AUS"));
-            Assert.Equal(0.0, ((JsObject)july["wear"]!).Get("SER"));
+            Assert.Equal(0.45, ((JsObject)july["wear"]!).Get("AUS"));
+            Assert.Equal(0.45, ((JsObject)july["wear"]!).Get("SER"));
             Assert.Empty((JsObject)july["answers"]!);
 
             state.G["t"] = (double)state.T + 1;
             Events.EventsMonth(state);
             Assert.Equal(new object?[] { "AUS", "AAA" }, (List<object?>)war["att"]!);
             Assert.Equal(new object?[] { "SER", "BBB" }, (List<object?>)war["def"]!);
-            Assert.Equal(0.0, ((JsObject)july["wear"]!).Get("BBB"));
+            Assert.Equal(0.45, ((JsObject)july["wear"]!).Get("BBB"));
         }
         else
         {
@@ -121,5 +121,6 @@ public sealed class GreatWarOutbreakTests
         ["tag"] = tag, ["n"] = name, ["alive"] = true, ["ai"] = true, ["tr"] = 100.0, ["infamy"] = 0.0,
         ["ally"] = allies.Cast<object?>().ToList(), ["war"] = new List<object?>(),
         ["rel"] = new JsObject(), ["truce"] = new JsObject(),
+        ["stat"] = new JsObject { ["inc"] = 100.0, ["net"] = 0.0, ["gov"] = 0.0 },
     };
 }
