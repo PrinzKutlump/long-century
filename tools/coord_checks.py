@@ -4,8 +4,8 @@
 """
 import os, re
 
-FILES_RE = re.compile(r"^\s*Files\s*:\s*(.+)$", re.I | re.M)
-DEPS_RE = re.compile(r"^\s*\**Depends on\**\s*:\s*(.+)$", re.I | re.M)
+FILES_RE = re.compile(r"^\s*\**Files\**\s*:\s*(.+)$", re.I | re.M)  # bold **Files:** too (planner, 12 Dec 2026)
+DEPS_RE = re.compile(r"^\s*\**(?:Depends on|Dependencies)\**\s*:\s*(.+)$", re.I | re.M)  # also **Dependencies:** (12 Dec 2026)
 OVERLAP_OK_RE = re.compile(r"^\s*\**Overlap-approved\**\s*:\s*yes\b", re.I | re.M)
 # One pool for every worker (B211, owner 12 Dec 2026): any worker takes the first ready ticket, and the first /claim wins.
 # The audit warns when the ready pool is smaller than the number of workers. Override with env COORD_WORKERS (integer).
