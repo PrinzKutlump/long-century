@@ -72,6 +72,69 @@ public static class Research
         return true;
     }
 
+    public static JsObject Order(State state, JsObject country, JsObject command, bool start)
+    {
+        if (country.Get("resQ") is not List<object?> queue)
+            country["resQ"] = queue = [];
+        if (command.Get("tech") is not string id || !ById.Value.TryGetValue(id, out var tech))
+            return RefuseOrder("Unknown study.");
+        if (Js.Truthy(Obj(country, "tech").Get(id)))
+            return RefuseOrder("That study is already complete.");
+
+        var current = country.Get("res") as string;
+        var name = DisplayName(S(tech, "n"));
+        if (start)
+        {
+            if (current == id) return RefuseOrder("The scholars are already working on that.");
+            if (!Ready(state, country, id, [])) return RefuseOrder("That study cannot be started yet.");
+            var rest = queue.Where(item => !Js.StrictEquals(item, id)).ToList();
+            if (!ChainOk(state, country, id, rest.Cast<string>()))
+                return RefuseOrder("The queue would no longer be possible; remove the dependent studies first.");
+            country["res"] = id;
+            country["resQ"] = rest;
+            return AcceptOrder($"The scholars begin {name}.");
+        }
+
+        var op = command.Get("op") as string;
+        if (op == "add")
+        {
+            if (queue.Count >= QueueMax) return RefuseOrder($"Queue full ({QueueMax}).");
+            if (current == id || queue.Contains(id)) return RefuseOrder("That study is already under way or queued.");
+            if (!ChainOk(state, country, current, queue.Cast<string>().Append(id)))
+                return RefuseOrder("That study cannot be queued yet.");
+            queue.Add(id);
+            return AcceptOrder($"{name} is queued.");
+        }
+
+        var index = queue.IndexOf(id);
+        if (index < 0) return RefuseOrder("That study is not in the queue.");
+        var revised = queue.ToList();
+        if (op == "remove")
+        {
+            revised.RemoveAt(index);
+            if (!ChainOk(state, country, current, revised.Cast<string>()))
+                return RefuseOrder("Later studies depend on it.");
+            country["resQ"] = revised;
+            return AcceptOrder("Removed from the queue.");
+        }
+        if (op == "move")
+        {
+            if (command.Get("direction") is not double direction || direction is not (-1 or 1))
+                return RefuseOrder("It cannot move farther.");
+            var next = index + (int)direction;
+            if (next < 0 || next >= revised.Count) return RefuseOrder("It cannot move farther.");
+            (revised[index], revised[next]) = (revised[next], revised[index]);
+            if (!ChainOk(state, country, current, revised.Cast<string>()))
+                return RefuseOrder("Another study depends on that order.");
+            country["resQ"] = revised;
+            return AcceptOrder("Queue updated.");
+        }
+        return RefuseOrder("Unknown research order.");
+    }
+
+    private static JsObject RefuseOrder(string why) => new() { ["ok"] = false, ["why"] = why };
+    private static JsObject AcceptOrder(string text) => new() { ["ok"] = true, ["txt"] = text };
+
     public static string? Pick(State s, JsObject country)
     {
         var candidates = Tables.List("TECHS").Cast<JsObject>().Where(t => Available(s, country, t));
