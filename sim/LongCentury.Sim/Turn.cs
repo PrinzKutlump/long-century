@@ -41,7 +41,7 @@ public static class Turn
         Diplomacy.Month(state);
 
         ApplyIndiaConcessions(state);
-        MilitaryPhase(state, (_, country) => Ai.AiBuild(state, country, command => Order(country, command)));
+        MilitaryPhase(state, (_, country) => Buildings.AiBld(state, country, command => Order(country, command)));
         // The only orders emitted by Ai.AiMonth are rail and factory orders in the issuing nation's provinces.
         Ai.AiMonth(state, command =>
         {
