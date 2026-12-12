@@ -3,7 +3,7 @@
 Generated from docs/ledger/*.json by tools/ledger.py. Do not edit by hand.
 Rules: docs/DEV_WORKFLOW.md section 'Feature ledger'. Done rows stay forever for later audits.
 
-Totals: done 72, partial 25, missing 9, unverified 128, closed 2  (audited 2026-11-25)
+Totals: done 72, partial 25, missing 9, unverified 129, closed 2  (audited 2026-11-25)
 
 ## A. Devlet-i Aliyye asks (Ottoman 1911+ game) as carried into the Long Century
 
@@ -248,5 +248,6 @@ Totals: done 72, partial 25, missing 9, unverified 128, closed 2  (audited 2026-
 | B202 | Fix stale lines in docs/OPENCODE_SETUP.md: first trial is the first ticket whose dependencies are merged (no hard-coded number); desktop app vs command-line wording made consistent; warning never to run OpenCode and claude-ds on the same queue; owner-verified setup screen noted (11 Dec 2026) | done | from coordinator note, 11 Dec 2026 (thread: Fix stale lines in OpenCode setup guide). Done: PR 1110 merged (squash 0c018e2); ticket #1108. | 2026-12-11 |
 | B203 | Set up two overnight OpenCode workers: widen the allow list (claim, release, push t/*, open and edit PRs, read), main push and merge stay blocked, second clone, first-ready-ticket rule, 6+ ready gate for a third worker, escalation to Kimi K3.1 Pro or GLM-5.3 then Claude, 2-hour stale-claim release, setup frozen until the port completes (coordinator note, 12 Dec 2026) | unverified | from coordinator relay, owner 'Do all that you recommend' (12 Dec 2026) |  |
 | B204 | Owner (12 Dec 2026): Codex can run 6-7 tickets at once and has credit left, so it is a parallel worker again alongside OpenCode. It takes only for:codex tickets, one claim and one t/ branch per task, and claims only when Files do not overlap an active claim. Write the per-task Codex brief; fix the retired-Codex lines in COORDINATION.md and OPENCODE_PORT_PROMPT.md | unverified | from coordinator relay, owner update (12 Dec 2026 03:00 UTC) |  |
+| B206 | Coordination speed checks: overlap gate in pr-check and audit, ready-pool check (4+ unblocked file-disjoint port tickets, per worker label), stale claims at 2 h with auto-release, claim workflow fix for /release, leading-dot Files bug, weekly speed digest | unverified | from owner Tipu via coordinator, 12 Dec 2026: do all recommended |  |
 | B207 | Owner (12 Dec 2026, 'Do all that you recommend'): unblock the Godot port chains, keep a ready pool of file-disjoint tickets, test-first answer keys, remove needs-owner from code tickets except GD5 and GD30 | unverified | from owner via coordinator, 12 Dec 2026; planner ticket #1119; PR t/b204-unblock-port-chains |  |
 | B208 | GD17v: view contract (docs/GODOT_VIEW_CONTRACT.md) and JS answer-key fixture (godot/tests/fixtures/campaign_view_seed7.json) so Godot screens stop waiting for #998 | unverified | from planner, 12 Dec 2026, ticket #1120 |  |
