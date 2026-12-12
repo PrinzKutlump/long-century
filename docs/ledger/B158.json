@@ -1,6 +1,8 @@
 {
  "id": "B158",
  "ask": "GD20b: Port the trade and research sheets to Godot (split from GD20 #753)",
- "status": "unverified",
- "note": "from planner, split of #753, 11 Dec 2026"
+ "status": "done",
+ "note": "done: PR 1157 merged (fixture-backed trade and research sheets, #1000)",
+ "nosrc": true,
+ "done": "2026-12-12"
 }
