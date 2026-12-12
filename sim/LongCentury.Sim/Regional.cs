@@ -484,6 +484,7 @@ public static class Regional
                     (state, c) =>
                     {
                         History.PublicProgramme(1, 0, 0, 0)(state, c);
+                        c["indiaConcessionEnabled"] = true;
                         c["indiaConcessionUntil"] = (double)state.T + 12;
                     }),
                 new("End the talks", "Preserve funds and accept continuing unrest.",
@@ -513,7 +514,16 @@ public static class Regional
                 Js.Truthy(shock.Get("worldwide")) && Js.Num(shock.Get("until")) > state.T);
     }
 
-    private static List<JsObject> GovernedIndia(State state, JsObject c) =>
+    // Older saves carry only the concession expiry. Its eligible signatory comes from the dispatch data.
+    internal static bool HasIndiaConcession(JsObject country)
+    {
+        if (country.TryGetValue("indiaConcessionEnabled", out var enabled)) return enabled is true;
+        var dispatch = Tables.List("HISTORY_DISPATCHES").OfType<JsObject>()
+            .FirstOrDefault(row => Js.StrictEquals(row.Get("id"), "indiaTalks"));
+        return dispatch is not null && Js.StrictEquals(country.Get("tag"), dispatch.Get("tag"));
+    }
+
+    internal static List<JsObject> GovernedIndia(State state, JsObject c) =>
         new[] { "DEL", "BOM" }.Select(id => Helpers.P(state, id)).Where(p => p != null &&
             Js.StrictEquals(p!.Get("o"), c.Get("tag")) && Js.StrictEquals(p.Get("ctl"), c.Get("tag")))
             .Cast<JsObject>().ToList();
