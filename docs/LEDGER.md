@@ -3,7 +3,7 @@
 Generated from docs/ledger/*.json by tools/ledger.py. Do not edit by hand.
 Rules: docs/DEV_WORKFLOW.md section 'Feature ledger'. Done rows stay forever for later audits.
 
-Totals: done 81, partial 25, missing 9, unverified 127, closed 2  (audited 2026-11-25)
+Totals: done 81, partial 25, missing 9, unverified 128, closed 2  (audited 2026-11-25)
 
 ## A. Devlet-i Aliyye asks (Ottoman 1911+ game) as carried into the Long Century
 
@@ -258,3 +258,4 @@ Totals: done 81, partial 25, missing 9, unverified 127, closed 2  (audited 2026-
 | B213 | Owner (12 Dec 2026, 'We have so many port tickets why are they not open'): open the blocked Godot port tickets. Remove stale blocked labels and false dependency lines, add ready labels, fix coord.py so bold Files and Dependencies lines count, write the plain-words table in docs/PORT_READY_POOL.md. Seed-7 hash unchanged (docs and labels only). | unverified | from owner, thread Open more blocked port tickets (12 Dec 2026); ticket #1138 |  |
 | B214 | Planner: remove duplicate ready section from the port pool; #1065 waits on #1141 | done | ticket #1143 | 2026-12-12 |
 | B215 | GD17x: province fields in the view fixture (provinces block) for the province sheet and tooltips (#1065) | done | provinces block in the view fixture; ticket #1141 | 2026-12-12 |
+| B217 | Owner (12 Dec 2026): six Codex tasks finished locally but never pushed or opened PRs; the brief must end each task with a pushed t/ branch and a PR that passes coord (ticket #1151) | unverified | from planner, 12 Dec 2026, coordinator thread |  |
