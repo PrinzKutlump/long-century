@@ -4,6 +4,7 @@ Generated from docs/ledger/*.json by tools/ledger.py. Do not edit by hand.
 Rules: docs/DEV_WORKFLOW.md section 'Feature ledger'. Done rows stay forever for later audits.
 
 Totals: done 81, partial 25, missing 9, unverified 130, closed 2  (audited 2026-11-25)
+Totals: done 83, partial 25, missing 9, unverified 127, closed 2  (audited 2026-11-25)
 
 ## A. Devlet-i Aliyye asks (Ottoman 1911+ game) as carried into the Long Century
 
@@ -237,7 +238,7 @@ Totals: done 81, partial 25, missing 9, unverified 130, closed 2  (audited 2026-
 | B191 | GD15b-1: regional dispatches, Lahore Settlement and Revenue and Sovereignty (regional.js 41-52); part 1 of #1055 | done | done 11 Dec 2026: Lahore Settlement and Revenue and Sovereignty dispatches merged in PR 1084 (aeccc5d) | 2026-12-11 |
 | B192 | GD15b-2: regional dispatches, Bombay, the depot option and Independent Finances (regional.js 19-40 and 53-58), after GD16a; part 2 of #1055 | unverified | from planner, split of #1055, 11 Dec 2026 |  |
 | B193 | GD15b-3: regional dispatches, Wichale and Brazil (regional.js 59-82); part 3 of #1055 | done | from planner, split of #1055, 11 Dec 2026 | 2026-12-12 |
-| B194 | GD15b-4: regional dispatches, Siam and Pacific (regional.js 83-125); part 4 of #1055 | unverified | from planner, split of #1055, 11 Dec 2026 |  |
+| B194 | GD15b-4: regional dispatches, Siam and Pacific (regional.js 83-125); part 4 of #1055 | done | PR 1137 merged; ticket #1080 closed | 2026-12-12 |
 | B195 | Planner: split GD15b regional dispatches into four parts (#1078 to #1081) | done | done 11 Dec 2026: split merged in PR 1083 (c29ca2b), tickets #1078 to #1081 | 2026-12-11 |
 | B196 | Planner: narrow GD15b-1 (#1078) to Lahore dispatches and move Independent Finances to GD15b-2 (#1081) | done | done 11 Dec 2026: narrowing and Independent Finances move in #1085 (closed), reflected in #1081 | 2026-12-11 |
 | B197 | Owner ask #1086 (Codex continues through its queue): Codex queue made current, one PR at a time | done | done 11 Dec 2026: superseded by B198; Codex has no new tickets beyond in-flight PRs | 2026-12-11 |
@@ -255,7 +256,7 @@ Totals: done 81, partial 25, missing 9, unverified 130, closed 2  (audited 2026-
 | B210 | Planner: ready split after the view contract (B208): docs/PORT_READY_POOL.md, B209 row, ticket #1128 | done | from planner, 12 Dec 2026, ticket #1130; PR 1129 merged | 2026-12-12 |
 | B211 | Owner (12 Dec 2026): tickets must not carry for:codex or for:opencode. Whoever claims a ticket first and starts work takes it. Remove those labels, use one ready pool (warn below 9), drop per-label pools | unverified | from owner via coordinator, 12 Dec 2026 |  |
 | B212 | Fix quick-tier failure: EventsMonth enumerates the live EVENTS list while History.Dispatch adds rows to it (Collection was modified), test HistoricalCardsOpenAndApplyTheChosenOption | unverified | from planner, 12 Dec 2026, failing quick check on main-based PRs |  |
-| B213 | Owner (12 Dec 2026, 'We have so many port tickets why are they not open'): open the blocked Godot port tickets. Remove stale blocked labels and false dependency lines, add ready labels, fix coord.py so bold Files and Dependencies lines count, write the plain-words table in docs/PORT_READY_POOL.md. Seed-7 hash unchanged (docs and labels only). | unverified | from owner, thread Open more blocked port tickets (12 Dec 2026); ticket #1138 |  |
+| B213 | Owner (12 Dec 2026, 'We have so many port tickets why are they not open'): open the blocked Godot port tickets. Remove stale blocked labels and false dependency lines, add ready labels, fix coord.py so bold Files and Dependencies lines count, write the plain-words table in docs/PORT_READY_POOL.md. Seed-7 hash unchanged (docs and labels only). | done | PR 1139 merged; ticket #1138 closed | 2026-12-12 |
 | B214 | Planner: remove duplicate ready section from the port pool; #1065 waits on #1141 | done | ticket #1143 | 2026-12-12 |
 | B215 | GD17x: province fields in the view fixture (provinces block) for the province sheet and tooltips (#1065) | done | provinces block in the view fixture; ticket #1141 | 2026-12-12 |
 | B216 | Owner (12 Dec 2026, coordinator): follow-ups to B211. Drop the for:codex routing from agent-dispatch.yml; pool doc no longer lists worker-label checks | unverified | from owner via coordinator, 12 Dec 2026 |  |
