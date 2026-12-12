@@ -241,6 +241,8 @@ public sealed class RegionalDispatchTests
         Assert.Equal(peruRelation, Js.Or0(((JsObject)c["rel"]!).Get("PEU")));
         Assert.Equal(boliviaRelation, Js.Or0(((JsObject)c["rel"]!).Get("BOL")));
         Assert.Equal(research, Js.Num(c.Get("rp")));
+    }
+
     private const string PersiaBase = """
         {"t":0,"player":"PER","ev":{},"msgs":[],"log":[],"armies":[],"wars":[],"gp":[],
          "c":{"PER":{"tag":"PER","n":"Persia","alive":true,"ai":false,"gov":"const","rel":{},"pres":10,"rp":0,
