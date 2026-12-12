@@ -6,6 +6,7 @@ using Xunit;
 
 namespace LongCentury.Tests;
 
+[Collection("Static event tables")]
 public sealed class RegionalCourtTests
 {
     private static State MakeState() => new((JsObject)Canon.Parse("""
