@@ -527,7 +527,11 @@
     "mow": 24
    },
    "strength": 54,
-   "organisation": 54
+   "organisation": 54,
+   "theatre": null,
+   "conscripts": 0,
+   "station": "nort",
+   "general": null
   },
   {
    "id": "a4",
@@ -540,7 +544,11 @@
     "inf": 2
    },
    "strength": 1.98,
-   "organisation": 2
+   "organisation": 2,
+   "theatre": "cana",
+   "conscripts": 0,
+   "station": null,
+   "general": null
   },
   {
    "id": "a5",
@@ -553,7 +561,11 @@
     "inf": 1
    },
    "strength": 1,
-   "organisation": 1
+   "organisation": 1,
+   "theatre": "saf",
+   "conscripts": 0,
+   "station": null,
+   "general": null
   },
   {
    "id": "a6",
@@ -568,7 +580,18 @@
     "inf": 12
    },
    "strength": 16.25905145625629,
-   "organisation": 18
+   "organisation": 18,
+   "theatre": "fran",
+   "conscripts": 0,
+   "station": null,
+   "general": {
+    "id": "g637",
+    "n": "U. Bazaine",
+    "age": 47.166666666666984,
+    "atk": 3,
+    "def": 1,
+    "mv": 2
+   }
   },
   {
    "id": "a7",
@@ -582,7 +605,11 @@
     "mow": 12
    },
    "strength": 28,
-   "organisation": 28
+   "organisation": 28,
+   "theatre": null,
+   "conscripts": 0,
+   "station": "nort",
+   "general": null
   },
   {
    "id": "a8",
@@ -596,7 +623,18 @@
     "inf": 4
    },
    "strength": 5,
-   "organisation": 5
+   "organisation": 5,
+   "theatre": "magh",
+   "conscripts": 0,
+   "station": null,
+   "general": {
+    "id": "g670",
+    "n": "J. Cavaignac",
+    "age": 39.08333333333348,
+    "atk": 2,
+    "def": 3,
+    "mv": 2
+   }
   },
   {
    "id": "a13",
@@ -610,7 +648,11 @@
     "mow": 10
    },
    "strength": 20,
-   "organisation": 20
+   "organisation": 20,
+   "theatre": null,
+   "conscripts": 0,
+   "station": "balt",
+   "general": null
   },
   {
    "id": "a17",
@@ -624,7 +666,11 @@
     "mow": 6
    },
    "strength": 15,
-   "organisation": 15
+   "organisation": 15,
+   "theatre": null,
+   "conscripts": 0,
+   "station": "blks",
+   "general": null
   },
   {
    "id": "a20",
@@ -639,7 +685,11 @@
     "inf": 8
    },
    "strength": 11,
-   "organisation": 11
+   "organisation": 11,
+   "theatre": "iber",
+   "conscripts": 0,
+   "station": null,
+   "general": null
   },
   {
    "id": "a21",
@@ -652,7 +702,11 @@
     "inf": 2
    },
    "strength": 2,
-   "organisation": 2
+   "organisation": 2,
+   "theatre": "mexi",
+   "conscripts": 0,
+   "station": null,
+   "general": null
   },
   {
    "id": "a22",
@@ -665,7 +719,11 @@
     "inf": 1
    },
    "strength": 1,
-   "organisation": 1
+   "organisation": 1,
+   "theatre": "eind",
+   "conscripts": 0,
+   "station": null,
+   "general": null
   },
   {
    "id": "a23",
@@ -679,7 +737,18 @@
     "inf": 13
    },
    "strength": 3.9697706097228087,
-   "organisation": 18
+   "organisation": 18,
+   "theatre": "usea",
+   "conscripts": 0,
+   "station": null,
+   "general": {
+    "id": "g568",
+    "n": "N. Hastings",
+    "age": 60.583333333334004,
+    "atk": 1,
+    "def": 4,
+    "mv": 3
+   }
   },
   {
    "id": "a24",
@@ -693,7 +762,11 @@
     "mow": 4
    },
    "strength": 14,
-   "organisation": 14
+   "organisation": 14,
+   "theatre": null,
+   "conscripts": 0,
+   "station": "naat",
+   "general": null
   },
   {
    "id": "a26",
@@ -707,7 +780,11 @@
     "mow": 3
    },
    "strength": 12,
-   "organisation": 12
+   "organisation": 12,
+   "theatre": null,
+   "conscripts": 0,
+   "station": "nort",
+   "general": null
   },
   {
    "id": "a27",
@@ -720,7 +797,18 @@
     "inf": 4
    },
    "strength": 4,
-   "organisation": 4
+   "organisation": 4,
+   "theatre": "eind",
+   "conscripts": 0,
+   "station": null,
+   "general": {
+    "id": "g696",
+    "n": "D. Smits",
+    "age": 32.91666666666669,
+    "atk": 2,
+    "def": 3,
+    "mv": 2
+   }
   },
   {
    "id": "a28",
@@ -735,7 +823,18 @@
     "inf": 17
    },
    "strength": 19,
-   "organisation": 19
+   "organisation": 19,
+   "theatre": "lowc",
+   "conscripts": 0,
+   "station": null,
+   "general": {
+    "id": "g572",
+    "n": "M. Changarnier",
+    "age": 61.000000000000654,
+    "atk": 3,
+    "def": 0,
+    "mv": 2
+   }
   },
   {
    "id": "a29",
@@ -749,7 +848,18 @@
     "inf": 6
    },
    "strength": 7,
-   "organisation": 7
+   "organisation": 7,
+   "theatre": "iber",
+   "conscripts": 0,
+   "station": null,
+   "general": {
+    "id": "g553",
+    "n": "J. Prim",
+    "age": 56.833333333334025,
+    "atk": 4,
+    "def": 1,
+    "mv": 2
+   }
   },
   {
    "id": "a30",
@@ -763,7 +873,11 @@
     "mow": 1
    },
    "strength": 5,
-   "organisation": 5
+   "organisation": 5,
+   "theatre": null,
+   "conscripts": 0,
+   "station": "bisc",
+   "general": null
   },
   {
    "id": "a31",
@@ -778,7 +892,18 @@
     "inf": 4
    },
    "strength": 6,
-   "organisation": 6
+   "organisation": 6,
+   "theatre": "balt",
+   "conscripts": 0,
+   "station": null,
+   "general": {
+    "id": "g471",
+    "n": "S. Wrangel",
+    "age": 66.1666666666674,
+    "atk": 3,
+    "def": 1,
+    "mv": 4
+   }
   },
   {
    "id": "a32",
@@ -792,7 +917,11 @@
     "mow": 3
    },
    "strength": 7,
-   "organisation": 7
+   "organisation": 7,
+   "theatre": null,
+   "conscripts": 0,
+   "station": "balt",
+   "general": null
   },
   {
    "id": "a33",
@@ -806,7 +935,18 @@
     "inf": 2
    },
    "strength": 3,
-   "organisation": 3
+   "organisation": 3,
+   "theatre": "ngem",
+   "conscripts": 0,
+   "station": null,
+   "general": {
+    "id": "g609",
+    "n": "G. Bildt",
+    "age": 54.00000000000051,
+    "atk": 2,
+    "def": 1,
+    "mv": 0
+   }
   },
   {
    "id": "a34",
@@ -820,7 +960,11 @@
     "mow": 3
    },
    "strength": 7,
-   "organisation": 7
+   "organisation": 7,
+   "theatre": null,
+   "conscripts": 0,
+   "station": "balt",
+   "general": null
   },
   {
    "id": "a36",
@@ -834,7 +978,11 @@
     "mow": 2
    },
    "strength": 10,
-   "organisation": 10
+   "organisation": 10,
+   "theatre": null,
+   "conscripts": 0,
+   "station": "cmed",
+   "general": null
   },
   {
    "id": "a45",
@@ -848,7 +996,18 @@
     "inf": 2
    },
    "strength": 3,
-   "organisation": 3
+   "organisation": 3,
+   "theatre": "alps",
+   "conscripts": 0,
+   "station": null,
+   "general": {
+    "id": "g612",
+    "n": "N. Haeseler",
+    "age": 56.333333333333826,
+    "atk": 3,
+    "def": 0,
+    "mv": 2
+   }
   },
   {
    "id": "a47",
@@ -861,7 +1020,11 @@
     "frig": 2
    },
    "strength": 2,
-   "organisation": 2
+   "organisation": 2,
+   "theatre": null,
+   "conscripts": 0,
+   "station": "adri",
+   "general": null
   },
   {
    "id": "a48",
@@ -874,7 +1037,18 @@
     "inf": 1
    },
    "strength": 1,
-   "organisation": 1
+   "organisation": 1,
+   "theatre": "balk",
+   "conscripts": 0,
+   "station": null,
+   "general": {
+    "id": "g616",
+    "n": "D. Putnik",
+    "age": 49.25000000000046,
+    "atk": 3,
+    "def": 3,
+    "mv": 4
+   }
   },
   {
    "id": "a51",
@@ -888,7 +1062,11 @@
     "mow": 4
    },
    "strength": 10,
-   "organisation": 10
+   "organisation": 10,
+   "theatre": null,
+   "conscripts": 0,
+   "station": "emed",
+   "general": null
   },
   {
    "id": "a52",
@@ -902,7 +1080,18 @@
     "inf": 4
    },
    "strength": 5,
-   "organisation": 5
+   "organisation": 5,
+   "theatre": "cauc",
+   "conscripts": 0,
+   "station": null,
+   "general": {
+    "id": "g561",
+    "n": "Q. Abbas Mirza",
+    "age": 55.58333333333399,
+    "atk": 2,
+    "def": 3,
+    "mv": 4
+   }
   },
   {
    "id": "a56",
@@ -915,7 +1104,18 @@
     "inf": 1
    },
    "strength": 1,
-   "organisation": 1
+   "organisation": 1,
+   "theatre": "punj",
+   "conscripts": 0,
+   "station": null,
+   "general": {
+    "id": "g526",
+    "n": "M. Mir Nasir",
+    "age": 57.583333333334004,
+    "atk": 1,
+    "def": 3,
+    "mv": 2
+   }
   },
   {
    "id": "a58",
@@ -929,7 +1129,18 @@
     "inf": 2
    },
    "strength": 3,
-   "organisation": 3
+   "organisation": 3,
+   "theatre": "indo",
+   "conscripts": 0,
+   "station": null,
+   "general": {
+    "id": "g584",
+    "n": "N. Maha Nawrahta",
+    "age": 51.6666666666672,
+    "atk": 3,
+    "def": 2,
+    "mv": 2
+   }
   },
   {
    "id": "a59",
@@ -943,7 +1154,18 @@
     "inf": 2
    },
    "strength": 3,
-   "organisation": 3
+   "organisation": 3,
+   "theatre": "indo",
+   "conscripts": 0,
+   "station": null,
+   "general": {
+    "id": "g667",
+    "n": "T. Wisut",
+    "age": 34.083333333333336,
+    "atk": 3,
+    "def": 3,
+    "mv": 4
+   }
   },
   {
    "id": "a60",
@@ -958,7 +1180,18 @@
     "inf": 8
    },
    "strength": 10,
-   "organisation": 10
+   "organisation": 10,
+   "theatre": "indo",
+   "conscripts": 0,
+   "station": null,
+   "general": {
+    "id": "g532",
+    "n": "P. Seo",
+    "age": 57.166666666667325,
+    "atk": 2,
+    "def": 1,
+    "mv": 4
+   }
   },
   {
    "id": "a61",
@@ -972,7 +1205,18 @@
     "inf": 20
    },
    "strength": 21.69999999999999,
-   "organisation": 22
+   "organisation": 22,
+   "theatre": "nchi",
+   "conscripts": 0,
+   "station": null,
+   "general": {
+    "id": "g562",
+    "n": "K. Zuo",
+    "age": 56.58333333333403,
+    "atk": 3,
+    "def": 1,
+    "mv": 2
+   }
   },
   {
    "id": "a62",
@@ -986,7 +1230,11 @@
     "iron": 1
    },
    "strength": 13,
-   "organisation": 13
+   "organisation": 13,
+   "theatre": null,
+   "conscripts": 0,
+   "station": "chin",
+   "general": null
   },
   {
    "id": "a64",
@@ -1000,7 +1248,18 @@
     "inf": 14
    },
    "strength": 20,
-   "organisation": 20
+   "organisation": 20,
+   "theatre": "japa",
+   "conscripts": 0,
+   "station": null,
+   "general": {
+    "id": "g631",
+    "n": "A. Oyama",
+    "age": 48.333333333333684,
+    "atk": 2,
+    "def": 1,
+    "mv": 2
+   }
   },
   {
    "id": "a65",
@@ -1013,7 +1272,11 @@
     "frig": 2
    },
    "strength": 2,
-   "organisation": 2
+   "organisation": 2,
+   "theatre": null,
+   "conscripts": 0,
+   "station": "chin",
+   "general": null
   },
   {
    "id": "a66",
@@ -1027,7 +1290,18 @@
     "inf": 1
    },
    "strength": 2,
-   "organisation": 2
+   "organisation": 2,
+   "theatre": "arab",
+   "conscripts": 0,
+   "station": null,
+   "general": {
+    "id": "g621",
+    "n": "S. Idris",
+    "age": 49.000000000000426,
+    "atk": 1,
+    "def": 3,
+    "mv": 0
+   }
   },
   {
    "id": "a69",
@@ -1040,7 +1314,18 @@
     "inf": 1
    },
    "strength": 1,
-   "organisation": 1
+   "organisation": 1,
+   "theatre": "magh",
+   "conscripts": 0,
+   "station": null,
+   "general": {
+    "id": "g651",
+    "n": "E. Idris",
+    "age": 47.66666666666691,
+    "atk": 2,
+    "def": 3,
+    "mv": 4
+   }
   },
   {
    "id": "a73",
@@ -1053,7 +1338,18 @@
     "inf": 1
    },
    "strength": 1,
-   "organisation": 1
+   "organisation": 1,
+   "theatre": "saf",
+   "conscripts": 0,
+   "station": null,
+   "general": {
+    "id": "g619",
+    "n": "L. Tewodros",
+    "age": 55.50000000000044,
+    "atk": 2,
+    "def": 1,
+    "mv": 3
+   }
   },
   {
    "id": "a75",
@@ -1067,7 +1363,18 @@
     "inf": 1
    },
    "strength": 2,
-   "organisation": 2
+   "organisation": 2,
+   "theatre": "caf",
+   "conscripts": 0,
+   "station": null,
+   "general": {
+    "id": "g592",
+    "n": "N. Rabih",
+    "age": 48.75000000000043,
+    "atk": 2,
+    "def": 1,
+    "mv": 2
+   }
   },
   {
    "id": "a76",
@@ -1082,7 +1389,18 @@
     "inf": 8
    },
    "strength": 12,
-   "organisation": 12
+   "organisation": 12,
+   "theatre": "mexi",
+   "conscripts": 0,
+   "station": null,
+   "general": {
+    "id": "g600",
+    "n": "S. Serrano",
+    "age": 57.916666666667204,
+    "atk": 3,
+    "def": 3,
+    "mv": 3
+   }
   },
   {
    "id": "a77",
@@ -1095,7 +1413,11 @@
     "frig": 2
    },
    "strength": 2,
-   "organisation": 2
+   "organisation": 2,
+   "theatre": null,
+   "conscripts": 0,
+   "station": "carb",
+   "general": null
   },
   {
    "id": "a79",
@@ -1109,7 +1431,18 @@
     "inf": 2
    },
    "strength": 3,
-   "organisation": 3
+   "organisation": 3,
+   "theatre": "mexi",
+   "conscripts": 0,
+   "station": null,
+   "general": {
+    "id": "g544",
+    "n": "K. Serrano",
+    "age": 60.58333333333412,
+    "atk": 3,
+    "def": 3,
+    "mv": 1
+   }
   },
   {
    "id": "a80",
@@ -1123,7 +1456,18 @@
     "inf": 1
    },
    "strength": 2,
-   "organisation": 2
+   "organisation": 2,
+   "theatre": "mexi",
+   "conscripts": 0,
+   "station": null,
+   "general": {
+    "id": "g595",
+    "n": "B. Cetshwayo",
+    "age": 50.66666666666718,
+    "atk": 3,
+    "def": 0,
+    "mv": 4
+   }
   },
   {
    "id": "a81",
@@ -1137,7 +1481,18 @@
     "inf": 2
    },
    "strength": 3,
-   "organisation": 3
+   "organisation": 3,
+   "theatre": "ande",
+   "conscripts": 0,
+   "station": null,
+   "general": {
+    "id": "g628",
+    "n": "F. Saldanha",
+    "age": 56.00000000000037,
+    "atk": 1,
+    "def": 2,
+    "mv": 2
+   }
   },
   {
    "id": "a82",
@@ -1150,7 +1505,18 @@
     "inf": 1
    },
    "strength": 1,
-   "organisation": 1
+   "organisation": 1,
+   "theatre": "ande",
+   "conscripts": 0,
+   "station": null,
+   "general": {
+    "id": "g574",
+    "n": "Q. Prim",
+    "age": 53.5000000000006,
+    "atk": 1,
+    "def": 3,
+    "mv": 2
+   }
   },
   {
    "id": "a83",
@@ -1163,7 +1529,18 @@
     "inf": 1
    },
    "strength": 1,
-   "organisation": 1
+   "organisation": 1,
+   "theatre": "ande",
+   "conscripts": 0,
+   "station": null,
+   "general": {
+    "id": "g500",
+    "n": "B. Saldanha",
+    "age": 62.50000000000081,
+    "atk": 2,
+    "def": 2,
+    "mv": 1
+   }
   },
   {
    "id": "a84",
@@ -1177,7 +1554,18 @@
     "inf": 1
    },
    "strength": 2,
-   "organisation": 2
+   "organisation": 2,
+   "theatre": "ande",
+   "conscripts": 0,
+   "station": null,
+   "general": {
+    "id": "g578",
+    "n": "M. Caxias",
+    "age": 58.08333333333396,
+    "atk": 3,
+    "def": 2,
+    "mv": 2
+   }
   },
   {
    "id": "a85",
@@ -1191,7 +1579,18 @@
     "inf": 1
    },
    "strength": 2,
-   "organisation": 2
+   "organisation": 2,
+   "theatre": "plat",
+   "conscripts": 0,
+   "station": null,
+   "general": {
+    "id": "g563",
+    "n": "O. Rosas",
+    "age": 55.41666666666732,
+    "atk": 2,
+    "def": 3,
+    "mv": 2
+   }
   },
   {
    "id": "a86",
@@ -1205,7 +1604,18 @@
     "inf": 1
    },
    "strength": 2,
-   "organisation": 2
+   "organisation": 2,
+   "theatre": "plat",
+   "conscripts": 0,
+   "station": null,
+   "general": {
+    "id": "g605",
+    "n": "J. Sa da Bandeira",
+    "age": 47.5000000000004,
+    "atk": 2,
+    "def": 2,
+    "mv": 1
+   }
   },
   {
    "id": "a87",
@@ -1218,7 +1628,11 @@
     "frig": 3
    },
    "strength": 3,
-   "organisation": 3
+   "organisation": 3,
+   "theatre": null,
+   "conscripts": 0,
+   "station": "sapa",
+   "general": null
   },
   {
    "id": "a88",
@@ -1232,7 +1646,18 @@
     "inf": 1
    },
    "strength": 2,
-   "organisation": 2
+   "organisation": 2,
+   "theatre": "plat",
+   "conscripts": 0,
+   "station": null,
+   "general": {
+    "id": "g613",
+    "n": "W. Paez",
+    "age": 57.750000000000476,
+    "atk": 2,
+    "def": 2,
+    "mv": 2
+   }
   },
   {
    "id": "a89",
@@ -1245,7 +1670,11 @@
     "frig": 3
    },
    "strength": 3,
-   "organisation": 3
+   "organisation": 3,
+   "theatre": null,
+   "conscripts": 0,
+   "station": "saat",
+   "general": null
   },
   {
    "id": "a90",
@@ -1258,7 +1687,18 @@
     "inf": 1
    },
    "strength": 1,
-   "organisation": 1
+   "organisation": 1,
+   "theatre": "plat",
+   "conscripts": 0,
+   "station": null,
+   "general": {
+    "id": "g634",
+    "n": "U. Espartero",
+    "age": 54.666666666667,
+    "atk": 0,
+    "def": 2,
+    "mv": 1
+   }
   },
   {
    "id": "a91",
@@ -1271,7 +1711,11 @@
     "inf": 1
    },
    "strength": 1,
-   "organisation": 1
+   "organisation": 1,
+   "theatre": "plat",
+   "conscripts": 0,
+   "station": null,
+   "general": null
   },
   {
    "id": "a92",
@@ -1286,7 +1730,18 @@
     "inf": 19
    },
    "strength": 23,
-   "organisation": 23
+   "organisation": 23,
+   "theatre": "braz",
+   "conscripts": 0,
+   "station": null,
+   "general": {
+    "id": "g657",
+    "n": "E. Caxias",
+    "age": 36.16666666666673,
+    "atk": 2,
+    "def": 2,
+    "mv": 1
+   }
   },
   {
    "id": "a93",
@@ -1300,7 +1755,11 @@
     "mow": 1
    },
    "strength": 5,
-   "organisation": 5
+   "organisation": 5,
+   "theatre": null,
+   "conscripts": 0,
+   "station": "saat",
+   "general": null
   },
   {
    "id": "a95",
@@ -1315,7 +1774,18 @@
     "inf": 19
    },
    "strength": 25.6,
-   "organisation": 26
+   "organisation": 26,
+   "theatre": "brit",
+   "conscripts": 0,
+   "station": null,
+   "general": {
+    "id": "g542",
+    "n": "T. Havelock",
+    "age": 60.08333333333413,
+    "atk": 3,
+    "def": 4,
+    "mv": 3
+   }
   },
   {
    "id": "a118",
@@ -1330,7 +1800,18 @@
     "inf": 7
    },
    "strength": 10,
-   "organisation": 10
+   "organisation": 10,
+   "theatre": "iber",
+   "conscripts": 0,
+   "station": null,
+   "general": {
+    "id": "g541",
+    "n": "N. Saldanha",
+    "age": 58.25000000000072,
+    "atk": 3,
+    "def": 2,
+    "mv": 1
+   }
   },
   {
    "id": "a119",
@@ -1345,7 +1826,18 @@
     "inf": 5
    },
    "strength": 8,
-   "organisation": 8
+   "organisation": 8,
+   "theatre": "iber",
+   "conscripts": 0,
+   "station": null,
+   "general": {
+    "id": "g564",
+    "n": "R. Sa da Bandeira",
+    "age": 56.333333333334025,
+    "atk": 3,
+    "def": 2,
+    "mv": 4
+   }
   },
   {
    "id": "a122",
@@ -1360,7 +1852,18 @@
     "inf": 2
    },
    "strength": 4,
-   "organisation": 4
+   "organisation": 4,
+   "theatre": "eind",
+   "conscripts": 0,
+   "station": null,
+   "general": {
+    "id": "g555",
+    "n": "S. Van Heutsz",
+    "age": 64.41666666666735,
+    "atk": 1,
+    "def": 1,
+    "mv": 0
+   }
   },
   {
    "id": "a128",
@@ -1375,7 +1878,18 @@
     "inf": 9
    },
    "strength": 12,
-   "organisation": 12
+   "organisation": 12,
+   "theatre": "japa",
+   "conscripts": 0,
+   "station": null,
+   "general": {
+    "id": "g581",
+    "n": "F. Oyama",
+    "age": 66.83333333333371,
+    "atk": 2,
+    "def": 2,
+    "mv": 0
+   }
   },
   {
    "id": "a129",
@@ -1390,7 +1904,18 @@
     "inf": 5
    },
    "strength": 8,
-   "organisation": 8
+   "organisation": 8,
+   "theatre": "japa",
+   "conscripts": 0,
+   "station": null,
+   "general": {
+    "id": "g688",
+    "n": "N. Oku",
+    "age": 46.75000000000005,
+    "atk": 1,
+    "def": 2,
+    "mv": 0
+   }
   },
   {
    "id": "a132",
@@ -1403,7 +1928,11 @@
     "clip": 20
    },
    "strength": 20,
-   "organisation": 20
+   "organisation": 20,
+   "theatre": null,
+   "conscripts": 0,
+   "station": null,
+   "general": null
   },
   {
    "id": "a133",
@@ -1416,7 +1945,11 @@
     "clip": 10
    },
    "strength": 10,
-   "organisation": 10
+   "organisation": 10,
+   "theatre": null,
+   "conscripts": 0,
+   "station": null,
+   "general": null
   },
   {
    "id": "a134",
@@ -1429,7 +1962,11 @@
     "clip": 6
    },
    "strength": 6,
-   "organisation": 6
+   "organisation": 6,
+   "theatre": null,
+   "conscripts": 0,
+   "station": null,
+   "general": null
   },
   {
    "id": "a135",
@@ -1442,7 +1979,11 @@
     "clip": 5
    },
    "strength": 5,
-   "organisation": 5
+   "organisation": 5,
+   "theatre": null,
+   "conscripts": 0,
+   "station": null,
+   "general": null
   },
   {
    "id": "a136",
@@ -1456,7 +1997,11 @@
     "steam": 2
    },
    "strength": 10,
-   "organisation": 10
+   "organisation": 10,
+   "theatre": null,
+   "conscripts": 0,
+   "station": null,
+   "general": null
   },
   {
    "id": "a137",
@@ -1469,7 +2014,11 @@
     "clip": 8
    },
    "strength": 8,
-   "organisation": 8
+   "organisation": 8,
+   "theatre": null,
+   "conscripts": 0,
+   "station": null,
+   "general": null
   },
   {
    "id": "a138",
@@ -1482,7 +2031,11 @@
     "clip": 3
    },
    "strength": 3,
-   "organisation": 3
+   "organisation": 3,
+   "theatre": null,
+   "conscripts": 0,
+   "station": null,
+   "general": null
   },
   {
    "id": "a139",
@@ -1495,7 +2048,11 @@
     "clip": 2
    },
    "strength": 2,
-   "organisation": 2
+   "organisation": 2,
+   "theatre": null,
+   "conscripts": 0,
+   "station": null,
+   "general": null
   },
   {
    "id": "a140",
@@ -1508,7 +2065,11 @@
     "clip": 2
    },
    "strength": 2,
-   "organisation": 2
+   "organisation": 2,
+   "theatre": null,
+   "conscripts": 0,
+   "station": null,
+   "general": null
   },
   {
    "id": "a141",
@@ -1521,7 +2082,11 @@
     "clip": 10
    },
    "strength": 10,
-   "organisation": 10
+   "organisation": 10,
+   "theatre": null,
+   "conscripts": 0,
+   "station": null,
+   "general": null
   },
   {
    "id": "a143",
@@ -1534,7 +2099,11 @@
     "clip": 2
    },
    "strength": 1.7641602358079735,
-   "organisation": 2
+   "organisation": 2,
+   "theatre": null,
+   "conscripts": 0,
+   "station": null,
+   "general": null
   },
   {
    "id": "a144",
@@ -1547,7 +2116,11 @@
     "clip": 3
    },
    "strength": 3,
-   "organisation": 3
+   "organisation": 3,
+   "theatre": null,
+   "conscripts": 0,
+   "station": null,
+   "general": null
   },
   {
    "id": "a146",
@@ -1560,7 +2133,11 @@
     "clip": 1
    },
    "strength": 1,
-   "organisation": 1
+   "organisation": 1,
+   "theatre": null,
+   "conscripts": 0,
+   "station": null,
+   "general": null
   },
   {
    "id": "a147",
@@ -1573,7 +2150,11 @@
     "clip": 2
    },
    "strength": 2,
-   "organisation": 2
+   "organisation": 2,
+   "theatre": null,
+   "conscripts": 0,
+   "station": null,
+   "general": null
   },
   {
    "id": "a148",
@@ -1586,7 +2167,11 @@
     "clip": 1
    },
    "strength": 1,
-   "organisation": 1
+   "organisation": 1,
+   "theatre": null,
+   "conscripts": 0,
+   "station": null,
+   "general": null
   },
   {
    "id": "a149",
@@ -1599,7 +2184,11 @@
     "clip": 1
    },
    "strength": 1,
-   "organisation": 1
+   "organisation": 1,
+   "theatre": null,
+   "conscripts": 0,
+   "station": null,
+   "general": null
   },
   {
    "id": "a150",
@@ -1612,7 +2201,11 @@
     "clip": 2
    },
    "strength": 2,
-   "organisation": 2
+   "organisation": 2,
+   "theatre": null,
+   "conscripts": 0,
+   "station": null,
+   "general": null
   },
   {
    "id": "a156",
@@ -1626,7 +2219,18 @@
     "inf": 11
    },
    "strength": 12,
-   "organisation": 12
+   "organisation": 12,
+   "theatre": "nchi",
+   "conscripts": 0,
+   "station": null,
+   "general": {
+    "id": "g604",
+    "n": "W. Dung",
+    "age": 51.500000000000526,
+    "atk": 1,
+    "def": 0,
+    "mv": 0
+   }
   },
   {
    "id": "a182",
@@ -1639,7 +2243,11 @@
     "frig": 3
    },
    "strength": 3,
-   "organisation": 3
+   "organisation": 3,
+   "theatre": null,
+   "conscripts": 0,
+   "station": "blks",
+   "general": null
   },
   {
    "id": "a183",
@@ -1652,7 +2260,11 @@
     "frig": 4
    },
    "strength": 4,
-   "organisation": 4
+   "organisation": 4,
+   "theatre": null,
+   "conscripts": 0,
+   "station": "saat",
+   "general": null
   },
   {
    "id": "a188",
@@ -1665,7 +2277,11 @@
     "clip": 1
    },
    "strength": 1,
-   "organisation": 1
+   "organisation": 1,
+   "theatre": null,
+   "conscripts": 0,
+   "station": null,
+   "general": null
   },
   {
    "id": "a278",
@@ -1678,7 +2294,11 @@
     "frig": 3
    },
    "strength": 3,
-   "organisation": 3
+   "organisation": 3,
+   "theatre": null,
+   "conscripts": 0,
+   "station": "carb",
+   "general": null
   },
   {
    "id": "a280",
@@ -1691,7 +2311,11 @@
     "frig": 4
    },
    "strength": 4,
-   "organisation": 4
+   "organisation": 4,
+   "theatre": null,
+   "conscripts": 0,
+   "station": "carb",
+   "general": null
   },
   {
    "id": "a281",
@@ -1704,7 +2328,11 @@
     "frig": 4
    },
    "strength": 4,
-   "organisation": 4
+   "organisation": 4,
+   "theatre": null,
+   "conscripts": 0,
+   "station": "sapa",
+   "general": null
   },
   {
    "id": "a298",
@@ -1717,7 +2345,11 @@
     "frig": 4
    },
    "strength": 4,
-   "organisation": 4
+   "organisation": 4,
+   "theatre": null,
+   "conscripts": 0,
+   "station": "carb",
+   "general": null
   },
   {
    "id": "a304",
@@ -1732,7 +2364,18 @@
     "inf": 14
    },
    "strength": 20.70000000000001,
-   "organisation": 21
+   "organisation": 21,
+   "theatre": "brit",
+   "conscripts": 0,
+   "station": null,
+   "general": {
+    "id": "g491",
+    "n": "B. Seymour",
+    "age": 63.25000000000083,
+    "atk": 2,
+    "def": 4,
+    "mv": 2
+   }
   },
   {
    "id": "a306",
@@ -1745,7 +2388,11 @@
     "clip": 1
    },
    "strength": 1,
-   "organisation": 1
+   "organisation": 1,
+   "theatre": null,
+   "conscripts": 0,
+   "station": null,
+   "general": null
   },
   {
    "id": "a312",
@@ -1758,7 +2405,11 @@
     "frig": 3
    },
    "strength": 3,
-   "organisation": 3
+   "organisation": 3,
+   "theatre": null,
+   "conscripts": 0,
+   "station": "carb",
+   "general": null
   },
   {
    "id": "a316",
@@ -1773,7 +2424,18 @@
     "inf": 17
    },
    "strength": 25.6,
-   "organisation": 26
+   "organisation": 26,
+   "theatre": "nchi",
+   "conscripts": 0,
+   "station": null,
+   "general": {
+    "id": "g681",
+    "n": "T. Hong",
+    "age": 45.16666666666676,
+    "atk": 4,
+    "def": 2,
+    "mv": 2
+   }
   },
   {
    "id": "a341",
@@ -1788,7 +2450,18 @@
     "inf": 13
    },
    "strength": 17,
-   "organisation": 17
+   "organisation": 17,
+   "theatre": "brit",
+   "conscripts": 0,
+   "station": null,
+   "general": {
+    "id": "g652",
+    "n": "L. Roberts",
+    "age": 50.416666666666906,
+    "atk": 3,
+    "def": 1,
+    "mv": 1
+   }
   },
   {
    "id": "a362",
@@ -1802,7 +2475,18 @@
     "inf": 19
    },
    "strength": 21.69999999999999,
-   "organisation": 22
+   "organisation": 22,
+   "theatre": "nchi",
+   "conscripts": 0,
+   "station": null,
+   "general": {
+    "id": "g664",
+    "n": "D. Yi",
+    "age": 42.33333333333351,
+    "atk": 1,
+    "def": 2,
+    "mv": 1
+   }
   },
   {
    "id": "a370",
@@ -1815,7 +2499,11 @@
     "frig": 4
    },
    "strength": 4,
-   "organisation": 4
+   "organisation": 4,
+   "theatre": null,
+   "conscripts": 0,
+   "station": "sapa",
+   "general": null
   },
   {
    "id": "a483",
@@ -1829,7 +2517,18 @@
     "inf": 19
    },
    "strength": 21.69999999999999,
-   "organisation": 22
+   "organisation": 22,
+   "theatre": "nchi",
+   "conscripts": 0,
+   "station": null,
+   "general": {
+    "id": "g671",
+    "n": "J. Dung",
+    "age": 50.00000000000014,
+    "atk": 0,
+    "def": 2,
+    "mv": 2
+   }
   },
   {
    "id": "a564",
@@ -1843,7 +2542,18 @@
     "inf": 9
    },
    "strength": 10,
-   "organisation": 10
+   "organisation": 10,
+   "theatre": "brit",
+   "conscripts": 0,
+   "station": null,
+   "general": {
+    "id": "g624",
+    "n": "G. Cardigan",
+    "age": 52.500000000000384,
+    "atk": 2,
+    "def": 2,
+    "mv": 0
+   }
   },
   {
    "id": "a572",
@@ -1856,7 +2566,11 @@
     "frig": 2
    },
    "strength": 2,
-   "organisation": 2
+   "organisation": 2,
+   "theatre": null,
+   "conscripts": 0,
+   "station": "sapa",
+   "general": null
   },
   {
    "id": "a741",
@@ -1869,7 +2583,11 @@
     "frig": 4
    },
    "strength": 4,
-   "organisation": 4
+   "organisation": 4,
+   "theatre": null,
+   "conscripts": 0,
+   "station": "nort",
+   "general": null
   },
   {
    "id": "a843",
@@ -1882,7 +2600,11 @@
     "clip": 2
    },
    "strength": 2,
-   "organisation": 2
+   "organisation": 2,
+   "theatre": null,
+   "conscripts": 0,
+   "station": null,
+   "general": null
   },
   {
    "id": "a950",
@@ -1897,7 +2619,18 @@
     "inf": 2
    },
    "strength": 4,
-   "organisation": 4
+   "organisation": 4,
+   "theatre": "iber",
+   "conscripts": 0,
+   "station": null,
+   "general": {
+    "id": "g617",
+    "n": "F. Saldanha",
+    "age": 55.000000000000455,
+    "atk": 1,
+    "def": 2,
+    "mv": 1
+   }
   },
   {
    "id": "a1576",
@@ -1911,7 +2644,11 @@
     "cav": 1
    },
    "strength": 2,
-   "organisation": 2
+   "organisation": 2,
+   "theatre": "sind",
+   "conscripts": 0,
+   "station": null,
+   "general": null
   },
   {
    "id": "a1905",
@@ -1925,7 +2662,18 @@
     "inf": 3
    },
    "strength": 4.722222222222222,
-   "organisation": 5
+   "organisation": 5,
+   "theatre": "fran",
+   "conscripts": 0,
+   "station": null,
+   "general": {
+    "id": "g680",
+    "n": "I. Trochu",
+    "age": 34.750000000000064,
+    "atk": 2,
+    "def": 2,
+    "mv": 3
+   }
   },
   {
    "id": "a2098",
@@ -1940,7 +2688,18 @@
     "inf": 5
    },
    "strength": 9,
-   "organisation": 9
+   "organisation": 9,
+   "theatre": "usea",
+   "conscripts": 0,
+   "station": null,
+   "general": {
+    "id": "g512",
+    "n": "J. Hastings",
+    "age": 60.83333333333411,
+    "atk": 2,
+    "def": 3,
+    "mv": 2
+   }
   },
   {
    "id": "a2243",
@@ -1953,7 +2712,11 @@
     "clip": 1
    },
    "strength": 1,
-   "organisation": 1
+   "organisation": 1,
+   "theatre": null,
+   "conscripts": 0,
+   "station": null,
+   "general": null
   },
   {
    "id": "a2450",
@@ -1966,7 +2729,11 @@
     "art": 1
    },
    "strength": 0.13166666666666604,
-   "organisation": 1
+   "organisation": 1,
+   "theatre": "fran",
+   "conscripts": 0,
+   "station": null,
+   "general": null
   },
   {
    "id": "a2468",
@@ -1980,7 +2747,18 @@
     "inf": 3
    },
    "strength": 3.8333333333333335,
-   "organisation": 4
+   "organisation": 4,
+   "theatre": "fran",
+   "conscripts": 0,
+   "station": null,
+   "general": {
+    "id": "g645",
+    "n": "U. Joffre",
+    "age": 40.750000000000234,
+    "atk": 1,
+    "def": 3,
+    "mv": 1
+   }
   },
   {
    "id": "a2470",
@@ -1994,7 +2772,18 @@
     "inf": 8
    },
    "strength": 9.423046210098299,
-   "organisation": 10
+   "organisation": 10,
+   "theatre": "nita",
+   "conscripts": 0,
+   "station": null,
+   "general": {
+    "id": "g622",
+    "n": "X. Pepe",
+    "age": 58.416666666667076,
+    "atk": 2,
+    "def": 1,
+    "mv": 1
+   }
   },
   {
    "id": "a2829",
@@ -2009,7 +2798,18 @@
     "inf": 12
    },
    "strength": 14,
-   "organisation": 14
+   "organisation": 14,
+   "theatre": "usea",
+   "conscripts": 0,
+   "station": null,
+   "general": {
+    "id": "g623",
+    "n": "R. Wellesley",
+    "age": 61.16666666666707,
+    "atk": 4,
+    "def": 1,
+    "mv": 1
+   }
   },
   {
    "id": "a2834",
@@ -2022,7 +2822,18 @@
     "inf": 5
    },
    "strength": 5,
-   "organisation": 5
+   "organisation": 5,
+   "theatre": "ngem",
+   "conscripts": 0,
+   "station": null,
+   "general": {
+    "id": "g666",
+    "n": "S. Krogh",
+    "age": 48.25000000000018,
+    "atk": 2,
+    "def": 3,
+    "mv": 1
+   }
   },
   {
    "id": "a3032",
@@ -2037,7 +2848,18 @@
     "inf": 20
    },
    "strength": 25.6,
-   "organisation": 26
+   "organisation": 26,
+   "theatre": "nchi",
+   "conscripts": 0,
+   "station": null,
+   "general": {
+    "id": "g695",
+    "n": "Q. Seo",
+    "age": 35.083333333333364,
+    "atk": 3,
+    "def": 3,
+    "mv": 2
+   }
   },
   {
    "id": "a3308",
@@ -2050,7 +2872,11 @@
     "steam": 2
    },
    "strength": 2,
-   "organisation": 2
+   "organisation": 2,
+   "theatre": null,
+   "conscripts": 0,
+   "station": null,
+   "general": null
   },
   {
    "id": "a3715",
@@ -2064,7 +2890,18 @@
     "inf": 3
    },
    "strength": 3.8666666666666667,
-   "organisation": 4
+   "organisation": 4,
+   "theatre": "fran",
+   "conscripts": 0,
+   "station": null,
+   "general": {
+    "id": "g686",
+    "n": "H. Soult",
+    "age": 36.416666666666735,
+    "atk": 2,
+    "def": 1,
+    "mv": 1
+   }
   },
   {
    "id": "a4086",
@@ -2079,7 +2916,18 @@
     "inf": 22
    },
    "strength": 26.59999999999999,
-   "organisation": 27
+   "organisation": 27,
+   "theatre": "nchi",
+   "conscripts": 0,
+   "station": null,
+   "general": {
+    "id": "g691",
+    "n": "Z. Dung",
+    "age": 40.58333333333338,
+    "atk": 2,
+    "def": 3,
+    "mv": 3
+   }
   },
   {
    "id": "a4218",
@@ -2093,7 +2941,11 @@
     "inf": 7
    },
    "strength": 9,
-   "organisation": 9
+   "organisation": 9,
+   "theatre": "nchi",
+   "conscripts": 0,
+   "station": null,
+   "general": null
   },
   {
    "id": "a4348",
@@ -2108,7 +2960,11 @@
     "inf": 5
    },
    "strength": 7,
-   "organisation": 7
+   "organisation": 7,
+   "theatre": "nchi",
+   "conscripts": 0,
+   "station": null,
+   "general": null
   },
   {
    "id": "a4349",
@@ -2122,7 +2978,18 @@
     "inf": 23
    },
    "strength": 25.6,
-   "organisation": 26
+   "organisation": 26,
+   "theatre": "nchi",
+   "conscripts": 0,
+   "station": null,
+   "general": {
+    "id": "g655",
+    "n": "G. Zeng",
+    "age": 55.250000000000234,
+    "atk": 2,
+    "def": 2,
+    "mv": 2
+   }
   },
   {
    "id": "a4376",
@@ -2137,7 +3004,18 @@
     "inf": 26
    },
    "strength": 30.50000000000001,
-   "organisation": 31
+   "organisation": 31,
+   "theatre": "nchi",
+   "conscripts": 0,
+   "station": null,
+   "general": {
+    "id": "g678",
+    "n": "U. Yi",
+    "age": 49.91666666666678,
+    "atk": 4,
+    "def": 3,
+    "mv": 1
+   }
   },
   {
    "id": "a4402",
@@ -2151,7 +3029,18 @@
     "inf": 4
    },
    "strength": 4.800758088858709,
-   "organisation": 6
+   "organisation": 6,
+   "theatre": "balt",
+   "conscripts": 0,
+   "station": null,
+   "general": {
+    "id": "g573",
+    "n": "X. Radetzky Rus",
+    "age": 56.583333333333975,
+    "atk": 2,
+    "def": 2,
+    "mv": 4
+   }
   },
   {
    "id": "a4410",
@@ -2165,7 +3054,11 @@
     "inf": 4
    },
    "strength": 5,
-   "organisation": 5
+   "organisation": 5,
+   "theatre": "nchi",
+   "conscripts": 0,
+   "station": null,
+   "general": null
   },
   {
    "id": "a4430",
@@ -2179,7 +3072,18 @@
     "inf": 14
    },
    "strength": 21.69999999999999,
-   "organisation": 22
+   "organisation": 22,
+   "theatre": "nchi",
+   "conscripts": 0,
+   "station": null,
+   "general": {
+    "id": "g502",
+    "n": "G. Zeng",
+    "age": 64.00000000000088,
+    "atk": 2,
+    "def": 1,
+    "mv": 3
+   }
   },
   {
    "id": "a4719",
@@ -2193,7 +3097,18 @@
     "inf": 5
    },
    "strength": 6,
-   "organisation": 6
+   "organisation": 6,
+   "theatre": "nind",
+   "conscripts": 0,
+   "station": null,
+   "general": {
+    "id": "g598",
+    "n": "M. Talpur",
+    "age": 55.00000000000054,
+    "atk": 4,
+    "def": 3,
+    "mv": 1
+   }
   },
   {
    "id": "a4735",
@@ -2207,7 +3122,18 @@
     "inf": 12
    },
    "strength": 14,
-   "organisation": 14
+   "organisation": 14,
+   "theatre": "nita",
+   "conscripts": 0,
+   "station": null,
+   "general": {
+    "id": "g647",
+    "n": "W. Cosenz",
+    "age": 52.25000000000026,
+    "atk": 2,
+    "def": 2,
+    "mv": 0
+   }
   },
   {
    "id": "a4744",
@@ -2221,7 +3147,18 @@
     "inf": 23
    },
    "strength": 28.70000000000001,
-   "organisation": 29
+   "organisation": 29,
+   "theatre": "nita",
+   "conscripts": 0,
+   "station": null,
+   "general": {
+    "id": "g674",
+    "n": "B. Cucchi",
+    "age": 46.25000000000012,
+    "atk": 4,
+    "def": 2,
+    "mv": 3
+   }
   },
   {
    "id": "a4745",
@@ -2234,7 +3171,18 @@
     "inf": 1
    },
    "strength": 1,
-   "organisation": 1
+   "organisation": 1,
+   "theatre": "nita",
+   "conscripts": 0,
+   "station": null,
+   "general": {
+    "id": "g546",
+    "n": "F. Medici",
+    "age": 56.41666666666732,
+    "atk": 1,
+    "def": 4,
+    "mv": 1
+   }
   },
   {
    "id": "a4761",
@@ -2247,7 +3195,18 @@
     "inf": 3
    },
    "strength": 3,
-   "organisation": 3
+   "organisation": 3,
+   "theatre": "balt",
+   "conscripts": 0,
+   "station": null,
+   "general": {
+    "id": "g585",
+    "n": "L. Paskevich",
+    "age": 52.50000000000057,
+    "atk": 0,
+    "def": 4,
+    "mv": 4
+   }
   },
   {
    "id": "a4764",
@@ -2261,7 +3220,18 @@
     "inf": 8
    },
    "strength": 9,
-   "organisation": 9
+   "organisation": 9,
+   "theatre": "punj",
+   "conscripts": 0,
+   "station": null,
+   "general": {
+    "id": "g669",
+    "n": "P. Gulab",
+    "age": 35.416666666666735,
+    "atk": 1,
+    "def": 3,
+    "mv": 2
+   }
   },
   {
    "id": "a4774",
@@ -2275,7 +3245,11 @@
     "inf": 8
    },
    "strength": 10,
-   "organisation": 10
+   "organisation": 10,
+   "theatre": "lowc",
+   "conscripts": 0,
+   "station": null,
+   "general": null
   },
   {
    "id": "a4782",
@@ -2289,7 +3263,18 @@
     "inf": 17
    },
    "strength": 21,
-   "organisation": 21
+   "organisation": 21,
+   "theatre": "carp",
+   "conscripts": 0,
+   "station": null,
+   "general": {
+    "id": "g626",
+    "n": "R. Stepanovic",
+    "age": 56.16666666666704,
+    "atk": 4,
+    "def": 3,
+    "mv": 2
+   }
   },
   {
    "id": "a5956",
@@ -2302,7 +3287,11 @@
     "clip": 1
    },
    "strength": 1,
-   "organisation": 1
+   "organisation": 1,
+   "theatre": null,
+   "conscripts": 0,
+   "station": null,
+   "general": null
   },
   {
    "id": "a6560",
@@ -2317,7 +3306,18 @@
     "inf": 19
    },
    "strength": 12.493817292818578,
-   "organisation": 22
+   "organisation": 22,
+   "theatre": "balt",
+   "conscripts": 0,
+   "station": null,
+   "general": {
+    "id": "g684",
+    "n": "S. Tolstoy",
+    "age": 40.66666666666674,
+    "atk": 1,
+    "def": 3,
+    "mv": 3
+   }
   },
   {
    "id": "a6566",
@@ -2330,7 +3330,11 @@
     "clip": 7
    },
    "strength": 7,
-   "organisation": 7
+   "organisation": 7,
+   "theatre": null,
+   "conscripts": 0,
+   "station": null,
+   "general": null
   },
   {
    "id": "a6568",
@@ -2346,7 +3350,18 @@
     "mg": 3
    },
    "strength": 25.28076923076923,
-   "organisation": 26
+   "organisation": 26,
+   "theatre": "balt",
+   "conscripts": 0,
+   "station": null,
+   "general": {
+    "id": "g665",
+    "n": "A. Muravyov",
+    "age": 35.25000000000005,
+    "atk": 3,
+    "def": 3,
+    "mv": 2
+   }
   },
   {
    "id": "a6576",
@@ -2359,7 +3374,11 @@
     "inf": 2
    },
    "strength": 2,
-   "organisation": 2
+   "organisation": 2,
+   "theatre": "fran",
+   "conscripts": 0,
+   "station": null,
+   "general": null
   },
   {
    "id": "a6579",
@@ -2374,7 +3393,18 @@
     "inf": 18
    },
    "strength": 21.69999999999999,
-   "organisation": 22
+   "organisation": 22,
+   "theatre": "bohe",
+   "conscripts": 0,
+   "station": null,
+   "general": {
+    "id": "g644",
+    "n": "D. Steinmetz",
+    "age": 43.91666666666695,
+    "atk": 3,
+    "def": 3,
+    "mv": 3
+   }
   },
   {
    "id": "a6620",
@@ -2389,7 +3419,18 @@
     "inf": 6
    },
    "strength": 8,
-   "organisation": 8
+   "organisation": 8,
+   "theatre": "fran",
+   "conscripts": 0,
+   "station": null,
+   "general": {
+    "id": "g661",
+    "n": "N. Pelissier",
+    "age": 38.416666666666835,
+    "atk": 1,
+    "def": 2,
+    "mv": 3
+   }
   },
   {
    "id": "a6804",
@@ -2405,7 +3446,18 @@
     "mg": 2
    },
    "strength": 30.799999999999986,
-   "organisation": 31
+   "organisation": 31,
+   "theatre": "fran",
+   "conscripts": 0,
+   "station": null,
+   "general": {
+    "id": "g694",
+    "n": "F. Bugeaud",
+    "age": 37.083333333333364,
+    "atk": 4,
+    "def": 3,
+    "mv": 3
+   }
   },
   {
    "id": "a7398",
@@ -2420,7 +3472,18 @@
     "inf": 12
    },
    "strength": 22,
-   "organisation": 22
+   "organisation": 22,
+   "theatre": "usea",
+   "conscripts": 0,
+   "station": null,
+   "general": {
+    "id": "g673",
+    "n": "U. Grant",
+    "age": 38.33333333333346,
+    "atk": 1,
+    "def": 2,
+    "mv": 3
+   }
   },
   {
    "id": "a8572",
@@ -2433,7 +3496,11 @@
     "frig": 2
    },
    "strength": 2,
-   "organisation": 2
+   "organisation": 2,
+   "theatre": null,
+   "conscripts": 0,
+   "station": "seas",
+   "general": null
   },
   {
    "id": "a8648",
@@ -2447,7 +3514,18 @@
     "inf": 7
    },
    "strength": 1.0545454545454644,
-   "organisation": 8
+   "organisation": 8,
+   "theatre": "anat",
+   "conscripts": 0,
+   "station": null,
+   "general": {
+    "id": "g606",
+    "n": "G. Mukhtar",
+    "age": 62.41666666666719,
+    "atk": 4,
+    "def": 2,
+    "mv": 2
+   }
   },
   {
    "id": "a8654",
@@ -2460,7 +3538,11 @@
     "clip": 2
    },
    "strength": 2,
-   "organisation": 2
+   "organisation": 2,
+   "theatre": null,
+   "conscripts": 0,
+   "station": null,
+   "general": null
   },
   {
    "id": "a8787",
@@ -2474,7 +3556,18 @@
     "inf": 5
    },
    "strength": 7,
-   "organisation": 7
+   "organisation": 7,
+   "theatre": "nile",
+   "conscripts": 0,
+   "station": null,
+   "general": {
+    "id": "g601",
+    "n": "U. Zubayr",
+    "age": 63.83333333333387,
+    "atk": 2,
+    "def": 3,
+    "mv": 0
+   }
   },
   {
    "id": "a8881",
@@ -2489,7 +3582,18 @@
     "inf": 5
    },
    "strength": 11,
-   "organisation": 11
+   "organisation": 11,
+   "theatre": "fran",
+   "conscripts": 0,
+   "station": null,
+   "general": {
+    "id": "g529",
+    "n": "B. Chanzy",
+    "age": 66.4166666666673,
+    "atk": 1,
+    "def": 1,
+    "mv": 3
+   }
   },
   {
    "id": "a8956",
@@ -2505,7 +3609,18 @@
     "mg": 4
    },
    "strength": 21.69999999999999,
-   "organisation": 22
+   "organisation": 22,
+   "theatre": "brit",
+   "conscripts": 0,
+   "station": null,
+   "general": {
+    "id": "g560",
+    "n": "Q. Lee",
+    "age": 60.66666666666737,
+    "atk": 4,
+    "def": 1,
+    "mv": 0
+   }
   },
   {
    "id": "a9014",
@@ -2521,7 +3636,18 @@
     "mg": 2
    },
    "strength": 15,
-   "organisation": 15
+   "organisation": 15,
+   "theatre": "usea",
+   "conscripts": 0,
+   "station": null,
+   "general": {
+    "id": "g543",
+    "n": "E. Pakenham",
+    "age": 59.66666666666745,
+    "atk": 2,
+    "def": 2,
+    "mv": 3
+   }
   },
   {
    "id": "a9103",
@@ -2535,7 +3661,18 @@
     "inf": 7
    },
    "strength": 9,
-   "organisation": 9
+   "organisation": 9,
+   "theatre": "anat",
+   "conscripts": 0,
+   "station": null,
+   "general": {
+    "id": "g697",
+    "n": "G. Fuad",
+    "age": 29.499999999999993,
+    "atk": 2,
+    "def": 2,
+    "mv": 2
+   }
   },
   {
    "id": "a9198",
@@ -2548,7 +3685,11 @@
     "inf": 3
    },
    "strength": 3,
-   "organisation": 3
+   "organisation": 3,
+   "theatre": "anat",
+   "conscripts": 0,
+   "station": null,
+   "general": null
   },
   {
    "id": "a9345",
@@ -2561,7 +3702,11 @@
     "steam": 3
    },
    "strength": 3,
-   "organisation": 3
+   "organisation": 3,
+   "theatre": null,
+   "conscripts": 0,
+   "station": null,
+   "general": null
   },
   {
    "id": "a9465",
@@ -2574,7 +3719,18 @@
     "inf": 3
    },
    "strength": 3,
-   "organisation": 3
+   "organisation": 3,
+   "theatre": "anat",
+   "conscripts": 0,
+   "station": null,
+   "general": {
+    "id": "g558",
+    "n": "W. Abdulkerim",
+    "age": 54.08333333333392,
+    "atk": 1,
+    "def": 3,
+    "mv": 0
+   }
   },
   {
    "id": "a9545",
@@ -2589,7 +3745,18 @@
     "inf": 15
    },
    "strength": 20,
-   "organisation": 20
+   "organisation": 20,
+   "theatre": "bohe",
+   "conscripts": 0,
+   "station": null,
+   "general": {
+    "id": "g615",
+    "n": "A. Kluck",
+    "age": 62.3333333333338,
+    "atk": 1,
+    "def": 4,
+    "mv": 1
+   }
   },
   {
    "id": "a9587",
@@ -2605,7 +3772,18 @@
     "mg": 7
    },
    "strength": 34.045774789688664,
-   "organisation": 74.22
+   "organisation": 74.22,
+   "theatre": "brit",
+   "conscripts": 0,
+   "station": null,
+   "general": {
+    "id": "g650",
+    "n": "T. Havelock",
+    "age": 51.000000000000256,
+    "atk": 2,
+    "def": 1,
+    "mv": 2
+   }
   },
   {
    "id": "a9593",
@@ -2618,7 +3796,11 @@
     "inf": 1
    },
    "strength": 1,
-   "organisation": 1
+   "organisation": 1,
+   "theatre": "sind",
+   "conscripts": 0,
+   "station": null,
+   "general": null
   },
   {
    "id": "a9626",
@@ -2634,7 +3816,18 @@
     "mg": 4
    },
    "strength": 30.320967741935494,
-   "organisation": 30.98
+   "organisation": 30.98,
+   "theatre": "usea",
+   "conscripts": 0,
+   "station": null,
+   "general": {
+    "id": "g575",
+    "n": "T. Pakenham",
+    "age": 51.416666666667176,
+    "atk": 3,
+    "def": 1,
+    "mv": 2
+   }
   },
   {
    "id": "a9643",
@@ -2650,7 +3843,18 @@
     "mg": 1
    },
    "strength": 22,
-   "organisation": 22
+   "organisation": 22,
+   "theatre": "usea",
+   "conscripts": 0,
+   "station": null,
+   "general": {
+    "id": "g633",
+    "n": "N. Pakenham",
+    "age": 56.00000000000034,
+    "atk": 3,
+    "def": 2,
+    "mv": 3
+   }
   },
   {
    "id": "a9655",
@@ -2663,7 +3867,11 @@
     "inf": 2
    },
    "strength": 2,
-   "organisation": 2
+   "organisation": 2,
+   "theatre": "nind",
+   "conscripts": 0,
+   "station": null,
+   "general": null
   },
   {
    "id": "a9683",
@@ -2679,7 +3887,18 @@
     "mg": 1
    },
    "strength": 12,
-   "organisation": 12
+   "organisation": 12,
+   "theatre": "usea",
+   "conscripts": 0,
+   "station": null,
+   "general": {
+    "id": "g549",
+    "n": "N. Stirling",
+    "age": 61.41666666666742,
+    "atk": 0,
+    "def": 2,
+    "mv": 4
+   }
   },
   {
    "id": "a9691",
@@ -2694,7 +3913,18 @@
     "inf": 13
    },
    "strength": 16,
-   "organisation": 16
+   "organisation": 16,
+   "theatre": "nind",
+   "conscripts": 0,
+   "station": null,
+   "general": {
+    "id": "g603",
+    "n": "T. Campbell",
+    "age": 58.500000000000526,
+    "atk": 2,
+    "def": 1,
+    "mv": 1
+   }
   },
   {
    "id": "a9716",
@@ -2708,7 +3938,18 @@
     "inf": 14
    },
    "strength": 17.82,
-   "organisation": 18
+   "organisation": 18,
+   "theatre": "brit",
+   "conscripts": 0,
+   "station": null,
+   "general": {
+    "id": "g534",
+    "n": "Y. Pakenham",
+    "age": 67.00000000000057,
+    "atk": 0,
+    "def": 2,
+    "mv": 2
+   }
   },
   {
    "id": "a9722",
@@ -2721,7 +3962,18 @@
     "inf": 5
    },
    "strength": 5,
-   "organisation": 5
+   "organisation": 5,
+   "theatre": "usea",
+   "conscripts": 0,
+   "station": null,
+   "general": {
+    "id": "g649",
+    "n": "S. Lee",
+    "age": 45.08333333333359,
+    "atk": 1,
+    "def": 2,
+    "mv": 3
+   }
   },
   {
    "id": "a9729",
@@ -2737,7 +3989,18 @@
     "mg": 4
    },
    "strength": 30.233870967741947,
-   "organisation": 30.74
+   "organisation": 30.74,
+   "theatre": "ngem",
+   "conscripts": 0,
+   "station": null,
+   "general": {
+    "id": "g602",
+    "n": "O. Benedek",
+    "age": 55.58333333333386,
+    "atk": 2,
+    "def": 3,
+    "mv": 3
+   }
   },
   {
    "id": "a9730",
@@ -2750,7 +4013,11 @@
     "steam": 2
    },
    "strength": 2,
-   "organisation": 2
+   "organisation": 2,
+   "theatre": null,
+   "conscripts": 0,
+   "station": null,
+   "general": null
   },
   {
    "id": "a9732",
@@ -2766,7 +4033,18 @@
     "mg": 2
    },
    "strength": 20.70000000000001,
-   "organisation": 21
+   "organisation": 21,
+   "theatre": "balt",
+   "conscripts": 0,
+   "station": null,
+   "general": {
+    "id": "g689",
+    "n": "R. Radetzky Rus",
+    "age": 48.666666666666714,
+    "atk": 1,
+    "def": 3,
+    "mv": 3
+   }
   },
   {
    "id": "a9738",
@@ -2779,7 +4057,11 @@
     "frig": 1
    },
    "strength": 1,
-   "organisation": 1
+   "organisation": 1,
+   "theatre": null,
+   "conscripts": 0,
+   "station": "nort",
+   "general": null
   },
   {
    "id": "a9751",
@@ -2795,7 +4077,18 @@
     "mg": 4
    },
    "strength": 25.700000000000017,
-   "organisation": 26
+   "organisation": 26,
+   "theatre": "ngem",
+   "conscripts": 0,
+   "station": null,
+   "general": {
+    "id": "g646",
+    "n": "T. Steinmetz",
+    "age": 56.583333333333606,
+    "atk": 3,
+    "def": 2,
+    "mv": 2
+   }
   },
   {
    "id": "a9766",
@@ -2808,7 +4101,11 @@
     "clip": 3
    },
    "strength": 3,
-   "organisation": 3
+   "organisation": 3,
+   "theatre": null,
+   "conscripts": 0,
+   "station": null,
+   "general": null
   },
   {
    "id": "a9773",
@@ -2824,7 +4121,18 @@
     "mg": 5
    },
    "strength": 21.69999999999999,
-   "organisation": 22
+   "organisation": 22,
+   "theatre": "brit",
+   "conscripts": 0,
+   "station": null,
+   "general": {
+    "id": "g640",
+    "n": "T. Lee",
+    "age": 55.00000000000031,
+    "atk": 2,
+    "def": 1,
+    "mv": 4
+   }
   },
   {
    "id": "a9774",
@@ -2840,7 +4148,18 @@
     "mg": 2
    },
    "strength": 20.70000000000001,
-   "organisation": 21
+   "organisation": 21,
+   "theatre": "balt",
+   "conscripts": 0,
+   "station": null,
+   "general": {
+    "id": "g632",
+    "n": "Z. Radetzky Rus",
+    "age": 46.00000000000034,
+    "atk": 1,
+    "def": 3,
+    "mv": 3
+   }
   },
   {
    "id": "a9791",
@@ -2853,7 +4172,11 @@
     "frig": 2
    },
    "strength": 2,
-   "organisation": 2
+   "organisation": 2,
+   "theatre": null,
+   "conscripts": 0,
+   "station": "redg",
+   "general": null
   },
   {
    "id": "a9843",
@@ -2869,7 +4192,18 @@
     "mg": 5
    },
    "strength": 20.70000000000001,
-   "organisation": 21
+   "organisation": 21,
+   "theatre": "balt",
+   "conscripts": 0,
+   "station": null,
+   "general": {
+    "id": "g643",
+    "n": "C. Gurko",
+    "age": 48.000000000000284,
+    "atk": 3,
+    "def": 2,
+    "mv": 0
+   }
   },
   {
    "id": "a9859",
@@ -2882,7 +4216,11 @@
     "clip": 1
    },
    "strength": 1,
-   "organisation": 1
+   "organisation": 1,
+   "theatre": null,
+   "conscripts": 0,
+   "station": null,
+   "general": null
   },
   {
    "id": "a9969",
@@ -2896,7 +4234,18 @@
     "inf": 6
    },
    "strength": 7,
-   "organisation": 7
+   "organisation": 7,
+   "theatre": "anat",
+   "conscripts": 0,
+   "station": null,
+   "general": {
+    "id": "g571",
+    "n": "F. Omer Pasha",
+    "age": 53.250000000000576,
+    "atk": 2,
+    "def": 0,
+    "mv": 2
+   }
   },
   {
    "id": "a9974",
@@ -2910,7 +4259,18 @@
     "inf": 6
    },
    "strength": 3.000000000000012,
-   "organisation": 7
+   "organisation": 7,
+   "theatre": "anat",
+   "conscripts": 0,
+   "station": null,
+   "general": {
+    "id": "g620",
+    "n": "N. Hasan Pasha",
+    "age": 49.08333333333376,
+    "atk": 1,
+    "def": 1,
+    "mv": 1
+   }
   },
   {
    "id": "a10015",
@@ -2924,7 +4284,18 @@
     "inf": 5
    },
    "strength": 9,
-   "organisation": 9
+   "organisation": 9,
+   "theatre": "balt",
+   "conscripts": 0,
+   "station": null,
+   "general": {
+    "id": "g658",
+    "n": "L. Paskevich",
+    "age": 47.08333333333356,
+    "atk": 2,
+    "def": 0,
+    "mv": 2
+   }
   }
  ],
  "provinces": [
@@ -19908,5 +21279,1651 @@
     }
    ]
   }
+ },
+ "military": {
+  "recq": [],
+  "mobilization": null,
+  "theatres": {
+   "GBR": {
+    "brit": {
+     "st": "hold",
+     "ob": "",
+     "it": 1,
+     "pr": 1,
+     "t0": 0,
+     "skip": 979,
+     "skr": 1.7765376291590722
+    },
+    "nind": {
+     "st": "hold",
+     "ob": "",
+     "it": 1,
+     "pr": 2,
+     "t0": 0,
+     "skip": 978,
+     "skr": 0.9698447053595847
+    },
+    "cana": {
+     "st": "hold",
+     "ob": "",
+     "it": 1,
+     "pr": 2,
+     "t0": 0,
+     "skip": 979,
+     "skr": 20.652166684478427
+    },
+    "saf": {
+     "st": "hold",
+     "ob": "",
+     "it": 1,
+     "pr": 1,
+     "t0": 0,
+     "skip": 255,
+     "skr": 8.963806285092184
+    },
+    "sind": {
+     "st": "hold",
+     "ob": "",
+     "it": 1,
+     "pr": 2,
+     "t0": 0,
+     "skip": 978,
+     "skr": 1.3318029071994784
+    },
+    "ocea": {
+     "st": "hold",
+     "ob": "",
+     "it": 1,
+     "pr": 1,
+     "t0": 451,
+     "skip": 979,
+     "skr": 1.6438266825982784
+    },
+    "punj": {
+     "st": "hold",
+     "ob": "",
+     "it": 1,
+     "pr": 2,
+     "t0": 532
+    },
+    "waf": {
+     "st": "hold",
+     "ob": "",
+     "it": 1,
+     "pr": 2,
+     "t0": 759,
+     "skip": 979,
+     "skr": 0.870154960240674
+    }
+   },
+   "FRA": {
+    "fran": {
+     "st": "hold",
+     "ob": "",
+     "it": 1,
+     "pr": 1,
+     "t0": 0,
+     "skip": 687,
+     "skr": 4.590774579986781
+    },
+    "magh": {
+     "st": "hold",
+     "ob": "",
+     "it": 1,
+     "pr": 1,
+     "t0": 0,
+     "skip": 474,
+     "skr": 1.8957810518148501
+    },
+    "rhin": {
+     "st": "hold",
+     "ob": "",
+     "it": 1,
+     "pr": 1,
+     "t0": 0
+    },
+    "waf": {
+     "st": "hold",
+     "ob": "",
+     "it": 1,
+     "pr": 1,
+     "t0": 685
+    }
+   },
+   "PRU": {
+    "ngem": {
+     "st": "hold",
+     "ob": "",
+     "it": 1,
+     "pr": 2,
+     "t0": 0,
+     "skip": 979,
+     "skr": 1.2427391236541687
+    },
+    "rhin": {
+     "st": "hold",
+     "ob": "",
+     "it": 1,
+     "pr": 2,
+     "t0": 0,
+     "skip": 979,
+     "skr": 1.0268179304882394
+    },
+    "bohe": {
+     "st": "hold",
+     "ob": "",
+     "it": 1,
+     "pr": 2,
+     "t0": 203,
+     "skip": 686,
+     "skr": 3.556681498193887
+    },
+    "vist": {
+     "st": "hold",
+     "ob": "",
+     "it": 1,
+     "pr": 2,
+     "t0": 203,
+     "skip": 979,
+     "skr": 0.9853818414361349
+    },
+    "alps": {
+     "st": "hold",
+     "ob": "",
+     "it": 1,
+     "pr": 1,
+     "t0": 627,
+     "skip": 979,
+     "skr": 1.3444104569869924
+    },
+    "caf": {
+     "st": "hold",
+     "ob": "",
+     "it": 1,
+     "pr": 2,
+     "t0": 627,
+     "skip": 714,
+     "skr": 0.807038433390572
+    },
+    "danu": {
+     "st": "hold",
+     "ob": "",
+     "it": 1,
+     "pr": 1,
+     "t0": 977
+    }
+   },
+   "AUS": {
+    "danu": {
+     "st": "hold",
+     "ob": "",
+     "it": 1,
+     "pr": 2,
+     "t0": 0,
+     "skip": 954,
+     "skr": 2.135037161650041
+    },
+    "nita": {
+     "st": "hold",
+     "ob": "",
+     "it": 1,
+     "pr": 1,
+     "t0": 0
+    },
+    "bohe": {
+     "st": "hold",
+     "ob": "",
+     "it": 1,
+     "pr": 1,
+     "t0": 0,
+     "skip": 280,
+     "skr": 1.0539916280443555
+    },
+    "carp": {
+     "st": "hold",
+     "ob": "",
+     "it": 1,
+     "pr": 2,
+     "t0": 0,
+     "skip": 904,
+     "skr": 4.197506308991172
+    }
+   },
+   "RUS": {
+    "balt": {
+     "st": "hold",
+     "ob": "",
+     "it": 1,
+     "pr": 1,
+     "t0": 0,
+     "skip": 979,
+     "skr": 5.7527285574882825
+    },
+    "vist": {
+     "st": "hold",
+     "ob": "",
+     "it": 1,
+     "pr": 1,
+     "t0": 0
+    },
+    "cauc": {
+     "st": "hold",
+     "ob": "",
+     "it": 1,
+     "pr": 1,
+     "t0": 0,
+     "skip": 533,
+     "skr": 1.09043284371063
+    },
+    "ukra": {
+     "st": "hold",
+     "ob": "",
+     "it": 1,
+     "pr": 1,
+     "t0": 0,
+     "skip": 979,
+     "skr": 2.3146547429165576
+    },
+    "musc": {
+     "st": "hold",
+     "ob": "",
+     "it": 1,
+     "pr": 1,
+     "t0": 0
+    },
+    "tura": {
+     "st": "hold",
+     "ob": "",
+     "it": 1,
+     "pr": 2,
+     "t0": 0,
+     "skip": 533,
+     "skr": 4.754047692666805
+    },
+    "sibe": {
+     "st": "hold",
+     "ob": "",
+     "it": 1,
+     "pr": 1,
+     "t0": 449,
+     "skip": 978,
+     "skr": 0.9763680380599004
+    },
+    "waf": {
+     "st": "fall",
+     "ob": "",
+     "it": 1,
+     "pr": 2,
+     "t0": 977
+    }
+   },
+   "OTT": {
+    "anat": {
+     "st": "hold",
+     "ob": "",
+     "it": 1,
+     "pr": 2,
+     "t0": 0,
+     "skip": 939,
+     "skr": 1.2498599439775906
+    },
+    "balk": {
+     "st": "hold",
+     "ob": "",
+     "it": 1,
+     "pr": 1,
+     "t0": 0,
+     "skip": 904,
+     "skr": 3.8659216322280403
+    },
+    "leva": {
+     "st": "hold",
+     "ob": "",
+     "it": 1,
+     "pr": 1,
+     "t0": 0,
+     "skip": 901,
+     "skr": 4.821935544648906
+    },
+    "magh": {
+     "st": "hold",
+     "ob": "",
+     "it": 1,
+     "pr": 1,
+     "t0": 625
+    }
+   },
+   "SPA": {
+    "iber": {
+     "st": "hold",
+     "ob": "",
+     "it": 1,
+     "pr": 1,
+     "t0": 0
+    },
+    "mexi": {
+     "st": "hold",
+     "ob": "",
+     "it": 1,
+     "pr": 1,
+     "t0": 0
+    },
+    "eind": {
+     "st": "hold",
+     "ob": "",
+     "it": 1,
+     "pr": 1,
+     "t0": 0
+    }
+   },
+   "USA": {
+    "usea": {
+     "st": "hold",
+     "ob": "",
+     "it": 1,
+     "pr": 2,
+     "t0": 0,
+     "skip": 979,
+     "skr": 1.0700610949952938
+    },
+    "miss": {
+     "st": "hold",
+     "ob": "",
+     "it": 1,
+     "pr": 1,
+     "t0": 0,
+     "skip": 533,
+     "skr": 0.9595785059430395
+    },
+    "fwst": {
+     "st": "hold",
+     "ob": "",
+     "it": 1,
+     "pr": 1,
+     "t0": 301
+    },
+    "cana": {
+     "st": "hold",
+     "ob": "",
+     "it": 1,
+     "pr": 1,
+     "t0": 301
+    },
+    "caf": {
+     "st": "hold",
+     "ob": "",
+     "it": 1,
+     "pr": 1,
+     "t0": 699,
+     "skip": 701,
+     "skr": 24.01768277974211
+    }
+   },
+   "NED": {
+    "lowc": {
+     "st": "hold",
+     "ob": "",
+     "it": 1,
+     "pr": 1,
+     "t0": 0,
+     "skip": 530,
+     "skr": 0.8800213352366736
+    },
+    "eind": {
+     "st": "hold",
+     "ob": "",
+     "it": 1,
+     "pr": 1,
+     "t0": 0,
+     "skip": 532,
+     "skr": 3.979803746977265
+    },
+    "indo": {
+     "st": "hold",
+     "ob": "",
+     "it": 1,
+     "pr": 1,
+     "t0": 225
+    }
+   },
+   "BEL": {
+    "lowc": {
+     "st": "hold",
+     "ob": "",
+     "it": 1,
+     "pr": 1,
+     "t0": 0
+    }
+   },
+   "POR": {
+    "iber": {
+     "st": "hold",
+     "ob": "",
+     "it": 1,
+     "pr": 1,
+     "t0": 0,
+     "skip": 531,
+     "skr": 0.9553269198035618
+    },
+    "caf": {
+     "st": "hold",
+     "ob": "",
+     "it": 1,
+     "pr": 2,
+     "t0": 115,
+     "skip": 122,
+     "skr": 0.8206132769492576
+    }
+   },
+   "SWE": {
+    "balt": {
+     "st": "hold",
+     "ob": "",
+     "it": 1,
+     "pr": 1,
+     "t0": 0
+    }
+   },
+   "DEN": {
+    "ngem": {
+     "st": "hold",
+     "ob": "",
+     "it": 1,
+     "pr": 2,
+     "t0": 0
+    }
+   },
+   "SAR": {
+    "nita": {
+     "st": "hold",
+     "ob": "",
+     "it": 1,
+     "pr": 1,
+     "t0": 0,
+     "skip": 913,
+     "skr": 1.4555897547561554
+    },
+    "sita": {
+     "st": "hold",
+     "ob": "",
+     "it": 1,
+     "pr": 1,
+     "t0": 361,
+     "skip": 910,
+     "skr": 1.7171196864269838
+    }
+   },
+   "TUS": {
+    "nita": {
+     "st": "dig",
+     "ob": "",
+     "it": 1,
+     "pr": 2,
+     "t0": 0,
+     "skip": 58,
+     "skr": 3.9449428851752297
+    }
+   },
+   "PAP": {
+    "sita": {
+     "st": "hold",
+     "ob": "",
+     "it": 1,
+     "pr": 2,
+     "t0": 0,
+     "skip": 362,
+     "skr": 1.9012402409697733
+    }
+   },
+   "SIC": {
+    "sita": {
+     "st": "hold",
+     "ob": "",
+     "it": 1,
+     "pr": 1,
+     "t0": 0,
+     "skip": 282,
+     "skr": 6.6460677573836815
+    }
+   },
+   "BAV": {
+    "alps": {
+     "st": "hold",
+     "ob": "",
+     "it": 1,
+     "pr": 2,
+     "t0": 0,
+     "skip": 466,
+     "skr": 0.8579627351924564
+    }
+   },
+   "SAX": {
+    "ngem": {
+     "st": "attack",
+     "ob": "vist",
+     "it": 1,
+     "pr": 1,
+     "t0": 0,
+     "skip": 243,
+     "skr": 84.50610684721642
+    }
+   },
+   "HAN": {
+    "ngem": {
+     "st": "fall",
+     "ob": "",
+     "it": 1,
+     "pr": 2,
+     "t0": 0
+    }
+   },
+   "WUR": {
+    "rhin": {
+     "st": "attack",
+     "ob": "ngem",
+     "it": 1,
+     "pr": 2,
+     "t0": 0,
+     "skip": 390,
+     "skr": 1.844311377245509
+    }
+   },
+   "SWI": {
+    "alps": {
+     "st": "hold",
+     "ob": "",
+     "it": 1,
+     "pr": 1,
+     "t0": 0
+    }
+   },
+   "GRE": {
+    "balk": {
+     "st": "hold",
+     "ob": "",
+     "it": 1,
+     "pr": 2,
+     "t0": 0,
+     "skip": 310,
+     "skr": 3
+    }
+   },
+   "SER": {
+    "balk": {
+     "st": "hold",
+     "ob": "",
+     "it": 1,
+     "pr": 1,
+     "t0": 0
+    }
+   },
+   "RMN": {
+    "carp": {
+     "st": "hold",
+     "ob": "",
+     "it": 1,
+     "pr": 2,
+     "t0": 0,
+     "skip": 904,
+     "skr": 2.375058763808055
+    }
+   },
+   "EGY": {
+    "nile": {
+     "st": "hold",
+     "ob": "",
+     "it": 1,
+     "pr": 2,
+     "t0": 0,
+     "skip": 712,
+     "skr": 1.3234688808747461
+    },
+    "leva": {
+     "st": "hold",
+     "ob": "",
+     "it": 1,
+     "pr": 1,
+     "t0": 0,
+     "skip": 185,
+     "skr": 4.740275724499753
+    },
+    "arab": {
+     "st": "hold",
+     "ob": "",
+     "it": 1,
+     "pr": 2,
+     "t0": 181,
+     "skip": 185,
+     "skr": 2.8304808217930817
+    }
+   },
+   "PER": {
+    "cauc": {
+     "st": "hold",
+     "ob": "",
+     "it": 1,
+     "pr": 1,
+     "t0": 0
+    }
+   },
+   "AFG": {
+    "tura": {
+     "st": "attack",
+     "ob": "tura",
+     "it": 1,
+     "pr": 2,
+     "t0": 0,
+     "skip": 672,
+     "skr": 5.447582423105501
+    }
+   },
+   "BUK": {
+    "tura": {
+     "st": "attack",
+     "ob": "tura",
+     "it": 1,
+     "pr": 2,
+     "t0": 0,
+     "skip": 259,
+     "skr": 47.54636135438467
+    }
+   },
+   "PUN": {
+    "punj": {
+     "st": "hold",
+     "ob": "",
+     "it": 1,
+     "pr": 2,
+     "t0": 0,
+     "skip": 979,
+     "skr": 3.368894380012892
+    }
+   },
+   "SND": {
+    "punj": {
+     "st": "hold",
+     "ob": "",
+     "it": 1,
+     "pr": 1,
+     "t0": 0
+    }
+   },
+   "NEP": {
+    "nind": {
+     "st": "hold",
+     "ob": "",
+     "it": 1,
+     "pr": 2,
+     "t0": 0
+    }
+   },
+   "BUR": {
+    "indo": {
+     "st": "hold",
+     "ob": "",
+     "it": 1,
+     "pr": 1,
+     "t0": 0
+    }
+   },
+   "SIA": {
+    "indo": {
+     "st": "hold",
+     "ob": "",
+     "it": 1,
+     "pr": 1,
+     "t0": 0
+    }
+   },
+   "DAI": {
+    "indo": {
+     "st": "hold",
+     "ob": "",
+     "it": 1,
+     "pr": 1,
+     "t0": 0,
+     "skip": 426,
+     "skr": 1.0478231445973383
+    }
+   },
+   "CHI": {
+    "nchi": {
+     "st": "hold",
+     "ob": "",
+     "it": 1,
+     "pr": 1,
+     "t0": 0,
+     "skip": 810,
+     "skr": 1.2486684420772305
+    },
+    "schi": {
+     "st": "hold",
+     "ob": "",
+     "it": 1,
+     "pr": 2,
+     "t0": 0,
+     "skip": 496,
+     "skr": 0.8077433129440177
+    },
+    "manc": {
+     "st": "hold",
+     "ob": "",
+     "it": 1,
+     "pr": 1,
+     "t0": 489,
+     "skip": 496,
+     "skr": 1.1888111888111887
+    },
+    "mong": {
+     "st": "hold",
+     "ob": "",
+     "it": 1,
+     "pr": 1,
+     "t0": 489
+    }
+   },
+   "KOR": {
+    "manc": {
+     "st": "attack",
+     "ob": "manc",
+     "it": 1,
+     "pr": 2,
+     "t0": 0,
+     "skip": 428,
+     "skr": 7.560008140344606
+    }
+   },
+   "JAP": {
+    "japa": {
+     "st": "hold",
+     "ob": "",
+     "it": 1,
+     "pr": 1,
+     "t0": 0,
+     "skip": 500,
+     "skr": 0.99369755696886
+    }
+   },
+   "OMA": {
+    "arab": {
+     "st": "hold",
+     "ob": "",
+     "it": 1,
+     "pr": 1,
+     "t0": 0,
+     "skip": 336,
+     "skr": 1.8219514951693925
+    },
+    "caf": {
+     "st": "hold",
+     "ob": "",
+     "it": 1,
+     "pr": 2,
+     "t0": 193,
+     "skip": 196,
+     "skr": 3.9543789543789543
+    }
+   },
+   "YEM": {
+    "arab": {
+     "st": "attack",
+     "ob": "arab",
+     "it": 1,
+     "pr": 2,
+     "t0": 0,
+     "skip": 714,
+     "skr": 65.07994481441186
+    }
+   },
+   "NEJ": {
+    "arab": {
+     "st": "hold",
+     "ob": "",
+     "it": 1,
+     "pr": 2,
+     "t0": 0,
+     "skip": 1136,
+     "skr": 1.133187278084158
+    }
+   },
+   "TUN": {
+    "magh": {
+     "st": "hold",
+     "ob": "",
+     "it": 1,
+     "pr": 1,
+     "t0": 0
+    }
+   },
+   "MOR": {
+    "magh": {
+     "st": "dig",
+     "ob": "",
+     "it": 1,
+     "pr": 2,
+     "t0": 0,
+     "skip": 28,
+     "skr": 1.7705882352941178
+    }
+   },
+   "SOK": {
+    "waf": {
+     "st": "hold",
+     "ob": "",
+     "it": 1,
+     "pr": 1,
+     "t0": 0,
+     "skip": 822,
+     "skr": 2.9550717924965264
+    }
+   },
+   "ETH": {
+    "nile": {
+     "st": "hold",
+     "ob": "",
+     "it": 1,
+     "pr": 1,
+     "t0": 0,
+     "skip": 628,
+     "skr": 1.2032208193516543
+    }
+   },
+   "ZUL": {
+    "saf": {
+     "st": "hold",
+     "ob": "",
+     "it": 1,
+     "pr": 1,
+     "t0": 0
+    }
+   },
+   "TRN": {
+    "saf": {
+     "st": "attack",
+     "ob": "saf",
+     "it": 1,
+     "pr": 2,
+     "t0": 0,
+     "skip": 531,
+     "skr": 5.39350617865744
+    }
+   },
+   "MDG": {
+    "caf": {
+     "st": "hold",
+     "ob": "",
+     "it": 1,
+     "pr": 1,
+     "t0": 0
+    }
+   },
+   "MEX": {
+    "mexi": {
+     "st": "hold",
+     "ob": "",
+     "it": 1,
+     "pr": 1,
+     "t0": 0,
+     "skip": 0,
+     "skr": 1
+    },
+    "fwst": {
+     "st": "hold",
+     "ob": "",
+     "it": 1,
+     "pr": 1,
+     "t0": 233
+    }
+   },
+   "TEX": {
+    "fwst": {
+     "st": "attack",
+     "ob": "mexi",
+     "it": 1,
+     "pr": 1,
+     "t0": 0,
+     "skip": 4,
+     "skr": 13.333333333333334
+    }
+   },
+   "UCA": {
+    "mexi": {
+     "st": "hold",
+     "ob": "",
+     "it": 1,
+     "pr": 1,
+     "t0": 0
+    }
+   },
+   "HAI": {
+    "mexi": {
+     "st": "hold",
+     "ob": "",
+     "it": 1,
+     "pr": 1,
+     "t0": 0
+    }
+   },
+   "CLM": {
+    "ande": {
+     "st": "hold",
+     "ob": "",
+     "it": 1,
+     "pr": 1,
+     "t0": 0
+    }
+   },
+   "VNZ": {
+    "ande": {
+     "st": "hold",
+     "ob": "",
+     "it": 1,
+     "pr": 1,
+     "t0": 0
+    }
+   },
+   "ECU": {
+    "ande": {
+     "st": "hold",
+     "ob": "",
+     "it": 1,
+     "pr": 1,
+     "t0": 0
+    }
+   },
+   "PEU": {
+    "ande": {
+     "st": "hold",
+     "ob": "",
+     "it": 1,
+     "pr": 1,
+     "t0": 0
+    }
+   },
+   "BOL": {
+    "plat": {
+     "st": "hold",
+     "ob": "",
+     "it": 1,
+     "pr": 1,
+     "t0": 0
+    }
+   },
+   "CHL": {
+    "plat": {
+     "st": "hold",
+     "ob": "",
+     "it": 1,
+     "pr": 1,
+     "t0": 0
+    }
+   },
+   "ARG": {
+    "plat": {
+     "st": "hold",
+     "ob": "",
+     "it": 1,
+     "pr": 1,
+     "t0": 0
+    }
+   },
+   "PRG": {
+    "plat": {
+     "st": "hold",
+     "ob": "",
+     "it": 1,
+     "pr": 1,
+     "t0": 0
+    }
+   },
+   "URU": {
+    "plat": {
+     "st": "hold",
+     "ob": "",
+     "it": 1,
+     "pr": 1,
+     "t0": 0
+    }
+   },
+   "BRA": {
+    "braz": {
+     "st": "hold",
+     "ob": "",
+     "it": 1,
+     "pr": 1,
+     "t0": 0
+    }
+   },
+   "CSA": {
+    "usea": {
+     "st": "fall",
+     "ob": "",
+     "it": 1,
+     "pr": 2,
+     "t0": 300,
+     "skip": 305,
+     "skr": 8.534933891500302
+    },
+    "miss": {
+     "st": "fall",
+     "ob": "",
+     "it": 1,
+     "pr": 2,
+     "t0": 300
+    }
+   }
+  },
+  "regionOf": {
+   "LON": "brit",
+   "MID": "brit",
+   "SCO": "brit",
+   "IRE": "brit",
+   "PAR": "fran",
+   "BDX": "fran",
+   "LYO": "fran",
+   "MRS": "fran",
+   "HOL": "lowc",
+   "BRU": "lowc",
+   "RHN": "rhin",
+   "LOR": "rhin",
+   "STU": "rhin",
+   "HNV": "ngem",
+   "SLH": "ngem",
+   "COP": "ngem",
+   "BER": "ngem",
+   "DRE": "ngem",
+   "MUN": "alps",
+   "ZUR": "alps",
+   "BOH": "bohe",
+   "SIL": "bohe",
+   "KON": "vist",
+   "PSN": "vist",
+   "WAR": "vist",
+   "VIE": "danu",
+   "HUN": "danu",
+   "CRO": "danu",
+   "GAL": "carp",
+   "TRS": "carp",
+   "BUC": "carp",
+   "LOM": "nita",
+   "PIE": "nita",
+   "TUS": "nita",
+   "ROM": "sita",
+   "NAP": "sita",
+   "PAL": "sita",
+   "MAD": "iber",
+   "GLC": "iber",
+   "LIS": "iber",
+   "CAT": "iber",
+   "AND": "iber",
+   "SRB": "balk",
+   "BSN": "balk",
+   "SAL": "balk",
+   "ATH": "balk",
+   "SOF": "balk",
+   "STO": "balt",
+   "NOR": "balt",
+   "FIN": "balt",
+   "SPB": "balt",
+   "MSK": "balt",
+   "UKR": "ukra",
+   "ODE": "ukra",
+   "MOS": "musc",
+   "KAZ": "musc",
+   "IST": "anat",
+   "SMY": "anat",
+   "ANK": "anat",
+   "ERZ": "anat",
+   "DAM": "leva",
+   "BAG": "leva",
+   "MEC": "arab",
+   "RIY": "arab",
+   "YEM": "arab",
+   "RUB": "arab",
+   "MUS": "arab",
+   "CAI": "nile",
+   "ASW": "nile",
+   "SAE": "nile",
+   "KHA": "nile",
+   "ADD": "nile",
+   "MOG": "nile",
+   "TIF": "cauc",
+   "TEH": "cauc",
+   "SHI": "cauc",
+   "BKH": "tura",
+   "KAB": "tura",
+   "ORE": "tura",
+   "URA": "tura",
+   "OMS": "sibe",
+   "IRK": "sibe",
+   "SIN": "sibe",
+   "LAH": "punj",
+   "MUL": "punj",
+   "PES": "punj",
+   "SND": "punj",
+   "DEL": "nind",
+   "NAG": "nind",
+   "NEP": "nind",
+   "CAL": "nind",
+   "ASM": "nind",
+   "BOM": "sind",
+   "HYD": "sind",
+   "MDR": "sind",
+   "CEY": "sind",
+   "AVA": "indo",
+   "BKK": "indo",
+   "MLY": "indo",
+   "TNK": "indo",
+   "SGN": "indo",
+   "PEK": "nchi",
+   "JIN": "nchi",
+   "XIA": "nchi",
+   "NAN": "schi",
+   "WUH": "schi",
+   "FUZ": "schi",
+   "CAN": "schi",
+   "CHG": "schi",
+   "KUN": "schi",
+   "LHA": "schi",
+   "MUK": "manc",
+   "SEO": "manc",
+   "ULA": "mong",
+   "URU": "mong",
+   "EDO": "japa",
+   "OSA": "japa",
+   "KYU": "japa",
+   "TOH": "japa",
+   "BOR": "eind",
+   "SUM": "eind",
+   "JAV": "eind",
+   "MNL": "eind",
+   "SYD": "ocea",
+   "WAU": "ocea",
+   "AUI": "ocea",
+   "NZL": "ocea",
+   "ALG": "magh",
+   "MOR": "magh",
+   "TUN": "magh",
+   "TRP": "magh",
+   "SAH": "magh",
+   "SEN": "waf",
+   "GLD": "waf",
+   "LAG": "waf",
+   "SOK": "waf",
+   "CGO": "caf",
+   "LUA": "caf",
+   "KEN": "caf",
+   "ZAN": "caf",
+   "MOZ": "caf",
+   "TAN": "caf",
+   "CPT": "saf",
+   "NAT": "saf",
+   "TRV": "saf",
+   "KAL": "saf",
+   "NEN": "usea",
+   "NYC": "usea",
+   "RIC": "usea",
+   "NOL": "miss",
+   "CIN": "miss",
+   "STL": "miss",
+   "PLN": "fwst",
+   "ORG": "fwst",
+   "SFO": "fwst",
+   "TEX": "fwst",
+   "QUE": "cana",
+   "TOR": "cana",
+   "RUP": "cana",
+   "ARC": "cana",
+   "CHH": "mexi",
+   "MEX": "mexi",
+   "YUC": "mexi",
+   "GUA": "mexi",
+   "HAV": "mexi",
+   "HAI": "mexi",
+   "JAM": "mexi",
+   "BOG": "ande",
+   "CCS": "ande",
+   "QUI": "ande",
+   "LIM": "ande",
+   "AMI": "ande",
+   "BLM": "braz",
+   "BAH": "braz",
+   "RIO": "braz",
+   "POA": "braz",
+   "ASU": "plat",
+   "MVD": "plat",
+   "BUE": "plat",
+   "COR": "plat",
+   "LPZ": "plat",
+   "SCL": "plat",
+   "PAT": "plat",
+   "GRL": "grnl"
+  },
+  "regions": [
+   {
+    "id": "brit",
+    "p": [
+     "LON",
+     "MID",
+     "SCO",
+     "IRE"
+    ]
+   },
+   {
+    "id": "fran",
+    "p": [
+     "PAR",
+     "BDX",
+     "LYO",
+     "MRS"
+    ]
+   },
+   {
+    "id": "lowc",
+    "p": [
+     "HOL",
+     "BRU"
+    ]
+   },
+   {
+    "id": "rhin",
+    "p": [
+     "RHN",
+     "LOR",
+     "STU"
+    ]
+   },
+   {
+    "id": "ngem",
+    "p": [
+     "HNV",
+     "SLH",
+     "COP",
+     "BER",
+     "DRE"
+    ]
+   },
+   {
+    "id": "alps",
+    "p": [
+     "MUN",
+     "ZUR"
+    ]
+   },
+   {
+    "id": "bohe",
+    "p": [
+     "BOH",
+     "SIL"
+    ]
+   },
+   {
+    "id": "vist",
+    "p": [
+     "KON",
+     "PSN",
+     "WAR"
+    ]
+   },
+   {
+    "id": "danu",
+    "p": [
+     "VIE",
+     "HUN",
+     "CRO"
+    ]
+   },
+   {
+    "id": "carp",
+    "p": [
+     "GAL",
+     "TRS",
+     "BUC"
+    ]
+   },
+   {
+    "id": "nita",
+    "p": [
+     "LOM",
+     "PIE",
+     "TUS"
+    ]
+   },
+   {
+    "id": "sita",
+    "p": [
+     "ROM",
+     "NAP",
+     "PAL"
+    ]
+   },
+   {
+    "id": "iber",
+    "p": [
+     "MAD",
+     "GLC",
+     "LIS",
+     "CAT",
+     "AND"
+    ]
+   },
+   {
+    "id": "balk",
+    "p": [
+     "SRB",
+     "BSN",
+     "SAL",
+     "ATH",
+     "SOF"
+    ]
+   },
+   {
+    "id": "balt",
+    "p": [
+     "STO",
+     "NOR",
+     "FIN",
+     "SPB",
+     "MSK"
+    ]
+   },
+   {
+    "id": "ukra",
+    "p": [
+     "UKR",
+     "ODE"
+    ]
+   },
+   {
+    "id": "musc",
+    "p": [
+     "MOS",
+     "KAZ"
+    ]
+   },
+   {
+    "id": "anat",
+    "p": [
+     "IST",
+     "SMY",
+     "ANK",
+     "ERZ"
+    ]
+   },
+   {
+    "id": "leva",
+    "p": [
+     "DAM",
+     "BAG"
+    ]
+   },
+   {
+    "id": "arab",
+    "p": [
+     "MEC",
+     "RIY",
+     "YEM",
+     "RUB",
+     "MUS"
+    ]
+   },
+   {
+    "id": "nile",
+    "p": [
+     "CAI",
+     "ASW",
+     "SAE",
+     "KHA",
+     "ADD",
+     "MOG"
+    ]
+   },
+   {
+    "id": "cauc",
+    "p": [
+     "TIF",
+     "TEH",
+     "SHI"
+    ]
+   },
+   {
+    "id": "tura",
+    "p": [
+     "BKH",
+     "KAB",
+     "ORE",
+     "URA"
+    ]
+   },
+   {
+    "id": "sibe",
+    "p": [
+     "OMS",
+     "IRK",
+     "SIN"
+    ]
+   },
+   {
+    "id": "punj",
+    "p": [
+     "LAH",
+     "MUL",
+     "PES",
+     "SND"
+    ]
+   },
+   {
+    "id": "nind",
+    "p": [
+     "DEL",
+     "NAG",
+     "NEP",
+     "CAL",
+     "ASM"
+    ]
+   },
+   {
+    "id": "sind",
+    "p": [
+     "BOM",
+     "HYD",
+     "MDR",
+     "CEY"
+    ]
+   },
+   {
+    "id": "indo",
+    "p": [
+     "AVA",
+     "BKK",
+     "MLY",
+     "TNK",
+     "SGN"
+    ]
+   },
+   {
+    "id": "nchi",
+    "p": [
+     "PEK",
+     "JIN",
+     "XIA"
+    ]
+   },
+   {
+    "id": "schi",
+    "p": [
+     "NAN",
+     "WUH",
+     "FUZ",
+     "CAN",
+     "CHG",
+     "KUN",
+     "LHA"
+    ]
+   },
+   {
+    "id": "manc",
+    "p": [
+     "MUK",
+     "SEO"
+    ]
+   },
+   {
+    "id": "mong",
+    "p": [
+     "ULA",
+     "URU"
+    ]
+   },
+   {
+    "id": "japa",
+    "p": [
+     "EDO",
+     "OSA",
+     "KYU",
+     "TOH"
+    ]
+   },
+   {
+    "id": "eind",
+    "p": [
+     "BOR",
+     "SUM",
+     "JAV",
+     "MNL"
+    ]
+   },
+   {
+    "id": "ocea",
+    "p": [
+     "SYD",
+     "WAU",
+     "AUI",
+     "NZL"
+    ]
+   },
+   {
+    "id": "magh",
+    "p": [
+     "ALG",
+     "MOR",
+     "TUN",
+     "TRP",
+     "SAH"
+    ]
+   },
+   {
+    "id": "waf",
+    "p": [
+     "SEN",
+     "GLD",
+     "LAG",
+     "SOK"
+    ]
+   },
+   {
+    "id": "caf",
+    "p": [
+     "CGO",
+     "LUA",
+     "KEN",
+     "ZAN",
+     "MOZ",
+     "TAN"
+    ]
+   },
+   {
+    "id": "saf",
+    "p": [
+     "CPT",
+     "NAT",
+     "TRV",
+     "KAL"
+    ]
+   },
+   {
+    "id": "usea",
+    "p": [
+     "NEN",
+     "NYC",
+     "RIC"
+    ]
+   },
+   {
+    "id": "miss",
+    "p": [
+     "NOL",
+     "CIN",
+     "STL"
+    ]
+   },
+   {
+    "id": "fwst",
+    "p": [
+     "PLN",
+     "ORG",
+     "SFO",
+     "TEX"
+    ]
+   },
+   {
+    "id": "cana",
+    "p": [
+     "QUE",
+     "TOR",
+     "RUP",
+     "ARC"
+    ]
+   },
+   {
+    "id": "mexi",
+    "p": [
+     "CHH",
+     "MEX",
+     "YUC",
+     "GUA",
+     "HAV",
+     "HAI",
+     "JAM"
+    ]
+   },
+   {
+    "id": "ande",
+    "p": [
+     "BOG",
+     "CCS",
+     "QUI",
+     "LIM",
+     "AMI"
+    ]
+   },
+   {
+    "id": "braz",
+    "p": [
+     "BLM",
+     "BAH",
+     "RIO",
+     "POA"
+    ]
+   },
+   {
+    "id": "plat",
+    "p": [
+     "ASU",
+     "MVD",
+     "BUE",
+     "COR",
+     "LPZ",
+     "SCL",
+     "PAT"
+    ]
+   },
+   {
+    "id": "grnl",
+    "p": [
+     "GRL"
+    ]
+   }
+  ]
  }
 }
