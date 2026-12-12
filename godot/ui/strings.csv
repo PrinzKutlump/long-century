@@ -17,3 +17,19 @@ UI_MEDIUM,Medium
 UI_LARGE,Large
 UI_TEXT_125,125%
 UI_TEXT_150,150%
+TRADE_TITLE,Trade
+TRADE_IMPORTS,Imports %s a month
+TRADE_EXPORTS,Exports %s a month
+RESEARCH_TITLE,Research
+RESEARCH_MONTHLY_POINTS,Research points %.1f a month
+RESEARCH_BANKED_POINTS,Banked %d points
+RESEARCH_KNOWN,Known studies %d
+RESEARCH_IDLE,The scholars sit idle.
+RESEARCH_CURRENT,Under way %s
+RESEARCH_QUEUE,Queue (%d of %d)
+RESEARCH_REMOVE,Remove
+RESEARCH_FIRST,This study is already first.
+RESEARCH_LAST,This study is already last.
+RESEARCH_UP,Move up
+RESEARCH_DOWN,Move down
+RESEARCH_ORDERS_UNAVAILABLE,Research orders are unavailable in this campaign view.
