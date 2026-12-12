@@ -19912,7 +19912,9 @@
    "LON": {
     "dock": 1,
     "exchange": 1,
-    "bank": 1
+    "bank": 1,
+    "uni": 1,
+    "hosp": 1
    },
    "MID": {
     "bank": 1
@@ -19920,27 +19922,38 @@
    "SCO": {
     "bank": 1
    },
+   "IRE": {
+    "irr": 3
+   },
    "PAR": {
     "exchange": 1,
     "customs": 2,
     "dock": 1,
-    "bank": 2
+    "bank": 2,
+    "uni": 1,
+    "hosp": 1,
+    "irr": 3
    },
    "LYO": {
-    "bank": 2
+    "bank": 2,
+    "irr": 3,
+    "minew": 3
    },
    "BDX": {
     "customs": 2,
     "bank": 2,
-    "power": 2
+    "power": 2,
+    "irr": 3
    },
    "MRS": {
     "customs": 2,
     "bank": 2,
-    "power": 2
+    "power": 2,
+    "irr": 3
    },
    "LOR": {
-    "bank": 2
+    "bank": 2,
+    "minew": 3
    },
    "ALG": {
     "bank": 2
@@ -19949,14 +19962,17 @@
     "exchange": 1,
     "telegraph": 1,
     "bank": 2,
-    "power": 2
+    "power": 2,
+    "uni": 1,
+    "hosp": 1
    },
    "CAT": {
     "customs": 2,
     "silo": 1,
     "power": 2,
     "telegraph": 1,
-    "bank": 2
+    "bank": 2,
+    "irr": 3
    },
    "AND": {
     "customs": 2,
@@ -19964,12 +19980,15 @@
     "telegraph": 1,
     "silo": 1,
     "school": 1,
-    "bank": 2
+    "bank": 2,
+    "irr": 3
    },
    "GLC": {
     "customs": 2,
     "telegraph": 1,
-    "bank": 2
+    "bank": 2,
+    "irr": 3,
+    "minew": 3
    },
    "LIS": {
     "customs": 2,
@@ -19979,7 +19998,10 @@
     "telegraph": 1,
     "power": 2,
     "court": 2,
-    "bank": 1
+    "bank": 1,
+    "uni": 2,
+    "hosp": 2,
+    "irr": 3
    },
    "HOL": {
     "exchange": 1,
@@ -19987,7 +20009,10 @@
     "bank": 2,
     "power": 2,
     "telegraph": 1,
-    "dock": 1
+    "dock": 1,
+    "uni": 1,
+    "hosp": 1,
+    "irr": 3
    },
    "BRU": {
     "customs": 2,
@@ -20006,21 +20031,31 @@
     "theatre": 2,
     "water": 2,
     "coal": 2,
-    "arsenal": 1
+    "arsenal": 1,
+    "uni": 2,
+    "hosp": 2,
+    "irr": 3,
+    "minew": 3
    },
    "BER": {
     "exchange": 1,
-    "bank": 2
+    "bank": 2,
+    "uni": 1,
+    "hosp": 1,
+    "irr": 3
    },
    "RHN": {
-    "bank": 2
+    "bank": 2,
+    "irr": 1,
+    "minew": 3
    },
    "SIL": {
     "bank": 1
    },
    "KON": {
     "customs": 2,
-    "bank": 2
+    "bank": 2,
+    "irr": 3
    },
    "PSN": {
     "customs": 2,
@@ -20037,12 +20072,16 @@
     "press": 2,
     "barracks": 1,
     "police": 1,
-    "bank": 2
+    "bank": 2,
+    "uni": 2,
+    "hosp": 3,
+    "irr": 3
    },
    "DRE": {
     "silo": 1,
     "police": 1,
-    "bank": 1
+    "bank": 1,
+    "minew": 3
    },
    "MUN": {
     "police": 1,
@@ -20055,7 +20094,10 @@
     "barracks": 2,
     "telegraph": 2,
     "power": 1,
-    "bank": 1
+    "bank": 1,
+    "uni": 2,
+    "hosp": 2,
+    "irr": 3
    },
    "STU": {
     "silo": 2,
@@ -20065,7 +20107,10 @@
     "barracks": 1,
     "exchange": 1,
     "telegraph": 1,
-    "bank": 2
+    "bank": 2,
+    "uni": 2,
+    "hosp": 3,
+    "irr": 3
    },
    "COP": {
     "customs": 2,
@@ -20077,7 +20122,10 @@
     "bank": 2,
     "telegraph": 2,
     "coal": 1,
-    "court": 1
+    "court": 1,
+    "uni": 2,
+    "hosp": 2,
+    "irr": 3
    },
    "SLH": {
     "customs": 2,
@@ -20085,18 +20133,25 @@
     "barracks": 2,
     "power": 1,
     "bank": 2,
-    "telegraph": 2
+    "telegraph": 2,
+    "uni": 1,
+    "irr": 3
    },
    "VIE": {
     "exchange": 1,
-    "bank": 2
+    "bank": 2,
+    "uni": 1,
+    "hosp": 2,
+    "minew": 3
    },
    "BOH": {
     "court": 1,
     "bank": 2,
     "telegraph": 1,
     "exchange": 1,
-    "power": 1
+    "power": 1,
+    "irr": 3,
+    "minew": 3
    },
    "HUN": {
     "bank": 2,
@@ -20104,7 +20159,9 @@
     "power": 2,
     "telegraph": 1,
     "silo": 2,
-    "school": 1
+    "school": 1,
+    "hosp": 2,
+    "irr": 3
    },
    "TRS": {
     "bank": 2,
@@ -20113,30 +20170,39 @@
     "barracks": 1,
     "depot": 3,
     "power": 2,
-    "school": 1
+    "school": 1,
+    "hosp": 1,
+    "irr": 3,
+    "minew": 3
    },
    "GAL": {
     "bank": 2,
     "court": 1,
-    "power": 1
+    "power": 1,
+    "irr": 3
    },
    "LOM": {
     "customs": 2,
     "court": 1,
     "telegraph": 1,
-    "bank": 2
+    "bank": 2,
+    "irr": 3
    },
    "CRO": {
     "customs": 2,
     "bank": 2,
-    "power": 2
+    "power": 2,
+    "irr": 3
    },
    "PIE": {
     "customs": 2,
     "exchange": 1,
     "telegraph": 1,
     "bank": 2,
-    "dock": 1
+    "dock": 1,
+    "uni": 1,
+    "hosp": 2,
+    "irr": 3
    },
    "TUS": {
     "customs": 2,
@@ -20144,7 +20210,10 @@
     "telegraph": 1,
     "power": 2,
     "bank": 2,
-    "silo": 1
+    "silo": 1,
+    "uni": 1,
+    "hosp": 1,
+    "irr": 3
    },
    "ROM": {
     "customs": 2,
@@ -20152,7 +20221,9 @@
     "silo": 1,
     "police": 1,
     "court": 1,
-    "bank": 2
+    "bank": 2,
+    "hosp": 2,
+    "irr": 3
    },
    "NAP": {
     "customs": 2,
@@ -20163,11 +20234,15 @@
     "power": 2,
     "bank": 2,
     "water": 1,
-    "coal": 1
+    "coal": 1,
+    "uni": 2,
+    "hosp": 2,
+    "irr": 3
    },
    "PAL": {
     "customs": 2,
-    "bank": 2
+    "bank": 2,
+    "irr": 3
    },
    "STO": {
     "exchange": 1,
@@ -20184,7 +20259,11 @@
     "depot": 3,
     "water": 2,
     "coal": 1,
-    "school": 2
+    "school": 2,
+    "uni": 2,
+    "hosp": 2,
+    "irr": 3,
+    "minew": 3
    },
    "NOR": {
     "customs": 2,
@@ -20192,22 +20271,31 @@
     "power": 2,
     "bank": 2,
     "exchange": 1,
-    "depot": 1
+    "depot": 1,
+    "uni": 1,
+    "hosp": 1,
+    "irr": 3
    },
    "FIN": {
-    "bank": 2
+    "bank": 2,
+    "irr": 3
    },
    "SPB": {
     "exchange": 1,
     "customs": 2,
     "bank": 2,
-    "dock": 1
+    "dock": 1,
+    "uni": 1,
+    "hosp": 1,
+    "irr": 3
    },
    "MOS": {
-    "bank": 2
+    "bank": 2,
+    "irr": 3
    },
    "UKR": {
-    "bank": 2
+    "bank": 2,
+    "irr": 3
    },
    "MSK": {
     "bank": 2
@@ -20216,27 +20304,34 @@
     "bank": 2
    },
    "KAZ": {
-    "bank": 2
+    "bank": 2,
+    "irr": 3
    },
    "ODE": {
     "bank": 2,
     "customs": 1
    },
    "URA": {
-    "bank": 2
+    "bank": 2,
+    "irr": 3
    },
    "TIF": {
     "bank": 2
    },
    "OMS": {
     "bank": 2,
-    "customs": 1
+    "customs": 1,
+    "irr": 3,
+    "minew": 3
    },
    "IRK": {
-    "bank": 2
+    "bank": 2,
+    "irr": 3,
+    "minew": 3
    },
    "ORE": {
-    "bank": 2
+    "bank": 2,
+    "irr": 3
    },
    "BKH": {
     "bank": 2
@@ -20245,27 +20340,36 @@
     "exchange": 1,
     "customs": 2,
     "power": 2,
-    "bank": 1
+    "bank": 1,
+    "uni": 1,
+    "hosp": 1,
+    "irr": 3
    },
    "SOF": {
-    "bank": 1
+    "bank": 1,
+    "irr": 3
    },
    "SAL": {
     "customs": 2,
     "telegraph": 1,
-    "bank": 2
+    "bank": 2,
+    "irr": 3
    },
    "BSN": {
     "customs": 1,
     "telegraph": 1,
-    "bank": 2
+    "bank": 2,
+    "irr": 3
    },
    "SRB": {
     "school": 2,
     "silo": 2,
     "barracks": 1,
     "depot": 3,
-    "court": 1
+    "court": 1,
+    "uni": 3,
+    "hosp": 3,
+    "irr": 3
    },
    "BUC": {
     "customs": 2,
@@ -20279,19 +20383,24 @@
     "power": 2,
     "barracks": 3,
     "press": 2,
-    "arsenal": 1
+    "arsenal": 1,
+    "uni": 2,
+    "hosp": 2,
+    "irr": 3
    },
    "ATH": {
     "customs": 2,
     "school": 2,
     "police": 1,
     "court": 1,
-    "depot": 1
+    "depot": 1,
+    "irr": 3
    },
    "SMY": {
     "customs": 2,
     "telegraph": 1,
-    "bank": 2
+    "bank": 2,
+    "irr": 3
    },
    "ANK": {
     "telegraph": 1,
@@ -20299,26 +20408,37 @@
    },
    "ERZ": {
     "customs": 2,
-    "bank": 2
+    "bank": 2,
+    "irr": 3
    },
    "DAM": {
     "customs": 2,
     "telegraph": 1,
-    "bank": 1
+    "bank": 1,
+    "irr": 3
    },
    "BAG": {
-    "bank": 1
+    "bank": 1,
+    "minew": 3
    },
    "MEC": {
-    "customs": 2
+    "customs": 2,
+    "irr": 3
    },
    "CAI": {
     "customs": 2,
     "school": 1,
-    "silo": 1
+    "silo": 1,
+    "uni": 1,
+    "hosp": 1,
+    "irr": 3
+   },
+   "ASW": {
+    "irr": 2
    },
    "KHA": {
-    "telegraph": 1
+    "telegraph": 1,
+    "irr": 3
    },
    "TRP": {
     "police": 1,
@@ -20329,34 +20449,47 @@
    },
    "TEH": {
     "customs": 2,
-    "school": 1
+    "school": 1,
+    "uni": 1,
+    "hosp": 1,
+    "irr": 2
+   },
+   "SHI": {
+    "minew": 1
    },
    "KAB": {
     "bank": 2
    },
    "YEM": {
     "customs": 2,
-    "court": 1
+    "court": 1,
+    "irr": 3
    },
    "CAL": {
-    "bank": 1
+    "bank": 1,
+    "irr": 3
    },
    "DEL": {
     "court": 1,
-    "bank": 1
+    "bank": 1,
+    "irr": 3
    },
    "MDR": {
-    "bank": 1
+    "bank": 1,
+    "irr": 3
    },
    "BOM": {
     "depot": 1,
-    "bank": 1
+    "bank": 1,
+    "irr": 3
    },
    "NAG": {
-    "bank": 1
+    "bank": 1,
+    "irr": 3
    },
    "HYD": {
-    "bank": 1
+    "bank": 1,
+    "irr": 3
    },
    "LAH": {
     "bank": 1
@@ -20365,12 +20498,20 @@
     "court": 1,
     "silo": 2,
     "school": 2,
-    "police": 1
+    "police": 1,
+    "uni": 2,
+    "hosp": 2,
+    "irr": 3
    },
    "PES": {
     "police": 2,
     "court": 1,
-    "exchange": 1
+    "exchange": 1,
+    "uni": 1,
+    "hosp": 1
+   },
+   "NEP": {
+    "irr": 1
    },
    "ASM": {
     "bank": 1
@@ -20378,27 +20519,39 @@
    "PEK": {
     "exchange": 1,
     "bank": 1,
-    "dock": 1
+    "dock": 1,
+    "uni": 1,
+    "hosp": 1,
+    "irr": 3,
+    "minew": 3
    },
    "MUK": {
     "bank": 1
    },
+   "JIN": {
+    "irr": 3
+   },
    "NAN": {
     "customs": 2,
     "telegraph": 1,
-    "bank": 1
+    "bank": 1,
+    "irr": 3
    },
    "WUH": {
-    "bank": 1
+    "bank": 1,
+    "irr": 3
    },
    "CAN": {
-    "bank": 1
+    "bank": 1,
+    "irr": 3
    },
    "FUZ": {
-    "bank": 1
+    "bank": 1,
+    "irr": 3
    },
    "KUN": {
-    "bank": 1
+    "bank": 1,
+    "irr": 3
    },
    "XIA": {
     "bank": 1
@@ -20417,17 +20570,23 @@
    },
    "EDO": {
     "power": 2,
-    "exchange": 1
+    "exchange": 1,
+    "uni": 1,
+    "hosp": 1,
+    "irr": 3
    },
    "OSA": {
-    "telegraph": 1
+    "telegraph": 1,
+    "irr": 3
    },
    "KYU": {
     "customs": 1,
-    "power": 1
+    "power": 1,
+    "irr": 3
    },
    "TOH": {
-    "telegraph": 1
+    "telegraph": 1,
+    "irr": 3
    },
    "BKK": {
     "customs": 2,
@@ -20436,7 +20595,10 @@
     "court": 2,
     "exchange": 1,
     "depot": 2,
-    "police": 2
+    "police": 2,
+    "uni": 2,
+    "hosp": 2,
+    "irr": 3
    },
    "MLY": {
     "bank": 2,
@@ -20446,11 +20608,14 @@
     "bank": 2,
     "telegraph": 1,
     "coal": 1,
-    "customs": 1
+    "customs": 1,
+    "irr": 3
    },
    "SUM": {
     "customs": 2,
-    "bank": 2
+    "bank": 2,
+    "irr": 3,
+    "minew": 3
    },
    "JAV": {
     "customs": 2,
@@ -20459,13 +20624,16 @@
     "telegraph": 1,
     "police": 2,
     "court": 1,
-    "power": 1
+    "power": 1,
+    "hosp": 2,
+    "irr": 3
    },
    "MNL": {
     "court": 1,
     "customs": 2,
     "bank": 2,
-    "silo": 1
+    "silo": 1,
+    "irr": 3
    },
    "SYD": {
     "bank": 1
@@ -20480,14 +20648,16 @@
    },
    "SEN": {
     "coal": 1,
-    "bank": 2
+    "bank": 2,
+    "irr": 3
    },
    "GLD": {
     "bank": 2,
     "coal": 1
    },
    "SOK": {
-    "bank": 1
+    "bank": 1,
+    "irr": 2
    },
    "CGO": {
     "bank": 2
@@ -20495,7 +20665,8 @@
    "LUA": {
     "customs": 2,
     "telegraph": 1,
-    "silo": 1
+    "silo": 1,
+    "irr": 3
    },
    "MOZ": {
     "customs": 2,
@@ -20503,7 +20674,9 @@
     "telegraph": 1,
     "silo": 2,
     "police": 1,
-    "school": 3
+    "school": 3,
+    "hosp": 2,
+    "irr": 3
    },
    "CPT": {
     "bank": 1
@@ -20512,17 +20685,23 @@
     "depot": 3,
     "barracks": 3,
     "arsenal": 2,
-    "exchange": 1
+    "exchange": 1,
+    "uni": 2,
+    "hosp": 2,
+    "irr": 3,
+    "minew": 3
    },
    "ZAN": {
     "customs": 2,
     "police": 1,
     "court": 1,
     "telegraph": 1,
-    "silo": 1
+    "silo": 1,
+    "irr": 3
    },
    "KEN": {
-    "bank": 2
+    "bank": 2,
+    "irr": 3
    },
    "ADD": {
     "bank": 1
@@ -20532,21 +20711,28 @@
     "coal": 1
    },
    "NEN": {
-    "bank": 1
+    "bank": 1,
+    "irr": 3
    },
    "NYC": {
     "exchange": 1,
     "dock": 1,
-    "bank": 1
+    "bank": 1,
+    "uni": 1,
+    "hosp": 1,
+    "minew": 3
    },
    "RIC": {
-    "bank": 1
+    "bank": 1,
+    "irr": 3
    },
    "NOL": {
-    "bank": 1
+    "bank": 1,
+    "irr": 3
    },
    "CIN": {
-    "bank": 2
+    "bank": 2,
+    "irr": 3
    },
    "STL": {
     "bank": 1
@@ -20559,7 +20745,8 @@
     "bank": 1
    },
    "QUE": {
-    "bank": 1
+    "bank": 1,
+    "irr": 1
    },
    "TOR": {
     "bank": 1
@@ -20576,30 +20763,39 @@
     "school": 3,
     "silo": 2,
     "power": 2,
-    "bank": 2
+    "bank": 2,
+    "uni": 2,
+    "hosp": 2,
+    "irr": 3,
+    "minew": 3
    },
    "CHH": {
     "customs": 2,
     "telegraph": 1,
     "court": 1,
-    "bank": 1
+    "bank": 1,
+    "irr": 3
    },
    "SFO": {
     "telegraph": 1,
     "court": 1,
     "customs": 1,
-    "bank": 1
+    "bank": 1,
+    "irr": 3,
+    "minew": 3
    },
    "YUC": {
     "customs": 2,
     "telegraph": 1,
     "court": 1,
-    "bank": 1
+    "bank": 1,
+    "irr": 3
    },
    "TEX": {
     "telegraph": 1,
     "court": 1,
-    "bank": 1
+    "bank": 1,
+    "minew": 3
    },
    "GUA": {
     "silo": 2,
@@ -20613,12 +20809,16 @@
     "telegraph": 2,
     "bank": 2,
     "theatre": 1,
-    "college": 1
+    "college": 1,
+    "uni": 2,
+    "hosp": 3,
+    "irr": 3
    },
    "HAV": {
     "telegraph": 1,
     "customs": 1,
-    "bank": 2
+    "bank": 2,
+    "irr": 3
    },
    "HAI": {
     "customs": 2,
@@ -20626,7 +20826,10 @@
     "barracks": 1,
     "depot": 2,
     "silo": 1,
-    "exchange": 1
+    "exchange": 1,
+    "uni": 3,
+    "hosp": 2,
+    "irr": 3
    },
    "JAM": {
     "bank": 1
@@ -20644,19 +20847,27 @@
     "police": 1,
     "bank": 2,
     "theatre": 2,
-    "power": 1
+    "power": 1,
+    "uni": 2,
+    "hosp": 2,
+    "irr": 3,
+    "minew": 3
    },
    "CCS": {
     "customs": 2,
     "school": 3,
     "silo": 1,
     "barracks": 1,
-    "depot": 2
+    "depot": 2,
+    "uni": 2,
+    "hosp": 1,
+    "irr": 3
    },
    "QUI": {
     "school": 2,
     "customs": 2,
-    "depot": 1
+    "depot": 1,
+    "irr": 3
    },
    "LIM": {
     "customs": 2,
@@ -20670,14 +20881,21 @@
     "arsenal": 2,
     "bank": 2,
     "theatre": 2,
-    "power": 1
+    "power": 1,
+    "uni": 2,
+    "hosp": 3,
+    "irr": 3,
+    "minew": 3
    },
    "LPZ": {
     "customs": 2,
     "police": 1,
     "silo": 1,
     "school": 1,
-    "depot": 2
+    "depot": 2,
+    "uni": 2,
+    "hosp": 2,
+    "minew": 3
    },
    "SCL": {
     "school": 3,
@@ -20695,7 +20913,11 @@
     "arsenal": 1,
     "worship": 1,
     "bank": 2,
-    "theatre": 1
+    "theatre": 1,
+    "uni": 3,
+    "hosp": 3,
+    "irr": 3,
+    "minew": 3
    },
    "BUE": {
     "customs": 2,
@@ -20707,7 +20929,10 @@
     "telegraph": 1,
     "exchange": 1,
     "power": 2,
-    "bank": 1
+    "bank": 1,
+    "uni": 2,
+    "hosp": 2,
+    "irr": 3
    },
    "COR": {
     "customs": 2,
@@ -20715,7 +20940,8 @@
     "silo": 1,
     "telegraph": 2,
     "power": 2,
-    "bank": 1
+    "bank": 1,
+    "irr": 3
    },
    "ASU": {
     "barracks": 1,
@@ -20727,7 +20953,10 @@
     "depot": 2,
     "silo": 2,
     "court": 2,
-    "exchange": 1
+    "exchange": 1,
+    "uni": 2,
+    "hosp": 3,
+    "irr": 3
    },
    "RIO": {
     "exchange": 1,
@@ -20737,7 +20966,11 @@
     "silo": 2,
     "court": 2,
     "power": 1,
-    "bank": 2
+    "bank": 2,
+    "uni": 1,
+    "hosp": 1,
+    "irr": 3,
+    "minew": 3
    },
    "BAH": {
     "customs": 2,
@@ -20745,13 +20978,15 @@
     "court": 1,
     "silo": 2,
     "school": 1,
-    "bank": 1
+    "bank": 1,
+    "irr": 3
    },
    "POA": {
     "telegraph": 1,
     "customs": 2,
     "court": 1,
-    "bank": 2
+    "bank": 2,
+    "irr": 3
    },
    "BLM": {
     "telegraph": 2,
