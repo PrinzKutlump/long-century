@@ -1,6 +1,8 @@
 {
  "id": "B193",
  "ask": "GD15b-3: regional dispatches, Wichale and Brazil (regional.js 59-82); part 3 of #1055",
- "status": "unverified",
- "note": "from planner, split of #1055, 11 Dec 2026"
+ "status": "done",
+ "note": "done 12 Dec 2026: merged as PR 1111 (#1079, squash 0c0f8c5); Wichale and Brazil dispatches on main, 12 RegionalDispatchTests pass in CI",
+ "done": "2026-12-12",
+ "nosrc": true
 }
