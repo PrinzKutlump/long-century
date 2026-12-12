@@ -1,0 +1,6 @@
+{
+ "id": "B212",
+ "ask": "Fix quick-tier failure: EventsMonth enumerates the live EVENTS list while History.Dispatch adds rows to it (Collection was modified), test HistoricalCardsOpenAndApplyTheChosenOption",
+ "status": "unverified",
+ "note": "from planner, 12 Dec 2026, failing quick check on main-based PRs"
+}
