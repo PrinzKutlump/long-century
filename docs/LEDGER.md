@@ -3,7 +3,7 @@
 Generated from docs/ledger/*.json by tools/ledger.py. Do not edit by hand.
 Rules: docs/DEV_WORKFLOW.md section 'Feature ledger'. Done rows stay forever for later audits.
 
-Totals: done 92, partial 25, missing 9, unverified 127, closed 2  (audited 2026-11-25)
+Totals: done 96, partial 25, missing 9, unverified 123, closed 2  (audited 2026-11-25)
 
 ## A. Devlet-i Aliyye asks (Ottoman 1911+ game) as carried into the Long Century
 
@@ -208,7 +208,7 @@ Totals: done 92, partial 25, missing 9, unverified 127, closed 2  (audited 2026-
 | B162 | GD23b: Port the guide, news and ledger pages to Godot (split from GD23 #756) | done | ticket merged (PR merged on main, planner audit 12 Dec 2026) | 12 Dec 2026 |
 | B163 | Owner request #953: Complete all military task (Godot port), start from Codex; existing work #912, #933, #936-#939 closed, #754 and #1002 open; no new feature scope | unverified | from owner, project thread, 11 Dec 2026; #953 (ticket #1007) |  |
 | B164 | Owner (11 Dec 2026, project thread): cancel Codex and DeepSeek pay-as-you-go; use OpenCode Go as the bulk code writer (DeepSeek-family models); Claude is supervisor and auditor; Codex no longer a worker or reviewer | done | from owner, project thread, 11 Dec 2026; merged PR #1026 (ticket #1024); Codex role corrected by B166 | 2026-12-11 |
-| B165 | Extra automatic CI checks on worker PRs (Agent: opencode or deepseek): seed-7 hash lines, ticket Files list, diff size up to 300 lines, no nation-tag branch, line length up to 300 | unverified | from owner approved via coordinator, project thread, 11 Dec 2026; ticket for B165 |  |
+| B165 | Extra automatic CI checks on worker PRs (Agent: opencode or deepseek): seed-7 hash lines, ticket Files list, diff size up to 300 lines, no nation-tag branch, line length up to 300 | done | Done: worker checks merged in PR 1030 (11 Dec); ticket #1029. | 2026-12-12 |
 | B166 | Owner (11 Dec 2026, 05:42 UTC, via coordinator): not subscribed to OpenCode Go yet. Codex and DeepSeek stay active as workers until their credits drain, then OpenCode takes over. Claude still reviews all PRs; queue order unchanged. Corrects B164 on Codex. | done | from owner via coordinator, project thread, 11 Dec 2026; merged PR #1033 (ticket #1032) | 2026-12-11 |
 | B167 | Owner (11 Dec 2026, project thread via coordinator): "Send some port work to codex". Route GD14 remainder (#747, split #1019 to #1022), then GD15 #748 and GD16 #749, to Codex. DeepSeek keeps #978, #757, GD17 and screens. | done | ticket #1038; PR for #1038 updates docs/DEEPSEEK_PORT_PROMPT.md, docs/CODEX_PROMPT.md and labels | 2026-12-11 |
 | B168 | Owner (11 Dec 2026, 08:51 UTC, project thread): "Approve split" for #747 (GD14). Part 1 stays on #747: six panic events with relief choices, Gold Standard, New Deal. Part 2 is #1044: Zollverein, Polish Uprising, Meiji, Congo reform, Washington Naval Conference. | done | ticket #1044 closed by PR #1047 (part 2); part 1 is #747 | PR #1047 merged 11 Dec 2026 09:59 UTC ("Closes #1044"): five political dispatches in sim/LongCentury.Sim/History.PoliticalDecisions.cs, tests in HistoryEngineTests.PoliticalDispatchesApplyTheirReferenceEffects |
@@ -221,7 +221,7 @@ Totals: done 92, partial 25, missing 9, unverified 127, closed 2  (audited 2026-
 | B175 | GD15e: port the Great War exits (separate peace, armistice, wear and player choices) with state-transition tests; part 4 of #748 | unverified | from planner, split of #748, 11 Dec 2026 |  |
 | B176 | GD15f: port Great War monthly processing and conferences, finish the orchestration, record parent acceptance evidence for #748; part 5 of #748 | unverified | from planner, split of #748, 11 Dec 2026 |  |
 | B177 | GD16a: port build.js (buildings) to C# Buildings.cs; part 1 of #749 | unverified | from planner, split of #749, 11 Dec 2026 |  |
-| B178 | GD16b: port ai.js budget and campaign.js to C#; part 2 of #749 | unverified | from planner, split of #749, 11 Dec 2026 |  |
+| B178 | GD16b: port ai.js budget and campaign.js to C#; part 2 of #749 | done | Done: GD16b ported in #1064 (closed); parent #749 stays open for the other parts. | 2026-12-12 |
 | B179 | GD19a: province sheet and tooltips in Godot; part 1 of #752 | unverified | from planner, split of #752, 11 Dec 2026 |  |
 | B180 | GD19b: nation sheet in Godot; part 2 of #752 | unverified | from planner, split of #752, 11 Dec 2026 |  |
 | B181 | GD22a: build mode in Godot; part 1 of #755 | unverified | from planner, split of #755, 11 Dec 2026 |  |
@@ -235,7 +235,7 @@ Totals: done 92, partial 25, missing 9, unverified 127, closed 2  (audited 2026-
 | B189 | GD29b: Godot parity audit of done ledger rows, B100 and later; part 2 of #762 | unverified | from planner, split of #762, 11 Dec 2026 |  |
 | B190 | Planner: pre-split all remaining Godot port tickets so no worker asks the owner about splits; owner ask (Tipu, 11 Dec 2026 12:51 UTC) | done | done 11 Dec 2026: planner split merged in PR 1077 (e705c57) | 2026-12-11 |
 | B191 | GD15b-1: regional dispatches, Lahore Settlement and Revenue and Sovereignty (regional.js 41-52); part 1 of #1055 | done | done 11 Dec 2026: Lahore Settlement and Revenue and Sovereignty dispatches merged in PR 1084 (aeccc5d) | 2026-12-11 |
-| B192 | GD15b-2: regional dispatches, Bombay, the depot option and Independent Finances (regional.js 19-40 and 53-58), after GD16a; part 2 of #1055 | unverified | from planner, split of #1055, 11 Dec 2026 |  |
+| B192 | GD15b-2: regional dispatches, Bombay, the depot option and Independent Finances (regional.js 19-40 and 53-58), after GD16a; part 2 of #1055 | done | Done: GD15b-2 ported in #1081 (closed). | 2026-12-12 |
 | B193 | GD15b-3: regional dispatches, Wichale and Brazil (regional.js 59-82); part 3 of #1055 | done | from planner, split of #1055, 11 Dec 2026 | 2026-12-12 |
 | B194 | GD15b-4: regional dispatches, Siam and Pacific (regional.js 83-125); part 4 of #1055 | done | PR 1137 merged; ticket #1080 closed | 2026-12-12 |
 | B195 | Planner: split GD15b regional dispatches into four parts (#1078 to #1081) | done | done 11 Dec 2026: split merged in PR 1083 (c29ca2b), tickets #1078 to #1081 | 2026-12-11 |
@@ -261,7 +261,7 @@ Totals: done 92, partial 25, missing 9, unverified 127, closed 2  (audited 2026-
 | B216 | Owner (12 Dec 2026, coordinator): follow-ups to B211. Drop the for:codex routing from agent-dispatch.yml; pool doc no longer lists worker-label checks | done | ticket closed; PR merged on main (planner audit, 12 Dec 2026) | 12 Dec 2026 |
 | B217 | Owner (12 Dec 2026): six Codex tasks finished locally but never pushed or opened PRs; the brief must end each task with a pushed t/ branch and a PR that passes coord (ticket #1151) | done | ticket closed; PR merged on main (planner audit, 12 Dec 2026) | 12 Dec 2026 |
 | B218 | Owner (12 Dec 2026, 'Keep auto review and merge to stop blockage'): planner and coordinator review and squash-merge green, reviewed PRs on a schedule without per-PR approval; the rule is written in docs/COORDINATION.md. Not a game change; seed-7 hash unchanged. | done | ticket closed; PR merged on main (planner audit, 12 Dec 2026) | 12 Dec 2026 |
-| B219 | Owner (12 Dec 2026, Merge and split): create backlog tickets for live wiring of the six Codex port drafts (planner ticket #1177) | unverified | from owner card via coordinator, 12 Dec 2026 |  |
+| B219 | Owner (12 Dec 2026, Merge and split): create backlog tickets for live wiring of the six Codex port drafts (planner ticket #1177) | done | Done: backlog tickets #1171 to #1176 created by the planner (#1177 split). | 2026-12-12 |
 | B220 | GD28b: live unit hookup and GPU timing (split from #1072, ticket #1171) | unverified | from planner, split of #1072, 12 Dec 2026 |  |
 | B221 | GD23c: live event and dispatch wiring (split from #1003, ticket #1172) | unverified | from planner, split of #1003, 12 Dec 2026 |  |
 | B222 | GD22b: live build commands, rail data and Works page (split from #1067, ticket #1173) | unverified | from planner, split of #1067, 12 Dec 2026 |  |
