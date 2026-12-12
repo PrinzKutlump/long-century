@@ -14,8 +14,8 @@ func _initialize() -> void:
 
 func _run() -> void:
 	var fixture: Variant = JSON.parse_string(FileAccess.get_file_as_string(FIXTURE))
-	if not fixture is Dictionary:
-		push_error("Campaign view fixture could not be read")
+	if not fixture is Dictionary or not fixture.has_all(["politics", "diplomacy", "world"]):
+		push_error("Expanded campaign view fixture could not be read")
 		quit(1)
 		return
 	for target in [Vector2i(915, 412), Vector2i(640, 360)]:
@@ -58,15 +58,10 @@ func _check_layout(target: Vector2i, text_scale: float, fixture: Dictionary) -> 
 	_expect(_has_line(politics, "Conservative: 38%"), context + ": last election share")
 	_expect(_has_line(politics, "Franchise: Universal male"), context + ": franchise")
 	_expect(_has_line(diplomacy, "Infamy: 0.0"), context + ": infamy")
-	if fixture.has("politics"):
-		_expect(_has_line(politics, "No movement threatens the state."), context + ": movements")
-	if fixture.has("diplomacy"):
-		_expect(_has_line(diplomacy, "NED: 4 · Their rating: 3"), context + ": two-way ratings")
-		_expect(_has_line(diplomacy, "PRU: -10 · Their rating: 0"), context + ": negative relations")
-		_expect(_has_line(diplomacy, "Causes for war"), context + ": causes section")
-	else:
-		_expect(_has_line(diplomacy, "NED: 4"), context + ": positive relations")
-		_expect(_has_line(diplomacy, "PRU: -10"), context + ": negative relations")
+	_expect(_has_line(politics, "No movement threatens the state."), context + ": movements")
+	_expect(_has_line(diplomacy, "NED: 4 · Their rating: 3"), context + ": two-way ratings")
+	_expect(_has_line(diplomacy, "PRU: -10 · Their rating: 0"), context + ": negative relations")
+	_expect(_has_line(diplomacy, "Causes for war"), context + ": causes section")
 
 	politics.set_campaign_view({})
 	_expect(not _has_line(politics, "Next election: 39 months"), context + ": stale values")
