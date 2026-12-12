@@ -1,0 +1,108 @@
+#nullable enable
+using System.Collections.Generic;
+using System.Linq;
+using LongCentury.Sim;
+using Xunit;
+
+namespace LongCentury.Tests;
+
+public sealed class CommandTests
+{
+    private static State Campaign() => State.FromCore("""
+        {
+          "t": 24, "player": "AAA", "prov": {},
+          "c": {
+            "AAA": {"alive": true, "bq": [{"id": 1}, {"id": 2}, {"id": 3}]},
+            "BBB": {"alive": true, "debt": 24.5, "tr": 9.5},
+            "CCC": {"alive": false}
+          }
+        }
+        """);
+
+    private static double[] QueueIds(State state) =>
+        ((List<object?>)Helpers.C(state, "AAA")!["bq"]!).Cast<JsObject>().Select(row => (double)row["id"]!).ToArray();
+
+    private static JsObject Order(State state, string actor, string kind)
+    {
+        var command = Commands.IssueCampaignCommand(state, actor);
+        command["kind"] = kind;
+        return command;
+    }
+
+    [Theory]
+    [InlineData("queueMove", "queueRemove")]
+    [InlineData("bqmv", "bqdel")]
+    public void QueueOrdersMoveAndRemoveWithoutReplaying(string move, string remove)
+    {
+        var state = Campaign();
+        var command = Order(state, "AAA", move);
+        command["id"] = 1.0;
+        command["direction"] = 1.0;
+        Assert.Equal("Queue order updated.", Commands.ExecCommand(state, "AAA", command)["txt"]);
+        Assert.Equal(new[] { 2.0, 1.0, 3.0 }, QueueIds(state));
+
+        var beforeReplay = state.FullText();
+        Assert.Equal("This order has expired or already been used.", Commands.ExecCommand(state, "AAA", command)["why"]);
+        Assert.Equal(beforeReplay, state.FullText());
+
+        var removal = Order(state, "AAA", remove);
+        removal["id"] = 1.0;
+        Assert.Equal("Project removed from the queue.", Commands.ExecCommand(state, "AAA", removal)["txt"]);
+        Assert.Equal(new[] { 2.0, 3.0 }, QueueIds(state));
+        Assert.Equal(2.0, state.G["commandSerial"]);
+        Assert.False(state.G.ContainsKey("actorSerial"));
+    }
+
+    [Fact]
+    public void RefusalsDoNotConsumeSerialOrChangeState()
+    {
+        var state = Campaign();
+        var before = state.FullText();
+        var command = Order(state, "AAA", "queueMove");
+        command["id"] = 1.0;
+        command["direction"] = -1.0;
+        Assert.Equal("The project cannot move farther.", Commands.ExecCommand(state, "AAA", command)["why"]);
+        command["direction"] = "1";
+        Assert.Equal("The project cannot move farther.", Commands.ExecCommand(state, "AAA", command)["why"]);
+        command["id"] = 99.0;
+        Assert.Equal("That project is no longer waiting.", Commands.ExecCommand(state, "AAA", command)["why"]);
+        command["kind"] = "unknown";
+        Assert.Equal("Unknown campaign order.", Commands.ExecCommand(state, "AAA", command)["why"]);
+        Assert.Equal(false, Commands.ExecCommand(state, "CCC", command)["ok"]);
+        Assert.Equal(false, Commands.ExecCommand(state, null, null)["ok"]);
+        Assert.Equal(before, state.FullText());
+    }
+
+    [Fact]
+    public void AnotherActorUsesItsOwnSerialAndRepaysOnlyWhatItCanAfford()
+    {
+        var state = Campaign();
+        var result = Commands.ExecCommand(state, "BBB", Order(state, "BBB", "repayall"));
+        Assert.Equal("We repaid £10 of our debt; £15 remains.", result["txt"]);
+        Assert.Equal(9.5, result["paid"]);
+        Assert.Equal(15.0, result["left"]);
+        Assert.Equal(0.0, Helpers.C(state, "BBB")!["tr"]);
+        Assert.Equal(15.0, Helpers.C(state, "BBB")!["debt"]);
+        Assert.Equal(2.0, Commands.IssueCampaignCommand(state, "BBB")["serial"]);
+        Assert.Equal(1.0, Commands.IssueCampaignCommand(state)["serial"]);
+
+        var before = state.FullText();
+        Assert.Equal("The treasury is empty, so nothing can be paid toward the debt.",
+            Commands.ExecCommand(state, "BBB", Order(state, "BBB", "repayall"))["why"]);
+        Assert.Equal(before, state.FullText());
+    }
+
+    [Fact]
+    public void AutomaticCommandsValidateWithoutRecordingSerials()
+    {
+        var state = Campaign();
+        var country = Helpers.C(state, "BBB")!;
+        country["tr"] = 50.0;
+        var command = new JsObject { ["kind"] = "repayall" };
+        Assert.Equal("We repaid £25 of our debt.", Commands.ExecCommand(state, "BBB", command, auto: true)["txt"]);
+        Assert.Equal(25.5, country["tr"]);
+        Assert.Equal("We owe nothing to our creditors.", Commands.ExecCommand(state, "BBB", command, auto: true)["why"]);
+        Assert.False(state.G.ContainsKey("actorSerial"));
+        Assert.False(state.G.ContainsKey("commandSerial"));
+    }
+}

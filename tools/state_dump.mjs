@@ -7,6 +7,7 @@
 //  --start   also write month 0 (the state newGame makes, before any month runs)
 //  --hashes-only  write only hashes.txt, not the JSON files (a 1200-month run is several GB of JSON)
 //  --step NAME --at M  (GD9a #773) also write the full state just before and just after the first call of the month
+//            Use --command-case KIND with --step execCommand to compare a specific order.
 //            function NAME (for example econMonth) during month M: DIR/step-before.json, step-after.json and step.json
 //            (name, month, arguments). Full state = the save fields plus the SAVE_SKIP caches and "ext", without plist.
 // Writes DIR/month-NNNN.json (the canonical core state, spec in docs/PARITY.md) and DIR/hashes.txt in
@@ -30,7 +31,7 @@ export function coreText(saveJsonText) {
 }
 
 export function parseArgs(argv) {
- const options = { player: "SWI", out: null, start: false, hashesOnly: false, step: null, at: null };
+ const options = { player: "SWI", out: null, start: false, hashesOnly: false, step: null, at: null, commandCase: null };
  const positional = [];
  for (let i = 0; i < argv.length; i++) {
   const arg = argv[i];
@@ -40,6 +41,7 @@ export function parseArgs(argv) {
   else if (arg === "--hashes-only") options.hashesOnly = true;
   else if (arg === "--step") options.step = argv[++i];
   else if (arg === "--at") options.at = argv[++i];
+  else if (arg === "--command-case") options.commandCase = argv[++i];
   else if (arg.startsWith("--")) throw new Error("Unknown option: " + arg);
   else positional.push(arg);
  }
@@ -53,12 +55,15 @@ export function parseArgs(argv) {
   if (+options.at >= +months) throw new Error("--at must be before the last month dumped.");
   options.at = +options.at;
  }
+ if (options.commandCase !== null && (options.step !== "execCommand" || !["queueRemove", "queueMove", "repayall"].includes(options.commandCase))) {
+  throw new Error("--command-case expects queueRemove, queueMove or repayall with --step execCommand.");
+ }
  return { ...options, seed: +seed, months: +months, out: options.out || `/tmp/lc_state_dump/seed-${seed}` };
 }
 
 // Runs the game in a vm like century.js and calls onMonth(month, saveJsonText) after each month (and month 0 if start).
 // The month loop is century.js's: cardDefault() for a pending card, advanceCampaign for a living player, else monthTick.
-export function runDump({ seed, months, player, start, step = null, at = null }, onMonth, onStep = () => {}) {
+export function runDump({ seed, months, player, start, step = null, at = null, commandCase = null }, onMonth, onStep = () => {}) {
  // The wrapper only reads the state (JSON.stringify), so the game plays exactly as without it.
  const wrap = step ? `
   if (typeof ${step} !== "function") throw new Error("Not a function: ${step}");
@@ -80,6 +85,24 @@ export function runDump({ seed, months, player, start, step = null, at = null },
   while (G.t < end) {
    if (G.card) cardDefault();
    const month = G.t;
+   if (args.commandCase && month === args.at) {
+    const country = G.c[G.player];
+    if (!country?.alive) throw new Error("A command case needs a living player.");
+    const order = { ...issueCampaignCommand(G.player), kind: args.commandCase };
+    if (order.kind === "repayall") {
+     country.debt = 24.5;
+     country.tr = 9.5;
+    } else {
+     country.bq = [
+      { id: 1, p: country.cap, b: "school" },
+      { id: 2, p: country.cap, b: "port" },
+     ];
+     order.id = 1;
+     order.direction = 1;
+    }
+    const result = execCommand(G.player, order);
+    if (!result.ok) throw new Error(result.why);
+   }
    if (args.player && G.c[args.player].alive) advanceCampaign(month);
    else monthTick();
    if (G.t !== month + 1) throw new Error("Month did not advance: " + dateStr(month));
@@ -88,7 +111,7 @@ export function runDump({ seed, months, player, start, step = null, at = null },
  `;
  const document = { addEventListener() {}, querySelector: () => undefined, createElement: () => ({}), body: { appendChild() {} } };
  const bindings = { console: { log() {} }, performance, window: { addEventListener() {} }, document, PROFILE: false, onMonth,
-  onStep, args: { seed, months, start, at, player: player === "AI" ? null : player } };
+  onStep, args: { seed, months, start, at, commandCase, player: player === "AI" ? null : player } };
  compileFunction(readBuiltSource() + "\n" + harness, Object.keys(bindings))(...Object.values(bindings));
 }
 
