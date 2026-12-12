@@ -1,6 +1,8 @@
 {
  "id": "B207",
  "ask": "Owner (12 Dec 2026, 'Do all that you recommend'): unblock the Godot port chains, keep a ready pool of file-disjoint tickets, test-first answer keys, remove needs-owner from code tickets except GD5 and GD30",
- "status": "unverified",
- "note": "from owner via coordinator, 12 Dec 2026; planner ticket #1119; PR t/b204-unblock-port-chains"
+ "status": "done",
+ "note": "Shipped in PR 1124, ticket #1119 closed on merge (docs/PORT_READY_POOL.md). Audit-gap ticket #1126.",
+ "done": "2026-12-12",
+ "nosrc": true
 }
