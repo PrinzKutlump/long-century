@@ -30,13 +30,29 @@ func show_campaign(view: Dictionary) -> void:
 	var nation: Dictionary = view.get("nation", {})
 	if nation.has("we"):
 		_add_stat("UI_MIL_WAR_EXHAUSTION", tr("UI_MIL_OUT_OF_100") % floori(float(nation.we) + 0.5))
+	if nation.has("recq"):
+		_add_stat("UI_MIL_BEING_RAISED", str(nation.recq.size()))
+
+	for war: Dictionary in view.get("world", {}).get("wars", []):
+		var attackers: Array = war.get("att", [])
+		var defenders: Array = war.get("def", [])
+		if not (player in attackers or player in defenders):
+			continue
+		var is_attacker := player in attackers
+		var opponents: Array = defenders if is_attacker else attackers
+		var score := float(war.get("ws", 0.0)) * (1.0 if is_attacker else -1.0)
+		_add_row(tr("UI_MIL_AT_WAR_WITH") % ", ".join(PackedStringArray(opponents)), str(floori(score + 0.5)))
 
 
 func _add_stat(key: String, value: String) -> void:
+	_add_row(tr(key), value)
+
+
+func _add_row(label: String, value: String) -> void:
 	var row := HBoxContainer.new()
 	row.custom_minimum_size.y = 44
 	var title := Label.new()
-	title.text = tr(key)
+	title.text = label
 	title.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	title.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	row.add_child(title)
