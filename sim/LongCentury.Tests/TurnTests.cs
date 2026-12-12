@@ -106,4 +106,45 @@ public sealed class TurnTests
 
         Assert.Equal(2.0, group["mil"]);
     }
+
+    [Fact]
+    public void AdvanceCampaignStartsTheAgendaBeforeTheMonthAndClosesItAfter()
+    {
+        var country = new JsObject
+        {
+            ["tag"] = "SWI", ["n"] = "Switzerland", ["alive"] = true, ["civ"] = true,
+            ["rel"] = new JsObject(), ["tech"] = new JsObject(), ["reforms"] = new JsObject(),
+            ["stat"] = new JsObject(), ["tr"] = 1000.0, ["cap"] = "ZUR",
+        };
+        var province = new JsObject
+        {
+            ["id"] = "ZUR", ["n"] = "Zurich", ["o"] = "SWI", ["ctl"] = "SWI", ["col"] = 1.0,
+            ["rail"] = 0.0, ["pop"] = 1000.0, ["build"] = new List<object?>(),
+            ["pops"] = new List<object?>(), ["factories"] = new List<object?>(),
+            ["core"] = new List<object?> { "SWI" },
+        };
+        var state = new State(new JsObject
+        {
+            ["t"] = 0.0, ["seed"] = 7.0, ["player"] = "SWI",
+            ["log"] = new List<object?>(), ["msgs"] = new List<object?>(), ["price"] = new JsObject(),
+            ["rank"] = new List<object?> { "SWI" },
+            ["c"] = new JsObject { ["SWI"] = country },
+            ["prov"] = new JsObject { ["ZUR"] = province },
+        });
+
+        var months = 0;
+        var advanced = Turn.AdvanceCampaign(state, () =>
+        {
+            Assert.NotNull(state.G["agenda"]);
+            Assert.NotNull(state.G["cabinetBase"]);
+            months++;
+            state.G["t"] = 1.0;
+        });
+
+        Assert.True(advanced);
+        Assert.Equal(1, months);
+        var agenda = Assert.IsType<JsObject>(state.G["agenda"]);
+        Assert.Equal("SWI", agenda.Get("tag"));
+        Assert.Equal(3, ((List<object?>)agenda["goals"]!).Count);
+    }
 }

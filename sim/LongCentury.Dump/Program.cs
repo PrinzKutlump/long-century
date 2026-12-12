@@ -74,8 +74,8 @@ var start = state.T;
 Dump(start);
 for (var m = 1; m <= months; m++)
 {
-    Turn.Month(state);
-    // Named after the month it stands for, not G.t: until monthTick is ported, G.t does not advance.
+    // The JS harness calls advanceCampaign for a living player and monthTick otherwise (state_dump.mjs line 153).
+    if (!Turn.AdvanceCampaign(state)) Turn.Month(state);
     Dump(start + m);
 }
 File.WriteAllText(Path.Combine(outDir, "hashes.txt"), string.Join("\n", lines) + "\n");

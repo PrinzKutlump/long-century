@@ -21,6 +21,29 @@ public static class Turn
     /// <summary>Makes sure the static constructor has registered this file's steps.</summary>
     public static void Register() { }
 
+    /// <summary>advanceCampaign (src/turn.js): the player's monthly advance around monthTick.</summary>
+    public static bool AdvanceCampaign(State state, bool headless = true,
+        Func<State, string?, JsObject?, bool, JsObject>? execCommand = null) =>
+        AdvanceCampaign(state, () => Month(state, headless, execCommand));
+
+    /// <summary>The campaign wrapper around one month step, in the JS order.</summary>
+    public static bool AdvanceCampaign(State state, Action monthStep)
+    {
+        if (state.Player is null || Helpers.C(state, state.Player) is not { } country ||
+            !Js.Truthy(country.Get("alive")) || Js.Truthy(state.G.Get("card"))) return false;
+        if (state.G.Get("agenda") is not JsObject) Campaign.BeginAgenda(state, country);
+        if (state.G.Get("cabinetBase") is not JsObject cabinet ||
+            !Js.StrictEquals(cabinet.Get("tag"), country.Get("tag")))
+            state.G["cabinetBase"] = Campaign.CabinetSnapshot(state, country);
+        Campaign.PunjabStandingOrders(state, country);
+        monthStep();
+        Campaign.AgendaMonth(state, country);
+        Campaign.PunjabHistoricalOutcome(state, country);
+        Campaign.PunjabChallengeMonth(state, country);
+        Campaign.CabinetYear(state, country);
+        return true;
+    }
+
     public static void Month(State state, bool headless = true,
         Func<State, string?, JsObject?, bool, JsObject>? execCommand = null)
     {
