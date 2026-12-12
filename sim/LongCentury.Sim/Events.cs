@@ -521,9 +521,12 @@ public static partial class Events
         var seen = state.G["ev"] as JsObject ?? new JsObject();
         state.G["ev"] = seen;
         var player = state.Player;
-        foreach (var item in Tables.List("EVENTS"))
+        // JS `for (const e of EVENTS)` walks the live array, so rows added during the loop (History.Dispatch,
+        // FinancialPanic) are visited too. An index loop does the same without the enumerator's "modified" check.
+        var events = Tables.List("EVENTS");
+        for (var index = 0; index < events.Count; index++)
         {
-            var row = (JsObject)item!;
+            var row = (JsObject)events[index]!;
             var id = Js.Str(row.Get("id"));
             var repeat = Js.Truthy(row.Get("repeat"));
             var previous = seen.Get(id);
