@@ -1,5 +1,6 @@
 extends SceneTree
 
+const SHELL = preload("res://ui/shell.tscn")
 const SHEET = preload("res://ui/nation_sheet.gd")
 const FIXTURE := "res://tests/fixtures/campaign_view_seed7.json"
 var _failures := 0
@@ -10,7 +11,11 @@ func _initialize() -> void:
 
 
 func _run() -> void:
-	var view: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(FIXTURE))
+	var view: Variant = JSON.parse_string(FileAccess.get_file_as_string(FIXTURE))
+	if not view is Dictionary:
+		push_error("Missing or invalid CampaignView fixture")
+		quit(1)
+		return
 	for size in [Vector2i(915, 412), Vector2i(640, 360)]:
 		for font_size in [16, 20]:
 			await _check(view, size, font_size)
@@ -22,38 +27,55 @@ func _check(view: Dictionary, size: Vector2i, font_size: int) -> void:
 	var viewport := SubViewport.new()
 	viewport.size = size
 	root.add_child(viewport)
-	var scroll := ScrollContainer.new()
-	scroll.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
-	viewport.add_child(scroll)
-	var sheet = SHEET.new()
-	sheet.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	sheet.theme = preload("res://ui/theme.tres").duplicate()
-	sheet.theme.default_font_size = font_size
+	var shell := SHELL.instantiate()
+	shell.map_scene = null
+	shell.theme = shell.theme.duplicate()
+	shell.theme.default_font_size = font_size
+	viewport.add_child(shell)
+	shell.set_sheet_open(true)
+
+	var sheet := SHEET.new()
 	sheet.set_campaign_view(view)
-	scroll.add_child(sheet)
+	shell.sheet_host.add_child(sheet)
 	await process_frame
-	_expect(sheet.find_child("NationName", true, false).text == view.name, "Nation title follows the fixture")
-	var literacy := floori(float(view.nation.stat.lit) * 100.0 + 0.5)
-	_expect(sheet.find_child("Literacy", true, false).text.ends_with("%d%%" % literacy), "Literacy follows the fixture")
+
+	_expect(_row_matches(sheet, "NationName", "Switzerland"), "JS nation title")
+	_expect(_row_matches(sheet, "People", "People · 2.6M"), "JS population")
+	_expect(_row_matches(sheet, "Literacy", "Literacy · 74%"), "JS literacy")
+	_expect(_row_matches(sheet, "AnnualIncome", "National income a year · £337k"), "JS annual income")
+	_expect(_row_matches(sheet, "Government", "Government · Democracy"), "JS government")
+	_expect(_row_matches(sheet, "Prestige", "Prestige · 10"), "JS prestige")
+	_expect(_row_matches(sheet, "Infamy", "Infamy · 0.0 of 25"), "JS infamy")
 
 	var budget: Button = sheet.find_child("Budget", true, false)
 	budget.pressed.emit()
 	await process_frame
-	var balance: Label = sheet.find_child("Balance", true, false)
-	var net := float(view.nation.stat.net)
-	_expect(balance.text.ends_with(("+" if net >= 0 else "−") + sheet._money(absf(net))), "Balance follows the fixture")
-	var treasury: Label = sheet.find_child("Treasury", true, false)
-	_expect(treasury.text.ends_with(sheet._money(float(view.treasury))), "Treasury follows the fixture")
+	_expect(_row_matches(sheet, "Balance", "Monthly balance · +£783"), "JS monthly balance")
+	_expect(_row_matches(sheet, "Treasury", "Treasury · £2.1M"), "JS treasury")
+	_expect(_row_matches(sheet, "Taxes", "Taxes · £359"), "JS tax revenue")
+	_expect(_row_matches(sheet, "Tariffs", "Tariffs · £1.7k"), "JS tariff revenue")
+	_expect(_row_matches(sheet, "Pay", "Pay · £1.3k"), "JS pay")
+	_expect(_row_matches(sheet, "Credit", "Debt · £0 of £125k"), "JS credit limit")
+	_expect(_row_matches(sheet, "TaxRate0", "The poor · 2%"), "JS tax rate")
+	_expect(_row_matches(sheet, "Spending_edu", "Education · 60%"), "JS education spending")
+
+	var bounds: Rect2 = shell.get_node("Sheet").get_global_rect()
 	for tab in ["Summary", "Budget", "Aims"]:
 		var button: Button = sheet.find_child(tab, true, false)
-		_expect(button.size.y >= 44 and button.get_global_rect().end.x <= size.x, "Tabs fit and meet touch size")
-	_expect(sheet.get_global_rect().end.x <= size.x, "Sheet fits the landscape viewport")
+		var rect := button.get_global_rect()
+		_expect(rect.size.x >= 44 and rect.size.y >= 44, "Tabs meet touch size")
+		_expect(rect.position.x >= bounds.position.x and rect.end.x <= bounds.end.x, "Tab fits the shell sheet")
+	_expect(sheet.get_global_rect().end.x <= bounds.end.x, "Content fits the shell sheet")
 
 	var aims: Button = sheet.find_child("Aims", true, false)
 	aims.pressed.emit()
 	_expect(sheet.find_child("AimsUnavailable", true, false) != null, "Aims report missing data explicitly")
 	viewport.queue_free()
+
+
+func _row_matches(sheet: Control, row_name: String, value: String) -> bool:
+	var label := sheet.find_child(row_name, true, false) as Label
+	return label != null and label.text == value
 
 
 func _expect(condition: bool, description: String) -> void:
