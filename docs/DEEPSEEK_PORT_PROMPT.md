@@ -1,3 +1,5 @@
+_Superseded for ready-pool assignment by docs/PORT_READY_POOL.md (12 Dec 2026, B204). The queue below still holds for DeepSeek until its credit drains._
+
 # DeepSeek port prompt: copy-paste for claude-ds (auto mode)
 
 Owner-approved direction (11 Dec 2026, planner ticket #1088, ledger B198): DeepSeek works ONE continuous queue of every remaining Godot port ticket, in dependency order (QUEUE below). Codex has no new tickets. #1078 merged (PR 1084); #1048 and #1055 stay claimed by Codex. Claude plans, reviews and takes a ticket only after two DeepSeek failures on it. The phone tests GD5 (#738) and GD30 (#763) are owner-only, at the end. The 415-shape map stays a plan until the port is complete.
