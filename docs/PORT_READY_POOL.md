@@ -13,21 +13,30 @@ Owner (12 Dec 2026): Codex can run 6 to 7 tickets at once, plus 2 OpenCode worke
 | #1120 GD17v view contract + fixture (B208) | codex | docs/GODOT_VIEW_CONTRACT.md, tools/export_view_fixture.mjs, godot/tests/fixtures/ | none |
 | #1081 GD15b-2 Bombay, depot option (B192) | codex | sim/LongCentury.Sim/Regional.cs, RegionalDispatchTests.cs | #1093, #1094 merged |
 
-## Ready after #1120 merges (disjoint files)
+## Ready now (after #1120 merged, PR 1125)
 
-| Ticket | Worker | Files | Depends on |
+The view contract and the seven-field fixture are on main. Screens that read only those seven fields, or no view numbers, are ready now:
+
+| Ticket | Worker | Files (disjoint) | Depends on |
 |---|---|---|---|
-| #1065 GD19a province sheet, tooltips (B179) | codex | godot/ui/province_sheet.*, tooltip.* | #1120 |
-| #1067 GD22a build mode (B181) | codex | godot/ui/build_mode.* | #1120 |
-| #999 GD20a economy sheet (B157) | codex | godot/ui/economy_sheet.* | #1120 |
-| #1000 GD20b trade and research sheets (B158) | codex | godot/ui/trade_sheet.*, research_sheet.* | #1120 |
-| #1001 GD21a politics and diplomacy sheets (B159) | codex | godot/ui/politics_sheet.*, diplomacy_sheet.* | #1120 |
-| #1002 GD21b military sheet, theatres (B160) | opencode | godot/ui/military_sheet.*, godot/map/theatres.gd | #1120, GD12 (#745 closed) |
-| #1003 GD23a dispatch and event cards (B161) | opencode | godot/ui/dispatch.*, event_card.* | #1120 |
-| #1004 GD23b guide, news, ledger pages (B162) | opencode | godot/ui/guide.*, news.*, ledger_page.* | #1120 |
-| #1072 GD28a armies and fleets on the map (B186) | opencode | godot/map/units.gd | #1120, GD3 (merged) |
+| #1067 GD22a build mode (B181) | opencode | godot/ui/build_mode.* | #1120 (merged) |
+| #1003 GD23a dispatch and event cards (B161) | opencode | godot/ui/dispatch.*, event_card.* | #1120 (merged) |
 
-Count now: 2 ready (one of them is the contract). After #1120 merges: 11 ready. Codex gets 7 (#1120, #1081, #1065, #1067, #999, #1000, #1001); OpenCode gets 4 (#1002, #1003, #1004, #1072).
+## Waiting on the view extension (#1128, B209)
+
+These show numbers beyond the seven fields. They wait until #1128 merges and the contract lists their fields:
+
+| Ticket | Worker | Files | Waits for |
+|---|---|---|---|
+| #999 GD20a economy sheet (B157) | codex | godot/ui/economy_sheet.* | #1128, GD19 (#752), GD17c (#998) |
+| #1000 GD20b trade and research sheets (B158) | codex | godot/ui/trade_sheet.*, research_sheet.* | #1128 |
+| #1001 GD21a politics and diplomacy sheets (B159) | codex | godot/ui/politics_sheet.*, diplomacy_sheet.* | #1128 |
+| #1002 GD21b military sheet, theatres (B160) | opencode | godot/ui/military_sheet.*, godot/map/theatres.gd | #1128, GD12 (#745 closed; parts #911 to #914 merged) |
+| #1072 GD28a armies and fleets on the map (B186) | opencode | godot/map/units.gd | #1128 |
+| #1065 GD19a province sheet, tooltips (B179) | codex | godot/ui/province_sheet.*, tooltip.* | #1128, if its numbers go beyond the seven fields |
+| #1004 GD23b guide, news, ledger pages (B162) | opencode | godot/ui/guide.*, news.*, ledger_page.* | #1128, if its numbers go beyond the seven fields |
+
+Count: 2 ready now. 5 to 7 wait for #1128. Codex has the screen tickets; OpenCode has the military, dispatch, ledger and unit pieces.
 
 ## Sim chain (one file at a time)
 
