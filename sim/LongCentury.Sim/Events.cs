@@ -568,6 +568,7 @@ public static partial class Events
 
         FamineMonth(state);
         UnifyMonth(state);
+        GreatWar.EntryMonth(state);
     }
 
     private static bool NotNil(object? value) => value is not null and not JsUndefined;
