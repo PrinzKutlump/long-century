@@ -3,5 +3,2928 @@
  "country": "SWI",
  "name": "Switzerland",
  "treasury": 2082304.3600675007,
- "decision": null
+ "decision": null,
+ "nation": {
+  "tag": "SWI",
+  "modern": 100,
+  "modRef": [],
+  "aiResearchBias": null,
+  "n": "Switzerland",
+  "adj": "Swiss",
+  "col": "#b23b3b",
+  "cap": "ZUR",
+  "gov": "dem",
+  "ideo": "CON",
+  "cul": "swiss",
+  "acc": [],
+  "lit": 0.75,
+  "civ": true,
+  "pres": 9.536871891750442,
+  "tr": 2082304.3600675007,
+  "debt": 0,
+  "tax": [
+   0.02,
+   0.02,
+   0.02
+  ],
+  "tariff": 0.2,
+  "sp": {
+   "edu": 0.6,
+   "adm": 0.7,
+   "soc": 0,
+   "mil": 0.6
+  },
+  "econ": "inter",
+  "trade": "prot",
+  "cit": "limited",
+  "reforms": {
+   "slavery": 0,
+   "vote": 2,
+   "system": 1,
+   "meet": 1,
+   "press": 2,
+   "unions": 0,
+   "parties": 3,
+   "wage": 0,
+   "hours": 0,
+   "safety": 0,
+   "unemp": 0,
+   "pension": 0,
+   "health": 0,
+   "school": 0
+  },
+  "tech": {
+   "banking": 1,
+   "romantic": 1,
+   "water": 1
+  },
+  "rp": 21289.141217462096,
+  "res": null,
+  "resQ": [],
+  "elect": 39,
+  "rel": {
+   "GBR": -1.4418956650325858,
+   "FRA": -1.2602248348979184,
+   "PRU": -9.974412408225016,
+   "AUS": -1.423769814789665,
+   "RUS": -0.5682121546756727,
+   "OTT": -1.2156932002427976,
+   "SPA": 0,
+   "USA": -0.6378879903038266,
+   "NED": 4.246456029607354,
+   "BEL": 0,
+   "POR": -0.12745100775229026,
+   "SWE": 0,
+   "DEN": -0.013222655514775413,
+   "SAR": -2.843447128945296,
+   "TUS": -0.003281973959567276,
+   "PAP": -0.02470120628790918,
+   "SIC": -0.0303975508197397,
+   "BAV": -0.3167036681305149,
+   "SAX": -0.0074670642562442375,
+   "HAN": -0.061149977645423334,
+   "WUR": -0.3056351165966211,
+   "GRE": -0.03367661684345803,
+   "SER": 0,
+   "RMN": -0.4124346154821935,
+   "EGY": -0.1836387687850546,
+   "PER": 0,
+   "AFG": -0.12031406891168626,
+   "BUK": -0.00859218516536988,
+   "PUN": -0.49962354663537595,
+   "SND": 0,
+   "NEP": -0.017160047465104442,
+   "BUR": -0.02143499240868736,
+   "SIA": 0,
+   "DAI": -0.019353724157029815,
+   "CHI": -0.5414057361438327,
+   "KOR": -0.020553584742122436,
+   "JAP": -0.03597506791234995,
+   "OMA": -0.019515303572099355,
+   "YEM": -0.08035439121179945,
+   "NEJ": -3.0277413592972087,
+   "TUN": 0,
+   "MOR": -0.0028237585130873656,
+   "SOK": -0.40974174475635783,
+   "ETH": -0.22707136169452755,
+   "ZUL": 0,
+   "TRN": -0.057797899467616355,
+   "MDG": 0,
+   "MEX": -0.023474171298371805,
+   "TEX": 0,
+   "UCA": 0,
+   "HAI": 0,
+   "CLM": 0,
+   "VNZ": 0,
+   "ECU": 0,
+   "PEU": 0,
+   "BOL": 0,
+   "CHL": 0,
+   "ARG": 0,
+   "PRG": 0,
+   "URU": 0,
+   "BRA": 0,
+   "CSA": -0.011039504743095268,
+   "NOR": 0
+  },
+  "ally": [],
+  "war": [],
+  "truce": {},
+  "inf": {
+   "NED": 214.43131882125886
+  },
+  "sphere": "NED",
+  "infamy": 0,
+  "we": 0,
+  "ai": false,
+  "alive": true,
+  "eff": {
+   "tax": 0.612792801917446,
+   "admin": 0.7007808051131894
+  },
+  "stat": {
+   "N": {
+    "ARI": 41.89162,
+    "CAP": 8.73829,
+    "CLE": 48.42045,
+    "BUR": 28.33082,
+    "OFF": 7.17579,
+    "ART": 316.41503,
+    "CLK": 3.9682,
+    "CRA": 27.95848,
+    "FAR": 2065.31217,
+    "LAB": 78.61942,
+    "SOL": 10.51542,
+    "SLA": 0
+   },
+   "pop": 2637.3456900000006,
+   "imp": 14177.760395307194,
+   "exp": 1300.89409529654,
+   "impS": 102.52268868047713,
+   "tariffs": 1724.9932973958764,
+   "dividendsIn": 0,
+   "dividendsOut": 53.406345602100615,
+   "taxes": 359.19726492812543,
+   "inc": 2084.190562324002,
+   "gov": 2.962696062706756,
+   "pay": 1297.9313992338332,
+   "interest": 0,
+   "debtChange": 0,
+   "net": 783.2964670274619,
+   "gdp": 28064.49832092845,
+   "lit": 0.7399842992404609,
+   "rp": 18.807787194300822
+  },
+  "prog": {},
+  "hist": [],
+  "bp": {
+   "grain": 1.4846864870243008,
+   "fruit": 1.378222321627056,
+   "livestock": 1.4688991624146115,
+   "fish": 1.245819798490451,
+   "wool": 0.5,
+   "cotton": 1.337746437383277,
+   "tobacco": 1.2772162870494597,
+   "coffee": 4.44061413964276,
+   "sugar": 3.8895725572256916,
+   "timber": 0.9076718618569826,
+   "rubber": 1.2000000000000002,
+   "coal": 1.6910067524626464,
+   "iron": 2.7052279166320634,
+   "oil": 3.08679695801229,
+   "gold": 9.108352287848522,
+   "fabric": 3.9003391492643393,
+   "clothes": 5.634486120771183,
+   "liquor": 4.987995846516285,
+   "canned": 70,
+   "furniture": 3.047101508793282,
+   "paper": 3.095019409280162,
+   "cement": 3.75578187625045,
+   "luxuries": 12.334906452580139,
+   "steel": 9.165102029331742,
+   "machinery": 15.829690056474211,
+   "arms": 17.421545998720223,
+   "ammo": 6.6136799581545525,
+   "ships": 18.19306708129866,
+   "fuel": 6.305296063448998,
+   "electric": 125,
+   "cars": 300
+  },
+  "fill": {
+   "grain": 1,
+   "fruit": 1,
+   "livestock": 1,
+   "fish": 0.9176601627158464,
+   "wool": 1,
+   "cotton": 0.0038857504433964835,
+   "tobacco": 0.9733060810580829,
+   "coffee": 0.892722245211384,
+   "sugar": 0.8753144433775807,
+   "timber": 1,
+   "rubber": 1,
+   "coal": 0.9462182644260211,
+   "iron": 0.9785793848678128,
+   "oil": 1,
+   "gold": 0.8069479754428336,
+   "fabric": 1,
+   "clothes": 1,
+   "liquor": 1,
+   "canned": 1,
+   "furniture": 0.9160765742017539,
+   "paper": 1,
+   "cement": 1,
+   "luxuries": 0.5456016523237412,
+   "steel": 1,
+   "machinery": 1,
+   "arms": 1,
+   "ammo": 1,
+   "ships": 1,
+   "fuel": 1,
+   "electric": 1,
+   "cars": 1
+  },
+  "sold": {
+   "grain": 1,
+   "fruit": 1,
+   "livestock": 1,
+   "fish": 1,
+   "wool": 1,
+   "cotton": 1,
+   "tobacco": 1,
+   "coffee": 1,
+   "sugar": 1,
+   "timber": 1,
+   "rubber": 1,
+   "coal": 1,
+   "iron": 1,
+   "oil": 1,
+   "gold": 1,
+   "fabric": 0.9790824290123097,
+   "clothes": 0.8975524535084458,
+   "liquor": 1,
+   "canned": 1,
+   "furniture": 1,
+   "paper": 1,
+   "cement": 0,
+   "luxuries": 1,
+   "steel": 1,
+   "machinery": 1,
+   "arms": 1,
+   "ammo": 1,
+   "ships": 1,
+   "fuel": 1,
+   "electric": 1,
+   "cars": 1
+  },
+  "impSh": {
+   "grain": 0.8824780831732243,
+   "fruit": 1,
+   "livestock": 0,
+   "fish": 0.9176601627158464,
+   "wool": 0,
+   "cotton": 0.0038857504433964835,
+   "tobacco": 0.9733060810580829,
+   "coffee": 0.892722245211384,
+   "sugar": 0.716283204925362,
+   "timber": 1,
+   "rubber": 0,
+   "coal": 0.9462182644260211,
+   "iron": 0.9785793848678128,
+   "oil": 0,
+   "gold": 0.8069479754428336,
+   "fabric": 0,
+   "clothes": 0,
+   "liquor": 0,
+   "canned": 0,
+   "furniture": 0.07106731558195882,
+   "paper": 0,
+   "cement": 0,
+   "luxuries": 0.2699992708807224,
+   "steel": 0,
+   "machinery": 0,
+   "arms": 0,
+   "ammo": 0.41185824632993356,
+   "ships": 0,
+   "fuel": 0,
+   "electric": 0,
+   "cars": 0
+  },
+  "leaders": [
+   {
+    "id": "g675",
+    "n": "O. Hindenburg",
+    "atk": 2,
+    "def": 1,
+    "mv": 3,
+    "age": 44.166666666666785
+   }
+  ],
+  "lead": 29.409595038911068,
+  "_bx": {
+   "admin": 0,
+   "inv": 0,
+   "cust": 0,
+   "pres": 0,
+   "rp": 0,
+   "up": 0
+  },
+  "tc": [
+   [
+    3.599976231452827,
+    5.972223529849473,
+    3.125748390592091
+   ],
+   [
+    5.996162861708451,
+    13.79852350975364,
+    15.396658003114123
+   ],
+   [
+    10.746659291780546,
+    52.94873609449842,
+    120.1554625996011
+   ]
+  ],
+  "fx": {
+   "rgo": 0.2475,
+   "fac": 0.1
+  },
+  "capPool": 0,
+  "_men": 9,
+  "home": {
+   "grain": 1,
+   "fruit": 1,
+   "livestock": 0.1245695731278258,
+   "fish": 1,
+   "wool": 1,
+   "cotton": 1,
+   "tobacco": 1,
+   "coffee": 1,
+   "sugar": 1,
+   "timber": 1,
+   "rubber": 1,
+   "coal": 1,
+   "iron": 1,
+   "oil": 1,
+   "gold": 1,
+   "fabric": 0.2763628314870881,
+   "clothes": 0.7013826203182477,
+   "liquor": 0.656961822549414,
+   "canned": 1,
+   "furniture": 1,
+   "paper": 0.7333201483657671,
+   "cement": 1,
+   "luxuries": 1,
+   "steel": 1,
+   "machinery": 1,
+   "arms": 1,
+   "ammo": 1,
+   "ships": 1,
+   "fuel": 1,
+   "electric": 1,
+   "cars": 1
+  },
+  "sphI": {
+   "sugar": 29.791157672685422,
+   "ammo": 0.2258464334093055
+  },
+  "_tIm": {
+   "grain": [
+    3212.2994270540826,
+    0
+   ],
+   "fruit": [
+    1245.587098820671,
+    0
+   ],
+   "fish": [
+    646.6724620298164,
+    0
+   ],
+   "cotton": [
+    41.62718146655114,
+    0
+   ],
+   "tobacco": [
+    189.18280836245117,
+    0
+   ],
+   "coffee": [
+    170.19356262804683,
+    0
+   ],
+   "sugar": [
+    163.97175076816853,
+    29.791157672685422
+   ],
+   "timber": [
+    3676.858485535409,
+    0
+   ],
+   "coal": [
+    366.97640540299994,
+    0
+   ],
+   "iron": [
+    102.23714107534182,
+    0
+   ],
+   "gold": [
+    83.06706844372144,
+    0
+   ],
+   "furniture": [
+    47.79038958185629,
+    0
+   ],
+   "luxuries": [
+    187.9500202705442,
+    0
+   ],
+   "ammo": [
+    0.38399999999999995,
+    0.2258464334093055
+   ]
+  },
+  "_tEx": {
+   "livestock": [
+    4652.967392857411,
+    0
+   ],
+   "fabric": [
+    3450.6232729020016,
+    25.830831134720913
+   ],
+   "clothes": [
+    195.81750614277598,
+    16.30142951015398
+   ],
+   "liquor": [
+    128.39798297906992,
+    3.0420814837582673
+   ],
+   "paper": [
+    68.1447997726826,
+    0
+   ]
+  },
+  "exportValue": 22248.030051077203,
+  "_inc": {},
+  "_gdp": 28064.49832092845,
+  "_ari": 1669.7343439722315,
+  "_cap": 66.14026385428681,
+  "_works": 0,
+  "_govPay": 1297.9313992338332,
+  "inv": 33.43644415330081,
+  "_cpAvg": 6.2444306498375595e-21,
+  "insol": 0,
+  "score": {
+   "pres": 10,
+   "ind": 9,
+   "mil": 3
+  },
+  "ext": {},
+  "uh": {
+   "REA": 0.17276069930861557,
+   "CON": 0.3926383692165541,
+   "LIB": 0.24501968653797448,
+   "SOC": 0.09476821465818938,
+   "ANL": 0.03388094269665931,
+   "COM": 0.0019480378141578708,
+   "FAS": 0.05898404976784906
+  },
+  "gwx": {},
+  "fab": [],
+  "rivalStr": 0,
+  "blk": {
+   "share": 0,
+   "by": null
+  },
+  "access": 1,
+  "completedWorks": [],
+  "cabinetTreaties": [],
+  "lastVote": {
+   "REA": 0.18,
+   "CON": 0.38,
+   "LIB": 0.13,
+   "SOC": 0.24,
+   "ANL": 0.01,
+   "COM": 0.03,
+   "FAS": 0.03
+  },
+  "projectDoneAt": 201
+ },
+ "units": [
+  {
+   "id": "a2",
+   "owner": "GBR",
+   "loc": "LON",
+   "naval": true,
+   "rebel": false,
+   "count": 54,
+   "kinds": {
+    "frig": 30,
+    "mow": 24
+   },
+   "strength": 54,
+   "organisation": 54
+  },
+  {
+   "id": "a4",
+   "owner": "GBR",
+   "loc": "TOR",
+   "naval": false,
+   "rebel": false,
+   "count": 2,
+   "kinds": {
+    "inf": 2
+   },
+   "strength": 1.98,
+   "organisation": 2
+  },
+  {
+   "id": "a5",
+   "owner": "GBR",
+   "loc": "LAG",
+   "naval": false,
+   "rebel": false,
+   "count": 1,
+   "kinds": {
+    "inf": 1
+   },
+   "strength": 1,
+   "organisation": 1
+  },
+  {
+   "id": "a6",
+   "owner": "FRA",
+   "loc": "STU",
+   "naval": false,
+   "rebel": false,
+   "count": 18,
+   "kinds": {
+    "art": 3,
+    "cav": 3,
+    "inf": 12
+   },
+   "strength": 16.25905145625629,
+   "organisation": 18
+  },
+  {
+   "id": "a7",
+   "owner": "FRA",
+   "loc": "PAR",
+   "naval": true,
+   "rebel": false,
+   "count": 28,
+   "kinds": {
+    "frig": 16,
+    "mow": 12
+   },
+   "strength": 28,
+   "organisation": 28
+  },
+  {
+   "id": "a8",
+   "owner": "FRA",
+   "loc": "MOR",
+   "naval": false,
+   "rebel": false,
+   "count": 5,
+   "kinds": {
+    "cav": 1,
+    "inf": 4
+   },
+   "strength": 5,
+   "organisation": 5
+  },
+  {
+   "id": "a13",
+   "owner": "RUS",
+   "loc": "SPB",
+   "naval": true,
+   "rebel": false,
+   "count": 20,
+   "kinds": {
+    "frig": 10,
+    "mow": 10
+   },
+   "strength": 20,
+   "organisation": 20
+  },
+  {
+   "id": "a17",
+   "owner": "OTT",
+   "loc": "IST",
+   "naval": true,
+   "rebel": false,
+   "count": 15,
+   "kinds": {
+    "frig": 9,
+    "mow": 6
+   },
+   "strength": 15,
+   "organisation": 15
+  },
+  {
+   "id": "a20",
+   "owner": "SPA",
+   "loc": "MAD",
+   "naval": false,
+   "rebel": false,
+   "count": 11,
+   "kinds": {
+    "art": 1,
+    "cav": 2,
+    "inf": 8
+   },
+   "strength": 11,
+   "organisation": 11
+  },
+  {
+   "id": "a21",
+   "owner": "SPA",
+   "loc": "HAV",
+   "naval": false,
+   "rebel": false,
+   "count": 2,
+   "kinds": {
+    "inf": 2
+   },
+   "strength": 2,
+   "organisation": 2
+  },
+  {
+   "id": "a22",
+   "owner": "SPA",
+   "loc": "MNL",
+   "naval": false,
+   "rebel": false,
+   "count": 1,
+   "kinds": {
+    "inf": 1
+   },
+   "strength": 1,
+   "organisation": 1
+  },
+  {
+   "id": "a23",
+   "owner": "USA",
+   "loc": "TOR",
+   "naval": false,
+   "rebel": false,
+   "count": 18,
+   "kinds": {
+    "art": 5,
+    "inf": 13
+   },
+   "strength": 3.9697706097228087,
+   "organisation": 18
+  },
+  {
+   "id": "a24",
+   "owner": "USA",
+   "loc": "NYC",
+   "naval": true,
+   "rebel": false,
+   "count": 14,
+   "kinds": {
+    "frig": 10,
+    "mow": 4
+   },
+   "strength": 14,
+   "organisation": 14
+  },
+  {
+   "id": "a26",
+   "owner": "NED",
+   "loc": "HOL",
+   "naval": true,
+   "rebel": false,
+   "count": 12,
+   "kinds": {
+    "frig": 9,
+    "mow": 3
+   },
+   "strength": 12,
+   "organisation": 12
+  },
+  {
+   "id": "a27",
+   "owner": "NED",
+   "loc": "JAV",
+   "naval": false,
+   "rebel": false,
+   "count": 4,
+   "kinds": {
+    "inf": 4
+   },
+   "strength": 4,
+   "organisation": 4
+  },
+  {
+   "id": "a28",
+   "owner": "BEL",
+   "loc": "BRU",
+   "naval": false,
+   "rebel": false,
+   "count": 19,
+   "kinds": {
+    "art": 1,
+    "cav": 1,
+    "inf": 17
+   },
+   "strength": 19,
+   "organisation": 19
+  },
+  {
+   "id": "a29",
+   "owner": "POR",
+   "loc": "MOZ",
+   "naval": false,
+   "rebel": false,
+   "count": 7,
+   "kinds": {
+    "cav": 1,
+    "inf": 6
+   },
+   "strength": 7,
+   "organisation": 7
+  },
+  {
+   "id": "a30",
+   "owner": "POR",
+   "loc": "LIS",
+   "naval": true,
+   "rebel": false,
+   "count": 5,
+   "kinds": {
+    "frig": 4,
+    "mow": 1
+   },
+   "strength": 5,
+   "organisation": 5
+  },
+  {
+   "id": "a31",
+   "owner": "SWE",
+   "loc": "STO",
+   "naval": false,
+   "rebel": false,
+   "count": 6,
+   "kinds": {
+    "art": 1,
+    "cav": 1,
+    "inf": 4
+   },
+   "strength": 6,
+   "organisation": 6
+  },
+  {
+   "id": "a32",
+   "owner": "SWE",
+   "loc": "STO",
+   "naval": true,
+   "rebel": false,
+   "count": 7,
+   "kinds": {
+    "frig": 4,
+    "mow": 3
+   },
+   "strength": 7,
+   "organisation": 7
+  },
+  {
+   "id": "a33",
+   "owner": "DEN",
+   "loc": "SLH",
+   "naval": false,
+   "rebel": false,
+   "count": 3,
+   "kinds": {
+    "cav": 1,
+    "inf": 2
+   },
+   "strength": 3,
+   "organisation": 3
+  },
+  {
+   "id": "a34",
+   "owner": "DEN",
+   "loc": "COP",
+   "naval": true,
+   "rebel": false,
+   "count": 7,
+   "kinds": {
+    "frig": 4,
+    "mow": 3
+   },
+   "strength": 7,
+   "organisation": 7
+  },
+  {
+   "id": "a36",
+   "owner": "SAR",
+   "loc": "PIE",
+   "naval": true,
+   "rebel": false,
+   "count": 10,
+   "kinds": {
+    "frig": 8,
+    "mow": 2
+   },
+   "strength": 10,
+   "organisation": 10
+  },
+  {
+   "id": "a45",
+   "owner": "SWI",
+   "loc": "ZUR",
+   "naval": false,
+   "rebel": false,
+   "count": 3,
+   "kinds": {
+    "cav": 1,
+    "inf": 2
+   },
+   "strength": 3,
+   "organisation": 3
+  },
+  {
+   "id": "a47",
+   "owner": "GRE",
+   "loc": "ATH",
+   "naval": true,
+   "rebel": false,
+   "count": 2,
+   "kinds": {
+    "frig": 2
+   },
+   "strength": 2,
+   "organisation": 2
+  },
+  {
+   "id": "a48",
+   "owner": "SER",
+   "loc": "SRB",
+   "naval": false,
+   "rebel": false,
+   "count": 1,
+   "kinds": {
+    "inf": 1
+   },
+   "strength": 1,
+   "organisation": 1
+  },
+  {
+   "id": "a51",
+   "owner": "EGY",
+   "loc": "CAI",
+   "naval": true,
+   "rebel": false,
+   "count": 10,
+   "kinds": {
+    "frig": 6,
+    "mow": 4
+   },
+   "strength": 10,
+   "organisation": 10
+  },
+  {
+   "id": "a52",
+   "owner": "PER",
+   "loc": "TEH",
+   "naval": false,
+   "rebel": false,
+   "count": 5,
+   "kinds": {
+    "cav": 1,
+    "inf": 4
+   },
+   "strength": 5,
+   "organisation": 5
+  },
+  {
+   "id": "a56",
+   "owner": "SND",
+   "loc": "SND",
+   "naval": false,
+   "rebel": false,
+   "count": 1,
+   "kinds": {
+    "inf": 1
+   },
+   "strength": 1,
+   "organisation": 1
+  },
+  {
+   "id": "a58",
+   "owner": "BUR",
+   "loc": "AVA",
+   "naval": false,
+   "rebel": false,
+   "count": 3,
+   "kinds": {
+    "cav": 1,
+    "inf": 2
+   },
+   "strength": 3,
+   "organisation": 3
+  },
+  {
+   "id": "a59",
+   "owner": "SIA",
+   "loc": "BKK",
+   "naval": false,
+   "rebel": false,
+   "count": 3,
+   "kinds": {
+    "cav": 1,
+    "inf": 2
+   },
+   "strength": 3,
+   "organisation": 3
+  },
+  {
+   "id": "a60",
+   "owner": "DAI",
+   "loc": "SGN",
+   "naval": false,
+   "rebel": false,
+   "count": 10,
+   "kinds": {
+    "art": 1,
+    "cav": 1,
+    "inf": 8
+   },
+   "strength": 10,
+   "organisation": 10
+  },
+  {
+   "id": "a61",
+   "owner": "CHI",
+   "loc": "XIA",
+   "naval": false,
+   "rebel": false,
+   "count": 22,
+   "kinds": {
+    "cav": 2,
+    "inf": 20
+   },
+   "strength": 21.69999999999999,
+   "organisation": 22
+  },
+  {
+   "id": "a62",
+   "owner": "CHI",
+   "loc": "PEK",
+   "naval": true,
+   "rebel": false,
+   "count": 13,
+   "kinds": {
+    "frig": 12,
+    "iron": 1
+   },
+   "strength": 13,
+   "organisation": 13
+  },
+  {
+   "id": "a64",
+   "owner": "JAP",
+   "loc": "EDO",
+   "naval": false,
+   "rebel": false,
+   "count": 20,
+   "kinds": {
+    "cav": 6,
+    "inf": 14
+   },
+   "strength": 20,
+   "organisation": 20
+  },
+  {
+   "id": "a65",
+   "owner": "JAP",
+   "loc": "EDO",
+   "naval": true,
+   "rebel": false,
+   "count": 2,
+   "kinds": {
+    "frig": 2
+   },
+   "strength": 2,
+   "organisation": 2
+  },
+  {
+   "id": "a66",
+   "owner": "OMA",
+   "loc": "MUS",
+   "naval": false,
+   "rebel": false,
+   "count": 2,
+   "kinds": {
+    "art": 1,
+    "inf": 1
+   },
+   "strength": 2,
+   "organisation": 2
+  },
+  {
+   "id": "a69",
+   "owner": "TUN",
+   "loc": "TUN",
+   "naval": false,
+   "rebel": false,
+   "count": 1,
+   "kinds": {
+    "inf": 1
+   },
+   "strength": 1,
+   "organisation": 1
+  },
+  {
+   "id": "a73",
+   "owner": "ZUL",
+   "loc": "NAT",
+   "naval": false,
+   "rebel": false,
+   "count": 1,
+   "kinds": {
+    "inf": 1
+   },
+   "strength": 1,
+   "organisation": 1
+  },
+  {
+   "id": "a75",
+   "owner": "MDG",
+   "loc": "TAN",
+   "naval": false,
+   "rebel": false,
+   "count": 2,
+   "kinds": {
+    "art": 1,
+    "inf": 1
+   },
+   "strength": 2,
+   "organisation": 2
+  },
+  {
+   "id": "a76",
+   "owner": "MEX",
+   "loc": "TEX",
+   "naval": false,
+   "rebel": false,
+   "count": 12,
+   "kinds": {
+    "art": 2,
+    "cav": 2,
+    "inf": 8
+   },
+   "strength": 12,
+   "organisation": 12
+  },
+  {
+   "id": "a77",
+   "owner": "MEX",
+   "loc": "MEX",
+   "naval": true,
+   "rebel": false,
+   "count": 2,
+   "kinds": {
+    "frig": 2
+   },
+   "strength": 2,
+   "organisation": 2
+  },
+  {
+   "id": "a79",
+   "owner": "UCA",
+   "loc": "GUA",
+   "naval": false,
+   "rebel": false,
+   "count": 3,
+   "kinds": {
+    "cav": 1,
+    "inf": 2
+   },
+   "strength": 3,
+   "organisation": 3
+  },
+  {
+   "id": "a80",
+   "owner": "HAI",
+   "loc": "HAI",
+   "naval": false,
+   "rebel": false,
+   "count": 2,
+   "kinds": {
+    "art": 1,
+    "inf": 1
+   },
+   "strength": 2,
+   "organisation": 2
+  },
+  {
+   "id": "a81",
+   "owner": "CLM",
+   "loc": "BOG",
+   "naval": false,
+   "rebel": false,
+   "count": 3,
+   "kinds": {
+    "cav": 1,
+    "inf": 2
+   },
+   "strength": 3,
+   "organisation": 3
+  },
+  {
+   "id": "a82",
+   "owner": "VNZ",
+   "loc": "CCS",
+   "naval": false,
+   "rebel": false,
+   "count": 1,
+   "kinds": {
+    "inf": 1
+   },
+   "strength": 1,
+   "organisation": 1
+  },
+  {
+   "id": "a83",
+   "owner": "ECU",
+   "loc": "QUI",
+   "naval": false,
+   "rebel": false,
+   "count": 1,
+   "kinds": {
+    "inf": 1
+   },
+   "strength": 1,
+   "organisation": 1
+  },
+  {
+   "id": "a84",
+   "owner": "PEU",
+   "loc": "LIM",
+   "naval": false,
+   "rebel": false,
+   "count": 2,
+   "kinds": {
+    "art": 1,
+    "inf": 1
+   },
+   "strength": 2,
+   "organisation": 2
+  },
+  {
+   "id": "a85",
+   "owner": "BOL",
+   "loc": "LPZ",
+   "naval": false,
+   "rebel": false,
+   "count": 2,
+   "kinds": {
+    "art": 1,
+    "inf": 1
+   },
+   "strength": 2,
+   "organisation": 2
+  },
+  {
+   "id": "a86",
+   "owner": "CHL",
+   "loc": "SCL",
+   "naval": false,
+   "rebel": false,
+   "count": 2,
+   "kinds": {
+    "art": 1,
+    "inf": 1
+   },
+   "strength": 2,
+   "organisation": 2
+  },
+  {
+   "id": "a87",
+   "owner": "CHL",
+   "loc": "SCL",
+   "naval": true,
+   "rebel": false,
+   "count": 3,
+   "kinds": {
+    "frig": 3
+   },
+   "strength": 3,
+   "organisation": 3
+  },
+  {
+   "id": "a88",
+   "owner": "ARG",
+   "loc": "BUE",
+   "naval": false,
+   "rebel": false,
+   "count": 2,
+   "kinds": {
+    "art": 1,
+    "inf": 1
+   },
+   "strength": 2,
+   "organisation": 2
+  },
+  {
+   "id": "a89",
+   "owner": "ARG",
+   "loc": "BUE",
+   "naval": true,
+   "rebel": false,
+   "count": 3,
+   "kinds": {
+    "frig": 3
+   },
+   "strength": 3,
+   "organisation": 3
+  },
+  {
+   "id": "a90",
+   "owner": "PRG",
+   "loc": "ASU",
+   "naval": false,
+   "rebel": false,
+   "count": 1,
+   "kinds": {
+    "inf": 1
+   },
+   "strength": 1,
+   "organisation": 1
+  },
+  {
+   "id": "a91",
+   "owner": "URU",
+   "loc": "MVD",
+   "naval": false,
+   "rebel": false,
+   "count": 1,
+   "kinds": {
+    "inf": 1
+   },
+   "strength": 1,
+   "organisation": 1
+  },
+  {
+   "id": "a92",
+   "owner": "BRA",
+   "loc": "RIO",
+   "naval": false,
+   "rebel": false,
+   "count": 23,
+   "kinds": {
+    "art": 1,
+    "cav": 3,
+    "inf": 19
+   },
+   "strength": 23,
+   "organisation": 23
+  },
+  {
+   "id": "a93",
+   "owner": "BRA",
+   "loc": "RIO",
+   "naval": true,
+   "rebel": false,
+   "count": 5,
+   "kinds": {
+    "frig": 4,
+    "mow": 1
+   },
+   "strength": 5,
+   "organisation": 5
+  },
+  {
+   "id": "a95",
+   "owner": "GBR",
+   "loc": "IRE",
+   "naval": false,
+   "rebel": false,
+   "count": 26,
+   "kinds": {
+    "art": 4,
+    "cav": 3,
+    "inf": 19
+   },
+   "strength": 25.6,
+   "organisation": 26
+  },
+  {
+   "id": "a118",
+   "owner": "SPA",
+   "loc": "AND",
+   "naval": false,
+   "rebel": false,
+   "count": 10,
+   "kinds": {
+    "art": 2,
+    "cav": 1,
+    "inf": 7
+   },
+   "strength": 10,
+   "organisation": 10
+  },
+  {
+   "id": "a119",
+   "owner": "SPA",
+   "loc": "CAT",
+   "naval": false,
+   "rebel": false,
+   "count": 8,
+   "kinds": {
+    "art": 1,
+    "cav": 2,
+    "inf": 5
+   },
+   "strength": 8,
+   "organisation": 8
+  },
+  {
+   "id": "a122",
+   "owner": "NED",
+   "loc": "SUM",
+   "naval": false,
+   "rebel": false,
+   "count": 4,
+   "kinds": {
+    "art": 1,
+    "cav": 1,
+    "inf": 2
+   },
+   "strength": 4,
+   "organisation": 4
+  },
+  {
+   "id": "a128",
+   "owner": "JAP",
+   "loc": "OSA",
+   "naval": false,
+   "rebel": false,
+   "count": 12,
+   "kinds": {
+    "art": 1,
+    "cav": 2,
+    "inf": 9
+   },
+   "strength": 12,
+   "organisation": 12
+  },
+  {
+   "id": "a129",
+   "owner": "JAP",
+   "loc": "KYU",
+   "naval": false,
+   "rebel": false,
+   "count": 8,
+   "kinds": {
+    "art": 2,
+    "cav": 1,
+    "inf": 5
+   },
+   "strength": 8,
+   "organisation": 8
+  },
+  {
+   "id": "a132",
+   "owner": "GBR",
+   "loc": "LON",
+   "naval": true,
+   "rebel": false,
+   "count": 20,
+   "kinds": {
+    "clip": 20
+   },
+   "strength": 20,
+   "organisation": 20
+  },
+  {
+   "id": "a133",
+   "owner": "FRA",
+   "loc": "BDX",
+   "naval": true,
+   "rebel": false,
+   "count": 10,
+   "kinds": {
+    "clip": 10
+   },
+   "strength": 10,
+   "organisation": 10
+  },
+  {
+   "id": "a134",
+   "owner": "RUS",
+   "loc": "SPB",
+   "naval": true,
+   "rebel": false,
+   "count": 6,
+   "kinds": {
+    "clip": 6
+   },
+   "strength": 6,
+   "organisation": 6
+  },
+  {
+   "id": "a135",
+   "owner": "OTT",
+   "loc": "IST",
+   "naval": true,
+   "rebel": false,
+   "count": 5,
+   "kinds": {
+    "clip": 5
+   },
+   "strength": 5,
+   "organisation": 5
+  },
+  {
+   "id": "a136",
+   "owner": "USA",
+   "loc": "RIC",
+   "naval": true,
+   "rebel": false,
+   "count": 10,
+   "kinds": {
+    "clip": 8,
+    "steam": 2
+   },
+   "strength": 10,
+   "organisation": 10
+  },
+  {
+   "id": "a137",
+   "owner": "NED",
+   "loc": "HOL",
+   "naval": true,
+   "rebel": false,
+   "count": 8,
+   "kinds": {
+    "clip": 8
+   },
+   "strength": 8,
+   "organisation": 8
+  },
+  {
+   "id": "a138",
+   "owner": "POR",
+   "loc": "LIS",
+   "naval": true,
+   "rebel": false,
+   "count": 3,
+   "kinds": {
+    "clip": 3
+   },
+   "strength": 3,
+   "organisation": 3
+  },
+  {
+   "id": "a139",
+   "owner": "SWE",
+   "loc": "STO",
+   "naval": true,
+   "rebel": false,
+   "count": 2,
+   "kinds": {
+    "clip": 2
+   },
+   "strength": 2,
+   "organisation": 2
+  },
+  {
+   "id": "a140",
+   "owner": "DEN",
+   "loc": "COP",
+   "naval": true,
+   "rebel": false,
+   "count": 2,
+   "kinds": {
+    "clip": 2
+   },
+   "strength": 2,
+   "organisation": 2
+  },
+  {
+   "id": "a141",
+   "owner": "SAR",
+   "loc": "TUS",
+   "naval": true,
+   "rebel": false,
+   "count": 10,
+   "kinds": {
+    "clip": 10
+   },
+   "strength": 10,
+   "organisation": 10
+  },
+  {
+   "id": "a143",
+   "owner": "GRE",
+   "loc": "SMY",
+   "naval": true,
+   "rebel": false,
+   "count": 2,
+   "kinds": {
+    "clip": 2
+   },
+   "strength": 1.7641602358079735,
+   "organisation": 2
+  },
+  {
+   "id": "a144",
+   "owner": "EGY",
+   "loc": "CAI",
+   "naval": true,
+   "rebel": false,
+   "count": 3,
+   "kinds": {
+    "clip": 3
+   },
+   "strength": 3,
+   "organisation": 3
+  },
+  {
+   "id": "a146",
+   "owner": "JAP",
+   "loc": "TOH",
+   "naval": true,
+   "rebel": false,
+   "count": 1,
+   "kinds": {
+    "clip": 1
+   },
+   "strength": 1,
+   "organisation": 1
+  },
+  {
+   "id": "a147",
+   "owner": "MEX",
+   "loc": "MEX",
+   "naval": true,
+   "rebel": false,
+   "count": 2,
+   "kinds": {
+    "clip": 2
+   },
+   "strength": 2,
+   "organisation": 2
+  },
+  {
+   "id": "a148",
+   "owner": "CHL",
+   "loc": "SCL",
+   "naval": true,
+   "rebel": false,
+   "count": 1,
+   "kinds": {
+    "clip": 1
+   },
+   "strength": 1,
+   "organisation": 1
+  },
+  {
+   "id": "a149",
+   "owner": "ARG",
+   "loc": "BUE",
+   "naval": true,
+   "rebel": false,
+   "count": 1,
+   "kinds": {
+    "clip": 1
+   },
+   "strength": 1,
+   "organisation": 1
+  },
+  {
+   "id": "a150",
+   "owner": "BRA",
+   "loc": "RIO",
+   "naval": true,
+   "rebel": false,
+   "count": 2,
+   "kinds": {
+    "clip": 2
+   },
+   "strength": 2,
+   "organisation": 2
+  },
+  {
+   "id": "a156",
+   "owner": "CHI",
+   "loc": "CAN",
+   "naval": false,
+   "rebel": false,
+   "count": 12,
+   "kinds": {
+    "cav": 1,
+    "inf": 11
+   },
+   "strength": 12,
+   "organisation": 12
+  },
+  {
+   "id": "a182",
+   "owner": "RMN",
+   "loc": "BUC",
+   "naval": true,
+   "rebel": false,
+   "count": 3,
+   "kinds": {
+    "frig": 3
+   },
+   "strength": 3,
+   "organisation": 3
+  },
+  {
+   "id": "a183",
+   "owner": "URU",
+   "loc": "MVD",
+   "naval": true,
+   "rebel": false,
+   "count": 4,
+   "kinds": {
+    "frig": 4
+   },
+   "strength": 4,
+   "organisation": 4
+  },
+  {
+   "id": "a188",
+   "owner": "RMN",
+   "loc": "BUC",
+   "naval": true,
+   "rebel": false,
+   "count": 1,
+   "kinds": {
+    "clip": 1
+   },
+   "strength": 1,
+   "organisation": 1
+  },
+  {
+   "id": "a278",
+   "owner": "HAI",
+   "loc": "HAI",
+   "naval": true,
+   "rebel": false,
+   "count": 3,
+   "kinds": {
+    "frig": 3
+   },
+   "strength": 3,
+   "organisation": 3
+  },
+  {
+   "id": "a280",
+   "owner": "UCA",
+   "loc": "GUA",
+   "naval": true,
+   "rebel": false,
+   "count": 4,
+   "kinds": {
+    "frig": 4
+   },
+   "strength": 4,
+   "organisation": 4
+  },
+  {
+   "id": "a281",
+   "owner": "ECU",
+   "loc": "QUI",
+   "naval": true,
+   "rebel": false,
+   "count": 4,
+   "kinds": {
+    "frig": 4
+   },
+   "strength": 4,
+   "organisation": 4
+  },
+  {
+   "id": "a298",
+   "owner": "CLM",
+   "loc": "BOG",
+   "naval": true,
+   "rebel": false,
+   "count": 4,
+   "kinds": {
+    "frig": 4
+   },
+   "strength": 4,
+   "organisation": 4
+  },
+  {
+   "id": "a304",
+   "owner": "GBR",
+   "loc": "QUE",
+   "naval": false,
+   "rebel": false,
+   "count": 21,
+   "kinds": {
+    "art": 4,
+    "cav": 3,
+    "inf": 14
+   },
+   "strength": 20.70000000000001,
+   "organisation": 21
+  },
+  {
+   "id": "a306",
+   "owner": "HAI",
+   "loc": "HAI",
+   "naval": true,
+   "rebel": false,
+   "count": 1,
+   "kinds": {
+    "clip": 1
+   },
+   "strength": 1,
+   "organisation": 1
+  },
+  {
+   "id": "a312",
+   "owner": "VNZ",
+   "loc": "CCS",
+   "naval": true,
+   "rebel": false,
+   "count": 3,
+   "kinds": {
+    "frig": 3
+   },
+   "strength": 3,
+   "organisation": 3
+  },
+  {
+   "id": "a316",
+   "owner": "CHI",
+   "loc": "WUH",
+   "naval": false,
+   "rebel": false,
+   "count": 26,
+   "kinds": {
+    "art": 1,
+    "cav": 8,
+    "inf": 17
+   },
+   "strength": 25.6,
+   "organisation": 26
+  },
+  {
+   "id": "a341",
+   "owner": "GBR",
+   "loc": "JAM",
+   "naval": false,
+   "rebel": false,
+   "count": 17,
+   "kinds": {
+    "art": 2,
+    "cav": 2,
+    "inf": 13
+   },
+   "strength": 17,
+   "organisation": 17
+  },
+  {
+   "id": "a362",
+   "owner": "CHI",
+   "loc": "CHG",
+   "naval": false,
+   "rebel": false,
+   "count": 22,
+   "kinds": {
+    "cav": 3,
+    "inf": 19
+   },
+   "strength": 21.69999999999999,
+   "organisation": 22
+  },
+  {
+   "id": "a370",
+   "owner": "BOL",
+   "loc": "LPZ",
+   "naval": true,
+   "rebel": false,
+   "count": 4,
+   "kinds": {
+    "frig": 4
+   },
+   "strength": 4,
+   "organisation": 4
+  },
+  {
+   "id": "a483",
+   "owner": "CHI",
+   "loc": "FUZ",
+   "naval": false,
+   "rebel": false,
+   "count": 22,
+   "kinds": {
+    "cav": 3,
+    "inf": 19
+   },
+   "strength": 21.69999999999999,
+   "organisation": 22
+  },
+  {
+   "id": "a564",
+   "owner": "GBR",
+   "loc": "CPT",
+   "naval": false,
+   "rebel": false,
+   "count": 10,
+   "kinds": {
+    "cav": 1,
+    "inf": 9
+   },
+   "strength": 10,
+   "organisation": 10
+  },
+  {
+   "id": "a572",
+   "owner": "PEU",
+   "loc": "LIM",
+   "naval": true,
+   "rebel": false,
+   "count": 2,
+   "kinds": {
+    "frig": 2
+   },
+   "strength": 2,
+   "organisation": 2
+  },
+  {
+   "id": "a741",
+   "owner": "BEL",
+   "loc": "BRU",
+   "naval": true,
+   "rebel": false,
+   "count": 4,
+   "kinds": {
+    "frig": 4
+   },
+   "strength": 4,
+   "organisation": 4
+  },
+  {
+   "id": "a843",
+   "owner": "PEU",
+   "loc": "LIM",
+   "naval": true,
+   "rebel": false,
+   "count": 2,
+   "kinds": {
+    "clip": 2
+   },
+   "strength": 2,
+   "organisation": 2
+  },
+  {
+   "id": "a950",
+   "owner": "POR",
+   "loc": "ZAN",
+   "naval": false,
+   "rebel": false,
+   "count": 4,
+   "kinds": {
+    "art": 1,
+    "cav": 1,
+    "inf": 2
+   },
+   "strength": 4,
+   "organisation": 4
+  },
+  {
+   "id": "a1576",
+   "owner": "GBR",
+   "loc": "ASM",
+   "naval": false,
+   "rebel": false,
+   "count": 2,
+   "kinds": {
+    "art": 1,
+    "cav": 1
+   },
+   "strength": 2,
+   "organisation": 2
+  },
+  {
+   "id": "a1905",
+   "owner": "FRA",
+   "loc": "MID",
+   "naval": false,
+   "rebel": false,
+   "count": 5,
+   "kinds": {
+    "cav": 2,
+    "inf": 3
+   },
+   "strength": 4.722222222222222,
+   "organisation": 5
+  },
+  {
+   "id": "a2098",
+   "owner": "USA",
+   "loc": "RIC",
+   "naval": false,
+   "rebel": false,
+   "count": 9,
+   "kinds": {
+    "art": 3,
+    "cav": 1,
+    "inf": 5
+   },
+   "strength": 9,
+   "organisation": 9
+  },
+  {
+   "id": "a2243",
+   "owner": "VNZ",
+   "loc": "CCS",
+   "naval": true,
+   "rebel": false,
+   "count": 1,
+   "kinds": {
+    "clip": 1
+   },
+   "strength": 1,
+   "organisation": 1
+  },
+  {
+   "id": "a2450",
+   "owner": "FRA",
+   "loc": "TUS",
+   "naval": false,
+   "rebel": false,
+   "count": 1,
+   "kinds": {
+    "art": 1
+   },
+   "strength": 0.13166666666666604,
+   "organisation": 1
+  },
+  {
+   "id": "a2468",
+   "owner": "FRA",
+   "loc": "NAP",
+   "naval": false,
+   "rebel": false,
+   "count": 4,
+   "kinds": {
+    "cav": 1,
+    "inf": 3
+   },
+   "strength": 3.8333333333333335,
+   "organisation": 4
+  },
+  {
+   "id": "a2470",
+   "owner": "SAR",
+   "loc": "VIE",
+   "naval": false,
+   "rebel": false,
+   "count": 10,
+   "kinds": {
+    "cav": 2,
+    "inf": 8
+   },
+   "strength": 9.423046210098299,
+   "organisation": 10
+  },
+  {
+   "id": "a2829",
+   "owner": "USA",
+   "loc": "NEN",
+   "naval": false,
+   "rebel": false,
+   "count": 14,
+   "kinds": {
+    "art": 1,
+    "cav": 1,
+    "inf": 12
+   },
+   "strength": 14,
+   "organisation": 14
+  },
+  {
+   "id": "a2834",
+   "owner": "DEN",
+   "loc": "COP",
+   "naval": false,
+   "rebel": false,
+   "count": 5,
+   "kinds": {
+    "inf": 5
+   },
+   "strength": 5,
+   "organisation": 5
+  },
+  {
+   "id": "a3032",
+   "owner": "CHI",
+   "loc": "JIN",
+   "naval": false,
+   "rebel": false,
+   "count": 26,
+   "kinds": {
+    "art": 2,
+    "cav": 4,
+    "inf": 20
+   },
+   "strength": 25.6,
+   "organisation": 26
+  },
+  {
+   "id": "a3308",
+   "owner": "FRA",
+   "loc": "PAR",
+   "naval": true,
+   "rebel": false,
+   "count": 2,
+   "kinds": {
+    "steam": 2
+   },
+   "strength": 2,
+   "organisation": 2
+  },
+  {
+   "id": "a3715",
+   "owner": "FRA",
+   "loc": "SCO",
+   "naval": false,
+   "rebel": false,
+   "count": 4,
+   "kinds": {
+    "cav": 1,
+    "inf": 3
+   },
+   "strength": 3.8666666666666667,
+   "organisation": 4
+  },
+  {
+   "id": "a4086",
+   "owner": "CHI",
+   "loc": "SEO",
+   "naval": false,
+   "rebel": false,
+   "count": 27,
+   "kinds": {
+    "art": 1,
+    "cav": 4,
+    "inf": 22
+   },
+   "strength": 26.59999999999999,
+   "organisation": 27
+  },
+  {
+   "id": "a4218",
+   "owner": "CHI",
+   "loc": "KUN",
+   "naval": false,
+   "rebel": false,
+   "count": 9,
+   "kinds": {
+    "cav": 2,
+    "inf": 7
+   },
+   "strength": 9,
+   "organisation": 9
+  },
+  {
+   "id": "a4348",
+   "owner": "CHI",
+   "loc": "URU",
+   "naval": false,
+   "rebel": false,
+   "count": 7,
+   "kinds": {
+    "art": 1,
+    "cav": 1,
+    "inf": 5
+   },
+   "strength": 7,
+   "organisation": 7
+  },
+  {
+   "id": "a4349",
+   "owner": "CHI",
+   "loc": "NAN",
+   "naval": false,
+   "rebel": false,
+   "count": 26,
+   "kinds": {
+    "cav": 3,
+    "inf": 23
+   },
+   "strength": 25.6,
+   "organisation": 26
+  },
+  {
+   "id": "a4376",
+   "owner": "CHI",
+   "loc": "PEK",
+   "naval": false,
+   "rebel": false,
+   "count": 31,
+   "kinds": {
+    "art": 3,
+    "cav": 2,
+    "inf": 26
+   },
+   "strength": 30.50000000000001,
+   "organisation": 31
+  },
+  {
+   "id": "a4402",
+   "owner": "RUS",
+   "loc": "PEK",
+   "naval": false,
+   "rebel": false,
+   "count": 6,
+   "kinds": {
+    "cav": 2,
+    "inf": 4
+   },
+   "strength": 4.800758088858709,
+   "organisation": 6
+  },
+  {
+   "id": "a4410",
+   "owner": "CHI",
+   "loc": "LHA",
+   "naval": false,
+   "rebel": false,
+   "count": 5,
+   "kinds": {
+    "cav": 1,
+    "inf": 4
+   },
+   "strength": 5,
+   "organisation": 5
+  },
+  {
+   "id": "a4430",
+   "owner": "CHI",
+   "loc": "ULA",
+   "naval": false,
+   "rebel": false,
+   "count": 22,
+   "kinds": {
+    "cav": 8,
+    "inf": 14
+   },
+   "strength": 21.69999999999999,
+   "organisation": 22
+  },
+  {
+   "id": "a4719",
+   "owner": "NEP",
+   "loc": "NEP",
+   "naval": false,
+   "rebel": false,
+   "count": 6,
+   "kinds": {
+    "cav": 1,
+    "inf": 5
+   },
+   "strength": 6,
+   "organisation": 6
+  },
+  {
+   "id": "a4735",
+   "owner": "SAR",
+   "loc": "TUS",
+   "naval": false,
+   "rebel": false,
+   "count": 14,
+   "kinds": {
+    "cav": 2,
+    "inf": 12
+   },
+   "strength": 14,
+   "organisation": 14
+  },
+  {
+   "id": "a4744",
+   "owner": "SAR",
+   "loc": "PIE",
+   "naval": false,
+   "rebel": false,
+   "count": 29,
+   "kinds": {
+    "cav": 6,
+    "inf": 23
+   },
+   "strength": 28.70000000000001,
+   "organisation": 29
+  },
+  {
+   "id": "a4745",
+   "owner": "SAR",
+   "loc": "LOM",
+   "naval": false,
+   "rebel": false,
+   "count": 1,
+   "kinds": {
+    "inf": 1
+   },
+   "strength": 1,
+   "organisation": 1
+  },
+  {
+   "id": "a4761",
+   "owner": "RUS",
+   "loc": "KAB",
+   "naval": false,
+   "rebel": false,
+   "count": 3,
+   "kinds": {
+    "inf": 3
+   },
+   "strength": 3,
+   "organisation": 3
+  },
+  {
+   "id": "a4764",
+   "owner": "PUN",
+   "loc": "PES",
+   "naval": false,
+   "rebel": false,
+   "count": 9,
+   "kinds": {
+    "cav": 1,
+    "inf": 8
+   },
+   "strength": 9,
+   "organisation": 9
+  },
+  {
+   "id": "a4774",
+   "owner": "NED",
+   "loc": "HOL",
+   "naval": false,
+   "rebel": false,
+   "count": 10,
+   "kinds": {
+    "cav": 2,
+    "inf": 8
+   },
+   "strength": 10,
+   "organisation": 10
+  },
+  {
+   "id": "a4782",
+   "owner": "RMN",
+   "loc": "BUC",
+   "naval": false,
+   "rebel": false,
+   "count": 21,
+   "kinds": {
+    "cav": 4,
+    "inf": 17
+   },
+   "strength": 21,
+   "organisation": 21
+  },
+  {
+   "id": "a5956",
+   "owner": "JAP",
+   "loc": "EDO",
+   "naval": true,
+   "rebel": false,
+   "count": 1,
+   "kinds": {
+    "clip": 1
+   },
+   "strength": 1,
+   "organisation": 1
+  },
+  {
+   "id": "a6560",
+   "owner": "RUS",
+   "loc": "CAL",
+   "naval": false,
+   "rebel": false,
+   "count": 22,
+   "kinds": {
+    "art": 1,
+    "cav": 2,
+    "inf": 19
+   },
+   "strength": 12.493817292818578,
+   "organisation": 22
+  },
+  {
+   "id": "a6566",
+   "owner": "CHI",
+   "loc": "PEK",
+   "naval": true,
+   "rebel": false,
+   "count": 7,
+   "kinds": {
+    "clip": 7
+   },
+   "strength": 7,
+   "organisation": 7
+  },
+  {
+   "id": "a6568",
+   "owner": "RUS",
+   "loc": "SPB",
+   "naval": false,
+   "rebel": false,
+   "count": 26,
+   "kinds": {
+    "art": 10,
+    "cav": 4,
+    "inf": 9,
+    "mg": 3
+   },
+   "strength": 25.28076923076923,
+   "organisation": 26
+  },
+  {
+   "id": "a6576",
+   "owner": "FRA",
+   "loc": "LOR",
+   "naval": false,
+   "rebel": false,
+   "count": 2,
+   "kinds": {
+    "inf": 2
+   },
+   "strength": 2,
+   "organisation": 2
+  },
+  {
+   "id": "a6579",
+   "owner": "AUS",
+   "loc": "BOH",
+   "naval": false,
+   "rebel": false,
+   "count": 22,
+   "kinds": {
+    "art": 1,
+    "cav": 3,
+    "inf": 18
+   },
+   "strength": 21.69999999999999,
+   "organisation": 22
+  },
+  {
+   "id": "a6620",
+   "owner": "FRA",
+   "loc": "LYO",
+   "naval": false,
+   "rebel": false,
+   "count": 8,
+   "kinds": {
+    "art": 1,
+    "cav": 1,
+    "inf": 6
+   },
+   "strength": 8,
+   "organisation": 8
+  },
+  {
+   "id": "a6804",
+   "owner": "FRA",
+   "loc": "PAR",
+   "naval": false,
+   "rebel": false,
+   "count": 31,
+   "kinds": {
+    "art": 7,
+    "cav": 2,
+    "inf": 20,
+    "mg": 2
+   },
+   "strength": 30.799999999999986,
+   "organisation": 31
+  },
+  {
+   "id": "a7398",
+   "owner": "USA",
+   "loc": "NOL",
+   "naval": false,
+   "rebel": false,
+   "count": 22,
+   "kinds": {
+    "art": 6,
+    "cav": 4,
+    "inf": 12
+   },
+   "strength": 22,
+   "organisation": 22
+  },
+  {
+   "id": "a8572",
+   "owner": "SIA",
+   "loc": "BKK",
+   "naval": true,
+   "rebel": false,
+   "count": 2,
+   "kinds": {
+    "frig": 2
+   },
+   "strength": 2,
+   "organisation": 2
+  },
+  {
+   "id": "a8648",
+   "owner": "OTT",
+   "loc": "RIY",
+   "naval": false,
+   "rebel": false,
+   "count": 8,
+   "kinds": {
+    "cav": 1,
+    "inf": 7
+   },
+   "strength": 1.0545454545454644,
+   "organisation": 8
+  },
+  {
+   "id": "a8654",
+   "owner": "SIA",
+   "loc": "BKK",
+   "naval": true,
+   "rebel": false,
+   "count": 2,
+   "kinds": {
+    "clip": 2
+   },
+   "strength": 2,
+   "organisation": 2
+  },
+  {
+   "id": "a8787",
+   "owner": "EGY",
+   "loc": "RIY",
+   "naval": false,
+   "rebel": false,
+   "count": 7,
+   "kinds": {
+    "cav": 2,
+    "inf": 5
+   },
+   "strength": 7,
+   "organisation": 7
+  },
+  {
+   "id": "a8881",
+   "owner": "FRA",
+   "loc": "BDX",
+   "naval": false,
+   "rebel": false,
+   "count": 11,
+   "kinds": {
+    "art": 2,
+    "cav": 4,
+    "inf": 5
+   },
+   "strength": 11,
+   "organisation": 11
+  },
+  {
+   "id": "a8956",
+   "owner": "GBR",
+   "loc": "MID",
+   "naval": false,
+   "rebel": false,
+   "count": 22,
+   "kinds": {
+    "art": 4,
+    "cav": 1,
+    "inf": 13,
+    "mg": 4
+   },
+   "strength": 21.69999999999999,
+   "organisation": 22
+  },
+  {
+   "id": "a9014",
+   "owner": "USA",
+   "loc": "STL",
+   "naval": false,
+   "rebel": false,
+   "count": 15,
+   "kinds": {
+    "art": 3,
+    "cav": 1,
+    "inf": 9,
+    "mg": 2
+   },
+   "strength": 15,
+   "organisation": 15
+  },
+  {
+   "id": "a9103",
+   "owner": "OTT",
+   "loc": "IST",
+   "naval": false,
+   "rebel": false,
+   "count": 9,
+   "kinds": {
+    "cav": 2,
+    "inf": 7
+   },
+   "strength": 9,
+   "organisation": 9
+  },
+  {
+   "id": "a9198",
+   "owner": "OTT",
+   "loc": "SMY",
+   "naval": false,
+   "rebel": false,
+   "count": 3,
+   "kinds": {
+    "inf": 3
+   },
+   "strength": 3,
+   "organisation": 3
+  },
+  {
+   "id": "a9345",
+   "owner": "SAR",
+   "loc": "PIE",
+   "naval": true,
+   "rebel": false,
+   "count": 3,
+   "kinds": {
+    "steam": 3
+   },
+   "strength": 3,
+   "organisation": 3
+  },
+  {
+   "id": "a9465",
+   "owner": "OTT",
+   "loc": "SAL",
+   "naval": false,
+   "rebel": false,
+   "count": 3,
+   "kinds": {
+    "inf": 3
+   },
+   "strength": 3,
+   "organisation": 3
+  },
+  {
+   "id": "a9545",
+   "owner": "AUS",
+   "loc": "HUN",
+   "naval": false,
+   "rebel": false,
+   "count": 20,
+   "kinds": {
+    "art": 3,
+    "cav": 2,
+    "inf": 15
+   },
+   "strength": 20,
+   "organisation": 20
+  },
+  {
+   "id": "a9587",
+   "owner": "GBR",
+   "loc": "LON",
+   "naval": false,
+   "rebel": false,
+   "count": 75,
+   "kinds": {
+    "art": 19,
+    "cav": 9,
+    "inf": 40,
+    "mg": 7
+   },
+   "strength": 34.045774789688664,
+   "organisation": 74.22
+  },
+  {
+   "id": "a9593",
+   "owner": "GBR",
+   "loc": "HYD",
+   "naval": false,
+   "rebel": false,
+   "count": 1,
+   "kinds": {
+    "inf": 1
+   },
+   "strength": 1,
+   "organisation": 1
+  },
+  {
+   "id": "a9626",
+   "owner": "USA",
+   "loc": "NYC",
+   "naval": false,
+   "rebel": false,
+   "count": 31,
+   "kinds": {
+    "art": 9,
+    "cav": 3,
+    "inf": 15,
+    "mg": 4
+   },
+   "strength": 30.320967741935494,
+   "organisation": 30.98
+  },
+  {
+   "id": "a9643",
+   "owner": "USA",
+   "loc": "CIN",
+   "naval": false,
+   "rebel": false,
+   "count": 22,
+   "kinds": {
+    "art": 6,
+    "cav": 3,
+    "inf": 12,
+    "mg": 1
+   },
+   "strength": 22,
+   "organisation": 22
+  },
+  {
+   "id": "a9655",
+   "owner": "GBR",
+   "loc": "NAG",
+   "naval": false,
+   "rebel": false,
+   "count": 2,
+   "kinds": {
+    "inf": 2
+   },
+   "strength": 2,
+   "organisation": 2
+  },
+  {
+   "id": "a9683",
+   "owner": "USA",
+   "loc": "PLN",
+   "naval": false,
+   "rebel": false,
+   "count": 12,
+   "kinds": {
+    "art": 2,
+    "cav": 1,
+    "inf": 8,
+    "mg": 1
+   },
+   "strength": 12,
+   "organisation": 12
+  },
+  {
+   "id": "a9691",
+   "owner": "GBR",
+   "loc": "LAH",
+   "naval": false,
+   "rebel": false,
+   "count": 16,
+   "kinds": {
+    "art": 1,
+    "cav": 2,
+    "inf": 13
+   },
+   "strength": 16,
+   "organisation": 16
+  },
+  {
+   "id": "a9716",
+   "owner": "GBR",
+   "loc": "TOR",
+   "naval": false,
+   "rebel": false,
+   "count": 18,
+   "kinds": {
+    "art": 4,
+    "inf": 14
+   },
+   "strength": 17.82,
+   "organisation": 18
+  },
+  {
+   "id": "a9722",
+   "owner": "USA",
+   "loc": "RUP",
+   "naval": false,
+   "rebel": false,
+   "count": 5,
+   "kinds": {
+    "inf": 5
+   },
+   "strength": 5,
+   "organisation": 5
+  },
+  {
+   "id": "a9729",
+   "owner": "PRU",
+   "loc": "BER",
+   "naval": false,
+   "rebel": false,
+   "count": 31,
+   "kinds": {
+    "art": 10,
+    "cav": 3,
+    "inf": 14,
+    "mg": 4
+   },
+   "strength": 30.233870967741947,
+   "organisation": 30.74
+  },
+  {
+   "id": "a9730",
+   "owner": "USA",
+   "loc": "NYC",
+   "naval": true,
+   "rebel": false,
+   "count": 2,
+   "kinds": {
+    "steam": 2
+   },
+   "strength": 2,
+   "organisation": 2
+  },
+  {
+   "id": "a9732",
+   "owner": "RUS",
+   "loc": "MOS",
+   "naval": false,
+   "rebel": false,
+   "count": 21,
+   "kinds": {
+    "art": 2,
+    "cav": 2,
+    "inf": 15,
+    "mg": 2
+   },
+   "strength": 20.70000000000001,
+   "organisation": 21
+  },
+  {
+   "id": "a9738",
+   "owner": "NOR",
+   "loc": "NOR",
+   "naval": true,
+   "rebel": false,
+   "count": 1,
+   "kinds": {
+    "frig": 1
+   },
+   "strength": 1,
+   "organisation": 1
+  },
+  {
+   "id": "a9751",
+   "owner": "PRU",
+   "loc": "DRE",
+   "naval": false,
+   "rebel": false,
+   "count": 26,
+   "kinds": {
+    "art": 6,
+    "cav": 5,
+    "inf": 11,
+    "mg": 4
+   },
+   "strength": 25.700000000000017,
+   "organisation": 26
+  },
+  {
+   "id": "a9766",
+   "owner": "NOR",
+   "loc": "NOR",
+   "naval": true,
+   "rebel": false,
+   "count": 3,
+   "kinds": {
+    "clip": 3
+   },
+   "strength": 3,
+   "organisation": 3
+  },
+  {
+   "id": "a9773",
+   "owner": "GBR",
+   "loc": "SCO",
+   "naval": false,
+   "rebel": false,
+   "count": 22,
+   "kinds": {
+    "art": 7,
+    "cav": 1,
+    "inf": 9,
+    "mg": 5
+   },
+   "strength": 21.69999999999999,
+   "organisation": 22
+  },
+  {
+   "id": "a9774",
+   "owner": "RUS",
+   "loc": "MSK",
+   "naval": false,
+   "rebel": false,
+   "count": 21,
+   "kinds": {
+    "art": 4,
+    "cav": 2,
+    "inf": 13,
+    "mg": 2
+   },
+   "strength": 20.70000000000001,
+   "organisation": 21
+  },
+  {
+   "id": "a9791",
+   "owner": "PER",
+   "loc": "TEH",
+   "naval": true,
+   "rebel": false,
+   "count": 2,
+   "kinds": {
+    "frig": 2
+   },
+   "strength": 2,
+   "organisation": 2
+  },
+  {
+   "id": "a9843",
+   "owner": "RUS",
+   "loc": "FIN",
+   "naval": false,
+   "rebel": false,
+   "count": 21,
+   "kinds": {
+    "art": 7,
+    "cav": 4,
+    "inf": 5,
+    "mg": 5
+   },
+   "strength": 20.70000000000001,
+   "organisation": 21
+  },
+  {
+   "id": "a9859",
+   "owner": "PER",
+   "loc": "TEH",
+   "naval": true,
+   "rebel": false,
+   "count": 1,
+   "kinds": {
+    "clip": 1
+   },
+   "strength": 1,
+   "organisation": 1
+  },
+  {
+   "id": "a9969",
+   "owner": "OTT",
+   "loc": "BAG",
+   "naval": false,
+   "rebel": false,
+   "count": 7,
+   "kinds": {
+    "cav": 1,
+    "inf": 6
+   },
+   "strength": 7,
+   "organisation": 7
+  },
+  {
+   "id": "a9974",
+   "owner": "OTT",
+   "loc": "MEC",
+   "naval": false,
+   "rebel": false,
+   "count": 7,
+   "kinds": {
+    "cav": 1,
+    "inf": 6
+   },
+   "strength": 3.000000000000012,
+   "organisation": 7
+  },
+  {
+   "id": "a10015",
+   "owner": "RUS",
+   "loc": "UKR",
+   "naval": false,
+   "rebel": false,
+   "count": 9,
+   "kinds": {
+    "art": 4,
+    "inf": 5
+   },
+   "strength": 9,
+   "organisation": 9
+  }
+ ]
 }

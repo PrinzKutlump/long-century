@@ -41,3 +41,44 @@ fields listed. These screens need more numbers, and nothing in this contract sup
 These are not added here. Adding them means either extending the JS view (a frozen engine, so no) or
 exporting them read-only from the game state `G` in the fixture tool. That choice and the field list belong to a
 follow-up contract ticket, decided by the owner before the dependent screens are claimed.
+
+## Extension (GD17w, #1128, ledger B209)
+
+The fixture now has two more read-only blocks, from the same run (seed 7, SWI, month 1200). The seven fields above are unchanged at the top level.
+
+### `nation`: a copy of the player's country object
+
+`nation` is `G.c["SWI"]` with JSON-safe values (non-finite numbers become strings). It has 80 keys, listed here so no screen has to guess a name. Keys starting with `_` are cached statistics built each month (`_inc`, `_gdp`, `_govPay`, `_tIm`, `_tEx`, `_men`, `_works`, `_cap`, `_cpAvg`, `_ari`, `_bx`).
+
+Keys: _ari, _bx, _cap, _cpAvg, _gdp, _govPay, _inc, _men, _tEx, _tIm, _works, acc, access, adj, ai, aiResearchBias, alive, ally, blk, bp, cabinetTreaties, cap, capPool, cit, civ, col, completedWorks, cul, debt, econ, eff, elect, exportValue, ext, fab, fill, fx, gov, gwx, hist, home, ideo, impSh, inf, infamy, insol, inv, lastVote, lead, leaders, lit, modRef, modern, n, pres, prog, projectDoneAt, reforms, rel, res, resQ, rivalStr, rp, score, sold, sp, sphI, sphere, stat, tag, tariff, tax, tc, tech, tr, trade, truce, uh, war, we
+
+Which screen reads which group (JS lines found with grep; the screen tickets confirm the rest against their own JS function):
+
+| Screen | Keys | Example JS line |
+|---|---|---|
+| Economy (#999) | tr, debt, tax, tariff, bp, fill, inv, _inc, _gdp, _govPay | `src/ui4.js:145` (debt), `src/ui3.js:72` (tax) |
+| Trade (#1000) | impSh, exportValue, _tIm, _tEx, sold, bp | `src/ui3.js:135` (impSh), `src/ui3.js:136` (_tIm) |
+| Research (#1000) | rp, res, resQ, tech, modern | `src/ui4.js:67` (pgTech), `src/ui3.js:184` (modern) |
+| Politics (#1001) | gov, ideo, econ, cit, reforms, pres, infamy, sp, lead, leaders | `src/ui.js:383` (ideo), `src/ui4.js:50` (pres), `src/ui4.js:15` (infamy) |
+| Diplomacy (#1001) | rel, ally, war, truce, sphere, blk, cabinetTreaties | `src/ui4.js:26` (rel, ally), `src/ui4.js:22` (war) |
+| Military (#1002) | sold, war, ally, blk | `src/ui2.js:67` (sold), `src/ui4.js:45` (war) |
+
+### `units`: one summary per army or fleet
+
+`units` lists every entry of `G.armies` in engine order (173 in the fixture). Fleets are the entries with `naval: true`. A unit does not carry its own owner: the owner is `o`, and `fleetOf` (`src/ui.js:327`) counts naval units whose owner is the nation and that are not rebel.
+
+| Field | Type | Meaning | JS source |
+|---|---|---|---|
+| `id` | string | Army id, e.g. `"a2"` | `G.armies` entry `id` |
+| `owner` | string | Nation tag (`a.o`) | `src/mil.js:8` (armyTag) |
+| `loc` | string | Province id where it stands (`a.loc`) | army object |
+| `naval` | boolean | True for fleets (`a.naval`) | `src/ui.js:327` |
+| `rebel` | boolean | True for rebel armies (`a.reb`) | `src/mil.js:8` |
+| `count` | integer | Number of units in the army (`a.u.length`) | `src/ui.js:327` |
+| `kinds` | object | Units per kind, sorted by kind name (`u[i].k`) | `a.u[i].k` |
+| `strength` | number | Sum of `u[i].str` over the army | `a.u[i].str` |
+| `organisation` | number | Sum of `u[i].org` over the army | `a.u[i].org` |
+
+Kinds present in the fixture: art, cav, clip, frig, inf, iron, mg, mow, steam.
+
+Known gap: the `kinds` and per-unit `str`/`org` sums are the summary the screens need for tabletop pieces and counts. A screen that needs per-unit detail must read the save format, not this fixture.
