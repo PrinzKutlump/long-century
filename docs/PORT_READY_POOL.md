@@ -7,7 +7,7 @@ A ticket is in the pool when it has the `ready` label, no `blocked` or `claimed`
 ## Counts
 
 - Before this pass (12 Dec, 04:00 UTC): 0 ready port tickets. The audit warned that the pool was empty.
-- After this pass: 7 tickets in the pool. 2 more are labelled `ready` and wait only for a file claim to clear. 2 that looked ready (#999, #1065) were checked against their real dependencies and are blocked again. The audit's ready-pool warning is gone.
+- After this pass: 7 tickets in the pool. 2 more are labelled `ready` and wait only for a file claim to clear. 1 that looked ready (#999) was checked against their real dependencies and are blocked again. The audit's ready-pool warning is gone.
 
 ## Ready now (the pool)
 
@@ -18,6 +18,7 @@ A ticket is in the pool when it has the `ready` label, no `blocked` or `claimed`
 | #1002 GD21b | Military sheet and war theatres | #751, #1120, #1128 (merged), GD12 parts (merged) | yes |
 | #1003 GD23a | Dispatch and event card screens | #751, #1120 (merged) | yes |
 | #1004 GD23b | Guide, news and ledger pages | #751, #1120 (merged) | yes |
+| #1065 GD19a | Province sheet and tooltips | #751, #1120, #1141 (merged: province block in the fixture) | yes |
 | #1067 GD22a | Build mode | #751, #1120 (merged) | yes |
 | #1072 GD28a | Armies and fleets on the map | #1120, #1128 (merged), GD3 (merged) | yes |
 
@@ -48,7 +49,6 @@ The seven files do not overlap, so these can all run at once.
 | #1074 GD29a | Parity audit, A and early B rows | Audits the ported modules, so needs them | GD16 to GD28 parts merge |
 | #1075 GD29b | Parity audit, B100 and later | #1074 | #1074 merges |
 | #999 GD20a | Economy sheet | #752 (GD19) and #998 (GD17c) are open. The view-contract thread restored them; #751 and #1128 are merged | GD17c and GD19 merge |
-| #1065 GD19a | Province sheet and tooltips | The fixture has no province block, so the sheet cannot be checked. A province-fields contract ticket is being planned (not yet numbered) | that contract ticket merges |
 
 ## Not work tickets
 
