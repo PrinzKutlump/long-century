@@ -115,6 +115,7 @@ public sealed class TurnTests
             ["tag"] = "SWI", ["n"] = "Switzerland", ["alive"] = true, ["civ"] = true,
             ["rel"] = new JsObject(), ["tech"] = new JsObject(), ["reforms"] = new JsObject(),
             ["stat"] = new JsObject(), ["tr"] = 1000.0, ["cap"] = "ZUR",
+            ["war"] = new List<object?>(),
         };
         var province = new JsObject
         {
