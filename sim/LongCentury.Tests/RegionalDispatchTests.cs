@@ -241,5 +241,80 @@ public sealed class RegionalDispatchTests
         Assert.Equal(peruRelation, Js.Or0(((JsObject)c["rel"]!).Get("PEU")));
         Assert.Equal(boliviaRelation, Js.Or0(((JsObject)c["rel"]!).Get("BOL")));
         Assert.Equal(research, Js.Num(c.Get("rp")));
+    private const string PersiaBase = """
+        {"t":0,"player":"PER","ev":{},"msgs":[],"log":[],"armies":[],"wars":[],"gp":[],
+         "c":{"PER":{"tag":"PER","n":"Persia","alive":true,"ai":false,"gov":"const","rel":{},"pres":10,"rp":0,
+              "tr":1000,"stat":{"inc":10},"cap":"P1","war":[]}},
+         "prov":{"P1":{"id":"P1","n":"Tehran","o":"PER","pop":1000,"pops":[{"n":1000,"mil":5}]}}}
+        """;
+
+    private const string KoreaBase = """
+        {"t":0,"player":"KOR","ev":{},"msgs":[],"log":[],"armies":[],"wars":[],"gp":[],
+         "c":{"KOR":{"tag":"KOR","n":"Korea","alive":true,"ai":false,"rel":{},"pres":10,"rp":0,"tr":1000,
+              "stat":{"inc":10},"cap":"P1","war":[]},
+              "JAP":{"tag":"JAP","n":"Japan","alive":true,"ai":true,"rel":{},"war":[]},
+              "CHI":{"tag":"CHI","n":"China","alive":true,"ai":true,"rel":{},"war":[]}},
+         "prov":{"P1":{"id":"P1","n":"Seoul","o":"KOR","pop":1000,"pops":[]}}}
+        """;
+
+    private const string JapanBase = """
+        {"t":0,"player":"JAP","ev":{},"msgs":[],"log":[],"armies":[],"wars":[],"gp":[],
+         "c":{"JAP":{"tag":"JAP","n":"Japan","alive":true,"ai":false,"rel":{},"pres":10,"rp":0,"tr":1000,
+              "stat":{"inc":10},"cap":"P1","war":[]}},
+         "prov":{"P1":{"id":"P1","o":"JAP","c":"korean","pop":1000,"pops":[{"n":1000,"mil":5}]}}}
+        """;
+
+    private static double PopMil(State state, string province, int index = 0) =>
+        Js.Num(((JsObject)((List<object?>)Helpers.P(state, province)!["pops"]!)[index]!).Get("mil"));
+
+    [Theory]
+    [InlineData("0", true, 4.0, 995.0)]
+    [InlineData("1", false, 5.8, 1000.0)]
+    public void PersianBudgetChoices(string option, bool accounts, double militancy, double treasury)
+    {
+        var state = DispatchState(PersiaBase, "persianBudget", 861);
+        Choose(state, "persianBudget", option);
+        var c = Helpers.C(state, "PER")!;
+        Assert.Equal(accounts, Js.Truthy(c.Get("parliamentaryAccounts")));
+        Assert.Equal(militancy, PopMil(state, "P1"), 6);
+        Assert.Equal(treasury, Js.Num(c.Get("tr")));
+    }
+
+    [Theory]
+    [InlineData("0", 4.4, 997.0)]
+    [InlineData("1", 5.9, 1000.0)]
+    public void PersianPetitionChoices(string option, double militancy, double treasury)
+    {
+        var state = DispatchState(PersiaBase, "persianPetition", 869);
+        var c = Helpers.C(state, "PER")!;
+        c["gov"] = "abs";
+        c["assemblyRefused"] = true;
+        Choose(state, "persianPetition", option);
+        Assert.Equal(militancy, PopMil(state, "P1"), 6);
+        Assert.Equal(treasury, Js.Num(c.Get("tr")));
+    }
+
+    [Theory]
+    [InlineData("0", 12.0, 12.0, 995.0)]
+    [InlineData("1", -15.0, 20.0, 1000.0)]
+    public void KoreanNeutralityChoices(string option, double japan, double china, double treasury)
+    {
+        var state = DispatchState(KoreaBase, "koreanNeutrality", 703);
+        Choose(state, "koreanNeutrality", option);
+        var c = Helpers.C(state, "KOR")!;
+        Assert.Equal(japan, Js.Num(((JsObject)c["rel"]!).Get("JAP")));
+        Assert.Equal(china, Js.Num(((JsObject)c["rel"]!).Get("CHI")));
+        Assert.Equal(treasury, Js.Num(c.Get("tr")));
+    }
+
+    [Theory]
+    [InlineData("0", 4.0, 990.0)]
+    [InlineData("1", 6.0, 1000.0)]
+    public void KoreanMovementChoices(string option, double militancy, double treasury)
+    {
+        var state = DispatchState(JapanBase, "koreanMovement", 998);
+        Choose(state, "koreanMovement", option);
+        Assert.Equal(militancy, PopMil(state, "P1"), 6);
+        Assert.Equal(treasury, Js.Num(Helpers.C(state, "JAP")!.Get("tr")));
     }
 }
