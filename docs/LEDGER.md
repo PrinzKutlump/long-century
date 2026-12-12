@@ -3,7 +3,7 @@
 Generated from docs/ledger/*.json by tools/ledger.py. Do not edit by hand.
 Rules: docs/DEV_WORKFLOW.md section 'Feature ledger'. Done rows stay forever for later audits.
 
-Totals: done 100, partial 25, missing 9, unverified 120, closed 2  (audited 2026-11-25)
+Totals: done 101, partial 25, missing 9, unverified 120, closed 2  (audited 2026-11-25)
 
 ## A. Devlet-i Aliyye asks (Ottoman 1911+ game) as carried into the Long Century
 
@@ -270,3 +270,4 @@ Totals: done 100, partial 25, missing 9, unverified 120, closed 2  (audited 2026
 | B225 | GD23d: shell navigation with live news, battle and ranking data (split from #1004, ticket #1176) | unverified | from planner, split of #1004, 12 Dec 2026 |  |
 | B226 | GD17y: politics, trade and construction blocks in the view fixture (world prices, research costs, politics, casus belli and diplomacy facts, construction queue) for #1156, #1157, #1158 (split from #1000, #1001, #1067) | done | world, research, politics, diplomacy and construction blocks in the view fixture; ticket #1181 | 2026-12-12 |
 | B227 | Planner pass (12 Dec, 07:20 UTC, ticket #1183): promote every port ticket whose real dependencies are closed to the ready pool, refill docs/PORT_READY_POOL.md, and say the critical path to the turn loop | done | done: docs/PORT_READY_POOL.md refreshed 12 Dec 10:22 UTC; #1174 and #1175 moved back to blocked on #998 | 2026-12-12 |
+| B228 | GD17z: military fields in the view fixture (units theatre, conscripts, station, general; recq, mobilization, theatres and region map) for #1002 (split from #1002 block comment) | done | units gain theatre, conscripts, station, general; new military block (recq, mobilization, theatres, regionOf, regions); test_view_military.js; ticket #1195 | 2026-12-12 |

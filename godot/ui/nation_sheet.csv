@@ -1,0 +1,66 @@
+keys,en
+NATION_TAB_SUMMARY,Summary
+NATION_TAB_BUDGET,Budget
+NATION_TAB_AIMS,Aims
+NATION_ROW,%s · %s
+NATION_UNAVAILABLE,Unavailable
+NATION_AIMS_UNAVAILABLE,Aims are unavailable in this campaign view.
+NATION_PEOPLE,People
+NATION_LITERACY,Literacy
+NATION_ANNUAL_INCOME,National income a year
+NATION_GOVERNMENT,Government
+NATION_PARTY,Ruling party
+NATION_ECONOMY,Economy
+NATION_TRADE_POLICY,Trade policy
+NATION_STATUS,Status
+NATION_CIVILIZED,Civilized
+NATION_UNRECOGNIZED,Unrecognized
+NATION_PRESTIGE,Prestige
+NATION_WAR_EXHAUSTION,War exhaustion
+NATION_INFAMY,Infamy
+NATION_PART_OF,%d of %d
+NATION_DECIMAL_PART_OF,%.1f of %d
+NATION_MONEY_PART_OF,%s of %s
+NATION_BALANCE,Monthly balance
+NATION_TREASURY,Treasury
+NATION_NO_RESERVES,Reserves are gone.
+NATION_ONE_MONTH_RESERVES,Reserves last 1 month.
+NATION_MONTHS_RESERVES,Reserves last %d months.
+NATION_REVENUE,Coming in
+NATION_TAXES,Taxes
+NATION_TARIFFS,Tariffs
+NATION_SPENDING,Going out
+NATION_PAY,Pay
+NATION_SUPPLIES,Supplies and building
+NATION_INTEREST,Interest
+NATION_DEBT,Debt
+NATION_RATES,Tax and spending rates
+NATION_TAX_POOR,The poor
+NATION_TAX_MIDDLE,The middle classes
+NATION_TAX_RICH,The rich
+NATION_TARIFF_RATE,Tariff
+NATION_TAX_EFFICIENCY,Taxes collected
+NATION_SPEND_EDU,Education
+NATION_SPEND_ADM,Administration
+NATION_SPEND_SOC,Social spending
+NATION_SPEND_MIL,Military
+NATION_ADMIN_EFFICIENCY,Administration at work
+NATION_GOV_ABS,Absolute monarchy
+NATION_GOV_CONST,Constitutional monarchy
+NATION_GOV_DEM,Democracy
+NATION_GOV_PRES,Presidential dictatorship
+NATION_GOV_PROL,Proletarian dictatorship
+NATION_GOV_FASC,Fascist dictatorship
+NATION_PARTY_REA,Reactionary
+NATION_PARTY_CON,Conservative
+NATION_PARTY_LIB,Liberal
+NATION_PARTY_SOC,Socialist
+NATION_PARTY_ANL,Anarcho-liberal
+NATION_PARTY_COM,Communist
+NATION_PARTY_FAS,Fascist
+NATION_ECON_LAISSEZ,Laissez-faire
+NATION_ECON_INTER,Interventionism
+NATION_ECON_STATE,State capitalism
+NATION_ECON_PLANNED,Planned economy
+NATION_TRADE_FREE,Free trade
+NATION_TRADE_PROT,Protectionism
