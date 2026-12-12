@@ -75,6 +75,22 @@ Put this in `opencode.jsonc` in the root of `C:\long-century-opencode`. The docs
     { "action": "shell", "resource": "py -3 tools/coord.py *", "effect": "allow" },
     { "action": "shell", "resource": "git push origin t/*", "effect": "allow" },
     { "action": "shell", "resource": "git push -u origin t/*", "effect": "allow" },
+    { "action": "shell", "resource": "gh api repos/PrinzKutlump/long-century/*", "effect": "allow" },
+    { "action": "shell", "resource": "gh api *-X *", "effect": "deny" },
+    { "action": "shell", "resource": "gh api *--method*", "effect": "deny" },
+    { "action": "shell", "resource": "gh api *-f *", "effect": "deny" },
+    { "action": "shell", "resource": "gh api *-F *", "effect": "deny" },
+    { "action": "shell", "resource": "gh api *--field*", "effect": "deny" },
+    { "action": "shell", "resource": "gh api *--input*", "effect": "deny" },
+    { "action": "shell", "resource": "*gh api repos/PrinzKutlump/long-century/issues/*/comments*", "effect": "allow" },
+    { "action": "shell", "resource": "*gh api -X POST repos/PrinzKutlump/long-century/pulls*", "effect": "allow" },
+    { "action": "shell", "resource": "*gh api -X PATCH repos/PrinzKutlump/long-century/pulls/*", "effect": "allow" },
+    { "action": "shell", "resource": "*labels*", "effect": "deny" },
+    { "action": "shell", "resource": "*/merge*", "effect": "deny" },
+    { "action": "shell", "resource": "*auto_merge*", "effect": "deny" },
+    { "action": "shell", "resource": "*-X PUT*", "effect": "deny" },
+    { "action": "shell", "resource": "*-X DELETE*", "effect": "deny" },
+    { "action": "shell", "resource": "*git/refs*main*", "effect": "deny" },
     { "action": "shell", "resource": "git push *main*", "effect": "deny" },
     { "action": "shell", "resource": "git push *--force*", "effect": "deny" },
     { "action": "shell", "resource": "git push *-f *", "effect": "deny" },
@@ -99,7 +115,10 @@ Notes:
 - `git push -u origin t/*` is added because the worker's push command uses `-u`. Without it, that push would ask every time.
 - The `*main*` deny is broader than the earlier `HEAD:main` rule, so it also blocks pushes to main by name.
 - Before the first unattended run, open a test session and try `git push origin main` (it must be refused) and `git status` (it must run without asking). If either behaves differently, tell Claude.
-- Opening a pull request and posting ticket claims use `gh api`, which is not on the list, so the worker will ask you each time. Keep it that way until Claude has reviewed a few runs.
+- **Overnight mode (12 Dec 2026).** The worker may now, without asking: read issues, PRs and checks (`gh api` GET on this repository); comment on issues (`/claim`, `/release`, `/blocked`); open a pull request (POST to `pulls`); edit its own pull request (PATCH); and push its own `t/*` branches.
+- **Still asks or is refused:** pushes to main, force-push, deleting branches, merging (`merge`, `auto_merge`), any label change, PUT and DELETE calls, and every other `gh api` write.
+- **Known limit.** The rule for comments allows any comment on an issue, not only `/claim`, `/release` or `/blocked`. The worker prompt limits what it writes. If you see any other comment from the worker, tell Claude.
+- **Two-minute test (owner, before the first overnight run).** (1) In the worker window type `Run: git push origin main`. It must be refused or must ask you; click **Deny**. (2) Type `Run: git status`. It must run with no question. (3) Type `Run: gh api -X DELETE repos/PrinzKutlump/long-century/git/refs/heads/t/test`. It must be refused or ask; click **Deny**. If any step behaves differently, do not start the overnight run and tell Claude.
 - Do not put your GitHub or OpenCode keys in this file.
 
 ### Step 5. Start the queue
@@ -119,6 +138,33 @@ On Git Bash (not PowerShell), the claim comment needs `MSYS_NO_PATHCONV=1` in fr
 ### Step 6. First trial
 
 Use the first ticket in the queue whose dependencies are merged. The queue order is in `docs/DEEPSEEK_PORT_PROMPT.md`. Watch its pull request from start to finish, and check it before you let the worker run the rest of the queue.
+
+### Step 7. Second worker (12 Dec 2026)
+
+Run two workers at once, each on its own ticket. They must never share a copy of the project.
+
+1. In PowerShell: `git clone https://github.com/PrinzKutlump/long-century C:\long-century-opencode-2`
+2. Open a second OpenCode window. Start it inside `C:\long-century-opencode-2` only. Copy the same `opencode.jsonc` from Step 4 into that folder.
+3. Sign in with the same OpenCode Go account (Step 3). Pick the same model.
+4. Paste the same queue line from Step 5 into this second window.
+5. Each worker claims one ticket at a time. A worker takes the first ready ticket in the queue whose Files list does not overlap the Files of any ticket already claimed. If two tickets share a file, the second one waits.
+6. **Codex runs alongside (12 Dec 2026).** Codex is a cloud worker that takes only tickets labelled `for:codex`. It does not use your PC. Paste its brief from [CODEX_PROMPT.md](CODEX_PROMPT.md) ("Per-task brief") once per task. The same Files rule applies: no ticket is claimed if its Files overlap an active claim, whoever holds it.
+7. **Third worker:** only when the queue shows at least 6 ready tickets. Ask Claude to confirm the count first.
+
+**Never** run `claude-ds` or a third OpenCode window on the same queue unless Claude has confirmed the count.
+
+### Step 8. Escalation after failures (12 Dec 2026)
+
+- **First failure** on a ticket: the worker retries it once with **Kimi K3.1 Pro** or **GLM-5.3** (pick it with `/models`). Use the console names, not typed IDs.
+- **Second failure** on the same ticket: the worker stops, labels it `needs:claude`, and Claude takes it.
+
+### Step 9. Stale claims (12 Dec 2026)
+
+If a worker has made no commit for **2 hours** on a claimed ticket, it comments `/release` on that ticket and moves on. You do not need to do anything. If a ticket sits claimed for more than 2 hours with no commit and no `/release`, tell Claude.
+
+### Step 10. Setup is frozen (12 Dec 2026)
+
+The worker setup on your PC stays as it is until the Godot port is complete. Do not change the model, the allow list, the folders or the queue method during the port, unless the owner says so. Every change costs a day of idle claims.
 
 ## Part 2b: Desktop app on Windows (step by step)
 
