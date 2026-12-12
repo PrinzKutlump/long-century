@@ -7,6 +7,8 @@
 // Field list and JS source lines: docs/GODOT_VIEW_CONTRACT.md. GD17w (#1128) adds two read-only blocks:
 // "nation" (a copy of the player's country object, the fields the economy, trade, research, politics,
 // diplomacy and military screens read) and "units" (one summary per army or fleet in G.armies).
+// GD17z (#1002, ledger B228): units also carry theatre, conscripts, station and general; the "military" block holds
+// the recruitment queue (c.recq), mobilization (c.mob), theatre state (G.th) and the region map (REGIONS, REG_OF).
 import { writeFileSync, readFileSync, mkdirSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -30,7 +32,9 @@ const RUN = `api.view = (player, seed, months) => {
  const plain = x => JSON.parse(JSON.stringify(x, (k, v) => typeof v === "number" && !Number.isFinite(v) ? String(v) : v));
  const kinds = u => { const k = {}; for (const x of u) k[x.k] = (k[x.k] || 0) + 1; return Object.fromEntries(Object.entries(k).sort()); };
  const units = G.armies.map(a => ({ id: a.id, owner: a.o, loc: a.loc, naval: !!a.naval, rebel: !!a.reb,
-  count: a.u.length, kinds: kinds(a.u), strength: plain(a.u.reduce((t, x) => t + x.str, 0)), organisation: plain(a.u.reduce((t, x) => t + x.org, 0)) }));
+  count: a.u.length, kinds: kinds(a.u), strength: plain(a.u.reduce((t, x) => t + x.str, 0)), organisation: plain(a.u.reduce((t, x) => t + x.org, 0)),
+  theatre: a.th || null, conscripts: a.u.filter(x => x.mob).length, station: a.sr ?? null,
+  general: a.gen ? plain({ id: a.gen.id, n: a.gen.n, age: a.gen.age, atk: a.gen.atk, def: a.gen.def, mv: a.gen.mv }) : null }));
  const provinces = G.plist.map(p => {
   const byType = {};
   for (const q of p.pops || []) { const b = byType[q.t] || (byType[q.t] = { n: 0, inc: 0, cash: 0 }); b.n += q.n; b.inc += q.inc; b.cash += q.cash; }
@@ -47,14 +51,16 @@ const RUN = `api.view = (player, seed, months) => {
  const diplomacy = { casusBelli: plain(cbsOf(c)), facts: plain(Object.fromEntries(others.map(t => [t, dipFacts(c, t)]))) };
  const construction = { queue: plain(c.bq || []), ledger: plain(G.constructionLedger || {}),
   buildings: plain(Object.fromEntries(G.plist.filter(p => (p.build || []).length).map(p => [p.id, p.build]))) };
- return { view, nation: plain(c), units: plain(units), provinces: plain(provinces), world, research, politics, diplomacy, construction };
+ const military = { recq: plain(c.recq || []), mobilization: plain(c.mob || null), theatres: plain(G.th || {}),
+  regionOf: plain(REG_OF), regions: plain(REGIONS.map(r => ({ id: r.id, p: r.p }))) };
+ return { view, nation: plain(c), units: plain(units), provinces: plain(provinces), world, research, politics, diplomacy, construction, military };
 };`;
 
 // The fixture text: the view as JSON, keys in the order the JS builds them, one trailing newline.
 export function buildFixture() {
- const { view, nation, units, provinces, world, research, politics, diplomacy, construction } = loadEngine(RUN).view(PLAYER, SEED, MONTH);
+ const { view, nation, units, provinces, world, research, politics, diplomacy, construction, military } = loadEngine(RUN).view(PLAYER, SEED, MONTH);
  if (!view) throw new Error("campaignView() returned null: no player in the game");
- return JSON.stringify({ ...view, nation, units, provinces, world, research, politics, diplomacy, construction }, null, 1) + "\n";
+ return JSON.stringify({ ...view, nation, units, provinces, world, research, politics, diplomacy, construction, military }, null, 1) + "\n";
 }
 
 if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
