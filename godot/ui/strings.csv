@@ -107,3 +107,8 @@ GN_GUIDE_NEWS_BODY,"Dispatches collects letters that matter: events that need yo
 GN_GUIDE_NEWS_ACTION,Open Dispatches
 GN_ASCENDING,Low to high
 GN_DESCENDING,High to low
+UI_MIL_INFANTRY,Infantry
+UI_MIL_CAVALRY,Cavalry
+UI_MIL_ARTILLERY,Artillery
+UI_MIL_WAR_EXHAUSTION,War exhaustion
+UI_MIL_OUT_OF_100,%d of 100
