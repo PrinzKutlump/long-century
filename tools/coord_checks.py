@@ -4,8 +4,8 @@
 """
 import os, re
 
-FILES_RE = re.compile(r"^\s*Files\s*:\s*(.+)$", re.I | re.M)
-DEPS_RE = re.compile(r"^\s*\**Depends on\**\s*:\s*(.+)$", re.I | re.M)
+FILES_RE = re.compile(r"^\s*\**Files\**\s*:\s*(.+)$", re.I | re.M)  # bold **Files:** too (planner, 12 Dec 2026)
+DEPS_RE = re.compile(r"^\s*\**(?:Depends on|Dependencies)\**\s*:\s*(.+)$", re.I | re.M)  # also **Dependencies:** (12 Dec 2026)
 OVERLAP_OK_RE = re.compile(r"^\s*\**Overlap-approved\**\s*:\s*yes\b", re.I | re.M)
 READY_POOL_MIN = 4  # audit warns below this many unblocked, unclaimed, file-disjoint Ready port tickets (B206)
 # Workers per for: label (owner, 12 Dec 2026: up to about 9 at once, Codex 6-7 plus 2 OpenCode). Each warns below its count.
