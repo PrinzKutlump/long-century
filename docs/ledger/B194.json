@@ -4,5 +4,5 @@
  "status": "done",
  "note": "PR 1137 merged; ticket #1080 closed",
  "done": "2026-12-12",
- "probe": "tools/coord.py audit (no gap for B194)"
+ "nosrc": true
 }
