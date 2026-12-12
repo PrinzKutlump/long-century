@@ -142,3 +142,23 @@ Known gaps, left out on purpose:
 - `natFig(c)` (`src/ui.js`) is a UI helper that writes a cache onto the nation (`c._nf`). It is not in the engine files, so the export does not read it. The military sheet (#1002) must compute its own figures from `provinces` or ask for a block in a new ticket.
 - The live routing of stances, orders and build commands is not part of this block. Those are the wiring tickets #1171 to #1176.
 - Month 1200 has no movements, casus belli or build queue. Screen tests that check those rows need a second fixture at a month with them. Not in this ticket.
+
+## Extension (GD17z, ledger B228): military fields for the military sheet (#1002)
+
+Read-only additions from the same run (seed 7, SWI, month 1200). Nothing in `src/` changes.
+
+| Field | Contents | JS source |
+|---|---|---|
+| `units[].theatre` | Region the army belongs to (`a.th`), or null | `src/theatre.js:11`, `:13` |
+| `units[].conscripts` | Count of the army's brigades flagged `u.mob` | `src/ui3.js:194`, `src/theatre.js:13` |
+| `units[].station` | Fleet station (`a.sr`), or null | `src/ui3.js:202`, `src/theatre.js:176` |
+| `units[].general` | `{id, n, age, atk, def, mv}` of the army's general (`a.gen`), or null | `src/ui3.js:193`, `:201` |
+| `military.recq` | Recruitment queue, `c.recq` (empty at month 1200) | `src/mil.js:28`, `src/ui3.js:198` |
+| `military.mobilization` | Mobilization state, `c.mob` (null when never mobilized) | `src/mil.js:222`, `src/ui3.js:194` |
+| `military.theatres` | Theatre stance, objective, intensity and priority per nation and region, `G.th` | `src/theatre.js:9` |
+| `military.regionOf` | Province id to region id, `REG_OF` | `src/defs.js:152` |
+| `military.regions` | Each region's id and province list, `REGIONS` | `src/defs.js:103` |
+
+Province owner, controller, sea and port are already in `provinces`. War scores are already in `world.wars`.
+Recruitment checks (`recruitmentCheck`, `src/mil.js:21`) and live orders (theatre stance, recruit, move) are not in this block; they need the order route in #998.
+Test: `node test_view_military.js` (reads the committed fixture); freshness: `node tools/export_view_fixture.mjs --check`.

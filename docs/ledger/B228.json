@@ -1,0 +1,9 @@
+{
+ "id": "B228",
+ "ask": "GD17z: military fields in the view fixture (units theatre, conscripts, station, general; recq, mobilization, theatres and region map) for #1002 (split from #1002 block comment)",
+ "status": "done",
+ "note": "units gain theatre, conscripts, station, general; new military block (recq, mobilization, theatres, regionOf, regions); test_view_military.js; ticket #1195",
+ "nosrc": true,
+ "probe": "node tools/export_view_fixture.mjs --check (exit 0); node test_view_military.js",
+ "done": "2026-12-12"
+}
