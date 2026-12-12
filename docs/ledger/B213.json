@@ -1,6 +1,8 @@
 {
  "id": "B213",
  "ask": "Owner (12 Dec 2026, 'We have so many port tickets why are they not open'): open the blocked Godot port tickets. Remove stale blocked labels and false dependency lines, add ready labels, fix coord.py so bold Files and Dependencies lines count, write the plain-words table in docs/PORT_READY_POOL.md. Seed-7 hash unchanged (docs and labels only).",
- "status": "unverified",
- "note": "from owner, thread Open more blocked port tickets (12 Dec 2026); ticket #1138"
+ "status": "done",
+ "note": "PR 1139 merged; ticket #1138 closed",
+ "done": "2026-12-12",
+ "nosrc": true
 }
