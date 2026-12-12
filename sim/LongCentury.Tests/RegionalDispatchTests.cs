@@ -85,6 +85,23 @@ public sealed class RegionalDispatchTests
          "prov":{"SCL":{"id":"SCL","o":"CHL"}}}
         """;
 
+    private const string IndiaBase = """
+        {"t":0,"player":"GBR","ev":{},"msgs":[],"log":[],"armies":[],"wars":[],"gp":[],
+         "c":{"GBR":{"tag":"GBR","n":"Britain","alive":true,"ai":false,"rel":{},"pres":10,"rp":0,"tr":1000,
+              "civ":1,"cap":"LON","tech":{"rail1":true},"stat":{"inc":10}},
+              "PUN":{"tag":"PUN","n":"Punjab","alive":true,"ai":true,"rel":{}}},
+         "prov":{"LON":{"id":"LON","o":"GBR","ctl":"GBR","col":1,"build":[],"pops":[]},
+                 "DEL":{"id":"DEL","o":"GBR","ctl":"GBR","col":1,"build":[],"pops":[{"n":1000,"mil":2},{"n":500,"mil":1}]},
+                 "BOM":{"id":"BOM","o":"GBR","ctl":"GBR","col":1,"rail":0,"build":[],"pops":[{"n":1000,"mil":2}]}}}
+        """;
+
+    private const string PunjabIndependentBase = """
+        {"t":0,"player":"PUN","ev":{},"msgs":[],"log":[],"armies":[],"wars":[],"gp":[],
+         "c":{"PUN":{"tag":"PUN","n":"Punjab","alive":true,"ai":false,"rel":{},"pres":10,"rp":0,"tr":100},
+              "GBR":{"tag":"GBR","n":"Britain","alive":true,"ai":true,"rel":{}}},
+         "prov":{"LAH":{"id":"LAH","o":"PUN","ctl":"PUN","col":1,"build":[],"pops":[]}}}
+        """;
+
     private static State DispatchState(string json, string id, double month)
     {
         var state = new State((JsObject)Canon.Parse(json)!);
@@ -242,4 +259,82 @@ public sealed class RegionalDispatchTests
         Assert.Equal(boliviaRelation, Js.Or0(((JsObject)c["rel"]!).Get("BOL")));
         Assert.Equal(research, Js.Num(c.Get("rp")));
     }
+
+    [Theory]
+    [InlineData("0", "rail", true)]
+    [InlineData("1", "local", false)]
+    public void BombayRailwayChoices(string option, string branch, bool railway)
+    {
+        var state = DispatchState(IndiaBase, "bombayRailway", 207);
+        Choose(state, "bombayRailway", option);
+        Assert.Equal(branch, Js.Str(((JsObject)state.G["regionalChoices"]!).Get("bombay")));
+        var builds = (List<object?>)Helpers.P(state, "BOM")!["build"]!;
+        Assert.Equal(railway ? 1 : 0, builds.Count);
+        if (!railway) return;
+        var project = (JsObject)builds[0]!;
+        Assert.Equal("rail", Js.Str(project.Get("k")));
+        Assert.True(Js.Truthy(project.Get("state")));
+    }
+
+    [Theory]
+    [InlineData("0", 990.0, 1.0, 1.0)]
+    [InlineData("1", 1000.0, 2.0, 2.0)]
+    public void India1858Choices(string option, double treasury, double delhi, double bombay)
+    {
+        var state = DispatchState(IndiaBase, "india1858", 274);
+        Choose(state, "india1858", option);
+        Assert.Equal(treasury, Js.Num(Helpers.C(state, "GBR")!.Get("tr")));
+        Assert.Equal(delhi, PopMilitancy(state, "DEL", 0));
+        Assert.Equal(bombay, PopMilitancy(state, "BOM", 0));
+    }
+
+    [Fact]
+    public void CrownDispatchGateFollowsTheBombayChoiceAndRailway()
+    {
+        var state = DispatchState(IndiaBase, "india1858Rail", 274);
+        Assert.True(Events.Handlers["india1858"].Condition!(state));
+        Assert.False(Events.Handlers["india1858Rail"].Condition!(state));
+        state.G["regionalChoices"] = new JsObject { ["bombay"] = "local" };
+        Assert.False(Events.Handlers["india1858Rail"].Condition!(state));
+        ((JsObject)state.G["regionalChoices"]!)["bombay"] = "rail";
+        Assert.False(Events.Handlers["india1858"].Condition!(state));
+        Assert.False(Events.Handlers["india1858Rail"].Condition!(state));
+        Helpers.P(state, "BOM")!["rail"] = 1.0;
+        Assert.True(Events.Handlers["india1858Rail"].Condition!(state));
+    }
+
+    [Theory]
+    [InlineData("0", true)]
+    [InlineData("1", false)]
+    public void India1858RailChoices(string option, bool depot)
+    {
+        var state = DispatchState(IndiaBase, "india1858Rail", 274);
+        state.G["regionalChoices"] = new JsObject { ["bombay"] = "rail" };
+        Helpers.P(state, "BOM")!["rail"] = 1.0;
+        Choose(state, "india1858Rail", option);
+        var builds = (List<object?>)Helpers.P(state, "BOM")!["build"]!;
+        Assert.Equal(depot ? 1 : 0, builds.Count);
+        if (!depot) return;
+        var project = (JsObject)builds[0]!;
+        Assert.Equal("bld", Js.Str(project.Get("k")));
+        Assert.Equal("depot", Js.Str(project.Get("b")));
+    }
+
+    [Theory]
+    [InlineData("0", 1)]
+    [InlineData("1", 0)]
+    public void Punjab1849IndependentQueuesASchool(string option, int builds)
+    {
+        var state = DispatchState(PunjabIndependentBase, "punjab1849Independent", 158);
+        state.G["regionalChoices"] = new JsObject { ["lahore"] = "talk" };
+        Assert.False(Events.Handlers["punjab1849Independent"].Condition!(state));
+        ((JsObject)state.G["regionalChoices"]!)["lahore"] = "hold";
+        Choose(state, "punjab1849Independent", option);
+        var build = (List<object?>)Helpers.P(state, "LAH")!["build"]!;
+        Assert.Equal(builds, build.Count);
+        if (builds > 0) Assert.Equal("school", Js.Str(((JsObject)build[0]!).Get("b")));
+    }
+
+    private static double PopMilitancy(State state, string id, int index) =>
+        Js.Num(((JsObject)((List<object?>)Helpers.P(state, id)!["pops"]!)[index]!).Get("mil"));
 }
