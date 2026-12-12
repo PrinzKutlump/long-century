@@ -66,6 +66,25 @@ public sealed class RegionalDispatchTests
          "prov":{"P1":{"id":"P1","n":"Rio","o":"BRA","ctl":"BRA","col":1,"pop":5000,"build":[],"pops":[]}}}
         """;
 
+    private const string SiamBase = """
+        {"t":0,"player":"SIA","ev":{},"msgs":[],"log":[],"armies":[],"wars":[],"gp":[],
+         "c":{"SIA":{"tag":"SIA","n":"Siam","alive":true,"ai":false,"rel":{},"tariff":0.2,"pres":10,"rp":0,"tr":1000,
+              "war":[],"stat":{"inc":10}},
+              "GBR":{"tag":"GBR","n":"Britain","alive":true,"ai":true,"rel":{},"war":[]},
+              "FRA":{"tag":"FRA","n":"France","alive":true,"ai":true,"rel":{},"war":[]},
+              "USA":{"tag":"USA","n":"America","alive":true,"ai":true,"rel":{},"war":[]}},
+         "prov":{"BKK":{"id":"BKK","o":"SIA"}}}
+        """;
+
+    private const string ChileBase = """
+        {"t":0,"player":"CHL","ev":{},"msgs":[],"log":[],"armies":[],"wars":[],"gp":[],
+         "c":{"CHL":{"tag":"CHL","n":"Chile","alive":true,"ai":false,"rel":{},"pres":10,"rp":0,"tr":1000,
+              "war":[],"stat":{"inc":10}},
+              "BOL":{"tag":"BOL","n":"Bolivia","alive":true,"ai":true,"rel":{},"war":[]},
+              "PEU":{"tag":"PEU","n":"Peru","alive":true,"ai":true,"rel":{},"war":[]}},
+         "prov":{"SCL":{"id":"SCL","o":"CHL"}}}
+        """;
+
     private static State DispatchState(string json, string id, double month)
     {
         var state = new State((JsObject)Canon.Parse(json)!);
@@ -138,5 +157,89 @@ public sealed class RegionalDispatchTests
             Assert.Equal("bld", Js.Str(project.Get("k")));
             Assert.Equal("school", Js.Str(project.Get("b")));
         }
+    }
+
+    [Theory]
+    [InlineData("0", "open", .12, 25.0)]
+    [InlineData("1", "declined", .2, -15.0)]
+    public void BowringChoices(string option, string branch, double tariff, double relation)
+    {
+        var state = DispatchState(SiamBase, "bowring1855", 231);
+        Choose(state, "bowring1855", option);
+        var c = Helpers.C(state, "SIA")!;
+        Assert.Equal(tariff, Js.Num(c.Get("tariff")), 9);
+        Assert.Equal(relation, Js.Num(((JsObject)c["rel"]!).Get("GBR")));
+        Assert.Equal(branch, Js.Str(((JsObject)state.G["regionalChoices"]!).Get("bowring")));
+    }
+
+    [Theory]
+    [InlineData("0", 20.0, 40.0)]
+    [InlineData("1", 0.0, 0.0)]
+    public void Siam1856Choices(string option, double americanRelation, double research)
+    {
+        var state = DispatchState(SiamBase, "siam1856", 244);
+        state.G["regionalChoices"] = new JsObject { ["bowring"] = "open" };
+        Choose(state, "siam1856", option);
+        var c = Helpers.C(state, "SIA")!;
+        Assert.Equal(americanRelation, Js.Or0(((JsObject)c["rel"]!).Get("USA")));
+        Assert.Equal(research, Js.Num(c.Get("rp")));
+    }
+
+    [Theory]
+    [InlineData("0", "mediation", 20.0, 10.0)]
+    [InlineData("1", "bilateral", 20.0, 7.0)]
+    public void Siam1893Choices(string option, string branch, double relation, double prestige)
+    {
+        var state = DispatchState(SiamBase, "siam1893", 690);
+        Choose(state, "siam1893", option);
+        var c = Helpers.C(state, "SIA")!;
+        var other = option == "0" ? "GBR" : "FRA";
+        Assert.Equal(branch, Js.Str(((JsObject)state.G["regionalChoices"]!).Get("mekong")));
+        Assert.Equal(relation, Js.Num(((JsObject)c["rel"]!).Get(other)));
+        Assert.Equal(prestige, Js.Num(c.Get("pres")));
+    }
+
+    [Theory]
+    [InlineData("0", true, 10.0)]
+    [InlineData("1", false, 20.0)]
+    public void Siam1896Choices(string option, bool guaranteed, double britishRelation)
+    {
+        var state = DispatchState(SiamBase, "siam1896", 720);
+        state.G["regionalChoices"] = new JsObject { ["mekong"] = "mediation" };
+        var c = Helpers.C(state, "SIA")!;
+        ((JsObject)c["rel"]!)["GBR"] = 10.0;
+        Choose(state, "siam1896", option);
+        Assert.Equal(britishRelation, Js.Num(((JsObject)c["rel"]!).Get("GBR")));
+        Assert.Equal(10.0, Js.Num(((JsObject)c["rel"]!).Get("FRA")));
+        var britain = Helpers.C(state, "GBR")!;
+        if (guaranteed) Assert.Contains("SIA", (List<object?>)britain["guar"]!);
+        else Assert.False(britain.Get("guar") is List<object?>);
+    }
+
+    [Theory]
+    [InlineData("0", "talks", 20.0, 10.0)]
+    [InlineData("1", "claims", -30.0, 12.0)]
+    public void Pacific1879Choices(string option, string branch, double relation, double prestige)
+    {
+        var state = DispatchState(ChileBase, "pacific1879", 517);
+        Choose(state, "pacific1879", option);
+        var c = Helpers.C(state, "CHL")!;
+        Assert.Equal(branch, Js.Str(((JsObject)state.G["regionalChoices"]!).Get("pacific")));
+        Assert.Equal(relation, Js.Num(((JsObject)c["rel"]!).Get("BOL")));
+        Assert.Equal(prestige, Js.Num(c.Get("pres")));
+    }
+
+    [Theory]
+    [InlineData("0", 15.0, 15.0, 0.0)]
+    [InlineData("1", 0.0, 0.0, 60.0)]
+    public void Pacific1883Choices(string option, double peruRelation, double boliviaRelation, double research)
+    {
+        var state = DispatchState(ChileBase, "pacific1883", 573);
+        state.G["regionalChoices"] = new JsObject { ["pacific"] = "talks" };
+        Choose(state, "pacific1883", option);
+        var c = Helpers.C(state, "CHL")!;
+        Assert.Equal(peruRelation, Js.Or0(((JsObject)c["rel"]!).Get("PEU")));
+        Assert.Equal(boliviaRelation, Js.Or0(((JsObject)c["rel"]!).Get("BOL")));
+        Assert.Equal(research, Js.Num(c.Get("rp")));
     }
 }
