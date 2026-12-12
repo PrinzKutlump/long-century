@@ -25,7 +25,7 @@ You are Codex on The Long Century, repo PrinzKutlump/long-century. Work ticket #
 3. Claim: comment `/claim codex t/<n>-<slug>` on the ticket, then create that branch.
 4. Build in small steps. Run only the tests for the files you touched. Never run node run_tests.js.
 5. Commit with the trailers Closes #<n>, Ledger: <id>, Agent: codex.
-6. Push your t/ branch and open a draft PR. Do not merge.
+6. Run `python3 tools/publish_ticket.py <n> --notes <path-to-markdown>` after the first tested commit and after subsequent checkpoints. The notes record tests and remaining work. The command pushes the claimed branch and opens or reuses a draft PR. If the Git transport or gh fails, use the GitHub connector in the same run: compare the checkpoint's changed paths with current main, publish that patch on the claimed branch, and open or reuse the draft. Verify the PR URL before reporting publication. Do not merge.
 7. Comment on the ticket with done, left, last commit and tests run. If you must stop, comment /release with what is done and what is left.
 ```
  Never ask the owner about splits or routine blockers: comment `/blocked <reason>` on the ticket. Ask the owner only about how the game plays, irreversible steps or phone tests. Earlier queue orderings are history.
