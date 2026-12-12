@@ -1,0 +1,9 @@
+{
+ "id": "B215",
+ "ask": "GD17x: province fields in the view fixture (provinces block) for the province sheet and tooltips (#1065)",
+ "status": "done",
+ "note": "provinces block in the view fixture; ticket #1141",
+ "nosrc": true,
+ "probe": "node tools/export_view_fixture.mjs --check (exit 0)",
+ "done": "2026-12-12"
+}

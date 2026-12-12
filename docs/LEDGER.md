@@ -3,7 +3,7 @@
 Generated from docs/ledger/*.json by tools/ledger.py. Do not edit by hand.
 Rules: docs/DEV_WORKFLOW.md section 'Feature ledger'. Done rows stay forever for later audits.
 
-Totals: done 79, partial 25, missing 9, unverified 126, closed 2  (audited 2026-11-25)
+Totals: done 80, partial 25, missing 9, unverified 126, closed 2  (audited 2026-11-25)
 
 ## A. Devlet-i Aliyye asks (Ottoman 1911+ game) as carried into the Long Century
 
@@ -255,3 +255,4 @@ Totals: done 79, partial 25, missing 9, unverified 126, closed 2  (audited 2026-
 | B210 | Planner: ready split after the view contract (B208): docs/PORT_READY_POOL.md, B209 row, ticket #1128 | done | from planner, 12 Dec 2026, ticket #1130; PR 1129 merged | 2026-12-12 |
 | B212 | Fix quick-tier failure: EventsMonth enumerates the live EVENTS list while History.Dispatch adds rows to it (Collection was modified), test HistoricalCardsOpenAndApplyTheChosenOption | unverified | from planner, 12 Dec 2026, failing quick check on main-based PRs |  |
 | B213 | Owner (12 Dec 2026, 'We have so many port tickets why are they not open'): open the blocked Godot port tickets. Remove stale blocked labels and false dependency lines, add ready labels, fix coord.py so bold Files and Dependencies lines count, write the plain-words table in docs/PORT_READY_POOL.md. Seed-7 hash unchanged (docs and labels only). | unverified | from owner, thread Open more blocked port tickets (12 Dec 2026); ticket #1138 |  |
+| B215 | GD17x: province fields in the view fixture (provinces block) for the province sheet and tooltips (#1065) | done | provinces block in the view fixture; ticket #1141 | 2026-12-12 |
