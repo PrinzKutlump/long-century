@@ -627,6 +627,201 @@ public static class Buildings
         return false;
     }
 
+    /// <summary>gwMonth(): pay, complete and choose great works (src/build.js 177-193).</summary>
+    public static void GwMonth(State state)
+    {
+        foreach (var (_, row) in state.Nations)
+        {
+            var c = (JsObject)row!;
+            if (!Js.Truthy(c.Get("alive"))) continue;
+            if (c.Get("gwx") is not JsObject) c["gwx"] = new JsObject();
+            if ((c.Get("_bx") as JsObject)?.Get("pres") is object bonus && Js.Truthy(bonus))
+                c["pres"] = Js.Num(c.Get("pres")) + Js.Num(bonus);
+            BqMonth(state, c);
+            var tag = Js.Str(c.Get("tag"));
+            if (state.G.Get("canal") is JsObject canal)
+            {
+                if (Js.StrictEquals(canal.Get("suez"), tag)) c["tr"] = Js.Num(c.Get("tr")) + 3000;
+                if (Js.StrictEquals(canal.Get("panama"), tag)) c["tr"] = Js.Num(c.Get("tr")) + 4000;
+            }
+            if (c.Get("gw") is JsObject works)
+                foreach (var id in works.Select(pair => pair.Key).ToList())
+                {
+                    var w = GwRow(id);
+                    var work = (JsObject)works[id]!;
+                    var done = state.G.Get("gwDone") as JsObject;
+                    if (Js.Truthy(w.Get("uniq")) && done?.Get(id) is List<object?>)
+                    {
+                        works.Remove(id);
+                        if (Js.StrictEquals(c.Get("tag"), state.G.Get("player")))
+                            Money.Msg(state, "economy", "Another nation finished " + Js.Str(w.Get("n")) +
+                                " first; our works are abandoned.");
+                        continue;
+                    }
+                    if (Js.Num(c.Get("tr")) < Js.Num(work.Get("pay"))) continue;
+                    c["tr"] = Js.Num(c.Get("tr")) - Js.Num(work.Get("pay"));
+                    work["left"] = Js.Num(work.Get("left")) - 1;
+                    if (Js.Num(work.Get("left")) > 0) continue;
+                    c["projectDoneAt"] = state.G.Get("t");
+                    works.Remove(id);
+                    if (state.G.Get("gwDone") is not JsObject allDone)
+                    {
+                        allDone = new JsObject();
+                        state.G["gwDone"] = allDone;
+                    }
+                    var owners = allDone.Get(id) as List<object?>;
+                    var first = owners == null || owners.Count == 0;
+                    if (owners == null)
+                    {
+                        owners = new List<object?>();
+                        allDone[id] = owners;
+                    }
+                    owners.Add(tag);
+                    GwFx(state, c, id);
+                    if (Js.Truthy(w.Get("first")) && first)
+                        c["pres"] = Js.Num(c.Get("pres")) + Js.Num(w.Get("first"));
+                    var text = Js.Str(c.Get("n")) + " completes " + Js.Str(w.Get("n")) + ".";
+                    Money.Msg(state, "economy", text);
+                    ((List<object?>)state.G["log"]!).Insert(0, new JsObject { ["t"] = state.G.Get("t"), ["txt"] = text });
+                }
+            if (!Js.Truthy(c.Get("ai")) || state.T % 12 != (int)tag[0] % 12 || !Js.Truthy(c.Get("civ"))) continue;
+            var stat = c.Get("stat") as JsObject;
+            var inc = Js.Truthy(stat?.Get("inc")) ? Js.Num(stat!.Get("inc")) : 1;
+            if (Js.Num(c.Get("tr")) <= inc * 6 || ((c.Get("gw") as JsObject)?.Count ?? 0) >= 1) continue;
+            var pick = Tables.List("GW").OfType<JsObject>()
+                .Where(w => GwState(state, c, w) == "ok" &&
+                    Js.Num(w.Get("cost")) < Js.Num(c.Get("tr")) * 1.5 + inc * Js.Num(w.Get("m")) * .15)
+                .OrderByDescending(w => Js.Num(w.Get("cost"))).FirstOrDefault();
+            if (pick != null) GwStart(state, c, Js.Str(pick.Get("id")));
+        }
+    }
+
+    private static void GwFx(State state, JsObject c, string id)
+    {
+        var tag = Js.Str(c.Get("tag"));
+        void Pres(double n) => c["pres"] = Js.Num(c.Get("pres")) + n;
+        void Gwx(string key, double n)
+        {
+            if (c.Get("gwx") is not JsObject g)
+            {
+                g = new JsObject();
+                c["gwx"] = g;
+            }
+            g[key] = Js.Or0(g.Get(key)) + n;
+        }
+        void Rail(string[] ids, double n)
+        {
+            foreach (var pid in ids)
+            {
+                var p = Helpers.P(state, pid);
+                if (p != null && Js.StrictEquals(p.Get("o"), c.Get("tag")))
+                    p["rail"] = Js.Num(p.Get("rail")) + n;
+            }
+        }
+        void Canal(string which)
+        {
+            if (state.G.Get("canal") is not JsObject canal)
+            {
+                canal = new JsObject();
+                state.G["canal"] = canal;
+            }
+            canal[which] = tag;
+        }
+        JsObject P(string pid) => Helpers.P(state, pid)!;
+        switch (id)
+        {
+            case "exhib": Pres(15); Gwx("research", .1); break;
+            case "telegraph": Pres(10); Gwx("admin", .05); break;
+            case "suez":
+                Pres(25);
+                AddLane(state, "CAI", "YEM", 1);
+                AddLane(state, "CAI", "BOM", 2);
+                AddLane(state, "CAI", "MUS", 2);
+                Canal("suez");
+                break;
+            case "transcon": Rail(new[] { "STL", "PLN", "SFO", "ORG", "CIN" }, 2); Pres(10); break;
+            case "capital":
+            {
+                var cap = P(Js.Str(c.Get("cap")));
+                cap["hosp"] = Projects.Or(cap.Get("hosp"), 0) + 1;
+                cap["un"] = Js.Max(0, Js.Num(cap.Get("un")) - 20);
+                Pres(8);
+                break;
+            }
+            case "metro":
+            {
+                var metro = P(Js.Str(c.Get("cap")));
+                metro["rail"] = Js.Num(metro.Get("rail")) + 1;
+                Gwx("capfac", .1);
+                Pres(5);
+                break;
+            }
+            case "gotthard": Rail(new[] { "ZUR", "PIE", "LOM", "STU" }, 2); Pres(8); break;
+            case "kiel": AddLane(state, "SLH", "HNV", 1); AddLane(state, "SLH", "LON", 1); Pres(8); break;
+            case "eiffel": Pres(20); break;
+            case "baghdad": Rail(new[] { "IST", "ANK", "ERZ", "BAG", "SMY" }, 2); Pres(10); break;
+            case "transsib": Rail(new[] { "URA", "OMS", "IRK", "KAZ" }, 2); Pres(15); break;
+            case "panama":
+                Pres(30);
+                AddLane(state, "JAM", "LIM", 2);
+                AddLane(state, "JAM", "SFO", 3);
+                AddLane(state, "JAM", "SCL", 3);
+                Canal("panama");
+                break;
+            case "univ":
+                Gwx("research", .15);
+                P(Js.Str(c.Get("cap")))["uni"] = Projects.Or(P(Js.Str(c.Get("cap"))).Get("uni"), 0) + 1;
+                break;
+            case "mtcenis": Rail(new[] { "PIE", "LYO" }, 2); Pres(8); break;
+            case "ring":
+            {
+                var vie = P("VIE");
+                vie["un"] = Js.Max(0, Js.Num(vie.Get("un")) - 25);
+                vie["hosp"] = Projects.Or(vie.Get("hosp"), 0) + 1;
+                Gwx("admin", .03);
+                Pres(8);
+                break;
+            }
+            case "tokyo": Rail(new[] { "EDO" }, 2); Rail(new[] { "OSA" }, 1); Pres(5); break;
+            case "india":
+                Rail(new[] { "CAL", "DEL", "BOM", "MDR" }, 2);
+                Rail(new[] { "NAG", "HYD" }, 1);
+                Pres(10);
+                break;
+            case "brooklyn": Rail(new[] { "NYC" }, 1); Pres(6); break;
+            case "liberty": Pres(10); break;
+            case "cpr":
+                Rail(new[] { "TOR", "RUP", "ORG" }, 2);
+                Rail(new[] { "QUE" }, 1);
+                P("RUP")["farmCap"] = Js.Num(P("RUP").Get("farmCap")) * 1.08;
+                Pres(12);
+                break;
+            case "aswan":
+            {
+                var aswan = P("ASW");
+                aswan["irr"] = Js.Min(3, Projects.Or(aswan.Get("irr"), 0) + 2);
+                aswan["farmCap"] = Js.Num(aswan.Get("farmCap")) * 1.1;
+                var cairo = Helpers.P(state, "CAI");
+                if (cairo != null && Js.StrictEquals(cairo.Get("o"), c.Get("tag")))
+                    cairo["irr"] = Js.Min(3, Projects.Or(cairo.Get("irr"), 0) + 1);
+                Pres(8);
+                break;
+            }
+            case "nobel": Gwx("research", .1); Pres(15); break;
+            case "hejaz": Rail(new[] { "DAM", "MEC" }, 2); Projects.BxUp(P("MEC"), "depot"); Pres(8); break;
+            case "cape": Rail(new[] { "CPT", "TRV", "KEN", "KHA", "ASW", "CAI" }, 2); Pres(20); break;
+            case "austral": Rail(new[] { "SYD", "WAU" }, 2); Pres(6); break;
+            case "natbank": Gwx("tax", .04); Gwx("inv", .1); Pres(4); break;
+            default:
+                if (id.StartsWith("fair", StringComparison.Ordinal))
+                {
+                    Pres(12);
+                    Gwx("research", .03);
+                }
+                break;
+        }
+    }
+
     private static string? OkWhy(JsObject p, string k) => k switch
     {
         "port" => Js.Truthy(p.Get("sea")) ? null : "Needs a coast.",
