@@ -4,6 +4,7 @@ Generated from docs/ledger/*.json by tools/ledger.py. Do not edit by hand.
 Rules: docs/DEV_WORKFLOW.md section 'Feature ledger'. Done rows stay forever for later audits.
 
 Totals: done 101, partial 25, missing 9, unverified 126, closed 2  (audited 2026-11-25)
+Totals: done 105, partial 25, missing 9, unverified 120, closed 2  (audited 2026-11-25)
 
 ## A. Devlet-i Aliyye asks (Ottoman 1911+ game) as carried into the Long Century
 
@@ -197,7 +198,7 @@ Totals: done 101, partial 25, missing 9, unverified 126, closed 2  (audited 2026
 | B151 | Owner (via coordinator, 7 Dec 2026): make DeepSeek runs safe to leave unattended: permission mode, allow and deny lists, runner brief, hard guards outside Claude, and honest risks. Owner decides before any settings change. | unverified | from project thread 'Make DeepSeek safe for unattended runs', coordinator note 7 Dec 2026 |  |
 | B152 | Codex stops mid-ticket again and again; make the fix permanent (owner, 7 Dec 2026, Owner's exact words: 'codex stops working gain and again. solve it permannetly. I treated your earlier messages as status checks, so I checked GitHub without resuming implementation.') | done | done: Codex resume rules and stale-claim check (#932, commit 43a26d6 on main) | 2026-12-07 |
 | B153 | Owner, 7 Dec 2026: guide me step by step to create the Codex work environment for this repo (cloud, ChatGPT app on phone and PC); write the setup guide into the repo | done | done: Codex work environment setup guide (PR #941, commit a14864d on main) | 2026-12-07 |
-| B154 | GD17a: Port execCommand (player and AI orders) to C# Commands.cs, one ExecCommand path (split from GD17 #750) | unverified | from planner, split of #750, 11 Dec 2026 |  |
+| B154 | GD17a: Port execCommand (player and AI orders) to C# Commands.cs, one ExecCommand path (split from GD17 #750) | done | Owner-approved ledger change (12 Dec 2026): ported in #996, merged; parity ticket covers it | 2026-12-12 |
 | B155 | GD17b: Port monthTick order into Turn.cs: wire the existing C# month steps in JS order (split from GD17 #750) | unverified | from planner, split of #750, 11 Dec 2026 |  |
 | B156 | GD17c: Port advanceCampaign and campaignView to C# CampaignView.cs; CI timing check at 130 ms per month (split from GD17 #750) | unverified | from planner, split of #750, 11 Dec 2026 |  |
 | B157 | GD20a: Port the economy sheet to Godot (split from GD20 #753) | unverified | from planner, split of #753, 11 Dec 2026 |  |
@@ -217,14 +218,14 @@ Totals: done 101, partial 25, missing 9, unverified 126, closed 2  (audited 2026
 | B171 | GD15a: port the regional court and government actions (regional.js, Company budget and Lahore choices) to C# Regional.cs with tests; part 1 of #748 | done | done 11 Dec 2026: GD15a merged in PR 1062 (c600265), tests RegionalCourtTests | 2026-12-11 |
 | B172 | GD15b: port the regional dispatches, batches 1 and 2 (source order), with row registration and option-effect tests; part 2a of #748 | unverified | from planner, split of #748, 11 Dec 2026 |  |
 | B173 | GD15c: port the regional dispatches batch 3 and the event overrides with their dependent dispatches; part 2b of #748 | done | ticket merged (PR merged on main, planner audit 12 Dec 2026) | 12 Dec 2026 |
-| B174 | GD15d: port the July Crisis outbreak (AI alignment, July 1914 dispatch override, entry and refusal cards) with isolated event-step tests; part 3 of #748 | unverified | from planner, split of #748, 11 Dec 2026 |  |
+| B174 | GD15d: port the July Crisis outbreak (AI alignment, July 1914 dispatch override, entry and refusal cards) with isolated event-step tests; part 3 of #748 | done | Owner-approved ledger change (12 Dec 2026): ported in #1187, merged; parity ticket covers it | 2026-12-12 |
 | B175 | GD15e: port the Great War exits (separate peace, armistice, wear and player choices) with state-transition tests; part 4 of #748 | unverified | from planner, split of #748, 11 Dec 2026 |  |
 | B176 | GD15f: port Great War monthly processing and conferences, finish the orchestration, record parent acceptance evidence for #748; part 5 of #748 | unverified | from planner, split of #748, 11 Dec 2026 |  |
 | B177 | GD16a: port build.js (buildings) to C# Buildings.cs; part 1 of #749 | unverified | from planner, split of #749, 11 Dec 2026 |  |
 | B178 | GD16b: port ai.js budget and campaign.js to C#; part 2 of #749 | done | Done: GD16b ported in #1064 (closed); parent #749 stays open for the other parts. | 2026-12-12 |
-| B179 | GD19a: province sheet and tooltips in Godot; part 1 of #752 | unverified | from planner, split of #752, 11 Dec 2026 |  |
+| B179 | GD19a: province sheet and tooltips in Godot; part 1 of #752 | done | Owner-approved ledger change (12 Dec 2026): ported in #1065, merged; parity ticket covers it | 2026-12-12 |
 | B180 | GD19b: nation sheet in Godot; part 2 of #752 | unverified | from planner, split of #752, 11 Dec 2026 |  |
-| B181 | GD22a: build mode in Godot; part 1 of #755 | unverified | from planner, split of #755, 11 Dec 2026 |  |
+| B181 | GD22a: build mode in Godot; part 1 of #755 | done | Owner-approved ledger change (12 Dec 2026): ported in #1067, merged; parity ticket covers it | 2026-12-12 |
 | B182 | GD22b: Works board in Godot; part 2 of #755 | unverified | from planner, split of #755, 11 Dec 2026 |  |
 | B183 | GD24a: export the nation flags to Godot; part 1 of #757 | done | done 11 Dec 2026: duplicate of GD24F (#821, PR 822, merged 6 Dec); #1069 closed as duplicate | 2026-12-11 |
 | B184 | GD24b: title screen and settings in Godot, no cheat; part 2 of #757 | done | done 11 Dec 2026: merged as PR 1090 (#1070, squash 893929a); title and settings scenes on main, no cheat | 2026-12-11 |
