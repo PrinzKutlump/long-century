@@ -5,22 +5,79 @@ using System.Collections.Generic;
 namespace LongCentury.Sim;
 
 /// <summary>
-/// One month of the game: the port of monthTick and advanceCampaign (src/turn.js). Month is empty until the module
-/// tickets GD9-GD17 port the systems one by one; tools/parity.py shows the first month and field that still differ.
-/// Functions ported ahead of the whole month are checked alone with tools/parity.py --step.
+/// The monthTick orchestration from src/turn.js. Modernisation, AI decisions and programmes run when
+/// their module ports register the matching steps. GD17a supplies the actor-aware AI order handler.
 /// </summary>
 public static class Turn
 {
     static Turn()
     {
         Steps.Ported["roundHouseholdState"] = (state, _) => RoundHouseholdState(state);
+        Steps.Ported["monthTick"] = (state, _) => Month(state);
     }
 
     /// <summary>Makes sure the static constructor has registered this file's steps.</summary>
     public static void Register() { }
 
-    public static void Month(State state)
+    public static void Month(State state, bool headless = true,
+        Func<State, string?, JsObject?, bool, JsObject>? execCommand = null)
     {
+        var month = state.T;
+        if (Js.Truthy(state.G.Get("card")) && (headless || state.Player is null ||
+            Js.Truthy(Helpers.C(state, state.Player)?.Get("ai"))))
+            Events.CardDefault(state);
+
+        Diplomacy.PurgeWars(state);
+        EconCore.Month(state, false);
+        Society.Month(state);
+        Research.Month(state);
+
+        RunPendingPort("modMonth");
+        Politics.Month(state);
+        Events.EventsMonth(state);
+        Buildings.GwMonth(state);
+        RunPendingPort("decMonth");
+        Diplomacy.Month(state);
+
+        ApplyIndiaConcessions(state);
+        MilitaryPhase(state, (_, country) => Ai.AiBuild(state, country, command => Order(country, command)));
+        // The only orders emitted by Ai.AiMonth are rail and factory orders in the issuing nation's provinces.
+        Ai.AiMonth(state, command =>
+        {
+            var province = Helpers.P(state, Js.Str(command.Get("province")));
+            return Order(Helpers.C(state, Js.Str(province?.Get("o"))), command);
+        });
+        RunPendingPort("progMonth");
+        if (month % 12 == 6) Society.AcceptCultures(state);
+        if (month % 12 == 0) Money.HistYear(state);
+        RoundHouseholdState(state);
+        state.G["t"] = month + 1.0;
+
+        // The JS phases keep their positions while the missing C# modules are ported independently.
+        void RunPendingPort(string name)
+        {
+            if (Steps.Ported.TryGetValue(name, out var step)) step(state, []);
+        }
+
+        JsObject Order(JsObject? country, JsObject command) =>
+            execCommand?.Invoke(state, country?.Get("tag") as string, command, true) ??
+            new JsObject { ["ok"] = false, ["why"] = "The campaign order handler has not been attached." };
+    }
+
+    public static void ApplyIndiaConcessions(State state)
+    {
+        foreach (var (_, value) in state.Nations)
+        {
+            var country = (JsObject)value!;
+            if (!(Js.Num(country.Get("indiaConcessionUntil")) > state.T) ||
+                !Regional.HasIndiaConcession(country)) continue;
+            foreach (var province in Regional.GovernedIndia(state, country))
+                foreach (var item in (List<object?>)province["pops"]!)
+                {
+                    var group = (JsObject)item!;
+                    group["mil"] = Math.Max(0, Js.Num(group.Get("mil")) - .1);
+                }
+        }
     }
 
     // GD12 phase of monthTick. GD16/GD17 provide the building action and its surrounding turn phases.
