@@ -1,6 +1,7 @@
 extends SceneTree
 
 const BUILD_MODE = preload("res://ui/build_mode.gd")
+const CAMPAIGN_FIXTURE := "res://tests/fixtures/campaign_view_seed7.json"
 var commands: Array[Dictionary] = []
 var failures := 0
 var month := 0
@@ -15,6 +16,7 @@ func _run() -> void:
 	for target in [Vector2i(915, 412), Vector2i(640, 360)]:
 		for text_scale in [1.0, 1.25]:
 			await _check_build_mode(target, text_scale)
+	_check_fixture_materials()
 	print("Build mode: %d failures" % failures)
 	quit(0 if failures == 0 else 1)
 
@@ -66,6 +68,40 @@ func _check_build_mode(target: Vector2i, text_scale: float) -> void:
 	mode.undo_queued()
 	_expect(commands.size() == 6, "Undo does not repeat removals")
 	viewport.queue_free()
+
+
+func _check_fixture_materials() -> void:
+	var view: Variant = JSON.parse_string(FileAccess.get_file_as_string(CAMPAIGN_FIXTURE))
+	if not view is Dictionary or not view.get("construction") is Dictionary:
+		_expect(false, "Campaign fixture contains construction data")
+		return
+	var construction: Dictionary = view["construction"]
+	_expect(construction["queue"].is_empty(), "Month 1200 fixture has no queued orders to undo")
+	var mode = BUILD_MODE.new()
+	root.add_child(mode)
+	mode.configure(func(_project, provinces):
+		var orders: Array[Dictionary] = []
+		for province: String in provinces:
+			# The project costs are the original quantities, while left is the undelivered balance.
+			var project: Dictionary = construction["buildings"][province][0]
+			var cost: Dictionary = project["cost"]
+			var estimate := 0.0
+			for good: String in cost:
+				estimate += float(cost[good]) * float(view["world"]["price"][good])
+			orders.append({"materials": cost, "estimate": estimate})
+		return {"treasury": view["treasury"], "month": view["month"], "orders": orders}
+	, Callable())
+	mode.choose_project("fixture", "Construction")
+	mode.toggle_province("PAR")
+	mode.toggle_province("BUC")
+	mode.review_selection()
+	var review: String = mode._detail.text
+	_expect(review.begins_with("Estimated total at today's prices: £6345.97"), "Fixture estimate uses current prices")
+	for line in ["cement: 450.0", "furniture: 150.0", "machinery: 120.0", "paper: 150.0", "steel: 200.0"]:
+		_expect(review.split("\n").has(line), "Fixture project materials include " + line)
+	_expect(not mode._confirm_button.visible, "A fixture-only preview cannot dispatch commands")
+	_expect(not mode._undo_button.visible, "An empty fixture queue has no undo action")
+	mode.queue_free()
 
 
 func _preview(project: String, provinces: Array[String]) -> Dictionary:

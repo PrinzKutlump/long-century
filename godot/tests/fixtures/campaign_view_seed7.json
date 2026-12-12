@@ -16987,5 +16987,2926 @@
    "factories": 0,
    "popGroups": {}
   }
- ]
+ ],
+ "world": {
+  "price": {
+   "grain": 1.2576418494236554,
+   "fruit": 1.1434580344131222,
+   "livestock": 1.4695339465925412,
+   "fish": 1.0528695647063635,
+   "wool": 0.5,
+   "cotton": 1.327896448041452,
+   "tobacco": 1.0669061955776318,
+   "coffee": 3.7446523772636935,
+   "sugar": 3.395432453951721,
+   "timber": 0.750857028484767,
+   "rubber": 1.2000000000000002,
+   "coal": 1.4167781326273985,
+   "iron": 2.2663540687177295,
+   "oil": 3.094792840309441,
+   "gold": 7.779694884288294,
+   "fabric": 3.891779443055057,
+   "clothes": 5.618190283016933,
+   "liquor": 5.033835890378166,
+   "canned": 70,
+   "furniture": 3.0610220567039392,
+   "paper": 3.125888484347676,
+   "cement": 3.75679484537203,
+   "luxuries": 11.975121377073298,
+   "steel": 9.140628566225127,
+   "machinery": 15.82706507923772,
+   "arms": 17.39524432796087,
+   "ammo": 6.106834264054762,
+   "ships": 18.16111849701533,
+   "fuel": 6.31337739423126,
+   "electric": 125,
+   "cars": 300
+  },
+  "wars": [],
+  "coalitions": {}
+ },
+ "research": {
+  "pick": "mech_spin",
+  "techs": [
+   {
+    "id": "mil_drill",
+    "name": "Post-Napoleonic drill",
+    "field": "army",
+    "year": 1836,
+    "base": 400,
+    "fx": {
+     "atk": 0.1
+    },
+    "known": false,
+    "available": true,
+    "cost": 400
+   },
+   {
+    "id": "army_mass",
+    "name": "Mass conscription",
+    "field": "army",
+    "year": 1836,
+    "base": 400,
+    "fx": {
+     "mob": 0.2
+    },
+    "known": false,
+    "available": true,
+    "cost": 400
+   },
+   {
+    "id": "percussion",
+    "name": "Percussion caps",
+    "field": "army",
+    "year": 1845,
+    "base": 652,
+    "fx": {
+     "atk": 0.15
+    },
+    "known": false,
+    "available": true,
+    "cost": 652
+   },
+   {
+    "id": "mil_eng",
+    "name": "Military engineering",
+    "field": "army",
+    "year": 1850,
+    "base": 792,
+    "fx": {
+     "def": 0.15,
+     "unit": "eng"
+    },
+    "known": false,
+    "available": true,
+    "cost": 792
+   },
+   {
+    "id": "staff",
+    "name": "General staff",
+    "field": "army",
+    "year": 1855,
+    "base": 932,
+    "fx": {
+     "atk": 0.1,
+     "def": 0.1,
+     "move": 0.1
+    },
+    "known": false,
+    "available": true,
+    "cost": 932
+   },
+   {
+    "id": "rifled",
+    "name": "Rifled muskets",
+    "field": "army",
+    "year": 1860,
+    "base": 1072,
+    "fx": {
+     "atk": 0.2,
+     "def": 0.1
+    },
+    "known": false,
+    "available": true,
+    "cost": 1072
+   },
+   {
+    "id": "breech",
+    "name": "Breech-loading rifles",
+    "field": "army",
+    "year": 1870,
+    "base": 1352,
+    "fx": {
+     "atk": 0.2,
+     "def": 0.2
+    },
+    "known": false,
+    "available": true,
+    "cost": 1352
+   },
+   {
+    "id": "rail_mil",
+    "name": "Railway mobilization",
+    "field": "army",
+    "year": 1875,
+    "base": 1492,
+    "fx": {
+     "move": 0.25,
+     "mob": 0.2
+    },
+    "known": false,
+    "available": true,
+    "cost": 1492
+   },
+   {
+    "id": "mg",
+    "name": "Machine guns",
+    "field": "army",
+    "year": 1885,
+    "base": 1772,
+    "fx": {
+     "def": 0.3,
+     "unit": "mg"
+    },
+    "known": false,
+    "available": true,
+    "cost": 1772
+   },
+   {
+    "id": "smokeless",
+    "name": "Smokeless powder",
+    "field": "army",
+    "year": 1892,
+    "base": 1968,
+    "fx": {
+     "atk": 0.2,
+     "def": 0.1
+    },
+    "known": false,
+    "available": true,
+    "cost": 1968
+   },
+   {
+    "id": "howitzer",
+    "name": "Quick-firing artillery",
+    "field": "army",
+    "year": 1900,
+    "base": 2192,
+    "fx": {
+     "atk": 0.3
+    },
+    "known": false,
+    "available": true,
+    "cost": 2192
+   },
+   {
+    "id": "trench",
+    "name": "Trench warfare",
+    "field": "army",
+    "year": 1910,
+    "base": 2472,
+    "fx": {
+     "def": 0.4
+    },
+    "known": false,
+    "available": true,
+    "cost": 2472
+   },
+   {
+    "id": "infiltration",
+    "name": "Infiltration tactics",
+    "field": "army",
+    "year": 1917,
+    "base": 2668,
+    "fx": {
+     "atk": 0.3
+    },
+    "known": false,
+    "available": true,
+    "cost": 2668
+   },
+   {
+    "id": "tank",
+    "name": "Tanks",
+    "field": "army",
+    "year": 1917,
+    "base": 2668,
+    "fx": {
+     "unit": "tank"
+    },
+    "known": false,
+    "available": true,
+    "cost": 2668
+   },
+   {
+    "id": "mech",
+    "name": "Mechanized warfare",
+    "field": "army",
+    "year": 1930,
+    "base": 3032,
+    "fx": {
+     "atk": 0.4,
+     "move": 0.3
+    },
+    "known": false,
+    "available": true,
+    "cost": 3032
+   },
+   {
+    "id": "clipper",
+    "name": "Clipper design",
+    "field": "navy",
+    "year": 1836,
+    "base": 400,
+    "fx": {
+     "nav": 0.1
+    },
+    "known": false,
+    "available": true,
+    "cost": 400
+   },
+   {
+    "id": "steamer",
+    "name": "Steam transports",
+    "field": "navy",
+    "year": 1845,
+    "base": 652,
+    "fx": {
+     "unit": "steam"
+    },
+    "known": false,
+    "available": true,
+    "cost": 652
+   },
+   {
+    "id": "shell",
+    "name": "Explosive shells",
+    "field": "navy",
+    "year": 1850,
+    "base": 792,
+    "fx": {
+     "nav": 0.2
+    },
+    "known": false,
+    "available": true,
+    "cost": 792
+   },
+   {
+    "id": "ironclad",
+    "name": "Ironclads",
+    "field": "navy",
+    "year": 1858,
+    "base": 1016,
+    "fx": {
+     "unit": "iron"
+    },
+    "known": false,
+    "available": true,
+    "cost": 1016
+   },
+   {
+    "id": "turret",
+    "name": "Rotating turrets",
+    "field": "navy",
+    "year": 1870,
+    "base": 1352,
+    "fx": {
+     "nav": 0.2
+    },
+    "known": false,
+    "available": true,
+    "cost": 1352
+   },
+   {
+    "id": "cruiser",
+    "name": "Steel cruisers",
+    "field": "navy",
+    "year": 1880,
+    "base": 1632,
+    "fx": {
+     "unit": "cru"
+    },
+    "known": false,
+    "available": true,
+    "cost": 1632
+   },
+   {
+    "id": "torpedo",
+    "name": "Torpedoes",
+    "field": "navy",
+    "year": 1890,
+    "base": 1912,
+    "fx": {
+     "nav": 0.2
+    },
+    "known": false,
+    "available": true,
+    "cost": 1912
+   },
+   {
+    "id": "dread",
+    "name": "Dreadnoughts",
+    "field": "navy",
+    "year": 1906,
+    "base": 2360,
+    "fx": {
+     "unit": "bb"
+    },
+    "known": false,
+    "available": true,
+    "cost": 2360
+   },
+   {
+    "id": "radio",
+    "name": "Wireless",
+    "field": "navy",
+    "year": 1912,
+    "base": 2528,
+    "fx": {
+     "nav": 0.15,
+     "move": 0.05
+    },
+    "known": false,
+    "available": true,
+    "cost": 2528
+   },
+   {
+    "id": "plane",
+    "name": "Military aviation",
+    "field": "navy",
+    "year": 1914,
+    "base": 2584,
+    "fx": {
+     "unit": "air"
+    },
+    "known": false,
+    "available": true,
+    "cost": 2584
+   },
+   {
+    "id": "carrier",
+    "name": "Naval aviation",
+    "field": "navy",
+    "year": 1925,
+    "base": 2892,
+    "fx": {
+     "nav": 0.4
+    },
+    "known": false,
+    "available": true,
+    "cost": 2892
+   },
+   {
+    "id": "banking",
+    "name": "Private banking",
+    "field": "com",
+    "year": 1836,
+    "base": 400,
+    "fx": {
+     "tax": 0.05,
+     "inv": 0.1
+    },
+    "known": true,
+    "available": false,
+    "cost": 400
+   },
+   {
+    "id": "mercantile",
+    "name": "Mercantilism",
+    "field": "com",
+    "year": 1836,
+    "base": 400,
+    "fx": {
+     "tax": 0.05
+    },
+    "known": false,
+    "available": true,
+    "cost": 400
+   },
+   {
+    "id": "exchange",
+    "name": "Stock exchanges",
+    "field": "com",
+    "year": 1845,
+    "base": 652,
+    "fx": {
+     "inv": 0.25
+    },
+    "known": false,
+    "available": true,
+    "cost": 652
+   },
+   {
+    "id": "telegraph",
+    "name": "The telegraph",
+    "field": "com",
+    "year": 1846,
+    "base": 680,
+    "fx": {
+     "admin": 0.1,
+     "research": 0.05
+    },
+    "known": false,
+    "available": true,
+    "cost": 680
+   },
+   {
+    "id": "joint",
+    "name": "Joint-stock companies",
+    "field": "com",
+    "year": 1850,
+    "base": 792,
+    "fx": {
+     "inv": 0.2,
+     "fac": 0.05
+    },
+    "known": false,
+    "available": true,
+    "cost": 792
+   },
+   {
+    "id": "central",
+    "name": "Central banking",
+    "field": "com",
+    "year": 1860,
+    "base": 1072,
+    "fx": {
+     "tax": 0.1
+    },
+    "known": false,
+    "available": true,
+    "cost": 1072
+   },
+   {
+    "id": "colonial",
+    "name": "Colonial administration",
+    "field": "com",
+    "year": 1860,
+    "base": 1072,
+    "fx": {
+     "colony": 1
+    },
+    "known": false,
+    "available": true,
+    "cost": 1072
+   },
+   {
+    "id": "freight",
+    "name": "Railway freight",
+    "field": "com",
+    "year": 1870,
+    "base": 1352,
+    "fx": {
+     "rgo": 0.1
+    },
+    "known": false,
+    "available": true,
+    "cost": 1352
+   },
+   {
+    "id": "stats",
+    "name": "National statistics",
+    "field": "com",
+    "year": 1880,
+    "base": 1632,
+    "fx": {
+     "tax": 0.1,
+     "admin": 0.1
+    },
+    "known": false,
+    "available": true,
+    "cost": 1632
+   },
+   {
+    "id": "limited",
+    "name": "Limited liability",
+    "field": "com",
+    "year": 1885,
+    "base": 1772,
+    "fx": {
+     "inv": 0.3
+    },
+    "known": false,
+    "available": true,
+    "cost": 1772
+   },
+   {
+    "id": "telephone",
+    "name": "The telephone",
+    "field": "com",
+    "year": 1890,
+    "base": 1912,
+    "fx": {
+     "admin": 0.1
+    },
+    "known": false,
+    "available": true,
+    "cost": 1912
+   },
+   {
+    "id": "assembly",
+    "name": "Mass marketing",
+    "field": "com",
+    "year": 1913,
+    "base": 2556,
+    "fx": {
+     "fac": 0.1,
+     "inv": 0.2
+    },
+    "known": false,
+    "available": true,
+    "cost": 2556
+   },
+   {
+    "id": "keynes",
+    "name": "Economic management",
+    "field": "com",
+    "year": 1930,
+    "base": 3032,
+    "fx": {
+     "tax": 0.1,
+     "fac": 0.05
+    },
+    "known": false,
+    "available": true,
+    "cost": 3032
+   },
+   {
+    "id": "romantic",
+    "name": "Romanticism",
+    "field": "cul",
+    "year": 1836,
+    "base": 400,
+    "fx": {
+     "pres": 0.1
+    },
+    "known": true,
+    "available": false,
+    "cost": 400
+   },
+   {
+    "id": "ideal",
+    "name": "Idealism",
+    "field": "cul",
+    "year": 1840,
+    "base": 512,
+    "fx": {
+     "research": 0.1
+    },
+    "known": false,
+    "available": true,
+    "cost": 512
+   },
+   {
+    "id": "empiric",
+    "name": "Empiricism",
+    "field": "cul",
+    "year": 1850,
+    "base": 792,
+    "fx": {
+     "research": 0.15
+    },
+    "known": false,
+    "available": true,
+    "cost": 792
+   },
+   {
+    "id": "vaccin",
+    "name": "Vaccination",
+    "field": "cul",
+    "year": 1850,
+    "base": 792,
+    "fx": {
+     "growth": 0.0001
+    },
+    "known": false,
+    "available": true,
+    "cost": 792
+   },
+   {
+    "id": "realism",
+    "name": "Realism",
+    "field": "cul",
+    "year": 1860,
+    "base": 1072,
+    "fx": {
+     "pres": 0.1
+    },
+    "known": false,
+    "available": true,
+    "cost": 1072
+   },
+   {
+    "id": "darwin",
+    "name": "Natural selection",
+    "field": "cul",
+    "year": 1865,
+    "base": 1212,
+    "fx": {
+     "research": 0.1
+    },
+    "known": false,
+    "available": true,
+    "cost": 1212
+   },
+   {
+    "id": "antisep",
+    "name": "Antisepsis",
+    "field": "cul",
+    "year": 1870,
+    "base": 1352,
+    "fx": {
+     "growth": 0.0001
+    },
+    "known": false,
+    "available": true,
+    "cost": 1352
+   },
+   {
+    "id": "mass_school",
+    "name": "Mass education",
+    "field": "cul",
+    "year": 1875,
+    "base": 1492,
+    "fx": {
+     "lit": 0.3
+    },
+    "known": false,
+    "available": true,
+    "cost": 1492
+   },
+   {
+    "id": "sociology",
+    "name": "Social science",
+    "field": "cul",
+    "year": 1885,
+    "base": 1772,
+    "fx": {
+     "research": 0.1,
+     "mil": -0.1
+    },
+    "known": false,
+    "available": true,
+    "cost": 1772
+   },
+   {
+    "id": "germ",
+    "name": "Germ theory",
+    "field": "cul",
+    "year": 1890,
+    "base": 1912,
+    "fx": {
+     "growth": 0.00015
+    },
+    "known": false,
+    "available": true,
+    "cost": 1912
+   },
+   {
+    "id": "modernism",
+    "name": "Modernism",
+    "field": "cul",
+    "year": 1905,
+    "base": 2332,
+    "fx": {
+     "pres": 0.1
+    },
+    "known": false,
+    "available": true,
+    "cost": 2332
+   },
+   {
+    "id": "psych",
+    "name": "Psychology",
+    "field": "cul",
+    "year": 1915,
+    "base": 2612,
+    "fx": {
+     "mil": -0.15
+    },
+    "known": false,
+    "available": true,
+    "cost": 2612
+   },
+   {
+    "id": "antibio",
+    "name": "Antibiotics",
+    "field": "cul",
+    "year": 1928,
+    "base": 2976,
+    "fx": {
+     "growth": 0.0002
+    },
+    "known": false,
+    "available": true,
+    "cost": 2976
+   },
+   {
+    "id": "water",
+    "name": "Water-powered mills",
+    "field": "ind",
+    "year": 1836,
+    "base": 400,
+    "fx": {
+     "fac": 0.1
+    },
+    "known": true,
+    "available": false,
+    "cost": 400
+   },
+   {
+    "id": "mech_spin",
+    "name": "Mechanized spinning",
+    "field": "ind",
+    "year": 1836,
+    "base": 400,
+    "fx": {
+     "fac": 0.1
+    },
+    "known": false,
+    "available": true,
+    "cost": 400
+   },
+   {
+    "id": "rail1",
+    "name": "Early railways",
+    "field": "ind",
+    "year": 1840,
+    "base": 512,
+    "fx": {
+     "rail": 1
+    },
+    "known": false,
+    "available": true,
+    "cost": 512
+   },
+   {
+    "id": "steam_eng",
+    "name": "Steam engines",
+    "field": "ind",
+    "year": 1845,
+    "base": 652,
+    "fx": {
+     "fac": 0.1,
+     "rgo": 0.05
+    },
+    "known": false,
+    "available": true,
+    "cost": 652
+   },
+   {
+    "id": "bessemer",
+    "name": "The Bessemer process",
+    "field": "ind",
+    "year": 1856,
+    "base": 960,
+    "fx": {
+     "fac": 0.15
+    },
+    "known": false,
+    "available": true,
+    "cost": 960
+   },
+   {
+    "id": "rail2",
+    "name": "Iron railways",
+    "field": "ind",
+    "year": 1860,
+    "base": 1072,
+    "fx": {
+     "rail": 2
+    },
+    "known": false,
+    "available": true,
+    "cost": 1072
+   },
+   {
+    "id": "mech_farm",
+    "name": "Mechanized farming",
+    "field": "ind",
+    "year": 1860,
+    "base": 1072,
+    "fx": {
+     "rgo": 0.2
+    },
+    "known": false,
+    "available": true,
+    "cost": 1072
+   },
+   {
+    "id": "canning",
+    "name": "Canning",
+    "field": "ind",
+    "year": 1845,
+    "base": 652,
+    "fx": {
+     "good": "canned"
+    },
+    "known": false,
+    "available": true,
+    "cost": 652
+   },
+   {
+    "id": "refine",
+    "name": "Oil refining",
+    "field": "ind",
+    "year": 1870,
+    "base": 1352,
+    "fx": {
+     "good": "fuel",
+     "rgo": 0.05
+    },
+    "known": false,
+    "available": true,
+    "cost": 1352
+   },
+   {
+    "id": "dynamo",
+    "name": "The dynamo",
+    "field": "ind",
+    "year": 1880,
+    "base": 1632,
+    "fx": {
+     "fac": 0.1,
+     "good": "electric"
+    },
+    "known": false,
+    "available": true,
+    "cost": 1632
+   },
+   {
+    "id": "rail3",
+    "name": "Steel railways",
+    "field": "ind",
+    "year": 1880,
+    "base": 1632,
+    "fx": {
+     "rail": 3
+    },
+    "known": false,
+    "available": true,
+    "cost": 1632
+   },
+   {
+    "id": "chem",
+    "name": "Chemical fertilizer",
+    "field": "ind",
+    "year": 1890,
+    "base": 1912,
+    "fx": {
+     "rgo": 0.25
+    },
+    "known": false,
+    "available": true,
+    "cost": 1912
+   },
+   {
+    "id": "combust",
+    "name": "Internal combustion",
+    "field": "ind",
+    "year": 1895,
+    "base": 2052,
+    "fx": {
+     "good": "cars"
+    },
+    "known": false,
+    "available": true,
+    "cost": 2052
+   },
+   {
+    "id": "electrify",
+    "name": "Electrification",
+    "field": "ind",
+    "year": 1905,
+    "base": 2332,
+    "fx": {
+     "fac": 0.15,
+     "rail": 4
+    },
+    "known": false,
+    "available": true,
+    "cost": 2332
+   },
+   {
+    "id": "assembly_line",
+    "name": "The assembly line",
+    "field": "ind",
+    "year": 1913,
+    "base": 2556,
+    "fx": {
+     "fac": 0.2
+    },
+    "known": false,
+    "available": true,
+    "cost": 2556
+   },
+   {
+    "id": "tractor",
+    "name": "Tractors",
+    "field": "ind",
+    "year": 1920,
+    "base": 2752,
+    "fx": {
+     "rgo": 0.3
+    },
+    "known": false,
+    "available": true,
+    "cost": 2752
+   },
+   {
+    "id": "synth",
+    "name": "Synthetics",
+    "field": "ind",
+    "year": 1930,
+    "base": 3032,
+    "fx": {
+     "fac": 0.1,
+     "rgo": 0.1,
+     "rail": 5
+    },
+    "known": false,
+    "available": true,
+    "cost": 3032
+   }
+  ]
+ },
+ "politics": {
+  "upperHouse": {
+   "REA": 0.17276069930861557,
+   "CON": 0.3926383692165541,
+   "LIB": 0.24501968653797448,
+   "SOC": 0.09476821465818938,
+   "ANL": 0.03388094269665931,
+   "COM": 0.0019480378141578708,
+   "FAS": 0.05898404976784906
+  },
+  "movements": [],
+  "govElect": 1
+ },
+ "diplomacy": {
+  "casusBelli": [],
+  "facts": {
+   "GBR": {
+    "rel": -1,
+    "relBack": 0,
+    "ally": false,
+    "weGuar": false,
+    "guarBy": [],
+    "theyGuarUs": false,
+    "sphere": null,
+    "overlord": null,
+    "truce": 0,
+    "last": null,
+    "infamy": 10.670657766984544,
+    "coal": [],
+    "atWar": false,
+    "allies": [
+     "POR"
+    ],
+    "wars": []
+   },
+   "FRA": {
+    "rel": -1,
+    "relBack": 0,
+    "ally": false,
+    "weGuar": false,
+    "guarBy": [],
+    "theyGuarUs": false,
+    "sphere": null,
+    "overlord": null,
+    "truce": 0,
+    "last": null,
+    "infamy": 0,
+    "coal": [],
+    "atWar": false,
+    "allies": [],
+    "wars": []
+   },
+   "PRU": {
+    "rel": -10,
+    "relBack": 0,
+    "ally": false,
+    "weGuar": false,
+    "guarBy": [],
+    "theyGuarUs": false,
+    "sphere": null,
+    "overlord": null,
+    "truce": 0,
+    "last": null,
+    "infamy": 0,
+    "coal": [],
+    "atWar": false,
+    "allies": [],
+    "wars": []
+   },
+   "AUS": {
+    "rel": -1,
+    "relBack": 0,
+    "ally": false,
+    "weGuar": false,
+    "guarBy": [],
+    "theyGuarUs": false,
+    "sphere": null,
+    "overlord": null,
+    "truce": 0,
+    "last": null,
+    "infamy": 0,
+    "coal": [],
+    "atWar": false,
+    "allies": [],
+    "wars": []
+   },
+   "RUS": {
+    "rel": -1,
+    "relBack": 0,
+    "ally": false,
+    "weGuar": false,
+    "guarBy": [],
+    "theyGuarUs": false,
+    "sphere": null,
+    "overlord": null,
+    "truce": 0,
+    "last": null,
+    "infamy": 1.9499999999997324,
+    "coal": [],
+    "atWar": false,
+    "allies": [],
+    "wars": []
+   },
+   "OTT": {
+    "rel": -1,
+    "relBack": 0,
+    "ally": false,
+    "weGuar": false,
+    "guarBy": [
+     "GBR"
+    ],
+    "theyGuarUs": false,
+    "sphere": "GBR",
+    "overlord": null,
+    "truce": 0,
+    "last": null,
+    "infamy": 0,
+    "coal": [],
+    "atWar": false,
+    "allies": [],
+    "wars": []
+   },
+   "SPA": {
+    "rel": 0,
+    "relBack": 0,
+    "ally": false,
+    "weGuar": false,
+    "guarBy": [
+     "GBR"
+    ],
+    "theyGuarUs": false,
+    "sphere": "GBR",
+    "overlord": null,
+    "truce": 0,
+    "last": null,
+    "infamy": 0,
+    "coal": [],
+    "atWar": false,
+    "allies": [],
+    "wars": []
+   },
+   "USA": {
+    "rel": -1,
+    "relBack": 0,
+    "ally": false,
+    "weGuar": false,
+    "guarBy": [],
+    "theyGuarUs": false,
+    "sphere": null,
+    "overlord": null,
+    "truce": 0,
+    "last": null,
+    "infamy": 0,
+    "coal": [],
+    "atWar": false,
+    "allies": [],
+    "wars": []
+   },
+   "NED": {
+    "rel": 4,
+    "relBack": 3,
+    "ally": false,
+    "weGuar": false,
+    "guarBy": [
+     "FRA"
+    ],
+    "theyGuarUs": false,
+    "sphere": "FRA",
+    "overlord": null,
+    "truce": 0,
+    "last": null,
+    "infamy": 0,
+    "coal": [],
+    "atWar": false,
+    "allies": [
+     "SAR"
+    ],
+    "wars": []
+   },
+   "BEL": {
+    "rel": 0,
+    "relBack": 0,
+    "ally": false,
+    "weGuar": false,
+    "guarBy": [
+     "GBR"
+    ],
+    "theyGuarUs": false,
+    "sphere": "GBR",
+    "overlord": null,
+    "truce": 0,
+    "last": null,
+    "infamy": 0,
+    "coal": [],
+    "atWar": false,
+    "allies": [],
+    "wars": []
+   },
+   "POR": {
+    "rel": 0,
+    "relBack": 0,
+    "ally": false,
+    "weGuar": false,
+    "guarBy": [
+     "FRA"
+    ],
+    "theyGuarUs": false,
+    "sphere": "FRA",
+    "overlord": null,
+    "truce": 0,
+    "last": null,
+    "infamy": 0,
+    "coal": [],
+    "atWar": false,
+    "allies": [],
+    "wars": []
+   },
+   "SWE": {
+    "rel": 0,
+    "relBack": 0,
+    "ally": false,
+    "weGuar": false,
+    "guarBy": [
+     "RUS"
+    ],
+    "theyGuarUs": false,
+    "sphere": "RUS",
+    "overlord": null,
+    "truce": 0,
+    "last": null,
+    "infamy": 0,
+    "coal": [],
+    "atWar": false,
+    "allies": [],
+    "wars": []
+   },
+   "DEN": {
+    "rel": 0,
+    "relBack": 0,
+    "ally": false,
+    "weGuar": false,
+    "guarBy": [
+     "RUS"
+    ],
+    "theyGuarUs": false,
+    "sphere": "RUS",
+    "overlord": null,
+    "truce": 0,
+    "last": null,
+    "infamy": 0,
+    "coal": [],
+    "atWar": false,
+    "allies": [],
+    "wars": []
+   },
+   "SAR": {
+    "rel": -3,
+    "relBack": 0,
+    "ally": false,
+    "weGuar": false,
+    "guarBy": [],
+    "theyGuarUs": false,
+    "sphere": "NED",
+    "overlord": null,
+    "truce": 0,
+    "last": null,
+    "infamy": 0,
+    "coal": [],
+    "atWar": false,
+    "allies": [
+     "NED"
+    ],
+    "wars": []
+   },
+   "GRE": {
+    "rel": 0,
+    "relBack": 0,
+    "ally": false,
+    "weGuar": false,
+    "guarBy": [
+     "AUS"
+    ],
+    "theyGuarUs": false,
+    "sphere": "AUS",
+    "overlord": null,
+    "truce": 0,
+    "last": null,
+    "infamy": 0,
+    "coal": [],
+    "atWar": false,
+    "allies": [],
+    "wars": []
+   },
+   "SER": {
+    "rel": 0,
+    "relBack": 0,
+    "ally": false,
+    "weGuar": false,
+    "guarBy": [
+     "FRA"
+    ],
+    "theyGuarUs": false,
+    "sphere": "FRA",
+    "overlord": null,
+    "truce": 0,
+    "last": null,
+    "infamy": 0,
+    "coal": [],
+    "atWar": false,
+    "allies": [],
+    "wars": []
+   },
+   "RMN": {
+    "rel": 0,
+    "relBack": 0,
+    "ally": false,
+    "weGuar": false,
+    "guarBy": [],
+    "theyGuarUs": false,
+    "sphere": "OTT",
+    "overlord": null,
+    "truce": 0,
+    "last": null,
+    "infamy": 0,
+    "coal": [],
+    "atWar": false,
+    "allies": [],
+    "wars": []
+   },
+   "EGY": {
+    "rel": 0,
+    "relBack": 0,
+    "ally": false,
+    "weGuar": false,
+    "guarBy": [],
+    "theyGuarUs": false,
+    "sphere": "OTT",
+    "overlord": null,
+    "truce": 0,
+    "last": null,
+    "infamy": 0,
+    "coal": [],
+    "atWar": false,
+    "allies": [],
+    "wars": []
+   },
+   "PER": {
+    "rel": 0,
+    "relBack": 0,
+    "ally": false,
+    "weGuar": false,
+    "guarBy": [
+     "SAR"
+    ],
+    "theyGuarUs": false,
+    "sphere": "SAR",
+    "overlord": null,
+    "truce": 0,
+    "last": null,
+    "infamy": 0,
+    "coal": [],
+    "atWar": false,
+    "allies": [],
+    "wars": []
+   },
+   "PUN": {
+    "rel": 0,
+    "relBack": 0,
+    "ally": false,
+    "weGuar": false,
+    "guarBy": [
+     "PRU"
+    ],
+    "theyGuarUs": false,
+    "sphere": "PRU",
+    "overlord": null,
+    "truce": 0,
+    "last": null,
+    "infamy": 0,
+    "coal": [],
+    "atWar": false,
+    "allies": [],
+    "wars": []
+   },
+   "SND": {
+    "rel": 0,
+    "relBack": 0,
+    "ally": false,
+    "weGuar": false,
+    "guarBy": [],
+    "theyGuarUs": false,
+    "sphere": null,
+    "overlord": null,
+    "truce": 0,
+    "last": null,
+    "infamy": 0,
+    "coal": [],
+    "atWar": false,
+    "allies": [],
+    "wars": []
+   },
+   "NEP": {
+    "rel": 0,
+    "relBack": 0,
+    "ally": false,
+    "weGuar": false,
+    "guarBy": [],
+    "theyGuarUs": false,
+    "sphere": "CHI",
+    "overlord": null,
+    "truce": 0,
+    "last": null,
+    "infamy": 0,
+    "coal": [],
+    "atWar": false,
+    "allies": [],
+    "wars": []
+   },
+   "BUR": {
+    "rel": 0,
+    "relBack": 0,
+    "ally": false,
+    "weGuar": false,
+    "guarBy": [],
+    "theyGuarUs": false,
+    "sphere": "CHI",
+    "overlord": null,
+    "truce": 0,
+    "last": null,
+    "infamy": 0,
+    "coal": [],
+    "atWar": false,
+    "allies": [],
+    "wars": []
+   },
+   "SIA": {
+    "rel": 0,
+    "relBack": 0,
+    "ally": false,
+    "weGuar": false,
+    "guarBy": [
+     "CHI"
+    ],
+    "theyGuarUs": false,
+    "sphere": null,
+    "overlord": null,
+    "truce": 0,
+    "last": null,
+    "infamy": 0,
+    "coal": [],
+    "atWar": false,
+    "allies": [],
+    "wars": []
+   },
+   "DAI": {
+    "rel": 0,
+    "relBack": 0,
+    "ally": false,
+    "weGuar": false,
+    "guarBy": [],
+    "theyGuarUs": false,
+    "sphere": "CHI",
+    "overlord": null,
+    "truce": 0,
+    "last": null,
+    "infamy": 0,
+    "coal": [],
+    "atWar": false,
+    "allies": [],
+    "wars": []
+   },
+   "CHI": {
+    "rel": -1,
+    "relBack": 0,
+    "ally": false,
+    "weGuar": false,
+    "guarBy": [],
+    "theyGuarUs": false,
+    "sphere": "GBR",
+    "overlord": null,
+    "truce": 0,
+    "last": null,
+    "infamy": 10.29999999999975,
+    "coal": [],
+    "atWar": false,
+    "allies": [],
+    "wars": []
+   },
+   "JAP": {
+    "rel": 0,
+    "relBack": 0,
+    "ally": false,
+    "weGuar": false,
+    "guarBy": [],
+    "theyGuarUs": false,
+    "sphere": "RUS",
+    "overlord": null,
+    "truce": 0,
+    "last": null,
+    "infamy": 0,
+    "coal": [],
+    "atWar": false,
+    "allies": [],
+    "wars": []
+   },
+   "OMA": {
+    "rel": 0,
+    "relBack": 0,
+    "ally": false,
+    "weGuar": false,
+    "guarBy": [],
+    "theyGuarUs": false,
+    "sphere": "AUS",
+    "overlord": null,
+    "truce": 0,
+    "last": null,
+    "infamy": 0,
+    "coal": [],
+    "atWar": false,
+    "allies": [],
+    "wars": []
+   },
+   "NEJ": {
+    "rel": -3,
+    "relBack": 0,
+    "ally": false,
+    "weGuar": false,
+    "guarBy": [],
+    "theyGuarUs": false,
+    "sphere": "SAR",
+    "overlord": null,
+    "truce": 0,
+    "last": null,
+    "infamy": 0,
+    "coal": [],
+    "atWar": false,
+    "allies": [],
+    "wars": []
+   },
+   "TUN": {
+    "rel": 0,
+    "relBack": 0,
+    "ally": false,
+    "weGuar": false,
+    "guarBy": [],
+    "theyGuarUs": false,
+    "sphere": "PRU",
+    "overlord": null,
+    "truce": 0,
+    "last": null,
+    "infamy": 0,
+    "coal": [],
+    "atWar": false,
+    "allies": [],
+    "wars": []
+   },
+   "ZUL": {
+    "rel": 0,
+    "relBack": 0,
+    "ally": false,
+    "weGuar": false,
+    "guarBy": [],
+    "theyGuarUs": false,
+    "sphere": null,
+    "overlord": null,
+    "truce": 0,
+    "last": null,
+    "infamy": 0,
+    "coal": [],
+    "atWar": false,
+    "allies": [],
+    "wars": []
+   },
+   "TRN": {
+    "rel": 0,
+    "relBack": 0,
+    "ally": false,
+    "weGuar": false,
+    "guarBy": [
+     "AUS",
+     "SAR"
+    ],
+    "theyGuarUs": false,
+    "sphere": null,
+    "overlord": null,
+    "truce": 0,
+    "last": null,
+    "infamy": 0,
+    "coal": [],
+    "atWar": false,
+    "allies": [],
+    "wars": []
+   },
+   "MDG": {
+    "rel": 0,
+    "relBack": 0,
+    "ally": false,
+    "weGuar": false,
+    "guarBy": [],
+    "theyGuarUs": false,
+    "sphere": null,
+    "overlord": null,
+    "truce": 0,
+    "last": null,
+    "infamy": 0,
+    "coal": [],
+    "atWar": false,
+    "allies": [],
+    "wars": []
+   },
+   "MEX": {
+    "rel": 0,
+    "relBack": 0,
+    "ally": false,
+    "weGuar": false,
+    "guarBy": [
+     "USA"
+    ],
+    "theyGuarUs": false,
+    "sphere": "USA",
+    "overlord": null,
+    "truce": 0,
+    "last": null,
+    "infamy": 0,
+    "coal": [],
+    "atWar": false,
+    "allies": [],
+    "wars": []
+   },
+   "UCA": {
+    "rel": 0,
+    "relBack": 0,
+    "ally": false,
+    "weGuar": false,
+    "guarBy": [
+     "USA"
+    ],
+    "theyGuarUs": false,
+    "sphere": "USA",
+    "overlord": null,
+    "truce": 0,
+    "last": null,
+    "infamy": 0,
+    "coal": [],
+    "atWar": false,
+    "allies": [],
+    "wars": []
+   },
+   "HAI": {
+    "rel": 0,
+    "relBack": 0,
+    "ally": false,
+    "weGuar": false,
+    "guarBy": [],
+    "theyGuarUs": false,
+    "sphere": "USA",
+    "overlord": null,
+    "truce": 0,
+    "last": null,
+    "infamy": 0,
+    "coal": [],
+    "atWar": false,
+    "allies": [],
+    "wars": []
+   },
+   "CLM": {
+    "rel": 0,
+    "relBack": 0,
+    "ally": false,
+    "weGuar": false,
+    "guarBy": [
+     "USA"
+    ],
+    "theyGuarUs": false,
+    "sphere": null,
+    "overlord": null,
+    "truce": 0,
+    "last": null,
+    "infamy": 0,
+    "coal": [],
+    "atWar": false,
+    "allies": [],
+    "wars": []
+   },
+   "VNZ": {
+    "rel": 0,
+    "relBack": 0,
+    "ally": false,
+    "weGuar": false,
+    "guarBy": [],
+    "theyGuarUs": false,
+    "sphere": null,
+    "overlord": null,
+    "truce": 0,
+    "last": null,
+    "infamy": 0,
+    "coal": [],
+    "atWar": false,
+    "allies": [],
+    "wars": []
+   },
+   "ECU": {
+    "rel": 0,
+    "relBack": 0,
+    "ally": false,
+    "weGuar": false,
+    "guarBy": [],
+    "theyGuarUs": false,
+    "sphere": null,
+    "overlord": null,
+    "truce": 0,
+    "last": null,
+    "infamy": 0,
+    "coal": [],
+    "atWar": false,
+    "allies": [],
+    "wars": []
+   },
+   "PEU": {
+    "rel": 0,
+    "relBack": 0,
+    "ally": false,
+    "weGuar": false,
+    "guarBy": [],
+    "theyGuarUs": false,
+    "sphere": null,
+    "overlord": null,
+    "truce": 0,
+    "last": null,
+    "infamy": 0,
+    "coal": [],
+    "atWar": false,
+    "allies": [],
+    "wars": []
+   },
+   "BOL": {
+    "rel": 0,
+    "relBack": 0,
+    "ally": false,
+    "weGuar": false,
+    "guarBy": [],
+    "theyGuarUs": false,
+    "sphere": null,
+    "overlord": null,
+    "truce": 0,
+    "last": null,
+    "infamy": 0,
+    "coal": [],
+    "atWar": false,
+    "allies": [],
+    "wars": []
+   },
+   "CHL": {
+    "rel": 0,
+    "relBack": 0,
+    "ally": false,
+    "weGuar": false,
+    "guarBy": [],
+    "theyGuarUs": false,
+    "sphere": null,
+    "overlord": null,
+    "truce": 0,
+    "last": null,
+    "infamy": 0,
+    "coal": [],
+    "atWar": false,
+    "allies": [],
+    "wars": []
+   },
+   "ARG": {
+    "rel": 0,
+    "relBack": 0,
+    "ally": false,
+    "weGuar": false,
+    "guarBy": [],
+    "theyGuarUs": false,
+    "sphere": "AUS",
+    "overlord": null,
+    "truce": 0,
+    "last": null,
+    "infamy": 0,
+    "coal": [],
+    "atWar": false,
+    "allies": [],
+    "wars": []
+   },
+   "PRG": {
+    "rel": 0,
+    "relBack": 0,
+    "ally": false,
+    "weGuar": false,
+    "guarBy": [],
+    "theyGuarUs": false,
+    "sphere": null,
+    "overlord": null,
+    "truce": 0,
+    "last": null,
+    "infamy": 0,
+    "coal": [],
+    "atWar": false,
+    "allies": [],
+    "wars": []
+   },
+   "URU": {
+    "rel": 0,
+    "relBack": 0,
+    "ally": false,
+    "weGuar": false,
+    "guarBy": [],
+    "theyGuarUs": false,
+    "sphere": null,
+    "overlord": null,
+    "truce": 0,
+    "last": null,
+    "infamy": 0,
+    "coal": [],
+    "atWar": false,
+    "allies": [],
+    "wars": []
+   },
+   "BRA": {
+    "rel": 0,
+    "relBack": 0,
+    "ally": false,
+    "weGuar": false,
+    "guarBy": [],
+    "theyGuarUs": false,
+    "sphere": "SAR",
+    "overlord": null,
+    "truce": 0,
+    "last": null,
+    "infamy": 0,
+    "coal": [],
+    "atWar": false,
+    "allies": [],
+    "wars": []
+   },
+   "NOR": {
+    "rel": 0,
+    "relBack": 0,
+    "ally": false,
+    "weGuar": false,
+    "guarBy": [
+     "PRU"
+    ],
+    "theyGuarUs": false,
+    "sphere": "PRU",
+    "overlord": null,
+    "truce": 0,
+    "last": null,
+    "infamy": 0,
+    "coal": [],
+    "atWar": false,
+    "allies": [],
+    "wars": []
+   }
+  }
+ },
+ "construction": {
+  "queue": [],
+  "ledger": {
+   "1": {
+    "id": 1,
+    "province": "ZUR",
+    "kind": "fac",
+    "good": "ships",
+    "owner": "SWI",
+    "opened": 108,
+    "openingPaid": 1497.460212139792,
+    "paid": 15660.917045494183,
+    "remaining": 0,
+    "status": "Completed",
+    "payments": [
+     {
+      "year": 1845,
+      "payer": "GBR",
+      "account": "inv",
+      "amount": 15660.917045494183,
+      "materials": {
+       "timber": 3000,
+       "cement": 500,
+       "machinery": 150
+      }
+     }
+    ],
+    "outcome": "completed",
+    "spent": 15660.917045494183,
+    "recoverable": 0,
+    "unspent": 0
+   },
+   "2": {
+    "id": 2,
+    "province": "ZUR",
+    "kind": "fac",
+    "good": "ammo",
+    "owner": "SWI",
+    "opened": 138,
+    "openingPaid": 1173.216543993441,
+    "paid": 11962.481607203903,
+    "remaining": 0,
+    "status": "Completed",
+    "payments": [
+     {
+      "year": 1847,
+      "payer": "GBR",
+      "account": "inv",
+      "amount": 7243.65854120334,
+      "materials": {
+       "timber": 1796.4165606747918,
+       "cement": 300,
+       "machinery": 90
+      }
+     },
+     {
+      "year": 1848,
+      "payer": "GBR",
+      "account": "inv",
+      "amount": 4718.823066000563,
+      "materials": {
+       "timber": 1203.583439325208,
+       "cement": 200,
+       "machinery": 60
+      }
+     }
+    ],
+    "outcome": "completed",
+    "spent": 11962.481607203903,
+    "recoverable": 0,
+    "unspent": 0
+   },
+   "3": {
+    "id": 3,
+    "province": "ZUR",
+    "kind": "fac",
+    "good": "steel",
+    "owner": "SWI",
+    "opened": 156,
+    "openingPaid": 1017.9884852054196,
+    "paid": 10412.968819575013,
+    "remaining": 0,
+    "status": "Completed",
+    "payments": [
+     {
+      "year": 1849,
+      "payer": "GBR",
+      "account": "inv",
+      "amount": 10412.968819575013,
+      "materials": {
+       "timber": 3000,
+       "cement": 500,
+       "machinery": 150
+      }
+     }
+    ],
+    "outcome": "completed",
+    "spent": 10412.968819575013,
+    "recoverable": 0,
+    "unspent": 0
+   },
+   "4": {
+    "id": 4,
+    "province": "ZUR",
+    "kind": "fac",
+    "good": "paper",
+    "owner": "SWI",
+    "opened": 177,
+    "openingPaid": 913.3408667052084,
+    "paid": 9420.97618051096,
+    "remaining": 0,
+    "status": "Completed",
+    "payments": [
+     {
+      "year": 1850,
+      "payer": "GBR",
+      "account": "inv",
+      "amount": 2784.0326694643722,
+      "materials": {
+       "timber": 900,
+       "cement": 150,
+       "machinery": 45
+      }
+     },
+     {
+      "year": 1851,
+      "payer": "GBR",
+      "account": "inv",
+      "amount": 6636.94351104659,
+      "materials": {
+       "timber": 2100,
+       "cement": 350,
+       "machinery": 105
+      }
+     }
+    ],
+    "outcome": "completed",
+    "spent": 9420.97618051096,
+    "recoverable": 0,
+    "unspent": 0
+   },
+   "5": {
+    "id": 5,
+    "province": "ZUR",
+    "kind": "fac",
+    "good": "liquor",
+    "owner": "SWI",
+    "opened": 192,
+    "openingPaid": 875.2887141318705,
+    "paid": 9131.21814214004,
+    "remaining": 0,
+    "status": "Completed",
+    "payments": [
+     {
+      "year": 1852,
+      "payer": "AUS",
+      "account": "inv",
+      "amount": 9131.21814214004,
+      "materials": {
+       "timber": 3000,
+       "cement": 500,
+       "machinery": 150
+      }
+     }
+    ],
+    "outcome": "completed",
+    "spent": 9131.21814214004,
+    "recoverable": 0,
+    "unspent": 0
+   }
+  },
+  "buildings": {
+   "LON": [
+    {
+     "k": "fac",
+     "g": "electric",
+     "left": {
+      "timber": 509.68989260578405,
+      "cement": 50,
+      "machinery": 15
+     },
+     "state": false,
+     "pid": "p4435",
+     "paid": 5968.859261407189
+    }
+   ],
+   "PAR": [
+    {
+     "k": "bld",
+     "b": "power",
+     "left": {
+      "steel": 83.3333333333334,
+      "machinery": 50.01977122344408,
+      "cement": 83.3333333333334
+     },
+     "cost": {
+      "steel": 200,
+      "machinery": 120,
+      "cement": 200
+     },
+     "state": true,
+     "pid": "p4448",
+     "paid": 2658.079172134052
+    }
+   ],
+   "BDX": [
+    {
+     "k": "fac",
+     "g": "canned",
+     "left": {
+      "timber": 1800,
+      "cement": 300,
+      "machinery": 90.02773804720101
+     },
+     "state": false,
+     "pid": "p4465",
+     "paid": 2860.272274352948
+    }
+   ],
+   "MRS": [
+    {
+     "k": "upg",
+     "g": "cars",
+     "to": 1,
+     "cost": {
+      "machinery": 100,
+      "cement": 70
+     },
+     "state": false,
+     "pid": "p4454",
+     "left": {
+      "machinery": 50.01977122344408,
+      "cement": 35
+     },
+     "paid": 934.3897922525355
+    }
+   ],
+   "LOR": [
+    {
+     "k": "rail",
+     "left": {
+      "timber": 379.7466536474474,
+      "cement": 0,
+      "steel": 0.12083322127611495
+     },
+     "state": true,
+     "pid": "p4433",
+     "paid": 5343.9940327009435
+    }
+   ],
+   "MAD": [
+    {
+     "k": "fac",
+     "g": "canned",
+     "left": {
+      "timber": 3000,
+      "cement": 500,
+      "machinery": 150
+     },
+     "state": true,
+     "pid": "p4485"
+    }
+   ],
+   "CAT": [
+    {
+     "k": "fac",
+     "g": "electric",
+     "left": {
+      "timber": 1503.4859549969042,
+      "cement": 250,
+      "machinery": 75
+     },
+     "state": false,
+     "pid": "p4457",
+     "paid": 3546.1525424057722
+    }
+   ],
+   "AND": [
+    {
+     "k": "upg",
+     "g": "cars",
+     "to": 1,
+     "cost": {
+      "machinery": 100,
+      "cement": 70
+     },
+     "state": true,
+     "pid": "p4451",
+     "left": {
+      "machinery": 40,
+      "cement": 28
+     },
+     "paid": 1109.0840025170714
+    }
+   ],
+   "BRU": [
+    {
+     "k": "fac",
+     "g": "cars",
+     "left": {
+      "timber": 173.98892478637003,
+      "cement": 0,
+      "machinery": 0
+     },
+     "state": true,
+     "pid": "p4423",
+     "paid": 6937.312270398625
+    }
+   ],
+   "BER": [
+    {
+     "k": "upg",
+     "g": "cars",
+     "to": 2,
+     "cost": {
+      "machinery": 100,
+      "cement": 70
+     },
+     "state": false,
+     "pid": "p4455",
+     "left": {
+      "machinery": 50.041007240254224,
+      "cement": 35
+     },
+     "paid": 951.5031697523755
+    }
+   ],
+   "RHN": [
+    {
+     "k": "fac",
+     "g": "canned",
+     "left": {
+      "timber": 474.6833170593093,
+      "cement": 0,
+      "machinery": 0.15877344436503193
+     },
+     "state": false,
+     "pid": "p4431",
+     "paid": 6675.2835850864
+    }
+   ],
+   "MUN": [
+    {
+     "k": "fac",
+     "g": "electric",
+     "left": {
+      "timber": 639.6543755705843,
+      "cement": 50,
+      "machinery": 15.158773444365039
+     },
+     "state": false,
+     "pid": "p4436",
+     "paid": 6102.828057535343
+    },
+    {
+     "k": "upg",
+     "g": "steel",
+     "to": 1,
+     "cost": {
+      "machinery": 100,
+      "cement": 70
+     },
+     "state": false,
+     "pid": "p4440",
+     "left": {
+      "machinery": 20.10584896291001,
+      "cement": 14
+     },
+     "fo": "AUS",
+     "paid": 1521.9762337295422
+    }
+   ],
+   "VIE": [
+    {
+     "k": "upg",
+     "g": "steel",
+     "to": 2,
+     "cost": {
+      "machinery": 150,
+      "cement": 105
+     },
+     "state": false,
+     "pid": "p4472",
+     "left": {
+      "machinery": 120.05185533886679,
+      "cement": 84
+     },
+     "paid": 570.7356859788804
+    }
+   ],
+   "CRO": [
+    {
+     "k": "upg",
+     "g": "electric",
+     "to": 1,
+     "cost": {
+      "machinery": 100,
+      "cement": 70
+     },
+     "state": true,
+     "pid": "p4484",
+     "left": {
+      "machinery": 100,
+      "cement": 70
+     }
+    }
+   ],
+   "PIE": [
+    {
+     "k": "fac",
+     "g": "machinery",
+     "left": {
+      "timber": 2400,
+      "cement": 400,
+      "machinery": 120.08873082134582
+     },
+     "state": false,
+     "pid": "p4474",
+     "paid": 1451.5732657500612
+    }
+   ],
+   "NAP": [
+    {
+     "k": "upg",
+     "g": "steel",
+     "to": 1,
+     "cost": {
+      "machinery": 400,
+      "cement": 280
+     },
+     "state": false,
+     "pid": "p4443",
+     "left": {
+      "machinery": 81.17145017017467,
+      "cement": 56
+     },
+     "paid": 6330.127464388415
+    }
+   ],
+   "PAL": [
+    {
+     "k": "fac",
+     "g": "electric",
+     "left": {
+      "timber": 173.98892478637003,
+      "cement": 0,
+      "machinery": 0
+     },
+     "state": false,
+     "pid": "p4419",
+     "paid": 7118.109681336723
+    }
+   ],
+   "STO": [
+    {
+     "k": "fac",
+     "g": "machinery",
+     "left": {
+      "timber": 3000,
+      "cement": 500,
+      "machinery": 150
+     },
+     "state": true,
+     "pid": "p4486"
+    }
+   ],
+   "FIN": [
+    {
+     "k": "fac",
+     "g": "canned",
+     "left": {
+      "timber": 2100,
+      "cement": 350,
+      "machinery": 105.13849516432792
+     },
+     "state": false,
+     "pid": "p4468",
+     "paid": 2025.3602768154287
+    },
+    {
+     "k": "fac",
+     "g": "canned",
+     "left": {
+      "timber": 2400,
+      "cement": 400,
+      "machinery": 120.13849516432792
+     },
+     "state": false,
+     "pid": "p4473",
+     "paid": 1348.8587761472995
+    }
+   ],
+   "MOS": [
+    {
+     "k": "upg",
+     "g": "liquor",
+     "to": 1,
+     "cost": {
+      "machinery": 150,
+      "cement": 105
+     },
+     "state": false,
+     "pid": "p4441",
+     "left": {
+      "machinery": 30.473098546395384,
+      "cement": 21
+     },
+     "paid": 2392.5259222660393
+    },
+    {
+     "k": "fac",
+     "g": "canned",
+     "left": {
+      "timber": 1800,
+      "cement": 300,
+      "machinery": 90.13849516432792
+     },
+     "state": false,
+     "pid": "p4466",
+     "paid": 2702.74211004136
+    }
+   ],
+   "UKR": [
+    {
+     "k": "fac",
+     "g": "canned",
+     "left": {
+      "timber": 1200,
+      "cement": 200,
+      "machinery": 60.16351095889291
+     },
+     "state": false,
+     "pid": "p4449",
+     "paid": 4058.430605685796
+    }
+   ],
+   "WAR": [
+    {
+     "k": "fac",
+     "g": "electric",
+     "left": {
+      "timber": 2700,
+      "cement": 450,
+      "machinery": 135.1384951643279
+     },
+     "state": false,
+     "pid": "p4478",
+     "paid": 673.8918408379394
+    }
+   ],
+   "URA": [
+    {
+     "k": "upg",
+     "g": "cars",
+     "to": 1,
+     "cost": {
+      "machinery": 100,
+      "cement": 70
+     },
+     "state": false,
+     "pid": "p4456",
+     "left": {
+      "machinery": 50.10900730592861,
+      "cement": 35
+     },
+     "paid": 996.5416599469459
+    }
+   ],
+   "IRK": [
+    {
+     "k": "fac",
+     "g": "electric",
+     "left": {
+      "timber": 3000,
+      "cement": 500,
+      "machinery": 150
+     },
+     "state": false,
+     "pid": "p4480"
+    }
+   ],
+   "BUC": [
+    {
+     "k": "bld",
+     "b": "bank",
+     "left": {
+      "cement": 250,
+      "furniture": 150,
+      "paper": 150
+     },
+     "cost": {
+      "cement": 250,
+      "furniture": 150,
+      "paper": 150
+     },
+     "state": true,
+     "pid": "p4483"
+    }
+   ],
+   "MOR": [
+    {
+     "k": "rail",
+     "left": {
+      "timber": 653.0416481307254,
+      "cement": 60,
+      "steel": 50
+     },
+     "state": true,
+     "pid": "p4446",
+     "paid": 4413.603337645056
+    }
+   ],
+   "MDR": [
+    {
+     "k": "upg",
+     "g": "cars",
+     "to": 1,
+     "cost": {
+      "machinery": 100,
+      "cement": 70
+     },
+     "state": false,
+     "pid": "p4471",
+     "left": {
+      "machinery": 80,
+      "cement": 56
+     },
+     "paid": 369.26528052099
+    }
+   ],
+   "NAG": [
+    {
+     "k": "rail",
+     "left": {
+      "timber": 1680,
+      "cement": 210,
+      "steel": 175
+     },
+     "state": true,
+     "pid": "p4470",
+     "paid": 1679.717571977486
+    }
+   ],
+   "LAH": [
+    {
+     "k": "upg",
+     "g": "fabric",
+     "to": 1,
+     "cost": {
+      "machinery": 100,
+      "cement": 70
+     },
+     "state": false,
+     "pid": "p4439",
+     "left": {
+      "machinery": 20,
+      "cement": 14
+     },
+     "paid": 1479.751062636667
+    }
+   ],
+   "MUL": [
+    {
+     "k": "bld",
+     "b": "bank",
+     "left": {
+      "cement": 125,
+      "furniture": 84.29466702950377,
+      "paper": 82.33781263856619
+     },
+     "cost": {
+      "cement": 250,
+      "furniture": 150,
+      "paper": 150
+     },
+     "state": true,
+     "pid": "p4463",
+     "paid": 886.5349365761626
+    }
+   ],
+   "CEY": [
+    {
+     "k": "fac",
+     "g": "electric",
+     "left": {
+      "timber": 295.3000440566418,
+      "cement": 0,
+      "machinery": 0
+     },
+     "state": false,
+     "pid": "p4430",
+     "paid": 6569.439627253239
+    }
+   ],
+   "ASM": [
+    {
+     "k": "upg",
+     "g": "steel",
+     "to": 1,
+     "cost": {
+      "machinery": 200,
+      "cement": 140
+     },
+     "state": false,
+     "pid": "p4453",
+     "left": {
+      "machinery": 100,
+      "cement": 70
+     },
+     "paid": 1847.8238874740894
+    }
+   ],
+   "NAN": [
+    {
+     "k": "fac",
+     "g": "cars",
+     "left": {
+      "timber": 164.05913674491376,
+      "cement": 0,
+      "machinery": 0.3193800408545222
+     },
+     "state": false,
+     "pid": "p4432",
+     "paid": 6654.090828228017
+    },
+    {
+     "k": "upg",
+     "g": "steel",
+     "to": 2,
+     "cost": {
+      "machinery": 100,
+      "cement": 70
+     },
+     "state": false,
+     "pid": "p4459",
+     "left": {
+      "machinery": 50.084352969765845,
+      "cement": 35
+     },
+     "fo": "GBR",
+     "paid": 967.752697340401
+    },
+    {
+     "k": "fac",
+     "g": "canned",
+     "left": {
+      "timber": 3000,
+      "cement": 500,
+      "machinery": 150
+     },
+     "state": false,
+     "pid": "p4481"
+    }
+   ],
+   "FUZ": [
+    {
+     "k": "fac",
+     "g": "cars",
+     "left": {
+      "timber": 1800,
+      "cement": 300,
+      "machinery": 90.11770029048468
+     },
+     "state": false,
+     "pid": "p4467",
+     "paid": 2705.5506124451317
+    },
+    {
+     "k": "fac",
+     "g": "electric",
+     "left": {
+      "timber": 2100,
+      "cement": 350,
+      "machinery": 105.11770029048468
+     },
+     "state": false,
+     "pid": "p4469",
+     "paid": 2031.6127421309411
+    }
+   ],
+   "EDO": [
+    {
+     "k": "upg",
+     "g": "steel",
+     "to": 1,
+     "cost": {
+      "machinery": 200,
+      "cement": 140
+     },
+     "state": true,
+     "pid": "p4452",
+     "left": {
+      "machinery": 80.36368829344875,
+      "cement": 56
+     },
+     "paid": 2525.4537364430143
+    }
+   ],
+   "OSA": [
+    {
+     "k": "fac",
+     "g": "electric",
+     "left": {
+      "timber": 3000,
+      "cement": 500,
+      "machinery": 150
+     },
+     "state": false,
+     "pid": "p4482"
+    }
+   ],
+   "TOH": [
+    {
+     "k": "fac",
+     "g": "electric",
+     "left": {
+      "timber": 2400,
+      "cement": 400,
+      "machinery": 120.22741484258854
+     },
+     "state": false,
+     "pid": "p4475",
+     "paid": 1383.767120339448
+    },
+    {
+     "k": "fac",
+     "g": "canned",
+     "left": {
+      "timber": 2700,
+      "cement": 450,
+      "machinery": 135.22741484258853
+     },
+     "state": true,
+     "pid": "p4479",
+     "paid": 687.2663880943742
+    }
+   ],
+   "SOK": [
+    {
+     "k": "fac",
+     "g": "canned",
+     "left": {
+      "timber": 2700,
+      "cement": 450,
+      "machinery": 135
+     },
+     "state": false,
+     "pid": "p4477",
+     "paid": 681.3694466239313
+    }
+   ],
+   "CPT": [
+    {
+     "k": "fac",
+     "g": "electric",
+     "left": {
+      "timber": 973.0231800706183,
+      "cement": 150,
+      "machinery": 45
+     },
+     "state": false,
+     "pid": "p4447",
+     "paid": 4732.190043307834
+    }
+   ],
+   "TRV": [
+    {
+     "k": "fac",
+     "g": "canned",
+     "left": {
+      "timber": 320.4739825388135,
+      "cement": 0,
+      "machinery": 0.021664459586705598
+     },
+     "state": false,
+     "pid": "p4428",
+     "paid": 7594.678215321681
+    }
+   ],
+   "NEN": [
+    {
+     "k": "bld",
+     "b": "bank",
+     "left": {
+      "cement": 0,
+      "furniture": 1.1703086746291254,
+      "paper": 2.5798204817706347
+     },
+     "cost": {
+      "cement": 350,
+      "furniture": 210,
+      "paper": 210
+     },
+     "state": true,
+     "pid": "p4421",
+     "paid": 2778.963067680419
+    }
+   ],
+   "NYC": [
+    {
+     "k": "fac",
+     "g": "canned",
+     "left": {
+      "timber": 1503.0359907094748,
+      "cement": 250,
+      "machinery": 75
+     },
+     "state": false,
+     "pid": "p4458",
+     "paid": 3508.744451571681
+    }
+   ],
+   "RIC": [
+    {
+     "k": "fac",
+     "g": "cars",
+     "left": {
+      "timber": 1242.859701365805,
+      "cement": 200,
+      "machinery": 60
+     },
+     "state": false,
+     "pid": "p4450",
+     "paid": 4167.477346480317
+    }
+   ],
+   "NOL": [
+    {
+     "k": "fac",
+     "g": "canned",
+     "left": {
+      "timber": 595.8938567563978,
+      "cement": 50,
+      "machinery": 15
+     },
+     "state": false,
+     "pid": "p4437",
+     "paid": 6003.637578319892
+    }
+   ],
+   "STL": [
+    {
+     "k": "fac",
+     "g": "cars",
+     "left": {
+      "timber": 789.0832774726418,
+      "cement": 100,
+      "machinery": 30
+     },
+     "state": false,
+     "pid": "p4442",
+     "paid": 5414.073715251256
+    }
+   ],
+   "MEX": [
+    {
+     "k": "upg",
+     "g": "electric",
+     "to": 2,
+     "cost": {
+      "machinery": 100,
+      "cement": 70
+     },
+     "state": false,
+     "pid": "p4460",
+     "left": {
+      "machinery": 50.25349312847642,
+      "cement": 35
+     },
+     "paid": 1104.1254907444873
+    }
+   ],
+   "SFO": [
+    {
+     "k": "bld",
+     "b": "bank",
+     "left": {
+      "cement": 70,
+      "furniture": 70.45371703343505,
+      "paper": 103.10284019761531
+     },
+     "cost": {
+      "cement": 350,
+      "furniture": 210,
+      "paper": 210
+     },
+     "state": true,
+     "pid": "p4445",
+     "paid": 1958.3042226795294
+    }
+   ],
+   "TEX": [
+    {
+     "k": "bld",
+     "b": "bank",
+     "left": {
+      "cement": 280,
+      "furniture": 187.102950533044,
+      "paper": 203.49129687638447
+     },
+     "cost": {
+      "cement": 350,
+      "furniture": 210,
+      "paper": 210
+     },
+     "state": true,
+     "pid": "p4476",
+     "paid": 362.82784380217356
+    }
+   ],
+   "GUA": [
+    {
+     "k": "upg",
+     "g": "steel",
+     "to": 2,
+     "cost": {
+      "machinery": 100,
+      "cement": 70
+     },
+     "state": false,
+     "pid": "p4444",
+     "left": {
+      "machinery": 20.69265755959789,
+      "cement": 14
+     },
+     "paid": 1760.23042284479
+    }
+   ],
+   "CCS": [
+    {
+     "k": "upg",
+     "g": "canned",
+     "to": 1,
+     "cost": {
+      "machinery": 100,
+      "cement": 70
+     },
+     "state": false,
+     "pid": "p4461",
+     "left": {
+      "machinery": 50.26864813792503,
+      "cement": 35
+     },
+     "paid": 1077.0574747550975
+    }
+   ],
+   "SCL": [
+    {
+     "k": "bld",
+     "b": "arsenal",
+     "left": {
+      "timber": 143.1848417282599,
+      "cement": 40.8333333333335,
+      "steel": 17.5,
+      "machinery": 7.609321232931559
+     },
+     "cost": {
+      "timber": 560,
+      "cement": 490,
+      "steel": 210,
+      "machinery": 84
+     },
+     "state": true,
+     "pid": "p4429",
+     "paid": 5473.4881065238305
+    }
+   ],
+   "BUE": [
+    {
+     "k": "fac",
+     "g": "cars",
+     "left": {
+      "timber": 1503.3568768349523,
+      "cement": 250,
+      "machinery": 75.21768740079187
+     },
+     "state": true,
+     "pid": "p4464",
+     "paid": 3680.7850599732737
+    }
+   ],
+   "BAH": [
+    {
+     "k": "upg",
+     "g": "liquor",
+     "to": 2,
+     "cost": {
+      "machinery": 100,
+      "cement": 70
+     },
+     "state": false,
+     "pid": "p4462",
+     "left": {
+      "machinery": 50.26864813792503,
+      "cement": 35
+     },
+     "paid": 1077.0574747550975
+    }
+   ]
+  }
+ }
 }
