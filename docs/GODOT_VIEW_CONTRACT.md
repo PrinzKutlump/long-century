@@ -83,7 +83,7 @@ Kinds present in the fixture: art, cav, clip, frig, inf, iron, mg, mow, steam.
 
 Known gap: the `kinds` and per-unit `str`/`org` sums are the summary the screens need for tabletop pieces and counts. A screen that needs per-unit detail must read the save format, not this fixture.
 
-### `provinces`: one summary per province (GD17x, #1141, ledger B213)
+### `provinces`: one summary per province (GD17x, #1141, ledger B215)
 
 `provinces` lists every province in `G.plist` in engine order (184 in the fixture). Each entry is a summary of the province object, so the province sheet and tooltips read numbers without the full pop list. Pop detail is summarised in `popGroups`.
 
