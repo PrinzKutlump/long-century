@@ -74,7 +74,8 @@ var start = state.T;
 Dump(start);
 for (var m = 1; m <= months; m++)
 {
-    // The JS harness calls advanceCampaign for a living player and monthTick otherwise (state_dump.mjs line 153).
+    // The JS harness clears a pending card before advanceCampaign, which itself refuses one (state_dump.mjs lines 86, 153).
+    if (Js.Truthy(state.G.Get("card"))) Events.CardDefault(state);
     if (!Turn.AdvanceCampaign(state)) Turn.Month(state);
     Dump(start + m);
 }
