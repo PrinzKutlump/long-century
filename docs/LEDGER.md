@@ -202,7 +202,7 @@ Totals: done 97, partial 25, missing 9, unverified 123, closed 2  (audited 2026-
 | B156 | GD17c: Port advanceCampaign and campaignView to C# CampaignView.cs; CI timing check at 130 ms per month (split from GD17 #750) | unverified | from planner, split of #750, 11 Dec 2026 |  |
 | B157 | GD20a: Port the economy sheet to Godot (split from GD20 #753) | unverified | from planner, split of #753, 11 Dec 2026 |  |
 | B158 | GD20b: Port the trade and research sheets to Godot (split from GD20 #753) | unverified | from planner, split of #753, 11 Dec 2026 |  |
-| B159 | GD21a: Port the politics and diplomacy sheets to Godot (split from GD21 #754) | unverified | from planner, split of #754, 11 Dec 2026 |  |
+| B159 | GD21a: Port the politics and diplomacy sheets to Godot (split from GD21 #754) | done | done: PR 1156 merged (fixture-backed sheets, #1001) | 2026-12-12 |
 | B160 | GD21b: Port the military sheet and war theatre controls to Godot (split from GD21 #754) | unverified | from planner, split of #754, 11 Dec 2026 |  |
 | B161 | GD23a: Port the dispatch and event card screens to Godot (split from GD23 #756) | done | ticket merged (PR merged on main, planner audit 12 Dec 2026) | 12 Dec 2026 |
 | B162 | GD23b: Port the guide, news and ledger pages to Godot (split from GD23 #756) | done | ticket merged (PR merged on main, planner audit 12 Dec 2026) | 12 Dec 2026 |
