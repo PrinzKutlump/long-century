@@ -1,0 +1,6 @@
+{
+ "id": "B217",
+ "ask": "Owner (12 Dec 2026): six Codex tasks finished locally but never pushed or opened PRs; the brief must end each task with a pushed t/ branch and a PR that passes coord (ticket #1151)",
+ "status": "unverified",
+ "note": "from planner, 12 Dec 2026, coordinator thread"
+}
