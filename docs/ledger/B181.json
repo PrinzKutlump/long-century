@@ -1,6 +1,8 @@
 {
  "id": "B181",
  "ask": "GD22a: build mode in Godot; part 1 of #755",
- "status": "unverified",
- "note": "from planner, split of #755, 11 Dec 2026"
+ "status": "done",
+ "note": "Owner-approved ledger change (12 Dec 2026): ported in #1067, merged; parity ticket covers it",
+ "nosrc": true,
+ "done": "2026-12-12"
 }
