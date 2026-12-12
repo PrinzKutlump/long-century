@@ -7,7 +7,7 @@ A ticket is in the pool when it has the `ready` label, no `blocked` or `claimed`
 ## Counts
 
 - Before this pass (12 Dec, 07:20 UTC): 0 ready port tickets. The audit warned the pool was empty.
-- After this pass: 8 tickets in the pool, all file-disjoint. The audit still warns: it wants at least 9 for 9 workers. The gap is three claimed sheet tickets (#1000, #1001, #1067) whose claims are stale, plus #1065, which is in review.
+- After this pass: 5 tickets in the pool, all file-disjoint. The audit warns: it wants at least 9 for 9 workers. #1171, #1172 and #1176 were moved back to backlog on re-check (see below).
 
 ## Ready now (the pool)
 
@@ -18,11 +18,10 @@ A ticket is in the pool when it has the `ready` label, no `blocked` or `claimed`
 | #1057 GD15d | July Crisis outbreak | #1056 | sim/LongCentury.Sim/Regional.cs (GreatWar.cs only if the scope names it) |
 | #1002 GD21b | Military sheet and war theatres | #751, #1120, #1128, GD12 parts | godot/ui/military_sheet.gd, godot/map/theatres.gd |
 | #1073 GD28b | Buildings on the Godot map | #1072 | godot/map/buildings.gd |
-| #1171 GD28b live | Live unit hookup and GPU timing on the map | #1072, #1128, PR 1153 | godot/map/units.gd |
-| #1172 GD23c live | Live event and dispatch wiring | #1003 | godot/ui/dispatch.gd, event_card.gd |
-| #1176 GD23d live | Shell navigation with live news, battle and ranking data | #1004 | godot/ui/guide.gd, news.gd, ledger_page.gd |
 
-Labels changed in this pass: `blocked` removed and `ready` added on #996, #997, #1057, #1002, #1073, #1171, #1172, #1176. #1002 was labelled blocked although its dependencies were all merged.
+Labels changed in this pass: `blocked` removed and `ready` added on #996, #997, #1057, #1002, #1073. #1002 was labelled blocked although its dependencies were all merged.
+
+Moved back to backlog (`blocked`, not ready): #1171 (GD28b live), #1172 (GD23c live), #1176 (GD23d live). The screens take a campaign view through `set_campaign_view`, but main has no live producer for it. `sim/LongCentury.Sim/CampaignView.cs` is part of #998 (GD17c), which is not merged. Real blocker: #998. A worker must not claim them before then.
 
 ## Critical path to the turn loop (GD17, #750)
 
@@ -51,6 +50,9 @@ Two steps deep, and both first steps are ready now. #1071 (GD24c, the settings c
 | #999 GD20a economy sheet | #752 (parent, open), #998 | GD19 and GD17c merge |
 | #1068 GD22b works board | #1067 (claimed, stale) | #1067 merges |
 | #1173 GD22b live | #1067 | #1067 merges |
+| #1171 GD28b live | #998 (live campaign view on main) | #998 merges |
+| #1172 GD23c live | #998 (live campaign view on main) | #998 merges |
+| #1176 GD23d live | #998 (live campaign view on main) | #998 merges |
 | #1174 GD20c live | #1000 (claimed, PR 1157 draft) | #1000 merges |
 | #1175 GD21b live | #1001 (claimed, PR 1156 draft) | #1001 merges |
 | #1071 GD24c cheat | #998 | #998 merges |
