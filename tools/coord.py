@@ -387,17 +387,9 @@ def cmd_board(write):
 
 
 def missing_ticket_labels(tickets):
-    """Return (no_model, no_lane) for active open tickets missing model: or safe-lane labels."""
-    no_model, no_lane = [], []
-    for t in tickets:
-        ls = labels(t)
-        if "paused:js" in ls:
-            continue
-        if not any(l.startswith("model:") for l in ls):
-            no_model.append(t)
-        if "auto-safe" not in ls and "needs-owner" not in ls:
-            no_lane.append(t)
-    return no_model, no_lane
+    """Active open tickets missing a model: label. Safe-lane labels are optional: auto-safe is narrow, needs-owner
+    marks only owner decisions (the phone tests), and a port code ticket with neither still gets normal review (12 Dec 2026)."""
+    return [t for t in tickets if "paused:js" not in labels(t) and not any(l.startswith("model:") for l in labels(t))]
 
 
 def cmd_audit():
@@ -416,11 +408,9 @@ def cmd_audit():
     missing = plan_ids_missing()
     for i in missing:
         print(f"GAP plan id {i} (MASTER_PLAN) is missing from docs/ROADMAP.md")
-    no_model, no_lane = missing_ticket_labels(tickets)
+    no_model = missing_ticket_labels(tickets)
     for t in no_model:
         print(f"LABEL #{t['number']} missing model: label")
-    for t in no_lane:
-        print(f"LABEL #{t['number']} missing safe-lane label (auto-safe or needs-owner)")
     repomap_rc = subprocess.run(
         [sys.executable, os.path.join(ROOT, "tools", "repomap.py"), "--check"],
         capture_output=True, text=True,
