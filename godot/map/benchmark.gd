@@ -27,11 +27,39 @@ func _run() -> void:
 	root.size = Vector2i(915, 412)
 	DisplayServer.window_set_vsync_mode(DisplayServer.VSYNC_DISABLED)
 	var map = load("res://map/map.tscn").instantiate()
+	var args := OS.get_cmdline_user_args()
+	var view: Variant = {}
+	if not args.is_empty():
+		view = JSON.parse_string(FileAccess.get_file_as_string(args[0]))
+		if not view is Dictionary:
+			push_error("Could not read the building benchmark campaign view")
+			quit(1)
+			return
+		# Isolate the building layer from the separate unit benchmark.
+		view.erase("units")
+		map.set_campaign_view(view)
 	root.add_child(map)
 	if map.province_index.is_empty():
 		quit(1)
 		return
 
+	if not args.is_empty():
+		var expected := 0
+		for province: Dictionary in view.provinces:
+			for kind: String in ["factories", "rail", "fort", "port"]:
+				expected += int(province.get(kind, 0))
+		var construction: Dictionary = view.construction
+		for projects: Array in construction.buildings.values():
+			expected += projects.size()
+		for levels: Dictionary in construction.completedBuildings.values():
+			for level: float in levels.values():
+				expected += int(level)
+		expected += construction.greatWorks.size()
+		if expected != map.buildings.markers.size():
+			push_error("Expected %d building markers but placed %d" % [expected, map.buildings.markers.size()])
+			quit(1)
+			return
+		print("Placed all %d building markers" % expected)
 	map._zoom_at(Vector2(457, 206), 2.0)
 	_touch(map, 0, Vector2(350, 206), true)
 	_touch(map, 1, Vector2(565, 206), true)

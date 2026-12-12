@@ -5,6 +5,7 @@ signal province_selected(id: int)
 const Picker = preload("res://map/picker.gd")
 const LAND = preload("res://map/land.gd")
 const TINT_LAYER = preload("res://map/tint_layer.gd")
+const BUILDINGS = preload("res://map/buildings.gd")
 const UNITS = preload("res://map/units.gd")
 const OVERVIEW_SHADER = preload("res://map/overview.gdshader")
 const MAP_DIR = "res://map/generated/"
@@ -18,6 +19,7 @@ var static_map_bytes := 0
 
 var map_rect := ColorRect.new()
 var land := LAND.new()
+var buildings := BUILDINGS.new()
 var units := UNITS.new()
 var _pending_campaign_view: Dictionary
 # Overview (below 3x zoom): ID picture coloured on screen from the owner table (overview.gdshader).
@@ -65,6 +67,9 @@ func _ready() -> void:
 	_build_overview(metadata.palette)
 	map_rect.add_child(land)
 	land.load_data(vector)
+	buildings.setup(province_index)
+	map_rect.add_child(buildings)
+	buildings.set_campaign_view(_pending_campaign_view)
 	units.setup(picker, province_index, metadata.palette)
 	map_rect.add_child(units)
 	units.set_campaign_view(_pending_campaign_view)
@@ -99,6 +104,7 @@ func _ready() -> void:
 
 func set_campaign_view(view: Dictionary) -> void:
 	if units.is_inside_tree():
+		buildings.set_campaign_view(view)
 		units.set_campaign_view(view)
 	else:
 		_pending_campaign_view = view
