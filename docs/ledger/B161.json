@@ -1,6 +1,8 @@
 {
  "id": "B161",
  "ask": "GD23a: Port the dispatch and event card screens to Godot (split from GD23 #756)",
- "status": "unverified",
- "note": "from planner, split of #756, 11 Dec 2026"
+ "status": "done",
+ "note": "ticket merged (PR merged on main, planner audit 12 Dec 2026)",
+ "done": "12 Dec 2026",
+ "nosrc": true
 }

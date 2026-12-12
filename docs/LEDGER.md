@@ -3,7 +3,7 @@
 Generated from docs/ledger/*.json by tools/ledger.py. Do not edit by hand.
 Rules: docs/DEV_WORKFLOW.md section 'Feature ledger'. Done rows stay forever for later audits.
 
-Totals: done 88, partial 25, missing 9, unverified 130, closed 2  (audited 2026-11-25)
+Totals: done 92, partial 25, missing 9, unverified 126, closed 2  (audited 2026-11-25)
 
 ## A. Devlet-i Aliyye asks (Ottoman 1911+ game) as carried into the Long Century
 
@@ -204,8 +204,8 @@ Totals: done 88, partial 25, missing 9, unverified 130, closed 2  (audited 2026-
 | B158 | GD20b: Port the trade and research sheets to Godot (split from GD20 #753) | unverified | from planner, split of #753, 11 Dec 2026 |  |
 | B159 | GD21a: Port the politics and diplomacy sheets to Godot (split from GD21 #754) | unverified | from planner, split of #754, 11 Dec 2026 |  |
 | B160 | GD21b: Port the military sheet and war theatre controls to Godot (split from GD21 #754) | unverified | from planner, split of #754, 11 Dec 2026 |  |
-| B161 | GD23a: Port the dispatch and event card screens to Godot (split from GD23 #756) | unverified | from planner, split of #756, 11 Dec 2026 |  |
-| B162 | GD23b: Port the guide, news and ledger pages to Godot (split from GD23 #756) | unverified | from planner, split of #756, 11 Dec 2026 |  |
+| B161 | GD23a: Port the dispatch and event card screens to Godot (split from GD23 #756) | done | ticket merged (PR merged on main, planner audit 12 Dec 2026) | 12 Dec 2026 |
+| B162 | GD23b: Port the guide, news and ledger pages to Godot (split from GD23 #756) | done | ticket merged (PR merged on main, planner audit 12 Dec 2026) | 12 Dec 2026 |
 | B163 | Owner request #953: Complete all military task (Godot port), start from Codex; existing work #912, #933, #936-#939 closed, #754 and #1002 open; no new feature scope | unverified | from owner, project thread, 11 Dec 2026; #953 (ticket #1007) |  |
 | B164 | Owner (11 Dec 2026, project thread): cancel Codex and DeepSeek pay-as-you-go; use OpenCode Go as the bulk code writer (DeepSeek-family models); Claude is supervisor and auditor; Codex no longer a worker or reviewer | done | from owner, project thread, 11 Dec 2026; merged PR #1026 (ticket #1024); Codex role corrected by B166 | 2026-12-11 |
 | B165 | Extra automatic CI checks on worker PRs (Agent: opencode or deepseek): seed-7 hash lines, ticket Files list, diff size up to 300 lines, no nation-tag branch, line length up to 300 | unverified | from owner approved via coordinator, project thread, 11 Dec 2026; ticket for B165 |  |
@@ -216,7 +216,7 @@ Totals: done 88, partial 25, missing 9, unverified 130, closed 2  (audited 2026-
 | B170 | Owner (11 Dec 2026, 11:04 UTC): hard freeze, only Godot port work until the port completes. Non-port tickets and PRs labelled paused:port-first; workers never claim them (ticket #1052). | unverified | from owner, project thread, 11 Dec 2026 |  |
 | B171 | GD15a: port the regional court and government actions (regional.js, Company budget and Lahore choices) to C# Regional.cs with tests; part 1 of #748 | done | done 11 Dec 2026: GD15a merged in PR 1062 (c600265), tests RegionalCourtTests | 2026-12-11 |
 | B172 | GD15b: port the regional dispatches, batches 1 and 2 (source order), with row registration and option-effect tests; part 2a of #748 | unverified | from planner, split of #748, 11 Dec 2026 |  |
-| B173 | GD15c: port the regional dispatches batch 3 and the event overrides with their dependent dispatches; part 2b of #748 | unverified | from planner, split of #748, 11 Dec 2026 |  |
+| B173 | GD15c: port the regional dispatches batch 3 and the event overrides with their dependent dispatches; part 2b of #748 | done | ticket merged (PR merged on main, planner audit 12 Dec 2026) | 12 Dec 2026 |
 | B174 | GD15d: port the July Crisis outbreak (AI alignment, July 1914 dispatch override, entry and refusal cards) with isolated event-step tests; part 3 of #748 | unverified | from planner, split of #748, 11 Dec 2026 |  |
 | B175 | GD15e: port the Great War exits (separate peace, armistice, wear and player choices) with state-transition tests; part 4 of #748 | unverified | from planner, split of #748, 11 Dec 2026 |  |
 | B176 | GD15f: port Great War monthly processing and conferences, finish the orchestration, record parent acceptance evidence for #748; part 5 of #748 | unverified | from planner, split of #748, 11 Dec 2026 |  |
@@ -229,7 +229,7 @@ Totals: done 88, partial 25, missing 9, unverified 130, closed 2  (audited 2026-
 | B183 | GD24a: export the nation flags to Godot; part 1 of #757 | done | done 11 Dec 2026: duplicate of GD24F (#821, PR 822, merged 6 Dec); #1069 closed as duplicate | 2026-12-11 |
 | B184 | GD24b: title screen and settings in Godot, no cheat; part 2 of #757 | done | done 11 Dec 2026: merged as PR 1090 (#1070, squash 893929a); title and settings scenes on main, no cheat | 2026-12-11 |
 | B185 | GD24c: settings cheat (100 million per press) in test builds; part 3 of #757 | unverified | from planner, split of #757, 11 Dec 2026 |  |
-| B186 | GD28a: armies and fleets on the Godot map; part 1 of #761 | unverified | from planner, split of #761, 11 Dec 2026 |  |
+| B186 | GD28a: armies and fleets on the Godot map; part 1 of #761 | done | ticket merged (PR merged on main, planner audit 12 Dec 2026) | 12 Dec 2026 |
 | B187 | GD28b: buildings on the Godot map; part 2 of #761 | unverified | from planner, split of #761, 11 Dec 2026 |  |
 | B188 | GD29a: Godot parity audit of done ledger rows, A rows and B below B100; part 1 of #762 | unverified | from planner, split of #762, 11 Dec 2026 |  |
 | B189 | GD29b: Godot parity audit of done ledger rows, B100 and later; part 2 of #762 | unverified | from planner, split of #762, 11 Dec 2026 |  |
