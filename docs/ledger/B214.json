@@ -1,0 +1,9 @@
+{
+ "id": "B214",
+ "ask": "Planner: remove duplicate ready section from the port pool; #1065 waits on #1141",
+ "status": "done",
+ "note": "ticket #1143",
+ "nosrc": true,
+ "probe": "python3 tools/ledger.py --check (exit 0)",
+ "done": "2026-12-12"
+}
