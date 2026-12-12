@@ -350,6 +350,77 @@ public sealed class BuildingsTests
         Assert.Equal("ok", Buildings.GwState(s, c, Gw("fair1870")));
     }
 
+    [Fact]
+    public void GwMonthCompletesAWork()
+    {
+        var s = new State((JsObject)Canon.Parse("""
+            {"t":600,"player":"AAA","msgs":[],"log":[],"gp":["AAA"],
+             "c":{"AAA":{"tag":"AAA","n":"Aland","alive":true,"ai":false,"civ":true,"rel":{},"tech":{},
+                  "cap":"P1","pres":0,"rp":0,"tr":100000,"stat":{"inc":10},"gw":{"univ":{"left":1,"pay":1000}}},
+                  "BBB":{"tag":"BBB","n":"Bland","alive":true,"ai":false,"civ":true,"rel":{},"tr":1000}},
+             "prov":{"P1":{"id":"P1","n":"Port","o":"AAA","pop":5000,"build":[],"pops":[]}}}
+            """)!);
+        var c = Helpers.C(s, "AAA")!;
+        Buildings.GwMonth(s);
+        Assert.Empty((JsObject)c["gw"]!);
+        var done = (JsObject)s.G["gwDone"]!;
+        Assert.Equal("AAA", Js.Str(((List<object?>)done["univ"]!)[0]));
+        Assert.Equal(600.0, Js.Num(c.Get("projectDoneAt")));
+        Assert.Equal(1.0, Js.Num(Helpers.P(s, "P1")!.Get("uni")));
+        Assert.Equal(.15, Js.Num(((JsObject)c["gwx"]!).Get("research")));
+        Assert.Equal(99000.0, Js.Num(c.Get("tr")));
+        Assert.Equal("Aland completes A national university.",
+            Js.Str(((JsObject)((List<object?>)s.G["msgs"]!)[0]!).Get("txt")));
+    }
+
+    [Fact]
+    public void GwMonthPaysCanalTolls()
+    {
+        var s = new State((JsObject)Canon.Parse("""
+            {"t":600,"player":"AAA","msgs":[],"log":[],"gp":[],"canal":{"suez":"AAA","panama":"BBB"},
+             "c":{"AAA":{"tag":"AAA","n":"Aland","alive":true,"ai":false,"civ":true,"rel":{},"tr":1000},
+                  "BBB":{"tag":"BBB","n":"Bland","alive":true,"ai":false,"civ":true,"rel":{},"tr":1000}},
+             "prov":{}}
+            """)!);
+        Buildings.GwMonth(s);
+        Assert.Equal(4000.0, Js.Num(Helpers.C(s, "AAA")!.Get("tr")));
+        Assert.Equal(5000.0, Js.Num(Helpers.C(s, "BBB")!.Get("tr")));
+    }
+
+    [Fact]
+    public void GwMonthAbandonsAUniqueWork()
+    {
+        var s = new State((JsObject)Canon.Parse("""
+            {"t":600,"player":"AAA","msgs":[],"log":[],"gp":[],
+             "c":{"AAA":{"tag":"AAA","n":"Aland","alive":true,"ai":false,"civ":true,"rel":{},"tr":100000,
+                  "gw":{"exhib":{"left":18,"pay":1000}}}},
+             "gwDone":{"exhib":["BBB"]},"prov":{}}
+            """)!);
+        var c = Helpers.C(s, "AAA")!;
+        Buildings.GwMonth(s);
+        Assert.Empty((JsObject)c["gw"]!);
+        Assert.Contains("Another nation finished",
+            Js.Str(((JsObject)((List<object?>)s.G["msgs"]!)[0]!).Get("txt")));
+    }
+
+    [Fact]
+    public void GwMonthPaysTheFirstToFinishBonus()
+    {
+        var s = new State((JsObject)Canon.Parse("""
+            {"t":600,"player":"AAA","msgs":[],"log":[],"gp":[],
+             "c":{"AAA":{"tag":"AAA","n":"Aland","alive":true,"ai":false,"civ":true,"rel":{},"tr":100000,"pres":0,
+                  "gw":{"cpr":{"left":1,"pay":1000}}}},
+             "prov":{"TOR":{"id":"TOR","o":"AAA","rail":0},"RUP":{"id":"RUP","o":"AAA","rail":0,"farmCap":100},
+                      "ORG":{"id":"ORG","o":"AAA","rail":0},"QUE":{"id":"QUE","o":"AAA","rail":0}}}
+            """)!);
+        var c = Helpers.C(s, "AAA")!;
+        Buildings.GwMonth(s);
+        Assert.Equal(18.0, Js.Num(c.Get("pres")));
+        Assert.Equal(2.0, Js.Num(Helpers.P(s, "RUP")!.Get("rail")));
+        Assert.Equal(1.0, Js.Num(Helpers.P(s, "QUE")!.Get("rail")));
+        Assert.Equal(108.0, Js.Num(Helpers.P(s, "RUP")!.Get("farmCap")), 6);
+    }
+
     private static void AssertValue(State s, JsObject c, JsObject p, string k, double value, string why)
     {
         var w = Buildings.BldVal(s, c, p, k);
