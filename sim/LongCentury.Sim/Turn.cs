@@ -5,7 +5,7 @@ using System.Collections.Generic;
 namespace LongCentury.Sim;
 
 /// <summary>
-/// The monthTick orchestration from src/turn.js. Modernisation, AI decisions and programmes run when
+/// The monthTick orchestration from src/turn.js. Modernisation and programmes run when
 /// their module ports register the matching steps. GD17a supplies the actor-aware AI order handler.
 /// </summary>
 public static class Turn
@@ -14,6 +14,7 @@ public static class Turn
     {
         Steps.Ported["roundHouseholdState"] = (state, _) => RoundHouseholdState(state);
         Steps.Ported["monthTick"] = (state, _) => Month(state);
+        Steps.Ported["decMonth"] = (state, _) => History.AiDecisionsMonth(state);
     }
 
     /// <summary>Makes sure the static constructor has registered this file's steps.</summary>
@@ -36,7 +37,7 @@ public static class Turn
         Politics.Month(state);
         Events.EventsMonth(state);
         Buildings.GwMonth(state);
-        RunPendingPort("decMonth");
+        History.AiDecisionsMonth(state);
         Diplomacy.Month(state);
 
         ApplyIndiaConcessions(state);

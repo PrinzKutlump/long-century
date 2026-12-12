@@ -583,14 +583,14 @@ public static partial class Events
     private static bool HasAlly(JsObject country, string tag) =>
         ((List<object?>)country["ally"]!).Any(item => Js.StrictEquals(item, tag));
 
-    private static bool IsGp(State state, string tag) =>
+    internal static bool IsGp(State state, string tag) =>
         state.G["gp"] is List<object?> powers && powers.Any(item => Js.StrictEquals(item, tag));
 
-    private static bool FormedAlive(State state, string tag) => state.Nations.Any(entry =>
+    internal static bool FormedAlive(State state, string tag) => state.Nations.Any(entry =>
         entry.Value is JsObject country && Js.Truthy(country.Get("alive")) &&
         Js.StrictEquals(country.Get("formed"), tag));
 
-    private static bool UnifyOpen(State state, string target, JsObject country) =>
+    internal static bool UnifyOpen(State state, string target, JsObject country) =>
         state.G.Get("unif") is JsObject routes && Js.StrictEquals(routes.Get(target), country.Get("tag"));
 
     private static void FamineMonth(State state)
@@ -651,7 +651,7 @@ public static partial class Events
         }
     }
 
-    private static void FormNation(State state, JsObject country, string target)
+    internal static void FormNation(State state, JsObject country, string target)
     {
         if (FormedAlive(state, target)) return;
         var dormant = Tables.List("DORMANT").Cast<List<object?>>()

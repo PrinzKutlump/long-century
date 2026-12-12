@@ -8,6 +8,35 @@ namespace LongCentury.Tests;
 public sealed class TurnTests
 {
     [Fact]
+    public void AiDecisionsEnactAnEligibleEffectAndRollInReferenceOrder()
+    {
+        var reforms = new JsObject { ["parties"] = 0.0, ["press"] = 0.0, ["vote"] = 0.0, ["slavery"] = 2.0 };
+        var country = new JsObject
+        {
+            ["tag"] = "TST", ["n"] = "Test nation", ["alive"] = true, ["ai"] = true,
+            ["gov"] = "abs", ["civ"] = true, ["reforms"] = reforms, ["tech"] = new JsObject(),
+        };
+        var pop = new JsObject { ["mil"] = 3.0, ["id"] = new JsObject { ["LIB"] = .75, ["REA"] = .25 } };
+        var state = new State(new JsObject
+        {
+            ["t"] = 0.0, ["seed"] = 7.0, ["log"] = new List<object?>(), ["msgs"] = new List<object?>(),
+            ["c"] = new JsObject { ["TST"] = country, ["USR"] = new JsObject { ["alive"] = true, ["ai"] = false } },
+            ["prov"] = new JsObject { ["A"] = new JsObject { ["o"] = "TST", ["pops"] = new List<object?> { pop } } },
+        });
+
+        History.AiDecisionsMonth(state);
+
+        Assert.Equal("const", country["gov"]);
+        Assert.Equal(12.0, country["elect"]);
+        Assert.Equal(1.0, reforms["vote"]);
+        Assert.Equal(1.875, pop["mil"]);
+        Assert.Equal(1838683560.0, state.G["seed"]);
+        var decisions = (JsObject)state.G["decDone"]!;
+        Assert.Equal("const", Assert.Single((List<object?>)decisions["TST"]!));
+        Assert.False(decisions.TryGetValue("USR", out _));
+    }
+
+    [Fact]
     public void IndiaConcessionUsesTheNationFlagAndAppliesOnlyToControlledProvinces()
     {
         var controlled = new JsObject { ["mil"] = .05 };
