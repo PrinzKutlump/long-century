@@ -1,6 +1,8 @@
 {
  "id": "B194",
  "ask": "GD15b-4: regional dispatches, Siam and Pacific (regional.js 83-125); part 4 of #1055",
- "status": "unverified",
- "note": "from planner, split of #1055, 11 Dec 2026"
+ "status": "done",
+ "note": "PR 1137 merged; ticket #1080 closed",
+ "done": "2026-12-12",
+ "probe": "tools/coord.py audit (no gap for B194)"
 }
