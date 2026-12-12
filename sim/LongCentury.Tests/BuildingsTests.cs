@@ -136,8 +136,7 @@ public sealed class BuildingsTests
         c["bq"] = new List<object?>
             { new JsObject { ["p"] = "P1", ["b"] = "school", ["id"] = "q1", ["orderId"] = 5.0 } };
         Buildings.BqMonth(s, c);
-        Assert.Equal(1, Build(p).Count);
-        var project = (JsObject)Build(p)[0]!;
+        var project = (JsObject)Assert.Single(Build(p))!;
         Assert.Equal("AAA/q1", Js.Str(project.Get("pid")));
         Assert.Equal(5.0, Js.Num(project.Get("orderId")));
         Assert.Empty((List<object?>)c["bq"]!);

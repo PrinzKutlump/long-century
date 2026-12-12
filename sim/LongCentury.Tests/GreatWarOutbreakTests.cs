@@ -6,6 +6,7 @@ using Xunit;
 
 namespace LongCentury.Tests;
 
+[Collection("Static event tables")]
 public sealed class GreatWarOutbreakTests
 {
     [Theory]

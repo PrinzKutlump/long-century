@@ -8,6 +8,7 @@ using Xunit;
 namespace LongCentury.Tests;
 
 /// <summary>GD14c: historyDispatch, advice, publicProgramme, historicalRelations and financialPanic.</summary>
+[Collection("Static event tables")]
 public sealed class HistoryEngineTests
 {
     private static State MakeState(string tag, string other, int month = 768)

@@ -55,8 +55,8 @@ export function parseArgs(argv) {
   if (+options.at >= +months) throw new Error("--at must be before the last month dumped.");
   options.at = +options.at;
  }
- if (options.commandCase !== null && (options.step !== "execCommand" || !["queueRemove", "queueMove", "repayall"].includes(options.commandCase))) {
-  throw new Error("--command-case expects queueRemove, queueMove or repayall with --step execCommand.");
+ if (options.commandCase !== null && (options.step !== "execCommand" || !["queueRemove", "queueMove", "repayall", "research", "researchQueue", "subject"].includes(options.commandCase))) {
+  throw new Error("--command-case expects a supported campaign order with --step execCommand.");
  }
  return { ...options, seed: +seed, months: +months, out: options.out || `/tmp/lc_state_dump/seed-${seed}` };
 }
@@ -92,6 +92,20 @@ export function runDump({ seed, months, player, start, step = null, at = null, c
     if (order.kind === "repayall") {
      country.debt = 24.5;
      country.tr = 9.5;
+    } else if (order.kind === "research" || order.kind === "researchQueue") {
+     order.tech = TECHS.find(tech => !country.tech[tech.id] && techReady(country, tech.id, [])).id;
+     order.op = "add";
+     country.res = null;
+     country.resQ = [];
+    } else if (order.kind === "subject") {
+     const subject = Object.values(G.c).find(other => other.alive && other.tag !== country.tag);
+     subject.overlord = country.tag;
+     subject.rel[country.tag] = 100;
+     subject.tr = Math.max(0, subject.tr);
+     subject.war = [];
+     country.war = [];
+     order.target = subject.tag;
+     order.term = "compact";
     } else {
      country.bq = [
       { id: 1, p: country.cap, b: "school" },
