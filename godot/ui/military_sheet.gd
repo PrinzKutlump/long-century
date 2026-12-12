@@ -28,6 +28,9 @@ func show_campaign(view: Dictionary) -> void:
 	_add_stat("UI_MIL_CAVALRY", str(brigades.cav))
 	_add_stat("UI_MIL_ARTILLERY", str(brigades.art))
 	var nation: Dictionary = view.get("nation", {})
+	var population: Dictionary = nation.get("stat", {}).get("N", {})
+	if population.has("SOL"):
+		_add_stat("UI_MIL_SOLDIERS", _format_people(float(population.SOL)))
 	if nation.has("we"):
 		_add_stat("UI_MIL_WAR_EXHAUSTION", tr("UI_MIL_OUT_OF_100") % floori(float(nation.we) + 0.5))
 	if nation.has("recq"):
@@ -42,6 +45,16 @@ func show_campaign(view: Dictionary) -> void:
 		var opponents: Array = defenders if is_attacker else attackers
 		var score := float(war.get("ws", 0.0)) * (1.0 if is_attacker else -1.0)
 		_add_row(tr("UI_MIL_AT_WAR_WITH") % ", ".join(PackedStringArray(opponents)), str(floori(score + 0.5)))
+
+
+func _format_people(thousands: float) -> String:
+	if thousands >= 1000000:
+		return "%.2fbn" % (thousands / 1000000.0)
+	if thousands >= 10000:
+		return "%dM" % floori(thousands / 1000.0 + 0.5)
+	if thousands >= 1000:
+		return "%.1fM" % (thousands / 1000.0)
+	return "%dk" % floori(thousands + 0.5)
 
 
 func _add_stat(key: String, value: String) -> void:
