@@ -5,13 +5,21 @@ GitHub calls go through the `gh` CLI (preinstalled on Actions runners; set GH_TO
   python3 tools/coord.py audit                list gaps and file overlaps; exit 1 if any gap
   python3 tools/coord.py command <issue> <comment-file>   apply /claim, /release, /blocked, /unblock
   python3 tools/coord.py pr-check <pr-number>             PR rules; exit 1 on a breach
-  python3 tools/coord.py stale [--notify]                 claims with no sign of life for STALE_HOURS;
-                                                          --notify posts one "Stale claim" comment each
+  python3 tools/coord.py stale [--notify] [--release]     claims with no sign of life for STALE_HOURS;
+                                                          --notify posts one "Stale claim" comment each;
+                                                          --release also returns them to Ready (B203)
+  python3 tools/coord.py speed [--sample FILE|-]          weekly speed digest: port PRs merged, claim-to-merge
+                                                          time, rework rate (tools/coord_speed.py)
+  python3 tools/coord.py --selftest                       offline checks (tools/coord_checks.py)
   python3 tools/coord.py digest [--sample FILE|-]          about 100 words: merged, blocked, waiting on
                                                           the owner; --sample runs offline on fixture JSON
 """
 import json, os, re, subprocess, sys, time
 from datetime import datetime, timedelta, timezone
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from coord_checks import (OVERLAP_OK_RE, PAUSED, READY_POOL_MIN, claim_overlaps, command_text,  # noqa: E402
+                          file_overlaps, labels, pool_shortfalls, prio, ready_pool, selftest, ticket_files)
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 REPO = os.environ.get("GITHUB_REPOSITORY", "PrinzKutlump/long-century")
@@ -21,13 +29,14 @@ INBOX = "docs/inbox"
 OPEN = {"partial", "missing", "unverified"}
 AGENTS = {"claude", "codex", "gpt", "kimi", "aistudio", "owner", "deepseek", "opencode"}  # codex: history only (11 Dec 2026)
 STALE_DAYS = 3
-STALE_HOURS = 6  # a claimed ticket with no push, comment or claim for this long is stale (B152)
+STALE_HOURS = 2  # a claimed ticket with no push, comment or claim for this long is stale (B152; 2 h since B203)
 STALE_NOTE = "**Stale claim**"
+GENERATED = {"docs/LEDGER.md", "docs/LEDGER.json", "docs/REPOMAP.md"}  # rebuilt by tools; shared edits are merge work, not overlap
+RELEASED_NOTE = "**Stale claim released automatically**"
 NEEDS_OWNER = "needs-owner"  # blocked work waiting for an owner decision (B114, QUE1)
 # `Ledger: A5` in a body, or the issue form's "### Ledger" heading followed by its answer
 LEDGER_RE = re.compile(r"^\s*(?:\**Ledger\**\s*:|###\s*Ledger\s*\n+)\s*(?:Ledger\s*:\s*)?(.+)$", re.I | re.M)
 ID_RE = re.compile(r"\b([AB]\d{1,3})\b")
-FILES_RE = re.compile(r"^\s*Files\s*:\s*(.+)$", re.I | re.M)
 
 
 def gh(*args, data=None):
@@ -67,10 +76,6 @@ def ticket_ledger_ids(issue):
         head = re.split(r"[:\s]\s", issue["title"], maxsplit=1)[0]
         ids = set(ID_RE.findall(head))
     return ids
-
-
-def labels(issue):
-    return {x["name"] for x in issue.get("labels", [])}
 
 
 def load_ledger():
@@ -131,12 +136,32 @@ def stale_claims(tickets):
     return out
 
 
-def cmd_stale(notify):
-    _, _, tickets, _ = gather()
+def open_pr_tickets(prs):
+    """Ticket numbers closed by an open pull request: those claims are in review, not stale."""
+    out = set()
+    for p in prs:
+        out |= {int(n) for n in re.findall(r"(?:close[sd]?|fix(?:e[sd])?|resolve[sd]?)\s+#(\d+)", p.get("body") or "", re.I)}
+    return out
+
+
+def cmd_stale(notify, release=False):
+    _, prs, tickets, _ = gather()
     rows = stale_claims(tickets)
+    in_review = open_pr_tickets(prs)
     for t, agent, branch, hours, notified in rows:
         print(f"STALE #{t['number']} {agent} `{branch}` no sign of life for {hours:.0f} h")
-        if notify and not notified:
+        if t["number"] in in_review:
+            print(f"  kept #{t['number']}: an open PR closes it, so it is in review")
+            continue
+        if release:
+            body = (f"{RELEASED_NOTE} after {hours:.0f} hours with no push, comment or claim on `{branch}`. "
+                    "The ticket is back in Ready. The branch is kept: the next claimer should start from it "
+                    "and read the last checkpoint. An agent that is still working can `/claim` again.")
+            for x in ["claimed"] + [l for l in labels(t) if l.startswith("agent:")]:
+                subprocess.run(["gh", "api", "-X", "DELETE", f"repos/{REPO}/issues/{t['number']}/labels/{x}"], capture_output=True)
+            gh(f"repos/{REPO}/issues/{t['number']}/comments", "--input", "-", data={"body": body})
+            print(f"  released #{t['number']}")
+        elif notify and not notified:
             body = (f"{STALE_NOTE}: no push, comment or claim for {hours:.0f} hours on `{branch}`. "
                     "Planner: reassign it or ask for a handoff. Agent: resume and post a checkpoint "
                     "(done, next step, last commit, tests run), or `/release <what is done, what is left>`.")
@@ -177,14 +202,6 @@ def gaps(ledger, tickets, asks):
     known = {r["id"] for r in ledger}
     bad_row = [(t, sorted(ticket_ledger_ids(t) - known)) for t in tickets if ticket_ledger_ids(t) - known]
     return no_ticket, no_row, bad_row, asks, inbox_files()
-
-
-def prio(t):
-    ls = labels(t)
-    for p in ("p1", "p2", "p3"):
-        if p in ls:
-            return int(p[1])
-    return 4
 
 
 def needs_owner(issues):
@@ -268,46 +285,6 @@ def digest_text(issues, prs, merged_prs, now=None):
         "one ticket per branch and PR, and post what is done on the ticket at session end.",
     ]
     return " ".join(parts)
-
-
-def ticket_files(issue):
-    """Paths from the ticket's `Files:` line (backticks, notes and trailing dots removed)."""
-    m = FILES_RE.search(issue.get("body") or "")
-    if not m:
-        return set()
-    out = set()
-    for part in re.split(r",|\band\b", m.group(1)):
-        path = part.split(" (")[0].strip().strip("`*._; ")
-        if path and ("/" in path or "." in path):
-            out.add(path)
-    return out
-
-
-def file_overlaps(tickets, pr_files):
-    """Overlapping paths between claimed tickets, and between a claimed ticket and another open PR.
-
-    tickets: issue dicts; pr_files: {pr number: {"ticket": linked number or None, "files": set}}.
-    """
-    files = {}
-    for t in tickets:
-        paths = ticket_files(t)
-        if paths:
-            files[t["number"]] = paths
-    out = set()
-    nums = sorted(files)
-    for i, a in enumerate(nums):
-        for b in nums[i + 1:]:
-            shared = files[a] & files[b]
-            if shared:
-                out.add(f"#{a} and #{b} share " + ", ".join(sorted(shared)))
-    for pr, data in sorted(pr_files.items()):
-        for n in nums:
-            if n == data.get("ticket"):
-                continue
-            shared = files[n] & data.get("files", set())
-            if shared:
-                out.add(f"#{n} and PR #{pr} share " + ", ".join(sorted(shared)))
-    return sorted(out)
 
 
 def render(ledger, issues, prs, tickets, asks):
@@ -450,18 +427,31 @@ def cmd_audit():
     ).returncode
     if repomap_rc:
         print("GAP docs/REPOMAP.md is missing or stale (run: python3 tools/repomap.py)")
-    # Stale claims, malformed needs-owner bodies and file overlaps are shown but do not fail the audit.
+    # Stale claims and open-PR file overlaps are shown but do not fail the audit; claim-vs-claim overlaps do.
     for t, agent, branch, hours, _ in stale_claims(tickets):
-        print(f"STALE #{t['number']} {agent} `{branch}` no sign of life for {hours:.0f} h (run: coord.py stale --notify)")
+        print(f"STALE #{t['number']} {agent} `{branch}` no sign of life for {hours:.0f} h (run: coord.py stale --notify --release)")
     claimed = [t for t in tickets if "claimed" in labels(t)]
     pr_files = {}
     for p in prs:
         m = re.search(r"(?:close[sd]?|fix(?:e[sd])?|resolve[sd]?)\s+#(\d+)", p.get("body") or "", re.I)
         pr_files[p["number"]] = {"ticket": int(m.group(1)) if m else None,
                                  "files": {f["filename"] for f in (gh(f"repos/{REPO}/pulls/{p['number']}/files?per_page=100") or [])}}
+    overlaps = claim_overlaps(claimed)
+    for line in overlaps:
+        print(f"CLAIM-OVERLAP {line} (two claimed tickets touch the same files; one must wait)")
     for line in file_overlaps(claimed, pr_files):
-        print(f"OVERLAP {line}")
-    n = len(no_ticket) + len(no_row) + len(bad_row) + len(asks) + len(inbox) + len(missing) + (1 if repomap_rc else 0)
+        if line not in overlaps:
+            print(f"OVERLAP {line}")
+    open_numbers = {i["number"] for i in issues}
+    pr_linked = open_pr_tickets(prs)
+    claimed_files = set().union(*(ticket_files(t) for t in claimed)) if claimed else set()
+    pool = ready_pool(tickets, open_numbers, pr_linked, claimed_files)
+    if len(pool) < READY_POOL_MIN:
+        print(f"WARN ready pool has {len(pool)} unblocked, unclaimed, file-disjoint port ticket(s); "
+              f"keep at least {READY_POOL_MIN} so workers do not wait on planning")
+    for line in pool_shortfalls(pool):
+        print(f"WARN ready pool short for {line}")
+    n = len(no_ticket) + len(no_row) + len(bad_row) + len(asks) + len(inbox) + len(missing) + len(overlaps) + (1 if repomap_rc else 0)
     print(f"{n} item(s)" if n else "audit ok")
     return 1 if n else 0
 
@@ -471,13 +461,13 @@ def ensure_label(name, color="ededed"):
 
 
 def cmd_command(issue_no, comment_file):
-    text = open(comment_file, encoding="utf-8").read().strip()
+    text = command_text(open(comment_file, encoding="utf-8").read())
     issue = gh(f"repos/{REPO}/issues/{issue_no}")
     ls = labels(issue)
     reply = None
     m = re.match(r"/claim\s+(\S+)\s+(\S+)", text)
     if m:
-        agent, branch = m.group(1).lower(), m.group(2)
+        agent, branch = m.group(1).lower(), m.group(2).rstrip("*_`")
         if "ticket" not in ls:
             reply = "Not claimed: only issues labelled `ticket` can be claimed. Ask the planner to make this a ticket."
         elif agent not in AGENTS:
@@ -522,6 +512,10 @@ def removed_or_weakened(base_items, head_items):
     return bad
 
 
+def prs_open():
+    return paged("pulls?state=open")
+
+
 def cmd_pr_check(pr_no):
     pr = gh(f"repos/{REPO}/pulls/{pr_no}")
     body, branch, problems = pr["body"] or "", pr["head"]["ref"], []
@@ -544,6 +538,16 @@ def cmd_pr_check(pr_no):
     base_items = list(_ledger.load_git_items(f"origin/{pr['base']['ref']}").values())
     if base_items and "Owner-approved ledger change" not in body:
         problems += removed_or_weakened(base_items, load_ledger())
+    if not OVERLAP_OK_RE.search(body):
+        mine = {f["filename"] for f in (gh(f"repos/{REPO}/pulls/{pr_no}/files?per_page=100") or [])}
+        for other in prs_open():
+            if other["number"] == int(pr_no) or other.get("draft") or other["user"]["login"].startswith("dependabot"):
+                continue
+            theirs = {f["filename"] for f in (gh(f"repos/{REPO}/pulls/{other['number']}/files?per_page=100") or [])}
+            shared = (mine & theirs) - GENERATED
+            if shared:
+                problems.append(f"changes files also changed by open PR #{other['number']} ({', '.join(sorted(shared)[:5])}): "
+                                "merge one first, or add an `Overlap-approved: yes` line if the planner agreed")
     for p in problems:
         print("FAIL", p)
     print("pr-check ok" if not problems else f"{len(problems)} problem(s); rules in docs/COORDINATION.md §3")
@@ -580,7 +584,13 @@ def main(a):
     if a[0] == "command":
         return cmd_command(a[1], a[2])
     if a[0] == "stale":
-        return cmd_stale("--notify" in a)
+        return cmd_stale("--notify" in a, "--release" in a)
+    if a[0] == "speed":
+        import coord_speed
+        rest = a[a.index("--sample") + 1:] if "--sample" in a else []
+        return coord_speed.cmd_speed(rest[0] if rest else None)
+    if a[0] == "--selftest":
+        return selftest()
     if a[0] == "pr-check":
         return cmd_pr_check(a[1])
     print(__doc__); return 2

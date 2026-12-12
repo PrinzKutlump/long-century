@@ -1,0 +1,6 @@
+{
+ "id": "B203",
+ "ask": "Coordination speed checks: overlap gate in pr-check and audit, ready-pool check (4+ unblocked file-disjoint port tickets), stale claims at 2 h with auto-release, claim workflow fix for /release, leading-dot Files bug, weekly speed digest (port PRs merged, claim-to-merge time, rework rate)",
+ "status": "unverified",
+ "note": "from owner Tipu via coordinator, 12 Dec 2026: do all recommended"
+}
