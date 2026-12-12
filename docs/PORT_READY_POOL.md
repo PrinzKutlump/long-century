@@ -23,12 +23,13 @@ A ticket is in the pool when it has the `ready` label, no `blocked` or `claimed`
 
 The seven files do not overlap, so these can all run at once.
 
-## Ready label, waiting for a file to free up
+## Ready label, not in the unclaimed pool
+
+#1096 was claimed by DeepSeek after PR 1132 merged (12 Dec). It is in progress.
 
 | Ticket | What it does | Real blocker | What unblocks it |
 |---|---|---|---|
-| #1096 GD16a-4 | Factory can and start glue, Buildings.cs | #1114 holds Buildings.cs (PR 1132 open) | PR 1132 merges |
-| #1081 GD15b-2 | Bombay and the depot option, Regional.cs | #1080 holds Regional.cs (PR 1137 open) | PR 1137 merges |
+| #1081 GD15b-2 | Bombay and the depot option, Regional.cs | none now: PR 1137 merged (12 Dec); unclaimed, in the pool | nothing |
 
 ## Waiting on a real dependency
 
