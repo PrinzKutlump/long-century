@@ -3,7 +3,7 @@
 Generated from docs/ledger/*.json by tools/ledger.py. Do not edit by hand.
 Rules: docs/DEV_WORKFLOW.md section 'Feature ledger'. Done rows stay forever for later audits.
 
-Totals: done 101, partial 25, missing 9, unverified 120, closed 2  (audited 2026-11-25)
+Totals: done 101, partial 25, missing 9, unverified 124, closed 2  (audited 2026-11-25)
 
 ## A. Devlet-i Aliyye asks (Ottoman 1911+ game) as carried into the Long Century
 
@@ -271,3 +271,7 @@ Totals: done 101, partial 25, missing 9, unverified 120, closed 2  (audited 2026
 | B226 | GD17y: politics, trade and construction blocks in the view fixture (world prices, research costs, politics, casus belli and diplomacy facts, construction queue) for #1156, #1157, #1158 (split from #1000, #1001, #1067) | done | world, research, politics, diplomacy and construction blocks in the view fixture; ticket #1181 | 2026-12-12 |
 | B227 | Planner pass (12 Dec, 07:20 UTC, ticket #1183): promote every port ticket whose real dependencies are closed to the ready pool, refill docs/PORT_READY_POOL.md, and say the critical path to the turn loop | done | done: docs/PORT_READY_POOL.md refreshed 12 Dec 10:22 UTC; #1174 and #1175 moved back to blocked on #998 | 2026-12-12 |
 | B228 | GD17z: military fields in the view fixture (units theatre, conscripts, station, general; recq, mobilization, theatres and region map) for #1002 (split from #1002 block comment) | done | units gain theatre, conscripts, station, general; new military block (recq, mobilization, theatres, regionOf, regions); test_view_military.js; ticket #1195 | 2026-12-12 |
+| B229 | GD17b-2 (#1199): finish monthly turn after #1194; split of #997; month 1 agenda missing in C# dump | unverified | from planner, 12 Dec |  |
+| B230 | GD28-live-1 (#1200): live military sheet orders, held until #998; split of #1189 | unverified | from planner, 12 Dec |  |
+| B231 | GD28-live-2 (#1201): live works board orders and map scenarios, held until #998; split of #1197 | unverified | from planner, 12 Dec |  |
+| B232 | GD28-live-3 (#1202): live nation sheet aims, ranking, credit and budget, held until #998; split of #1198 | unverified | from planner, 12 Dec |  |
