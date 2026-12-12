@@ -16,21 +16,27 @@ Worker labels are not used (owner rule, 12 Dec 2026): the first agent to `/claim
 | #1067 GD22a build mode (B181) | godot/ui/build_mode.* | #1120 (merged) |
 | #1003 GD23a dispatch and event cards (B161) | godot/ui/dispatch.*, event_card.* | #1120 (merged) |
 
-## Waiting on the view extension (#1128, B209)
+## Ready now (view extension merged, #1128 / B209)
 
-These show numbers beyond the seven fields. They wait until #1128 merges and the contract lists their fields:
+No worker labels (owner rule). First agent to `/claim` takes it.
 
-| Ticket | Files | Waits for |
+| Ticket | Files (disjoint) | Depends on |
 |---|---|---|
-| #999 GD20a economy sheet (B157) | godot/ui/economy_sheet.* | #1128, GD19 (#752), GD17c (#998) |
-| #1000 GD20b trade and research sheets (B158) | godot/ui/trade_sheet.*, research_sheet.* | #1128 |
-| #1001 GD21a politics and diplomacy sheets (B159) | godot/ui/politics_sheet.*, diplomacy_sheet.* | #1128 |
-| #1002 GD21b military sheet, theatres (B160) | godot/ui/military_sheet.*, godot/map/theatres.gd | #1128, GD12 (#745 closed; parts #911 to #914 merged) |
-| #1072 GD28a armies and fleets on the map (B186) | godot/map/units.gd | #1128 |
-| #1065 GD19a province sheet, tooltips (B179) | godot/ui/province_sheet.*, tooltip.* | #1128, if its numbers go beyond the seven fields |
-| #1004 GD23b guide, news, ledger pages (B162) | godot/ui/guide.*, news.*, ledger_page.* | #1128, if its numbers go beyond the seven fields |
+| #1081 GD15b-2 Bombay, depot option (B192) | sim/LongCentury.Sim/Regional.cs, RegionalDispatchTests.cs | #1093, #1094 (closed) |
+| #1067 GD22a build mode (B181) | godot/ui/build_mode.* | #1120 (merged) |
+| #1003 GD23a dispatch and event cards (B161) | godot/ui/dispatch.*, event_card.* | #1120 (merged) |
+| #1000 GD20b trade and research sheets (B158) | godot/ui/trade_sheet.*, research_sheet.* | #1128 (merged) |
+| #1001 GD21a politics and diplomacy sheets (B159) | godot/ui/politics_sheet.*, diplomacy_sheet.* | #1128 (merged) |
+| #1002 GD21b military sheet, theatres (B160) | godot/ui/military_sheet.*, godot/map/theatres.gd | #1128 (merged), GD12 (#745 closed; parts #911 to #914 merged) |
+| #1072 GD28a armies and fleets on the map (B186) | godot/map/units.gd | #1128 (merged) |
+| #1004 GD23b guide, news, ledger pages (B162) | godot/ui/guide.*, news.*, ledger_page.* | #1128 (merged) |
 
-Count: 3 ready now. 5 to 7 wait for #1128 (#1128 is claimed, in progress).
+## Still waiting
+
+- #999 GD20a economy sheet (B157): waits on GD19 (#752) and GD17c (#998), not only the view.
+- #1065 GD19a province sheet and tooltips (B179): needs province fields, which the extension does not cover yet (nation and units only). Needs a follow-up contract ticket for province data.
+
+Count: 8 ready now. 2 still waiting.
 
 ## Sim chain (one file at a time)
 

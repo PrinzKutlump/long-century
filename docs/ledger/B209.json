@@ -1,6 +1,9 @@
 {
  "id": "B209",
  "ask": "GD17w: extend the view fixture with economy, politics, military and army/fleet fields that the Godot screens read (contract gap from B208)",
- "status": "unverified",
- "note": "from from planner, 12 Dec 2026, ticket #1128"
+ "status": "done",
+ "note": "GD17w: nation and units blocks in the view fixture; ticket #1128; province fields still open (#1065)",
+ "nosrc": true,
+ "probe": "node tools/export_view_fixture.mjs --check (exit 0)",
+ "done": "2026-12-12"
 }
