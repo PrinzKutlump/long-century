@@ -1,6 +1,8 @@
 {
  "id": "B211",
  "ask": "Owner (12 Dec 2026): tickets must not carry for:codex or for:opencode. Whoever claims a ticket first and starts work takes it. Remove those labels, use one ready pool (warn below 9), drop per-label pools",
- "status": "unverified",
- "note": "from owner via coordinator, 12 Dec 2026"
+ "status": "done",
+ "note": "ticket closed; PR merged on main (planner audit, 12 Dec 2026)",
+ "done": "12 Dec 2026",
+ "nosrc": true
 }

@@ -1,0 +1,8 @@
+{
+ "id": "B216",
+ "ask": "Owner (12 Dec 2026, coordinator): follow-ups to B211. Drop the for:codex routing from agent-dispatch.yml; pool doc no longer lists worker-label checks",
+ "status": "done",
+ "note": "ticket closed; PR merged on main (planner audit, 12 Dec 2026)",
+ "done": "12 Dec 2026",
+ "nosrc": true
+}
