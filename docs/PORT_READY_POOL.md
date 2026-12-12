@@ -6,16 +6,6 @@ Owner (12 Dec 2026): no worker labels. The first agent to `/claim` a ready ticke
 
 38 of 44 port tickets waited on a chain. The screens (GD19 to GD24, GD28) all waited on GD17c #998, which waits on GD16 and GD17a/b. The fix: the screens read a frozen view contract and a JS answer-key fixture (B208, #1120), so they no longer wait for the C# turn loop.
 
-## Ready now (after #1120 merged, PR 1125)
-
-Worker labels are not used (owner rule, 12 Dec 2026): the first agent to `/claim` a ticket takes it. #1081 is a sim ticket; the two screen tickets need only the seven view fields:
-
-| Ticket | Files (disjoint) | Depends on |
-|---|---|---|
-| #1081 GD15b-2 Bombay, depot option (B192) | sim/LongCentury.Sim/Regional.cs, RegionalDispatchTests.cs | #1093, #1094 (closed) |
-| #1067 GD22a build mode (B181) | godot/ui/build_mode.* | #1120 (merged) |
-| #1003 GD23a dispatch and event cards (B161) | godot/ui/dispatch.*, event_card.* | #1120 (merged) |
-
 ## Ready now (view extension merged, #1128 / B209)
 
 No worker labels (owner rule). First agent to `/claim` takes it.
@@ -36,7 +26,7 @@ No worker labels (owner rule). First agent to `/claim` takes it.
 - #999 GD20a economy sheet (B157): waits on GD19 (#752) and GD17c (#998), not only the view.
 - #1065 GD19a province sheet and tooltips (B179): needs province fields, which the extension does not cover yet (nation and units only). Needs a follow-up contract ticket for province data.
 
-Count: 8 ready now. 2 still waiting.
+Count: 8 ready now. 2 still waiting (#1065 after #1141; #999 after GD19 and GD17c).
 
 ## Sim chain (one file at a time)
 
