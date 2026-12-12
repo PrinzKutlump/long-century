@@ -1,16 +1,16 @@
-# Godot port: ready pool (planner, 12 Dec 2026, ledger B204)
+# Godot port: ready pool (planner, 12 Dec 2026, ledger B207)
 
 Owner (12 Dec 2026): Codex can run 6 to 7 tickets at once, plus 2 OpenCode workers. Each ticket names one worker by its `for:` label. A worker takes only tickets labelled for it and whose dependencies are merged.
 
 ## Why the chains were slow
 
-38 of 44 port tickets waited on a chain. The screens (GD19 to GD24, GD28) all waited on GD17c #998, which waits on GD16 and GD17a/b. The fix: the screens read a frozen view contract and a JS answer-key fixture (B205, #1120), so they no longer wait for the C# turn loop.
+38 of 44 port tickets waited on a chain. The screens (GD19 to GD24, GD28) all waited on GD17c #998, which waits on GD16 and GD17a/b. The fix: the screens read a frozen view contract and a JS answer-key fixture (B208, #1120), so they no longer wait for the C# turn loop.
 
 ## Ready now (no open dependency)
 
 | Ticket | Worker | Files (disjoint) | Depends on |
 |---|---|---|---|
-| #1120 GD17v view contract + fixture (B205) | codex | docs/GODOT_VIEW_CONTRACT.md, tools/export_view_fixture.mjs, godot/tests/fixtures/ | none |
+| #1120 GD17v view contract + fixture (B208) | codex | docs/GODOT_VIEW_CONTRACT.md, tools/export_view_fixture.mjs, godot/tests/fixtures/ | none |
 | #1081 GD15b-2 Bombay, depot option (B192) | codex | sim/LongCentury.Sim/Regional.cs, RegionalDispatchTests.cs | #1093, #1094 merged |
 
 ## Ready after #1120 merges (disjoint files)

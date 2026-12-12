@@ -1,5 +1,5 @@
 {
- "id": "B204",
+ "id": "B207",
  "ask": "Owner (12 Dec 2026, 'Do all that you recommend'): unblock the Godot port chains, keep a ready pool of file-disjoint tickets, test-first answer keys, remove needs-owner from code tickets except GD5 and GD30",
  "status": "unverified",
  "note": "from owner via coordinator, 12 Dec 2026; planner ticket #1119; PR t/b204-unblock-port-chains"

@@ -1,5 +1,5 @@
 {
- "id": "B205",
+ "id": "B208",
  "ask": "GD17v: view contract (docs/GODOT_VIEW_CONTRACT.md) and JS answer-key fixture (godot/tests/fixtures/campaign_view_seed7.json) so Godot screens stop waiting for #998",
  "status": "unverified",
  "note": "from planner, 12 Dec 2026, ticket #1120"

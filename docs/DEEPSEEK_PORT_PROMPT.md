@@ -1,4 +1,4 @@
-_Superseded for ready-pool assignment by docs/PORT_READY_POOL.md (12 Dec 2026, B204). The queue below still holds for DeepSeek until its credit drains._
+_Superseded for ready-pool assignment by docs/PORT_READY_POOL.md (12 Dec 2026, B207). The queue below still holds for DeepSeek until its credit drains._
 
 # DeepSeek port prompt: copy-paste for claude-ds (auto mode)
 
