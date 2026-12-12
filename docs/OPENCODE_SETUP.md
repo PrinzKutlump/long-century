@@ -148,7 +148,7 @@ Run two workers at once, each on its own ticket. They must never share a copy of
 3. Sign in with the same OpenCode Go account (Step 3). Pick the same model.
 4. Paste the same queue line from Step 5 into this second window.
 5. Each worker claims one ticket at a time. A worker takes the first ready ticket in the queue whose Files list does not overlap the Files of any ticket already claimed. If two tickets share a file, the second one waits.
-6. **Codex runs alongside (12 Dec 2026).** Codex is a cloud worker that takes only tickets labelled `for:codex`. It does not use your PC. Paste its brief from [CODEX_PROMPT.md](CODEX_PROMPT.md) ("Per-task brief") once per task. The same Files rule applies: no ticket is claimed if its Files overlap an active claim, whoever holds it.
+6. **Codex runs alongside (12 Dec 2026).** Codex is a cloud worker that takes the first ready ticket with no file overlap, like OpenCode (B211: no worker labels on tickets). It does not use your PC. Paste its brief from [CODEX_PROMPT.md](CODEX_PROMPT.md) ("Per-task brief") once per task. The same Files rule applies: no ticket is claimed if its Files overlap an active claim, whoever holds it.
 7. **Third worker:** only when the queue shows at least 6 ready tickets. Ask Claude to confirm the count first.
 
 **Never** run `claude-ds` or a third OpenCode window on the same queue unless Claude has confirmed the count.

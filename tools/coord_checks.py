@@ -7,11 +7,9 @@ import os, re
 FILES_RE = re.compile(r"^\s*Files\s*:\s*(.+)$", re.I | re.M)
 DEPS_RE = re.compile(r"^\s*\**Depends on\**\s*:\s*(.+)$", re.I | re.M)
 OVERLAP_OK_RE = re.compile(r"^\s*\**Overlap-approved\**\s*:\s*yes\b", re.I | re.M)
-READY_POOL_MIN = 4  # audit warns below this many unblocked, unclaimed, file-disjoint Ready port tickets (B206)
-# Workers per for: label (owner, 12 Dec 2026: up to about 9 at once, Codex 6-7 plus 2 OpenCode). Each warns below its count.
-# Override with env COORD_SLOTS_CODEX / COORD_SLOTS_OPENCODE (integers).
-WORKER_SLOTS = {"for:codex": int(os.environ.get("COORD_SLOTS_CODEX", 6)),
-                "for:opencode": int(os.environ.get("COORD_SLOTS_OPENCODE", 2))}
+# One pool for every worker (B211, owner 12 Dec 2026): any worker takes the first ready ticket, and the first /claim wins.
+# The audit warns when the ready pool is smaller than the number of workers. Override with env COORD_WORKERS (integer).
+WORKERS = int(os.environ.get("COORD_WORKERS", 9))
 PAUSED = ("paused:js", "paused:port-first")
 
 
@@ -96,16 +94,6 @@ def ready_pool(tickets, open_numbers, pr_linked, claimed_files):
     return pool
 
 
-def pool_shortfalls(pool):
-    """Lines for worker labels whose ready pool is smaller than their worker count (WORKER_SLOTS)."""
-    out = []
-    for label, slots in WORKER_SLOTS.items():
-        have = sum(1 for t in pool if label in labels(t))
-        if have < slots:
-            out.append(f"{label}: {have} ready port ticket(s) for {slots} worker(s)")
-    return out
-
-
 def command_text(text):
     """First line of a comment with markdown decoration removed, so `**/release**` or a leading space still count."""
     lines = (text or "").strip().splitlines()
@@ -126,8 +114,6 @@ def selftest():
     assert command_text("**/release** done") == "/release** done"
     assert command_text("  /claim claude t/x") == "/claim claude t/x"
     assert command_text("") == ""
-    assert pool_shortfalls([t(30, "Files: a.py", ["ready", "for:codex"])]) == \
-        ["for:codex: 1 ready port ticket(s) for 6 worker(s)", "for:opencode: 0 ready port ticket(s) for 2 worker(s)"]
     a = t(10, "Files: a.py", ["ready", "p2"])
     b = t(11, "Files: a.py", ["ready", "p1"])
     c = t(12, "Files: c.py", ["ready", "p3"])

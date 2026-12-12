@@ -1,10 +1,10 @@
-> **Codex is a parallel worker again (owner, 12 Dec 2026, ledger B204).** It runs alongside OpenCode and takes only tickets labelled `for:codex`. It is not a reviewer. Paste the brief in "Per-task brief" below for each task. See docs/COORDINATION.md §6.
+> **Codex is a parallel worker again (owner, 12 Dec 2026, ledger B204).** It runs alongside OpenCode and takes the first ready ticket with no file overlap, like any worker (B211: no worker labels on tickets). It is not a reviewer. Paste the brief in "Per-task brief" below for each task. See docs/COORDINATION.md §6.
 
 # Standing prompt for Codex on Godot port tickets
 
 Owner-approved (6 Dec 2026, coordinator thread "Save agent prompts in the repo"). Read with [AGENT_QUICKSTART.md](AGENT_QUICKSTART.md), [CLAUDE.md](../CLAUDE.md), [COORDINATION.md](COORDINATION.md) and [PARITY.md](PARITY.md). Companion brief for Claude: [CLAUDE_PROMPT.md](CLAUDE_PROMPT.md).
 
-Scope (updated 12 Dec 2026, ledger B204, owner): Codex works in parallel with OpenCode, up to 6 to 7 tasks at once, on tickets labelled `for:codex` only. Tickets are split by label: `for:codex` gets the harder ones, `for:opencode` the rest.
+Scope (updated 12 Dec 2026, ledger B204, owner): Codex works in parallel with OpenCode, up to 6 to 7 tasks at once. Any worker takes the first ready ticket with no file overlap; the first `/claim` comment wins (B211, owner 12 Dec 2026).
 
 Claim rules:
 - One ticket, one claim, one `t/<id>-<slug>` branch per task.
@@ -21,7 +21,7 @@ Paste this into a Codex task, with the ticket number filled in:
 ```
 You are Codex on The Long Century, repo PrinzKutlump/long-century. Work ticket #<n> only.
 1. Read docs/CODEX_PROMPT.md, the ticket, and docs/PARITY.md. Do not read whole src/*.js files.
-2. Check the ticket is labelled for:codex, its dependencies are merged, and its Files do not overlap an active claim. If any check fails, stop and comment /blocked <reason>.
+2. Check the ticket is ready (label `ready`, not `claimed` or `blocked`), its dependencies are merged, and its Files do not overlap an active claim. If any check fails, stop and comment /blocked <reason>.
 3. Claim: comment `/claim codex t/<n>-<slug>` on the ticket, then create that branch.
 4. Build in small steps. Run only the tests for the files you touched. Never run node run_tests.js.
 5. Commit with the trailers Closes #<n>, Ledger: <id>, Agent: codex.
