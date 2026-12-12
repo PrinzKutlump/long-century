@@ -31,14 +31,22 @@ const RUN = `api.view = (player, seed, months) => {
  const kinds = u => { const k = {}; for (const x of u) k[x.k] = (k[x.k] || 0) + 1; return Object.fromEntries(Object.entries(k).sort()); };
  const units = G.armies.map(a => ({ id: a.id, owner: a.o, loc: a.loc, naval: !!a.naval, rebel: !!a.reb,
   count: a.u.length, kinds: kinds(a.u), strength: plain(a.u.reduce((t, x) => t + x.str, 0)), organisation: plain(a.u.reduce((t, x) => t + x.org, 0)) }));
- return { view, nation: plain(c), units: plain(units) };
+ const provinces = G.plist.map(p => {
+  const byType = {};
+  for (const q of p.pops || []) { const b = byType[q.t] || (byType[q.t] = { n: 0, inc: 0, cash: 0 }); b.n += q.n; b.inc += q.inc; b.cash += q.cash; }
+  return { id: p.id, name: p.n, owner: p.o, controller: p.ctl, x: p.x, y: p.y, terrain: p.t, sea: !!p.sea,
+   farm: p.farm, mine: p.mine, population: p.pop, culture: p.c, religion: p.mc, rail: p.rail, fort: p.fort, port: p.port,
+   cores: p.core, unrest: p.un, occupation: p.occ, rebels: p.rebels, colony: p.col, waste: !!p.waste,
+   factories: (p.factories || []).length, popGroups: byType };
+ });
+ return { view, nation: plain(c), units: plain(units), provinces: plain(provinces) };
 };`;
 
 // The fixture text: the view as JSON, keys in the order the JS builds them, one trailing newline.
 export function buildFixture() {
- const { view, nation, units } = loadEngine(RUN).view(PLAYER, SEED, MONTH);
+ const { view, nation, units, provinces } = loadEngine(RUN).view(PLAYER, SEED, MONTH);
  if (!view) throw new Error("campaignView() returned null: no player in the game");
- return JSON.stringify({ ...view, nation, units }, null, 1) + "\n";
+ return JSON.stringify({ ...view, nation, units, provinces }, null, 1) + "\n";
 }
 
 if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {

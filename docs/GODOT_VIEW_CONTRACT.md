@@ -82,3 +82,35 @@ Which screen reads which group (JS lines found with grep; the screen tickets con
 Kinds present in the fixture: art, cav, clip, frig, inf, iron, mg, mow, steam.
 
 Known gap: the `kinds` and per-unit `str`/`org` sums are the summary the screens need for tabletop pieces and counts. A screen that needs per-unit detail must read the save format, not this fixture.
+
+### `provinces`: one summary per province (GD17x, #1141, ledger B213)
+
+`provinces` lists every province in `G.plist` in engine order (184 in the fixture). Each entry is a summary of the province object, so the province sheet and tooltips read numbers without the full pop list. Pop detail is summarised in `popGroups`.
+
+| Field | Type | Meaning | JS source |
+|---|---|---|---|
+| `id` | string | Province id, e.g. `"LON"` | `p.id` |
+| `name` | string | Display name | `p.n` |
+| `owner` | string or null | Owning nation (`p.o`) | `p.o` |
+| `controller` | string | Nation in control (`p.ctl`) | `p.ctl` |
+| `x`, `y` | integer | Map coordinates | `p.x`, `p.y` |
+| `terrain` | string | Terrain type (`p.t`) | `p.t` |
+| `sea` | boolean | Coastal or sea province | `p.sea` |
+| `farm` | string or null | Farm product | `p.farm` |
+| `mine` | string or null | Mine product | `p.mine` |
+| `population` | number | Total population (`p.pop`) | `p.pop` |
+| `culture` | string | Culture (`p.c`) | `p.c` |
+| `religion` | string or null | Religion (`p.mc`) | `p.mc` |
+| `rail` | integer | Rail level | `p.rail` |
+| `fort` | integer | Fort level | `p.fort` |
+| `port` | integer | Port level | `p.port` |
+| `cores` | array of strings | Nations holding a core claim | `p.core` |
+| `unrest` | number | Unrest level (`p.un`) | `p.un` |
+| `occupation` | number | Occupation level (`p.occ`) | `p.occ` |
+| `rebels` | number | Rebel strength | `p.rebels` |
+| `colony` | number | Colony flag or level (`p.col`) | `p.col` |
+| `waste` | boolean | Waste land | `p.waste` |
+| `factories` | integer | Number of factories | `p.factories.length` |
+| `popGroups` | object | Per pop type: `n` (people), `inc` (income), `cash` (cash held), summed over the province's pops | `p.pops[i].t`, `.n`, `.inc`, `.cash` |
+
+Known gap: the full pop list, factory and build queue details are not in the fixture. A screen that needs one pop or one factory must read the save format.
