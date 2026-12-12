@@ -39,14 +39,22 @@ const RUN = `api.view = (player, seed, months) => {
    cores: p.core, unrest: p.un, occupation: p.occ, rebels: p.rebels, colony: p.col, waste: !!p.waste,
    factories: (p.factories || []).length, popGroups: byType };
  });
- return { view, nation: plain(c), units: plain(units), provinces: plain(provinces) };
+ const others = Object.keys(G.c).filter(t => t !== player && G.c[t] && G.c[t].alive);
+ const world = { price: plain(G.price), wars: plain(G.wars), coalitions: plain(G.coal || {}) };
+ const research = { pick: pickTech(c) || null, techs: plain(TECHS.map(t => ({ id: t.id, name: t.n, field: t.f, year: t.y, base: t.c, fx: t.fx,
+  known: c.tech[t.id] != null, available: !!techAvail(c, t), cost: techCost(c, t) }))) };
+ const politics = { upperHouse: plain(c.uh || upperHouse(c)), movements: plain(movements(c)), govElect: GOVS[c.gov].elect };
+ const diplomacy = { casusBelli: plain(cbsOf(c)), facts: plain(Object.fromEntries(others.map(t => [t, dipFacts(c, t)]))) };
+ const construction = { queue: plain(c.bq || []), ledger: plain(G.constructionLedger || {}),
+  buildings: plain(Object.fromEntries(G.plist.filter(p => (p.build || []).length).map(p => [p.id, p.build]))) };
+ return { view, nation: plain(c), units: plain(units), provinces: plain(provinces), world, research, politics, diplomacy, construction };
 };`;
 
 // The fixture text: the view as JSON, keys in the order the JS builds them, one trailing newline.
 export function buildFixture() {
- const { view, nation, units, provinces } = loadEngine(RUN).view(PLAYER, SEED, MONTH);
+ const { view, nation, units, provinces, world, research, politics, diplomacy, construction } = loadEngine(RUN).view(PLAYER, SEED, MONTH);
  if (!view) throw new Error("campaignView() returned null: no player in the game");
- return JSON.stringify({ ...view, nation, units, provinces }, null, 1) + "\n";
+ return JSON.stringify({ ...view, nation, units, provinces, world, research, politics, diplomacy, construction }, null, 1) + "\n";
 }
 
 if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {

@@ -1,0 +1,123 @@
+extends CenterContainer
+## Presents the current decision. The campaign owns the card and executes choices.
+
+signal choice_confirmed(option_id: String)
+signal set_aside
+
+var _body: VBoxContainer
+var _panel: PanelContainer
+var _confirm: Button
+var _selection := ""
+var _choices := ButtonGroup.new()
+
+
+func show_decision(decision: Dictionary) -> void:
+	_ensure_panel()
+	_reset()
+	visible = not decision.is_empty()
+	if not visible:
+		return
+	add_paragraph(_body, decision.get("title", ""), "Heading", true)
+	var month: Variant = decision.get("month", decision.get("t"))
+	if month != null:
+		add_paragraph(_body, campaign_date(int(month)), "Date")
+	add_paragraph(_body, decision.get("txt", ""), "Situation")
+	add_paragraph(_body, decision.get("history", ""), "HistoricalRecord")
+	for option: Dictionary in decision.get("opts", []):
+		var id: String = option["k"]
+		var button := _button(option["label"], func(): _select(id))
+		button.toggle_mode = true
+		button.button_group = _choices
+		_body.add_child(button)
+		add_paragraph(_body, option.get("txt", ""), "OptionDetails")
+	_confirm = _button("Choose an option", _confirm_selection)
+	_confirm.disabled = true
+	_body.add_child(_confirm)
+	_body.add_child(_button("Lay it aside", _set_aside))
+
+
+func show_event_record(record: Dictionary) -> void:
+	_ensure_panel()
+	_reset()
+	visible = true
+	add_paragraph(_body, record.get("title", String(record["id"]).capitalize()), "Heading", true)
+	var year: int = record.get("y", 1836 + int(record.get("date", 0) / 12.0))
+	add_paragraph(_body, str(year), "Year")
+	add_paragraph(_body, record.get("txt", ""), "Situation")
+	add_paragraph(_body, record.get("history", ""), "HistoricalRecord")
+	_body.add_child(_button("Close", _set_aside))
+
+
+func _ensure_panel() -> void:
+	if is_instance_valid(_panel):
+		return
+	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	_panel = PanelContainer.new()
+	_panel.mouse_filter = Control.MOUSE_FILTER_STOP
+	add_child(_panel)
+	var scroll := ScrollContainer.new()
+	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	scroll.follow_focus = true
+	_panel.add_child(scroll)
+	_body = VBoxContainer.new()
+	_body.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_body.add_theme_constant_override("separation", 8)
+	scroll.add_child(_body)
+	resized.connect(_fit_panel)
+	_fit_panel()
+
+
+func _fit_panel() -> void:
+	_panel.custom_minimum_size = Vector2(minf(size.x * 0.92, 480), size.y * 0.8)
+
+
+func _reset() -> void:
+	for child in _body.get_children():
+		_body.remove_child(child)
+		child.queue_free()
+	_selection = ""
+	_confirm = null
+
+
+func _select(id: String) -> void:
+	_selection = id
+	_confirm.disabled = false
+	_confirm.text = "Seal the decree"
+
+
+func _confirm_selection() -> void:
+	if not _selection.is_empty():
+		choice_confirmed.emit(_selection)
+
+
+func _set_aside() -> void:
+	hide()
+	set_aside.emit()
+
+
+static func campaign_date(month: int) -> String:
+	var months := ["January", "February", "March", "April", "May", "June", "July", "August",
+		"September", "October", "November", "December"]
+	var year := 1836 + floori(month / 12.0)
+	return "%s %d" % [months[posmod(month, 12)], year]
+
+
+static func _button(caption: String, action: Callable) -> Button:
+	var button := Button.new()
+	button.text = caption
+	button.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	button.custom_minimum_size.y = 44
+	button.pressed.connect(action)
+	return button
+
+
+static func add_paragraph(parent: Control, caption: String, node_name: String, heading := false) -> void:
+	if caption.is_empty():
+		return
+	var label := Label.new()
+	label.name = node_name
+	label.text = caption
+	label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	if heading:
+		label.add_theme_font_size_override("font_size", roundi(parent.get_theme_default_font_size() * 1.25))
+	parent.add_child(label)

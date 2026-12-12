@@ -17,3 +17,93 @@ UI_MEDIUM,Medium
 UI_LARGE,Large
 UI_TEXT_125,125%
 UI_TEXT_150,150%
+UI_PROV_STAT,"%s: %s"
+UI_PROV_COLONY,colony
+UI_PROV_WASTELAND,Wasteland
+UI_PROV_UNCLAIMED,Unclaimed land
+UI_PROV_OCCUPIED,occupied by %s
+UI_PROV_COASTAL,coastal
+UI_PROV_PEOPLE,People
+UI_PROV_UNREST,Unrest
+UI_PROV_FARMS,Farms
+UI_PROV_MINES,Mines
+UI_PROV_RAILWAY,Railway
+UI_PROV_FORT,Fort
+UI_PROV_NONE,none
+UI_PROV_COFFEE,Coffee and tea
+UI_PROV_GOLD,Precious metal
+UI_PROV_CONTROLLER,Controller
+UI_PROV_OCCUPATION,Occupation
+UI_PROV_REBELS,Rebels
+GN_GUIDE,The Guide
+GN_TIPS,Tips
+GN_SHOW_TIPS,Show tips again
+GN_GOT_IT,Got it
+GN_HIDE_TIPS,Hide all tips
+GN_CHRONICLE,The chronicle
+GN_NEWS,News
+GN_BATTLES,Battles
+GN_ALL,All
+GN_ABOUT_US,About us
+GN_WAR,War
+GN_DIPLOMACY,Diplomacy
+GN_POLITICS,Politics
+GN_ECONOMY,Economy
+GN_NO_NEWS,No reports match this filter.
+GN_NO_BATTLES,No battles yet.
+GN_NEWS_UNAVAILABLE,Campaign reports are unavailable.
+GN_BATTLES_UNAVAILABLE,Battle reports are unavailable.
+GN_MONTH,Month %s
+GN_BATTLE_RESULT,%s defeats %s · %s / %s losses
+GN_LEDGER,The ledger
+GN_LEDGER_UNAVAILABLE,World rankings are unavailable.
+GN_RANK,Rank
+GN_PEOPLE,People
+GN_INCOME,Income
+GN_MILLS,Mills
+GN_ARMY,Army
+GN_NAVY,Navy
+GN_LITERACY,Literacy
+GN_MORE_NATIONS,Show every nation
+GN_FEWER_NATIONS,Show top 20
+GN_FIGURE_K,%s thousand
+GN_FIGURE_MONEY,£%s
+GN_FIGURE_PERCENT,%s%%
+GN_COACH_OVER,Start here
+GN_COACH_OVER_BODY,"Red and gold strips are warnings; tap one to fix it. The minister's brief below suggests what to do next, with odds. Press End month when you are ready."
+GN_COACH_NEWS,Your letters
+GN_COACH_NEWS_BODY,"Anything that needs an answer appears here as a sealed decree. The game waits until you decide. Other news, such as wars and finished works, is filed below."
+GN_COACH_NAT,Keep the books
+GN_COACH_NAT_BODY,"Watch the Balance. If it is negative, raise taxes on the rich first, or trim spending. Tap the figures marked i to see what makes them up."
+GN_COACH_ECO,Build to earn
+GN_COACH_ECO_BODY,"Build where a good is scarce and dear: the brief names the best place. Factories need people who can read, and railways make every province richer."
+GN_COACH_MIL,Give each theatre its orders
+GN_COACH_MIL_BODY,"Your brigades form one theatre in each region. At war, choose a stance for every theatre; the minister's advice on its card gives the odds and the losses to expect. The button on the map finds the next theatre that needs orders."
+GN_COACH_DIP,Weigh the odds
+GN_COACH_DIP_BODY,"Pick a cause for war, then read the odds and what rivals will do before declaring. Every land grab raises infamy; at 25 the powers may band together."
+GN_GUIDE_OVER,The Overview
+GN_GUIDE_OVER_BODY,"Alerts come first: red needs you now, gold soon. Tap one to go where it can be fixed. Below are the minister's brief, the nation's vital figures, rivals, wars, the budget and your goals. Tap any figure marked i to see what makes it up."
+GN_GUIDE_OVER_ACTION,Go to the Overview
+GN_GUIDE_ECO,Economy
+GN_GUIDE_ECO_BODY,"Mills turn raw goods into dearer ones. Build where a good is short and its price is above its 1836 level. Railways lift output and the supply limit. Keep the treasury positive: raise taxes before you cut education. The Economy page shows prices, trade and works under way."
+GN_GUIDE_ECO_ACTION,Open Economy
+GN_GUIDE_WAR,War
+GN_GUIDE_WAR_BODY,"Pick a cause on the World page and weigh the odds before you declare. Then open the Military page: your brigades form one theatre in each region. Give every theatre a stance (Attack, Probe, Hold, Dig in, Fall back or Garrison), an objective, an intensity and a priority; its general does the marching. The minister's advice on each card shows the odds and the expected losses. Infantry holds the line, cavalry scouts and runs down a beaten enemy, artillery cuts trenches and forts. Each battle, siege and cut-off force moves the war score. When it reaches your goal, force peace. Wars raise infamy and war exhaustion."
+GN_GUIDE_WAR_ACTION,Open Military
+GN_GUIDE_NAVY,Navy and blockades
+GN_GUIDE_NAVY_BODY,"Ships are posted to seas, not moved one by one. Give each sea a mission: blockade an enemy, patrol and escort, seek battle, cover a landing, or stay in port. A blockade strangles trade and moves the war score. Troops need transports with room for every brigade, and a patrol keeps the lanes safer."
+GN_GUIDE_NAVY_ACTION,Open Military
+GN_GUIDE_DIP,Diplomacy
+GN_GUIDE_DIP_BODY,"Relations decide who will ally, guarantee or fight. Guarantee weak states to hold rivals back, but you must fight if they are attacked. Infamy above 25 can unite the powers against you. A congress may settle a crisis without war."
+GN_GUIDE_DIP_ACTION,Open the World page
+GN_GUIDE_POL,Politics
+GN_GUIDE_POL_BODY,People gather into movements when militancy passes 5. Reforms calm them but anger the old guard. Elections shift power between parties; the ruling party shapes laws. Education and food lower militancy over time. Decisions are one-time historical choices.
+GN_GUIDE_POL_ACTION,Open Politics
+GN_GUIDE_TECH,Research
+GN_GUIDE_TECH_BODY,"Scholars master one technology at a time. Methods for mills, better guns and ships, and trade tools all come from here. Choose studies that match your needs: a nation with mills wants modern methods; one at war wants arms."
+GN_GUIDE_TECH_ACTION,Open Research
+GN_GUIDE_NEWS,Dispatches and goals
+GN_GUIDE_NEWS_BODY,"Dispatches collects letters that matter: events that need your seal, wars, peace, finished works and open decisions. Goals on the Overview score your reign: some are historical, some are for any nation."
+GN_GUIDE_NEWS_ACTION,Open Dispatches
+GN_ASCENDING,Low to high
+GN_DESCENDING,High to low
