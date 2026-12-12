@@ -7,6 +7,7 @@
 //  --start   also write month 0 (the state newGame makes, before any month runs)
 //  --hashes-only  write only hashes.txt, not the JSON files (a 1200-month run is several GB of JSON)
 //  --step NAME --at M  (GD9a #773) also write the full state just before and just after the first call of the month
+//            Use --command-case KIND with --step execCommand to compare a specific order.
 //            function NAME (for example econMonth) during month M: DIR/step-before.json, step-after.json and step.json
 //            (name, month, arguments). Full state = the save fields plus the SAVE_SKIP caches and "ext", without plist.
 // Writes DIR/month-NNNN.json (the canonical core state, spec in docs/PARITY.md) and DIR/hashes.txt in
@@ -30,7 +31,7 @@ export function coreText(saveJsonText) {
 }
 
 export function parseArgs(argv) {
- const options = { player: "SWI", out: null, start: false, hashesOnly: false, step: null, at: null };
+ const options = { player: "SWI", out: null, start: false, hashesOnly: false, step: null, at: null, commandCase: null };
  const positional = [];
  for (let i = 0; i < argv.length; i++) {
   const arg = argv[i];
@@ -40,6 +41,7 @@ export function parseArgs(argv) {
   else if (arg === "--hashes-only") options.hashesOnly = true;
   else if (arg === "--step") options.step = argv[++i];
   else if (arg === "--at") options.at = argv[++i];
+  else if (arg === "--command-case") options.commandCase = argv[++i];
   else if (arg.startsWith("--")) throw new Error("Unknown option: " + arg);
   else positional.push(arg);
  }
@@ -53,12 +55,15 @@ export function parseArgs(argv) {
   if (+options.at >= +months) throw new Error("--at must be before the last month dumped.");
   options.at = +options.at;
  }
+ if (options.commandCase !== null && (options.step !== "execCommand" || !["queueRemove", "queueMove", "repayall", "research", "researchQueue", "subject", "rail", "factory", "building", "queue", "reform", "programme"].includes(options.commandCase))) {
+  throw new Error("--command-case expects a supported campaign order with --step execCommand.");
+ }
  return { ...options, seed: +seed, months: +months, out: options.out || `/tmp/lc_state_dump/seed-${seed}` };
 }
 
 // Runs the game in a vm like century.js and calls onMonth(month, saveJsonText) after each month (and month 0 if start).
 // The month loop is century.js's: cardDefault() for a pending card, advanceCampaign for a living player, else monthTick.
-export function runDump({ seed, months, player, start, step = null, at = null }, onMonth, onStep = () => {}) {
+export function runDump({ seed, months, player, start, step = null, at = null, commandCase = null }, onMonth, onStep = () => {}) {
  // The wrapper only reads the state (JSON.stringify), so the game plays exactly as without it.
  const wrap = step ? `
   if (typeof ${step} !== "function") throw new Error("Not a function: ${step}");
@@ -80,6 +85,71 @@ export function runDump({ seed, months, player, start, step = null, at = null },
   while (G.t < end) {
    if (G.card) cardDefault();
    const month = G.t;
+   if (args.commandCase && month === args.at) {
+    const country = G.c[G.player];
+    if (!country?.alive) throw new Error("A command case needs a living player.");
+    const order = { ...issueCampaignCommand(G.player), kind: args.commandCase };
+    if (order.kind === "repayall") {
+     country.debt = 24.5;
+     country.tr = 9.5;
+    } else if (order.kind === "research" || order.kind === "researchQueue") {
+     order.tech = TECHS.find(tech => !country.tech[tech.id] && techReady(country, tech.id, [])).id;
+     order.op = "add";
+     country.res = null;
+     country.resQ = [];
+    } else if (order.kind === "subject") {
+     const subject = Object.values(G.c).find(other => other.alive && other.tag !== country.tag);
+     subject.overlord = country.tag;
+     subject.rel[country.tag] = 100;
+     subject.tr = Math.max(0, subject.tr);
+     subject.war = [];
+     country.war = [];
+     order.target = subject.tag;
+     order.term = "compact";
+    } else if (order.kind === "programme") {
+     const definition = Object.values(PROGRAMMES)[0];
+     country.prog = {[definition.id]: {phase:0,start:month,momentum:50,support:{...definition.groups},
+      flags:{},stall:0,done:"",hist:[]}};
+     country.war = [];
+     country.we = 0;
+     country.tr = 1e9;
+     country.rp = 1000;
+     order.id = definition.id;
+     order.choice = definition.phases[0].choices[0].id;
+    } else if (order.kind === "reform") {
+     country.civ = false;
+     country.modRef = [];
+     country.modLast = null;
+     country.rp = 1000;
+     order.reform = "d2";
+    } else if (["rail", "factory", "building", "queue"].includes(order.kind)) {
+     country.tr = 1e9;
+     const provinces = G.plist.filter(p => p.o === country.tag && p.ctl === country.tag);
+     if (order.kind === "rail") {
+      const province = provinces[0];
+      province.rail = 0;
+      province.build = province.build.filter(project => project.k !== "rail");
+      country.tech.rail1 = 1;
+      order.province = province.id;
+     } else {
+      if (order.kind === "factory") country.fill = Object.fromEntries(Object.keys(GOODS).map(good => [good, 1]));
+      const keys = Object.keys(order.kind === "factory" ? RECIPE : BLD);
+      const checks = order.kind === "factory" ? facCan : bldCan;
+      const province = provinces.find(p => keys.some(key => checks(country, p, key).ok));
+      order.province = province.id;
+      order[order.kind === "factory" ? "good" : "building"] = keys.find(key => checks(country, province, key).ok);
+     }
+    } else {
+     country.bq = [
+      { id: 1, p: country.cap, b: "school" },
+      { id: 2, p: country.cap, b: "port" },
+     ];
+     order.id = 1;
+     order.direction = 1;
+    }
+    const result = execCommand(G.player, order);
+    if (!result.ok) throw new Error(result.why);
+   }
    if (args.player && G.c[args.player].alive) advanceCampaign(month);
    else monthTick();
    if (G.t !== month + 1) throw new Error("Month did not advance: " + dateStr(month));
@@ -88,7 +158,7 @@ export function runDump({ seed, months, player, start, step = null, at = null },
  `;
  const document = { addEventListener() {}, querySelector: () => undefined, createElement: () => ({}), body: { appendChild() {} } };
  const bindings = { console: { log() {} }, performance, window: { addEventListener() {} }, document, PROFILE: false, onMonth,
-  onStep, args: { seed, months, start, at, player: player === "AI" ? null : player } };
+  onStep, args: { seed, months, start, at, commandCase, player: player === "AI" ? null : player } };
  compileFunction(readBuiltSource() + "\n" + harness, Object.keys(bindings))(...Object.values(bindings));
 }
 

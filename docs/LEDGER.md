@@ -3,7 +3,7 @@
 Generated from docs/ledger/*.json by tools/ledger.py. Do not edit by hand.
 Rules: docs/DEV_WORKFLOW.md section 'Feature ledger'. Done rows stay forever for later audits.
 
-Totals: done 97, partial 25, missing 9, unverified 123, closed 2  (audited 2026-11-25)
+Totals: done 101, partial 25, missing 9, unverified 120, closed 2  (audited 2026-11-25)
 
 ## A. Devlet-i Aliyye asks (Ottoman 1911+ game) as carried into the Long Century
 
@@ -201,8 +201,8 @@ Totals: done 97, partial 25, missing 9, unverified 123, closed 2  (audited 2026-
 | B155 | GD17b: Port monthTick order into Turn.cs: wire the existing C# month steps in JS order (split from GD17 #750) | unverified | from planner, split of #750, 11 Dec 2026 |  |
 | B156 | GD17c: Port advanceCampaign and campaignView to C# CampaignView.cs; CI timing check at 130 ms per month (split from GD17 #750) | unverified | from planner, split of #750, 11 Dec 2026 |  |
 | B157 | GD20a: Port the economy sheet to Godot (split from GD20 #753) | unverified | from planner, split of #753, 11 Dec 2026 |  |
-| B158 | GD20b: Port the trade and research sheets to Godot (split from GD20 #753) | unverified | from planner, split of #753, 11 Dec 2026 |  |
-| B159 | GD21a: Port the politics and diplomacy sheets to Godot (split from GD21 #754) | unverified | from planner, split of #754, 11 Dec 2026 |  |
+| B158 | GD20b: Port the trade and research sheets to Godot (split from GD20 #753) | done | done: PR 1157 merged (fixture-backed trade and research sheets, #1000) | 2026-12-12 |
+| B159 | GD21a: Port the politics and diplomacy sheets to Godot (split from GD21 #754) | done | done: PR 1156 merged (fixture-backed sheets, #1001) | 2026-12-12 |
 | B160 | GD21b: Port the military sheet and war theatre controls to Godot (split from GD21 #754) | unverified | from planner, split of #754, 11 Dec 2026 |  |
 | B161 | GD23a: Port the dispatch and event card screens to Godot (split from GD23 #756) | done | ticket merged (PR merged on main, planner audit 12 Dec 2026) | 12 Dec 2026 |
 | B162 | GD23b: Port the guide, news and ledger pages to Godot (split from GD23 #756) | done | ticket merged (PR merged on main, planner audit 12 Dec 2026) | 12 Dec 2026 |
@@ -269,4 +269,5 @@ Totals: done 97, partial 25, missing 9, unverified 123, closed 2  (audited 2026-
 | B224 | GD21b: global diplomacy and politics data, stance routing (split from #1001, ticket #1175) | unverified | from planner, split of #1001, 12 Dec 2026 |  |
 | B225 | GD23d: shell navigation with live news, battle and ranking data (split from #1004, ticket #1176) | unverified | from planner, split of #1004, 12 Dec 2026 |  |
 | B226 | GD17y: politics, trade and construction blocks in the view fixture (world prices, research costs, politics, casus belli and diplomacy facts, construction queue) for #1156, #1157, #1158 (split from #1000, #1001, #1067) | done | world, research, politics, diplomacy and construction blocks in the view fixture; ticket #1181 | 2026-12-12 |
-| B227 | Planner pass (12 Dec, 07:20 UTC, ticket #1183): promote every port ticket whose real dependencies are closed to the ready pool, refill docs/PORT_READY_POOL.md, and say the critical path to the turn loop | unverified | from coordinator note, 12 Dec 2026 |  |
+| B227 | Planner pass (12 Dec, 07:20 UTC, ticket #1183): promote every port ticket whose real dependencies are closed to the ready pool, refill docs/PORT_READY_POOL.md, and say the critical path to the turn loop | done | done: docs/PORT_READY_POOL.md refreshed 12 Dec 10:22 UTC; #1174 and #1175 moved back to blocked on #998 | 2026-12-12 |
+| B228 | GD17z: military fields in the view fixture (units theatre, conscripts, station, general; recq, mobilization, theatres and region map) for #1002 (split from #1002 block comment) | done | units gain theatre, conscripts, station, general; new military block (recq, mobilization, theatres, regionOf, regions); test_view_military.js; ticket #1195 | 2026-12-12 |
