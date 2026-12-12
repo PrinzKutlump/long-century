@@ -106,4 +106,69 @@ public sealed class TurnTests
 
         Assert.Equal(2.0, group["mil"]);
     }
+
+    [Fact]
+    public void TheMonthlyTurnExecutesAiOrdersWhenNoHandlerIsAttached()
+    {
+        var country = new JsObject
+        {
+            ["tag"] = "TST", ["alive"] = true, ["civ"] = true, ["tr"] = 100000.0,
+            ["bp"] = new JsObject { ["timber"] = 10.0, ["cement"] = 10.0, ["steel"] = 10.0 },
+        };
+        var province = new JsObject
+        {
+            ["id"] = "A", ["o"] = "TST", ["ctl"] = "TST", ["rail"] = 0.0, ["build"] = new List<object?>(),
+        };
+        var state = new State(new JsObject
+        {
+            ["t"] = 0.0, ["c"] = new JsObject { ["TST"] = country }, ["prov"] = new JsObject { ["A"] = province },
+        });
+
+        var result = Turn.Order(state, country, new JsObject { ["kind"] = "rail", ["province"] = "A" });
+
+        Assert.True(Js.Truthy(result.Get("ok")), Js.Str(result.Get("why")));
+        Assert.Equal("rail", ((JsObject)Assert.Single((List<object?>)province["build"]!)).Get("k"));
+    }
+
+    [Fact]
+    public void AdvanceCampaignStartsTheAgendaBeforeTheMonthAndClosesItAfter()
+    {
+        var country = new JsObject
+        {
+            ["tag"] = "SWI", ["n"] = "Switzerland", ["alive"] = true, ["civ"] = true,
+            ["rel"] = new JsObject(), ["tech"] = new JsObject(), ["reforms"] = new JsObject(),
+            ["stat"] = new JsObject(), ["tr"] = 1000.0, ["cap"] = "ZUR",
+            ["war"] = new List<object?>(),
+        };
+        var province = new JsObject
+        {
+            ["id"] = "ZUR", ["n"] = "Zurich", ["o"] = "SWI", ["ctl"] = "SWI", ["col"] = 1.0,
+            ["rail"] = 0.0, ["pop"] = 1000.0, ["build"] = new List<object?>(),
+            ["pops"] = new List<object?>(), ["factories"] = new List<object?>(),
+            ["core"] = new List<object?> { "SWI" },
+        };
+        var state = new State(new JsObject
+        {
+            ["t"] = 0.0, ["seed"] = 7.0, ["player"] = "SWI",
+            ["log"] = new List<object?>(), ["msgs"] = new List<object?>(), ["price"] = new JsObject(),
+            ["rank"] = new List<object?> { "SWI" },
+            ["c"] = new JsObject { ["SWI"] = country },
+            ["prov"] = new JsObject { ["ZUR"] = province },
+        });
+
+        var months = 0;
+        var advanced = Turn.AdvanceCampaign(state, () =>
+        {
+            Assert.NotNull(state.G["agenda"]);
+            Assert.NotNull(state.G["cabinetBase"]);
+            months++;
+            state.G["t"] = 1.0;
+        });
+
+        Assert.True(advanced);
+        Assert.Equal(1, months);
+        var agenda = Assert.IsType<JsObject>(state.G["agenda"]);
+        Assert.Equal("SWI", agenda.Get("tag"));
+        Assert.Equal(3, ((List<object?>)agenda["goals"]!).Count);
+    }
 }

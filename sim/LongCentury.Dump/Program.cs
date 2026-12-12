@@ -74,8 +74,9 @@ var start = state.T;
 Dump(start);
 for (var m = 1; m <= months; m++)
 {
-    Turn.Month(state);
-    // Named after the month it stands for, not G.t: until monthTick is ported, G.t does not advance.
+    // The JS harness clears a pending card before advanceCampaign, which itself refuses one (state_dump.mjs lines 86, 153).
+    if (Js.Truthy(state.G.Get("card"))) Events.CardDefault(state);
+    if (!Turn.AdvanceCampaign(state)) Turn.Month(state);
     Dump(start + m);
 }
 File.WriteAllText(Path.Combine(outDir, "hashes.txt"), string.Join("\n", lines) + "\n");
