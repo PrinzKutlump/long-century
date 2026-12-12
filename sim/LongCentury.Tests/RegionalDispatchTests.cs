@@ -85,6 +85,23 @@ public sealed class RegionalDispatchTests
          "prov":{"SCL":{"id":"SCL","o":"CHL"}}}
         """;
 
+    private const string IndiaBase = """
+        {"t":0,"player":"GBR","ev":{},"msgs":[],"log":[],"armies":[],"wars":[],"gp":[],
+         "c":{"GBR":{"tag":"GBR","n":"Britain","alive":true,"ai":false,"rel":{},"pres":10,"rp":0,"tr":1000,
+              "civ":1,"cap":"LON","tech":{"rail1":true},"stat":{"inc":10}},
+              "PUN":{"tag":"PUN","n":"Punjab","alive":true,"ai":true,"rel":{}}},
+         "prov":{"LON":{"id":"LON","o":"GBR","ctl":"GBR","col":1,"build":[],"pops":[]},
+                 "DEL":{"id":"DEL","o":"GBR","ctl":"GBR","col":1,"build":[],"pops":[{"n":1000,"mil":2},{"n":500,"mil":1}]},
+                 "BOM":{"id":"BOM","o":"GBR","ctl":"GBR","col":1,"rail":0,"build":[],"pops":[{"n":1000,"mil":2}]}}}
+        """;
+
+    private const string PunjabIndependentBase = """
+        {"t":0,"player":"PUN","ev":{},"msgs":[],"log":[],"armies":[],"wars":[],"gp":[],
+         "c":{"PUN":{"tag":"PUN","n":"Punjab","alive":true,"ai":false,"rel":{},"pres":10,"rp":0,"tr":100},
+              "GBR":{"tag":"GBR","n":"Britain","alive":true,"ai":true,"rel":{}}},
+         "prov":{"LAH":{"id":"LAH","o":"PUN","ctl":"PUN","col":1,"build":[],"pops":[]}}}
+        """;
+
     private static State DispatchState(string json, string id, double month)
     {
         var state = new State((JsObject)Canon.Parse(json)!);
@@ -241,5 +258,245 @@ public sealed class RegionalDispatchTests
         Assert.Equal(peruRelation, Js.Or0(((JsObject)c["rel"]!).Get("PEU")));
         Assert.Equal(boliviaRelation, Js.Or0(((JsObject)c["rel"]!).Get("BOL")));
         Assert.Equal(research, Js.Num(c.Get("rp")));
+    }
+
+    [Theory]
+    [InlineData("0", "rail", true)]
+    [InlineData("1", "local", false)]
+    public void BombayRailwayChoices(string option, string branch, bool railway)
+    {
+        var state = DispatchState(IndiaBase, "bombayRailway", 207);
+        Choose(state, "bombayRailway", option);
+        Assert.Equal(branch, Js.Str(((JsObject)state.G["regionalChoices"]!).Get("bombay")));
+        var builds = (List<object?>)Helpers.P(state, "BOM")!["build"]!;
+        Assert.Equal(railway ? 1 : 0, builds.Count);
+        if (!railway) return;
+        var project = (JsObject)builds[0]!;
+        Assert.Equal("rail", Js.Str(project.Get("k")));
+        Assert.True(Js.Truthy(project.Get("state")));
+    }
+
+    [Theory]
+    [InlineData("0", 990.0, 1.0, 1.0)]
+    [InlineData("1", 1000.0, 2.0, 2.0)]
+    public void India1858Choices(string option, double treasury, double delhi, double bombay)
+    {
+        var state = DispatchState(IndiaBase, "india1858", 274);
+        Choose(state, "india1858", option);
+        Assert.Equal(treasury, Js.Num(Helpers.C(state, "GBR")!.Get("tr")));
+        Assert.Equal(delhi, PopMilitancy(state, "DEL", 0));
+        Assert.Equal(bombay, PopMilitancy(state, "BOM", 0));
+    }
+
+    [Fact]
+    public void CrownDispatchGateFollowsTheBombayChoiceAndRailway()
+    {
+        var state = DispatchState(IndiaBase, "india1858Rail", 274);
+        Assert.True(Events.Handlers["india1858"].Condition!(state));
+        Assert.False(Events.Handlers["india1858Rail"].Condition!(state));
+        state.G["regionalChoices"] = new JsObject { ["bombay"] = "local" };
+        Assert.False(Events.Handlers["india1858Rail"].Condition!(state));
+        ((JsObject)state.G["regionalChoices"]!)["bombay"] = "rail";
+        Assert.False(Events.Handlers["india1858"].Condition!(state));
+        Assert.False(Events.Handlers["india1858Rail"].Condition!(state));
+        Helpers.P(state, "BOM")!["rail"] = 1.0;
+        Assert.True(Events.Handlers["india1858Rail"].Condition!(state));
+    }
+
+    [Theory]
+    [InlineData("0", true)]
+    [InlineData("1", false)]
+    public void India1858RailChoices(string option, bool depot)
+    {
+        var state = DispatchState(IndiaBase, "india1858Rail", 274);
+        state.G["regionalChoices"] = new JsObject { ["bombay"] = "rail" };
+        Helpers.P(state, "BOM")!["rail"] = 1.0;
+        Choose(state, "india1858Rail", option);
+        var builds = (List<object?>)Helpers.P(state, "BOM")!["build"]!;
+        Assert.Equal(depot ? 1 : 0, builds.Count);
+        if (!depot) return;
+        var project = (JsObject)builds[0]!;
+        Assert.Equal("bld", Js.Str(project.Get("k")));
+        Assert.Equal("depot", Js.Str(project.Get("b")));
+    }
+    private const string PersiaBase = """
+        {"t":0,"player":"PER","ev":{},"msgs":[],"log":[],"armies":[],"wars":[],"gp":[],
+         "c":{"PER":{"tag":"PER","n":"Persia","alive":true,"ai":false,"gov":"const","rel":{},"pres":10,"rp":0,
+              "tr":1000,"stat":{"inc":10},"cap":"P1","war":[]}},
+         "prov":{"P1":{"id":"P1","n":"Tehran","o":"PER","pop":1000,"pops":[{"n":1000,"mil":5}]}}}
+        """;
+
+    private const string KoreaBase = """
+        {"t":0,"player":"KOR","ev":{},"msgs":[],"log":[],"armies":[],"wars":[],"gp":[],
+         "c":{"KOR":{"tag":"KOR","n":"Korea","alive":true,"ai":false,"rel":{},"pres":10,"rp":0,"tr":1000,
+              "stat":{"inc":10},"cap":"P1","war":[]},
+              "JAP":{"tag":"JAP","n":"Japan","alive":true,"ai":true,"rel":{},"war":[]},
+              "CHI":{"tag":"CHI","n":"China","alive":true,"ai":true,"rel":{},"war":[]}},
+         "prov":{"P1":{"id":"P1","n":"Seoul","o":"KOR","pop":1000,"pops":[]}}}
+        """;
+
+    private const string JapanBase = """
+        {"t":0,"player":"JAP","ev":{},"msgs":[],"log":[],"armies":[],"wars":[],"gp":[],
+         "c":{"JAP":{"tag":"JAP","n":"Japan","alive":true,"ai":false,"rel":{},"pres":10,"rp":0,"tr":1000,
+              "stat":{"inc":10},"cap":"P1","war":[]}},
+         "prov":{"P1":{"id":"P1","o":"JAP","c":"korean","pop":1000,"pops":[{"n":1000,"mil":5}]}}}
+        """;
+
+    private const string SaltBase = """
+        {"t":0,"player":"GBR","ev":{},"msgs":[],"log":[],"armies":[],"wars":[],"gp":[],
+         "c":{"GBR":{"tag":"GBR","n":"Britain","alive":true,"ai":false,"rel":{},"pres":10,"rp":0,"tr":1000,
+              "stat":{"inc":10},"war":[]}},
+         "prov":{"DEL":{"id":"DEL","o":"GBR","ctl":"GBR","pop":1000,"pops":[{"n":1000,"mil":5}]},
+                  "BOM":{"id":"BOM","o":"GBR","ctl":"GBR","pop":1000,"pops":[{"n":1000,"mil":5}]}}}
+        """;
+
+    private const string ChileClaimsBase = """
+        {"t":0,"player":"CHL","ev":{},"msgs":[],"log":[],"armies":[],"wars":[],"gp":[],
+         "c":{"CHL":{"tag":"CHL","n":"Chile","alive":true,"ai":false,"rel":{},"pres":10,"rp":0,"tr":1000,
+              "stat":{"inc":10},"war":[]}},
+         "prov":{"SCL":{"id":"SCL","n":"Santiago","o":"CHL","ctl":"CHL","col":1,"pop":1000,"mine":"coal",
+              "build":[],"pops":[]}}}
+        """;
+
+    private const string ChileDepressionBase = """
+        {"t":0,"player":"CHL","ev":{},"msgs":[],"log":[],"armies":[],"wars":[],"gp":[],
+         "c":{"CHL":{"tag":"CHL","n":"Chile","alive":true,"ai":false,"rel":{},"pres":10,"rp":0,"tr":1000,
+              "stat":{"inc":10,"gdp":100},"exportValue":50,"war":[]}},
+         "creditShock":{"worldwide":true,"until":1129},"prov":{}}
+        """;
+
+    [Theory]
+    [InlineData("0", 1)]
+    [InlineData("1", 0)]
+    public void Punjab1849IndependentQueuesASchool(string option, int builds)
+    {
+        var state = DispatchState(PunjabIndependentBase, "punjab1849Independent", 158);
+        state.G["regionalChoices"] = new JsObject { ["lahore"] = "talk" };
+        Assert.False(Events.Handlers["punjab1849Independent"].Condition!(state));
+        ((JsObject)state.G["regionalChoices"]!)["lahore"] = "hold";
+        Choose(state, "punjab1849Independent", option);
+        var build = (List<object?>)Helpers.P(state, "LAH")!["build"]!;
+        Assert.Equal(builds, build.Count);
+        if (builds > 0) Assert.Equal("school", Js.Str(((JsObject)build[0]!).Get("b")));
+    }
+
+    private static double PopMilitancy(State state, string id, int index) =>
+        Js.Num(((JsObject)((List<object?>)Helpers.P(state, id)!["pops"]!)[index]!).Get("mil"));
+    public void PacificClaimsQueuesMineWorks(string option, int builds)
+    {
+        var state = DispatchState(ChileClaimsBase, "pacific1883Claims", 573);
+        state.G["regionalChoices"] = new JsObject { ["pacific"] = "claims" };
+        Choose(state, "pacific1883Claims", option);
+        Assert.Equal(builds, ((List<object?>)Helpers.P(state, "SCL")!["build"]!).Count);
+    }
+
+    [Theory]
+    [InlineData("0", 15.0, 995.0)]
+    [InlineData("1", 0.0, 1000.0)]
+    public void EthiopianMissionsChoices(string option, double relation, double treasury)
+    {
+        var state = DispatchState(EthBase, "ethiopianMissions", 722);
+        Choose(state, "ethiopianMissions", option);
+        var c = Helpers.C(state, "ETH")!;
+        Assert.Equal(relation, Js.Or0(((JsObject)c["rel"]!).Get("FRA")));
+        Assert.Equal(treasury, Js.Num(c.Get("tr")));
+    }
+
+    [Theory]
+    [InlineData("0", "talk", 5.0, 995.0)]
+    [InlineData("1", "refuse", 5.7, 1000.0)]
+    public void SaltProtestsChoices(string option, string branch, double militancy, double treasury)
+    {
+        var state = DispatchState(SaltBase, "saltProtests", 1130);
+        Choose(state, "saltProtests", option);
+        Assert.Equal(branch, Js.Str(((JsObject)state.G["regionalChoices"]!).Get("salt")));
+        Assert.Equal(militancy, PopMil(state, "DEL"), 6);
+        Assert.Equal(militancy, PopMil(state, "BOM"), 6);
+        Assert.Equal(treasury, Js.Num(Helpers.C(state, "GBR")!.Get("tr")));
+    }
+
+    [Theory]
+    [InlineData("0", 1154.0, 990.0)]
+    [InlineData("1", 0.0, 1000.0)]
+    public void IndiaTalksChoices(string option, double until, double treasury)
+    {
+        var state = DispatchState(SaltBase, "indiaTalks", 1142);
+        state.G["regionalChoices"] = new JsObject { ["salt"] = "talk" };
+        Choose(state, "indiaTalks", option);
+        var c = Helpers.C(state, "GBR")!;
+        Assert.Equal(until, Js.Or0(c.Get("indiaConcessionUntil")));
+        Assert.Equal(treasury, Js.Num(c.Get("tr")));
+    }
+
+    [Theory]
+    [InlineData("0", true, 990.0)]
+    [InlineData("1", false, 1000.0)]
+    public void ChileDepressionChoices(string option, bool relief, double treasury)
+    {
+        var state = DispatchState(ChileDepressionBase, "chileDepression", 1128);
+        Choose(state, "chileDepression", option);
+        var c = Helpers.C(state, "CHL")!;
+        Assert.Equal(treasury, Js.Num(c.Get("tr")));
+        if (relief)
+        {
+            var plan = (JsObject)c["exportRelief"]!;
+            Assert.Equal(1140.0, Js.Num(plan.Get("until")));
+            Assert.Equal(.5, Js.Num(plan.Get("exposure")), 6);
+        }
+        else Assert.False(c.Get("exportRelief") is JsObject);
+    }
+
+    private static double PopMil(State state, string province, int index = 0) =>
+        Js.Num(((JsObject)((List<object?>)Helpers.P(state, province)!["pops"]!)[index]!).Get("mil"));
+
+    [Theory]
+    [InlineData("0", true, 4.0, 995.0)]
+    [InlineData("1", false, 5.8, 1000.0)]
+    public void PersianBudgetChoices(string option, bool accounts, double militancy, double treasury)
+    {
+        var state = DispatchState(PersiaBase, "persianBudget", 861);
+        Choose(state, "persianBudget", option);
+        var c = Helpers.C(state, "PER")!;
+        Assert.Equal(accounts, Js.Truthy(c.Get("parliamentaryAccounts")));
+        Assert.Equal(militancy, PopMil(state, "P1"), 6);
+        Assert.Equal(treasury, Js.Num(c.Get("tr")));
+    }
+
+    [Theory]
+    [InlineData("0", 4.4, 997.0)]
+    [InlineData("1", 5.9, 1000.0)]
+    public void PersianPetitionChoices(string option, double militancy, double treasury)
+    {
+        var state = DispatchState(PersiaBase, "persianPetition", 869);
+        var c = Helpers.C(state, "PER")!;
+        c["gov"] = "abs";
+        c["assemblyRefused"] = true;
+        Choose(state, "persianPetition", option);
+        Assert.Equal(militancy, PopMil(state, "P1"), 6);
+        Assert.Equal(treasury, Js.Num(c.Get("tr")));
+    }
+
+    [Theory]
+    [InlineData("0", 12.0, 12.0, 995.0)]
+    [InlineData("1", -15.0, 20.0, 1000.0)]
+    public void KoreanNeutralityChoices(string option, double japan, double china, double treasury)
+    {
+        var state = DispatchState(KoreaBase, "koreanNeutrality", 703);
+        Choose(state, "koreanNeutrality", option);
+        var c = Helpers.C(state, "KOR")!;
+        Assert.Equal(japan, Js.Num(((JsObject)c["rel"]!).Get("JAP")));
+        Assert.Equal(china, Js.Num(((JsObject)c["rel"]!).Get("CHI")));
+        Assert.Equal(treasury, Js.Num(c.Get("tr")));
+    }
+
+    [Theory]
+    [InlineData("0", 4.0, 990.0)]
+    [InlineData("1", 6.0, 1000.0)]
+    public void KoreanMovementChoices(string option, double militancy, double treasury)
+    {
+        var state = DispatchState(JapanBase, "koreanMovement", 998);
+        Choose(state, "koreanMovement", option);
+        Assert.Equal(militancy, PopMil(state, "P1"), 6);
+        Assert.Equal(treasury, Js.Num(Helpers.C(state, "JAP")!.Get("tr")));
     }
 }

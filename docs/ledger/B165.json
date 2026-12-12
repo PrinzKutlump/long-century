@@ -1,6 +1,8 @@
 {
  "id": "B165",
  "ask": "Extra automatic CI checks on worker PRs (Agent: opencode or deepseek): seed-7 hash lines, ticket Files list, diff size up to 300 lines, no nation-tag branch, line length up to 300",
- "status": "unverified",
- "note": "from owner approved via coordinator, project thread, 11 Dec 2026; ticket for B165"
+ "status": "done",
+ "note": "Done: worker checks merged in PR 1030 (11 Dec); ticket #1029.",
+ "done": "2026-12-12",
+ "nosrc": true
 }

@@ -21,6 +21,7 @@ func _run() -> void:
 	for target in [Vector2i(915, 412), Vector2i(640, 360)]:
 		for text_scale in [1.0, 1.25]:
 			await _check_layout(target, text_scale, fixture)
+	_check_stance_forwarding()
 	for failure in failures:
 		push_error(failure)
 	print("Politics and diplomacy sheets: %d failures" % failures.size())
@@ -56,13 +57,34 @@ func _check_layout(target: Vector2i, text_scale: float, fixture: Dictionary) -> 
 	_expect(_has_line(politics, "Support in the chamber: 39%"), context + ": chamber support")
 	_expect(_has_line(politics, "Conservative: 38%"), context + ": last election share")
 	_expect(_has_line(politics, "Franchise: Universal male"), context + ": franchise")
-	_expect(_has_line(diplomacy, "Infamy: 0"), context + ": infamy")
-	_expect(_has_line(diplomacy, "NED: 4"), context + ": positive relations")
-	_expect(_has_line(diplomacy, "PRU: -10"), context + ": negative relations")
+	_expect(_has_line(diplomacy, "Infamy: 0.0"), context + ": infamy")
+	if fixture.has("politics"):
+		_expect(_has_line(politics, "No movement threatens the state."), context + ": movements")
+	if fixture.has("diplomacy"):
+		_expect(_has_line(diplomacy, "NED: 4 · Their rating: 3"), context + ": two-way ratings")
+		_expect(_has_line(diplomacy, "PRU: -10 · Their rating: 0"), context + ": negative relations")
+		_expect(_has_line(diplomacy, "Causes for war"), context + ": causes section")
+	else:
+		_expect(_has_line(diplomacy, "NED: 4"), context + ": positive relations")
+		_expect(_has_line(diplomacy, "PRU: -10"), context + ": negative relations")
 
 	politics.set_campaign_view({})
 	_expect(not _has_line(politics, "Next election: 39 months"), context + ": stale values")
 	viewport.queue_free()
+
+
+func _check_stance_forwarding() -> void:
+	var diplomacy := DIPLOMACY_SHEET.new()
+	var sent: Array[Dictionary] = []
+	var payload := {"stance": "example", "target": "example"}
+	_expect(not diplomacy.submit_stance(payload)["ok"], "missing command handler reports failure")
+	diplomacy.exec_command = func(command: Dictionary) -> Dictionary:
+		sent.append(command.duplicate())
+		return {"ok": false, "why": "Example engine rejection"}
+	var result: Dictionary = diplomacy.submit_stance(payload)
+	_expect(sent == [payload], "stance reaches the command callable exactly once")
+	_expect(result.get("why") == "Example engine rejection", "engine rejection is returned")
+	diplomacy.free()
 
 
 func _has_line(page: Control, value: String) -> bool:

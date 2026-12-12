@@ -5,6 +5,7 @@ signal province_selected(id: int)
 const Picker = preload("res://map/picker.gd")
 const LAND = preload("res://map/land.gd")
 const TINT_LAYER = preload("res://map/tint_layer.gd")
+const UNITS = preload("res://map/units.gd")
 const OVERVIEW_SHADER = preload("res://map/overview.gdshader")
 const MAP_DIR = "res://map/generated/"
 const TAP_SLOP = 12.0
@@ -17,6 +18,8 @@ var static_map_bytes := 0
 
 var map_rect := ColorRect.new()
 var land := LAND.new()
+var units := UNITS.new()
+var _pending_campaign_view: Dictionary
 # Overview (below 3x zoom): ID picture coloured on screen from the owner table (overview.gdshader).
 var overview := ColorRect.new()
 var overview_material: ShaderMaterial
@@ -62,6 +65,10 @@ func _ready() -> void:
 	_build_overview(metadata.palette)
 	map_rect.add_child(land)
 	land.load_data(vector)
+	units.setup(picker, province_index, metadata.palette)
+	map_rect.add_child(units)
+	units.set_campaign_view(_pending_campaign_view)
+	_pending_campaign_view = {}
 	# Colonization tint (GD33): inhospitable land takes its neighbour's owner colour.
 	var tint_table = JSON.parse_string(FileAccess.get_file_as_string(MAP_DIR + "tint.json"))
 	if tint_table is Dictionary:
@@ -88,6 +95,13 @@ func _ready() -> void:
 		layer.add_child(readout)
 		add_child(layer)
 	set_process(readout.is_inside_tree())
+
+
+func set_campaign_view(view: Dictionary) -> void:
+	if units.is_inside_tree():
+		units.set_campaign_view(view)
+	else:
+		_pending_campaign_view = view
 
 
 # Builds the coloured overview: the half-width ID picture plus two small tables the shader reads.

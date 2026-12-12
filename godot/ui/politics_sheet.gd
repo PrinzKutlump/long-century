@@ -48,11 +48,12 @@ func set_campaign_view(view: Dictionary) -> void:
 
 	var government: String = nation["gov"]
 	var party: String = nation["ideo"]
-	var upper_house: Dictionary = nation.get("uh", {})
+	var politics: Dictionary = view.get("politics", {})
+	var upper_house: Dictionary = politics.get("upperHouse", nation.get("uh", {}))
 	_add_line("Government: %s" % GOVERNMENTS.get(government, government))
 	_add_line("In power: %ss" % PARTIES.get(party, party))
 	var election := "None"
-	if government in ["const", "dem"]:
+	if int(politics.get("govElect", int(government in ["const", "dem"]))) > 0:
 		election = "%d months" % int(nation["elect"])
 	_add_line("Next election: %s" % election)
 	_add_line("Citizenship: %s" % CITIZENSHIP.get(nation["cit"], nation["cit"]))
@@ -64,6 +65,27 @@ func set_campaign_view(view: Dictionary) -> void:
 	var reforms: Dictionary = nation.get("reforms", {})
 	_add_reforms("Political reforms", POLITICAL_REFORMS, reforms)
 	_add_reforms("Social reforms", SOCIAL_REFORMS, reforms)
+	if politics.has("movements"):
+		_add_movements(politics["movements"])
+
+
+func _add_movements(movements: Array) -> void:
+	_add_line("Movements")
+	if movements.is_empty():
+		_add_line("No movement threatens the state.")
+	for movement: Dictionary in movements.slice(0, 6):
+		var key: String = movement["key"]
+		var suffix := key.substr(2)
+		var name := "%s rebels" % {"ANL": "Anarchist", "CON": "Legitimist"}.get(suffix, PARTIES.get(suffix, suffix))
+		if key.begins_with("N:"):
+			name = "%s nationalists" % (suffix.left(1).to_upper() + suffix.substr(1))
+		var size: float = movement["n"]
+		var people := "%dk" % floori(size + 0.5)
+		if size >= 1000000:
+			people = "%.2fbn" % (size / 1000000)
+		elif size >= 1000:
+			people = ("%.0fM" if size >= 10000 else "%.1fM") % (size / 1000)
+		_add_line("%s: %s" % [name, people])
 
 
 func _add_reforms(heading: String, catalogue: Dictionary, reforms: Dictionary) -> void:

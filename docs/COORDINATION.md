@@ -99,4 +99,13 @@ Model routing per ticket (`model:haiku|sonnet|opus` label) and the unattended lo
 
 The Owner-approved merge workflow evaluates same-repository `t/` PRs into `main` after CI, on a periodic check, or by manual dispatch. The repository owner must approve the current head commit, and its quick, full and coord pull-request workflows must pass. Both state-hash pin files must match the base. Drafts, UI and balance PRs, and changes under `.github/` stay in manual review. The workflow uses the regular merge endpoint with the verified head SHA, so GitHub still enforces branch protection. The latest owner decision and base and head revisions are checked again before the merge request.
 
+**Standing rule (owner, 12 Dec 2026: "Keep auto review and merge to stop blockage").** A scheduled review pass, run by a Claude session about hourly, may review and squash-merge open PRs without a per-PR approval, under these limits:
+- Skip drafts, PRs labelled `paused:port-first` or `needs-owner`, and PRs with an open decision question.
+- Merge only when the required checks (quick, full, coord, worker checks) are all green. The known-red gemini review and apk checks are ignored.
+- The reviewer checks the diff against the ticket's acceptance checks and posts a short note on the PR before merging. Planner PRs merge in dependency order, rebasing after each merge.
+- Never push to `main` directly, never force-push, never merge a PR that changes game rules or the seed-7 hash unless its ticket says so (a changed hash is held and reported), and never use Overlap-approved override lines.
+- Worker checks (`tools/worker_pr_check.py`, 12 Dec 2026): the Files line may be bold and may use glob patterns such as `godot/ui/province_sheet.*`. A planner can add `Size-approved: yes` to a worker PR body when one coherent change cannot be split; this skips only the 300-line limit. The worker never adds it.
+- Stuck PRs: re-run cancelled checks, fix mechanical gaps (missing `Closes`/`Ledger` lines, ledger ID collisions, behind `main`), and note real failures on the ticket.
+- Only a PR that needs the owner, or a decision, is posted to the project; a merge gets one short summary line. A merge call blocked by auto mode is reported with the exact command.
+
 Set the repository variable `AUTO_MERGE_APP_CLIENT_ID` and the Actions secret `AUTO_MERGE_APP_PRIVATE_KEY` for a GitHub App installed only on this repo. Grant Contents write and Pull requests read. The workflow stays disabled without the client ID. An installation token preserves the usual push-triggered release workflows. Keep the app outside branch-protection bypass lists.
