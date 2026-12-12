@@ -1,6 +1,8 @@
 {
  "id": "B206",
  "ask": "Coordination speed checks: overlap gate in pr-check and audit, ready-pool check (4+ unblocked file-disjoint port tickets, per worker label), stale claims at 2 h with auto-release, claim workflow fix for /release, leading-dot Files bug, weekly speed digest",
- "status": "unverified",
- "note": "from owner Tipu via coordinator, 12 Dec 2026: do all recommended"
+ "status": "done",
+ "note": "Shipped in PR 1123, ticket #1122 closed on merge. Audit-gap ticket #1126.",
+ "done": "2026-12-12",
+ "nosrc": true
 }

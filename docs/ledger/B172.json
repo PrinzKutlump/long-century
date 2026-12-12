@@ -2,5 +2,6 @@
  "id": "B172",
  "ask": "GD15b: port the regional dispatches, batches 1 and 2 (source order), with row registration and option-effect tests; part 2a of #748",
  "status": "unverified",
- "note": "from planner, split of #748, 11 Dec 2026"
+ "note": "from planner, split of #748, 11 Dec 2026",
+ "waits": "Split into B191 to B194 (#1082 planner split). B191 and B193 done; B192 (#1081) and B194 (#1080) still open tickets. Original row kept, not deleted."
 }

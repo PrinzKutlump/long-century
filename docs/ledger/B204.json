@@ -1,6 +1,8 @@
 {
  "id": "B204",
  "ask": "Owner (12 Dec 2026): Codex can run 6-7 tickets at once and has credit left, so it is a parallel worker again alongside OpenCode. It takes only for:codex tickets, one claim and one t/ branch per task, and claims only when Files do not overlap an active claim. Write the per-task Codex brief; fix the retired-Codex lines in COORDINATION.md and OPENCODE_PORT_PROMPT.md",
- "status": "unverified",
- "note": "from coordinator relay, owner update (12 Dec 2026 03:00 UTC)"
+ "status": "done",
+ "note": "Codex parallel-worker role in docs/COORDINATION.md §6 and docs/CODEX_PROMPT.md; ticket #1121 closed on merge; stale 'Retired Codex' line fixed in #1126.",
+ "done": "2026-12-12",
+ "nosrc": true
 }
