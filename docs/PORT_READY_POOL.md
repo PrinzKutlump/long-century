@@ -1,4 +1,4 @@
-# Godot port: ready pool (planner, 12 Dec 2026, 07:20 UTC, ticket #1183, ledger B226)
+# Godot port: ready pool (planner, 12 Dec 2026, 07:20 UTC, ticket #1183, ledger B227)
 
 Owner (12 Dec 2026): no worker labels. The first agent to `/claim` a ready ticket takes it, and a ticket is claimed by one agent at a time. Two tickets that name the same file never run at once.
 
