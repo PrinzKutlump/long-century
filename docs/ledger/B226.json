@@ -1,0 +1,9 @@
+{
+ "id": "B226",
+ "ask": "GD17y: politics, trade and construction blocks in the view fixture (world prices, research costs, politics, casus belli and diplomacy facts, construction queue) for #1156, #1157, #1158 (split from #1000, #1001, #1067)",
+ "status": "done",
+ "note": "world, research, politics, diplomacy and construction blocks in the view fixture; ticket #1181",
+ "nosrc": true,
+ "probe": "node tools/export_view_fixture.mjs --check (exit 0)",
+ "done": "2026-12-12"
+}

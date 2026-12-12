@@ -114,3 +114,31 @@ Known gap: the `kinds` and per-unit `str`/`org` sums are the summary the screens
 | `popGroups` | object | Per pop type: `n` (people), `inc` (income), `cash` (cash held), summed over the province's pops | `p.pops[i].t`, `.n`, `.inc`, `.cash` |
 
 Known gap: the full pop list, factory and build queue details are not in the fixture. A screen that needs one pop or one factory must read the save format.
+
+## Extension (GD17y, ledger B226): politics, trade and construction blocks
+
+Five more read-only top-level blocks, from the same run (seed 7, SWI, month 1200). They are what the politics (#1156),
+trade and research (#1157) and build mode (#1158) sheets need to match the JS screens number for number. Each value is
+the JS function's own return value, so a screen does not re-derive it.
+
+| Block | Contents | JS source |
+|---|---|---|
+| `world.price` | Price per good, `G.price` (object, good id to number) | `src/econ.js` (`G.price`), used in `tradeRows` at `src/ui3.js:85` |
+| `world.wars` | Every active war, `G.wars` (attackers, defenders, goal, war score) | `src/diplo.js:11`, `:14`, `:28` |
+| `world.coalitions` | Coalitions, `G.coal` (members per target) | `src/diplo.js:85`, `:90` |
+| `research.pick` | Tech id the minister picks next (`pickTech(player)`), or null | `src/society.js` (`pickTech`), `src/ui4.js:67` |
+| `research.techs` | One entry per tech in `TECHS`: `id`, `name`, `field`, `year`, `base`, `fx`, `known`, `available`, `cost` (`techCost(c, t)`) | `src/defs.js:82`, `src/society.js` (`techAvail`, `techCost`) |
+| `politics.upperHouse` | Share of the upper house per party: `c.uh`, or `upperHouse(c)` when the nation has no stored value | `src/politics.js` (`upperHouse`), `src/ui3.js:149` |
+| `politics.movements` | Political movements, `movements(c)`, keyed `I:<party>` or `N:<culture>` (empty at month 1200) | `src/politics.js` (`movements`) |
+| `politics.govElect` | Months between elections for the government (`GOVS[c.gov].elect`) | `src/ui3.js:149` |
+| `diplomacy.casusBelli` | Casus belli the player holds (`cbsOf(c)`; empty at month 1200) | `src/diplo.js` (`cbsOf`) |
+| `diplomacy.facts` | One object per other living nation, `dipFacts(c, t)`: relations both ways, alliance, guarantees, sphere, truce, infamy, coalition members, war | `src/diplo.js` (`dipFacts`), `src/ui4.js:37` |
+| `construction.queue` | The player's construction and rail orders, `c.bq` (empty at month 1200) | `src/build.js:63` |
+| `construction.ledger` | Construction ledger, `G.constructionLedger` | `src/econ.js:271` (`constructionLedger`) |
+| `construction.buildings` | Per province id, the builds in progress, `p.build` (only provinces with builds) | `src/econ.js:319`, `src/politics.js:63` |
+
+Known gaps, left out on purpose:
+
+- `natFig(c)` (`src/ui.js`) is a UI helper that writes a cache onto the nation (`c._nf`). It is not in the engine files, so the export does not read it. The military sheet (#1002) must compute its own figures from `provinces` or ask for a block in a new ticket.
+- The live routing of stances, orders and build commands is not part of this block. Those are the wiring tickets #1171 to #1176.
+- Month 1200 has no movements, casus belli or build queue. Screen tests that check those rows need a second fixture at a month with them. Not in this ticket.

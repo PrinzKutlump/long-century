@@ -3,7 +3,7 @@
 Generated from docs/ledger/*.json by tools/ledger.py. Do not edit by hand.
 Rules: docs/DEV_WORKFLOW.md section 'Feature ledger'. Done rows stay forever for later audits.
 
-Totals: done 88, partial 25, missing 9, unverified 130, closed 2  (audited 2026-11-25)
+Totals: done 89, partial 25, missing 9, unverified 130, closed 2  (audited 2026-11-25)
 
 ## A. Devlet-i Aliyye asks (Ottoman 1911+ game) as carried into the Long Century
 
@@ -268,3 +268,4 @@ Totals: done 88, partial 25, missing 9, unverified 130, closed 2  (audited 2026-
 | B223 | GD20c: world prices, research previews and live routing (split from #1000, ticket #1174) | unverified | from planner, split of #1000, 12 Dec 2026 |  |
 | B224 | GD21b: global diplomacy and politics data, stance routing (split from #1001, ticket #1175) | unverified | from planner, split of #1001, 12 Dec 2026 |  |
 | B225 | GD23d: shell navigation with live news, battle and ranking data (split from #1004, ticket #1176) | unverified | from planner, split of #1004, 12 Dec 2026 |  |
+| B226 | GD17y: politics, trade and construction blocks in the view fixture (world prices, research costs, politics, casus belli and diplomacy facts, construction queue) for #1156, #1157, #1158 (split from #1000, #1001, #1067) | done | world, research, politics, diplomacy and construction blocks in the view fixture; ticket #1181 | 2026-12-12 |
