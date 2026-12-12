@@ -47,6 +47,64 @@ public static class Regional
 #pragma warning disable CA2255
     [ModuleInitializer]
 #pragma warning restore CA2255
+    internal static void RegisterBombayDispatches()
+    {
+        History.RegisterDispatch("bombayRailway", CompanySeat, "The Bombay Railway",
+            "The first passenger line offers an opening for further investment on the Indian network.",
+            "The first passenger train in India ran between Bombay and Thane in April 1853.",
+            [
+                new("Order a railway extension",
+                    "Start one railway project in Bombay. Construction draws materials and funds through the normal budget.",
+                    (state, _) =>
+                    {
+                        Projects.StartRail(state, Helpers.P(state, "BOM")!);
+                        RememberChoice(state, "bombay", "rail");
+                    }),
+                new("Reserve the funds for local services", "Keep the railway out of the national construction queue.",
+                    (state, _) => RememberChoice(state, "bombay", "local")),
+            ], (state, c) => Js.Truthy(Buildings.RailCan(c, Helpers.P(state, "BOM")!).Get("ok")));
+
+        History.RegisterDispatch("india1858", CompanySeat, "The Government of India",
+            "London is reviewing the institutions through which it governs India.",
+            "The Government of India Act 1858 transferred the East India Company's governing powers to the Crown.",
+            [
+                new("Fund a civilian administration",
+                    "Spend one month of national revenue and reduce militancy by 1 in British-held Delhi and Bombay.",
+                    (state, c) =>
+                    {
+                        History.PublicProgramme(1, 0, 0, 0)(state, c);
+                        foreach (var id in new[] { "DEL", "BOM" })
+                        {
+                            if (!Owns(state, Js.Str(c.Get("tag")), id)) continue;
+                            foreach (var pop in ((List<object?>)Helpers.P(state, id)!["pops"]!).OfType<JsObject>())
+                                pop["mil"] = Math.Max(0, Js.Num(pop.Get("mil")) - 1);
+                        }
+                    }),
+                new("Keep the existing arrangements", "Save the money and leave provincial militancy unchanged.",
+                    History.PublicProgramme(0, 0, 0, 0)),
+            ], (state, c) => Owns(state, Js.Str(c.Get("tag")), "DEL") && !Chose(state, "bombay", "rail"));
+
+        History.RegisterDispatch("india1858Rail", CompanySeat, "Railways and Crown Oversight",
+            "Your earlier railway expansion has opened a choice over support facilities in Bombay.",
+            "The 1858 transfer to Crown rule changed the government overseeing India's developing railway network.",
+            [
+                new("Commission a Bombay rail depot",
+                    "Queue a depot in Bombay at normal material and construction cost.",
+                    (state, c) => Buildings.OrderRegional(state, c, Helpers.P(state, "BOM")!, "depot")),
+                new("Keep the existing network", "Leave the current railway in operation without adding a depot.",
+                    History.PublicProgramme(0, 0, 0, 0)),
+            ], (state, c) =>
+            {
+                var bombay = Helpers.P(state, "BOM")!;
+                return Owns(state, Js.Str(c.Get("tag")), "BOM") &&
+                    Js.StrictEquals(bombay.Get("ctl"), c.Get("tag")) && Chose(state, "bombay", "rail") &&
+                    Js.Truthy(Buildings.BldCan(state, c, bombay, "depot").Get("ok"));
+            });
+    }
+
+#pragma warning disable CA2255
+    [ModuleInitializer]
+#pragma warning restore CA2255
     internal static void RegisterPunjabDispatches()
     {
         History.RegisterDispatch("punjabTrade", PunjabSeat, "The Lahore Settlement",
@@ -79,6 +137,16 @@ public static class Regional
                     History.HistoricalRelations(CompanySeat, -20)),
             ], (state, _) => PunjabCanNegotiate(state) &&
                 state.G.Get("regionalChoices") is JsObject choices && Js.StrictEquals(choices.Get("lahore"), "talk"));
+
+        History.RegisterDispatch("punjab1849Independent", PunjabSeat, "Independent Finances",
+            "Your government declined closer cooperation. The treasury must decide how to support Lahore's institutions.",
+            "British annexation ended the independent Sikh state in 1849. This dispatch applies only if the state survives in your campaign.",
+            [
+                new("Expand education", "Queue a school in Lahore at normal construction cost.",
+                    (state, c) => Buildings.OrderRegional(state, c, Helpers.P(state, "LAH")!, "school")),
+                new("Hold funds in reserve", "Preserve the treasury.", History.PublicProgramme(0, 0, 0, 0)),
+            ], (state, c) => Owns(state, Js.Str(c.Get("tag")), "LAH") && Chose(state, "lahore", "hold") &&
+                Js.Truthy(Buildings.BldCan(state, c, Helpers.P(state, "LAH")!, "school").Get("ok")));
     }
 
 #pragma warning disable CA2255
