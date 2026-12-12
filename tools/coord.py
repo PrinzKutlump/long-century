@@ -18,8 +18,8 @@ import json, os, re, subprocess, sys, time
 from datetime import datetime, timedelta, timezone
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from coord_checks import (OVERLAP_OK_RE, PAUSED, READY_POOL_MIN, claim_overlaps, command_text,  # noqa: E402
-                          file_overlaps, labels, pool_shortfalls, prio, ready_pool, selftest, ticket_files)
+from coord_checks import (OVERLAP_OK_RE, PAUSED, WORKERS, claim_overlaps, command_text,  # noqa: E402
+                          file_overlaps, labels, prio, ready_pool, selftest, ticket_files)
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 REPO = os.environ.get("GITHUB_REPOSITORY", "PrinzKutlump/long-century")
@@ -436,11 +436,9 @@ def cmd_audit():
     pr_linked = open_pr_tickets(prs)
     claimed_files = set().union(*(ticket_files(t) for t in claimed)) if claimed else set()
     pool = ready_pool(tickets, open_numbers, pr_linked, claimed_files)
-    if len(pool) < READY_POOL_MIN:
-        print(f"WARN ready pool has {len(pool)} unblocked, unclaimed, file-disjoint port ticket(s); "
-              f"keep at least {READY_POOL_MIN} so workers do not wait on planning")
-    for line in pool_shortfalls(pool):
-        print(f"WARN ready pool short for {line}")
+    if len(pool) < WORKERS:
+        print(f"WARN ready pool has {len(pool)} unblocked, unclaimed, file-disjoint port ticket(s) for {WORKERS} worker(s); "
+              f"keep at least {WORKERS} so workers do not wait on planning")
     n = len(no_ticket) + len(no_row) + len(bad_row) + len(asks) + len(inbox) + len(missing) + len(overlaps) + (1 if repomap_rc else 0)
     print(f"{n} item(s)" if n else "audit ok")
     return 1 if n else 0

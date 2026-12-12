@@ -13,7 +13,7 @@ READ FIRST, in this order (by section, not whole files):
 3. The newest comment on issue #167 "Night report". If any night job is red, fixing it comes before new work.
 4. The board, issue #1. Run: python3 tools/ledger.py --open
 
-YOUR TICKETS: those labelled for:codex. Work the lowest open milestone first (M0, then M1, then M2), p1 before p2, lowest number first. Start of the queue:
+YOUR TICKETS: any ready ticket, first `/claim` wins (B211: no worker labels). Work the lowest open milestone first (M0, then M1, then M2), p1 before p2, lowest number first. Start of the queue:
 - M0: #162 NIGHT1 night shift on GitHub Actions (do this first: it builds the nightly APK and the morning report everyone relies on), #27 FX1 save/resume fix, #80 AND3 APK built by CI, #81 AND4 connect the PixiJS map (src/ui/pixiMap.js) to the Atlas and prepare the A56 phone test, #74 A20 war-goal crash, #146 CHEAT1 cheat only in test builds, #98 SV4 save/reload check, #90 AND6 Android basics, #142 DEP1 web on Pages and APK on Releases, #7 PL2 lighter daytime CI, #31 finish PR #32, #82 LED3.
 - M1: #170 PL4 province ids as data (p1, needed before the map grows from 184 to about 400 provinces), #148 HP2 scale test at 450 provinces, then the daily clock (DAY1 #105, DAY3 #107, DAY4 #108, DAY8 #112, light scheduler #106), the PixiJS map (#114, #115, #116, #136, #144, #149), the worker #91, and FX2 #99 / FX3 #100.
 The daily clock is option B: days pass for movement, battles, sieges and construction; economy, population, politics and research stay monthly and are shown as daily accrual. Do not convert the economy to daily.
