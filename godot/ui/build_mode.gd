@@ -1,7 +1,7 @@
 extends VBoxContainer
 ## Build selection and review. The campaign supplies the preview and command issuer.
 ## The issuer assigns current command serials, calls ExecCommand, and returns the queue id
-## for accepted queue orders. The preview is a deterministic snapshot of the reviewed rows.
+## for accepted queue orders. Each preview row contains its command and estimated materials.
 
 signal selection_changed(provinces: Array[String])
 signal works_requested
@@ -30,6 +30,7 @@ func _ready() -> void:
 	_add_button(_undo_button, "Undo all queued", undo_queued)
 	_add_button(_clear_button, "Clear selection", clear_selection)
 	_add_button(_works_button, "Open Works", func(): works_requested.emit())
+	_works_button.hide()
 	_refresh()
 
 
@@ -66,20 +67,44 @@ func clear_selection() -> void:
 func review_selection() -> void:
 	if _selection.is_empty() or not _preview.is_valid():
 		return
-	_review = _preview.call(_project, _selection.duplicate())
+	_review = _read_preview()
 	_refresh()
-	_detail.text = _review.get("description", "")
+	_show_estimate()
+
+
+func _read_preview() -> Dictionary:
+	var snapshot: Dictionary = _preview.call(_project, _selection.duplicate())
+	return snapshot.duplicate(true)
+
+
+func _show_estimate(prefix: String = "") -> void:
+	var total := 0.0
+	var materials := {}
+	for order: Dictionary in _review.get("orders", []):
+		total += float(order.get("estimate", 0))
+		var quantities: Dictionary = order.get("materials", {})
+		for good: String in quantities:
+			materials[good] = materials.get(good, 0.0) + float(quantities[good])
+
+	var lines := PackedStringArray(["Estimated total at today's prices: £%.2f" % total])
+	var goods := materials.keys()
+	goods.sort()
+	for good: String in goods:
+		lines.append("%s: %s" % [good, materials[good]])
+	if total > float(_review.get("treasury", INF)) * 0.25:
+		lines.append("This batch exceeds 25% of the treasury.")
+	lines.append("Materials are bought as delivered, so the final bill follows the market.")
+	_detail.text = prefix + "\n".join(lines)
 
 
 func confirm_review() -> void:
 	if _review.is_empty() or not _exec_command.is_valid():
 		return
-	var current: Dictionary = _preview.call(_project, _selection.duplicate())
+	var current := _read_preview()
 	if current != _review:
 		_review = current
 		_refresh()
-		_detail.text = "Things changed since you reviewed the orders. Review the updated estimate.\n"
-		_detail.text += current.get("description", "")
+		_show_estimate("Things changed since you reviewed the orders. Review the updated estimate.\n")
 		return
 	var orders: Array = _review.get("orders", [])
 	var skipped := int(_review.get("skipped", 0))
@@ -88,10 +113,10 @@ func confirm_review() -> void:
 	var started := 0
 	var refusals := PackedStringArray()
 	for order: Dictionary in orders:
-		var command := order.duplicate()
+		var command: Dictionary = order["command"].duplicate()
 		var result: Dictionary = _exec_command.call(command)
 		if not result.get("ok", false) and result.get("full", false) and command["kind"] == "building":
-			command = order.duplicate()
+			command = order["command"].duplicate()
 			command["kind"] = "queue"
 			result = _exec_command.call(command)
 		if not result.get("ok", false):
@@ -102,6 +127,7 @@ func confirm_review() -> void:
 		else:
 			started += 1
 	clear_selection()
+	_works_button.show()
 	_detail.text = "Started %d, queued %d, skipped %d" % [started, _queued_ids.size(), skipped]
 	if not refusals.is_empty():
 		_detail.text += "\n" + "\n".join(refusals)
@@ -126,6 +152,7 @@ func undo_queued() -> void:
 
 
 func _selection_updated() -> void:
+	_works_button.hide()
 	_review.clear()
 	_refresh()
 	_detail.text = "%d selected" % _selection.size()

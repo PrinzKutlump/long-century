@@ -12,6 +12,23 @@ Claim rules:
 - Never claim a ticket labelled `paused:port-first` or one whose dependencies are not merged.
 - Never merge, delete branches, change labels, or push to main.
 
+## Finish line (planner, 12 Dec 2026, ticket #1151)
+
+A task is not finished when its commits exist only on the Codex machine. It is finished when all three are true:
+1. The branch is on GitHub: `git push -u origin t/<id>-<slug>` succeeded, and the branch name is exactly the one in your `/claim` comment.
+2. A pull request is open from that branch to `main`, as a draft, titled with the ticket title, with the body below.
+3. The ticket has one comment with done, left, last commit, tests run, and the PR link.
+
+If the push or the PR creation fails (for example 403, 405, or no write access), do not stop silently. Comment `/blocked push failed: <exact error>` on the ticket and say so in your final reply. Never end a task with local commits only.
+
+PR body, exact lines first (coord rejects a PR without them):
+```
+Closes #<ticket>
+Ledger: <row id, for example B161>
+Agent: codex
+```
+Then under 200 words: what changed, tests run with results, and the seed-7 state hash before and after if the simulation changed.
+
 Earlier notes that Codex was retired are history. Codex's older items (#1048 split, #1055) are settled by the planner on the ticket; do not start a new part without a planner reply.
 
 ## Per-task brief (paste for each task)
@@ -25,7 +42,7 @@ You are Codex on The Long Century, repo PrinzKutlump/long-century. Work ticket #
 3. Claim: comment `/claim codex t/<n>-<slug>` on the ticket, then create that branch.
 4. Build in small steps. Run only the tests for the files you touched. Never run node run_tests.js.
 5. Commit with the trailers Closes #<n>, Ledger: <id>, Agent: codex.
-6. Push your t/ branch and open a draft PR. Do not merge.
+6. Push your t/ branch and open a draft PR with the three lines Closes, Ledger, Agent (see Finish line above). If the push fails, write /blocked with the error. Do not merge.
 7. Comment on the ticket with done, left, last commit and tests run. If you must stop, comment /release with what is done and what is left.
 ```
  Never ask the owner about splits or routine blockers: comment `/blocked <reason>` on the ticket. Ask the owner only about how the game plays, irreversible steps or phone tests. Earlier queue orderings are history.
