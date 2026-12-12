@@ -13,6 +13,8 @@ public static class Steps
 {
     public static readonly Dictionary<string, Action<State, List<object?>>> Ported = new(StringComparer.Ordinal)
     {
+        ["execCommand"] = (state, args) => Commands.ExecCommand(state, args[0] as string, args[1] as JsObject,
+            args.Count > 2 && args[2] is JsObject options && Js.Truthy(options.Get("auto"))),
         ["eventsMonth"] = (state, _) => Events.EventsMonth(state),
         ["battleTick"] = (state, _) => Military.BattleTick(state),
         ["siegeTick"] = (state, _) => Military.SiegeTick(state),
