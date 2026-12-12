@@ -1,6 +1,8 @@
 {
  "id": "B177",
  "ask": "GD16a: port build.js (buildings) to C# Buildings.cs; part 1 of #749",
- "status": "unverified",
- "note": "from planner, split of #749, 11 Dec 2026"
+ "status": "done",
+ "note": "from planner, split of #749, 11 Dec 2026; all parts on main: #1093 PR 1097, #1094 PR 1101, #1100 PR 1103, #1095 PR 1105, #1104 PR 1115, #1114 PR 1132, #1096 PR 1140",
+ "done": "2026-12-13",
+ "nosrc": true
 }

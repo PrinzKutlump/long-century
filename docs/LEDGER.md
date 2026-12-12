@@ -4,6 +4,7 @@ Generated from docs/ledger/*.json by tools/ledger.py. Do not edit by hand.
 Rules: docs/DEV_WORKFLOW.md section 'Feature ledger'. Done rows stay forever for later audits.
 
 Totals: done 105, partial 25, missing 9, unverified 122, closed 2  (audited 2026-11-25)
+Totals: done 106, partial 25, missing 9, unverified 119, closed 2  (audited 2026-11-25)
 
 ## A. Devlet-i Aliyye asks (Ottoman 1911+ game) as carried into the Long Century
 
@@ -220,7 +221,7 @@ Totals: done 105, partial 25, missing 9, unverified 122, closed 2  (audited 2026
 | B174 | GD15d: port the July Crisis outbreak (AI alignment, July 1914 dispatch override, entry and refusal cards) with isolated event-step tests; part 3 of #748 | done | Owner-approved ledger change (12 Dec 2026): ported in #1187, merged; parity ticket covers it | 2026-12-12 |
 | B175 | GD15e: port the Great War exits (separate peace, armistice, wear and player choices) with state-transition tests; part 4 of #748 | unverified | from planner, split of #748, 11 Dec 2026 |  |
 | B176 | GD15f: port Great War monthly processing and conferences, finish the orchestration, record parent acceptance evidence for #748; part 5 of #748 | unverified | from planner, split of #748, 11 Dec 2026 |  |
-| B177 | GD16a: port build.js (buildings) to C# Buildings.cs; part 1 of #749 | unverified | from planner, split of #749, 11 Dec 2026 |  |
+| B177 | GD16a: port build.js (buildings) to C# Buildings.cs; part 1 of #749 | done | from planner, split of #749, 11 Dec 2026; all parts on main: #1093 PR 1097, #1094 PR 1101, #1100 PR 1103, #1095 PR 1105, #1104 PR 1115, #1114 PR 1132, #1096 PR 1140 | 2026-12-13 |
 | B178 | GD16b: port ai.js budget and campaign.js to C#; part 2 of #749 | done | Done: GD16b ported in #1064 (closed); parent #749 stays open for the other parts. | 2026-12-12 |
 | B179 | GD19a: province sheet and tooltips in Godot; part 1 of #752 | done | Owner-approved ledger change (12 Dec 2026): ported in #1065, merged; parity ticket covers it | 2026-12-12 |
 | B180 | GD19b: nation sheet in Godot; part 2 of #752 | unverified | from planner, split of #752, 11 Dec 2026 |  |
