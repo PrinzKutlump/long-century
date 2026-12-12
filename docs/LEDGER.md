@@ -4,6 +4,7 @@ Generated from docs/ledger/*.json by tools/ledger.py. Do not edit by hand.
 Rules: docs/DEV_WORKFLOW.md section 'Feature ledger'. Done rows stay forever for later audits.
 
 Totals: done 76, partial 25, missing 9, unverified 126, closed 2  (audited 2026-11-25)
+Totals: done 78, partial 25, missing 9, unverified 126, closed 2  (audited 2026-11-25)
 
 ## A. Devlet-i Aliyye asks (Ottoman 1911+ game) as carried into the Long Century
 
@@ -252,3 +253,7 @@ Totals: done 76, partial 25, missing 9, unverified 126, closed 2  (audited 2026-
 | B207 | Owner (12 Dec 2026, 'Do all that you recommend'): unblock the Godot port chains, keep a ready pool of file-disjoint tickets, test-first answer keys, remove needs-owner from code tickets except GD5 and GD30 | done | Shipped in PR 1124, ticket #1119 closed on merge (docs/PORT_READY_POOL.md). Audit-gap ticket #1126. | 2026-12-12 |
 | B208 | GD17v: view contract (docs/GODOT_VIEW_CONTRACT.md) and JS answer-key fixture (godot/tests/fixtures/campaign_view_seed7.json) so Godot screens stop waiting for #998 | unverified | from planner, 12 Dec 2026, ticket #1120 |  |
 | B211 | Owner (12 Dec 2026): tickets must not carry for:codex or for:opencode. Whoever claims a ticket first and starts work takes it. Remove those labels, use one ready pool (warn below 9), drop per-label pools | unverified | from owner via coordinator, 12 Dec 2026 |  |
+| B208 | GD17v: view contract (docs/GODOT_VIEW_CONTRACT.md) and JS answer-key fixture (godot/tests/fixtures/campaign_view_seed7.json) so Godot screens stop waiting for #998 | done | GD17v view contract and JS fixture; ticket #1120 (PR 1125) | 2026-12-12 |
+| B209 | GD17w: extend the view fixture with economy, politics, military and army/fleet fields that the Godot screens read (contract gap from B208) | done | GD17w: nation and units blocks in the view fixture; ticket #1128; province fields still open (#1065) | 2026-12-12 |
+| B210 | Planner: ready split after the view contract (B208): docs/PORT_READY_POOL.md, B209 row, ticket #1128 | unverified | from from planner, 12 Dec 2026, ticket #1130 |  |
+| B212 | Fix quick-tier failure: EventsMonth enumerates the live EVENTS list while History.Dispatch adds rows to it (Collection was modified), test HistoricalCardsOpenAndApplyTheChosenOption | unverified | from planner, 12 Dec 2026, failing quick check on main-based PRs |  |
