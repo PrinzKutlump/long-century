@@ -283,6 +283,72 @@ public sealed class BuildingsTests
         "\"prov\":{\"P1\":{\"id\":\"P1\",\"n\":\"Port\",\"o\":\"AAA\",\"ctl\":\"AAA\",\"col\":1,\"pop\":5000," +
         "\"sea\":true,\"port\":0,\"build\":[],\"factories\":[],\"pops\":[{\"n\":1,\"lit\":0.5,\"mil\":5}]}}}")!);
 
+    private const string GwBase = """
+        {"t":0,"player":"AAA","msgs":[],"log":[],"gp":["AAA"],
+         "c":{"AAA":{"tag":"AAA","n":"Aland","alive":true,"ai":false,"civ":true,"rel":{},"tech":{},
+              "cap":"P1","pres":0,"rp":0,"tr":100000,"stat":{"inc":10}}},
+         "prov":{"P1":{"id":"P1","n":"Port","o":"AAA","pop":5000,"build":[],"pops":[]}}}
+        """;
+
+    private static JsObject Gw(string id) =>
+        Tables.List("GW").OfType<JsObject>().First(w => Js.Str(w.Get("id")) == id);
+
+    [Fact]
+    public void GwStateMovesThroughItsStages()
+    {
+        var s = new State((JsObject)Canon.Parse(GwBase)!);
+        var c = Helpers.C(s, "AAA")!;
+        Assert.Equal("ok", Buildings.GwState(s, c, Gw("univ")));
+        c["gw"] = new JsObject { ["univ"] = new JsObject { ["left"] = 30.0 } };
+        Assert.Equal("building", Buildings.GwState(s, c, Gw("univ")));
+        c.Remove("gw");
+        s.G["gwDone"] = new JsObject { ["univ"] = new List<object?> { "AAA" } };
+        Assert.Equal("done", Buildings.GwState(s, c, Gw("univ")));
+        Assert.Equal("date", Buildings.GwState(s, c, Gw("exhib")));
+        s.G["t"] = 168.0;
+        s.G["gwDone"] = new JsObject();
+        Assert.Equal("ok", Buildings.GwState(s, c, Gw("exhib")));
+        s.G["gwDone"] = new JsObject { ["exhib"] = new List<object?> { "BBB" } };
+        Assert.Equal("done", Buildings.GwState(s, c, Gw("exhib")));
+    }
+
+    [Fact]
+    public void GwStartSetsTheMonthlyPay()
+    {
+        var s = new State((JsObject)Canon.Parse(GwBase)!);
+        var c = Helpers.C(s, "AAA")!;
+        var r = Buildings.GwStart(s, c, "univ");
+        Assert.True(Js.Truthy(r.Get("ok")));
+        Assert.Equal("A national university: work begins. 30 months.", Js.Str(r.Get("txt")));
+        var work = (JsObject)((JsObject)c["gw"]!)["univ"]!;
+        Assert.Equal(30.0, Js.Num(work.Get("left")));
+        Assert.Equal(50000.0 / 30, Js.Num(work.Get("pay")));
+        Assert.Equal("Already under way.", Js.Str(Buildings.GwStart(s, c, "univ").Get("txt")));
+        Assert.Equal("Not before 1850.", Js.Str(Buildings.GwStart(s, c, "exhib").Get("txt")));
+        s.G["t"] = 168.0;
+        s.G["gp"] = new List<object?>();
+        c["ai"] = true;
+        Helpers.P(s, "P1")!["pop"] = 1000.0;
+        Assert.Equal("We do not meet the conditions.", Js.Str(Buildings.GwStart(s, c, "exhib").Get("txt")));
+    }
+
+    [Fact]
+    public void GwConditionsReadTechLandAndFairHistory()
+    {
+        var s = new State((JsObject)Canon.Parse(GwBase)!);
+        var c = Helpers.C(s, "AAA")!;
+        s.G["t"] = 252.0;
+        Assert.Equal("cond", Buildings.GwState(s, c, Gw("mtcenis")));
+        ((JsObject)c["tech"]!)["rail1"] = true;
+        s.Prov["PIE"] = new JsObject { ["id"] = "PIE", ["o"] = "AAA", ["pop"] = 1000.0 };
+        Assert.Equal("ok", Buildings.GwState(s, c, Gw("mtcenis")));
+        s.G["t"] = 408.0;
+        s.G["gwDone"] = new JsObject { ["fair1860"] = new List<object?> { "AAA" } };
+        Assert.Equal("cond", Buildings.GwState(s, c, Gw("fair1870")));
+        s.G["gwDone"] = new JsObject();
+        Assert.Equal("ok", Buildings.GwState(s, c, Gw("fair1870")));
+    }
+
     private static void AssertValue(State s, JsObject c, JsObject p, string k, double value, string why)
     {
         var w = Buildings.BldVal(s, c, p, k);
