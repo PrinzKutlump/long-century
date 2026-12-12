@@ -1,4 +1,4 @@
-"""Weekly speed digest for `coord.py speed` (B203, owner approved 12 Dec 2026).
+"""Weekly speed digest for `coord.py speed` (B206, owner approved 12 Dec 2026).
 
 Three numbers over the last 7 days, from closed pull requests:
 - port PRs merged (branch `t/gd<n>-...`, Godot port tickets) and the average per day;

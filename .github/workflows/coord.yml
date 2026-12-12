@@ -9,7 +9,7 @@ on:
     types: [opened, edited, synchronize, reopened, closed]
   schedule:
     - cron: "17 2 * * *"
-    - cron: "37 * * * *"  # hourly: stale claims are released after STALE_HOURS (B203); see the stale job
+    - cron: "37 * * * *"  # hourly: stale claims are released after STALE_HOURS (B206); see the stale job
   workflow_dispatch:
 permissions:
   contents: read

@@ -7,7 +7,7 @@ GitHub calls go through the `gh` CLI (preinstalled on Actions runners; set GH_TO
   python3 tools/coord.py pr-check <pr-number>             PR rules; exit 1 on a breach
   python3 tools/coord.py stale [--notify] [--release]     claims with no sign of life for STALE_HOURS;
                                                           --notify posts one "Stale claim" comment each;
-                                                          --release also returns them to Ready (B203)
+                                                          --release also returns them to Ready (B206)
   python3 tools/coord.py speed [--sample FILE|-]          weekly speed digest: port PRs merged, claim-to-merge
                                                           time, rework rate (tools/coord_speed.py)
   python3 tools/coord.py --selftest                       offline checks (tools/coord_checks.py)
@@ -29,7 +29,7 @@ INBOX = "docs/inbox"
 OPEN = {"partial", "missing", "unverified"}
 AGENTS = {"claude", "codex", "gpt", "kimi", "aistudio", "owner", "deepseek", "opencode"}  # codex: history only (11 Dec 2026)
 STALE_DAYS = 3
-STALE_HOURS = 2  # a claimed ticket with no push, comment or claim for this long is stale (B152; 2 h since B203)
+STALE_HOURS = 2  # a claimed ticket with no push, comment or claim for this long is stale (B152; 2 h since B206)
 STALE_NOTE = "**Stale claim**"
 GENERATED = {"docs/LEDGER.md", "docs/LEDGER.json", "docs/REPOMAP.md"}  # rebuilt by tools; shared edits are merge work, not overlap
 RELEASED_NOTE = "**Stale claim released automatically**"

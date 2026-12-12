@@ -7,7 +7,7 @@ import os, re
 FILES_RE = re.compile(r"^\s*Files\s*:\s*(.+)$", re.I | re.M)
 DEPS_RE = re.compile(r"^\s*\**Depends on\**\s*:\s*(.+)$", re.I | re.M)
 OVERLAP_OK_RE = re.compile(r"^\s*\**Overlap-approved\**\s*:\s*yes\b", re.I | re.M)
-READY_POOL_MIN = 4  # audit warns below this many unblocked, unclaimed, file-disjoint Ready port tickets (B203)
+READY_POOL_MIN = 4  # audit warns below this many unblocked, unclaimed, file-disjoint Ready port tickets (B206)
 # Workers per for: label (owner, 12 Dec 2026: up to about 9 at once, Codex 6-7 plus 2 OpenCode). Each warns below its count.
 # Override with env COORD_SLOTS_CODEX / COORD_SLOTS_OPENCODE (integers).
 WORKER_SLOTS = {"for:codex": int(os.environ.get("COORD_SLOTS_CODEX", 6)),
