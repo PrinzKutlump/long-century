@@ -108,6 +108,29 @@ public sealed class TurnTests
     }
 
     [Fact]
+    public void TheMonthlyTurnExecutesAiOrdersWhenNoHandlerIsAttached()
+    {
+        var country = new JsObject
+        {
+            ["tag"] = "TST", ["alive"] = true, ["civ"] = true, ["tr"] = 100000.0,
+            ["bp"] = new JsObject { ["timber"] = 10.0, ["cement"] = 10.0, ["steel"] = 10.0 },
+        };
+        var province = new JsObject
+        {
+            ["id"] = "A", ["o"] = "TST", ["ctl"] = "TST", ["rail"] = 0.0, ["build"] = new List<object?>(),
+        };
+        var state = new State(new JsObject
+        {
+            ["t"] = 0.0, ["c"] = new JsObject { ["TST"] = country }, ["prov"] = new JsObject { ["A"] = province },
+        });
+
+        var result = Turn.Order(state, country, new JsObject { ["kind"] = "rail", ["province"] = "A" });
+
+        Assert.True(Js.Truthy(result.Get("ok")), Js.Str(result.Get("why")));
+        Assert.Equal("rail", ((JsObject)Assert.Single((List<object?>)province["build"]!)).Get("k"));
+    }
+
+    [Fact]
     public void AdvanceCampaignStartsTheAgendaBeforeTheMonthAndClosesItAfter()
     {
         var country = new JsObject

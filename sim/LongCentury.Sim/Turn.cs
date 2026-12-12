@@ -65,12 +65,12 @@ public static class Turn
         Diplomacy.Month(state);
 
         ApplyIndiaConcessions(state);
-        MilitaryPhase(state, (_, country) => Buildings.AiBld(state, country, command => Order(country, command)));
+        MilitaryPhase(state, (_, country) => Buildings.AiBld(state, country, command => Order(state, country, command, execCommand)));
         // The only orders emitted by Ai.AiMonth are rail and factory orders in the issuing nation's provinces.
         Ai.AiMonth(state, command =>
         {
             var province = Helpers.P(state, Js.Str(command.Get("province")));
-            return Order(Helpers.C(state, Js.Str(province?.Get("o"))), command);
+            return Order(state, Helpers.C(state, Js.Str(province?.Get("o"))), command, execCommand);
         });
         ProgrammeMonth.Run(state);
         if (month % 12 == 6) Society.AcceptCultures(state);
@@ -83,11 +83,13 @@ public static class Turn
         {
             if (Steps.Ported.TryGetValue(name, out var step)) step(state, []);
         }
-
-        JsObject Order(JsObject? country, JsObject command) =>
-            execCommand?.Invoke(state, country?.Get("tag") as string, command, true) ??
-            new JsObject { ["ok"] = false, ["why"] = "The campaign order handler has not been attached." };
     }
+
+    /// <summary>One order from a monthly phase: the attached handler (ui.js) or, in a dump or headless replay, the port's own executor.</summary>
+    public static JsObject Order(State state, JsObject? country, JsObject command,
+        Func<State, string?, JsObject?, bool, JsObject>? execCommand = null) =>
+        execCommand?.Invoke(state, country?.Get("tag") as string, command, true) ??
+        Commands.ExecCommand(state, country?.Get("tag") as string, command, true);
 
     public static void ApplyIndiaConcessions(State state)
     {
