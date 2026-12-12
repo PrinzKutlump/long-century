@@ -110,8 +110,13 @@ export function runDump({ seed, months, player, start, step = null, at = null, c
      country.tr = 1e9;
      const provinces = G.plist.filter(p => p.o === country.tag && p.ctl === country.tag);
      if (order.kind === "rail") {
-      order.province = provinces.find(p => railCan(country, p).ok).id;
+      const province = provinces[0];
+      province.rail = 0;
+      province.build = province.build.filter(project => project.k !== "rail");
+      country.tech.rail1 = 1;
+      order.province = province.id;
      } else {
+      if (order.kind === "factory") country.fill = Object.fromEntries(Object.keys(GOODS).map(good => [good, 1]));
       const keys = Object.keys(order.kind === "factory" ? RECIPE : BLD);
       const checks = order.kind === "factory" ? facCan : bldCan;
       const province = provinces.find(p => keys.some(key => checks(country, p, key).ok));
