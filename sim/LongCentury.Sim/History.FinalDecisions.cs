@@ -99,8 +99,9 @@ public static partial class History
                     HistoricalRelations("RUS", 20)(state, c);
                 }),
                 new("Issue the ultimatum", "Declare war for prestige. Treaty partners will make separate decisions about joining.",
-                    StartJulyWar),
+                    GreatWar.StartOutbreak),
             ], (state, c) => Events.Alive(state, "SER") && CanIssueUltimatum(state, c, "SER"));
+        GreatWar.RegisterOutbreakOverride("AUS");
 
         RegisterDispatch("suffrage", "GBR", "A Wider Franchise",
             "Parliament can broaden participation in national elections.",
@@ -141,25 +142,5 @@ public static partial class History
             var militancy = Js.Num(pop.Get("mil")) + change;
             pop["mil"] = change < 0 ? Math.Max(0, militancy) : Math.Min(10, militancy);
         }
-    }
-
-    private static void StartJulyWar(State state, JsObject country)
-    {
-        var tag = Js.Str(country.Get("tag"));
-        var goal = new JsObject { ["k"] = "humble", ["tag"] = "SER", ["hist"] = 1.0, ["managed"] = true };
-        var war = Diplomacy.DeclareWar(state, tag, "SER", goal);
-        if (war is null)
-        {
-            Money.Msg(state, "diplomacy", "The ultimatum expires without a declaration of war.");
-            return;
-        }
-
-        war["july"] = new JsObject
-        {
-            ["wear"] = new JsObject { [tag] = 0.0, ["SER"] = 0.0 },
-            ["answers"] = new JsObject(),
-            ["general"] = false,
-        };
-        Money.Msg(state, "diplomacy", "The July Crisis becomes a regional war. Treaty partners must decide whether to intervene.");
     }
 }

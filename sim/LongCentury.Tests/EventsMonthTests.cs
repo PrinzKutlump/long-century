@@ -7,6 +7,7 @@ using Xunit;
 namespace LongCentury.Tests;
 
 /// <summary>GD14b2: eventsMonth, the static handlers and the famine block.</summary>
+[Collection("Static event tables")]
 public sealed class EventsMonthTests
 {
     private static State MakeState()

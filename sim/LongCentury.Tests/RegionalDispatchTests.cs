@@ -6,6 +6,7 @@ using Xunit;
 
 namespace LongCentury.Tests;
 
+[Collection("Static event tables")]
 public sealed class RegionalDispatchTests
 {
     [Theory]
@@ -382,6 +383,9 @@ public sealed class RegionalDispatchTests
 
     private static double PopMilitancy(State state, string id, int index) =>
         Js.Num(((JsObject)((List<object?>)Helpers.P(state, id)!["pops"]!)[index]!).Get("mil"));
+    [Theory]
+    [InlineData("0", 1)]
+    [InlineData("1", 0)]
     public void PacificClaimsQueuesMineWorks(string option, int builds)
     {
         var state = DispatchState(ChileClaimsBase, "pacific1883Claims", 573);
