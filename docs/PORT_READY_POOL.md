@@ -48,7 +48,7 @@ The seven files do not overlap, so these can all run at once.
 | #1074 GD29a | Parity audit, A and early B rows | Audits the ported modules, so needs them | GD16 to GD28 parts merge |
 | #1075 GD29b | Parity audit, B100 and later | #1074 | #1074 merges |
 | #999 GD20a | Economy sheet | #752 (GD19) and #998 (GD17c) are open. The view-contract thread restored them; #751 and #1128 are merged | GD17c and GD19 merge |
-| #1065 GD19a | Province sheet and tooltips | The fixture has no province block, so the sheet cannot be checked. A province-fields contract ticket is being planned (not yet numbered) | that contract ticket merges |
+| #1065 GD19a | Province sheet and tooltips | #1141 (province fields, B213). The fixture has no province block until it merges | #1141 merges (PR 1142) |
 
 ## Not work tickets
 
