@@ -136,7 +136,7 @@ the JS function's own return value, so a screen does not re-derive it.
 | `construction.queue` | The player's construction and rail orders, `c.bq` (empty at month 1200) | `src/build.js:63` |
 | `construction.ledger` | Construction ledger, `G.constructionLedger` | `src/econ.js:271` (`constructionLedger`) |
 | `construction.buildings` | Per province id, the builds in progress, `p.build` (only provinces with builds) | `src/econ.js:319`, `src/politics.js:63` |
-| `construction.completedBuildings` | Completed building levels by province and type | `p.bx` |
+| `construction.completedBuildings` | Completed building levels by province and type | `p.bx`, `p.uni`, `p.hosp`, `p.irr`, `p.minew` |
 | `construction.greatWorks` | Project id, sponsor, status and marker province. National projects use the sponsor's capital. Geographical projects use their landmark or first named endpoint. | `G.gwDone`, `c.gw`, `c.cap` and `GW` |
 
 Known gaps, left out on purpose:

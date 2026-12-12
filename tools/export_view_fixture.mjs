@@ -54,9 +54,15 @@ const RUN = `api.view = (player, seed, months) => {
  const greatWorks = Object.entries(G.gwDone || {}).flatMap(([id, owners]) => owners.map(owner => marker(id, owner, false)));
  for (const [owner, nation] of Object.entries(G.c))
   for (const id of Object.keys(nation.gw || {})) greatWorks.push(marker(id, owner, true));
+ const completedBuildings = Object.fromEntries(G.plist.flatMap(p => {
+  const levels = {...p.bx};
+  for (const kind of ["uni", "hosp", "irr", "minew"]) if (p[kind] > 0) levels[kind] = p[kind];
+  const completed = Object.fromEntries(Object.entries(levels).filter(([, level]) => level > 0));
+  return Object.keys(completed).length ? [[p.id, completed]] : [];
+ }));
  const construction = { queue: plain(c.bq || []), ledger: plain(G.constructionLedger || {}),
   buildings: plain(Object.fromEntries(G.plist.filter(p => (p.build || []).length).map(p => [p.id, p.build]))),
-  completedBuildings: plain(Object.fromEntries(G.plist.filter(p => Object.values(p.bx || {}).some(level => level > 0)).map(p => [p.id, p.bx]))),
+  completedBuildings: plain(completedBuildings),
   greatWorks };
  return { view, nation: plain(c), units: plain(units), provinces: plain(provinces), world, research, politics, diplomacy, construction };
 };`;
