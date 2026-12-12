@@ -421,6 +421,58 @@ public sealed class BuildingsTests
         Assert.Equal(108.0, Js.Num(Helpers.P(s, "RUP")!.Get("farmCap")), 6);
     }
 
+    private const string FacBase = """
+        {"t":0,"player":"AAA","msgs":[],"log":[],
+         "c":{"AAA":{"tag":"AAA","n":"Aland","alive":true,"ai":false,"civ":true,"cul":"AAA","acc":[],"tech":{},
+              "rel":{},"cap":"P1","fill":{},"stat":{"inc":10},"tr":1000}},
+         "prov":{"P1":{"id":"P1","n":"Port","o":"AAA","ctl":"AAA","col":1,"pop":1000,"build":[],"factories":[],
+              "pops":[{"t":"CRA","n":1000,"lit":1,"c":"AAA"}]}}}
+        """;
+
+    [Fact]
+    public void FactoryCanAcceptsAndRefuses()
+    {
+        var s = new State((JsObject)Canon.Parse(FacBase)!);
+        var c = Helpers.C(s, "AAA")!;
+        var p = Helpers.P(s, "P1")!;
+        Assert.True(Js.Truthy(Buildings.FactoryCan(c, p, "clothes").Get("ok")));
+        p["o"] = "BBB";
+        Assert.Equal("Only in provinces we hold.", Js.Str(Buildings.FactoryCan(c, p, "clothes").Get("why")));
+        p["o"] = "AAA";
+        c["civ"] = false;
+        Assert.Equal("We need State workshops and a first mill (a modernisation reform).",
+            Js.Str(Buildings.FactoryCan(c, p, "clothes").Get("why")));
+        c["civ"] = true;
+        Assert.StartsWith("We lack the technology to make",
+            Js.Str(Buildings.FactoryCan(c, p, "canned").Get("why")));
+        p["col"] = 0.0;
+        Assert.Equal("Colonies have too few business people to run a factory.",
+            Js.Str(Buildings.FactoryCan(c, p, "clothes").Get("why")));
+        p["col"] = 1.0;
+        Build(p).Add(new JsObject { ["k"] = "fac", ["g"] = "clothes" });
+        Assert.Equal("One is already being built here.", Js.Str(Buildings.FactoryCan(c, p, "clothes").Get("why")));
+        Build(p).Clear();
+        p["pops"] = new List<object?> { new JsObject { ["t"] = "CRA", ["n"] = 1000.0, ["lit"] = 0.0, ["c"] = "AAA" } };
+        Assert.Equal("No literate workers here: people must learn to read first (build a school).",
+            Js.Str(Buildings.FactoryCan(c, p, "clothes").Get("why")));
+        p["pops"] = new List<object?> { new JsObject { ["t"] = "CRA", ["n"] = 1000.0, ["lit"] = 1.0, ["c"] = "AAA" } };
+        p["factories"] = new List<object?> { new JsObject { ["lv"] = 10.0 } };
+        Assert.StartsWith("No literate workers to spare",
+            Js.Str(Buildings.FactoryCan(c, p, "clothes").Get("why")));
+        p["factories"] = new List<object?>();
+        p["pops"] = new List<object?> { new JsObject { ["t"] = "ARI", ["n"] = 1000.0, ["lit"] = 1.0, ["c"] = "AAA" } };
+        Assert.Equal("No free craftsmen: everyone here who can work a mill is already employed.",
+            Js.Str(Buildings.FactoryCan(c, p, "clothes").Get("why")));
+        p["pops"] = new List<object?> { new JsObject { ["t"] = "CRA", ["n"] = 1000.0, ["lit"] = 1.0, ["c"] = "AAA" } };
+        c["fill"] = new JsObject { ["fabric"] = .5 };
+        Assert.StartsWith("Not enough fabric", Js.Str(Buildings.FactoryCan(c, p, "clothes").Get("why")));
+        c["fill"] = new JsObject { ["fabric"] = .2 };
+        Assert.StartsWith("No fabric", Js.Str(Buildings.FactoryCan(c, p, "clothes").Get("why")));
+        c["fill"] = new JsObject { ["machinery"] = .5 };
+        Assert.Equal("Machine parts are too scarce to build with.",
+            Js.Str(Buildings.FactoryCan(c, p, "clothes").Get("why")));
+    }
+
     private static void AssertValue(State s, JsObject c, JsObject p, string k, double value, string why)
     {
         var w = Buildings.BldVal(s, c, p, k);
