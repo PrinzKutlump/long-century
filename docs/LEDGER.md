@@ -4,6 +4,7 @@ Generated from docs/ledger/*.json by tools/ledger.py. Do not edit by hand.
 Rules: docs/DEV_WORKFLOW.md section 'Feature ledger'. Done rows stay forever for later audits.
 
 Totals: done 71, partial 25, missing 9, unverified 126, closed 2  (audited 2026-11-25)
+Totals: done 72, partial 25, missing 9, unverified 128, closed 2  (audited 2026-11-25)
 
 ## A. Devlet-i Aliyye asks (Ottoman 1911+ game) as carried into the Long Century
 
@@ -236,7 +237,7 @@ Totals: done 71, partial 25, missing 9, unverified 126, closed 2  (audited 2026-
 | B190 | Planner: pre-split all remaining Godot port tickets so no worker asks the owner about splits; owner ask (Tipu, 11 Dec 2026 12:51 UTC) | done | done 11 Dec 2026: planner split merged in PR 1077 (e705c57) | 2026-12-11 |
 | B191 | GD15b-1: regional dispatches, Lahore Settlement and Revenue and Sovereignty (regional.js 41-52); part 1 of #1055 | done | done 11 Dec 2026: Lahore Settlement and Revenue and Sovereignty dispatches merged in PR 1084 (aeccc5d) | 2026-12-11 |
 | B192 | GD15b-2: regional dispatches, Bombay, the depot option and Independent Finances (regional.js 19-40 and 53-58), after GD16a; part 2 of #1055 | unverified | from planner, split of #1055, 11 Dec 2026 |  |
-| B193 | GD15b-3: regional dispatches, Wichale and Brazil (regional.js 59-82); part 3 of #1055 | unverified | from planner, split of #1055, 11 Dec 2026 |  |
+| B193 | GD15b-3: regional dispatches, Wichale and Brazil (regional.js 59-82); part 3 of #1055 | done | from planner, split of #1055, 11 Dec 2026 | 2026-12-12 |
 | B194 | GD15b-4: regional dispatches, Siam and Pacific (regional.js 83-125); part 4 of #1055 | unverified | from planner, split of #1055, 11 Dec 2026 |  |
 | B195 | Planner: split GD15b regional dispatches into four parts (#1078 to #1081) | done | done 11 Dec 2026: split merged in PR 1083 (c29ca2b), tickets #1078 to #1081 | 2026-12-11 |
 | B196 | Planner: narrow GD15b-1 (#1078) to Lahore dispatches and move Independent Finances to GD15b-2 (#1081) | done | done 11 Dec 2026: narrowing and Independent Finances move in #1085 (closed), reflected in #1081 | 2026-12-11 |
@@ -247,3 +248,7 @@ Totals: done 71, partial 25, missing 9, unverified 126, closed 2  (audited 2026-
 | B201 | Owner (11 Dec 2026, via coordinator): step-by-step guide for the OpenCode Windows desktop app, added to docs/OPENCODE_SETUP.md, with the app-vs-CLI gaps stated | done | from owner, project thread, 11 Dec 2026. Done: PR 1107 merged (squash 2245346); ticket #1106 closed. | 2026-12-11 |
 | B202 | Fix stale lines in docs/OPENCODE_SETUP.md: first trial is the first ticket whose dependencies are merged (no hard-coded number); desktop app vs command-line wording made consistent; warning never to run OpenCode and claude-ds on the same queue; owner-verified setup screen noted (11 Dec 2026) | done | from coordinator note, 11 Dec 2026 (thread: Fix stale lines in OpenCode setup guide). Done: PR 1110 merged (squash 0c018e2); ticket #1108. | 2026-12-11 |
 | B206 | Coordination speed checks: overlap gate in pr-check and audit, ready-pool check (4+ unblocked file-disjoint port tickets, per worker label), stale claims at 2 h with auto-release, claim workflow fix for /release, leading-dot Files bug, weekly speed digest | unverified | from owner Tipu via coordinator, 12 Dec 2026: do all recommended |  |
+| B203 | Set up two overnight OpenCode workers: widen the allow list (claim, release, push t/*, open and edit PRs, read), main push and merge stay blocked, second clone, first-ready-ticket rule, 6+ ready gate for a third worker, escalation to Kimi K3.1 Pro or GLM-5.3 then Claude, 2-hour stale-claim release, setup frozen until the port completes (coordinator note, 12 Dec 2026) | unverified | from coordinator relay, owner 'Do all that you recommend' (12 Dec 2026) |  |
+| B204 | Owner (12 Dec 2026): Codex can run 6-7 tickets at once and has credit left, so it is a parallel worker again alongside OpenCode. It takes only for:codex tickets, one claim and one t/ branch per task, and claims only when Files do not overlap an active claim. Write the per-task Codex brief; fix the retired-Codex lines in COORDINATION.md and OPENCODE_PORT_PROMPT.md | unverified | from coordinator relay, owner update (12 Dec 2026 03:00 UTC) |  |
+| B207 | Owner (12 Dec 2026, 'Do all that you recommend'): unblock the Godot port chains, keep a ready pool of file-disjoint tickets, test-first answer keys, remove needs-owner from code tickets except GD5 and GD30 | unverified | from owner via coordinator, 12 Dec 2026; planner ticket #1119; PR t/b204-unblock-port-chains |  |
+| B208 | GD17v: view contract (docs/GODOT_VIEW_CONTRACT.md) and JS answer-key fixture (godot/tests/fixtures/campaign_view_seed7.json) so Godot screens stop waiting for #998 | unverified | from planner, 12 Dec 2026, ticket #1120 |  |

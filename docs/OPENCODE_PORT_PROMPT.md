@@ -1,6 +1,6 @@
 # OpenCode port prompt: bulk worker for Godot port tickets
 
-Owner-approved (11 Dec 2026, ledger B164). OpenCode, running a DeepSeek-family model on the owner's OpenCode Go subscription, is the bulk code writer. Claude plans, supervises and reviews every PR. Codex no longer works tickets. This prompt replaces [DEEPSEEK_PORT_PROMPT.md](DEEPSEEK_PORT_PROMPT.md) for the same work. It is tool-neutral: it works in OpenCode, Claude Code or any other coding tool that can run git, gh and python.
+Owner-approved (11 Dec 2026, ledger B164). OpenCode, running a DeepSeek-family model on the owner's OpenCode Go subscription, is the bulk code writer. Claude plans, supervises and reviews every PR. Codex works in parallel on tickets labelled `for:codex` (12 Dec 2026, ledger B204); this queue skips those tickets. This prompt replaces [DEEPSEEK_PORT_PROMPT.md](DEEPSEEK_PORT_PROMPT.md) for the same work. It is tool-neutral: it works in OpenCode, Claude Code or any other coding tool that can run git, gh and python.
 
 Paste everything between the two lines into the tool's first message.
 
@@ -13,7 +13,7 @@ READ FIRST (once per session): docs/AGENT_QUICKSTART.md, CLAUDE.md, docs/COORDIN
 WORKING LOOP (repeat for each ticket)
 1. `git checkout main && git pull --rebase origin main`. Never work on main.
 2. Run `python3 tools/ledger.py --open` and `python3 tools/coord.py audit`. Report the last line. If audit has FAIL lines for your ticket, stop.
-3. Take the NEXT ticket in the QUEUE whose dependencies are all merged. Skip any ticket labelled `paused:port-first` (owner freeze, 11 Dec 2026). The queue is the numbered list under "QUEUE" in docs/DEEPSEEK_PORT_PROMPT.md (the owner's single queue for all port workers). Check dependencies with `gh api repos/PrinzKutlump/long-century/pulls?state=closed` (merged_at set) or the issue's closed state. If a dependency is not merged, skip to the next ready ticket. If none is ready, stop and report.
+3. Stale claim first: if you hold a claim whose branch has no commit for 2 hours, comment `/release` on that ticket (same command shape as step 5, with `/release`). Then take the NEXT ticket in the QUEUE whose dependencies are all merged. Skip any ticket labelled `paused:port-first` (owner freeze, 11 Dec 2026) and any ticket labelled `for:codex` (12 Dec 2026, Codex's tickets). The queue is the numbered list under "QUEUE" in docs/DEEPSEEK_PORT_PROMPT.md (the owner's single queue for all port workers). Check dependencies with `gh api repos/PrinzKutlump/long-century/pulls?state=closed` (merged_at set) or the issue's closed state. If a dependency is not merged, skip to the next ready ticket. Two workers may run at once (12 Dec 2026): skip any ticket whose Files list overlaps the Files of a ticket already claimed by anyone (read the `**Files:**` line on each claimed ticket). If none is ready, stop and report.
 4. Check the ticket has no claim, branch or open PR yet: `gh api repos/PrinzKutlump/long-century/issues/<n>/comments` and look for "/claim" or "Claimed by". If claimed, skip it.
 5. Claim: post `MSYS_NO_PATHCONV=1 gh api repos/PrinzKutlump/long-century/issues/<n>/comments -f body='/claim opencode t/<ticket-id>-<slug>'` (the prefix stops Git Bash from turning `/claim` into a file path). Check that it registered: the newest comment must begin with `/claim opencode`. If not, post it once more; if it still fails, comment `/blocked` the same way and stop. Create the branch with that exact name: `git checkout -b t/<id>-<slug>`. Never post a comment that starts with a path such as `C:/...`.
 6. Plan in five lines or fewer: the files you will touch (only those the ticket lists), the functions you port, and the check for each.
@@ -71,12 +71,15 @@ STOP AND REPORT (do not guess) when:
 - you find a key, token or password in a file or message. Do not use it, and do not write it anywhere.
 
 FAILURE HANDLING
-- If you fail the same ticket twice (two stops, or two failed CI runs for the same cause), stop on that ticket, comment on it with what failed, and label it `needs:claude`. Claude takes that ticket next. Do not start another ticket that depends on it.
+- Escalation (12 Dec 2026). After the first failure on a ticket (one stop, or one failed CI run for the same cause), retry it once with **Kimi K3.1 Pro** or **GLM-5.3**. The owner picks the model; say in the PR or ticket comment which model you used.
+- If the same ticket fails a second time (on either model), stop on that ticket, comment on it with what failed, and label it `needs:claude`. Claude takes that ticket next. Do not start another ticket that depends on it.
 - Never force-push. Never rewrite another branch. Never push to main. Never merge a PR. Never delete a branch.
 - If a push is rejected, `git fetch origin <branch>` and merge it in, then push again.
 
 PERMISSIONS
 - Work only inside the allow list in the tool's permission config (see docs/OPENCODE_SETUP.md). Do not widen it. For anything the list does not cover, stop and ask in your report.
+- Overnight allow list (12 Dec 2026): you may read issues, PRs and checks; comment `/claim`, `/release` or `/blocked`; open a PR; edit your own PR; push your own `t/*` branch. You may never merge, delete a branch, change a label, push to main, or force-push. Never run a `gh api` write that is not one of those.
+- The worker setup is frozen until the Godot port completes, unless the owner says otherwise. Do not change the model, the permission list or the queue method yourself.
 - Use `py -3` on Windows if python3 is not found, and set PYTHONUTF8=1 for tools/*.py.
 
 REPORT AT THE END (short, plain words, times in PKT = UTC+5)

@@ -1,15 +1,34 @@
-> **Successor: OpenCode (ledger B164, B166).** Codex stays active as a worker until its credits drain (11 Dec 2026); it is not a reviewer. Then this file is history. See docs/COORDINATION.md §6.
+> **Codex is a parallel worker again (owner, 12 Dec 2026, ledger B204).** It runs alongside OpenCode and takes only tickets labelled `for:codex`. It is not a reviewer. Paste the brief in "Per-task brief" below for each task. See docs/COORDINATION.md §6.
 
 # Standing prompt for Codex on Godot port tickets
 
 Owner-approved (6 Dec 2026, coordinator thread "Save agent prompts in the repo"). Read with [AGENT_QUICKSTART.md](AGENT_QUICKSTART.md), [CLAUDE.md](../CLAUDE.md), [COORDINATION.md](COORDINATION.md) and [PARITY.md](PARITY.md). Companion brief for Claude: [CLAUDE_PROMPT.md](CLAUDE_PROMPT.md).
 
-Scope (updated 11 Dec 2026, planner ticket #1088, ledger B198): Codex has NO new tickets. Every remaining port ticket moves to DeepSeek's single queue in docs/DEEPSEEK_PORT_PROMPT.md. Codex finishes only its remaining claimed work:
-- #1078 (GD15b-1, Punjab dispatches): merged in PR 1084 (aeccc5d). Nothing left to do.
-- #1048 (GD14 part 3, player cards): claimed; blocked on a split proposal on the ticket. Do not start a new part without a planner reply.
-- #1055 (GD15b parent, claimed): its parts are #1078 to #1081; #1081 is now DeepSeek's.
+Scope (updated 12 Dec 2026, ledger B204, owner): Codex works in parallel with OpenCode, up to 6 to 7 tasks at once, on tickets labelled `for:codex` only. Tickets are split by label: `for:codex` gets the harder ones, `for:opencode` the rest.
 
-Codex does not claim anything else. If the owner names a ticket for Codex, the planner records it first. Never ask the owner about splits or routine blockers: comment `/blocked <reason>` on the ticket. Ask the owner only about how the game plays, irreversible steps or phone tests. Earlier queue orderings are history.
+Claim rules:
+- One ticket, one claim, one `t/<id>-<slug>` branch per task.
+- Claim only when the ticket's `Files:` list does not overlap the Files of any active claim. Read the `**Files:**` line on each claimed ticket. If it overlaps, skip the ticket.
+- Never claim a ticket labelled `paused:port-first` or one whose dependencies are not merged.
+- Never merge, delete branches, change labels, or push to main.
+
+Earlier notes that Codex was retired are history. Codex's older items (#1048 split, #1055) are settled by the planner on the ticket; do not start a new part without a planner reply.
+
+## Per-task brief (paste for each task)
+
+Paste this into a Codex task, with the ticket number filled in:
+
+```
+You are Codex on The Long Century, repo PrinzKutlump/long-century. Work ticket #<n> only.
+1. Read docs/CODEX_PROMPT.md, the ticket, and docs/PARITY.md. Do not read whole src/*.js files.
+2. Check the ticket is labelled for:codex, its dependencies are merged, and its Files do not overlap an active claim. If any check fails, stop and comment /blocked <reason>.
+3. Claim: comment `/claim codex t/<n>-<slug>` on the ticket, then create that branch.
+4. Build in small steps. Run only the tests for the files you touched. Never run node run_tests.js.
+5. Commit with the trailers Closes #<n>, Ledger: <id>, Agent: codex.
+6. Push your t/ branch and open a draft PR. Do not merge.
+7. Comment on the ticket with done, left, last commit and tests run. If you must stop, comment /release with what is done and what is left.
+```
+ Never ask the owner about splits or routine blockers: comment `/blocked <reason>` on the ticket. Ask the owner only about how the game plays, irreversible steps or phone tests. Earlier queue orderings are history.
 
 ## Resume rule (owner, 7 Dec 2026, ledger B152)
 
