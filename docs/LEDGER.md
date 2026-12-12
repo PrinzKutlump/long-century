@@ -3,7 +3,7 @@
 Generated from docs/ledger/*.json by tools/ledger.py. Do not edit by hand.
 Rules: docs/DEV_WORKFLOW.md section 'Feature ledger'. Done rows stay forever for later audits.
 
-Totals: done 92, partial 25, missing 9, unverified 126, closed 2  (audited 2026-11-25)
+Totals: done 92, partial 25, missing 9, unverified 127, closed 2  (audited 2026-11-25)
 
 ## A. Devlet-i Aliyye asks (Ottoman 1911+ game) as carried into the Long Century
 
@@ -268,3 +268,4 @@ Totals: done 92, partial 25, missing 9, unverified 126, closed 2  (audited 2026-
 | B223 | GD20c: world prices, research previews and live routing (split from #1000, ticket #1174) | unverified | from planner, split of #1000, 12 Dec 2026 |  |
 | B224 | GD21b: global diplomacy and politics data, stance routing (split from #1001, ticket #1175) | unverified | from planner, split of #1001, 12 Dec 2026 |  |
 | B225 | GD23d: shell navigation with live news, battle and ranking data (split from #1004, ticket #1176) | unverified | from planner, split of #1004, 12 Dec 2026 |  |
+| B226 | Planner pass (12 Dec, 07:20 UTC): promote every port ticket whose real dependencies are closed to the ready pool, refill docs/PORT_READY_POOL.md, and say the critical path to the turn loop | unverified | from coordinator note, 12 Dec 2026 |  |
