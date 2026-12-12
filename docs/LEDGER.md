@@ -253,4 +253,4 @@ Totals: done 79, partial 25, missing 9, unverified 125, closed 2  (audited 2026-
 | B208 | GD17v: view contract (docs/GODOT_VIEW_CONTRACT.md) and JS answer-key fixture (godot/tests/fixtures/campaign_view_seed7.json) so Godot screens stop waiting for #998 | done | GD17v view contract and JS fixture; ticket #1120 (PR 1125) | 2026-12-12 |
 | B209 | GD17w: extend the view fixture with economy, politics, military and army/fleet fields that the Godot screens read (contract gap from B208) | done | GD17w: nation and units blocks in the view fixture; ticket #1128; province fields still open (#1065) | 2026-12-12 |
 | B210 | Planner: ready split after the view contract (B208): docs/PORT_READY_POOL.md, B209 row, ticket #1128 | unverified | from from planner, 12 Dec 2026, ticket #1130 |  |
-| B213 | GD17x: province fields in the view fixture (provinces block) for the province sheet and tooltips (#1065) | done | provinces block in the view fixture; ticket #1141 | 2026-12-12 |
+| B215 | GD17x: province fields in the view fixture (provinces block) for the province sheet and tooltips (#1065) | done | provinces block in the view fixture; ticket #1141 | 2026-12-12 |
