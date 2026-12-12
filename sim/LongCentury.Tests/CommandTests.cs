@@ -19,6 +19,47 @@ public sealed class CommandTests
         }
         """);
 
+    [Fact]
+    public void ResearchQueueEditsThenStartsStudy()
+    {
+        var state = Campaign();
+        var country = Helpers.C(state, "AAA")!;
+        country["tech"] = new JsObject();
+        JsObject Study(string kind, string id, string op)
+        {
+            var order = Order(state, "AAA", kind);
+            order["tech"] = id;
+            order["op"] = op;
+            return order;
+        }
+
+        Assert.Equal(true, Commands.ExecCommand(state, "AAA", Study("researchQueue", "mil_drill", "add"))["ok"]);
+        Assert.Equal(true, Commands.ExecCommand(state, "AAA", Study("researchQueue", "mercantile", "add"))["ok"]);
+        var move = Study("researchQueue", "mercantile", "move");
+        move["direction"] = -1.0;
+        Assert.Equal(true, Commands.ExecCommand(state, "AAA", move)["ok"]);
+        Assert.Equal(true, Commands.ExecCommand(state, "AAA", Study("researchQueue", "mil_drill", "remove"))["ok"]);
+        Assert.Equal(true, Commands.ExecCommand(state, "AAA", Study("research", "mercantile", ""))["ok"]);
+        Assert.Equal("mercantile", country["res"]);
+        Assert.Empty((List<object?>)country["resQ"]!);
+        Assert.Equal(5.0, state.G["commandSerial"]);
+    }
+
+    [Fact]
+    public void SubjectOrderOnlyConsumesSerialForKnownTerms()
+    {
+        var state = Campaign();
+        foreach (var tag in new[] { "AAA", "BBB" }) Helpers.C(state, tag)!["tag"] = tag;
+        var order = Order(state, "AAA", "subject");
+        order["target"] = "BBB";
+        order["term"] = "unknown";
+        Assert.Equal("Unknown treaty terms.", Commands.ExecCommand(state, "AAA", order)["why"]);
+        Assert.False(state.G.ContainsKey("commandSerial"));
+        order["term"] = "compact";
+        Assert.Equal("There is no active subject relationship.", Commands.ExecCommand(state, "AAA", order)["txt"]);
+        Assert.Equal(1.0, state.G["commandSerial"]);
+    }
+
     private static double[] QueueIds(State state) =>
         ((List<object?>)Helpers.C(state, "AAA")!["bq"]!).Cast<JsObject>().Select(row => (double)row["id"]!).ToArray();
 
