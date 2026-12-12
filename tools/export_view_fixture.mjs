@@ -45,14 +45,25 @@ const RUN = `api.view = (player, seed, months) => {
   known: c.tech[t.id] != null, available: !!techAvail(c, t), cost: techCost(c, t) }))) };
  const politics = { upperHouse: plain(c.uh || upperHouse(c)), movements: plain(movements(c)), govElect: GOVS[c.gov].elect };
  const diplomacy = { casusBelli: plain(cbsOf(c)), facts: plain(Object.fromEntries(others.map(t => [t, dipFacts(c, t)]))) };
+ // Fixed sites are the landmark or first named endpoint in the JS work definition.
+ // National projects use the sponsor's capital because the JS state stores no build site.
+ const workSites = {suez:"CAI", transcon:"STL", gotthard:"ZUR", kiel:"SLH", baghdad:"IST",
+  transsib:"URA", panama:"BOG", mtcenis:"PIE", ring:"VIE", tokyo:"EDO", india:"CAL", brooklyn:"NYC",
+  liberty:"NYC", cpr:"TOR", aswan:"ASW", nobel:"STO", hejaz:"DAM", cape:"CPT", austral:"SYD"};
+ const marker = (id, owner, inProgress) => ({id, owner, inProgress, province: workSites[id] || G.c[owner]?.cap || null});
+ const greatWorks = Object.entries(G.gwDone || {}).flatMap(([id, owners]) => owners.map(owner => marker(id, owner, false)));
+ for (const [owner, nation] of Object.entries(G.c))
+  for (const id of Object.keys(nation.gw || {})) greatWorks.push(marker(id, owner, true));
  const construction = { queue: plain(c.bq || []), ledger: plain(G.constructionLedger || {}),
-  buildings: plain(Object.fromEntries(G.plist.filter(p => (p.build || []).length).map(p => [p.id, p.build]))) };
+  buildings: plain(Object.fromEntries(G.plist.filter(p => (p.build || []).length).map(p => [p.id, p.build]))),
+  completedBuildings: plain(Object.fromEntries(G.plist.filter(p => Object.values(p.bx || {}).some(level => level > 0)).map(p => [p.id, p.bx]))),
+  greatWorks };
  return { view, nation: plain(c), units: plain(units), provinces: plain(provinces), world, research, politics, diplomacy, construction };
 };`;
 
 // The fixture text: the view as JSON, keys in the order the JS builds them, one trailing newline.
-export function buildFixture() {
- const { view, nation, units, provinces, world, research, politics, diplomacy, construction } = loadEngine(RUN).view(PLAYER, SEED, MONTH);
+export function buildFixture(month = MONTH) {
+ const { view, nation, units, provinces, world, research, politics, diplomacy, construction } = loadEngine(RUN).view(PLAYER, SEED, month);
  if (!view) throw new Error("campaignView() returned null: no player in the game");
  return JSON.stringify({ ...view, nation, units, provinces, world, research, politics, diplomacy, construction }, null, 1) + "\n";
 }

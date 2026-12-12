@@ -19907,6 +19907,1781 @@
      "paid": 1077.0574747550975
     }
    ]
-  }
+  },
+  "completedBuildings": {
+   "LON": {
+    "dock": 1,
+    "exchange": 1,
+    "bank": 1
+   },
+   "MID": {
+    "bank": 1
+   },
+   "SCO": {
+    "bank": 1
+   },
+   "PAR": {
+    "exchange": 1,
+    "customs": 2,
+    "dock": 1,
+    "bank": 2
+   },
+   "LYO": {
+    "bank": 2
+   },
+   "BDX": {
+    "customs": 2,
+    "bank": 2,
+    "power": 2
+   },
+   "MRS": {
+    "customs": 2,
+    "bank": 2,
+    "power": 2
+   },
+   "LOR": {
+    "bank": 2
+   },
+   "ALG": {
+    "bank": 2
+   },
+   "MAD": {
+    "exchange": 1,
+    "telegraph": 1,
+    "bank": 2,
+    "power": 2
+   },
+   "CAT": {
+    "customs": 2,
+    "silo": 1,
+    "power": 2,
+    "telegraph": 1,
+    "bank": 2
+   },
+   "AND": {
+    "customs": 2,
+    "power": 2,
+    "telegraph": 1,
+    "silo": 1,
+    "school": 1,
+    "bank": 2
+   },
+   "GLC": {
+    "customs": 2,
+    "telegraph": 1,
+    "bank": 2
+   },
+   "LIS": {
+    "customs": 2,
+    "school": 3,
+    "silo": 2,
+    "exchange": 1,
+    "telegraph": 1,
+    "power": 2,
+    "court": 2,
+    "bank": 1
+   },
+   "HOL": {
+    "exchange": 1,
+    "customs": 2,
+    "bank": 2,
+    "power": 2,
+    "telegraph": 1,
+    "dock": 1
+   },
+   "BRU": {
+    "customs": 2,
+    "exchange": 1,
+    "silo": 2,
+    "depot": 3,
+    "court": 2,
+    "school": 3,
+    "police": 2,
+    "power": 2,
+    "telegraph": 2,
+    "barracks": 1,
+    "bank": 2,
+    "press": 2,
+    "college": 2,
+    "theatre": 2,
+    "water": 2,
+    "coal": 2,
+    "arsenal": 1
+   },
+   "BER": {
+    "exchange": 1,
+    "bank": 2
+   },
+   "RHN": {
+    "bank": 2
+   },
+   "SIL": {
+    "bank": 1
+   },
+   "KON": {
+    "customs": 2,
+    "bank": 2
+   },
+   "PSN": {
+    "customs": 2,
+    "bank": 1
+   },
+   "HNV": {
+    "silo": 2,
+    "court": 2,
+    "depot": 3,
+    "school": 1,
+    "college": 2,
+    "exchange": 1,
+    "telegraph": 2,
+    "press": 2,
+    "barracks": 1,
+    "police": 1,
+    "bank": 2
+   },
+   "DRE": {
+    "silo": 1,
+    "police": 1,
+    "bank": 1
+   },
+   "MUN": {
+    "police": 1,
+    "silo": 2,
+    "court": 2,
+    "school": 1,
+    "college": 1,
+    "exchange": 1,
+    "depot": 3,
+    "barracks": 2,
+    "telegraph": 2,
+    "power": 1,
+    "bank": 1
+   },
+   "STU": {
+    "silo": 2,
+    "police": 1,
+    "court": 2,
+    "depot": 3,
+    "barracks": 1,
+    "exchange": 1,
+    "telegraph": 1,
+    "bank": 2
+   },
+   "COP": {
+    "customs": 2,
+    "exchange": 1,
+    "depot": 2,
+    "barracks": 1,
+    "silo": 1,
+    "power": 2,
+    "bank": 2,
+    "telegraph": 2,
+    "coal": 1,
+    "court": 1
+   },
+   "SLH": {
+    "customs": 2,
+    "depot": 2,
+    "barracks": 2,
+    "power": 1,
+    "bank": 2,
+    "telegraph": 2
+   },
+   "VIE": {
+    "exchange": 1,
+    "bank": 2
+   },
+   "BOH": {
+    "court": 1,
+    "bank": 2,
+    "telegraph": 1,
+    "exchange": 1,
+    "power": 1
+   },
+   "HUN": {
+    "bank": 2,
+    "court": 1,
+    "power": 2,
+    "telegraph": 1,
+    "silo": 2,
+    "school": 1
+   },
+   "TRS": {
+    "bank": 2,
+    "court": 2,
+    "telegraph": 2,
+    "barracks": 1,
+    "depot": 3,
+    "power": 2,
+    "school": 1
+   },
+   "GAL": {
+    "bank": 2,
+    "court": 1,
+    "power": 1
+   },
+   "LOM": {
+    "customs": 2,
+    "court": 1,
+    "telegraph": 1,
+    "bank": 2
+   },
+   "CRO": {
+    "customs": 2,
+    "bank": 2,
+    "power": 2
+   },
+   "PIE": {
+    "customs": 2,
+    "exchange": 1,
+    "telegraph": 1,
+    "bank": 2,
+    "dock": 1
+   },
+   "TUS": {
+    "customs": 2,
+    "court": 2,
+    "telegraph": 1,
+    "power": 2,
+    "bank": 2,
+    "silo": 1
+   },
+   "ROM": {
+    "customs": 2,
+    "school": 2,
+    "silo": 1,
+    "police": 1,
+    "court": 1,
+    "bank": 2
+   },
+   "NAP": {
+    "customs": 2,
+    "school": 2,
+    "silo": 2,
+    "court": 2,
+    "police": 1,
+    "power": 2,
+    "bank": 2,
+    "water": 1,
+    "coal": 1
+   },
+   "PAL": {
+    "customs": 2,
+    "bank": 2
+   },
+   "STO": {
+    "exchange": 1,
+    "customs": 2,
+    "telegraph": 2,
+    "silo": 2,
+    "court": 2,
+    "power": 2,
+    "bank": 2,
+    "police": 1,
+    "theatre": 1,
+    "college": 2,
+    "press": 2,
+    "depot": 3,
+    "water": 2,
+    "coal": 1,
+    "school": 2
+   },
+   "NOR": {
+    "customs": 2,
+    "telegraph": 2,
+    "power": 2,
+    "bank": 2,
+    "exchange": 1,
+    "depot": 1
+   },
+   "FIN": {
+    "bank": 2
+   },
+   "SPB": {
+    "exchange": 1,
+    "customs": 2,
+    "bank": 2,
+    "dock": 1
+   },
+   "MOS": {
+    "bank": 2
+   },
+   "UKR": {
+    "bank": 2
+   },
+   "MSK": {
+    "bank": 2
+   },
+   "WAR": {
+    "bank": 2
+   },
+   "KAZ": {
+    "bank": 2
+   },
+   "ODE": {
+    "bank": 2,
+    "customs": 1
+   },
+   "URA": {
+    "bank": 2
+   },
+   "TIF": {
+    "bank": 2
+   },
+   "OMS": {
+    "bank": 2,
+    "customs": 1
+   },
+   "IRK": {
+    "bank": 2
+   },
+   "ORE": {
+    "bank": 2
+   },
+   "BKH": {
+    "bank": 2
+   },
+   "IST": {
+    "exchange": 1,
+    "customs": 2,
+    "power": 2,
+    "bank": 1
+   },
+   "SOF": {
+    "bank": 1
+   },
+   "SAL": {
+    "customs": 2,
+    "telegraph": 1,
+    "bank": 2
+   },
+   "BSN": {
+    "customs": 1,
+    "telegraph": 1,
+    "bank": 2
+   },
+   "SRB": {
+    "school": 2,
+    "silo": 2,
+    "barracks": 1,
+    "depot": 3,
+    "court": 1
+   },
+   "BUC": {
+    "customs": 2,
+    "school": 3,
+    "silo": 2,
+    "court": 2,
+    "depot": 3,
+    "police": 2,
+    "telegraph": 2,
+    "exchange": 1,
+    "power": 2,
+    "barracks": 3,
+    "press": 2,
+    "arsenal": 1
+   },
+   "ATH": {
+    "customs": 2,
+    "school": 2,
+    "police": 1,
+    "court": 1,
+    "depot": 1
+   },
+   "SMY": {
+    "customs": 2,
+    "telegraph": 1,
+    "bank": 2
+   },
+   "ANK": {
+    "telegraph": 1,
+    "bank": 1
+   },
+   "ERZ": {
+    "customs": 2,
+    "bank": 2
+   },
+   "DAM": {
+    "customs": 2,
+    "telegraph": 1,
+    "bank": 1
+   },
+   "BAG": {
+    "bank": 1
+   },
+   "MEC": {
+    "customs": 2
+   },
+   "CAI": {
+    "customs": 2,
+    "school": 1,
+    "silo": 1
+   },
+   "KHA": {
+    "telegraph": 1
+   },
+   "TRP": {
+    "police": 1,
+    "bank": 1
+   },
+   "MOR": {
+    "bank": 2
+   },
+   "TEH": {
+    "customs": 2,
+    "school": 1
+   },
+   "KAB": {
+    "bank": 2
+   },
+   "YEM": {
+    "customs": 2,
+    "court": 1
+   },
+   "CAL": {
+    "bank": 1
+   },
+   "DEL": {
+    "court": 1,
+    "bank": 1
+   },
+   "MDR": {
+    "bank": 1
+   },
+   "BOM": {
+    "depot": 1,
+    "bank": 1
+   },
+   "NAG": {
+    "bank": 1
+   },
+   "HYD": {
+    "bank": 1
+   },
+   "LAH": {
+    "bank": 1
+   },
+   "MUL": {
+    "court": 1,
+    "silo": 2,
+    "school": 2,
+    "police": 1
+   },
+   "PES": {
+    "police": 2,
+    "court": 1,
+    "exchange": 1
+   },
+   "ASM": {
+    "bank": 1
+   },
+   "PEK": {
+    "exchange": 1,
+    "bank": 1,
+    "dock": 1
+   },
+   "MUK": {
+    "bank": 1
+   },
+   "NAN": {
+    "customs": 2,
+    "telegraph": 1,
+    "bank": 1
+   },
+   "WUH": {
+    "bank": 1
+   },
+   "CAN": {
+    "bank": 1
+   },
+   "FUZ": {
+    "bank": 1
+   },
+   "KUN": {
+    "bank": 1
+   },
+   "XIA": {
+    "bank": 1
+   },
+   "URU": {
+    "bank": 1
+   },
+   "LHA": {
+    "bank": 1
+   },
+   "ULA": {
+    "bank": 1
+   },
+   "SEO": {
+    "bank": 1
+   },
+   "EDO": {
+    "power": 2,
+    "exchange": 1
+   },
+   "OSA": {
+    "telegraph": 1
+   },
+   "KYU": {
+    "customs": 1,
+    "power": 1
+   },
+   "TOH": {
+    "telegraph": 1
+   },
+   "BKK": {
+    "customs": 2,
+    "school": 3,
+    "silo": 2,
+    "court": 2,
+    "exchange": 1,
+    "depot": 2,
+    "police": 2
+   },
+   "MLY": {
+    "bank": 2,
+    "telegraph": 1
+   },
+   "BOR": {
+    "bank": 2,
+    "telegraph": 1,
+    "coal": 1,
+    "customs": 1
+   },
+   "SUM": {
+    "customs": 2,
+    "bank": 2
+   },
+   "JAV": {
+    "customs": 2,
+    "silo": 2,
+    "bank": 2,
+    "telegraph": 1,
+    "police": 2,
+    "court": 1,
+    "power": 1
+   },
+   "MNL": {
+    "court": 1,
+    "customs": 2,
+    "bank": 2,
+    "silo": 1
+   },
+   "SYD": {
+    "bank": 1
+   },
+   "WAU": {
+    "bank": 2,
+    "telegraph": 1
+   },
+   "NZL": {
+    "coal": 1,
+    "bank": 1
+   },
+   "SEN": {
+    "coal": 1,
+    "bank": 2
+   },
+   "GLD": {
+    "bank": 2,
+    "coal": 1
+   },
+   "SOK": {
+    "bank": 1
+   },
+   "CGO": {
+    "bank": 2
+   },
+   "LUA": {
+    "customs": 2,
+    "telegraph": 1,
+    "silo": 1
+   },
+   "MOZ": {
+    "customs": 2,
+    "court": 1,
+    "telegraph": 1,
+    "silo": 2,
+    "police": 1,
+    "school": 3
+   },
+   "CPT": {
+    "bank": 1
+   },
+   "TRV": {
+    "depot": 3,
+    "barracks": 3,
+    "arsenal": 2,
+    "exchange": 1
+   },
+   "ZAN": {
+    "customs": 2,
+    "police": 1,
+    "court": 1,
+    "telegraph": 1,
+    "silo": 1
+   },
+   "KEN": {
+    "bank": 2
+   },
+   "ADD": {
+    "bank": 1
+   },
+   "MOG": {
+    "bank": 1,
+    "coal": 1
+   },
+   "NEN": {
+    "bank": 1
+   },
+   "NYC": {
+    "exchange": 1,
+    "dock": 1,
+    "bank": 1
+   },
+   "RIC": {
+    "bank": 1
+   },
+   "NOL": {
+    "bank": 1
+   },
+   "CIN": {
+    "bank": 2
+   },
+   "STL": {
+    "bank": 1
+   },
+   "ORG": {
+    "coal": 1,
+    "bank": 1
+   },
+   "PLN": {
+    "bank": 1
+   },
+   "QUE": {
+    "bank": 1
+   },
+   "TOR": {
+    "bank": 1
+   },
+   "RUP": {
+    "coal": 1,
+    "bank": 2
+   },
+   "MEX": {
+    "customs": 2,
+    "exchange": 1,
+    "telegraph": 1,
+    "court": 2,
+    "school": 3,
+    "silo": 2,
+    "power": 2,
+    "bank": 2
+   },
+   "CHH": {
+    "customs": 2,
+    "telegraph": 1,
+    "court": 1,
+    "bank": 1
+   },
+   "SFO": {
+    "telegraph": 1,
+    "court": 1,
+    "customs": 1,
+    "bank": 1
+   },
+   "YUC": {
+    "customs": 2,
+    "telegraph": 1,
+    "court": 1,
+    "bank": 1
+   },
+   "TEX": {
+    "telegraph": 1,
+    "court": 1,
+    "bank": 1
+   },
+   "GUA": {
+    "silo": 2,
+    "customs": 2,
+    "school": 3,
+    "depot": 3,
+    "court": 2,
+    "barracks": 2,
+    "arsenal": 1,
+    "exchange": 1,
+    "telegraph": 2,
+    "bank": 2,
+    "theatre": 1,
+    "college": 1
+   },
+   "HAV": {
+    "telegraph": 1,
+    "customs": 1,
+    "bank": 2
+   },
+   "HAI": {
+    "customs": 2,
+    "school": 2,
+    "barracks": 1,
+    "depot": 2,
+    "silo": 1,
+    "exchange": 1
+   },
+   "JAM": {
+    "bank": 1
+   },
+   "BOG": {
+    "customs": 2,
+    "school": 3,
+    "silo": 2,
+    "court": 2,
+    "depot": 3,
+    "exchange": 1,
+    "telegraph": 2,
+    "barracks": 3,
+    "arsenal": 2,
+    "police": 1,
+    "bank": 2,
+    "theatre": 2,
+    "power": 1
+   },
+   "CCS": {
+    "customs": 2,
+    "school": 3,
+    "silo": 1,
+    "barracks": 1,
+    "depot": 2
+   },
+   "QUI": {
+    "school": 2,
+    "customs": 2,
+    "depot": 1
+   },
+   "LIM": {
+    "customs": 2,
+    "school": 3,
+    "depot": 3,
+    "court": 2,
+    "silo": 2,
+    "exchange": 1,
+    "telegraph": 2,
+    "barracks": 3,
+    "arsenal": 2,
+    "bank": 2,
+    "theatre": 2,
+    "power": 1
+   },
+   "LPZ": {
+    "customs": 2,
+    "police": 1,
+    "silo": 1,
+    "school": 1,
+    "depot": 2
+   },
+   "SCL": {
+    "school": 3,
+    "police": 2,
+    "customs": 2,
+    "silo": 2,
+    "court": 2,
+    "depot": 3,
+    "telegraph": 2,
+    "exchange": 1,
+    "press": 2,
+    "power": 2,
+    "barracks": 3,
+    "college": 2,
+    "arsenal": 1,
+    "worship": 1,
+    "bank": 2,
+    "theatre": 1
+   },
+   "BUE": {
+    "customs": 2,
+    "silo": 2,
+    "school": 3,
+    "police": 2,
+    "court": 2,
+    "depot": 1,
+    "telegraph": 1,
+    "exchange": 1,
+    "power": 2,
+    "bank": 1
+   },
+   "COR": {
+    "customs": 2,
+    "police": 2,
+    "silo": 1,
+    "telegraph": 2,
+    "power": 2,
+    "bank": 1
+   },
+   "ASU": {
+    "barracks": 1,
+    "silo": 1
+   },
+   "MVD": {
+    "school": 3,
+    "customs": 2,
+    "depot": 2,
+    "silo": 2,
+    "court": 2,
+    "exchange": 1
+   },
+   "RIO": {
+    "exchange": 1,
+    "customs": 2,
+    "telegraph": 1,
+    "school": 2,
+    "silo": 2,
+    "court": 2,
+    "power": 1,
+    "bank": 2
+   },
+   "BAH": {
+    "customs": 2,
+    "telegraph": 1,
+    "court": 1,
+    "silo": 2,
+    "school": 1,
+    "bank": 1
+   },
+   "POA": {
+    "telegraph": 1,
+    "customs": 2,
+    "court": 1,
+    "bank": 2
+   },
+   "BLM": {
+    "telegraph": 2,
+    "customs": 2,
+    "court": 1,
+    "bank": 2
+   },
+   "PAT": {
+    "bank": 1
+   }
+  },
+  "greatWorks": [
+   {
+    "id": "univ",
+    "owner": "AUS",
+    "inProgress": false,
+    "province": "BOH"
+   },
+   {
+    "id": "univ",
+    "owner": "MEX",
+    "inProgress": false,
+    "province": "MEX"
+   },
+   {
+    "id": "univ",
+    "owner": "BRA",
+    "inProgress": false,
+    "province": "RIO"
+   },
+   {
+    "id": "univ",
+    "owner": "CLM",
+    "inProgress": false,
+    "province": "BOG"
+   },
+   {
+    "id": "univ",
+    "owner": "DEN",
+    "inProgress": false,
+    "province": "COP"
+   },
+   {
+    "id": "univ",
+    "owner": "PEU",
+    "inProgress": false,
+    "province": "LIM"
+   },
+   {
+    "id": "univ",
+    "owner": "RUS",
+    "inProgress": false,
+    "province": "SPB"
+   },
+   {
+    "id": "univ",
+    "owner": "SWE",
+    "inProgress": false,
+    "province": "STO"
+   },
+   {
+    "id": "univ",
+    "owner": "SIC",
+    "inProgress": false,
+    "province": "NAP"
+   },
+   {
+    "id": "univ",
+    "owner": "HAN",
+    "inProgress": false,
+    "province": "HNV"
+   },
+   {
+    "id": "univ",
+    "owner": "USA",
+    "inProgress": false,
+    "province": "NYC"
+   },
+   {
+    "id": "univ",
+    "owner": "NED",
+    "inProgress": false,
+    "province": "HOL"
+   },
+   {
+    "id": "univ",
+    "owner": "OTT",
+    "inProgress": false,
+    "province": "IST"
+   },
+   {
+    "id": "univ",
+    "owner": "PRU",
+    "inProgress": false,
+    "province": "BER"
+   },
+   {
+    "id": "univ",
+    "owner": "POR",
+    "inProgress": false,
+    "province": "LIS"
+   },
+   {
+    "id": "univ",
+    "owner": "FRA",
+    "inProgress": false,
+    "province": "PAR"
+   },
+   {
+    "id": "univ",
+    "owner": "SPA",
+    "inProgress": false,
+    "province": "MAD"
+   },
+   {
+    "id": "univ",
+    "owner": "TUS",
+    "inProgress": false,
+    "province": "TUS"
+   },
+   {
+    "id": "univ",
+    "owner": "TRN",
+    "inProgress": false,
+    "province": "TRV"
+   },
+   {
+    "id": "univ",
+    "owner": "WUR",
+    "inProgress": false,
+    "province": "STU"
+   },
+   {
+    "id": "univ",
+    "owner": "BEL",
+    "inProgress": false,
+    "province": "BRU"
+   },
+   {
+    "id": "univ",
+    "owner": "RMN",
+    "inProgress": false,
+    "province": "BUC"
+   },
+   {
+    "id": "univ",
+    "owner": "ARG",
+    "inProgress": false,
+    "province": "BUE"
+   },
+   {
+    "id": "univ",
+    "owner": "UCA",
+    "inProgress": false,
+    "province": "GUA"
+   },
+   {
+    "id": "univ",
+    "owner": "VNZ",
+    "inProgress": false,
+    "province": "CCS"
+   },
+   {
+    "id": "univ",
+    "owner": "HAI",
+    "inProgress": false,
+    "province": "HAI"
+   },
+   {
+    "id": "univ",
+    "owner": "URU",
+    "inProgress": false,
+    "province": "MVD"
+   },
+   {
+    "id": "univ",
+    "owner": "SER",
+    "inProgress": false,
+    "province": "SRB"
+   },
+   {
+    "id": "univ",
+    "owner": "PUN",
+    "inProgress": false,
+    "province": "PES"
+   },
+   {
+    "id": "univ",
+    "owner": "JAP",
+    "inProgress": false,
+    "province": "EDO"
+   },
+   {
+    "id": "univ",
+    "owner": "CHI",
+    "inProgress": false,
+    "province": "PEK"
+   },
+   {
+    "id": "univ",
+    "owner": "GBR",
+    "inProgress": false,
+    "province": "LON"
+   },
+   {
+    "id": "univ",
+    "owner": "SAR",
+    "inProgress": false,
+    "province": "PIE"
+   },
+   {
+    "id": "univ",
+    "owner": "EGY",
+    "inProgress": false,
+    "province": "CAI"
+   },
+   {
+    "id": "univ",
+    "owner": "SIA",
+    "inProgress": false,
+    "province": "BKK"
+   },
+   {
+    "id": "univ",
+    "owner": "CHL",
+    "inProgress": false,
+    "province": "SCL"
+   },
+   {
+    "id": "univ",
+    "owner": "NOR",
+    "inProgress": false,
+    "province": "NOR"
+   },
+   {
+    "id": "univ",
+    "owner": "BOL",
+    "inProgress": false,
+    "province": "LPZ"
+   },
+   {
+    "id": "univ",
+    "owner": "PER",
+    "inProgress": false,
+    "province": "TEH"
+   },
+   {
+    "id": "exhib",
+    "owner": "USA",
+    "inProgress": false,
+    "province": "NYC"
+   },
+   {
+    "id": "capital",
+    "owner": "HAN",
+    "inProgress": false,
+    "province": "HNV"
+   },
+   {
+    "id": "capital",
+    "owner": "TRN",
+    "inProgress": false,
+    "province": "TRV"
+   },
+   {
+    "id": "capital",
+    "owner": "UCA",
+    "inProgress": false,
+    "province": "GUA"
+   },
+   {
+    "id": "capital",
+    "owner": "AUS",
+    "inProgress": false,
+    "province": "BOH"
+   },
+   {
+    "id": "capital",
+    "owner": "MEX",
+    "inProgress": false,
+    "province": "MEX"
+   },
+   {
+    "id": "capital",
+    "owner": "ARG",
+    "inProgress": false,
+    "province": "BUE"
+   },
+   {
+    "id": "capital",
+    "owner": "BRA",
+    "inProgress": false,
+    "province": "RIO"
+   },
+   {
+    "id": "capital",
+    "owner": "OTT",
+    "inProgress": false,
+    "province": "IST"
+   },
+   {
+    "id": "capital",
+    "owner": "CLM",
+    "inProgress": false,
+    "province": "BOG"
+   },
+   {
+    "id": "capital",
+    "owner": "POR",
+    "inProgress": false,
+    "province": "LIS"
+   },
+   {
+    "id": "capital",
+    "owner": "DEN",
+    "inProgress": false,
+    "province": "COP"
+   },
+   {
+    "id": "capital",
+    "owner": "PEU",
+    "inProgress": false,
+    "province": "LIM"
+   },
+   {
+    "id": "capital",
+    "owner": "RUS",
+    "inProgress": false,
+    "province": "SPB"
+   },
+   {
+    "id": "capital",
+    "owner": "SWE",
+    "inProgress": false,
+    "province": "STO"
+   },
+   {
+    "id": "capital",
+    "owner": "SIC",
+    "inProgress": false,
+    "province": "NAP"
+   },
+   {
+    "id": "capital",
+    "owner": "USA",
+    "inProgress": false,
+    "province": "NYC"
+   },
+   {
+    "id": "capital",
+    "owner": "WUR",
+    "inProgress": false,
+    "province": "STU"
+   },
+   {
+    "id": "capital",
+    "owner": "RMN",
+    "inProgress": false,
+    "province": "BUC"
+   },
+   {
+    "id": "capital",
+    "owner": "BEL",
+    "inProgress": false,
+    "province": "BRU"
+   },
+   {
+    "id": "capital",
+    "owner": "NED",
+    "inProgress": false,
+    "province": "HOL"
+   },
+   {
+    "id": "capital",
+    "owner": "CHI",
+    "inProgress": false,
+    "province": "PEK"
+   },
+   {
+    "id": "capital",
+    "owner": "SPA",
+    "inProgress": false,
+    "province": "MAD"
+   },
+   {
+    "id": "capital",
+    "owner": "PRU",
+    "inProgress": false,
+    "province": "BER"
+   },
+   {
+    "id": "capital",
+    "owner": "PUN",
+    "inProgress": false,
+    "province": "PES"
+   },
+   {
+    "id": "capital",
+    "owner": "JAP",
+    "inProgress": false,
+    "province": "EDO"
+   },
+   {
+    "id": "capital",
+    "owner": "CHL",
+    "inProgress": false,
+    "province": "SCL"
+   },
+   {
+    "id": "capital",
+    "owner": "GBR",
+    "inProgress": false,
+    "province": "LON"
+   },
+   {
+    "id": "capital",
+    "owner": "SAR",
+    "inProgress": false,
+    "province": "PIE"
+   },
+   {
+    "id": "capital",
+    "owner": "FRA",
+    "inProgress": false,
+    "province": "PAR"
+   },
+   {
+    "id": "capital",
+    "owner": "EGY",
+    "inProgress": false,
+    "province": "CAI"
+   },
+   {
+    "id": "capital",
+    "owner": "SIA",
+    "inProgress": false,
+    "province": "BKK"
+   },
+   {
+    "id": "capital",
+    "owner": "NOR",
+    "inProgress": false,
+    "province": "NOR"
+   },
+   {
+    "id": "capital",
+    "owner": "HAI",
+    "inProgress": false,
+    "province": "HAI"
+   },
+   {
+    "id": "capital",
+    "owner": "URU",
+    "inProgress": false,
+    "province": "MVD"
+   },
+   {
+    "id": "capital",
+    "owner": "VNZ",
+    "inProgress": false,
+    "province": "CCS"
+   },
+   {
+    "id": "capital",
+    "owner": "PER",
+    "inProgress": false,
+    "province": "TEH"
+   },
+   {
+    "id": "capital",
+    "owner": "SER",
+    "inProgress": false,
+    "province": "SRB"
+   },
+   {
+    "id": "fair1860",
+    "owner": "AUS",
+    "inProgress": false,
+    "province": "BOH"
+   },
+   {
+    "id": "metro",
+    "owner": "AUS",
+    "inProgress": false,
+    "province": "BOH"
+   },
+   {
+    "id": "metro",
+    "owner": "MEX",
+    "inProgress": false,
+    "province": "MEX"
+   },
+   {
+    "id": "metro",
+    "owner": "RUS",
+    "inProgress": false,
+    "province": "SPB"
+   },
+   {
+    "id": "metro",
+    "owner": "SIC",
+    "inProgress": false,
+    "province": "NAP"
+   },
+   {
+    "id": "metro",
+    "owner": "BRA",
+    "inProgress": false,
+    "province": "RIO"
+   },
+   {
+    "id": "metro",
+    "owner": "HAN",
+    "inProgress": false,
+    "province": "HNV"
+   },
+   {
+    "id": "metro",
+    "owner": "ARG",
+    "inProgress": false,
+    "province": "BUE"
+   },
+   {
+    "id": "metro",
+    "owner": "SWE",
+    "inProgress": false,
+    "province": "STO"
+   },
+   {
+    "id": "metro",
+    "owner": "POR",
+    "inProgress": false,
+    "province": "LIS"
+   },
+   {
+    "id": "metro",
+    "owner": "USA",
+    "inProgress": false,
+    "province": "NYC"
+   },
+   {
+    "id": "metro",
+    "owner": "BEL",
+    "inProgress": false,
+    "province": "BRU"
+   },
+   {
+    "id": "metro",
+    "owner": "RMN",
+    "inProgress": false,
+    "province": "BUC"
+   },
+   {
+    "id": "metro",
+    "owner": "JAP",
+    "inProgress": false,
+    "province": "EDO"
+   },
+   {
+    "id": "metro",
+    "owner": "CHL",
+    "inProgress": false,
+    "province": "SCL"
+   },
+   {
+    "id": "metro",
+    "owner": "CHI",
+    "inProgress": false,
+    "province": "PEK"
+   },
+   {
+    "id": "metro",
+    "owner": "GBR",
+    "inProgress": false,
+    "province": "LON"
+   },
+   {
+    "id": "metro",
+    "owner": "SAR",
+    "inProgress": false,
+    "province": "PIE"
+   },
+   {
+    "id": "metro",
+    "owner": "FRA",
+    "inProgress": false,
+    "province": "PAR"
+   },
+   {
+    "id": "metro",
+    "owner": "NED",
+    "inProgress": false,
+    "province": "HOL"
+   },
+   {
+    "id": "metro",
+    "owner": "OTT",
+    "inProgress": false,
+    "province": "IST"
+   },
+   {
+    "id": "metro",
+    "owner": "UCA",
+    "inProgress": false,
+    "province": "GUA"
+   },
+   {
+    "id": "india",
+    "owner": "GBR",
+    "inProgress": false,
+    "province": "CAL"
+   },
+   {
+    "id": "transcon",
+    "owner": "USA",
+    "inProgress": false,
+    "province": "STL"
+   },
+   {
+    "id": "fair1870",
+    "owner": "RUS",
+    "inProgress": false,
+    "province": "SPB"
+   },
+   {
+    "id": "telegraph",
+    "owner": "USA",
+    "inProgress": false,
+    "province": "NYC"
+   },
+   {
+    "id": "suez",
+    "owner": "FRA",
+    "inProgress": false,
+    "province": "CAI"
+   },
+   {
+    "id": "natbank",
+    "owner": "AUS",
+    "inProgress": false,
+    "province": "BOH"
+   },
+   {
+    "id": "natbank",
+    "owner": "PRU",
+    "inProgress": false,
+    "province": "BER"
+   },
+   {
+    "id": "natbank",
+    "owner": "USA",
+    "inProgress": false,
+    "province": "NYC"
+   },
+   {
+    "id": "natbank",
+    "owner": "RUS",
+    "inProgress": false,
+    "province": "SPB"
+   },
+   {
+    "id": "natbank",
+    "owner": "GBR",
+    "inProgress": false,
+    "province": "LON"
+   },
+   {
+    "id": "natbank",
+    "owner": "FRA",
+    "inProgress": false,
+    "province": "PAR"
+   },
+   {
+    "id": "natbank",
+    "owner": "NED",
+    "inProgress": false,
+    "province": "HOL"
+   },
+   {
+    "id": "natbank",
+    "owner": "SWE",
+    "inProgress": false,
+    "province": "STO"
+   },
+   {
+    "id": "natbank",
+    "owner": "BEL",
+    "inProgress": false,
+    "province": "BRU"
+   },
+   {
+    "id": "natbank",
+    "owner": "DEN",
+    "inProgress": false,
+    "province": "COP"
+   },
+   {
+    "id": "natbank",
+    "owner": "SAR",
+    "inProgress": false,
+    "province": "PIE"
+   },
+   {
+    "id": "natbank",
+    "owner": "UCA",
+    "inProgress": false,
+    "province": "GUA"
+   },
+   {
+    "id": "natbank",
+    "owner": "NOR",
+    "inProgress": false,
+    "province": "NOR"
+   },
+   {
+    "id": "natbank",
+    "owner": "CLM",
+    "inProgress": false,
+    "province": "BOG"
+   },
+   {
+    "id": "natbank",
+    "owner": "SPA",
+    "inProgress": false,
+    "province": "MAD"
+   },
+   {
+    "id": "natbank",
+    "owner": "PEU",
+    "inProgress": false,
+    "province": "LIM"
+   },
+   {
+    "id": "natbank",
+    "owner": "CHI",
+    "inProgress": false,
+    "province": "PEK"
+   },
+   {
+    "id": "natbank",
+    "owner": "OTT",
+    "inProgress": false,
+    "province": "IST"
+   },
+   {
+    "id": "natbank",
+    "owner": "MEX",
+    "inProgress": false,
+    "province": "MEX"
+   },
+   {
+    "id": "natbank",
+    "owner": "BRA",
+    "inProgress": false,
+    "province": "RIO"
+   },
+   {
+    "id": "natbank",
+    "owner": "TRN",
+    "inProgress": false,
+    "province": "TRV"
+   },
+   {
+    "id": "natbank",
+    "owner": "ARG",
+    "inProgress": false,
+    "province": "BUE"
+   },
+   {
+    "id": "natbank",
+    "owner": "POR",
+    "inProgress": false,
+    "province": "LIS"
+   },
+   {
+    "id": "natbank",
+    "owner": "CHL",
+    "inProgress": false,
+    "province": "SCL"
+   },
+   {
+    "id": "natbank",
+    "owner": "URU",
+    "inProgress": false,
+    "province": "MVD"
+   },
+   {
+    "id": "natbank",
+    "owner": "RMN",
+    "inProgress": false,
+    "province": "BUC"
+   },
+   {
+    "id": "natbank",
+    "owner": "JAP",
+    "inProgress": false,
+    "province": "EDO"
+   },
+   {
+    "id": "fair1880",
+    "owner": "NED",
+    "inProgress": false,
+    "province": "HOL"
+   },
+   {
+    "id": "mtcenis",
+    "owner": "FRA",
+    "inProgress": false,
+    "province": "PIE"
+   },
+   {
+    "id": "brooklyn",
+    "owner": "USA",
+    "inProgress": false,
+    "province": "NYC"
+   },
+   {
+    "id": "gotthard",
+    "owner": "SAR",
+    "inProgress": false,
+    "province": "ZUR"
+   },
+   {
+    "id": "eiffel",
+    "owner": "USA",
+    "inProgress": false,
+    "province": "NYC"
+   },
+   {
+    "id": "panama",
+    "owner": "CLM",
+    "inProgress": false,
+    "province": "BOG"
+   },
+   {
+    "id": "ring",
+    "owner": "AUS",
+    "inProgress": false,
+    "province": "VIE"
+   },
+   {
+    "id": "liberty",
+    "owner": "USA",
+    "inProgress": false,
+    "province": "NYC"
+   },
+   {
+    "id": "fair1890",
+    "owner": "PRU",
+    "inProgress": false,
+    "province": "BER"
+   },
+   {
+    "id": "kiel",
+    "owner": "DEN",
+    "inProgress": false,
+    "province": "SLH"
+   },
+   {
+    "id": "tokyo",
+    "owner": "JAP",
+    "inProgress": false,
+    "province": "EDO"
+   },
+   {
+    "id": "transsib",
+    "owner": "RUS",
+    "inProgress": false,
+    "province": "URA"
+   },
+   {
+    "id": "fair1900",
+    "owner": "USA",
+    "inProgress": false,
+    "province": "NYC"
+   },
+   {
+    "id": "baghdad",
+    "owner": "OTT",
+    "inProgress": false,
+    "province": "IST"
+   },
+   {
+    "id": "fair1910",
+    "owner": "CHI",
+    "inProgress": false,
+    "province": "PEK"
+   },
+   {
+    "id": "nobel",
+    "owner": "SWE",
+    "inProgress": false,
+    "province": "STO"
+   },
+   {
+    "id": "aswan",
+    "owner": "EGY",
+    "inProgress": false,
+    "province": "ASW"
+   },
+   {
+    "id": "fair1920",
+    "owner": "FRA",
+    "inProgress": false,
+    "province": "PAR"
+   },
+   {
+    "id": "fair1930",
+    "owner": "GBR",
+    "inProgress": false,
+    "province": "LON"
+   },
+   {
+    "id": "capital",
+    "owner": "BAV",
+    "inProgress": true,
+    "province": "MUN"
+   },
+   {
+    "id": "metro",
+    "owner": "WUR",
+    "inProgress": true,
+    "province": "STU"
+   },
+   {
+    "id": "capital",
+    "owner": "CSA",
+    "inProgress": true,
+    "province": "NOL"
+   }
+  ]
  }
 }

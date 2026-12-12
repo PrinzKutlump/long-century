@@ -11,14 +11,22 @@ func _initialize() -> void:
 	])
 	var view := {
 		"provinces": [{"id": "LON", "fort": 1, "rail": 2, "port": 1, "factories": 2}],
-		"construction": {"buildings": {"LON": [{"k": "bld", "b": "power"}, {"k": "rail"}]}},
+		"construction": {
+			"buildings": {"LON": [{"k": "bld", "b": "power"}, {"k": "rail"}]},
+			"completedBuildings": {"LON": {"court": 1}},
+			"greatWorks": [
+				{"id": "capital", "province": "LON", "inProgress": false},
+				{"id": "fair1910", "province": "LON", "inProgress": true},
+			],
+		},
 	}
 	layer.set_campaign_view(view)
 	var kinds: Array = layer.markers.map(func(marker): return marker.kind)
-	var passed := kinds == ["factories", "factories", "rail", "rail", "fort", "port", "power", "rail"]
+	var passed := kinds == ["factories", "factories", "rail", "rail", "fort", "port", "court", "power", "rail", "capital", "fair1910"]
 	if passed:
 		passed = layer.markers[0].position == Vector2(86, 113)
-		passed = passed and not layer.markers[5].in_progress and layer.markers[6].in_progress
+		passed = passed and not layer.markers[6].in_progress and layer.markers[7].in_progress
+		passed = passed and layer.markers[9].great_work and layer.markers[10].in_progress
 	layer.set_campaign_view({})
 	passed = passed and layer.markers.is_empty()
 	layer.free()
