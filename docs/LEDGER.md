@@ -3,7 +3,7 @@
 Generated from docs/ledger/*.json by tools/ledger.py. Do not edit by hand.
 Rules: docs/DEV_WORKFLOW.md section 'Feature ledger'. Done rows stay forever for later audits.
 
-Totals: done 76, partial 25, missing 9, unverified 125, closed 2  (audited 2026-11-25)
+Totals: done 77, partial 25, missing 9, unverified 126, closed 2  (audited 2026-11-25)
 
 ## A. Devlet-i Aliyye asks (Ottoman 1911+ game) as carried into the Long Century
 
@@ -250,4 +250,6 @@ Totals: done 76, partial 25, missing 9, unverified 125, closed 2  (audited 2026-
 | B204 | Owner (12 Dec 2026): Codex can run 6-7 tickets at once and has credit left, so it is a parallel worker again alongside OpenCode. It takes only for:codex tickets, one claim and one t/ branch per task, and claims only when Files do not overlap an active claim. Write the per-task Codex brief; fix the retired-Codex lines in COORDINATION.md and OPENCODE_PORT_PROMPT.md | done | Codex parallel-worker role in docs/COORDINATION.md §6 and docs/CODEX_PROMPT.md; ticket #1121 closed on merge; stale 'Retired Codex' line fixed in #1126. | 2026-12-12 |
 | B206 | Coordination speed checks: overlap gate in pr-check and audit, ready-pool check (4+ unblocked file-disjoint port tickets, per worker label), stale claims at 2 h with auto-release, claim workflow fix for /release, leading-dot Files bug, weekly speed digest | done | Shipped in PR 1123, ticket #1122 closed on merge. Audit-gap ticket #1126. | 2026-12-12 |
 | B207 | Owner (12 Dec 2026, 'Do all that you recommend'): unblock the Godot port chains, keep a ready pool of file-disjoint tickets, test-first answer keys, remove needs-owner from code tickets except GD5 and GD30 | done | Shipped in PR 1124, ticket #1119 closed on merge (docs/PORT_READY_POOL.md). Audit-gap ticket #1126. | 2026-12-12 |
-| B208 | GD17v: view contract (docs/GODOT_VIEW_CONTRACT.md) and JS answer-key fixture (godot/tests/fixtures/campaign_view_seed7.json) so Godot screens stop waiting for #998 | unverified | from planner, 12 Dec 2026, ticket #1120 |  |
+| B208 | GD17v: view contract (docs/GODOT_VIEW_CONTRACT.md) and JS answer-key fixture (godot/tests/fixtures/campaign_view_seed7.json) so Godot screens stop waiting for #998 | done | GD17v view contract and JS fixture; ticket #1120 (PR 1125) | 2026-12-12 |
+| B209 | GD17w: extend the view fixture with economy, politics, military and army/fleet fields that the Godot screens read (contract gap from B208) | unverified | from from planner, 12 Dec 2026, ticket #1128 |  |
+| B210 | Planner: ready split after the view contract (B208): docs/PORT_READY_POOL.md, B209 row, ticket #1128 | unverified | from from planner, 12 Dec 2026, ticket #1130 |  |
