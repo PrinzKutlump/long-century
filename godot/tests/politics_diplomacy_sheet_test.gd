@@ -22,6 +22,8 @@ func _run() -> void:
 		for text_scale in [1.0, 1.25]:
 			await _check_layout(target, text_scale, fixture)
 	_check_stance_forwarding()
+	_check_modernisation_orders()
+	_check_subject_stance_orders()
 	for failure in failures:
 		push_error(failure)
 	print("Politics and diplomacy sheets: %d failures" % failures.size())
@@ -50,17 +52,24 @@ func _check_layout(target: Vector2i, text_scale: float, fixture: Dictionary) -> 
 
 	var context := "%s at %d%% text" % [target, roundi(text_scale * 100)]
 	var sheet: Control = shell.get_node("Sheet")
+	var nation: Dictionary = fixture["nation"]
+	var facts: Dictionary = fixture["diplomacy"]["facts"]
+	var chamber := floori(float(fixture["politics"]["upperHouse"]["CON"]) * 100.0 + 0.5)
+	var franchise: Array = ["Landed", "Wealth-weighted", "Universal male", "Universal"]
 	for page: Control in [politics, diplomacy]:
-		for label: Label in page.get_children():
-			_expect(label.get_global_rect().end.x <= sheet.get_global_rect().end.x, context + ": " + label.text)
-	_expect(_has_line(politics, "Next election: 39 months"), context + ": election month")
-	_expect(_has_line(politics, "Support in the chamber: 39%"), context + ": chamber support")
-	_expect(_has_line(politics, "Conservative: 38%"), context + ": last election share")
-	_expect(_has_line(politics, "Franchise: Universal male"), context + ": franchise")
-	_expect(_has_line(diplomacy, "Infamy: 0.0"), context + ": infamy")
+		for control: Control in _controls(page):
+			_expect(control.get_global_rect().end.x <= sheet.get_global_rect().end.x, context + ": " + control.name)
+	_expect(_has_line(politics, "Next election: %d months" % int(nation["elect"])), context + ": election month")
+	_expect(_has_line(politics, "Support in the chamber: %d%%" % chamber), context + ": chamber support")
+	_expect(_has_line(politics, "Conservative: %d%%" % floori(float(nation["lastVote"]["CON"]) * 100.0 + 0.5)),
+		context + ": last election share")
+	_expect(_has_line(politics, "Franchise: %s" % franchise[int(nation["reforms"]["vote"])]), context + ": franchise")
+	_expect(_has_line(diplomacy, "Infamy: %.1f of 25" % float(nation["infamy"])), context + ": infamy")
 	_expect(_has_line(politics, "No movement threatens the state."), context + ": movements")
-	_expect(_has_line(diplomacy, "NED: 4 · Their rating: 3"), context + ": two-way ratings")
-	_expect(_has_line(diplomacy, "PRU: -10 · Their rating: 0"), context + ": negative relations")
+	_expect(_has_text(diplomacy, "NED: %d · Their rating: %d" % [int(facts["NED"]["rel"]), int(facts["NED"]["relBack"])]),
+		context + ": two-way ratings")
+	_expect(_has_text(diplomacy, "PRU: %d · Their rating: %d" % [int(facts["PRU"]["rel"]), int(facts["PRU"]["relBack"])]),
+		context + ": negative relations")
 	_expect(_has_line(diplomacy, "Causes for war"), context + ": causes section")
 
 	politics.set_campaign_view({})
@@ -82,11 +91,79 @@ func _check_stance_forwarding() -> void:
 	diplomacy.free()
 
 
+func _check_modernisation_orders() -> void:
+	var nation := {"n": "Switzerland", "gov": "dem", "ideo": "CON", "elect": 39, "cit": "limited",
+		"civ": false, "modern": 10.0, "rp": 200.0, "modRef": ["a1"], "reforms": {}}
+	var politics := POLITICS_SHEET.new()
+	var sent: Array[Dictionary] = []
+	politics.exec_command = func(command: Dictionary) -> Dictionary:
+		sent.append(command.duplicate())
+		return {"ok": true, "txt": "Modernisation order accepted."}
+	politics.set_campaign_view({"nation": nation, "politics": {}})
+	_expect(_has_line(politics, "Modernisation: 10% of 100"), "modernisation progress")
+	_expect(_has_line(politics, "Research points: 200"), "modernisation points")
+	_expect(_has_text(politics, "Not enough research points."), "disabled reform reason")
+	_find_button(politics, "Enact").pressed.emit()
+	_expect(sent == [{"kind": "reform", "reform": "e1"}], "reform goes through the command callable")
+	_expect(_has_line(politics, "Modernisation order accepted."), "reform answer is shown")
+	politics.free()
+
+
+func _check_subject_stance_orders() -> void:
+	var fact := {"rel": 5, "relBack": 4, "ally": false, "weGuar": false, "sphere": null,
+		"overlord": null, "truce": 0, "atWar": false}
+	var nation := {"n": "Switzerland", "overlord": "AAA", "ally": [], "war": [], "truce": {},
+		"sphere": null, "rel": {"AAA": 5.0}, "infamy": 0.0, "reforms": {}}
+	var diplomacy := DIPLOMACY_SHEET.new()
+	var sent: Array[Dictionary] = []
+	diplomacy.exec_command = func(command: Dictionary) -> Dictionary:
+		sent.append(command.duplicate())
+		return {"ok": true, "txt": "A fiscal compact is agreed."}
+	diplomacy.set_campaign_view({"country": "SWI", "month": 1200, "nation": nation,
+		"diplomacy": {"facts": {"AAA": fact}}, "world": {}})
+	_expect(_has_line(diplomacy, "Terms with AAA"), "subject stance row")
+	_find_button(diplomacy, "Fiscal compact").pressed.emit()
+	_expect(sent == [{"kind": "subject", "target": "AAA", "term": "compact"}],
+		"subject stance goes through the command callable")
+	_expect(_has_line(diplomacy, "A fiscal compact is agreed."), "subject answer is shown")
+	diplomacy.exec_command = func(_command: Dictionary) -> Dictionary:
+		return {"ok": false, "why": "There is no active subject relationship."}
+	_find_button(diplomacy, "Independence").pressed.emit()
+	_expect(_has_line(diplomacy, "There is no active subject relationship."), "subject refusal is shown")
+	diplomacy.free()
+
+
 func _has_line(page: Control, value: String) -> bool:
-	for label: Label in page.get_children():
-		if label.text == value:
+	for control: Control in _controls(page):
+		if control is Label and (control as Label).text == value:
 			return true
 	return false
+
+
+func _has_text(page: Control, fragment: String) -> bool:
+	for control: Control in _controls(page):
+		if control is Label and fragment in (control as Label).text:
+			return true
+	return false
+
+
+func _find_button(page: Control, text: String, enabled: bool = true) -> Button:
+	for control: Control in _controls(page):
+		if control is Button and (control as Button).text == text and (control as Button).disabled != enabled:
+			return control as Button
+	return null
+
+
+func _controls(page: Control) -> Array[Control]:
+	var out: Array[Control] = []
+	var stack: Array[Node] = [page]
+	while not stack.is_empty():
+		var node: Node = stack.pop_back()
+		if node is Control:
+			out.append(node)
+		for i in range(node.get_child_count() - 1, -1, -1):
+			stack.append(node.get_child(i))
+	return out
 
 
 func _expect(condition: bool, message: String) -> void:

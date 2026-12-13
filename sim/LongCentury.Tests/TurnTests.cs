@@ -157,7 +157,9 @@ public sealed class TurnTests
         });
 
         var months = 0;
-        var advanced = Turn.AdvanceCampaign(state, () =>
+        Assert.Null(Turn.AdvanceCampaign(state, 1, () => months++));
+
+        var advanced = Turn.AdvanceCampaign(state, 0, () =>
         {
             Assert.NotNull(state.G["agenda"]);
             Assert.NotNull(state.G["cabinetBase"]);
@@ -165,7 +167,8 @@ public sealed class TurnTests
             state.G["t"] = 1.0;
         });
 
-        Assert.True(advanced);
+        Assert.Equal(new Turn.AdvanceResult(false, false), advanced);
+        Assert.Null(Turn.AdvanceCampaign(state, 0, () => months++));
         Assert.Equal(1, months);
         var agenda = Assert.IsType<JsObject>(state.G["agenda"]);
         Assert.Equal("SWI", agenda.Get("tag"));

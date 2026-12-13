@@ -1,26 +1,38 @@
 extends VBoxContainer
 
 # The shell owns scrolling. A CampaignView is replaced after each published turn.
+# GD20c (#1174): every flow is valued at the live world price in world.price, and the
+# headings follow the JS Trade tab even when a month has no figures yet.
+
 func set_campaign_view(view: Dictionary) -> void:
 	for child in get_children():
 		remove_child(child)
 		child.queue_free()
 	var nation: Dictionary = view.get("nation", {})
 	var stats: Dictionary = nation.get("stat", {})
+	var prices: Dictionary = {}
+	var raw_prices: Variant = (view.get("world", {}) as Dictionary).get("price", {})
+	if raw_prices is Dictionary:
+		prices = raw_prices
 	_add_text(tr("TRADE_TITLE"))
 	_add_text(tr("TRADE_IMPORTS") % _money(float(stats.get("imp", 0))))
 	_add_text(tr("TRADE_EXPORTS") % _money(float(stats.get("exp", 0))))
-	var prices: Dictionary = view.get("world", {}).get("price", {})
-	if not prices.is_empty():
-		_add_flow(tr("TRADE_BOUGHT"), nation.get("_tIm", {}), prices, tr("TRADE_FROM_SPHERE"))
-		_add_flow(tr("TRADE_SOLD"), nation.get("_tEx", {}), prices, tr("TRADE_TO_SPHERE"))
+	_add_text(tr("TRADE_BOUGHT"))
+	var bought: Variant = nation.get("_tIm")
+	if bought is Dictionary:
+		_add_flow(bought, prices, tr("TRADE_FROM_SPHERE"))
+	else:
+		_add_text(tr("TRADE_PENDING"))
+	_add_text(tr("TRADE_SOLD"))
+	var sold: Variant = nation.get("_tEx")
+	if sold is Dictionary:
+		_add_flow(sold, prices, tr("TRADE_TO_SPHERE"))
 
 
-func _add_flow(title: String, amounts: Dictionary, prices: Dictionary, sphere_label: String) -> void:
-	_add_text(title)
+func _add_flow(amounts: Dictionary, prices: Dictionary, sphere_label: String) -> void:
 	var rows: Array[Dictionary] = []
 	for good: String in amounts:
-		var price := float(prices[good])
+		var price := float(prices.get(good, 0.0))
 		rows.append({"good": good, "value": amounts[good][0] * price, "sphere": amounts[good][1] * price, "index": rows.size()})
 	rows.sort_custom(func(a: Dictionary, b: Dictionary) -> bool:
 		return a.index < b.index if a.value == b.value else a.value > b.value)
