@@ -3,7 +3,7 @@
 Generated from docs/ledger/*.json by tools/ledger.py. Do not edit by hand.
 Rules: docs/DEV_WORKFLOW.md section 'Feature ledger'. Done rows stay forever for later audits.
 
-Totals: done 136, partial 25, missing 9, unverified 109, closed 2  (audited 2026-11-25)
+Totals: done 136, partial 25, missing 9, unverified 110, closed 2  (audited 2026-11-25)
 
 ## A. Devlet-i Aliyye asks (Ottoman 1911+ game) as carried into the Long Century
 
@@ -295,3 +295,4 @@ Totals: done 136, partial 25, missing 9, unverified 109, closed 2  (audited 2026
 | B256 | GD17g: test-build cheat command (+100 million treasury per press) in ExecCommand, split from #1071 (GD24c part 4); the Settings row from #1257 is already on main | unverified | from planner, split of #1071, 13 Dec 2026 |  |
 | B257 | GD17d-5 (#1278): wire the westernising branch (ModernWest.TryHandle) into the C# monthly AI step, so Qing China westernises at seed-7 month 404 as JS does (first difference now month 405, after #1277) | unverified | from planner, seed 7 parity run 13 Dec 2026 |  |
 | B258 | GD17g-2 (#1280): production campaign host in the Godot startup scene that owns the live C# campaign and passes the debug adapter to Settings, so the #1267 test-build cheat is reachable in the built game | unverified | from planner, 13 Dec 2026 |  |
+| B259 | Post-port deep audit, engine verification, overhaul and workflow plan (owner request #1281; plan in plans/post-port-plan-v2.md; starts only after the port completes) | unverified | from owner 13 Dec 2026, owner request #1281 |  |
