@@ -1,7 +1,11 @@
 extends VBoxContainer
 
-const UNAVAILABLE_STANCES := ["Improve relations", "Alliance", "Guarantee", "Build influence", "Declare war"]
-const UNAVAILABLE_WHY := "Not available yet: these orders have no campaign command in this build."
+const STANCES := {
+	"Improve relations": "improveDo", "Alliance": "ally",
+	"Guarantee": "guarantee", "Build influence": "influenceDo",
+}
+const WAR_WHY := "Declare war has no campaign command in this build."
+const NO_ORDERS := "Campaign orders are unavailable."
 
 var exec_command: Callable
 
@@ -78,24 +82,47 @@ func set_campaign_view(view: Dictionary) -> void:
 		var details: Dictionary = facts.get(country, {})
 		if details.get("overlord") == view.get("country", "") or overlord == country:
 			_add_subject_stances(country)
-	_add_unavailable_stances()
+	_add_stance_actions(countries)
 
 
-# The frozen JavaScript order set has no execCommand kind for these actions: its diplomacy page calls
-# declareWar, guarantee, allyDo, improveDo and influenceDo directly, so the port has nothing to route yet.
-# They stay visible and disabled with the reason, until a planner ticket decides the command kinds.
-func _add_unavailable_stances() -> void:
+# The four routed stances send a diplomacy command for the chosen nation. Declare war has no
+# DiplomacyOrders route yet, so it stays disabled with the reason rather than inventing a kind.
+func _add_stance_actions(countries: Array) -> void:
 	_add_line("Diplomatic actions")
 	var row := HFlowContainer.new()
-	for label: String in UNAVAILABLE_STANCES:
-		var button := Button.new()
-		button.text = label
-		button.custom_minimum_size = Vector2(44, 44)
-		button.disabled = true
-		button.tooltip_text = UNAVAILABLE_WHY
+	var target := OptionButton.new()
+	target.name = "StanceTarget"
+	target.custom_minimum_size = Vector2(44, 44)
+	target.get_popup().add_theme_constant_override("v_separation", 24)
+	for country: String in countries:
+		target.add_item(country)
+	target.disabled = countries.is_empty()
+	row.add_child(target)
+	for label: String in STANCES:
+		var button := _diplomacy_stance_button(label, str(STANCES[label]), target)
+		button.disabled = not exec_command.is_valid() or countries.is_empty()
+		if button.disabled:
+			button.tooltip_text = NO_ORDERS if not exec_command.is_valid() else "No nation to address."
 		row.add_child(button)
+	var war := Button.new()
+	war.text = "Declare war"
+	war.custom_minimum_size = Vector2(44, 44)
+	war.disabled = true
+	war.tooltip_text = WAR_WHY
+	row.add_child(war)
 	add_child(row)
-	_add_line(UNAVAILABLE_WHY)
+	if not exec_command.is_valid():
+		_add_line(NO_ORDERS)
+
+
+func _diplomacy_stance_button(label: String, action: String, target: OptionButton) -> Button:
+	var button := Button.new()
+	button.text = label
+	button.custom_minimum_size = Vector2(44, 44)
+	button.pressed.connect(func() -> void: _run_stance({
+		"kind": "diplomacy", "action": action, "target": target.get_item_text(target.selected),
+	}))
+	return button
 
 
 func _add_war_scores(wars: Array, country: String, month: int) -> void:

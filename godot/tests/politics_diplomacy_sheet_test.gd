@@ -24,7 +24,7 @@ func _run() -> void:
 	_check_stance_forwarding()
 	_check_modernisation_orders()
 	_check_subject_stance_orders()
-	_check_unavailable_stances()
+	_check_stance_orders()
 	for failure in failures:
 		push_error(failure)
 	print("Politics and diplomacy sheets: %d failures" % failures.size())
@@ -134,18 +134,39 @@ func _check_subject_stance_orders() -> void:
 	diplomacy.free()
 
 
-func _check_unavailable_stances() -> void:
+func _check_stance_orders() -> void:
 	var fact := {"rel": 5, "relBack": 4, "ally": false, "weGuar": false, "sphere": null,
 		"overlord": null, "truce": 0, "atWar": false}
 	var nation := {"n": "Switzerland", "overlord": null, "ally": [], "war": [], "truce": {},
-		"sphere": null, "rel": {"AAA": 5.0}, "infamy": 0.0, "reforms": {}}
+		"sphere": null, "rel": {"AAA": 5.0, "BBB": 1.0}, "infamy": 0.0, "reforms": {}}
 	var diplomacy := DIPLOMACY_SHEET.new()
+	var sent: Array[Dictionary] = []
+	diplomacy.exec_command = func(command: Dictionary) -> Dictionary:
+		sent.append(command.duplicate())
+		return {"ok": true, "txt": "Order accepted."}
 	diplomacy.set_campaign_view({"country": "SWI", "month": 1200, "nation": nation,
-		"diplomacy": {"facts": {"AAA": fact}}, "world": {}})
-	for label in ["Improve relations", "Alliance", "Guarantee", "Build influence", "Declare war"]:
-		_expect(_find_button(diplomacy, label, false) != null, "unavailable stance button: " + label)
-	_expect(_has_line(diplomacy, "Not available yet: these orders have no campaign command in this build."),
-		"unavailable stance reason")
+		"diplomacy": {"facts": {"AAA": fact, "BBB": fact}}, "world": {}})
+	var actions := {
+		"Improve relations": "improveDo", "Alliance": "ally",
+		"Guarantee": "guarantee", "Build influence": "influenceDo",
+	}
+	for label: String in actions:
+		_find_button(diplomacy, label).pressed.emit()
+	var expected: Array[Dictionary] = []
+	for action: String in actions.values():
+		expected.append({"kind": "diplomacy", "action": action, "target": "AAA"})
+	_expect(sent == expected, "the four stances send diplomacy commands")
+	_expect(_has_line(diplomacy, "Order accepted."), "stance answer is shown")
+	var picker := diplomacy.find_child("StanceTarget", true, false) as OptionButton
+	picker.select(1)
+	_find_button(diplomacy, "Improve relations").pressed.emit()
+	_expect(sent.back().get("target") == picker.get_item_text(1), "stance target follows the picker")
+	var war := _find_button(diplomacy, "Declare war", false)
+	_expect(war != null and war.disabled, "declare war stays disabled")
+	_expect(war.tooltip_text == "Declare war has no campaign command in this build.",
+		"declare war reason names the gap")
+	_expect(not _has_line(diplomacy, "Not available yet: these orders have no campaign command in this build."),
+		"the old unavailable text is gone")
 	diplomacy.free()
 
 
