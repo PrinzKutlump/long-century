@@ -18,4 +18,22 @@ const {fixture} = loadTestEngine(`
   globalThis.fixture={success:run(30,0),refuse:run(20,-30)};
 `);
 
-writeFileSync(new URL("./peace-offer-command-fixture.json", import.meta.url), JSON.stringify(fixture, null, 2) + "\n");
+// Wrap the answer key at safe token boundaries so no line is over 300 characters.
+const text = JSON.stringify(fixture);
+let out = "", line = "", inString = false, escaped = false;
+for (const ch of text) {
+  line += ch;
+  if (inString) {
+    if (escaped) escaped = false;
+    else if (ch === "\\") escaped = true;
+    else if (ch === '"') inString = false;
+    continue;
+  }
+  if (ch === '"') inString = true;
+  if (line.length >= 240 && (ch === "," || ch === "{" || ch === "[")) {
+    out += line + "\n";
+    line = "";
+  }
+}
+out += line + "\n";
+writeFileSync(new URL("./peace-offer-command-fixture.json", import.meta.url), out);
