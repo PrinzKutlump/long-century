@@ -72,6 +72,11 @@ func _check_layout(target: Vector2i, text_scale: float, fixture: Dictionary) -> 
 	_expect(_has_text(diplomacy, "PRU: %d · Their rating: %d" % [int(facts["PRU"]["rel"]), int(facts["PRU"]["relBack"])]),
 		context + ": negative relations")
 	_expect(_has_line(diplomacy, "Causes for war"), context + ": causes section")
+	var with_cause: Dictionary = fixture.duplicate(true)
+	with_cause["diplomacy"]["casusBelli"] = [{"t": "FRA", "why": "Our core"}]
+	diplomacy.set_campaign_view(with_cause)
+	_expect(_has_line(diplomacy, "FRA: Our core"), context + ": casus belli line")
+	diplomacy.set_campaign_view(fixture)
 
 	politics.set_campaign_view({})
 	_expect(not _has_line(politics, "Next election: 39 months"), context + ": stale values")
