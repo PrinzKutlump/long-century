@@ -1,6 +1,8 @@
 {
  "id": "B284",
  "ask": "GD47: check the Godot province, nation sheet and tooltip against the JS features (read-only)",
- "status": "unverified",
- "note": "from planner, port audit 13 Dec 2026"
+ "status": "done",
+ "note": "ticket #1359 closed",
+ "done": "2026-12-13",
+ "nosrc": true
 }

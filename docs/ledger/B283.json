@@ -1,6 +1,8 @@
 {
  "id": "B283",
  "ask": "GD46: prove which data/export tables the C# simulation loads or ignores (read-only, docs/audit/DATA_TABLES_PROOF.md)",
- "status": "unverified",
- "note": "from planner, port audit 13 Dec 2026"
+ "status": "done",
+ "note": "ticket #1358 closed",
+ "done": "2026-12-13",
+ "nosrc": true
 }
