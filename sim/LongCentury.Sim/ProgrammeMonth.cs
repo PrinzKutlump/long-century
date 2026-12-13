@@ -7,6 +7,8 @@ namespace LongCentury.Sim;
 /// <summary>Automatic programme starts and monthly effects from the frozen reference.</summary>
 public static class ProgrammeMonth
 {
+    private const int AiDecisionInterval = 3;
+
     public static void Run(State state)
     {
         var definitions = (JsObject)Tables.Get("PROGRAMMES");
@@ -25,8 +27,12 @@ public static class ProgrammeMonth
                 if (!Js.Truthy(entries.Get(id)) && Js.Truthy(definition.Get("auto")) &&
                     definition.Get("lean") is JsObject sponsors && sponsors.ContainsKey(tag))
                     entries[id] = Start(state, (JsObject)definition["groups"]!);
-                if (entries.Get(id) is JsObject programme && !Js.Truthy(programme.Get("done")))
-                    Tick(state, country, programme, (JsObject)definition["patrons"]!);
+                if (entries.Get(id) is not JsObject programme || Js.Truthy(programme.Get("done"))) continue;
+                Tick(state, country, programme, (JsObject)definition["patrons"]!);
+                if (Js.Truthy(country.Get("ai")) && state.T % AiDecisionInterval == 0 &&
+                    Programmes.BestChoice(state, country, definition, programme) is { } choice)
+                    Commands.ExecCommand(state, tag,
+                        new JsObject { ["kind"] = "programme", ["id"] = id, ["choice"] = choice }, true);
             }
         }
     }
