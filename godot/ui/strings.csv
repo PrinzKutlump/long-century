@@ -208,3 +208,5 @@ RESEARCH_UNIT_CRU,cruisers
 RESEARCH_UNIT_BB,battleships
 RESEARCH_UNIT_AIR,aircraft
 TRADE_PENDING,Trade figures appear after the next month.
+UI_CHEAT_ADD,Add £100 million to the treasury
+UI_CHEAT_HINT,Each press adds £100 million. Used %d time(s): £%d million added.
