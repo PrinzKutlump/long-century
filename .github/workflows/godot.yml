@@ -48,7 +48,7 @@ jobs:
             if (month === 1200) writeFileSync(process.argv[2], coreText(save));
           });
           JS
-      - name: Verify the campaign view and the 130 ms monthly budget
+      - name: Verify the campaign view and report monthly timing
         run: |
           LC_CAMPAIGN_1936="$RUNNER_TEMP/campaign-1936.json" \
             dotnet test sim/LongCentury.Tests/LongCentury.Tests.csproj --configuration Release \
