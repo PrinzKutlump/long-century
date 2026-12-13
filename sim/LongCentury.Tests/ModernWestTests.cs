@@ -93,4 +93,25 @@ public sealed class ModernWestTests
         Assert.True(Js.Truthy(country.Get("civ")));
         Assert.False(Js.Truthy(state.G.Get("card")));
     }
+
+    [Fact]
+    public void MonthlyStepWesternisesBeforeCheckingTheReformGap()
+    {
+        // Relevant fields from the seed-7 SWI modWestDo dump at month 404.
+        var state = State.FromCore("""
+            {"t":404,"seed":2316709806,"player":"SWI","msgs":[],"prov":{},"c":{"CHI":{
+              "tag":"CHI","n":"Qing China","alive":true,"ai":true,"civ":false,
+              "modern":82,"modLast":403,"pres":30.02527542454195,"stat":{"lit":0.27293226084596633}
+            }}}
+            """);
+
+        ModernMonth.Run(state);
+
+        var country = Helpers.C(state, "CHI")!;
+        Assert.Equal(1.0, country["civ"]);
+        Assert.Equal(404.0, country["civT"]);
+        Assert.Equal(100.0, country["modern"]);
+        Assert.Equal(40.025275424541945, country["pres"]);
+        Assert.Equal(2316709806.0, state.G["seed"]);
+    }
 }
