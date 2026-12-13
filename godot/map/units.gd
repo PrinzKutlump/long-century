@@ -28,20 +28,34 @@ func setup(picker: RefCounted, provinces: Array, palette: Array) -> void:
 
 
 func set_campaign_view(view: Dictionary) -> void:
-	_pieces.clear()
+	# Keep the anchor of a unit that held its post, so a monthly update moves only the changed units.
+	var previous := {}
+	for piece: Dictionary in _pieces:
+		previous[piece.id] = piece
+	var units: Array = view.get("units", [])
+	var kept := {}
+	for unit: Dictionary in units:
+		var old: Dictionary = previous.get(unit.id, {})
+		if not old.is_empty() and old.loc == unit.loc and old.naval == unit.naval:
+			kept[unit.id] = old.anchor
 	var occupied: Array[Vector2i] = []
-	for unit: Dictionary in view.get("units", []):
+	for anchor: Vector2i in kept.values():
+		occupied.append(anchor)
+	_pieces.clear()
+	for unit: Dictionary in units:
 		if not _centres.has(unit.loc):
 			push_error("Map has no province for unit %s at %s" % [unit.id, unit.loc])
 			continue
-		var centre: Vector2i = _centres[unit.loc]
-		var anchor := _anchor_for(centre, unit, occupied)
+		var anchor: Vector2i = kept.get(unit.id, Vector2i(-1, -1))
+		if anchor.x < 0:
+			anchor = _anchor_for(_centres[unit.loc], unit, occupied)
 		if anchor.x < 0:
 			push_error("Map has no ocean for fleet %s" % unit.id)
 			continue
-		occupied.append(anchor)
+		if not kept.has(unit.id):
+			occupied.append(anchor)
 		var colour: Color = REBEL_COLOUR if unit.rebel else _colours.get(unit.owner, NEUTRAL_COLOUR)
-		_pieces.append({"id": unit.id, "anchor": anchor, "naval": unit.naval, "colour": colour})
+		_pieces.append({"id": unit.id, "loc": unit.loc, "anchor": anchor, "naval": unit.naval, "colour": colour})
 	queue_redraw()
 
 
