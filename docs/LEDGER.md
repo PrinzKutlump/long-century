@@ -3,7 +3,7 @@
 Generated from docs/ledger/*.json by tools/ledger.py. Do not edit by hand.
 Rules: docs/DEV_WORKFLOW.md section 'Feature ledger'. Done rows stay forever for later audits.
 
-Totals: done 106, partial 25, missing 9, unverified 125, closed 2  (audited 2026-11-25)
+Totals: done 106, partial 25, missing 9, unverified 126, closed 2  (audited 2026-11-25)
 
 ## A. Devlet-i Aliyye asks (Ottoman 1911+ game) as carried into the Long Century
 
@@ -281,3 +281,4 @@ Totals: done 106, partial 25, missing 9, unverified 125, closed 2  (audited 2026
 | B236 | GD17d-2 (modMonth): AI reform scoring and picking (modEval, modPlan, revolt and attack odds) ported to C#; split of the modMonth port | unverified | from planner, 13 Dec 2026 |  |
 | B237 | GD17d-3 (modMonth): monthly AI reform decision and Steps registration in C#; split of the modMonth port | unverified | from planner, 13 Dec 2026 |  |
 | B238 | GD17d-4 (modMonth): westernising card path (modWestOk, modWestDo, player card) ported to C#; split of the modMonth port | unverified | from planner, 13 Dec 2026 |  |
+| B239 | Planner: bookkeeping for the modMonth split (B235-B238, tickets #1225-#1228) | unverified | from planner, 13 Dec 2026 |  |
