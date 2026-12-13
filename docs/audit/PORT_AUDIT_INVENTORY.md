@@ -20,21 +20,30 @@ Method and limits: names were matched by script (`python3` over `src/*.js` and `
 | Data tables exported for both engines | 96 (`data/export/*.json`) | `ls` |
 | JS tests / C# test files / Godot tests | 52 `test_*.js` at root / 52 `.cs` in `sim/LongCentury.Tests` / 19 `.gd` in `godot/tests` | `ls` |
 
-Status totals by the plan's four words, at function level, honest version: **Ported 369** (350 + 19), **Partly ported** about 28 diplomacy functions (2.1), **Missing** about 14 new-game functions (2.2), **Dropped on purpose** 0 found in the simulation scan, **not checked** the remainder of the 168 (about 107). UI screens and data files are not counted at function level (section 4).
+Status totals by the plan's four words, at function level:
+- **Ported 397**: 350 same-name + 19 under other names + the 28 `diplo.js` names read in this pass (section 3a).
+- **Partly ported**: 0 in `diplo.js`; routing and screen gaps are listed in 2.1 and 3a.
+- **Missing**: none proven in this pass; the new-game builders merged (2.2).
+- **Dropped on purpose**: 0 found in the simulation scan.
+- **Not checked**: the remainder of the 168 (about 93).
+UI screens and data files are not counted at function level (section 4).
 
 ## 2. Findings
 
-### 2.1 Player diplomacy orders: C# logic exists, nothing routes it (Partly ported)
+### 2.1 Player diplomacy orders: routed in C#, screen buttons still disabled (updated 13 Dec)
 - JS: `peaceOffer` (`src/diplo.js:59`), `dealMenu` 143, `dealVerdict` 152, `applyDeal` 156, `allyAsk` 269, `allyDo` 273, `unallyDo` 274, `guarAsk` 275, `influenceDo` 279, `improveDo` 268, `guaranteeCan` 106, `releaseOptions` 139, `cbsOf` 179, `dipFacts` 282; callers in `src/ui.js:296-299` and `src/ui4.js:43,119,167`.
-- C#: `DiplomacyPeace.OfferPeace` (`DiplomacyPeace.cs:176`), `Diplomacy.Ally` (`Diplomacy.cs:105`), `Diplomacy.EndAlliance` (116), `DiplomacyTreaties.GuaranteeAsk` (35), `Facts` (114) exist, with tests but no production caller (script). `Commands.cs:39-51` routes: queueRemove, queueMove, repayall, research, rail/factory/building/queue, reform, programme, recruit, cheat, theatre, works, agenda. No diplomacy kind.
-- Godot: `godot/ui/diplomacy_sheet.gd:84-86` shows these actions disabled with a reason until a planner ticket decides the command kinds.
-- Not checked: whether `dealMenu`/`applyDeal` (war-end deal builder) have any C# equivalent beyond `DiplomacySettlement.cs`.
+- C#: `Commands.cs:49` now has one `"diplomacy"` kind that hands to `DiplomacyOrders.Apply` (`DiplomacyOrders.cs`).
+- DP0 (#1293, peace offer) and DP1 (#1294, `allyAsk`/`ally`/`unally`/`guarAsk`/`guaranteeCan`/`guarantee`,
+  `DiplomacyOrders.cs:25-30`) are merged. DP2 (#1295: `influenceDo`, `improveDo`, `releaseOptions`) is open.
+- DP3 (#1296) mapped the deal builder in `docs/audit/DEAL_BUILDER_MAP.md`; that map has no gap.
+- Godot: `godot/ui/diplomacy_sheet.gd:84-86` still shows these actions disabled with a reason; enabling the buttons is a follow-up ticket.
+- Still open, not a port gap: the C# `CampaignView` publishes no `diplomacy` block, so `cbsOf`/`dipFacts` (`DiplomacyClaims.Claims`, `DiplomacyTreaties.Facts`) have no screen caller yet.
 
-### 2.2 New game set-up is not ported (Missing, JS-dependence)
-- C# state starts from a JS month-0 dump: `State.FromCore` (`State.cs:60`), `docs/PARITY.md` line 55.
-- JS `newGame` (`src/state.js:121-141`) builds provinces, pops (`genPops` 35, `mkPop` 32), forces (`startForces` 92, `spreadForces` 105), leaders, hand-set relations and alliances, a Mexico-Texas war, then `calibrate(); seedCash(); econMonth x4+3+2`. `ensureExt` 118 and `baseIdeo` 33 also have no C# name.
-- C# has `Economy.Calibrate` (`Economy.cs:344`, a step check), `Economy.SeedCash` (`Economy.cs:125`, no caller), `Military.StartLeaders` (`Military.cs:377`, no caller, no test).
-- No open ticket was found by title search (search not exhaustive). Plan phase 4 step 1 and `HARDENING_PLAN.md` H4.1 cover it.
+### 2.2 New game set-up: builders merged, wiring open (Partly ported, updated 13 Dec)
+- C# state still starts from a JS month-0 dump for parity runs: `State.FromCore` (`State.cs:60`), `docs/PARITY.md` line 55.
+- JS `newGame` (`src/state.js:121-141`) builds provinces, pops (`genPops` 35, `mkPop` 32), forces (`startForces` 92, `spreadForces` 105), leaders, hand-set relations and alliances, a Mexico-Texas war, then `calibrate(); seedCash(); econMonth x4+3+2`.
+- NG1 (#1290, `NewGameBuild.cs`) and NG2 (#1313, `NewGameStart.cs`) merged: pops, forces, leaders, relations, alliances, the Mexico-Texas war and cash now have C# builders with tests. NG3 (#1292, open) adds `NewGame(seed)` and the JS call order, the last step.
+- `Economy.SeedCash` (`Economy.cs:125`) and `Military.StartLeaders` (`Military.cs:377`) now have their first tests from NG2.
 
 ### 2.3 Port items in progress (not gaps)
 #1278 / B257 `ModernWest.TryHandle` (`ModernWest.cs:57`, no production caller until it merges), #1280 / B258 production campaign host (`godot/` has 0 `.cs` files; the sim is referenced in `godot/LongCentury.csproj`), #1274, #1267, #1250 / B250 (month speed 311 ms vs 130 ms), B255 `EndWar` wrapper steps, B256 cheat, #738 GD5 and #763 GD30 phone tests, #762 GD29 parity audit. `CommandBridge.View/Apply` (`CommandBridge.cs:18,27`) and the save slot calls `Save.LoadSlot/DeleteSlot/ListSlots` (`Save.cs:204-221`) have no production caller yet, which fits #1280.
@@ -63,7 +72,7 @@ Read as candidates. `Prog*` and `mob*` have C# counterparts under other names (`
 - `ai.js` (2): evaluateNationActions:21 compareId:32
 - `build.js` (9): mkB:15 projProgress:117 buildPercent:119 ownsAny:120 gwNeed:143 annexTarget:216 unifyCount:217 decState:218 takeDecision:219
 - `defs.js` (1): tNm:178
-- `diplo.js` (28): peaceOffer:59 declInf:67 kinOf:69 conqInf:70 containWin:81 coalJoin:85 coalMembers:88 maxGuar:105 guaranteeCan:106 warEV:118 guarEV:122 guarWorth:124 releaseOptions:139 dealMenu:143 dealVerdict:152 applyDeal:156 cbsOf:179 crisisWorthy:226 crisisSides:227 crisisCtx:233 crisisOpen:235 improveDo:268 allyAsk:269 allyDo:273 unallyDo:274 guarAsk:275 influenceDo:279 dipFacts:282
+- `diplo.js` (28): checked in this pass; see section 3a. Every name has a C# counterpart (some inline), no gap.
 - `econ.js` (2): queuePid:263 queueEnd:275
 - `flags.js` (2): flagSVG:14 flagOf:30 (Godot flags: `assets/flags` exists; wiring not checked)
 - `freight.js` (1): freightEdgeId:7
@@ -80,7 +89,43 @@ Read as candidates. `Prog*` and `mob*` have C# counterparts under other names (`
 - `theatre.js` (38): thTypeOf:8 thBrig:13 thHub:15 thList:17 thFoes:19 thFronts:20 thObjs:23 thLand:29 thEta:30 thCtx:46 thWorth:54 grpOf:64 hash01:87 thZero:88 thWhy:92 thNoteTake:107 newF:111 addF:112 finF:113 thMine:114 thTheirs:115 thFog:117 thTerrP:118 thTerrAt:119 thTerrOwn:120 thVal:121 thCalc:123 defAll:134 thN1:146 thGens:154 thRun:168 nsGet:174 navFleets:175 navSync:176 navSplit:177 navDest:179 homeOf:201 thRecruitTo:226
 - `turn.js` (2): commandFunds:101 researchOrder:183
 
-Next step for each (H1.1): read the JS body and name the C# counterpart or file a gap. Largest groups to read first: theatre (38), diplomacy (28), military (26), society (14), Tanzimat (9).
+Next step for each (H1.1): read the JS body and name the C# counterpart or file a gap. Largest groups to read first: theatre (38), military (26), society (14), Tanzimat (9), programmes (14, partly mapped), build (9).
+
+### 3a. `diplo.js` candidates checked (AUDIT1, #1316, 13 Dec 2026)
+Read with `python3 tools/fn.py <name>` and grep; the C# line is where the counterpart is defined. No code change. All 28 are Ported: six are inlined under a larger function (`declInf`, `kinOf`, `containWin`, `maxGuar`, `crisisWorthy`, `crisisSides`), and the rest have their own C# method.
+
+| JS (line) | Status | C# counterpart |
+|---|---|---|
+| `peaceOffer` (59) | Ported | `DiplomacyPeace.OfferPeace` (`DiplomacyPeace.cs:176`) |
+| `declInf` (67) | Ported, inlined | `DiplomacyClaims.cs:166`, `DiplomacyDeclaration.cs:92` |
+| `kinOf` (69) | Ported, inlined | `DiplomacyClaims.cs:190` |
+| `conqInf` (70) | Ported | `DiplomacySettlement.ConquestInfamy` (`DiplomacySettlement.cs:34`) |
+| `containWin` (81) | Ported, inlined | `DiplomacySettlement.ContainmentSettlement` (`:114`) |
+| `coalJoin` (85) | Ported | `Diplomacy.CallCoalitions` (`DiplomacyDeclaration.cs:118`) |
+| `coalMembers` (88) | Ported | `Diplomacy.CoalitionMembers` (`DiplomacyCoalitions.cs:10`) |
+| `maxGuar` (105) | Ported, inlined | `DiplomacyTreaties.cs:11` |
+| `guaranteeCan` (106) | Ported | `Diplomacy.CanGuarantee` (`DiplomacyTreaties.cs:15`) |
+| `warEV` (118) | Ported | `Diplomacy.EvaluateWar` (`DiplomacyClaims.cs:179`) |
+| `guarEV` (122) | Ported | `Diplomacy.GuaranteeValue` (`DiplomacyGuaranteeAi.cs:44`) |
+| `guarWorth` (124) | Ported | `Diplomacy.GuaranteeWorth` (`DiplomacyGuaranteeAi.cs:56`) |
+| `releaseOptions` (139) | Ported | `Diplomacy.ReleaseTerms` (`DiplomacyPeace.cs:25`) |
+| `dealMenu` (143) | Ported | `Diplomacy.PeaceTerms` (`DiplomacyPeace.cs:63`) |
+| `dealVerdict` (152) | Ported | `Diplomacy.JudgePeaceDeal` (`DiplomacyPeace.cs:99`) |
+| `applyDeal` (156) | Ported | `Diplomacy.ApplyPeaceDeal` (`DiplomacyPeace.cs:116`) |
+| `cbsOf` (179) | Ported | `DiplomacyClaims.Claims` (`DiplomacyClaims.cs:23`) |
+| `crisisWorthy` (226) | Ported, inlined | `TryDeclarationCrisis` guards (`DiplomacyCongress.cs:10-18`) |
+| `crisisSides` (227) | Ported, inlined | `CongressContext` (`DiplomacyCongress.cs:33`) |
+| `crisisCtx` (233) | Ported | `CongressContext` (`DiplomacyCongress.cs:33`) |
+| `crisisOpen` (235) | Ported | `OpenCongress` (`DiplomacyCongress.cs:86`) |
+| `improveDo` (268) | Ported | `Diplomacy.Improve` (`Diplomacy.cs:74`) |
+| `allyAsk` (269) | Ported | `Diplomacy.AllianceAsk` (`Diplomacy.cs:86`) |
+| `allyDo` (273) | Ported | `Diplomacy.Ally` (`Diplomacy.cs:105`) |
+| `unallyDo` (274) | Ported | `Diplomacy.EndAlliance` (`Diplomacy.cs:116`) |
+| `guarAsk` (275) | Ported | `Diplomacy.GuaranteeAsk` (`DiplomacyTreaties.cs:35`) |
+| `influenceDo` (279) | Ported | `Diplomacy.Influence` (`DiplomacyTreaties.cs:95`) |
+| `dipFacts` (282) | Ported | `Diplomacy.Facts` (`DiplomacyTreaties.cs:114`) |
+
+Not gaps, but not reachable from a screen yet: no `diplomacy` block in the C# `CampaignView` (so `cbsOf`/`dipFacts` have no caller), and `improveDo`/`influenceDo`/`releaseOptions` orders wait on DP2 (#1295).
 Not covered here: functions defined as object methods or inside closures, the JS files outside the 22 scanned (`src/campaign.js` helpers declared in other forms, `src/ui*.js`, `src/workers`, `century.js`), and behaviour equality of the 350 same-name functions.
 
 ## 4. Screens, settings, events, data (status by ticket, not by feature)
