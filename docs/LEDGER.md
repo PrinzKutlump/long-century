@@ -4,6 +4,7 @@ Generated from docs/ledger/*.json by tools/ledger.py. Do not edit by hand.
 Rules: docs/DEV_WORKFLOW.md section 'Feature ledger'. Done rows stay forever for later audits.
 
 Totals: done 106, partial 25, missing 9, unverified 123, closed 2  (audited 2026-11-25)
+Totals: done 106, partial 25, missing 9, unverified 126, closed 2  (audited 2026-11-25)
 
 ## A. Devlet-i Aliyye asks (Ottoman 1911+ game) as carried into the Long Century
 
@@ -279,3 +280,8 @@ Totals: done 106, partial 25, missing 9, unverified 123, closed 2  (audited 2026
 | B234 | GD17c-turn: Turn.cs advance follow-up after #1199 and #1186 merge (split of #998) | unverified | from planner, 12 Dec |  |
 | B246 | Tooling: PR template pre-fills Closes, Ledger, Agent and the seed-7 before/after hash lines so worker checks stop failing on missing body lines (owner OK 13 Dec, exempt from the port freeze) | unverified | from planner, owner 'do it' 13 Dec 2026 |  |
 | B247 | Tooling: nightly CI job runs tools/parity.py at seed 7 for 120 months and reports the first differing month and field in the job summary, never failing the build (owner OK 13 Dec, exempt from the port freeze) | unverified | from planner, owner 'do it' 13 Dec 2026 |  |
+| B241 | GD17d-1 (modMonth): reform table, costs, research status and inclusion helpers ported to C#; split of the modMonth port (parity month 21, seed 7) | unverified | from planner, 13 Dec 2026 |  |
+| B242 | GD17d-2 (modMonth): AI reform scoring and picking (modEval, modPlan, revolt and attack odds) ported to C#; split of the modMonth port | unverified | from planner, 13 Dec 2026 |  |
+| B243 | GD17d-3 (modMonth): monthly AI reform decision and Steps registration in C#; split of the modMonth port | unverified | from planner, 13 Dec 2026 |  |
+| B244 | GD17d-4 (modMonth): westernising card path (modWestOk, modWestDo, player card) ported to C#; split of the modMonth port | unverified | from planner, 13 Dec 2026 |  |
+| B245 | Planner: bookkeeping for the modMonth split (B241-B244, tickets #1225-#1228) | unverified | from planner, 13 Dec 2026 |  |
