@@ -1,6 +1,8 @@
 {
- "id": "B258",
- "ask": "GD17g-2 (#1280): production campaign host in the Godot startup scene that owns the live C# campaign and passes the debug adapter to Settings, so the #1267 test-build cheat is reachable in the built game",
- "status": "unverified",
- "note": "from planner, 13 Dec 2026"
+  "id": "B258",
+  "ask": "GD17g-2 (#1280): production campaign host in the Godot startup scene that owns the live C# campaign and passes the debug adapter to Settings, so the #1267 test-build cheat is reachable in the built game",
+  "status": "done",
+  "note": "Campaign host (godot/app/CampaignHost.cs) merged as PR #1298 on 13 Dec 2026; Settings cheat wiring from #1280.",
+  "done": "2026-12-13",
+  "nosrc": true
 }
