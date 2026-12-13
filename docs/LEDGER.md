@@ -3,7 +3,7 @@
 Generated from docs/ledger/*.json by tools/ledger.py. Do not edit by hand.
 Rules: docs/DEV_WORKFLOW.md section 'Feature ledger'. Done rows stay forever for later audits.
 
-Totals: done 140, partial 25, missing 9, unverified 113, closed 2  (audited 2026-11-25)
+Totals: done 141, partial 25, missing 9, unverified 112, closed 2  (audited 2026-11-25)
 
 ## A. Devlet-i Aliyye asks (Ottoman 1911+ game) as carried into the Long Century
 
@@ -294,7 +294,7 @@ Totals: done 140, partial 25, missing 9, unverified 113, closed 2  (audited 2026
 | B255 | Parity: C# EndWar lacks the events.js endWar wrapper steps for unification wars (G.unif[w.unify]=winner) and German wars (HAN annex, SAX/BAV/WUR sphere). Seed 7 full run (1200 months, 13 Dec 2026) first differs at month 364: unif {ITA: SAR} in JS, missing in C#, from war w123 (SAR+FRA v AUS) won by SAR. | unverified | from planner, owner 'what is left before audits' parity run 13 Dec 2026 |  |
 | B256 | GD17g: test-build cheat command (+100 million treasury per press) in ExecCommand, split from #1071 (GD24c part 4); the Settings row from #1257 is already on main | done | Cheat() in sim/LongCentury.Sim/Commands.cs adds 100 million per press in test builds (checked on main 13 Dec). Live Settings hook is #1280 (B258). | 2026-12-13 |
 | B257 | GD17d-5 (#1278): wire the westernising branch (ModernWest.TryHandle) into the C# monthly AI step, so Qing China westernises at seed-7 month 404 as JS does (first difference now month 405, after #1277) | unverified | from planner, seed 7 parity run 13 Dec 2026 |  |
-| B258 | GD17g-2 (#1280): production campaign host in the Godot startup scene that owns the live C# campaign and passes the debug adapter to Settings, so the #1267 test-build cheat is reachable in the built game | unverified | from planner, 13 Dec 2026 |  |
+| B258 | GD17g-2 (#1280): production campaign host in the Godot startup scene that owns the live C# campaign and passes the debug adapter to Settings, so the #1267 test-build cheat is reachable in the built game | done | Campaign host (godot/app/CampaignHost.cs) merged as PR #1298 on 13 Dec 2026; Settings cheat wiring from #1280. | 2026-12-13 |
 | B259 | Post-port deep audit, engine verification, overhaul and workflow plan (owner request #1281; plan in plans/post-port-plan-v2.md; starts only after the port completes) | unverified | from owner 13 Dec 2026, owner request #1281 |  |
 | B260 | Hardening before development: phase-by-phase hardening plan (docs/HARDENING_PLAN.md) and read-only port audit inventory (docs/audit/PORT_AUDIT_INVENTORY.md); owner request #1281, ticket #1286 | unverified | from owner 13 Dec 2026, owner request #1281 |  |
 | B261 | New game in C#: port newGame set-up (pops, forces, leaders, relations, alliances, Mexico-Texas war, seedCash) so C# builds month 0 itself; audit gap, owner yes 13 Dec | unverified | from owner 13 Dec 2026 via coordinator, audit PORT_AUDIT_INVENTORY 2.2 |  |
