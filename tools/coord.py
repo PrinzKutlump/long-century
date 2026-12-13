@@ -193,9 +193,10 @@ def plan_ids_missing():
     return sorted({i for i in ids if i not in road and i not in have})
 
 
-def gaps(ledger, tickets, asks):
+def gaps(ledger, tickets, asks, closed=()):
     covered = set()
-    for t in tickets:
+    # A row whose ticket is closed (work done) counts as covered; closed tickets only cover rows, never raise no_row.
+    for t in list(tickets) + list(closed):
         covered |= ticket_ledger_ids(t)
     no_ticket = [r for r in ledger if r["status"] in OPEN and r["id"] not in covered and not r.get("waits")]
     no_row = [t for t in tickets if not ticket_ledger_ids(t) and not plan_linked(t)]
@@ -394,7 +395,8 @@ def missing_ticket_labels(tickets):
 
 def cmd_audit():
     issues, prs, tickets, asks = gather()
-    no_ticket, no_row, bad_row, asks, inbox = gaps(load_ledger(), tickets, asks)
+    closed = [i for i in paged("issues?state=closed&per_page=100") if "pull_request" not in i and "ticket" in labels(i)]
+    no_ticket, no_row, bad_row, asks, inbox = gaps(load_ledger(), tickets, asks, closed)
     for r in no_ticket:
         print(f"GAP ledger {r['id']} ({r['status']}) has no ticket")
     for t in no_row:
