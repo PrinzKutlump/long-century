@@ -35,6 +35,7 @@ UI_PROV_GOLD,Precious metal
 UI_PROV_CONTROLLER,Controller
 UI_PROV_OCCUPATION,Occupation
 UI_PROV_REBELS,Rebels
+GN_DISPATCHES,Dispatches
 GN_GUIDE,The Guide
 GN_TIPS,Tips
 GN_SHOW_TIPS,Show tips again

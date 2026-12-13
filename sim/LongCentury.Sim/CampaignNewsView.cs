@@ -35,6 +35,18 @@ public static class CampaignNewsView
                         ["loser_losses"] = battle.Get("ld"),
                     });
         view["battles"] = battles;
+
+        var ledger = new List<object?>();
+        if (state.G.Get("rank") is List<object?> ranking)
+            for (var index = 0; index < ranking.Count; index++)
+                if (ranking[index] is string tag && state.Nations.Get(tag) is JsObject nation)
+                    ledger.Add(new JsObject
+                    {
+                        ["tag"] = tag,
+                        ["name"] = nation.Get("n"),
+                        ["rank"] = (double)(index + 1),
+                    });
+        view["ledger"] = ledger;
     }
 
     private static JsObject Decision(JsObject card)
