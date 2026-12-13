@@ -1,6 +1,8 @@
 {
  "id": "B233",
  "ask": "GD17c-bridge: fixture-backed campaign command bridge for live port screens (split of #998, enables #1171-#1176)",
- "status": "unverified",
- "note": "from planner, 12 Dec"
+ "status": "done",
+ "note": "Ledger close (13 Dec 2026): work merged in PR #1218; checked from the merged PR body. Process/port row, no JS source probe.",
+ "nosrc": true,
+ "done": "2026-12-13"
 }

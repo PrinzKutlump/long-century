@@ -1,6 +1,8 @@
 {
  "id": "B229",
  "ask": "GD17b-2 (#1199): finish monthly turn after #1194; split of #997; month 1 agenda missing in C# dump",
- "status": "unverified",
- "note": "from planner, 12 Dec"
+ "status": "done",
+ "note": "Ledger close (13 Dec 2026): work merged in PR #1205; checked from the merged PR body. Process/port row, no JS source probe.",
+ "nosrc": true,
+ "done": "2026-12-13"
 }

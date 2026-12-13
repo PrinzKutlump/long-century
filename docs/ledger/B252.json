@@ -1,6 +1,8 @@
 {
  "id": "B252",
  "ask": "Docs: one run rule for parity (docs/PARITY.md), so every worker sees the same first difference",
- "status": "unverified",
- "note": "from planner, 13 Dec 2026"
+ "status": "done",
+ "note": "Ledger close (13 Dec 2026): work merged in PR #1252; checked from the merged PR body. Process/port row, no JS source probe.",
+ "nosrc": true,
+ "done": "2026-12-13"
 }
