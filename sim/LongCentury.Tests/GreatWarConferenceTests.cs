@@ -112,7 +112,7 @@ public sealed class GreatWarConferenceTests
     private static State Build(string? player, bool general = false, bool victory = true, double score = 60,
         double chairTr = 5000)
     {
-        var c = new JsObject { ["AAA"] = Country("AAA", "Aland", player != "AAA", chairTr), ["BBB"] = Country("BBB", "Bland", true, 1000) };
+        var c = new JsObject { ["AAA"] = Country("AAA", "Aland", player is null, chairTr), ["BBB"] = Country("BBB", "Bland", true, 1000) };
         var p = new JsObject { ["war"] = "w1", ["t"] = 199.0, ["chair"] = "AAA", ["other"] = "BBB", ["victory"] = victory, ["score"] = score };
         return new State(new JsObject
         {
@@ -135,3 +135,4 @@ public sealed class GreatWarConferenceTests
             ["answers"] = new JsObject(), ["general"] = general },
     };
 }
+
