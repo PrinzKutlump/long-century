@@ -65,24 +65,40 @@ public static class GreatWar
         Money.Msg(state, "diplomacy", "The July Crisis becomes a regional war. Treaty partners must decide whether to intervene.");
     }
 
-    internal static void EntryMonth(State state)
+    public static void EntryMonth(State state)
     {
         foreach (var war in List(state.G, "wars").OfType<JsObject>())
         {
+            if (war.Get("july") is not JsObject july) continue;
             var age = state.T - Js.Num(war.Get("start"));
-            if (war.Get("july") is not JsObject july || age <= 0 || age > 18) continue;
-            var answers = (JsObject)july["answers"]!;
-            foreach (var country in state.Nations.Select(entry => entry.Value).OfType<JsObject>())
+            if (age > 0 && age <= 18)
             {
-                var tag = Js.Str(country.Get("tag"));
-                if (Js.Truthy(answers.Get(tag)) || Alignment(state, country, war) is not { } alignment) continue;
-                if (tag == state.Player && !Js.Truthy(country.Get("ai")))
-                    OpenEntry(state, war, alignment.Side);
-                else if (alignment.Weight >= 4)
-                    Join(state, war, july, country, alignment.Side);
+                var answers = (JsObject)july["answers"]!;
+                foreach (var country in state.Nations.Select(entry => entry.Value).OfType<JsObject>())
+                {
+                    var tag = Js.Str(country.Get("tag"));
+                    if (Js.Truthy(answers.Get(tag)) || Alignment(state, country, war) is not { } alignment) continue;
+                    if (tag == state.Player && !Js.Truthy(country.Get("ai")))
+                        OpenEntry(state, war, alignment.Side);
+                    else if (alignment.Weight >= 4)
+                        Join(state, war, july, country, alignment.Side);
+                }
             }
+            if (!Js.Truthy(july.Get("general"))) Escalate(state, war, july);
         }
         ExitMonth(state);
+        JulyConferences(state);
+    }
+
+    private static void Escalate(State state, JsObject war, JsObject july)
+    {
+        var powers = List(state.G, "gp").Select(Js.Str).ToHashSet();
+        var attackers = List(war, "att").Select(Js.Str).ToList();
+        var defenders = List(war, "def").Select(Js.Str).ToList();
+        if (attackers.Count(powers.Contains) + defenders.Count(powers.Contains) < 3 ||
+            !attackers.Any(powers.Contains) || !defenders.Any(powers.Contains)) return;
+        july["general"] = true;
+        Money.Msg(state, "war", "The regional conflict has escalated into a Great War.");
     }
 
     /// <summary>julyWear(w,c): war exhaustion from occupied land, the deficit and war spending, plus the same rise in we.</summary>
@@ -153,7 +169,18 @@ public static class GreatWar
         if (!ReferenceEquals(own, attackers)) signed = -signed;
         var enemyWear = Js.Or0(((JsObject)((JsObject)war["july"]!)["wear"]!).Get(Js.Str(foes.FirstOrDefault())));
         if (enemyWear < 45 && System.Math.Abs(signed) > 15 && signed < 35) return false;
-        Diplomacy.EndWar(state, war, signed >= 35 ? (ReferenceEquals(own, attackers) ? "att" : "def") : "white");
+        var winner = signed >= 35 ? (ReferenceEquals(own, attackers) ? "att" : "def") : "white";
+        if (Js.Truthy(((JsObject)war["july"]!).Get("general")))
+        {
+            var chair = Js.Str((winner == "def" ? List(war, "def") : List(war, "att"))[0]);
+            var other = Js.Str((winner == "def" ? List(war, "att") : List(war, "def"))[0]);
+            Conferences(state).Add(new JsObject
+            {
+                ["war"] = war.Get("id"), ["t"] = (double)state.T, ["chair"] = chair, ["other"] = other,
+                ["victory"] = winner is "att" or "def", ["score"] = war.Get("ws"),
+            });
+        }
+        Diplomacy.EndWar(state, war, winner);
         return true;
     }
 
@@ -181,6 +208,123 @@ public static class GreatWar
                 else Separate(state, war, country);
             }
         }
+    }
+
+    /// <summary>G.peaceConferences, created on the first general-war peace as in the JS endWar wrapper.</summary>
+    private static List<object?> Conferences(State state)
+    {
+        if (state.G.Get("peaceConferences") is List<object?> list) return list;
+        list = new List<object?>();
+        state.G["peaceConferences"] = list;
+        return list;
+    }
+
+    public static void JulyConferences(State state)
+    {
+        if (state.G.Get("peaceConferences") is not List<object?> conferences) return;
+        foreach (var entry in conferences.OfType<JsObject>().ToList())
+        {
+            if (Js.Truthy(entry.Get("resolved")) || state.T <= Js.Num(entry.Get("t"))) continue;
+            var chair = Helpers.C(state, Js.Str(entry.Get("chair")));
+            var other = Helpers.C(state, Js.Str(entry.Get("other")));
+            if (chair is null || other is null || !Js.Truthy(chair.Get("alive")) ||
+                !Js.Truthy(other.Get("alive"))) { entry["resolved"] = "lapsed"; continue; }
+            if (Js.StrictEquals(entry.Get("chair"), state.Player) && !Js.Truthy(chair.Get("ai")))
+            {
+                if (Js.Truthy(state.G.Get("card"))) continue;
+                JsObject Opt(string k, string label, string txt) =>
+                    new() { ["k"] = k, ["label"] = label, ["txt"] = txt };
+                var options = new List<object?>
+                {
+                    Opt("reconcile", "Seek reconciliation",
+                        "Improve relations by 20 and extend the minimum truce to six years."),
+                };
+                if (Js.Num(chair.Get("tr")) > 0)
+                    options.Add(Opt("rebuild", "Offer reconstruction aid",
+                        "Offer up to half a month’s revenue. If accepted, relations improve by 25 " +
+                        "and the truce lasts at least six years."));
+                if (Js.Truthy(entry.Get("victory")))
+                    options.Add(Opt("reparations", "Demand reparations",
+                        "Receive up to 4% of the other government's monthly income for three years. " +
+                        "Relations worsen by 15."));
+                Events.CardOpen(state, new JsObject
+                {
+                    ["kind"] = "july", ["id"] = "july-conference",
+                    ["ctx"] = new JsObject { ["war"] = entry.Get("war") },
+                    ["title"] = "The peace conference",
+                    ["txt"] = "The fighting is over. You now set the supplementary terms with " +
+                        Js.Str(other.Get("n")) + ".",
+                    ["def"] = "reconcile", ["opts"] = options,
+                });
+                continue;
+            }
+            ResolveConference(state, entry,
+                Js.Truthy(entry.Get("victory")) && System.Math.Abs(Js.Num(entry.Get("score"))) >= 50
+                    ? "reparations" : "reconcile");
+        }
+    }
+
+    private static void ResolveConference(State state, JsObject conference, string key)
+    {
+        var win = Helpers.C(state, Js.Str(conference.Get("chair")));
+        var lose = Helpers.C(state, Js.Str(conference.Get("other")));
+        if (Js.Truthy(conference.Get("resolved")) || win is null || lose is null ||
+            !Js.Truthy(win.Get("alive")) || !Js.Truthy(lose.Get("alive"))) return;
+        conference["resolved"] = key;
+        var winTag = Js.Str(win.Get("tag"));
+        var loseTag = Js.Str(lose.Get("tag"));
+        if (key == "rebuild")
+        {
+            var inc = Js.Or0((win.Get("stat") as JsObject)?.Get("inc"));
+            if (inc == 0) inc = 1000;
+            var amount = System.Math.Min(System.Math.Max(0, Js.Num(win.Get("tr"))), inc * .5);
+            if (amount <= 0 || Js.Or0(((JsObject)lose["rel"]!).Get(winTag)) < -75)
+            {
+                conference["resolved"] = "rebuild-refused";
+                Money.Msg(state, "diplomacy", "The reconstruction proposal was refused. Existing peace terms stand.");
+                return;
+            }
+            win["tr"] = Js.Num(win.Get("tr")) - amount;
+            lose["tr"] = Js.Num(lose.Get("tr")) + amount;
+            History.HistoricalRelations(loseTag, 25)(state, win);
+            Truce(win, loseTag, state.T);
+            Truce(lose, winTag, state.T);
+            Money.Msg(state, "diplomacy", "The conference agrees on " + Pounds(amount) +
+                " in reconstruction aid and a six-year truce.");
+            return;
+        }
+        var reparations = key == "reparations" && Js.Truthy(conference.Get("victory"));
+        if (reparations)
+        {
+            var owes = lose["owes"] as List<object?> ?? new List<object?>();
+            lose["owes"] = owes;
+            owes.Add(new JsObject { ["to"] = win.Get("tag"), ["share"] = .04, ["until"] = (double)state.T + 36 });
+            History.HistoricalRelations(loseTag, -15)(state, win);
+        }
+        else
+        {
+            History.HistoricalRelations(loseTag, 20)(state, win);
+            Truce(win, loseTag, state.T);
+            Truce(lose, winTag, state.T);
+        }
+        Money.Msg(state, "diplomacy", "The peace conference adopts " +
+            (reparations ? "three years of reparations." : "a reconciliation agreement."));
+    }
+    private static void Truce(JsObject country, string other, int month)
+    {
+        var truce = Object(country, "truce");
+        truce[other] = System.Math.Max(Js.Or0(truce.Get(other)), month + 72);
+    }
+
+    private static string Pounds(double value)
+    {
+        var a = System.Math.Abs(value);
+        var s = value < 0 ? "£−" : "£";
+        var culture = System.Globalization.CultureInfo.InvariantCulture;
+        return a >= 1e6 ? s + (a / 1e6).ToString(a >= 1e7 ? "0" : "0.0", culture) + "M"
+            : a >= 1e4 ? s + Js.Str(Helpers.Round(a / 1e3)) + "k"
+            : a >= 1e3 ? s + (a / 1e3).ToString("0.0", culture) + "k"
+            : s + Js.Str(Helpers.Round(a));
     }
 
     private static int Ties(State state, JsObject country, IReadOnlyList<object?> side, IReadOnlyList<object?> enemy)
@@ -247,6 +391,14 @@ public static class GreatWar
     {
         if (state.Player is not { } tag || !Events.Alive(state, tag)) return;
         var context = (JsObject)card["ctx"]!;
+        if (Js.StrictEquals(card.Get("id"), "july-conference"))
+        {
+            var conference = (state.G.Get("peaceConferences") as List<object?>)?.OfType<JsObject>()
+                .FirstOrDefault(p => Js.StrictEquals(p.Get("war"), context.Get("war")));
+            if (conference is not null && !Js.Truthy(conference.Get("resolved")))
+                ResolveConference(state, conference, key);
+            return;
+        }
         var war = List(state.G, "wars").OfType<JsObject>().FirstOrDefault(w =>
             Js.StrictEquals(w.Get("id"), context.Get("war")));
         if (war?.Get("july") is not JsObject july) return;
