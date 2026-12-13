@@ -3,7 +3,7 @@
 Generated from docs/ledger/*.json by tools/ledger.py. Do not edit by hand.
 Rules: docs/DEV_WORKFLOW.md section 'Feature ledger'. Done rows stay forever for later audits.
 
-Totals: done 136, partial 25, missing 9, unverified 114, closed 2  (audited 2026-11-25)
+Totals: done 136, partial 25, missing 9, unverified 116, closed 2  (audited 2026-11-25)
 
 ## A. Devlet-i Aliyye asks (Ottoman 1911+ game) as carried into the Long Century
 
@@ -300,3 +300,5 @@ Totals: done 136, partial 25, missing 9, unverified 114, closed 2  (audited 2026
 | B261 | New game in C#: port newGame set-up (pops, forces, leaders, relations, alliances, Mexico-Texas war, seedCash) so C# builds month 0 itself; audit gap, owner yes 13 Dec | unverified | from owner 13 Dec 2026 via coordinator, audit PORT_AUDIT_INVENTORY 2.2 |  |
 | B262 | Player diplomacy orders routed in C#: peace, alliance, guarantee, influence, improve, release and war-end deal builder; audit gap 2.1, owner yes 13 Dec | unverified | from owner 13 Dec 2026 via coordinator, audit PORT_AUDIT_INVENTORY 2.1 |  |
 | B263 | Planner: file new-game and diplomacy port tickets (ledger rows and tickets for B261, B262) | unverified | from planner ticket #1289 |  |
+| B264 | Planner: file the month 641 parity ticket (Wichalē advice gap in C#, seed 7) | unverified | from planner ticket #1299 (found by read-only parity run on main 0683159) |  |
+| B265 | Parity: C# Wichalē dispatch takes cabinet advice like JS historicalAdvice.wichale, so seed 7 matches past month 641 | unverified | from planner ticket #1299; fix ticket #1300 |  |
