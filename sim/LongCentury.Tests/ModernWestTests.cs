@@ -1,0 +1,69 @@
+#nullable enable
+using LongCentury.Sim;
+using Xunit;
+
+namespace LongCentury.Tests;
+
+public sealed class ModernWestTests
+{
+    private static State Campaign() => State.FromCore("""
+        {
+          "t": 24, "player": "AAA", "msgs": [],
+          "c": {"AAA":{"tag":"AAA","n":"Test nation","alive":true,"modern":80,"pres":4,"stat":{"lit":0.25}}},
+          "prov":{"A":{"o":"AAA","pops":[{"mil":9,"id":{"REA":1}},{"mil":0.5,"id":{"LIB":1}}]}}
+        }
+        """);
+
+    [Theory]
+    [InlineData(79.9, .25, false)]
+    [InlineData(80, .249, false)]
+    [InlineData(80, .25, true)]
+    [InlineData(100, 0, true)]
+    public void EligibilityMatchesModernisationAndLiteracyThresholds(double modern, double literacy, bool eligible)
+    {
+        var state = Campaign();
+        var country = Helpers.C(state, "AAA")!;
+        country["modern"] = modern;
+        ((JsObject)country["stat"]!)["lit"] = literacy;
+        Assert.Equal(eligible, ModernWest.Eligible(state, country));
+    }
+
+    [Theory]
+    [InlineData("yes", true)]
+    [InlineData("no", false)]
+    public void DecisionUsesTheExistingCardHandler(string choice, bool proclaims)
+    {
+        var state = Campaign();
+        var country = Helpers.C(state, "AAA")!;
+        Assert.True(ModernWest.TryHandle(state, "AAA", country));
+        Assert.Equal(36.0, country["westWait"]);
+        Assert.False(Js.Truthy(country.Get("civ")));
+
+        // Answer after a save round trip so the card does not depend on an in-memory closure.
+        state = State.FromCore(state.CoreText());
+        Assert.NotNull(Events.CardChoose(state, choice));
+        country = Helpers.C(state, "AAA")!;
+        Assert.Equal(proclaims, Js.Truthy(country.Get("civ")));
+        Assert.Equal(proclaims ? 14.0 : 4.0, country["pres"]);
+        Assert.Equal(proclaims ? 100.0 : 80.0, country["modern"]);
+        if (proclaims)
+        {
+            Assert.Equal(24.0, country["civT"]);
+            var pops = Assert.IsType<System.Collections.Generic.List<object?>>(state.PList[0]["pops"]);
+            Assert.Equal(10.0, Assert.IsType<JsObject>(pops[0])["mil"]);
+            Assert.Equal(0.0, Assert.IsType<JsObject>(pops[1])["mil"]);
+        }
+        Assert.False(ModernWest.TryHandle(state, "AAA", country));
+    }
+
+    [Fact]
+    public void AiProclaimsWithoutOpeningACard()
+    {
+        var state = Campaign();
+        var country = Helpers.C(state, "AAA")!;
+        country["ai"] = true;
+        Assert.True(ModernWest.TryHandle(state, "AAA", country));
+        Assert.True(Js.Truthy(country.Get("civ")));
+        Assert.False(Js.Truthy(state.G.Get("card")));
+    }
+}
