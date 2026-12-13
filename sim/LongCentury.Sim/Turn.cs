@@ -19,7 +19,7 @@ public static class Turn
     }
 
     /// <summary>Makes sure the static constructor has registered this file's steps.</summary>
-    public static void Register() { }
+    public static void Register() => ModernMonth.Register();
 
     /// <summary>advanceCampaign (src/turn.js): the player's monthly advance around monthTick.</summary>
     public static bool AdvanceCampaign(State state, bool headless = true,
