@@ -1,0 +1,1231 @@
+{
+  "unifyWin": {
+    "before": {
+      "t": 10,
+      "player": "AAA",
+      "c": {
+        "AAA": {
+          "tag": "AAA",
+          "n": "AAA",
+          "tr": 100,
+          "alive": 1,
+          "war": [
+            "w1"
+          ],
+          "truce": {},
+          "pres": 10,
+          "stat": {
+            "inc": 100
+          },
+          "rel": {},
+          "ally": [],
+          "sphere": null,
+          "overlord": null,
+          "reforms": {}
+        },
+        "BBB": {
+          "tag": "BBB",
+          "n": "BBB",
+          "tr": 100,
+          "alive": 1,
+          "war": [
+            "w1"
+          ],
+          "truce": {},
+          "pres": 10,
+          "stat": {
+            "inc": 100
+          },
+          "rel": {},
+          "ally": [],
+          "sphere": null,
+          "overlord": null,
+          "reforms": {}
+        },
+        "HAN": {
+          "tag": "HAN",
+          "n": "HAN",
+          "tr": 100,
+          "alive": 1,
+          "war": [],
+          "truce": {},
+          "pres": 10,
+          "stat": {
+            "inc": 100
+          },
+          "rel": {},
+          "ally": [],
+          "sphere": null,
+          "overlord": null,
+          "reforms": {}
+        },
+        "SAX": {
+          "tag": "SAX",
+          "n": "SAX",
+          "tr": 100,
+          "alive": 1,
+          "war": [],
+          "truce": {},
+          "pres": 10,
+          "stat": {
+            "inc": 100
+          },
+          "rel": {},
+          "ally": [],
+          "sphere": null,
+          "overlord": null,
+          "reforms": {}
+        },
+        "BAV": {
+          "tag": "BAV",
+          "n": "BAV",
+          "tr": 100,
+          "alive": 1,
+          "war": [],
+          "truce": {},
+          "pres": 10,
+          "stat": {
+            "inc": 100
+          },
+          "rel": {},
+          "ally": [],
+          "sphere": null,
+          "overlord": null,
+          "reforms": {}
+        },
+        "WUR": {
+          "tag": "WUR",
+          "n": "WUR",
+          "tr": 100,
+          "alive": 1,
+          "war": [],
+          "truce": {},
+          "pres": 10,
+          "stat": {
+            "inc": 100
+          },
+          "rel": {},
+          "ally": [],
+          "sphere": null,
+          "overlord": null,
+          "reforms": {}
+        }
+      },
+      "wars": [
+        {
+          "id": "w1",
+          "att": [
+            "AAA"
+          ],
+          "def": [
+            "BBB"
+          ],
+          "goal": {
+            "k": "humble",
+            "tag": "BBB"
+          },
+          "ws": 100,
+          "start": 0,
+          "unify": "ITA"
+        }
+      ],
+      "armies": [],
+      "prov": {
+        "H1": {
+          "id": "H1",
+          "o": "HAN",
+          "ctl": "HAN",
+          "n": "Hanover",
+          "pop": 100,
+          "pops": [],
+          "core": [
+            "HAN"
+          ],
+          "build": []
+        }
+      },
+      "msgs": [],
+      "log": [],
+      "unif": {}
+    },
+    "after": {
+      "t": 10,
+      "player": "AAA",
+      "c": {
+        "AAA": {
+          "tag": "AAA",
+          "n": "AAA",
+          "tr": 200,
+          "alive": 1,
+          "war": [],
+          "truce": {
+            "BBB": 70
+          },
+          "pres": 23,
+          "stat": {
+            "inc": 100
+          },
+          "rel": {},
+          "ally": [],
+          "sphere": null,
+          "overlord": null,
+          "reforms": {},
+          "lastWar": {
+            "BBB": {
+              "t": 10,
+              "res": "won"
+            }
+          }
+        },
+        "BBB": {
+          "tag": "BBB",
+          "n": "BBB",
+          "tr": 0,
+          "alive": 1,
+          "war": [],
+          "truce": {
+            "AAA": 70
+          },
+          "pres": 0,
+          "stat": {
+            "inc": 100
+          },
+          "rel": {},
+          "ally": [],
+          "sphere": null,
+          "overlord": null,
+          "reforms": {},
+          "lastWar": {
+            "AAA": {
+              "t": 10,
+              "res": "lost"
+            }
+          }
+        },
+        "HAN": {
+          "tag": "HAN",
+          "n": "HAN",
+          "tr": 100,
+          "alive": 1,
+          "war": [],
+          "truce": {},
+          "pres": 10,
+          "stat": {
+            "inc": 100
+          },
+          "rel": {},
+          "ally": [],
+          "sphere": null,
+          "overlord": null,
+          "reforms": {}
+        },
+        "SAX": {
+          "tag": "SAX",
+          "n": "SAX",
+          "tr": 100,
+          "alive": 1,
+          "war": [],
+          "truce": {},
+          "pres": 10,
+          "stat": {
+            "inc": 100
+          },
+          "rel": {},
+          "ally": [],
+          "sphere": null,
+          "overlord": null,
+          "reforms": {}
+        },
+        "BAV": {
+          "tag": "BAV",
+          "n": "BAV",
+          "tr": 100,
+          "alive": 1,
+          "war": [],
+          "truce": {},
+          "pres": 10,
+          "stat": {
+            "inc": 100
+          },
+          "rel": {},
+          "ally": [],
+          "sphere": null,
+          "overlord": null,
+          "reforms": {}
+        },
+        "WUR": {
+          "tag": "WUR",
+          "n": "WUR",
+          "tr": 100,
+          "alive": 1,
+          "war": [],
+          "truce": {},
+          "pres": 10,
+          "stat": {
+            "inc": 100
+          },
+          "rel": {},
+          "ally": [],
+          "sphere": null,
+          "overlord": null,
+          "reforms": {}
+        }
+      },
+      "wars": [],
+      "armies": [],
+      "prov": {
+        "H1": {
+          "id": "H1",
+          "o": "HAN",
+          "ctl": "HAN",
+          "n": "Hanover",
+          "pop": 100,
+          "pops": [],
+          "core": [
+            "HAN"
+          ],
+          "build": []
+        }
+      },
+      "msgs": [
+        {
+          "t": 10,
+          "cat": "diplomacy",
+          "txt": "AAA and BBB make peace: AAA wins."
+        }
+      ],
+      "log": [
+        {
+          "t": 10,
+          "txt": "AAA and BBB make peace: AAA wins."
+        }
+      ],
+      "unif": {
+        "ITA": "AAA"
+      }
+    }
+  },
+  "germanWin": {
+    "before": {
+      "t": 10,
+      "player": "AAA",
+      "c": {
+        "AAA": {
+          "tag": "AAA",
+          "n": "AAA",
+          "tr": 100,
+          "alive": 1,
+          "war": [
+            "w1"
+          ],
+          "truce": {},
+          "pres": 10,
+          "stat": {
+            "inc": 100
+          },
+          "rel": {},
+          "ally": [],
+          "sphere": null,
+          "overlord": null,
+          "reforms": {}
+        },
+        "BBB": {
+          "tag": "BBB",
+          "n": "BBB",
+          "tr": 100,
+          "alive": 1,
+          "war": [
+            "w1"
+          ],
+          "truce": {},
+          "pres": 10,
+          "stat": {
+            "inc": 100
+          },
+          "rel": {},
+          "ally": [],
+          "sphere": null,
+          "overlord": null,
+          "reforms": {}
+        },
+        "HAN": {
+          "tag": "HAN",
+          "n": "HAN",
+          "tr": 100,
+          "alive": 1,
+          "war": [],
+          "truce": {},
+          "pres": 10,
+          "stat": {
+            "inc": 100
+          },
+          "rel": {},
+          "ally": [],
+          "sphere": null,
+          "overlord": null,
+          "reforms": {}
+        },
+        "SAX": {
+          "tag": "SAX",
+          "n": "SAX",
+          "tr": 100,
+          "alive": 1,
+          "war": [],
+          "truce": {},
+          "pres": 10,
+          "stat": {
+            "inc": 100
+          },
+          "rel": {},
+          "ally": [],
+          "sphere": null,
+          "overlord": null,
+          "reforms": {}
+        },
+        "BAV": {
+          "tag": "BAV",
+          "n": "BAV",
+          "tr": 100,
+          "alive": 1,
+          "war": [],
+          "truce": {},
+          "pres": 10,
+          "stat": {
+            "inc": 100
+          },
+          "rel": {},
+          "ally": [],
+          "sphere": null,
+          "overlord": null,
+          "reforms": {}
+        },
+        "WUR": {
+          "tag": "WUR",
+          "n": "WUR",
+          "tr": 100,
+          "alive": 1,
+          "war": [],
+          "truce": {},
+          "pres": 10,
+          "stat": {
+            "inc": 100
+          },
+          "rel": {},
+          "ally": [],
+          "sphere": null,
+          "overlord": null,
+          "reforms": {}
+        }
+      },
+      "wars": [
+        {
+          "id": "w1",
+          "att": [
+            "AAA"
+          ],
+          "def": [
+            "BBB"
+          ],
+          "goal": {
+            "k": "humble",
+            "tag": "BBB"
+          },
+          "ws": 100,
+          "start": 0,
+          "german": 1
+        }
+      ],
+      "armies": [],
+      "prov": {
+        "H1": {
+          "id": "H1",
+          "o": "HAN",
+          "ctl": "HAN",
+          "n": "Hanover",
+          "pop": 100,
+          "pops": [],
+          "core": [
+            "HAN"
+          ],
+          "build": []
+        }
+      },
+      "msgs": [],
+      "log": [],
+      "unif": {}
+    },
+    "after": {
+      "t": 10,
+      "player": "AAA",
+      "c": {
+        "AAA": {
+          "tag": "AAA",
+          "n": "AAA",
+          "tr": 200,
+          "alive": 1,
+          "war": [],
+          "truce": {
+            "BBB": 70
+          },
+          "pres": 23,
+          "stat": {
+            "inc": 100
+          },
+          "rel": {},
+          "ally": [],
+          "sphere": null,
+          "overlord": null,
+          "reforms": {},
+          "lastWar": {
+            "BBB": {
+              "t": 10,
+              "res": "won"
+            }
+          }
+        },
+        "BBB": {
+          "tag": "BBB",
+          "n": "BBB",
+          "tr": 0,
+          "alive": 1,
+          "war": [],
+          "truce": {
+            "AAA": 70
+          },
+          "pres": 0,
+          "stat": {
+            "inc": 100
+          },
+          "rel": {},
+          "ally": [],
+          "sphere": null,
+          "overlord": null,
+          "reforms": {},
+          "lastWar": {
+            "AAA": {
+              "t": 10,
+              "res": "lost"
+            }
+          }
+        },
+        "HAN": {
+          "tag": "HAN",
+          "n": "HAN",
+          "tr": 100,
+          "alive": false,
+          "war": [],
+          "truce": {},
+          "pres": 10,
+          "stat": {
+            "inc": 100
+          },
+          "rel": {},
+          "ally": [],
+          "sphere": null,
+          "overlord": null,
+          "reforms": {},
+          "bq": []
+        },
+        "SAX": {
+          "tag": "SAX",
+          "n": "SAX",
+          "tr": 100,
+          "alive": 1,
+          "war": [],
+          "truce": {},
+          "pres": 10,
+          "stat": {
+            "inc": 100
+          },
+          "rel": {},
+          "ally": [],
+          "sphere": "AAA",
+          "overlord": null,
+          "reforms": {}
+        },
+        "BAV": {
+          "tag": "BAV",
+          "n": "BAV",
+          "tr": 100,
+          "alive": 1,
+          "war": [],
+          "truce": {},
+          "pres": 10,
+          "stat": {
+            "inc": 100
+          },
+          "rel": {},
+          "ally": [],
+          "sphere": "AAA",
+          "overlord": null,
+          "reforms": {}
+        },
+        "WUR": {
+          "tag": "WUR",
+          "n": "WUR",
+          "tr": 100,
+          "alive": 1,
+          "war": [],
+          "truce": {},
+          "pres": 10,
+          "stat": {
+            "inc": 100
+          },
+          "rel": {},
+          "ally": [],
+          "sphere": "AAA",
+          "overlord": null,
+          "reforms": {}
+        }
+      },
+      "wars": [],
+      "armies": [],
+      "prov": {
+        "H1": {
+          "id": "H1",
+          "o": "AAA",
+          "ctl": "AAA",
+          "n": "Hanover",
+          "pop": 100,
+          "pops": [],
+          "core": [
+            "HAN",
+            "AAA"
+          ],
+          "build": []
+        }
+      },
+      "msgs": [
+        {
+          "t": 10,
+          "cat": "diplomacy",
+          "txt": "AAA and BBB make peace: AAA wins."
+        },
+        {
+          "t": 10,
+          "cat": "diplomacy",
+          "txt": "HAN has ceased to exist."
+        }
+      ],
+      "log": [
+        {
+          "t": 10,
+          "txt": "AAA and BBB make peace: AAA wins."
+        }
+      ],
+      "unif": {}
+    }
+  },
+  "defenderWin": {
+    "before": {
+      "t": 10,
+      "player": "AAA",
+      "c": {
+        "AAA": {
+          "tag": "AAA",
+          "n": "AAA",
+          "tr": 100,
+          "alive": 1,
+          "war": [
+            "w1"
+          ],
+          "truce": {},
+          "pres": 10,
+          "stat": {
+            "inc": 100
+          },
+          "rel": {},
+          "ally": [],
+          "sphere": null,
+          "overlord": null,
+          "reforms": {}
+        },
+        "BBB": {
+          "tag": "BBB",
+          "n": "BBB",
+          "tr": 100,
+          "alive": 1,
+          "war": [
+            "w1"
+          ],
+          "truce": {},
+          "pres": 10,
+          "stat": {
+            "inc": 100
+          },
+          "rel": {},
+          "ally": [],
+          "sphere": null,
+          "overlord": null,
+          "reforms": {}
+        },
+        "HAN": {
+          "tag": "HAN",
+          "n": "HAN",
+          "tr": 100,
+          "alive": 1,
+          "war": [],
+          "truce": {},
+          "pres": 10,
+          "stat": {
+            "inc": 100
+          },
+          "rel": {},
+          "ally": [],
+          "sphere": null,
+          "overlord": null,
+          "reforms": {}
+        },
+        "SAX": {
+          "tag": "SAX",
+          "n": "SAX",
+          "tr": 100,
+          "alive": 1,
+          "war": [],
+          "truce": {},
+          "pres": 10,
+          "stat": {
+            "inc": 100
+          },
+          "rel": {},
+          "ally": [],
+          "sphere": null,
+          "overlord": null,
+          "reforms": {}
+        },
+        "BAV": {
+          "tag": "BAV",
+          "n": "BAV",
+          "tr": 100,
+          "alive": 1,
+          "war": [],
+          "truce": {},
+          "pres": 10,
+          "stat": {
+            "inc": 100
+          },
+          "rel": {},
+          "ally": [],
+          "sphere": null,
+          "overlord": null,
+          "reforms": {}
+        },
+        "WUR": {
+          "tag": "WUR",
+          "n": "WUR",
+          "tr": 100,
+          "alive": 1,
+          "war": [],
+          "truce": {},
+          "pres": 10,
+          "stat": {
+            "inc": 100
+          },
+          "rel": {},
+          "ally": [],
+          "sphere": null,
+          "overlord": null,
+          "reforms": {}
+        }
+      },
+      "wars": [
+        {
+          "id": "w1",
+          "att": [
+            "AAA"
+          ],
+          "def": [
+            "BBB"
+          ],
+          "goal": {
+            "k": "humble",
+            "tag": "BBB"
+          },
+          "ws": 100,
+          "start": 0,
+          "unify": "ITA",
+          "german": 1
+        }
+      ],
+      "armies": [],
+      "prov": {
+        "H1": {
+          "id": "H1",
+          "o": "HAN",
+          "ctl": "HAN",
+          "n": "Hanover",
+          "pop": 100,
+          "pops": [],
+          "core": [
+            "HAN"
+          ],
+          "build": []
+        }
+      },
+      "msgs": [],
+      "log": [],
+      "unif": {}
+    },
+    "after": {
+      "t": 10,
+      "player": "AAA",
+      "c": {
+        "AAA": {
+          "tag": "AAA",
+          "n": "AAA",
+          "tr": 100,
+          "alive": 1,
+          "war": [],
+          "truce": {
+            "BBB": 70
+          },
+          "pres": 5,
+          "stat": {
+            "inc": 100
+          },
+          "rel": {},
+          "ally": [],
+          "sphere": null,
+          "overlord": null,
+          "reforms": {},
+          "lastWar": {
+            "BBB": {
+              "t": 10,
+              "res": "lost"
+            }
+          }
+        },
+        "BBB": {
+          "tag": "BBB",
+          "n": "BBB",
+          "tr": 100,
+          "alive": 1,
+          "war": [],
+          "truce": {
+            "AAA": 70
+          },
+          "pres": 15,
+          "stat": {
+            "inc": 100
+          },
+          "rel": {},
+          "ally": [],
+          "sphere": null,
+          "overlord": null,
+          "reforms": {},
+          "lastWar": {
+            "AAA": {
+              "t": 10,
+              "res": "won"
+            }
+          }
+        },
+        "HAN": {
+          "tag": "HAN",
+          "n": "HAN",
+          "tr": 100,
+          "alive": 1,
+          "war": [],
+          "truce": {},
+          "pres": 10,
+          "stat": {
+            "inc": 100
+          },
+          "rel": {},
+          "ally": [],
+          "sphere": null,
+          "overlord": null,
+          "reforms": {}
+        },
+        "SAX": {
+          "tag": "SAX",
+          "n": "SAX",
+          "tr": 100,
+          "alive": 1,
+          "war": [],
+          "truce": {},
+          "pres": 10,
+          "stat": {
+            "inc": 100
+          },
+          "rel": {},
+          "ally": [],
+          "sphere": null,
+          "overlord": null,
+          "reforms": {}
+        },
+        "BAV": {
+          "tag": "BAV",
+          "n": "BAV",
+          "tr": 100,
+          "alive": 1,
+          "war": [],
+          "truce": {},
+          "pres": 10,
+          "stat": {
+            "inc": 100
+          },
+          "rel": {},
+          "ally": [],
+          "sphere": null,
+          "overlord": null,
+          "reforms": {}
+        },
+        "WUR": {
+          "tag": "WUR",
+          "n": "WUR",
+          "tr": 100,
+          "alive": 1,
+          "war": [],
+          "truce": {},
+          "pres": 10,
+          "stat": {
+            "inc": 100
+          },
+          "rel": {},
+          "ally": [],
+          "sphere": null,
+          "overlord": null,
+          "reforms": {}
+        }
+      },
+      "wars": [],
+      "armies": [],
+      "prov": {
+        "H1": {
+          "id": "H1",
+          "o": "HAN",
+          "ctl": "HAN",
+          "n": "Hanover",
+          "pop": 100,
+          "pops": [],
+          "core": [
+            "HAN"
+          ],
+          "build": []
+        }
+      },
+      "msgs": [
+        {
+          "t": 10,
+          "cat": "diplomacy",
+          "txt": "AAA and BBB make peace: BBB holds."
+        }
+      ],
+      "log": [
+        {
+          "t": 10,
+          "txt": "AAA and BBB make peace: BBB holds."
+        }
+      ],
+      "unif": {}
+    }
+  },
+  "annexUnify": {
+    "before": {
+      "t": 10,
+      "player": "AAA",
+      "c": {
+        "AAA": {
+          "tag": "AAA",
+          "n": "AAA",
+          "tr": 100,
+          "alive": 1,
+          "war": [
+            "w1"
+          ],
+          "truce": {},
+          "pres": 10,
+          "stat": {
+            "inc": 100
+          },
+          "rel": {},
+          "ally": [],
+          "sphere": null,
+          "overlord": null,
+          "reforms": {}
+        },
+        "BBB": {
+          "tag": "BBB",
+          "n": "BBB",
+          "tr": 100,
+          "alive": 1,
+          "war": [
+            "w1"
+          ],
+          "truce": {},
+          "pres": 10,
+          "stat": {
+            "inc": 100
+          },
+          "rel": {},
+          "ally": [],
+          "sphere": null,
+          "overlord": null,
+          "reforms": {}
+        },
+        "HAN": {
+          "tag": "HAN",
+          "n": "HAN",
+          "tr": 100,
+          "alive": 1,
+          "war": [],
+          "truce": {},
+          "pres": 10,
+          "stat": {
+            "inc": 100
+          },
+          "rel": {},
+          "ally": [],
+          "sphere": null,
+          "overlord": null,
+          "reforms": {}
+        },
+        "SAX": {
+          "tag": "SAX",
+          "n": "SAX",
+          "tr": 100,
+          "alive": 1,
+          "war": [],
+          "truce": {},
+          "pres": 10,
+          "stat": {
+            "inc": 100
+          },
+          "rel": {},
+          "ally": [],
+          "sphere": null,
+          "overlord": null,
+          "reforms": {}
+        },
+        "BAV": {
+          "tag": "BAV",
+          "n": "BAV",
+          "tr": 100,
+          "alive": 1,
+          "war": [],
+          "truce": {},
+          "pres": 10,
+          "stat": {
+            "inc": 100
+          },
+          "rel": {},
+          "ally": [],
+          "sphere": null,
+          "overlord": null,
+          "reforms": {}
+        },
+        "WUR": {
+          "tag": "WUR",
+          "n": "WUR",
+          "tr": 100,
+          "alive": 1,
+          "war": [],
+          "truce": {},
+          "pres": 10,
+          "stat": {
+            "inc": 100
+          },
+          "rel": {},
+          "ally": [],
+          "sphere": null,
+          "overlord": null,
+          "reforms": {}
+        }
+      },
+      "wars": [
+        {
+          "id": "w1",
+          "att": [
+            "AAA"
+          ],
+          "def": [
+            "BBB"
+          ],
+          "goal": {
+            "k": "annex",
+            "tag": "BBB"
+          },
+          "ws": 100,
+          "start": 0,
+          "unify": "ITA"
+        }
+      ],
+      "armies": [],
+      "prov": {
+        "H1": {
+          "id": "H1",
+          "o": "HAN",
+          "ctl": "HAN",
+          "n": "Hanover",
+          "pop": 100,
+          "pops": [],
+          "core": [
+            "HAN"
+          ],
+          "build": []
+        }
+      },
+      "msgs": [],
+      "log": [],
+      "unif": {}
+    },
+    "after": {
+      "t": 10,
+      "player": "AAA",
+      "c": {
+        "AAA": {
+          "tag": "AAA",
+          "n": "AAA",
+          "tr": 100,
+          "alive": 1,
+          "war": [],
+          "truce": {
+            "BBB": 70
+          },
+          "pres": 15,
+          "stat": {
+            "inc": 100
+          },
+          "rel": {},
+          "ally": [],
+          "sphere": null,
+          "overlord": null,
+          "reforms": {},
+          "lastWar": {
+            "BBB": {
+              "t": 10,
+              "res": "won"
+            }
+          },
+          "infamy": null
+        },
+        "BBB": {
+          "tag": "BBB",
+          "n": "BBB",
+          "tr": 100,
+          "alive": 1,
+          "war": [],
+          "truce": {
+            "AAA": 70
+          },
+          "pres": 5,
+          "stat": {
+            "inc": 100
+          },
+          "rel": {},
+          "ally": [],
+          "sphere": null,
+          "overlord": null,
+          "reforms": {},
+          "lastWar": {
+            "AAA": {
+              "t": 10,
+              "res": "lost"
+            }
+          }
+        },
+        "HAN": {
+          "tag": "HAN",
+          "n": "HAN",
+          "tr": 100,
+          "alive": 1,
+          "war": [],
+          "truce": {},
+          "pres": 10,
+          "stat": {
+            "inc": 100
+          },
+          "rel": {},
+          "ally": [],
+          "sphere": null,
+          "overlord": null,
+          "reforms": {}
+        },
+        "SAX": {
+          "tag": "SAX",
+          "n": "SAX",
+          "tr": 100,
+          "alive": 1,
+          "war": [],
+          "truce": {},
+          "pres": 10,
+          "stat": {
+            "inc": 100
+          },
+          "rel": {},
+          "ally": [],
+          "sphere": null,
+          "overlord": null,
+          "reforms": {}
+        },
+        "BAV": {
+          "tag": "BAV",
+          "n": "BAV",
+          "tr": 100,
+          "alive": 1,
+          "war": [],
+          "truce": {},
+          "pres": 10,
+          "stat": {
+            "inc": 100
+          },
+          "rel": {},
+          "ally": [],
+          "sphere": null,
+          "overlord": null,
+          "reforms": {}
+        },
+        "WUR": {
+          "tag": "WUR",
+          "n": "WUR",
+          "tr": 100,
+          "alive": 1,
+          "war": [],
+          "truce": {},
+          "pres": 10,
+          "stat": {
+            "inc": 100
+          },
+          "rel": {},
+          "ally": [],
+          "sphere": null,
+          "overlord": null,
+          "reforms": {}
+        }
+      },
+      "wars": [],
+      "armies": [],
+      "prov": {
+        "H1": {
+          "id": "H1",
+          "o": "HAN",
+          "ctl": "HAN",
+          "n": "Hanover",
+          "pop": 100,
+          "pops": [],
+          "core": [
+            "HAN"
+          ],
+          "build": []
+        }
+      },
+      "msgs": [
+        {
+          "t": 10,
+          "cat": "diplomacy",
+          "txt": "AAA and BBB make peace: AAA wins."
+        }
+      ],
+      "log": [
+        {
+          "t": 10,
+          "txt": "AAA and BBB make peace: AAA wins."
+        }
+      ],
+      "unif": {
+        "ITA": "AAA"
+      }
+    }
+  }
+}

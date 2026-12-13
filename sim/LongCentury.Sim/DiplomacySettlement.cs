@@ -195,7 +195,23 @@ public static partial class Diplomacy
                     Money.Msg(state, "politics", "The Union is restored. Slavery is abolished.");
                 }
             }
-            else if ((key is "conquer" or "colony") && province is not null && Js.Truthy(province.Get("o")) && defenders.Contains(province.Get("o")))
+            if (Js.Truthy(war.Get("unify")))
+            {
+                if (state.G.Get("unif") is not JsObject unif)
+                {
+                    unif = new JsObject();
+                    state.G["unif"] = unif;
+                }
+                unif[Js.Str(war.Get("unify"))] = attacker.Get("tag");
+            }
+            if (Js.Truthy(war.Get("german")))
+            {
+                if (Events.Alive(state, "HAN"))
+                    Events.ToAnnex(state, tag, "HAN", "The German war is won");
+                foreach (var member in new[] { "SAX", "BAV", "WUR" })
+                    if (Events.Alive(state, member)) Events.ToSphere(state, member, tag);
+            }
+            if ((key is "conquer" or "colony") && province is not null && Js.Truthy(province.Get("o")) && defenders.Contains(province.Get("o")))
                 TakeProvince(state, province, tag, war);
             else if (key == "puppet" && Js.Truthy(target.Get("alive")))
             {
