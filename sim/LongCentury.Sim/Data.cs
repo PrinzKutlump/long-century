@@ -42,10 +42,20 @@ public sealed class Data
     public object? this[string name] => Values[name];
 
     /// <summary>Reads data/export/index.json, every table in engine order and constants.json.</summary>
-    public static Data Load(string dir)
+    public static Data Load(string dir) => Load(file => File.ReadAllText(Path.Combine(dir, file)));
+
+    internal static Data LoadEmbedded() => Load(file =>
+    {
+        using var stream = typeof(Data).Assembly.GetManifestResourceStream($"CampaignData.{file}")
+            ?? throw new FileNotFoundException($"Simulation resource {file} was not embedded.");
+        using var reader = new StreamReader(stream);
+        return reader.ReadToEnd();
+    });
+
+    private static Data Load(Func<string, string> read)
     {
         var data = new Data();
-        var manifest = (JsObject)Canon.Parse(File.ReadAllText(Path.Combine(dir, "index.json")))!;
+        var manifest = (JsObject)Canon.Parse(read("index.json"))!;
         var made = new Dictionary<string, object>(StringComparer.Ordinal);
         foreach (var item in (List<object?>)manifest["tables"]!)
         {
@@ -53,9 +63,9 @@ public sealed class Data
             var table = new Table((string)t["name"]!, (string)t["file"]!, (string)t["kind"]!, t["out"] as string);
             data.Tables.Add(table);
             if (table.Kind == "constant") continue;
-            data.Values[table.Name] = Decode(Canon.Parse(File.ReadAllText(Path.Combine(dir, table.Out!))), table.Name, made);
+            data.Values[table.Name] = Decode(Canon.Parse(read(table.Out!)), table.Name, made);
         }
-        var constants = (JsObject)Canon.Parse(File.ReadAllText(Path.Combine(dir, "constants.json")))!;
+        var constants = (JsObject)Canon.Parse(read("constants.json"))!;
         foreach (var (name, value) in constants) data.Values[name] = Decode(value, name, made);
         return data;
     }
