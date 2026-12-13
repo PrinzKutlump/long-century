@@ -9,9 +9,11 @@ const COLUMNS := {
 
 var _view: Dictionary
 var _sort_controls: VBoxContainer
+var _sort_control: OptionButton
 var _direction: Button
 var _rows: VBoxContainer
 var _sort := "rank"
+var _sort_keys: Array[String] = ["rank"]
 var _ascending := true
 var _show_all := false
 
@@ -20,13 +22,11 @@ func _ready() -> void:
 	_add_text(self, tr("GN_LEDGER"))
 	_sort_controls = VBoxContainer.new()
 	add_child(_sort_controls)
-	var sort := OptionButton.new()
-	sort.custom_minimum_size = Vector2(44, 44)
-	sort.get_popup().add_theme_constant_override("v_separation", 24)
-	for label in COLUMNS.values():
-		sort.add_item(tr(label))
-	sort.item_selected.connect(_sort_rows)
-	_sort_controls.add_child(sort)
+	_sort_control = OptionButton.new()
+	_sort_control.custom_minimum_size = Vector2(44, 44)
+	_sort_control.get_popup().add_theme_constant_override("v_separation", 24)
+	_sort_control.item_selected.connect(_sort_rows)
+	_sort_controls.add_child(_sort_control)
 	_direction = Button.new()
 	_direction.custom_minimum_size = Vector2(44, 44)
 	_direction.pressed.connect(_flip_order)
@@ -43,9 +43,10 @@ func set_campaign_view(view: Dictionary) -> void:
 
 
 func _sort_rows(index: int) -> void:
-	var column: String = COLUMNS.keys()[index]
+	if index < 0 or index >= _sort_keys.size():
+		return
 	_ascending = true
-	_sort = column
+	_sort = _sort_keys[index]
 	_refresh()
 
 
@@ -55,6 +56,11 @@ func _flip_order() -> void:
 
 
 func _refresh() -> void:
+	var nations: Array = _view.get("ledger", [])
+	_sort_keys = _live_columns(nations)
+	if _sort not in _sort_keys:
+		_sort = "rank"
+	_update_sort_control()
 	_sort_controls.visible = _view.has("ledger")
 	_direction.text = tr("GN_ASCENDING" if _ascending else "GN_DESCENDING")
 	for child in _rows.get_children():
@@ -64,20 +70,38 @@ func _refresh() -> void:
 		_add_text(_rows, tr("GN_LEDGER_UNAVAILABLE"))
 		_show_player()
 		return
-	var nations: Array = _view["ledger"].duplicate()
+	nations = nations.duplicate()
 	nations.sort_custom(_before)
 	for row in nations.slice(0, nations.size() if _show_all else 20):
 		var tag: String = row["tag"]
-		var copy := "%s · %s" % [row["name"], _format(_sort, row[_sort])]
+		var copy := "%s · %s" % [row["name"], _format(_sort, row.get(_sort, 0))]
 		_add_button(copy, func(): nation_requested.emit(tag))
 	if nations.size() > 20:
 		_add_button(tr("GN_FEWER_NATIONS" if _show_all else "GN_MORE_NATIONS"), _toggle_all)
 
 
+func _live_columns(nations: Array) -> Array[String]:
+	var keys: Array[String] = ["rank"]
+	if nations.is_empty():
+		return keys
+	var first: Dictionary = nations[0]
+	for key: String in COLUMNS:
+		if key != "rank" and first.has(key):
+			keys.append(key)
+	return keys
+
+
+func _update_sort_control() -> void:
+	_sort_control.clear()
+	for key: String in _sort_keys:
+		_sort_control.add_item(tr(COLUMNS[key]))
+	_sort_control.select(_sort_keys.find(_sort))
+
+
 func _before(left: Dictionary, right: Dictionary) -> bool:
-	if left[_sort] == right[_sort]:
+	if left.get(_sort) == right.get(_sort):
 		return left["rank"] < right["rank"]
-	return left[_sort] < right[_sort] if _ascending else left[_sort] > right[_sort]
+	return left.get(_sort, 0) < right.get(_sort, 0) if _ascending else left.get(_sort, 0) > right.get(_sort, 0)
 
 
 func _show_player() -> void:
