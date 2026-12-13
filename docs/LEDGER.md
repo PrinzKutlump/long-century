@@ -4,6 +4,7 @@ Generated from docs/ledger/*.json by tools/ledger.py. Do not edit by hand.
 Rules: docs/DEV_WORKFLOW.md section 'Feature ledger'. Done rows stay forever for later audits.
 
 Totals: done 106, partial 25, missing 9, unverified 134, closed 2  (audited 2026-11-25)
+Totals: done 106, partial 25, missing 9, unverified 133, closed 2  (audited 2026-11-25)
 
 ## A. Devlet-i Aliyye asks (Ottoman 1911+ game) as carried into the Long Century
 
@@ -290,3 +291,4 @@ Totals: done 106, partial 25, missing 9, unverified 134, closed 2  (audited 2026
 | B251 | #998 follow-up: C# replay parity at month 309, RNG divergence after Confederate armies fix (split of PR 1246, owner 'Merge, split follow-ups', 13 Dec 2026) | unverified | from planner, owner card 13 Dec 2026 |  |
 | B253 | GD17f: recruit, theatre, works and nation order command kinds in ExecCommand (C# sim), the prerequisite for the live military, works and nation sheets (#1200 to #1202), found 13 Dec when opencode hit the gap | unverified | from planner, opencode report 13 Dec 2026 |  |
 | B254 | Planner: record the #1207 duplicate of #1073 (B187) and the #761 umbrella close, 13 Dec 2026 | unverified | from planner, 13 Dec 2026 |  |
+| B252 | Docs: one run rule for parity (docs/PARITY.md), so every worker sees the same first difference | unverified | from planner, 13 Dec 2026 |  |
