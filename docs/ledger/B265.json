@@ -1,6 +1,8 @@
 {
- "id": "B265",
- "ask": "Parity: C# Wichalē dispatch takes cabinet advice like JS historicalAdvice.wichale, so seed 7 matches past month 641",
- "status": "unverified",
- "note": "from planner ticket #1299; fix ticket #1300"
+  "id": "B265",
+  "ask": "Parity: C# Wichalē dispatch takes cabinet advice like JS historicalAdvice.wichale, so seed 7 matches past month 641",
+  "status": "done",
+  "note": "Done on main in 782323d (#1311); fix ticket #1300 closed. Probe checks the JS dispatch still exists.",
+  "done": "2026-12-13",
+  "probe": "history.js::wichale\\(country\\)"
 }
