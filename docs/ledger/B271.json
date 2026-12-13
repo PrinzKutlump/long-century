@@ -1,0 +1,6 @@
+{
+ "id": "B271",
+ "ask": "Port gap: CampaignView has no diplomacy block (casus belli and facts), so the Godot diplomacy sheet never shows claims or relation facts. Add it from DiplomacyClaims.Claims and DiplomacyTreaties.Facts, as src/diplo.js cbsOf (179) and dipFacts (282) do.",
+ "status": "unverified",
+ "note": "from planner, port completeness sweep 13 Dec 2026 (owner ask via coordinator)"
+}
