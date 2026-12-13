@@ -277,8 +277,8 @@ Totals: done 106, partial 25, missing 9, unverified 126, closed 2  (audited 2026
 | B232 | GD28-live-3 (#1202): live nation sheet aims, ranking, credit and budget, held until #998; split of #1198 | unverified | from planner, 12 Dec |  |
 | B233 | GD17c-bridge: fixture-backed campaign command bridge for live port screens (split of #998, enables #1171-#1176) | unverified | from planner, 12 Dec |  |
 | B234 | GD17c-turn: Turn.cs advance follow-up after #1199 and #1186 merge (split of #998) | unverified | from planner, 12 Dec |  |
-| B235 | GD17d-1 (modMonth): reform table, costs, research status and inclusion helpers ported to C#; split of the modMonth port (parity month 21, seed 7) | unverified | from planner, 13 Dec 2026 |  |
-| B236 | GD17d-2 (modMonth): AI reform scoring and picking (modEval, modPlan, revolt and attack odds) ported to C#; split of the modMonth port | unverified | from planner, 13 Dec 2026 |  |
-| B237 | GD17d-3 (modMonth): monthly AI reform decision and Steps registration in C#; split of the modMonth port | unverified | from planner, 13 Dec 2026 |  |
-| B238 | GD17d-4 (modMonth): westernising card path (modWestOk, modWestDo, player card) ported to C#; split of the modMonth port | unverified | from planner, 13 Dec 2026 |  |
-| B239 | Planner: bookkeeping for the modMonth split (B235-B238, tickets #1225-#1228) | unverified | from planner, 13 Dec 2026 |  |
+| B241 | GD17d-1 (modMonth): reform table, costs, research status and inclusion helpers ported to C#; split of the modMonth port (parity month 21, seed 7) | unverified | from planner, 13 Dec 2026 |  |
+| B242 | GD17d-2 (modMonth): AI reform scoring and picking (modEval, modPlan, revolt and attack odds) ported to C#; split of the modMonth port | unverified | from planner, 13 Dec 2026 |  |
+| B243 | GD17d-3 (modMonth): monthly AI reform decision and Steps registration in C#; split of the modMonth port | unverified | from planner, 13 Dec 2026 |  |
+| B244 | GD17d-4 (modMonth): westernising card path (modWestOk, modWestDo, player card) ported to C#; split of the modMonth port | unverified | from planner, 13 Dec 2026 |  |
+| B245 | Planner: bookkeeping for the modMonth split (B241-B244, tickets #1225-#1228) | unverified | from planner, 13 Dec 2026 |  |
