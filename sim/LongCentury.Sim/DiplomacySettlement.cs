@@ -50,11 +50,17 @@ public static partial class Diplomacy
             (war is not null && (Js.Truthy(war.Get("civil")) || Js.Truthy(goal?.Get("hist"))))) return;
         var factor = (Js.StrictEquals(goal?.Get("k"), "colony") ? .4 : 1) * (kin ? .4 : 1);
         conqueror["infamy"] = Number(conqueror, "infamy") + ConquestInfamy(conqueror, original, share, factor);
+        NoteGain(state, conqueror, province, originalTag);
+    }
+
+    /// <summary>noteGain(A,id,from): remember a province gained, keeping the last fourteen.</summary>
+    private static void NoteGain(State state, JsObject conqueror, JsObject province, string from)
+    {
         var gains = conqueror["gains"] as List<object?> ?? new List<object?>();
         conqueror["gains"] = gains;
         gains.Add(new JsObject
         {
-            ["id"] = province.Get("id"), ["from"] = originalTag, ["t"] = state.G.Get("t"),
+            ["id"] = province.Get("id"), ["from"] = from, ["t"] = state.G.Get("t"),
         });
         if (gains.Count > 14) gains.RemoveAt(0);
     }
@@ -173,7 +179,23 @@ public static partial class Diplomacy
             var tag = Js.Str(attacker.Get("tag"));
             var key = Js.Str(goal.Get("k"));
             var province = Js.Truthy(goal.Get("prov")) ? Helpers.P(state, Js.Str(goal.Get("prov"))) : null;
-            if ((key is "conquer" or "colony") && province is not null && Js.Truthy(province.Get("o")) && defenders.Contains(province.Get("o")))
+            if (key == "annex")
+            {
+                if (!Js.Truthy(war.Get("civil")) && !Js.Truthy(goal.Get("hist")))
+                {
+                    attacker["infamy"] = Number(attacker, "infamy") +
+                        ConquestInfamy(attacker, defender, 1, Js.Truthy(defender.Get("civ")) ? 2.2 : 1);
+                    foreach (var gained in Helpers.ProvsOf(state, Js.Str(defender.Get("tag"))))
+                        NoteGain(state, attacker, gained, Js.Str(defender.Get("tag")));
+                }
+                Events.AnnexAll(state, tag, Js.Str(defender.Get("tag")));
+                if (Js.Truthy(war.Get("civil")))
+                {
+                    ((JsObject)attacker["reforms"]!)["slavery"] = 2.0;
+                    Money.Msg(state, "politics", "The Union is restored. Slavery is abolished.");
+                }
+            }
+            else if ((key is "conquer" or "colony") && province is not null && Js.Truthy(province.Get("o")) && defenders.Contains(province.Get("o")))
                 TakeProvince(state, province, tag, war);
             else if (key == "puppet" && Js.Truthy(target.Get("alive")))
             {
