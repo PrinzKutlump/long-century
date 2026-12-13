@@ -1,14 +1,20 @@
 extends VBoxContainer
+## The nation sheet. Numbers come from the published CampaignView; the campaign must
+## supply the ExecCommand adapter for every budget order.
+## GD28-live-3 (#1202): ranking from the live ledger, credit details and the repay order.
 
 const ENGLISH = preload("res://ui/nation_sheet.en.translation")
 const MIN_TOUCH := Vector2(44, 44)
 const CREDIT_MONTHS := 60
+const START_YEAR := 1836
 
+var exec_command: Callable
 var _view: Dictionary = {}
 var _tabs := ButtonGroup.new()
 var _title: Label
 var _body: VBoxContainer
 var _selected := "summary"
+var _status := ""
 
 
 func _ready() -> void:
@@ -31,6 +37,18 @@ func set_campaign_view(view: Dictionary) -> void:
 		_render()
 
 
+## command(order) runs ExecCommand and returns {ok, txt|why, view?}.
+func configure(command: Callable) -> void:
+	exec_command = command
+	if is_node_ready() and not _view.is_empty():
+		_render()
+
+
+## The campaign bridge exposes apply(command); apply returns a fresh view.
+func configure_bridge(bridge: Object) -> void:
+	configure(Callable(bridge, "apply"))
+
+
 func _add_tab(parent: Control, section: String, key: String, node_name: String) -> void:
 	var button := Button.new()
 	button.name = node_name
@@ -46,6 +64,7 @@ func _add_tab(parent: Control, section: String, key: String, node_name: String) 
 
 func _select(section: String) -> void:
 	_selected = section
+	_status = ""
 	_render()
 
 
@@ -65,10 +84,13 @@ func _render() -> void:
 		"budget":
 			_budget(nation, stats)
 		"aims":
-			_add_text(_body, "AimsUnavailable", tr("NATION_AIMS_UNAVAILABLE"))
+			_aims()
+	if not _status.is_empty():
+		_add_text(_body, "OrderStatus", _status)
 
 
 func _summary(nation: Dictionary, stats: Dictionary) -> void:
+	_rank_row()
 	_row("People", "NATION_PEOPLE", _people(float(stats.get("pop", 0))))
 	_row("Literacy", "NATION_LITERACY", _percent(float(stats.get("lit", 0))))
 	_row("AnnualIncome", "NATION_ANNUAL_INCOME", _money(float(stats.get("gdp", 0)) * 12.0))
@@ -102,7 +124,13 @@ func _budget(nation: Dictionary, stats: Dictionary) -> void:
 	_row("Interest", "NATION_INTEREST", _money(float(stats.get("interest", 0))))
 	var credit := maxf(500.0, float(stats.get("inc", 0)) * CREDIT_MONTHS)
 	_row("Credit", "NATION_DEBT", tr("NATION_MONEY_PART_OF") % [_money(float(nation.get("debt", 0))), _money(credit)])
+	_row("InterestRate", "NATION_INTEREST_RATE", tr("NATION_PER_YEAR") % _percent(_interest_rate(nation, stats)))
+	var no_borrow := float(nation.get("noBorrow", 0))
+	if no_borrow > float(_view.get("month", 0)):
+		var until := START_YEAR + ceili(no_borrow / 12.0)
+		_add_text(_body, "CreditLock", tr("NATION_CREDIT_LOCK") % until)
 	_budget_settings(nation)
+	_budget_actions(nation)
 
 
 func _budget_settings(nation: Dictionary) -> void:
@@ -118,6 +146,111 @@ func _budget_settings(nation: Dictionary) -> void:
 	for key in ["edu", "adm", "soc", "mil"]:
 		_row("Spending_" + key, "NATION_SPEND_" + key.to_upper(), _percent(float(spending.get(key, 0))))
 	_row("AdminEfficiency", "NATION_ADMIN_EFFICIENCY", _percent(float(efficiency.get("admin", 0))))
+	_add_text(_body, "BudgetEditsUnavailable", tr("NATION_BUDGET_EDITS_UNAVAILABLE"))
+
+
+func _budget_actions(nation: Dictionary) -> void:
+	if float(nation.get("debt", 0)) <= 0:
+		return
+	var routed := exec_command.is_valid()
+	_action_button("RepayLoans", "NATION_REPAY_ALL", {"kind": "repayall"}, routed, "NATION_ORDERS_UNAVAILABLE")
+	_action_button("DefaultDebt", "NATION_DEFAULT", {}, false, "NATION_DEFAULT_UNAVAILABLE")
+
+
+func _action_button(node_name: String, key: String, command: Dictionary, enabled: bool, reason_key: String) -> void:
+	var button := Button.new()
+	button.name = node_name
+	button.text = tr(key)
+	button.custom_minimum_size = MIN_TOUCH
+	button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	button.disabled = not enabled
+	if enabled:
+		button.pressed.connect(_order.bind(command))
+	else:
+		button.tooltip_text = tr(reason_key)
+		_add_text(_body, node_name + "Reason", tr(reason_key))
+	_body.add_child(button)
+
+
+func _order(command: Dictionary) -> void:
+	if not exec_command.is_valid():
+		_status = tr("NATION_ORDERS_UNAVAILABLE")
+		_render()
+		return
+	var result: Variant = exec_command.call(command)
+	_status = tr("NATION_ORDER_SENT")
+	if result is Dictionary:
+		_status = str(result.get("txt", result.get("why", tr("NATION_ORDER_SENT"))))
+	if result is Dictionary and result.get("view") is Dictionary:
+		set_campaign_view(result["view"])
+	else:
+		_render()
+
+
+## The rank of the player in the live ledger, or 0 when the bridge publishes no rankings.
+func _player_rank() -> int:
+	var tag := str(_view.get("country", ""))
+	var ledger: Array = _view.get("ledger", [])
+	for index in ledger.size():
+		var row: Variant = ledger[index]
+		if row is Dictionary and str(row.get("tag", "")) == tag:
+			return int(row.get("rank", index + 1))
+	return 0
+
+
+func _rank_row() -> void:
+	var rank := _player_rank()
+	if rank <= 0:
+		_add_text(_body, "RankUnavailable", tr("NATION_RANK_UNAVAILABLE"))
+		return
+	var ledger: Array = _view.get("ledger", [])
+	var total := ledger.size()
+	_row("Rank", "NATION_RANK", tr("NATION_RANK_OF") % [_ordinal(rank), total])
+
+
+## interestRate(c) from src/econ.js:216, ranked by position in G.rank.
+func _interest_rate(nation: Dictionary, stats: Dictionary) -> float:
+	var index := _player_rank() - 1
+	var income := maxf(1.0, float(stats.get("inc", 0)))
+	var debt := float(nation.get("debt", 0))
+	var share := debt / (income * 12.0)
+	var base := 0.06
+	if index >= 0 and index < 8:
+		base = 0.03
+	elif index >= 0 and index < 20:
+		base = 0.045
+	return base + 0.012 * share + 0.004 * share * share
+
+
+func _ordinal(value: int) -> String:
+	var rest := value % 100
+	if rest >= 11 and rest <= 13:
+		return "%d%s" % [value, tr("NATION_ORD_TH")]
+	match value % 10:
+		1:
+			return "%d%s" % [value, tr("NATION_ORD_ST")]
+		2:
+			return "%d%s" % [value, tr("NATION_ORD_ND")]
+		3:
+			return "%d%s" % [value, tr("NATION_ORD_RD")]
+	return "%d%s" % [value, tr("NATION_ORD_TH")]
+
+
+## Aims are rows published by the campaign bridge: t (title), now, goal and p (0 to 1).
+func _aims() -> void:
+	var published: Variant = _view.get("aims")
+	var rows: Array = published if published is Array else []
+	if rows.is_empty():
+		_add_text(_body, "AimsUnavailable", tr("NATION_AIMS_UNAVAILABLE"))
+		_add_text(_body, "AimsBridge", tr("NATION_AIMS_BRIDGE"))
+		return
+	for index in rows.size():
+		var aim: Variant = rows[index]
+		if not aim is Dictionary:
+			continue
+		var progress := clampf(float(aim.get("p", 0)), 0.0, 1.0)
+		_add_text(_body, "Aim%d" % index, tr("NATION_AIM_ROW") % [aim.get("t", ""), aim.get("now", ""), aim.get("goal", "")])
+		_add_text(_body, "AimProgress%d" % index, tr("NATION_AIM_PROGRESS") % floori(progress * 100.0 + 0.5))
 
 
 func _lookup(category: String, id: String) -> String:
