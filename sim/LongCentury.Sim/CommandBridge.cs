@@ -31,9 +31,7 @@ public sealed class CommandBridge
             ["name"] = country.Get("n"),
             ["treasury"] = country.Get("tr"),
         };
-        view["decision"] = _state.G.Get("card") is JsObject card
-            ? new JsObject { ["title"] = card.Get("title"), ["month"] = card.Get("t") }
-            : null;
+        CampaignNewsView.Populate(_state, view);
         return view;
     }
 

@@ -35,6 +35,24 @@ func _check_layout(target: Vector2i, scale_factor: float) -> void:
 	shell.theme = shell.theme.duplicate()
 	shell.theme.default_font_size = roundi(shell.theme.default_font_size * scale_factor)
 	viewport.add_child(shell)
+	shell.set_campaign_view({
+		"month": 25,
+		"reports": [{"month": 25, "category": "economy", "text": "Mills are expanding."}],
+		"ledger": [{"name": "Switzerland", "tag": "SWI", "rank": 3}],
+	})
+	shell.get_node("Rail/Menu").pressed.emit()
+	var menu: VBoxContainer = shell.sheet_host.get_child(0)
+	_expect(menu.get_child_count() == 4, "campaign menu is missing a page")
+	menu.get_child(2).pressed.emit()
+	_expect(_labels(shell.sheet_host).has("Mills are expanding."), "news route lost campaign reports")
+	shell.open_campaign_page("dispatches")
+	_expect(_labels(shell.sheet_host).has("Mills are expanding."), "dispatch route lost campaign reports")
+	shell.open_campaign_page("ledger")
+	_expect(shell.sheet_host.find_children("*", "Button", true, false).back().text == "Switzerland · 3",
+		"ledger route lost campaign rankings")
+	shell.open_campaign_page("guide")
+	_expect(_labels(shell.sheet_host).has("Start here"), "guide route did not open")
+	shell._clear_campaign_page()
 	shell.set_sheet_open(true)
 	for index in PAGES.size():
 		var page: VBoxContainer = PAGES[index].new()

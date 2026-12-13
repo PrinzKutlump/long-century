@@ -7,9 +7,26 @@ const MAX_SHEET_WIDTH := 420.0
 const ENGLISH = preload("res://ui/strings.en.translation")
 const ANDROID_LIFECYCLE = preload("res://app/android_lifecycle.gd")
 const NO_MARGINS := {"left": 0, "top": 0, "right": 0, "bottom": 0}
+const CAMPAIGN_PAGES := {
+	"dispatches": preload("res://ui/dispatch.gd"),
+	"guide": preload("res://ui/guide.gd"),
+	"news": preload("res://ui/news.gd"),
+	"ledger": preload("res://ui/ledger_page.gd"),
+}
+const CAMPAIGN_PAGE_LABELS := {
+	"dispatches": "GN_DISPATCHES",
+	"guide": "GN_GUIDE",
+	"news": "GN_CHRONICLE",
+	"ledger": "GN_LEDGER",
+}
 
 @export var map_scene: PackedScene
 @onready var sheet_host: VBoxContainer = $Sheet/Body/Scroll/SheetHost
+var _campaign_view: Dictionary
+var _campaign_page: Control
+var _event_card: Control
+
+signal campaign_choice_requested(option_id: String)
 
 
 func _ready() -> void:
@@ -19,12 +36,68 @@ func _ready() -> void:
 	$TopStrip/Gauges/DateLabel.text = tr("UI_DATE")
 	$TopStrip/Gauges/TreasuryLabel.text = tr("UI_TREASURY")
 	set_gauges(tr("UI_UNAVAILABLE"), tr("UI_UNAVAILABLE"))
-	$Rail/Menu.pressed.connect(func(): set_sheet_open(not $Sheet.visible))
+	$Rail/Menu.pressed.connect(_toggle_campaign_menu)
 	$Sheet/Body/Close.pressed.connect(func(): set_sheet_open(false))
 	resized.connect(_layout)
 	_layout()
 	if map_scene:
 		$Map/Viewport.add_child(map_scene.instantiate())
+
+
+func set_campaign_view(view: Dictionary) -> void:
+	_campaign_view = view
+	if is_instance_valid(_campaign_page) and _campaign_page.has_method("set_campaign_view"):
+		_campaign_page.set_campaign_view(view)
+	if is_instance_valid(_event_card) and _event_card.visible:
+		_show_campaign_decision()
+
+
+func _toggle_campaign_menu() -> void:
+	if $Sheet.visible:
+		set_sheet_open(false)
+		return
+	_clear_campaign_page()
+	var menu := VBoxContainer.new()
+	_campaign_page = menu
+	sheet_host.add_child(menu)
+	for page: String in CAMPAIGN_PAGES:
+		var button := Button.new()
+		button.text = tr(CAMPAIGN_PAGE_LABELS[page])
+		button.custom_minimum_size.y = 44
+		button.pressed.connect(open_campaign_page.bind(page))
+		menu.add_child(button)
+	set_sheet_open(true)
+
+
+func open_campaign_page(page: String) -> void:
+	if not CAMPAIGN_PAGES.has(page):
+		return
+	_clear_campaign_page()
+	_campaign_page = CAMPAIGN_PAGES[page].new()
+	sheet_host.add_child(_campaign_page)
+	if _campaign_page.has_method("set_campaign_view"):
+		_campaign_page.set_campaign_view(_campaign_view)
+	if page == "guide":
+		_campaign_page.show_coach("over", int(_campaign_view.get("month", 0)))
+	elif page == "dispatches":
+		_campaign_page.decision_requested.connect(_show_campaign_decision)
+	set_sheet_open(true)
+
+
+func _clear_campaign_page() -> void:
+	if is_instance_valid(_campaign_page):
+		sheet_host.remove_child(_campaign_page)
+		_campaign_page.queue_free()
+	_campaign_page = null
+
+
+func _show_campaign_decision() -> void:
+	if not is_instance_valid(_event_card):
+		_event_card = preload("res://ui/event_card.gd").new()
+		add_child(_event_card)
+		_event_card.choice_confirmed.connect(func(option_id: String): campaign_choice_requested.emit(option_id))
+	var decision: Variant = _campaign_view.get("decision")
+	_event_card.show_decision(decision if decision is Dictionary else {})
 
 
 func set_gauges(date_text: String, treasury_text: String) -> void:
