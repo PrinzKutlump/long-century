@@ -3,7 +3,7 @@
 Generated from docs/ledger/*.json by tools/ledger.py. Do not edit by hand.
 Rules: docs/DEV_WORKFLOW.md section 'Feature ledger'. Done rows stay forever for later audits.
 
-Totals: done 147, partial 25, missing 9, unverified 111, closed 3  (audited 2026-11-25)
+Totals: done 147, partial 25, missing 9, unverified 112, closed 3  (audited 2026-11-25)
 
 ## A. Devlet-i Aliyye asks (Ottoman 1911+ game) as carried into the Long Century
 
@@ -309,3 +309,4 @@ Totals: done 147, partial 25, missing 9, unverified 111, closed 3  (audited 2026
 | B270 | Port gap: Godot diplomacy stances (improve relations, alliance, guarantee, build influence, declare war) are disabled although the C# diplomacy orders are merged (DP0-DP3b). Route them from godot/ui/diplomacy_sheet.gd through the existing diplomacy command kind (Commands.cs:49). | unverified | from planner, port completeness sweep 13 Dec 2026 (owner ask via coordinator) |  |
 | B271 | Port gap: CampaignView has no diplomacy block (casus belli and facts), so the Godot diplomacy sheet never shows claims or relation facts. Add it from DiplomacyClaims.Claims and DiplomacyTreaties.Facts, as src/diplo.js cbsOf (179) and dipFacts (282) do. | unverified | from planner, port completeness sweep 13 Dec 2026 (owner ask via coordinator) |  |
 | B272 | Planner: port completeness sweep (owner ask via coordinator, 13 Dec 2026). Read-only sweep; clear gaps filed as B270 and B271; report in docs/audit/PORT_GAP_SWEEP.md. | unverified | from owner via coordinator, 13 Dec 2026 |  |
+| B273 | Port evaluateNationActions (src/ai.js:21, unused game-theory evaluator) to C# as a callable evaluator, JS fixture test first; wiring into AI decisions needs owner approval (ticket #1333, GD33) | unverified | from planner, owner yes via coordinator, 13 Dec 2026 |  |
