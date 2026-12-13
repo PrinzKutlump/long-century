@@ -1,6 +1,7 @@
 {
- "id": "B259",
- "ask": "Post-port deep audit, engine verification, overhaul and workflow plan (owner request #1281; plan in plans/post-port-plan-v2.md; starts only after the port completes)",
- "status": "unverified",
- "note": "from owner 13 Dec 2026, owner request #1281"
+  "id": "B259",
+  "ask": "Post-port deep audit, engine verification, overhaul and workflow plan (owner request #1281; plan in plans/post-port-plan-v2.md; starts only after the port completes)",
+  "status": "unverified",
+  "note": "from owner 13 Dec 2026, owner request #1281",
+  "waits": "Starts only after the Godot port completes (owner, 13 Dec). Planning ticket #1282 is closed. Plan file: plans/post-port-plan-v2.md."
 }

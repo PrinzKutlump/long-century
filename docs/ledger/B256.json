@@ -1,6 +1,8 @@
 {
- "id": "B256",
- "ask": "GD17g: test-build cheat command (+100 million treasury per press) in ExecCommand, split from #1071 (GD24c part 4); the Settings row from #1257 is already on main",
- "status": "unverified",
- "note": "from planner, split of #1071, 13 Dec 2026"
+  "id": "B256",
+  "ask": "GD17g: test-build cheat command (+100 million treasury per press) in ExecCommand, split from #1071 (GD24c part 4); the Settings row from #1257 is already on main",
+  "status": "done",
+  "note": "Cheat() in sim/LongCentury.Sim/Commands.cs adds 100 million per press in test builds (checked on main 13 Dec). Live Settings hook is #1280 (B258).",
+  "done": "2026-12-13",
+  "nosrc": true
 }
