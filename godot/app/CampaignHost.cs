@@ -1,6 +1,4 @@
 #nullable enable
-using System.IO;
-using System.IO.Compression;
 using Godot;
 using Godot.Collections;
 using LongCentury.Sim;
@@ -12,16 +10,18 @@ public partial class CampaignHost : Node
 
     public override void _Ready()
     {
-        // Frozen JS month zero, seed 7. Regenerate with tools/state_dump.mjs 7 0 --start and gzip -n.
-        using var resource = typeof(CampaignHost).Assembly.GetManifestResourceStream("Campaign1836")
-            ?? throw new FileNotFoundException("The January 1836 campaign was not embedded.");
-        using var archive = new GZipStream(resource, CompressionMode.Decompress);
-        using var reader = new StreamReader(archive);
-        _campaign = CommandBridge.FromCore(reader.ReadToEnd());
+        // NG4 (B268): month 0 comes from the C# new-game build; the JS snapshot stays embedded until the parity gate.
+        _campaign = new CommandBridge(State.NewGame(7));
         GetTree().NodeAdded += AttachScreen;
     }
 
     public override void _ExitTree() => GetTree().NodeAdded -= AttachScreen;
+
+    /// <summary>Starts a fresh campaign from the C# new-game build (NG3), for the title and the host test.</summary>
+    public void StartNewGame(int seed) => _campaign = new CommandBridge(State.NewGame(seed));
+
+    /// <summary>Canonical month-0 core hash, checked against the JS dump by the headless test.</summary>
+    public string GetCoreHash() => Canon.Sha256(_campaign.CoreText());
 
     public Dictionary GetCampaignView() => AsDictionary(_campaign.View());
 
