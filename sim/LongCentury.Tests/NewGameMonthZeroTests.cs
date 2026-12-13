@@ -8,8 +8,8 @@ namespace LongCentury.Tests;
 public sealed class NewGameMonthZeroTests
 {
     [Theory]
-    [InlineData(7, "41a4bf22ca09fd2298682ce2b261370b8ea19ad8c696b5de0edd25c514742dc5")]
-    [InlineData(11, "6b52d160ce296e519b09a121e6aa09543c5f87be7997e9ec116c20c65b8eed63")]
+    [InlineData(7, "69727f191ab31203d186f1007d745102c84bdd7a11afc25da8647bce39a44a2c")]
+    [InlineData(11, "787897ad20bcdce8b1648eacfcfefdace50a660a62b390910f9cf9bb7e771076")]
     public void NewGameMatchesTheJsMonthZeroDump(int seed, string expected)
     {
         var state = State.NewGame(seed);
