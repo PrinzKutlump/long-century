@@ -16,10 +16,11 @@ public static class Turn
         Steps.Ported["monthTick"] = (state, _) => Month(state);
         Steps.Ported["decMonth"] = (state, _) => History.AiDecisionsMonth(state);
         Steps.Ported["progMonth"] = (state, _) => ProgrammeMonth.Run(state);
+        ModernMonth.Register();
     }
 
     /// <summary>Makes sure the static constructor has registered this file's steps.</summary>
-    public static void Register() => ModernMonth.Register();
+    public static void Register() { }
 
     /// <summary>advanceCampaign (src/turn.js): the player's monthly advance around monthTick.</summary>
     public static bool AdvanceCampaign(State state, bool headless = true,
