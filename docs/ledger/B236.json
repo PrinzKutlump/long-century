@@ -1,0 +1,6 @@
+{
+ "id": "B236",
+ "ask": "GD17d-2 (modMonth): AI reform scoring and picking (modEval, modPlan, revolt and attack odds) ported to C#; split of the modMonth port",
+ "status": "unverified",
+ "note": "from planner, 13 Dec 2026"
+}

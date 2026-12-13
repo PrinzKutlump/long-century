@@ -3,7 +3,7 @@
 Generated from docs/ledger/*.json by tools/ledger.py. Do not edit by hand.
 Rules: docs/DEV_WORKFLOW.md section 'Feature ledger'. Done rows stay forever for later audits.
 
-Totals: done 106, partial 25, missing 9, unverified 121, closed 2  (audited 2026-11-25)
+Totals: done 106, partial 25, missing 9, unverified 125, closed 2  (audited 2026-11-25)
 
 ## A. Devlet-i Aliyye asks (Ottoman 1911+ game) as carried into the Long Century
 
@@ -277,3 +277,7 @@ Totals: done 106, partial 25, missing 9, unverified 121, closed 2  (audited 2026
 | B232 | GD28-live-3 (#1202): live nation sheet aims, ranking, credit and budget, held until #998; split of #1198 | unverified | from planner, 12 Dec |  |
 | B233 | GD17c-bridge: fixture-backed campaign command bridge for live port screens (split of #998, enables #1171-#1176) | unverified | from planner, 12 Dec |  |
 | B234 | GD17c-turn: Turn.cs advance follow-up after #1199 and #1186 merge (split of #998) | unverified | from planner, 12 Dec |  |
+| B235 | GD17d-1 (modMonth): reform table, costs, research status and inclusion helpers ported to C#; split of the modMonth port (parity month 21, seed 7) | unverified | from planner, 13 Dec 2026 |  |
+| B236 | GD17d-2 (modMonth): AI reform scoring and picking (modEval, modPlan, revolt and attack odds) ported to C#; split of the modMonth port | unverified | from planner, 13 Dec 2026 |  |
+| B237 | GD17d-3 (modMonth): monthly AI reform decision and Steps registration in C#; split of the modMonth port | unverified | from planner, 13 Dec 2026 |  |
+| B238 | GD17d-4 (modMonth): westernising card path (modWestOk, modWestDo, player card) ported to C#; split of the modMonth port | unverified | from planner, 13 Dec 2026 |  |
