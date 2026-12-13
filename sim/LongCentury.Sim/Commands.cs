@@ -1,6 +1,7 @@
 #nullable enable
 using System;
 using System.Collections.Generic;
+using System.Linq;
 
 namespace LongCentury.Sim;
 
@@ -43,6 +44,10 @@ public static class Commands
             "rail" or "factory" or "building" or "queue" => Build(state, country, command),
             "reform" => Politics.ModernisationOrder(state, country, command.Get("reform") as string),
             "programme" => Programmes.Order(state, country, command),
+            "recruit" => Military.Recruit(state, country, Js.Str(command.Get("unit")), Js.Str(command.Get("province"))),
+            "theatre" => TheatreOrder(state, country, command),
+            "works" => WorksOrder(state, country, command),
+            "agenda" => AgendaOrder(state, country, command),
             _ => Refuse("Unknown campaign order."),
         };
 
@@ -184,4 +189,40 @@ public static class Commands
     }
 
     private static JsObject Refuse(string reason) => new() { ["ok"] = false, ["why"] = reason };
+
+    private static readonly string[] Stances = ["attack", "probe", "hold", "dig", "fall", "garr"];
+
+    /// <summary>thSet with the thst/thob/thit/thpr handlers (src/ui6.js 291-298): set a theatre's orders for the issuing nation.</summary>
+    private static JsObject TheatreOrder(State state, JsObject country, JsObject command)
+    {
+        if (command.Get("region") is not string region || Tables.Get("REGION") is not JsObject regions ||
+            !regions.ContainsKey(region)) return Refuse("Unknown theatre region.");
+        var stance = command.Get("stance") as string;
+        if (stance != null && Array.IndexOf(Stances, stance) < 0) return Refuse("Unknown stance.");
+
+        var theatre = Theatre.Get(state, Js.Str(country.Get("tag")), region, make: true)!;
+        if (stance != null)
+        {
+            if (stance == "fall" || Js.StrictEquals(theatre.Get("st"), "fall")) theatre["ob"] = "";
+            theatre["st"] = stance;
+        }
+        if (command.Get("objective") is string objective) theatre["ob"] = objective;
+        if (command.Get("intensity") is double intensity && double.IsFinite(intensity)) theatre["it"] = intensity;
+        if (command.Get("priority") is double priority && double.IsFinite(priority)) theatre["pr"] = priority;
+        theatre["set"] = 1.0;
+        return new JsObject { ["ok"] = true };
+    }
+
+    /// <summary>startGW (src/build.js 175): begin a great work; GwStart owns the conditions and the text.</summary>
+    private static JsObject WorksOrder(State state, JsObject country, JsObject command)
+    {
+        if (command.Get("id") is not string id ||
+            !Tables.List("GW").Any(row => Js.StrictEquals(((JsObject)row!).Get("id"), id)))
+            return Refuse("Unknown great work.");
+        return Buildings.GwStart(state, country, id);
+    }
+
+    /// <summary>beginAgenda (src/campaign.js 45): start the next twelve-month agenda; the priority is optional.</summary>
+    private static JsObject AgendaOrder(State state, JsObject country, JsObject command) =>
+        new() { ["ok"] = true, ["agenda"] = Campaign.BeginAgenda(state, country, command.Get("priority") as string) };
 }
