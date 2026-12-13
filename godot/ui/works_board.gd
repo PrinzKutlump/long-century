@@ -11,7 +11,6 @@ var _candidates: Array[Dictionary] = []
 var _review_rows: Array = []
 var _preview: Callable
 var _exec_command: Callable
-var _bridge: Object
 var _status := ""
 var _treasury := 0.0
 var _current_kind := ""
@@ -39,11 +38,7 @@ func configure(preview: Callable, exec_command: Callable) -> void:
 
 ## The campaign bridge exposes preview(basket) and apply(command); apply returns a fresh view.
 func configure_bridge(bridge: Object) -> void:
-	_bridge = bridge
-	_preview = Callable(bridge, "preview")
-	_exec_command = Callable(bridge, "apply")
-	_basket.clear()
-	_changed()
+	configure(Callable(bridge, "preview"), Callable(bridge, "apply"))
 
 
 func set_candidates(candidates: Array[Dictionary], treasury: float) -> void:
