@@ -25,6 +25,35 @@ jobs:
           git diff --exit-code -- sim/LongCentury.Tests/seed7.txt
           dotnet test sim/LongCentury.Tests/LongCentury.Tests.csproj --configuration Release
 
+  campaign-timing:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: '9.0.x'
+      - name: Generate the seed-7 January 1936 checkpoint
+        env:
+          LC_BUILD: dist/long-century.html
+        run: |
+          node build.mjs
+          node --input-type=module - "$RUNNER_TEMP/campaign-1936.json" <<'JS'
+          import { writeFileSync } from "node:fs";
+          import { coreText, runDump } from "./tools/state_dump.mjs";
+          runDump({ seed: 7, player: "SWI", months: 1200 }, (month, save) => {
+            if (month === 1200) writeFileSync(process.argv[2], coreText(save));
+          });
+          JS
+      - name: Verify the campaign view and report monthly timing
+        run: |
+          LC_CAMPAIGN_1936="$RUNNER_TEMP/campaign-1936.json" \
+            dotnet test sim/LongCentury.Tests/LongCentury.Tests.csproj --configuration Release \
+            --filter FullyQualifiedName~CampaignViewTests --logger "console;verbosity=normal"
+
   android:
     runs-on: ubuntu-24.04
     timeout-minutes: 20

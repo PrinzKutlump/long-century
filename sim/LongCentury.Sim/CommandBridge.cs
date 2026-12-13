@@ -2,9 +2,7 @@
 namespace LongCentury.Sim;
 
 /// <summary>
-/// One entry point for the Godot screens before the live CampaignView (#998): a fixture-backed state, the frozen
-/// campaign view (src/turn.js campaignView) and the single ExecCommand order route. Screens read <see cref="View"/>
-/// and send every order through <see cref="Apply"/>; they never touch the state itself.
+/// Exposes the campaign view and command route to Godot screens using an active state or a loaded fixture.
 /// </summary>
 public sealed class CommandBridge
 {
@@ -15,25 +13,8 @@ public sealed class CommandBridge
     /// <summary>Builds the bridge from a core state dump (the fixture), as tools/state_dump.mjs writes it.</summary>
     public static CommandBridge FromCore(string coreJson) => new(State.FromCore(coreJson));
 
-    /// <summary>
-    /// campaignView() from src/turn.js: the frozen screen snapshot. A fresh copy each call, so a screen cannot change
-    /// the campaign through it. Null when no player is set.
-    /// </summary>
-    public JsObject? View()
-    {
-        if (_state.Player is not string player || _state.Nations.Get(player) is not JsObject country)
-            return null;
-
-        var view = new JsObject
-        {
-            ["month"] = (double)_state.T,
-            ["country"] = country.Get("tag"),
-            ["name"] = country.Get("n"),
-            ["treasury"] = country.Get("tr"),
-        };
-        CampaignNewsView.Populate(_state, view);
-        return view;
-    }
+    /// <summary>Returns a fresh snapshot of the current campaign, or null when no player is set.</summary>
+    public JsObject? View() => CampaignView.ToScreenData(_state);
 
     /// <summary>issueCampaignCommand(actor): the month and next serial for a new order.</summary>
     public JsObject Issue(string? actor = null) => Commands.IssueCampaignCommand(_state, actor);
