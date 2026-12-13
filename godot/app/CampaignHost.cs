@@ -1,6 +1,4 @@
 #nullable enable
-using System.IO;
-using System.IO.Compression;
 using Godot;
 using Godot.Collections;
 using LongCentury.Sim;
@@ -12,18 +10,18 @@ public partial class CampaignHost : Node
 
     public override void _Ready()
     {
-        // Frozen JS month zero, seed 7. Regenerate with tools/state_dump.mjs 7 0 --start and gzip -n.
-        using var resource = typeof(CampaignHost).Assembly.GetManifestResourceStream("Campaign1836")
-            ?? throw new FileNotFoundException("The January 1836 campaign was not embedded.");
-        using var archive = new GZipStream(resource, CompressionMode.Decompress);
-        using var reader = new StreamReader(archive);
-        _campaign = CommandBridge.FromCore(reader.ReadToEnd());
+        // NG4 (#1322): the campaign is a C# month-0 state. The embedded Jan 1836 snapshot stays in the assembly
+        // until the parity gate passes, but New game no longer reads it.
+        _campaign = new CommandBridge(State.NewGame(7));
         GetTree().NodeAdded += AttachScreen;
     }
 
     public override void _ExitTree() => GetTree().NodeAdded -= AttachScreen;
 
     public Dictionary GetCampaignView() => AsDictionary(_campaign.View());
+
+    /// <summary>The canonical core text of the live campaign (docs/PARITY.md), for the headless host test.</summary>
+    public string GetCampaignCore() => _campaign.CoreText();
 
     private void AttachScreen(Node screen)
     {

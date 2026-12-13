@@ -16,6 +16,9 @@ public sealed class CommandBridge
     /// <summary>Returns a fresh snapshot of the current campaign, or null when no player is set.</summary>
     public JsObject? View() => CampaignView.ToScreenData(_state);
 
+    /// <summary>The canonical core text of the live state (docs/PARITY.md), for the headless Godot host test.</summary>
+    public string CoreText() => _state.CoreText();
+
     /// <summary>issueCampaignCommand(actor): the month and next serial for a new order.</summary>
     public JsObject Issue(string? actor = null) => Commands.IssueCampaignCommand(_state, actor);
 

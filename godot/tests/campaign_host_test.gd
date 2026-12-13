@@ -18,6 +18,14 @@ func _run() -> void:
 	if not before.has("treasury"):
 		_fail("campaign was not loaded")
 		return
+	var core: String = str(host.call("GetCampaignCore"))
+	if core.sha256_text() != "69727f191ab31203d186f1007d745102c84bdd7a11afc25da8647bce39a44a2c":
+		_fail("new game is not the C# seed-7 month 0")
+		return
+	var parsed: Variant = JSON.parse_string(core)
+	if not parsed is Dictionary or int(parsed.get("t", -1)) != 0:
+		_fail("new game did not start at month 0")
+		return
 	var settings := current_scene.find_child("Settings", true, false) as Button
 	if settings == null:
 		_fail("Settings button was not found")
