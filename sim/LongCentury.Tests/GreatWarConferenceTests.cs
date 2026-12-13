@@ -32,7 +32,7 @@ public sealed class GreatWarConferenceTests
     }
     [Theory]
     [InlineData(true, 5000, 5000.0, 1000.0, -80.0, "The reconstruction proposal was refused. Existing peace terms stand.")]
-    [InlineData(false, 9000, 4000.0, 6000.0, 25.0, "The conference agrees on Â£5.0k in reconstruction aid and a six-year truce.")]
+    [InlineData(false, 9000, 4000.0, 6000.0, 25.0, "The conference agrees on £5.0k in reconstruction aid and a six-year truce.")]
     public void RebuildPaysAidOrIsRefused(bool hostile, double tr, double winTr, double loseTr, double relation,
         string message)
     {
