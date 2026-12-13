@@ -154,6 +154,15 @@ public static class Regional
 #pragma warning restore CA2255
     internal static void RegisterWichaleAndBrazilDispatches()
     {
+        // src/history.js:6-11 historicalAdvice.wichale: sign only with Italy friendly and a reserve in hand.
+        History.AdviceById["wichale"] = (_, country) =>
+        {
+            var relations = country.Get("rel") is JsObject rel ? Js.Or0(rel.Get(SardiniaSeat)) : 0;
+            return relations >= 10 && Js.Num(country.Get("tr")) >= Events.IncOf(country)
+                ? new History.Advice(0, "Italy is a valued partner and the treasury has a reserve.")
+                : new History.Advice(1, "The cabinet values freedom of action more than closer ties on these terms.");
+        };
+
         History.RegisterDispatch("wichale", EthiopiaSeat, "The Treaty of Wichalē",
             "The choice is whether to enter a treaty with Italy or keep negotiations informal.",
             "The 1889 treaty's Amharic and Italian texts differed over the role of Italy in Ethiopian foreign relations.",
