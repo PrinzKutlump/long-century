@@ -1,0 +1,2011 @@
+[
+ {
+  "name": "short horizon",
+  "horizon": "short",
+  "weights": {
+   "money": 1,
+   "welfare": 1,
+   "legitimacy": 1,
+   "autonomy": 1,
+   "prestige": 1
+  },
+  "rivalWeights": null,
+  "actions": [
+   {
+    "id": "b",
+    "legal": true,
+    "effects": {
+     "short": {
+      "money": 2
+     }
+    }
+   },
+   {
+    "id": "a",
+    "legal": true,
+    "effects": {
+     "short": {
+      "money": 1
+     }
+    }
+   }
+  ],
+  "result": {
+   "horizon": "short",
+   "options": [
+    {
+     "id": "b",
+     "payoffs": {
+      "short": {
+       "score": 2,
+       "effects": {
+        "money": 2,
+        "welfare": 0,
+        "legitimacy": 0,
+        "autonomy": 0,
+        "prestige": 0
+       },
+       "reply": null
+      },
+      "medium": {
+       "score": 0,
+       "effects": {
+        "money": 0,
+        "welfare": 0,
+        "legitimacy": 0,
+        "autonomy": 0,
+        "prestige": 0
+       },
+       "reply": null
+      },
+      "long": {
+       "score": 0,
+       "effects": {
+        "money": 0,
+        "welfare": 0,
+        "legitimacy": 0,
+        "autonomy": 0,
+        "prestige": 0
+       },
+       "reply": null
+      }
+     }
+    },
+    {
+     "id": "a",
+     "payoffs": {
+      "short": {
+       "score": 1,
+       "effects": {
+        "money": 1,
+        "welfare": 0,
+        "legitimacy": 0,
+        "autonomy": 0,
+        "prestige": 0
+       },
+       "reply": null
+      },
+      "medium": {
+       "score": 0,
+       "effects": {
+        "money": 0,
+        "welfare": 0,
+        "legitimacy": 0,
+        "autonomy": 0,
+        "prestige": 0
+       },
+       "reply": null
+      },
+      "long": {
+       "score": 0,
+       "effects": {
+        "money": 0,
+        "welfare": 0,
+        "legitimacy": 0,
+        "autonomy": 0,
+        "prestige": 0
+       },
+       "reply": null
+      }
+     }
+    },
+    {
+     "id": "wait",
+     "payoffs": {
+      "short": {
+       "score": 0,
+       "effects": {},
+       "reply": null
+      },
+      "medium": {
+       "score": 0,
+       "effects": {},
+       "reply": null
+      },
+      "long": {
+       "score": 0,
+       "effects": {},
+       "reply": null
+      }
+     }
+    }
+   ],
+   "pick": {
+    "id": "b",
+    "payoffs": {
+     "short": {
+      "score": 2,
+      "effects": {
+       "money": 2,
+       "welfare": 0,
+       "legitimacy": 0,
+       "autonomy": 0,
+       "prestige": 0
+      },
+      "reply": null
+     },
+     "medium": {
+      "score": 0,
+      "effects": {
+       "money": 0,
+       "welfare": 0,
+       "legitimacy": 0,
+       "autonomy": 0,
+       "prestige": 0
+      },
+      "reply": null
+     },
+     "long": {
+      "score": 0,
+      "effects": {
+       "money": 0,
+       "welfare": 0,
+       "legitimacy": 0,
+       "autonomy": 0,
+       "prestige": 0
+      },
+      "reply": null
+     }
+    }
+   },
+   "runnerUp": {
+    "id": "a",
+    "payoffs": {
+     "short": {
+      "score": 1,
+      "effects": {
+       "money": 1,
+       "welfare": 0,
+       "legitimacy": 0,
+       "autonomy": 0,
+       "prestige": 0
+      },
+      "reply": null
+     },
+     "medium": {
+      "score": 0,
+      "effects": {
+       "money": 0,
+       "welfare": 0,
+       "legitimacy": 0,
+       "autonomy": 0,
+       "prestige": 0
+      },
+      "reply": null
+     },
+     "long": {
+      "score": 0,
+      "effects": {
+       "money": 0,
+       "welfare": 0,
+       "legitimacy": 0,
+       "autonomy": 0,
+       "prestige": 0
+      },
+      "reply": null
+     }
+    }
+   },
+   "reversal": {
+    "challenger": "a",
+    "utilityGainToTie": 1,
+    "winsTie": true
+   }
+  }
+ },
+ {
+  "name": "medium horizon flips the pick",
+  "horizon": "medium",
+  "weights": {
+   "money": 1,
+   "welfare": 1,
+   "legitimacy": 1,
+   "autonomy": 1,
+   "prestige": 1
+  },
+  "rivalWeights": null,
+  "actions": [
+   {
+    "id": "b",
+    "legal": true,
+    "effects": {
+     "short": {
+      "money": 2
+     },
+     "medium": {
+      "money": 0.5
+     }
+    }
+   },
+   {
+    "id": "a",
+    "legal": true,
+    "effects": {
+     "short": {
+      "money": 1
+     },
+     "medium": {
+      "money": 3
+     }
+    }
+   }
+  ],
+  "result": {
+   "horizon": "medium",
+   "options": [
+    {
+     "id": "a",
+     "payoffs": {
+      "short": {
+       "score": 1,
+       "effects": {
+        "money": 1,
+        "welfare": 0,
+        "legitimacy": 0,
+        "autonomy": 0,
+        "prestige": 0
+       },
+       "reply": null
+      },
+      "medium": {
+       "score": 3,
+       "effects": {
+        "money": 3,
+        "welfare": 0,
+        "legitimacy": 0,
+        "autonomy": 0,
+        "prestige": 0
+       },
+       "reply": null
+      },
+      "long": {
+       "score": 0,
+       "effects": {
+        "money": 0,
+        "welfare": 0,
+        "legitimacy": 0,
+        "autonomy": 0,
+        "prestige": 0
+       },
+       "reply": null
+      }
+     }
+    },
+    {
+     "id": "b",
+     "payoffs": {
+      "short": {
+       "score": 2,
+       "effects": {
+        "money": 2,
+        "welfare": 0,
+        "legitimacy": 0,
+        "autonomy": 0,
+        "prestige": 0
+       },
+       "reply": null
+      },
+      "medium": {
+       "score": 0.5,
+       "effects": {
+        "money": 0.5,
+        "welfare": 0,
+        "legitimacy": 0,
+        "autonomy": 0,
+        "prestige": 0
+       },
+       "reply": null
+      },
+      "long": {
+       "score": 0,
+       "effects": {
+        "money": 0,
+        "welfare": 0,
+        "legitimacy": 0,
+        "autonomy": 0,
+        "prestige": 0
+       },
+       "reply": null
+      }
+     }
+    },
+    {
+     "id": "wait",
+     "payoffs": {
+      "short": {
+       "score": 0,
+       "effects": {},
+       "reply": null
+      },
+      "medium": {
+       "score": 0,
+       "effects": {},
+       "reply": null
+      },
+      "long": {
+       "score": 0,
+       "effects": {},
+       "reply": null
+      }
+     }
+    }
+   ],
+   "pick": {
+    "id": "a",
+    "payoffs": {
+     "short": {
+      "score": 1,
+      "effects": {
+       "money": 1,
+       "welfare": 0,
+       "legitimacy": 0,
+       "autonomy": 0,
+       "prestige": 0
+      },
+      "reply": null
+     },
+     "medium": {
+      "score": 3,
+      "effects": {
+       "money": 3,
+       "welfare": 0,
+       "legitimacy": 0,
+       "autonomy": 0,
+       "prestige": 0
+      },
+      "reply": null
+     },
+     "long": {
+      "score": 0,
+      "effects": {
+       "money": 0,
+       "welfare": 0,
+       "legitimacy": 0,
+       "autonomy": 0,
+       "prestige": 0
+      },
+      "reply": null
+     }
+    }
+   },
+   "runnerUp": {
+    "id": "b",
+    "payoffs": {
+     "short": {
+      "score": 2,
+      "effects": {
+       "money": 2,
+       "welfare": 0,
+       "legitimacy": 0,
+       "autonomy": 0,
+       "prestige": 0
+      },
+      "reply": null
+     },
+     "medium": {
+      "score": 0.5,
+      "effects": {
+       "money": 0.5,
+       "welfare": 0,
+       "legitimacy": 0,
+       "autonomy": 0,
+       "prestige": 0
+      },
+      "reply": null
+     },
+     "long": {
+      "score": 0,
+      "effects": {
+       "money": 0,
+       "welfare": 0,
+       "legitimacy": 0,
+       "autonomy": 0,
+       "prestige": 0
+      },
+      "reply": null
+     }
+    }
+   },
+   "reversal": {
+    "challenger": "b",
+    "utilityGainToTie": 2.5,
+    "winsTie": false
+   }
+  }
+ },
+ {
+  "name": "long horizon with rival weights",
+  "horizon": "long",
+  "weights": {
+   "money": 1,
+   "welfare": 1,
+   "legitimacy": 1,
+   "autonomy": 1,
+   "prestige": 1
+  },
+  "rivalWeights": {
+   "money": 2,
+   "welfare": 1,
+   "legitimacy": 0,
+   "autonomy": 0,
+   "prestige": 0
+  },
+  "actions": [
+   {
+    "id": "a",
+    "legal": true,
+    "effects": {
+     "long": {
+      "prestige": 1
+     }
+    },
+    "replies": [
+     {
+      "id": "x",
+      "legal": true,
+      "rival": {
+       "short": {
+        "money": 1
+       }
+      },
+      "actor": {
+       "short": {
+        "welfare": 2
+       }
+      }
+     },
+     {
+      "id": "y",
+      "legal": true,
+      "rival": {
+       "short": {
+        "money": 3
+       }
+      },
+      "actor": {
+       "short": {
+        "welfare": 4
+       }
+      }
+     }
+    ]
+   }
+  ],
+  "result": {
+   "horizon": "long",
+   "options": [
+    {
+     "id": "a",
+     "payoffs": {
+      "short": {
+       "score": 4,
+       "effects": {
+        "money": 0,
+        "welfare": 4,
+        "legitimacy": 0,
+        "autonomy": 0,
+        "prestige": 0
+       },
+       "reply": "y"
+      },
+      "medium": {
+       "score": 0,
+       "effects": {
+        "money": 0,
+        "welfare": 0,
+        "legitimacy": 0,
+        "autonomy": 0,
+        "prestige": 0
+       },
+       "reply": "x"
+      },
+      "long": {
+       "score": 1,
+       "effects": {
+        "money": 0,
+        "welfare": 0,
+        "legitimacy": 0,
+        "autonomy": 0,
+        "prestige": 1
+       },
+       "reply": "x"
+      }
+     }
+    },
+    {
+     "id": "wait",
+     "payoffs": {
+      "short": {
+       "score": 0,
+       "effects": {},
+       "reply": null
+      },
+      "medium": {
+       "score": 0,
+       "effects": {},
+       "reply": null
+      },
+      "long": {
+       "score": 0,
+       "effects": {},
+       "reply": null
+      }
+     }
+    }
+   ],
+   "pick": {
+    "id": "a",
+    "payoffs": {
+     "short": {
+      "score": 4,
+      "effects": {
+       "money": 0,
+       "welfare": 4,
+       "legitimacy": 0,
+       "autonomy": 0,
+       "prestige": 0
+      },
+      "reply": "y"
+     },
+     "medium": {
+      "score": 0,
+      "effects": {
+       "money": 0,
+       "welfare": 0,
+       "legitimacy": 0,
+       "autonomy": 0,
+       "prestige": 0
+      },
+      "reply": "x"
+     },
+     "long": {
+      "score": 1,
+      "effects": {
+       "money": 0,
+       "welfare": 0,
+       "legitimacy": 0,
+       "autonomy": 0,
+       "prestige": 1
+      },
+      "reply": "x"
+     }
+    }
+   },
+   "runnerUp": {
+    "id": "wait",
+    "payoffs": {
+     "short": {
+      "score": 0,
+      "effects": {},
+      "reply": null
+     },
+     "medium": {
+      "score": 0,
+      "effects": {},
+      "reply": null
+     },
+     "long": {
+      "score": 0,
+      "effects": {},
+      "reply": null
+     }
+    }
+   },
+   "reversal": {
+    "challenger": "wait",
+    "utilityGainToTie": 1,
+    "winsTie": true
+   }
+  }
+ },
+ {
+  "name": "wait wins the tie",
+  "horizon": "short",
+  "weights": {
+   "money": 1,
+   "welfare": 1,
+   "legitimacy": 1,
+   "autonomy": 1,
+   "prestige": 1
+  },
+  "rivalWeights": null,
+  "actions": [
+   {
+    "id": "aa",
+    "legal": true,
+    "effects": {
+     "short": {
+      "money": 0
+     }
+    }
+   }
+  ],
+  "result": {
+   "horizon": "short",
+   "options": [
+    {
+     "id": "wait",
+     "payoffs": {
+      "short": {
+       "score": 0,
+       "effects": {},
+       "reply": null
+      },
+      "medium": {
+       "score": 0,
+       "effects": {},
+       "reply": null
+      },
+      "long": {
+       "score": 0,
+       "effects": {},
+       "reply": null
+      }
+     }
+    },
+    {
+     "id": "aa",
+     "payoffs": {
+      "short": {
+       "score": 0,
+       "effects": {
+        "money": 0,
+        "welfare": 0,
+        "legitimacy": 0,
+        "autonomy": 0,
+        "prestige": 0
+       },
+       "reply": null
+      },
+      "medium": {
+       "score": 0,
+       "effects": {
+        "money": 0,
+        "welfare": 0,
+        "legitimacy": 0,
+        "autonomy": 0,
+        "prestige": 0
+       },
+       "reply": null
+      },
+      "long": {
+       "score": 0,
+       "effects": {
+        "money": 0,
+        "welfare": 0,
+        "legitimacy": 0,
+        "autonomy": 0,
+        "prestige": 0
+       },
+       "reply": null
+      }
+     }
+    }
+   ],
+   "pick": {
+    "id": "wait",
+    "payoffs": {
+     "short": {
+      "score": 0,
+      "effects": {},
+      "reply": null
+     },
+     "medium": {
+      "score": 0,
+      "effects": {},
+      "reply": null
+     },
+     "long": {
+      "score": 0,
+      "effects": {},
+      "reply": null
+     }
+    }
+   },
+   "runnerUp": {
+    "id": "aa",
+    "payoffs": {
+     "short": {
+      "score": 0,
+      "effects": {
+       "money": 0,
+       "welfare": 0,
+       "legitimacy": 0,
+       "autonomy": 0,
+       "prestige": 0
+      },
+      "reply": null
+     },
+     "medium": {
+      "score": 0,
+      "effects": {
+       "money": 0,
+       "welfare": 0,
+       "legitimacy": 0,
+       "autonomy": 0,
+       "prestige": 0
+      },
+      "reply": null
+     },
+     "long": {
+      "score": 0,
+      "effects": {
+       "money": 0,
+       "welfare": 0,
+       "legitimacy": 0,
+       "autonomy": 0,
+       "prestige": 0
+      },
+      "reply": null
+     }
+    }
+   },
+   "reversal": {
+    "challenger": "aa",
+    "utilityGainToTie": 0,
+    "winsTie": false
+   }
+  }
+ },
+ {
+  "name": "counterparty reply choice",
+  "horizon": "short",
+  "weights": {
+   "money": 1,
+   "welfare": 1,
+   "legitimacy": 1,
+   "autonomy": 1,
+   "prestige": 1
+  },
+  "rivalWeights": null,
+  "actions": [
+   {
+    "id": "a",
+    "legal": true,
+    "effects": {
+     "short": {
+      "money": 1
+     }
+    },
+    "replies": [
+     {
+      "id": "x",
+      "legal": true,
+      "rival": {
+       "short": {
+        "money": 1
+       }
+      },
+      "actor": {
+       "short": {
+        "welfare": 2
+       }
+      }
+     },
+     {
+      "id": "y",
+      "legal": true,
+      "rival": {
+       "short": {
+        "money": 3
+       }
+      },
+      "actor": {
+       "short": {
+        "welfare": 9
+       }
+      }
+     },
+     {
+      "id": "z",
+      "legal": true,
+      "rival": {
+       "short": {
+        "money": 3
+       }
+      },
+      "actor": {
+       "short": {
+        "welfare": 4
+       }
+      }
+     }
+    ]
+   }
+  ],
+  "result": {
+   "horizon": "short",
+   "options": [
+    {
+     "id": "a",
+     "payoffs": {
+      "short": {
+       "score": 10,
+       "effects": {
+        "money": 1,
+        "welfare": 9,
+        "legitimacy": 0,
+        "autonomy": 0,
+        "prestige": 0
+       },
+       "reply": "y"
+      },
+      "medium": {
+       "score": 0,
+       "effects": {
+        "money": 0,
+        "welfare": 0,
+        "legitimacy": 0,
+        "autonomy": 0,
+        "prestige": 0
+       },
+       "reply": "x"
+      },
+      "long": {
+       "score": 0,
+       "effects": {
+        "money": 0,
+        "welfare": 0,
+        "legitimacy": 0,
+        "autonomy": 0,
+        "prestige": 0
+       },
+       "reply": "x"
+      }
+     }
+    },
+    {
+     "id": "wait",
+     "payoffs": {
+      "short": {
+       "score": 0,
+       "effects": {},
+       "reply": null
+      },
+      "medium": {
+       "score": 0,
+       "effects": {},
+       "reply": null
+      },
+      "long": {
+       "score": 0,
+       "effects": {},
+       "reply": null
+      }
+     }
+    }
+   ],
+   "pick": {
+    "id": "a",
+    "payoffs": {
+     "short": {
+      "score": 10,
+      "effects": {
+       "money": 1,
+       "welfare": 9,
+       "legitimacy": 0,
+       "autonomy": 0,
+       "prestige": 0
+      },
+      "reply": "y"
+     },
+     "medium": {
+      "score": 0,
+      "effects": {
+       "money": 0,
+       "welfare": 0,
+       "legitimacy": 0,
+       "autonomy": 0,
+       "prestige": 0
+      },
+      "reply": "x"
+     },
+     "long": {
+      "score": 0,
+      "effects": {
+       "money": 0,
+       "welfare": 0,
+       "legitimacy": 0,
+       "autonomy": 0,
+       "prestige": 0
+      },
+      "reply": "x"
+     }
+    }
+   },
+   "runnerUp": {
+    "id": "wait",
+    "payoffs": {
+     "short": {
+      "score": 0,
+      "effects": {},
+      "reply": null
+     },
+     "medium": {
+      "score": 0,
+      "effects": {},
+      "reply": null
+     },
+     "long": {
+      "score": 0,
+      "effects": {},
+      "reply": null
+     }
+    }
+   },
+   "reversal": {
+    "challenger": "wait",
+    "utilityGainToTie": 10,
+    "winsTie": true
+   }
+  }
+ },
+ {
+  "name": "runner up gains a tie with a lower id",
+  "horizon": "short",
+  "weights": {
+   "money": 1,
+   "welfare": 1,
+   "legitimacy": 1,
+   "autonomy": 1,
+   "prestige": 1
+  },
+  "rivalWeights": null,
+  "actions": [
+   {
+    "id": "b",
+    "legal": true,
+    "effects": {
+     "short": {
+      "money": 2
+     }
+    }
+   },
+   {
+    "id": "a",
+    "legal": true,
+    "effects": {
+     "short": {
+      "money": 1
+     }
+    }
+   }
+  ],
+  "result": {
+   "horizon": "short",
+   "options": [
+    {
+     "id": "b",
+     "payoffs": {
+      "short": {
+       "score": 2,
+       "effects": {
+        "money": 2,
+        "welfare": 0,
+        "legitimacy": 0,
+        "autonomy": 0,
+        "prestige": 0
+       },
+       "reply": null
+      },
+      "medium": {
+       "score": 0,
+       "effects": {
+        "money": 0,
+        "welfare": 0,
+        "legitimacy": 0,
+        "autonomy": 0,
+        "prestige": 0
+       },
+       "reply": null
+      },
+      "long": {
+       "score": 0,
+       "effects": {
+        "money": 0,
+        "welfare": 0,
+        "legitimacy": 0,
+        "autonomy": 0,
+        "prestige": 0
+       },
+       "reply": null
+      }
+     }
+    },
+    {
+     "id": "a",
+     "payoffs": {
+      "short": {
+       "score": 1,
+       "effects": {
+        "money": 1,
+        "welfare": 0,
+        "legitimacy": 0,
+        "autonomy": 0,
+        "prestige": 0
+       },
+       "reply": null
+      },
+      "medium": {
+       "score": 0,
+       "effects": {
+        "money": 0,
+        "welfare": 0,
+        "legitimacy": 0,
+        "autonomy": 0,
+        "prestige": 0
+       },
+       "reply": null
+      },
+      "long": {
+       "score": 0,
+       "effects": {
+        "money": 0,
+        "welfare": 0,
+        "legitimacy": 0,
+        "autonomy": 0,
+        "prestige": 0
+       },
+       "reply": null
+      }
+     }
+    },
+    {
+     "id": "wait",
+     "payoffs": {
+      "short": {
+       "score": 0,
+       "effects": {},
+       "reply": null
+      },
+      "medium": {
+       "score": 0,
+       "effects": {},
+       "reply": null
+      },
+      "long": {
+       "score": 0,
+       "effects": {},
+       "reply": null
+      }
+     }
+    }
+   ],
+   "pick": {
+    "id": "b",
+    "payoffs": {
+     "short": {
+      "score": 2,
+      "effects": {
+       "money": 2,
+       "welfare": 0,
+       "legitimacy": 0,
+       "autonomy": 0,
+       "prestige": 0
+      },
+      "reply": null
+     },
+     "medium": {
+      "score": 0,
+      "effects": {
+       "money": 0,
+       "welfare": 0,
+       "legitimacy": 0,
+       "autonomy": 0,
+       "prestige": 0
+      },
+      "reply": null
+     },
+     "long": {
+      "score": 0,
+      "effects": {
+       "money": 0,
+       "welfare": 0,
+       "legitimacy": 0,
+       "autonomy": 0,
+       "prestige": 0
+      },
+      "reply": null
+     }
+    }
+   },
+   "runnerUp": {
+    "id": "a",
+    "payoffs": {
+     "short": {
+      "score": 1,
+      "effects": {
+       "money": 1,
+       "welfare": 0,
+       "legitimacy": 0,
+       "autonomy": 0,
+       "prestige": 0
+      },
+      "reply": null
+     },
+     "medium": {
+      "score": 0,
+      "effects": {
+       "money": 0,
+       "welfare": 0,
+       "legitimacy": 0,
+       "autonomy": 0,
+       "prestige": 0
+      },
+      "reply": null
+     },
+     "long": {
+      "score": 0,
+      "effects": {
+       "money": 0,
+       "welfare": 0,
+       "legitimacy": 0,
+       "autonomy": 0,
+       "prestige": 0
+      },
+      "reply": null
+     }
+    }
+   },
+   "reversal": {
+    "challenger": "a",
+    "utilityGainToTie": 1,
+    "winsTie": true
+   }
+  }
+ },
+ {
+  "name": "runner up loses a tie with a higher id",
+  "horizon": "short",
+  "weights": {
+   "money": 1,
+   "welfare": 1,
+   "legitimacy": 1,
+   "autonomy": 1,
+   "prestige": 1
+  },
+  "rivalWeights": null,
+  "actions": [
+   {
+    "id": "a",
+    "legal": true,
+    "effects": {
+     "short": {
+      "money": 2
+     }
+    }
+   },
+   {
+    "id": "b",
+    "legal": true,
+    "effects": {
+     "short": {
+      "money": 1
+     }
+    }
+   }
+  ],
+  "result": {
+   "horizon": "short",
+   "options": [
+    {
+     "id": "a",
+     "payoffs": {
+      "short": {
+       "score": 2,
+       "effects": {
+        "money": 2,
+        "welfare": 0,
+        "legitimacy": 0,
+        "autonomy": 0,
+        "prestige": 0
+       },
+       "reply": null
+      },
+      "medium": {
+       "score": 0,
+       "effects": {
+        "money": 0,
+        "welfare": 0,
+        "legitimacy": 0,
+        "autonomy": 0,
+        "prestige": 0
+       },
+       "reply": null
+      },
+      "long": {
+       "score": 0,
+       "effects": {
+        "money": 0,
+        "welfare": 0,
+        "legitimacy": 0,
+        "autonomy": 0,
+        "prestige": 0
+       },
+       "reply": null
+      }
+     }
+    },
+    {
+     "id": "b",
+     "payoffs": {
+      "short": {
+       "score": 1,
+       "effects": {
+        "money": 1,
+        "welfare": 0,
+        "legitimacy": 0,
+        "autonomy": 0,
+        "prestige": 0
+       },
+       "reply": null
+      },
+      "medium": {
+       "score": 0,
+       "effects": {
+        "money": 0,
+        "welfare": 0,
+        "legitimacy": 0,
+        "autonomy": 0,
+        "prestige": 0
+       },
+       "reply": null
+      },
+      "long": {
+       "score": 0,
+       "effects": {
+        "money": 0,
+        "welfare": 0,
+        "legitimacy": 0,
+        "autonomy": 0,
+        "prestige": 0
+       },
+       "reply": null
+      }
+     }
+    },
+    {
+     "id": "wait",
+     "payoffs": {
+      "short": {
+       "score": 0,
+       "effects": {},
+       "reply": null
+      },
+      "medium": {
+       "score": 0,
+       "effects": {},
+       "reply": null
+      },
+      "long": {
+       "score": 0,
+       "effects": {},
+       "reply": null
+      }
+     }
+    }
+   ],
+   "pick": {
+    "id": "a",
+    "payoffs": {
+     "short": {
+      "score": 2,
+      "effects": {
+       "money": 2,
+       "welfare": 0,
+       "legitimacy": 0,
+       "autonomy": 0,
+       "prestige": 0
+      },
+      "reply": null
+     },
+     "medium": {
+      "score": 0,
+      "effects": {
+       "money": 0,
+       "welfare": 0,
+       "legitimacy": 0,
+       "autonomy": 0,
+       "prestige": 0
+      },
+      "reply": null
+     },
+     "long": {
+      "score": 0,
+      "effects": {
+       "money": 0,
+       "welfare": 0,
+       "legitimacy": 0,
+       "autonomy": 0,
+       "prestige": 0
+      },
+      "reply": null
+     }
+    }
+   },
+   "runnerUp": {
+    "id": "b",
+    "payoffs": {
+     "short": {
+      "score": 1,
+      "effects": {
+       "money": 1,
+       "welfare": 0,
+       "legitimacy": 0,
+       "autonomy": 0,
+       "prestige": 0
+      },
+      "reply": null
+     },
+     "medium": {
+      "score": 0,
+      "effects": {
+       "money": 0,
+       "welfare": 0,
+       "legitimacy": 0,
+       "autonomy": 0,
+       "prestige": 0
+      },
+      "reply": null
+     },
+     "long": {
+      "score": 0,
+      "effects": {
+       "money": 0,
+       "welfare": 0,
+       "legitimacy": 0,
+       "autonomy": 0,
+       "prestige": 0
+      },
+      "reply": null
+     }
+    }
+   },
+   "reversal": {
+    "challenger": "b",
+    "utilityGainToTie": 1,
+    "winsTie": false
+   }
+  }
+ },
+ {
+  "name": "illegal actions are skipped",
+  "horizon": "short",
+  "weights": {
+   "money": 1,
+   "welfare": 1,
+   "legitimacy": 1,
+   "autonomy": 1,
+   "prestige": 1
+  },
+  "rivalWeights": null,
+  "actions": [
+   {
+    "id": "a",
+    "legal": false
+   },
+   {
+    "id": "",
+    "legal": false,
+    "effects": {
+     "short": {
+      "money": 9
+     }
+    }
+   },
+   {
+    "id": "b",
+    "legal": true,
+    "effects": {
+     "short": {
+      "money": 1
+     }
+    }
+   }
+  ],
+  "result": {
+   "horizon": "short",
+   "options": [
+    {
+     "id": "b",
+     "payoffs": {
+      "short": {
+       "score": 1,
+       "effects": {
+        "money": 1,
+        "welfare": 0,
+        "legitimacy": 0,
+        "autonomy": 0,
+        "prestige": 0
+       },
+       "reply": null
+      },
+      "medium": {
+       "score": 0,
+       "effects": {
+        "money": 0,
+        "welfare": 0,
+        "legitimacy": 0,
+        "autonomy": 0,
+        "prestige": 0
+       },
+       "reply": null
+      },
+      "long": {
+       "score": 0,
+       "effects": {
+        "money": 0,
+        "welfare": 0,
+        "legitimacy": 0,
+        "autonomy": 0,
+        "prestige": 0
+       },
+       "reply": null
+      }
+     }
+    },
+    {
+     "id": "wait",
+     "payoffs": {
+      "short": {
+       "score": 0,
+       "effects": {},
+       "reply": null
+      },
+      "medium": {
+       "score": 0,
+       "effects": {},
+       "reply": null
+      },
+      "long": {
+       "score": 0,
+       "effects": {},
+       "reply": null
+      }
+     }
+    }
+   ],
+   "pick": {
+    "id": "b",
+    "payoffs": {
+     "short": {
+      "score": 1,
+      "effects": {
+       "money": 1,
+       "welfare": 0,
+       "legitimacy": 0,
+       "autonomy": 0,
+       "prestige": 0
+      },
+      "reply": null
+     },
+     "medium": {
+      "score": 0,
+      "effects": {
+       "money": 0,
+       "welfare": 0,
+       "legitimacy": 0,
+       "autonomy": 0,
+       "prestige": 0
+      },
+      "reply": null
+     },
+     "long": {
+      "score": 0,
+      "effects": {
+       "money": 0,
+       "welfare": 0,
+       "legitimacy": 0,
+       "autonomy": 0,
+       "prestige": 0
+      },
+      "reply": null
+     }
+    }
+   },
+   "runnerUp": {
+    "id": "wait",
+    "payoffs": {
+     "short": {
+      "score": 0,
+      "effects": {},
+      "reply": null
+     },
+     "medium": {
+      "score": 0,
+      "effects": {},
+      "reply": null
+     },
+     "long": {
+      "score": 0,
+      "effects": {},
+      "reply": null
+     }
+    }
+   },
+   "reversal": {
+    "challenger": "wait",
+    "utilityGainToTie": 1,
+    "winsTie": true
+   }
+  }
+ },
+ {
+  "name": "error: bad horizon",
+  "horizon": "week",
+  "weights": {
+   "money": 1,
+   "welfare": 1,
+   "legitimacy": 1,
+   "autonomy": 1,
+   "prestige": 1
+  },
+  "rivalWeights": null,
+  "actions": [],
+  "error": {
+   "name": "RangeError",
+   "message": "Choose short, medium or long horizon"
+  }
+ },
+ {
+  "name": "error: too many actions",
+  "horizon": "short",
+  "weights": {
+   "money": 1,
+   "welfare": 1,
+   "legitimacy": 1,
+   "autonomy": 1,
+   "prestige": 1
+  },
+  "rivalWeights": null,
+  "actions": [
+   {
+    "id": "a1",
+    "legal": true
+   },
+   {
+    "id": "a2",
+    "legal": true
+   },
+   {
+    "id": "a3",
+    "legal": true
+   },
+   {
+    "id": "a4",
+    "legal": true
+   },
+   {
+    "id": "a5",
+    "legal": true
+   },
+   {
+    "id": "a6",
+    "legal": true
+   },
+   {
+    "id": "a7",
+    "legal": true
+   },
+   {
+    "id": "a8",
+    "legal": true
+   },
+   {
+    "id": "a9",
+    "legal": true
+   },
+   {
+    "id": "a10",
+    "legal": true
+   },
+   {
+    "id": "a11",
+    "legal": true
+   },
+   {
+    "id": "a12",
+    "legal": true
+   },
+   {
+    "id": "a13",
+    "legal": true
+   },
+   {
+    "id": "a14",
+    "legal": true
+   },
+   {
+    "id": "a15",
+    "legal": true
+   },
+   {
+    "id": "a16",
+    "legal": true
+   },
+   {
+    "id": "a17",
+    "legal": true
+   },
+   {
+    "id": "a18",
+    "legal": true
+   },
+   {
+    "id": "a19",
+    "legal": true
+   },
+   {
+    "id": "a20",
+    "legal": true
+   },
+   {
+    "id": "a21",
+    "legal": true
+   },
+   {
+    "id": "a22",
+    "legal": true
+   },
+   {
+    "id": "a23",
+    "legal": true
+   },
+   {
+    "id": "a24",
+    "legal": true
+   },
+   {
+    "id": "a25",
+    "legal": true
+   },
+   {
+    "id": "a26",
+    "legal": true
+   },
+   {
+    "id": "a27",
+    "legal": true
+   },
+   {
+    "id": "a28",
+    "legal": true
+   },
+   {
+    "id": "a29",
+    "legal": true
+   },
+   {
+    "id": "a30",
+    "legal": true
+   },
+   {
+    "id": "a31",
+    "legal": true
+   },
+   {
+    "id": "a32",
+    "legal": true
+   },
+   {
+    "id": "a33",
+    "legal": true
+   },
+   {
+    "id": "a34",
+    "legal": true
+   },
+   {
+    "id": "a35",
+    "legal": true
+   },
+   {
+    "id": "a36",
+    "legal": true
+   },
+   {
+    "id": "a37",
+    "legal": true
+   },
+   {
+    "id": "a38",
+    "legal": true
+   },
+   {
+    "id": "a39",
+    "legal": true
+   },
+   {
+    "id": "a40",
+    "legal": true
+   },
+   {
+    "id": "a41",
+    "legal": true
+   },
+   {
+    "id": "a42",
+    "legal": true
+   },
+   {
+    "id": "a43",
+    "legal": true
+   },
+   {
+    "id": "a44",
+    "legal": true
+   },
+   {
+    "id": "a45",
+    "legal": true
+   },
+   {
+    "id": "a46",
+    "legal": true
+   },
+   {
+    "id": "a47",
+    "legal": true
+   },
+   {
+    "id": "a48",
+    "legal": true
+   },
+   {
+    "id": "a49",
+    "legal": true
+   },
+   {
+    "id": "a50",
+    "legal": true
+   },
+   {
+    "id": "a51",
+    "legal": true
+   },
+   {
+    "id": "a52",
+    "legal": true
+   },
+   {
+    "id": "a53",
+    "legal": true
+   },
+   {
+    "id": "a54",
+    "legal": true
+   },
+   {
+    "id": "a55",
+    "legal": true
+   },
+   {
+    "id": "a56",
+    "legal": true
+   },
+   {
+    "id": "a57",
+    "legal": true
+   },
+   {
+    "id": "a58",
+    "legal": true
+   },
+   {
+    "id": "a59",
+    "legal": true
+   },
+   {
+    "id": "a60",
+    "legal": true
+   },
+   {
+    "id": "a61",
+    "legal": true
+   },
+   {
+    "id": "a62",
+    "legal": true
+   },
+   {
+    "id": "a63",
+    "legal": true
+   },
+   {
+    "id": "a64",
+    "legal": true
+   },
+   {
+    "id": "a65",
+    "legal": true
+   }
+  ],
+  "error": {
+   "name": "RangeError",
+   "message": "Shortlist at most 64 actions"
+  }
+ },
+ {
+  "name": "error: too many replies",
+  "horizon": "short",
+  "weights": {
+   "money": 1,
+   "welfare": 1,
+   "legitimacy": 1,
+   "autonomy": 1,
+   "prestige": 1
+  },
+  "rivalWeights": null,
+  "actions": [
+   {
+    "id": "a",
+    "legal": true,
+    "replies": [
+     {
+      "id": "r1",
+      "legal": true
+     },
+     {
+      "id": "r2",
+      "legal": true
+     },
+     {
+      "id": "r3",
+      "legal": true
+     },
+     {
+      "id": "r4",
+      "legal": true
+     },
+     {
+      "id": "r5",
+      "legal": true
+     },
+     {
+      "id": "r6",
+      "legal": true
+     },
+     {
+      "id": "r7",
+      "legal": true
+     },
+     {
+      "id": "r8",
+      "legal": true
+     },
+     {
+      "id": "r9",
+      "legal": true
+     },
+     {
+      "id": "r10",
+      "legal": true
+     },
+     {
+      "id": "r11",
+      "legal": true
+     },
+     {
+      "id": "r12",
+      "legal": true
+     },
+     {
+      "id": "r13",
+      "legal": true
+     },
+     {
+      "id": "r14",
+      "legal": true
+     },
+     {
+      "id": "r15",
+      "legal": true
+     },
+     {
+      "id": "r16",
+      "legal": true
+     },
+     {
+      "id": "r17",
+      "legal": true
+     }
+    ]
+   }
+  ],
+  "error": {
+   "name": "RangeError",
+   "message": "Shortlist at most 16 counterparty replies"
+  }
+ },
+ {
+  "name": "error: duplicate id",
+  "horizon": "short",
+  "weights": {
+   "money": 1,
+   "welfare": 1,
+   "legitimacy": 1,
+   "autonomy": 1,
+   "prestige": 1
+  },
+  "rivalWeights": null,
+  "actions": [
+   {
+    "id": "a",
+    "legal": true
+   },
+   {
+    "id": "a",
+    "legal": true
+   }
+  ],
+  "error": {
+   "name": "TypeError",
+   "message": "Legal actions need unique IDs"
+  }
+ },
+ {
+  "name": "error: empty id",
+  "horizon": "short",
+  "weights": {
+   "money": 1,
+   "welfare": 1,
+   "legitimacy": 1,
+   "autonomy": 1,
+   "prestige": 1
+  },
+  "rivalWeights": null,
+  "actions": [
+   {
+    "id": "",
+    "legal": true
+   }
+  ],
+  "error": {
+   "name": "TypeError",
+   "message": "Legal actions need unique IDs"
+  }
+ },
+ {
+  "name": "error: non-finite weight",
+  "horizon": "short",
+  "weights": {
+   "money": "NaN"
+  },
+  "rivalWeights": null,
+  "actions": [
+   {
+    "id": "a",
+    "legal": true,
+    "effects": {
+     "short": {
+      "money": 1
+     }
+    }
+   }
+  ],
+  "error": {
+   "name": "TypeError",
+   "message": "Payoffs and weights must be finite"
+  }
+ }
+]
