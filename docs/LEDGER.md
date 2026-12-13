@@ -318,6 +318,7 @@ Totals: done 154, partial 27, missing 9, unverified 112, closed 5  (audited 2026
 | B279 | GD43: prove the 15 build.js, modern.js and politics.js names have C# counterparts (read-only) | unverified | from planner, port sweep 13 Dec 2026, ticket #1348 |  |
 | B280 | GD44: prove the 15 names in the small JS files have C# counterparts (read-only) | unverified | from planner, port sweep 13 Dec 2026, ticket #1349 |  |
 | B281 | GD45: prove which C# methods with no production caller are reached or dead (read-only) | unverified | from planner, port audit 13 Dec 2026, ticket #1350 |  |
+| B282 | Plan overnight chains of 10 from the paused Godot tickets (owner 13 Dec 2026: frozen tickets to open and done for main Godot in chains for OpenCode; plan only until the port completes) | unverified | from owner, 13 Dec 2026 19:02 UTC |  |
 | B283 | GD46: prove which data/export tables the C# simulation loads or ignores (read-only, docs/audit/DATA_TABLES_PROOF.md) | unverified | from planner, port audit 13 Dec 2026 |  |
 | B284 | GD47: check the Godot province, nation sheet and tooltip against the JS features (read-only) | unverified | from planner, port audit 13 Dec 2026 |  |
 | B285 | Re-evaluate all 195 paused:port-first tickets for Godot: needed after port, what each needs, Godot rewrite, owner or planner flags (proposals only) | unverified | from owner via coordinator, 13 Dec 2026, ticket #1361; table in docs/audit/POST_PORT_REEVAL_2026-12-13.md |  |
