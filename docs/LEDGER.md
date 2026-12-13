@@ -3,7 +3,7 @@
 Generated from docs/ledger/*.json by tools/ledger.py. Do not edit by hand.
 Rules: docs/DEV_WORKFLOW.md section 'Feature ledger'. Done rows stay forever for later audits.
 
-Totals: done 153, partial 28, missing 9, unverified 102, closed 5  (audited 2026-11-25)
+Totals: done 154, partial 27, missing 9, unverified 109, closed 5  (audited 2026-11-25)
 
 ## A. Devlet-i Aliyye asks (Ottoman 1911+ game) as carried into the Long Century
 
@@ -310,4 +310,11 @@ Totals: done 153, partial 28, missing 9, unverified 102, closed 5  (audited 2026
 | B271 | Port gap: CampaignView has no diplomacy block (casus belli and facts), so the Godot diplomacy sheet never shows claims or relation facts. Add it from DiplomacyClaims.Claims and DiplomacyTreaties.Facts, as src/diplo.js cbsOf (179) and dipFacts (282) do. | done | CampaignView diplomacy block added: PR 1339 merged 13 Dec (#1330). | 2026-12-13 |
 | B272 | Planner: port completeness sweep (owner ask via coordinator, 13 Dec 2026). Read-only sweep; clear gaps filed as B270 and B271; report in docs/audit/PORT_GAP_SWEEP.md. | done | Sweep done: report docs/audit/PORT_GAP_SWEEP.md, gaps filed as B270 (ticket #1329) and B271 (ticket #1330); sweep ticket #1332 closed. | 2026-12-13 |
 | B273 | Port evaluateNationActions (src/ai.js:21, unused game-theory evaluator) to C# as a callable evaluator, JS fixture test first; wiring into AI decisions needs owner approval (ticket #1333, GD33) | partial | C# port NationActions.cs with JS answer key (23 cases, fixture from tools/nation_actions_fixture.js) on t/1333; nothing calls it. Wiring into AI decisions waits for owner approval. |  |
-| B274 | Planner: close the 13 Dec 2026 ledger gaps from tools/coord.py audit, and unblock NG4 #1322 (Godot New game from C# month 0) | partial | Ticket #1342 (planner bundle PR). B273 wiring ticket #1341 needs owner approval. |  |
+| B274 | Planner: close the 13 Dec 2026 ledger gaps from tools/coord.py audit, and unblock NG4 #1322 (Godot New game from C# month 0) | done | Planner ticket #1351 (this PR): filled the ready pool with GD39-GD45 (#1344-#1350) and closed the audit gap. The NG4 clause duplicates B268 / #1322, so it is not a separate row. B273 wiring ticket #1341 still needs owner approval. | 2026-12-13 |
+| B275 | GD39: prove the 38 theatre.js names have C# counterparts (read-only, docs/audit/THEATRE_PROOF.md) | unverified | from planner, port sweep 13 Dec 2026, ticket #1344 |  |
+| B276 | GD40: prove the 26 mil.js names have C# counterparts (read-only, docs/audit/MIL_PROOF.md) | unverified | from planner, port sweep 13 Dec 2026, ticket #1345 |  |
+| B277 | GD41: prove the 21 society.js and state.js names have C# counterparts (read-only) | unverified | from planner, port sweep 13 Dec 2026, ticket #1346 |  |
+| B278 | GD42: prove the 23 programmes.js and prog_tanzimat.js names have C# counterparts (read-only) | unverified | from planner, port sweep 13 Dec 2026, ticket #1347 |  |
+| B279 | GD43: prove the 15 build.js, modern.js and politics.js names have C# counterparts (read-only) | unverified | from planner, port sweep 13 Dec 2026, ticket #1348 |  |
+| B280 | GD44: prove the 15 names in the small JS files have C# counterparts (read-only) | unverified | from planner, port sweep 13 Dec 2026, ticket #1349 |  |
+| B281 | GD45: prove which C# methods with no production caller are reached or dead (read-only) | unverified | from planner, port audit 13 Dec 2026, ticket #1350 |  |
