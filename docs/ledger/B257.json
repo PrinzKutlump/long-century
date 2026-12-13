@@ -1,6 +1,7 @@
 {
- "id": "B257",
- "ask": "GD17d-5 (#1278): wire the westernising branch (ModernWest.TryHandle) into the C# monthly AI step, so Qing China westernises at seed-7 month 404 as JS does (first difference now month 405, after #1277)",
- "status": "unverified",
- "note": "from planner, seed 7 parity run 13 Dec 2026"
+  "id": "B257",
+  "ask": "GD17d-5 (#1278): wire the westernising branch (ModernWest.TryHandle) into the C# monthly AI step, so Qing China westernises at seed-7 month 404 as JS does (first difference now month 405, after #1277)",
+  "status": "done",
+  "note": "Done on main by PR 1284 (merge ee7fe30): ModernWest.TryHandle is wired in ModernMonth.cs. Ticket #1306 closed as duplicate.",
+  "done": "2026-12-13"
 }

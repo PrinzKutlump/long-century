@@ -1,0 +1,6 @@
+{
+  "id": "B267",
+  "ask": "Parity: C# writes an indiaConcessionEnabled key that JS never sets (JS reads only indiaConcessionUntil, src/turn.js:5). Seed 7 first differs at month 1143 on main (key-order gap in c.GBR, set at month 83 by Regional.cs:496).",
+  "status": "unverified",
+  "note": "from planner, parity run on main 13 Dec 2026; ticket is the planner's filing for the coordinator's note"
+}
