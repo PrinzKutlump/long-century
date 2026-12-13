@@ -46,6 +46,7 @@ public static class Commands
             "programme" => Programmes.Order(state, country, command),
             "recruit" => Military.Recruit(state, country, Js.Str(command.Get("unit")), Js.Str(command.Get("province"))),
             "cheat" => Cheat(state, actor, country, command),
+            "diplomacy" => DiplomacyOrders.Apply(state, country, command),
             "theatre" => TheatreOrder(state, country, command),
             "works" => WorksOrder(state, country, command),
             "agenda" => AgendaOrder(state, country, command),
