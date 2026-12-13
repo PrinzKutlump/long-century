@@ -3,7 +3,7 @@
 Generated from docs/ledger/*.json by tools/ledger.py. Do not edit by hand.
 Rules: docs/DEV_WORKFLOW.md section 'Feature ledger'. Done rows stay forever for later audits.
 
-Totals: done 134, partial 25, missing 9, unverified 108, closed 2  (audited 2026-11-25)
+Totals: done 136, partial 25, missing 9, unverified 107, closed 2  (audited 2026-11-25)
 
 ## A. Devlet-i Aliyye asks (Ottoman 1911+ game) as carried into the Long Century
 
@@ -272,7 +272,7 @@ Totals: done 134, partial 25, missing 9, unverified 108, closed 2  (audited 2026
 | B227 | Planner pass (12 Dec, 07:20 UTC, ticket #1183): promote every port ticket whose real dependencies are closed to the ready pool, refill docs/PORT_READY_POOL.md, and say the critical path to the turn loop | done | done: docs/PORT_READY_POOL.md refreshed 12 Dec 10:22 UTC; #1174 and #1175 moved back to blocked on #998 | 2026-12-12 |
 | B228 | GD17z: military fields in the view fixture (units theatre, conscripts, station, general; recq, mobilization, theatres and region map) for #1002 (split from #1002 block comment) | done | units gain theatre, conscripts, station, general; new military block (recq, mobilization, theatres, regionOf, regions); test_view_military.js; ticket #1195 | 2026-12-12 |
 | B229 | GD17b-2 (#1199): finish monthly turn after #1194; split of #997; month 1 agenda missing in C# dump | done | Ledger close (13 Dec 2026): work merged in PR #1205; checked from the merged PR body. Process/port row, no JS source probe. | 2026-12-13 |
-| B230 | GD28-live-1 (#1200): live military sheet orders, held until #998; split of #1189 | unverified | from planner, 12 Dec |  |
+| B230 | GD28-live-1 (#1200): live military sheet orders, held until #998; split of #1189 | done | Ledger close (13 Dec 2026): work merged in PR #1263 (Closes #1200); checked from the merged PR body. Process/port row, no JS source probe. | 2026-12-13 |
 | B231 | GD28-live-2 (#1201): live works board orders and map scenarios, held until #998; split of #1197 | done | Ledger close (13 Dec 2026): work merged in PR #1253; checked from the merged PR body. Process/port row, no JS source probe. | 2026-12-13 |
 | B232 | GD28-live-3 (#1202): live nation sheet aims, ranking, credit and budget, held until #998; split of #1198 | done | Ledger close (13 Dec 2026): work merged in PR #1260; checked from the merged PR body. Process/port row, no JS source probe. | 2026-12-13 |
 | B233 | GD17c-bridge: fixture-backed campaign command bridge for live port screens (split of #998, enables #1171-#1176) | done | Ledger close (13 Dec 2026): work merged in PR #1218; checked from the merged PR body. Process/port row, no JS source probe. | 2026-12-13 |
@@ -287,8 +287,9 @@ Totals: done 134, partial 25, missing 9, unverified 108, closed 2  (audited 2026
 | B248 | GD17e-1 (progMonth): AI programme choice (progBest, PROG_EVERY 3) and the auto order in the monthly programme phase, ported to C#; source of the seed-7 RNG divergence at month 36 | done | Ledger close (13 Dec 2026): work merged in PR #1245; checked from the merged PR body. Process/port row, no JS source probe. | 2026-12-13 |
 | B249 | Planner: bookkeeping for the progBest ticket (B248) and the #1228 shiftMil scope | done | Ledger close (13 Dec 2026): work merged in PR #1244; checked from the merged PR body. Process/port row, no JS source probe. | 2026-12-13 |
 | B250 | #998 follow-up: campaign view speed, 311 ms per month vs 130 ms budget (split of PR 1246, owner 'Merge, split follow-ups', 13 Dec 2026) | unverified | from planner, owner card 13 Dec 2026 |  |
-| B251 | #998 follow-up: C# replay parity at month 309, RNG divergence after Confederate armies fix (split of PR 1246, owner 'Merge, split follow-ups', 13 Dec 2026) | unverified | from planner, owner card 13 Dec 2026 |  |
+| B251 | #998 follow-up: C# replay parity at month 309, RNG divergence after Confederate armies fix (split of PR 1246, owner 'Merge, split follow-ups', 13 Dec 2026) | done | Ledger close (13 Dec 2026): work merged in PR #1262 (Closes #1250); checked from the merged PR body. Parity matches to month 310 (past 309), per the PR body. Port row, no JS source probe. | 2026-12-13 |
 | B252 | Docs: one run rule for parity (docs/PARITY.md), so every worker sees the same first difference | done | Ledger close (13 Dec 2026): work merged in PR #1252; checked from the merged PR body. Process/port row, no JS source probe. | 2026-12-13 |
 | B253 | GD17f: recruit, theatre, works and nation order command kinds in ExecCommand (C# sim), the prerequisite for the live military, works and nation sheets (#1200 to #1202), found 13 Dec when opencode hit the gap | done | Ledger close (13 Dec 2026): work merged in PR #1259; checked from the merged PR body. Process/port row, no JS source probe. | 2026-12-13 |
 | B254 | Planner: record the #1207 duplicate of #1073 (B187) and the #761 umbrella close, 13 Dec 2026 | done | Ledger close (13 Dec 2026): work merged in PR #1255; checked from the merged PR body. Process/port row, no JS source probe. | 2026-12-13 |
+| B255 | Parity: C# EndWar lacks the events.js endWar wrapper steps for unification wars (G.unif[w.unify]=winner) and German wars (HAN annex, SAX/BAV/WUR sphere). Seed 7 full run (1200 months, 13 Dec 2026) first differs at month 364: unif {ITA: SAR} in JS, missing in C#, from war w123 (SAR+FRA v AUS) won by SAR. | unverified | from planner, owner 'what is left before audits' parity run 13 Dec 2026 |  |
 | B256 | GD17g: test-build cheat command (+100 million treasury per press) in ExecCommand, split from #1071 (GD24c part 4); the Settings row from #1257 is already on main | unverified | from planner, split of #1071, 13 Dec 2026 |  |
