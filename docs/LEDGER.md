@@ -3,7 +3,7 @@
 Generated from docs/ledger/*.json by tools/ledger.py. Do not edit by hand.
 Rules: docs/DEV_WORKFLOW.md section 'Feature ledger'. Done rows stay forever for later audits.
 
-Totals: done 136, partial 25, missing 9, unverified 107, closed 2  (audited 2026-11-25)
+Totals: done 136, partial 25, missing 9, unverified 109, closed 2  (audited 2026-11-25)
 
 ## A. Devlet-i Aliyye asks (Ottoman 1911+ game) as carried into the Long Century
 
@@ -293,3 +293,5 @@ Totals: done 136, partial 25, missing 9, unverified 107, closed 2  (audited 2026
 | B254 | Planner: record the #1207 duplicate of #1073 (B187) and the #761 umbrella close, 13 Dec 2026 | done | Ledger close (13 Dec 2026): work merged in PR #1255; checked from the merged PR body. Process/port row, no JS source probe. | 2026-12-13 |
 | B255 | Parity: C# EndWar lacks the events.js endWar wrapper steps for unification wars (G.unif[w.unify]=winner) and German wars (HAN annex, SAX/BAV/WUR sphere). Seed 7 full run (1200 months, 13 Dec 2026) first differs at month 364: unif {ITA: SAR} in JS, missing in C#, from war w123 (SAR+FRA v AUS) won by SAR. | unverified | from planner, owner 'what is left before audits' parity run 13 Dec 2026 |  |
 | B256 | GD17g: test-build cheat command (+100 million treasury per press) in ExecCommand, split from #1071 (GD24c part 4); the Settings row from #1257 is already on main | unverified | from planner, split of #1071, 13 Dec 2026 |  |
+| B257 | GD17d-5 (#1278): wire the westernising branch (ModernWest.TryHandle) into the C# monthly AI step, so Qing China westernises at seed-7 month 404 as JS does (first difference now month 405, after #1277) | unverified | from planner, seed 7 parity run 13 Dec 2026 |  |
+| B258 | GD17g-2 (#1280): production campaign host in the Godot startup scene that owns the live C# campaign and passes the debug adapter to Settings, so the #1267 test-build cheat is reachable in the built game | unverified | from planner, 13 Dec 2026 |  |
