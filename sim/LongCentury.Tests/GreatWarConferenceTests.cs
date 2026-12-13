@@ -125,7 +125,7 @@ public sealed class GreatWarConferenceTests
     private static JsObject Country(string tag, string name, bool ai, double tr) => new()
     {
         ["tag"] = tag, ["n"] = name, ["alive"] = true, ["ai"] = ai, ["tr"] = tr,
-        ["rel"] = new JsObject { [tag == "AAA" ? "BBB" : "AAA"] = 0.0 }, ["truce"] = new JsObject(), ["war"] = new List<object?>(), ["stat"] = new JsObject { ["inc"] = 10000.0 },
+        ["rel"] = new JsObject { ["AAA"] = 0.0, ["BBB"] = 0.0 }, ["truce"] = new JsObject(), ["war"] = new List<object?>(), ["stat"] = new JsObject { ["inc"] = 10000.0 },
     };
     private static JsObject War(bool general, double score) => new()
     {

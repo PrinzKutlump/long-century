@@ -65,7 +65,7 @@ public static class GreatWar
         Money.Msg(state, "diplomacy", "The July Crisis becomes a regional war. Treaty partners must decide whether to intervene.");
     }
 
-    internal static void EntryMonth(State state)
+    public static void EntryMonth(State state)
     {
         foreach (var war in List(state.G, "wars").OfType<JsObject>())
         {
