@@ -64,3 +64,22 @@ NATION_ECON_STATE,State capitalism
 NATION_ECON_PLANNED,Planned economy
 NATION_TRADE_FREE,Free trade
 NATION_TRADE_PROT,Protectionism
+NATION_RANK,Rank
+NATION_RANK_OF,%s of %d
+NATION_RANK_UNAVAILABLE,Ranking is unavailable in this campaign view.
+NATION_ORD_ST,st
+NATION_ORD_ND,nd
+NATION_ORD_RD,rd
+NATION_ORD_TH,th
+NATION_INTEREST_RATE,Interest rate
+NATION_PER_YEAR,%s a year
+NATION_CREDIT_LOCK,Lenders have shut their doors on us until %d.
+NATION_REPAY_ALL,Repay all loans
+NATION_DEFAULT,Default on the debt
+NATION_ORDERS_UNAVAILABLE,Campaign orders are unavailable.
+NATION_ORDER_SENT,Order sent.
+NATION_DEFAULT_UNAVAILABLE,Defaulting on the debt has no campaign order yet.
+NATION_BUDGET_EDITS_UNAVAILABLE,Tax rates tariffs and spending cannot be changed through campaign orders yet.
+NATION_AIMS_BRIDGE,The campaign view does not publish the nation aims yet.
+NATION_AIM_ROW,%s · %s → %s
+NATION_AIM_PROGRESS,%d%% complete
