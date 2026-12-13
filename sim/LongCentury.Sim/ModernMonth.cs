@@ -5,10 +5,8 @@ using System.Linq;
 namespace LongCentury.Sim;
 
 /// <summary>
-/// GD17d-3 (#1227, B243): the AI branch of modMonth (src/modern.js:56-62). Each AI nation that is not civilised, and is past the
-/// 6-month gap, takes the best reform it can afford if the monthly roll passes. Registered as the "modMonth" step, so Turn.cs runs
-/// it where the JS phase runs. Not in this ticket: the westernising branch (modWestOk, modWestDo, the player's card), which is
-/// GD17d-4 (#1228).
+/// modMonth (src/modern.js:56-62): each living, uncivilised nation checks for westernisation. Remaining AI nations past the
+/// 6-month gap take the best reform they can afford if the monthly roll passes. Turn.cs runs the registered "modMonth" step.
 /// </summary>
 public static class ModernMonth
 {
@@ -20,7 +18,7 @@ public static class ModernMonth
     /// <summary>Makes sure the static constructor has registered this file's step.</summary>
     public static void Register() { }
 
-    /// <summary>The AI reform decision for every nation, in the order of G.c (insertion order, as JS for...in).</summary>
+    /// <summary>Westernisation and AI reform decisions in the order of G.c (insertion order, as JS for...in).</summary>
     public static void Run(State state)
     {
         var nations = (JsObject)state.G.Get("c")!;
@@ -28,6 +26,7 @@ public static class ModernMonth
         {
             var country = entry.Value as JsObject;
             if (country is null || !Js.Truthy(country.Get("alive")) || Js.Truthy(country.Get("civ"))) continue;
+            if (ModernWest.TryHandle(state, entry.Key, country)) continue;
             if (!Js.Truthy(country.Get("ai"))) continue;
             if (country.Get("modLast") is not (null or JsUndefined) && state.T - Js.Num(country.Get("modLast")) < ModernTables.Gap) continue;
 
