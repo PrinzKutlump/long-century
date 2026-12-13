@@ -319,13 +319,36 @@ public static class EconIncome
         }
     }
 
-    /// <summary>People buy what the market could give them, with last month's money (econ.js lines 188-212).</summary>
+    /// <summary>People buy what the market could give them, with last month's money (econ.js lines 188-212).
+    /// Per-province and per-good values are read once per call (they do not change during the pass); the sums use the same expressions in the same order.</summary>
     private static void Spend(State state, EconCore.Result core)
     {
         var g = state.G;
         var ptypes = (JsObject)Tables.Get("PTYPES");
         var needs = (List<object?>)Tables.Get("NEEDS");
         var t = Num(g.Get("t"));
+        var goodIndex = new Dictionary<string, int>(StringComparer.Ordinal);
+        var goodNames = new List<string>();
+        var tierGoods = new (int Gi, double Amt)[needs.Count][][];
+        (int Gi, double Amt)[][] TierGoods(int s)
+        {
+            if (tierGoods[s] != null) return tierGoods[s];
+            var tiers = new (int Gi, double Amt)[3][];
+            for (var i = 0; i < 3; i++)
+            {
+                var nd = (JsObject)((JsObject)needs[s]!)[Tier[i]]!;
+                var list = new List<(int Gi, double Amt)>();
+                foreach (var (gg, _) in nd)
+                {
+                    if (!goodIndex.TryGetValue(gg, out var gi)) { gi = goodNames.Count; goodIndex[gg] = gi; goodNames.Add(gg); }
+                    list.Add((gi, Num(nd.Get(gg))));
+                }
+                tiers[i] = list.ToArray();
+            }
+            return tierGoods[s] = tiers;
+        }
+        for (var s = 0; s < needs.Count; s++) if (needs[s] is not null) TierGoods(s);
+        var orders = new List<(JsObject Row, double Quantity, double Base, double Freight)>();
         foreach (var p in state.PList)
         {
             if (!Js.Truthy(p.Get("o"))) continue;
@@ -333,41 +356,34 @@ public static class EconIncome
             if (!Js.Truthy(c.Get("alive"))) continue;
             var pdm = core.PilotDemand.Get(Js.Str(p.Get("id")));
             var pilotHere = Js.Truthy(pdm);
-            foreach (var qo in (List<object?>)p["pops"]!)
+            var pops = (List<object?>)p["pops"]!;
+            if (pops.Count == 0) continue;
+            var goods = PilotGoodsValues(p, c, pilotHere, t);
+            foreach (var qo in pops)
             {
                 var q = (JsObject)qo!;
                 var s = (int)Num(Obj(ptypes, Js.Str(q.Get("t"))).Get("s"));
                 double spent = 0;
                 var got = new double[3];
                 var qa = q.Get("_a") as List<object?>;
+                var tiers = TierGoods(s);
                 for (var i = 0; i < 3; i++)
                 {
                     var a = qa != null && i < qa.Count ? Or0(qa[i]) : 0;
                     if (a <= 0) break;
-                    var nd = (JsObject)((JsObject)needs[s]!)[Tier[i]]!;
-                    var orders = new List<(JsObject Row, double Quantity, double Base, double Freight)>();
+                    orders.Clear();
                     double full = 0, filled = 0, bill = 0;
-                    foreach (var (gg, _) in nd)
+                    foreach (var (gi, amt) in tiers[i])
                     {
-                        if (!Investment.GoodOk(c, gg)) continue;
-                        var basePrice = Num(Obj(c, "bp").Get(gg));
-                        var market = pilotHere && p.Get("localMarket") is JsObject lm ? lm.Get(gg) as JsObject : null;
-                        var row = market != null && Js.StrictEquals(market.Get("month"), t) ? market : null;
-                        double fill;
-                        var rowFill = row?.Get("fill");
-                        if (rowFill is not null and not JsUndefined) fill = Num(rowFill);
-                        else
-                        {
-                            var cf = Obj(c, "fill").Get(gg);
-                            fill = cf is null or JsUndefined ? 1 : Num(cf);
-                        }
-                        var quantity = Num(nd.Get(gg)) * Num(q.Get("n")) * a * fill;
-                        var remote = row != null && Js.Truthy(row.Get("received")) ? Num(row.Get("delivered")) / Num(row.Get("received")) : 0;
-                        var freight = basePrice * Or0(row?.Get("freight")) * remote;
-                        full += Num(nd.Get(gg)) * basePrice;
-                        filled += Num(nd.Get(gg)) * basePrice * fill;
-                        bill += quantity * (basePrice + freight);
-                        if (row != null) orders.Add((row, quantity, basePrice, freight));
+                        var v = goods[gi];
+                        if (!v.Ok) continue;
+                        var basePrice = v.BasePrice;
+                        var fill = v.Fill;
+                        var quantity = amt * Num(q.Get("n")) * a * fill;
+                        full += amt * basePrice;
+                        filled += amt * basePrice * fill;
+                        bill += quantity * (basePrice + v.Freight);
+                        if (v.Row != null) orders.Add((v.Row, quantity, basePrice, v.Freight));
                     }
                     var affordable = pilotHere && bill > 0 ? Math.Min(1, Math.Max(0, Num(q.Get("cash")) - spent) / bill) : 1;
                     got[i] = Math.Min(1, a) * (full > 0 ? filled / full : 1) * affordable;
@@ -394,9 +410,35 @@ public static class EconIncome
                 q["xd"] = Num(q.Get("xd")) * .6 + got[2] * .4;
             }
         }
+
+        // The per-good values of one province's market: constant for the whole pass over its people.
+        GoodValues[] PilotGoodsValues(JsObject p, JsObject c, bool pilotHere, double t)
+        {
+            var values = new GoodValues[goodNames.Count];
+            for (var gi = 0; gi < goodNames.Count; gi++)
+            {
+                var gg = goodNames[gi];
+                var basePrice = Num(Obj(c, "bp").Get(gg));
+                var market = pilotHere && p.Get("localMarket") is JsObject lm ? lm.Get(gg) as JsObject : null;
+                var row = market != null && Js.StrictEquals(market.Get("month"), t) ? market : null;
+                double fill;
+                var rowFill = row?.Get("fill");
+                if (rowFill is not null and not JsUndefined) fill = Num(rowFill);
+                else
+                {
+                    var cf = Obj(c, "fill").Get(gg);
+                    fill = cf is null or JsUndefined ? 1 : Num(cf);
+                }
+                var remote = row != null && Js.Truthy(row.Get("received")) ? Num(row.Get("delivered")) / Num(row.Get("received")) : 0;
+                var freight = basePrice * Or0(row?.Get("freight")) * remote;
+                values[gi] = new GoodValues(Investment.GoodOk(c, gg), basePrice, fill, freight, row);
+            }
+            return values;
+        }
     }
 
-    /// <summary>Freight is a service the province's transport workers supply: its receipts go to them (econ.js 213-220).</summary>
+    private readonly record struct GoodValues(bool Ok, double BasePrice, double Fill, double Freight, JsObject? Row);
+
     private static void FreightReceipts(State state, EconCore.Result core)
     {
         foreach (var p in core.Pilot)
