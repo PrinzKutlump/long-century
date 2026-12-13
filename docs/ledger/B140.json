@@ -1,6 +1,7 @@
 {
  "id": "B140",
  "ask": "Assign Godot tickets to Codex and Claude based on their efficiency, with a reason for each (owner, 6 Dec 2026, thread Assign Godot parts)",
- "status": "unverified",
- "note": "from owner chat, 6 Dec 2026 10:32 UTC Ticket: #838."
+ "status": "closed",
+ "note": "Superseded: the owner's 6 Dec split by model was replaced by 'first Ready ticket wins' (B204, B211). Ticket #838 closed.",
+ "nosrc": true
 }
