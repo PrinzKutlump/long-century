@@ -1,6 +1,6 @@
 # Paused port-first tickets: post-port re-evaluation (13 Dec 2026)
 
-Ledger B284. Source: ticket text of all 195 open `paused:port-first` issues (read 13 Dec 2026), the Godot ticket map (docs/GODOT_TICKET_MAP.md, 5 Dec), the port ticket states (#733 to #763), and the overnight plan (docs/PLAN_NIGHT_CHAINS.md, PR #1355).
+Ledger B285. Source: ticket text of all 195 open `paused:port-first` issues (read 13 Dec 2026), the Godot ticket map (docs/GODOT_TICKET_MAP.md, 5 Dec), the port ticket states (#733 to #763), and the overnight plan (docs/PLAN_NIGHT_CHAINS.md, PR #1355).
 
 **Proposals only.** No ticket is edited, closed, relabelled or unfrozen by this file. Every `paused:port-first` label stays until the owner lifts it.
 
