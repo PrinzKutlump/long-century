@@ -1,0 +1,6 @@
+{
+ "id": "B268",
+ "ask": "Godot New game builds month 0 in C# (switch from the embedded JS snapshot, CampaignHost.cs:17-20); follows NG3 #1292; audit gap owner yes 13 Dec",
+ "status": "unverified",
+ "note": "from planner, port audit 13 Dec 2026"
+}
