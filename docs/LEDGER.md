@@ -3,7 +3,7 @@
 Generated from docs/ledger/*.json by tools/ledger.py. Do not edit by hand.
 Rules: docs/DEV_WORKFLOW.md section 'Feature ledger'. Done rows stay forever for later audits.
 
-Totals: done 136, partial 25, missing 9, unverified 111, closed 2  (audited 2026-11-25)
+Totals: done 136, partial 25, missing 9, unverified 114, closed 2  (audited 2026-11-25)
 
 ## A. Devlet-i Aliyye asks (Ottoman 1911+ game) as carried into the Long Century
 
@@ -297,3 +297,6 @@ Totals: done 136, partial 25, missing 9, unverified 111, closed 2  (audited 2026
 | B258 | GD17g-2 (#1280): production campaign host in the Godot startup scene that owns the live C# campaign and passes the debug adapter to Settings, so the #1267 test-build cheat is reachable in the built game | unverified | from planner, 13 Dec 2026 |  |
 | B259 | Post-port deep audit, engine verification, overhaul and workflow plan (owner request #1281; plan in plans/post-port-plan-v2.md; starts only after the port completes) | unverified | from owner 13 Dec 2026, owner request #1281 |  |
 | B260 | Hardening before development: phase-by-phase hardening plan (docs/HARDENING_PLAN.md) and read-only port audit inventory (docs/audit/PORT_AUDIT_INVENTORY.md); owner request #1281, ticket #1286 | unverified | from owner 13 Dec 2026, owner request #1281 |  |
+| B261 | New game in C#: port newGame set-up (pops, forces, leaders, relations, alliances, Mexico-Texas war, seedCash) so C# builds month 0 itself; audit gap, owner yes 13 Dec | unverified | from owner 13 Dec 2026 via coordinator, audit PORT_AUDIT_INVENTORY 2.2 |  |
+| B262 | Player diplomacy orders routed in C#: peace, alliance, guarantee, influence, improve, release and war-end deal builder; audit gap 2.1, owner yes 13 Dec | unverified | from owner 13 Dec 2026 via coordinator, audit PORT_AUDIT_INVENTORY 2.1 |  |
+| B263 | Planner: file new-game and diplomacy port tickets (ledger rows and tickets for B261, B262) | unverified | from planner ticket #1289 |  |
