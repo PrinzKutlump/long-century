@@ -195,7 +195,19 @@ public static partial class Diplomacy
                     Money.Msg(state, "politics", "The Union is restored. Slavery is abolished.");
                 }
             }
-            else if ((key is "conquer" or "colony") && province is not null && Js.Truthy(province.Get("o")) && defenders.Contains(province.Get("o")))
+            // JS endWar wrapper (src/events.js 81-82): unification route, then the German war step, before the goal handling.
+            if (Js.Truthy(war.Get("unify")))
+            {
+                if (state.G.Get("unif") is not JsObject routes) state.G["unif"] = routes = new JsObject();
+                routes[Js.Str(war.Get("unify"))] = tag;
+            }
+            if (Js.Truthy(war.Get("german")))
+            {
+                if (Events.Alive(state, "HAN")) Events.ToAnnex(state, tag, "HAN", "The German war is won");
+                foreach (var sphereTag in new[] { "SAX", "BAV", "WUR" })
+                    if (Events.Alive(state, sphereTag)) Events.ToSphere(state, sphereTag, tag);
+            }
+            if ((key is "conquer" or "colony") && province is not null && Js.Truthy(province.Get("o")) && defenders.Contains(province.Get("o")))
                 TakeProvince(state, province, tag, war);
             else if (key == "puppet" && Js.Truthy(target.Get("alive")))
             {
