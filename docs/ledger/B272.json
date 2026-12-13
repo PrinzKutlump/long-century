@@ -1,6 +1,8 @@
 {
  "id": "B272",
  "ask": "Planner: port completeness sweep (owner ask via coordinator, 13 Dec 2026). Read-only sweep; clear gaps filed as B270 and B271; report in docs/audit/PORT_GAP_SWEEP.md.",
- "status": "unverified",
- "note": "from owner via coordinator, 13 Dec 2026"
+ "status": "done",
+ "note": "Sweep done: report docs/audit/PORT_GAP_SWEEP.md, gaps filed as B270 (ticket #1329) and B271 (ticket #1330); sweep ticket #1332 closed.",
+ "nosrc": true,
+ "done": "2026-12-13"
 }

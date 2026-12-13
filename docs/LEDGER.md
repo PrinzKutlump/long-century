@@ -3,7 +3,7 @@
 Generated from docs/ledger/*.json by tools/ledger.py. Do not edit by hand.
 Rules: docs/DEV_WORKFLOW.md section 'Feature ledger'. Done rows stay forever for later audits.
 
-Totals: done 147, partial 25, missing 9, unverified 111, closed 3  (audited 2026-11-25)
+Totals: done 148, partial 26, missing 9, unverified 110, closed 3  (audited 2026-11-25)
 
 ## A. Devlet-i Aliyye asks (Ottoman 1911+ game) as carried into the Long Century
 
@@ -298,7 +298,7 @@ Totals: done 147, partial 25, missing 9, unverified 111, closed 3  (audited 2026
 | B259 | Post-port deep audit, engine verification, overhaul and workflow plan (owner request #1281; plan in plans/post-port-plan-v2.md; starts only after the port completes) | unverified | from owner 13 Dec 2026, owner request #1281 |  |
 | B260 | Hardening before development: phase-by-phase hardening plan (docs/HARDENING_PLAN.md) and read-only port audit inventory (docs/audit/PORT_AUDIT_INVENTORY.md); owner request #1281, ticket #1286 | unverified | from owner 13 Dec 2026, owner request #1281 |  |
 | B261 | New game in C#: port newGame set-up (pops, forces, leaders, relations, alliances, Mexico-Texas war, seedCash) so C# builds month 0 itself; audit gap, owner yes 13 Dec | unverified | from owner 13 Dec 2026 via coordinator, audit PORT_AUDIT_INVENTORY 2.2 |  |
-| B262 | Player diplomacy orders routed in C#: peace, alliance, guarantee, influence, improve, release and war-end deal builder; audit gap 2.1, owner yes 13 Dec | unverified | from owner 13 Dec 2026 via coordinator, audit PORT_AUDIT_INVENTORY 2.1 |  |
+| B262 | Player diplomacy orders routed in C#: peace, alliance, guarantee, influence, improve, release and war-end deal builder; audit gap 2.1, owner yes 13 Dec | partial | C# diplomacy orders merged (DP0-DP3b, tickets #1294-#1296, #1321). Godot stances still disabled: tracked by B270 (ticket #1329). War-end deal UI tracked there too. |  |
 | B263 | Planner: file new-game and diplomacy port tickets (ledger rows and tickets for B261, B262) | done | Filed as #1289 (closed). Port tickets #1290 to #1295 (NG1 to NG3, DP0 to DP2) exist. | 2026-12-13 |
 | B264 | Planner: file the month 641 parity ticket (Wichalē advice gap in C#, seed 7) | done | Done: planner ticket #1299 closed, fix #1300 closed; fix on main in 782323d (#1311). | 2026-12-13 |
 | B265 | Parity: C# Wichalē dispatch takes cabinet advice like JS historicalAdvice.wichale, so seed 7 matches past month 641 | done | Done on main in 782323d (#1311); fix ticket #1300 closed. Probe checks the JS dispatch still exists. | 2026-12-13 |
@@ -308,4 +308,5 @@ Totals: done 147, partial 25, missing 9, unverified 111, closed 3  (audited 2026
 | B269 | NG3a (#1292 follow-up): correct the two month-0 expected hashes in NewGameMonthZeroTests to the JS dump answer key (seed 7 and 11); zero tolerance kept | closed | Superseded: folded into #1292 (NG3) on 13 Dec 2026; #1326 closed. Verified values: seed 7 69727f19..., seed 11 787897ad...; C# already matches JS on .NET 10 with zero tolerance. |  |
 | B270 | Port gap: Godot diplomacy stances (improve relations, alliance, guarantee, build influence, declare war) are disabled although the C# diplomacy orders are merged (DP0-DP3b). Route them from godot/ui/diplomacy_sheet.gd through the existing diplomacy command kind (Commands.cs:49). | unverified | from planner, port completeness sweep 13 Dec 2026 (owner ask via coordinator) |  |
 | B271 | Port gap: CampaignView has no diplomacy block (casus belli and facts), so the Godot diplomacy sheet never shows claims or relation facts. Add it from DiplomacyClaims.Claims and DiplomacyTreaties.Facts, as src/diplo.js cbsOf (179) and dipFacts (282) do. | unverified | from planner, port completeness sweep 13 Dec 2026 (owner ask via coordinator) |  |
-| B272 | Planner: port completeness sweep (owner ask via coordinator, 13 Dec 2026). Read-only sweep; clear gaps filed as B270 and B271; report in docs/audit/PORT_GAP_SWEEP.md. | unverified | from owner via coordinator, 13 Dec 2026 |  |
+| B272 | Planner: port completeness sweep (owner ask via coordinator, 13 Dec 2026). Read-only sweep; clear gaps filed as B270 and B271; report in docs/audit/PORT_GAP_SWEEP.md. | done | Sweep done: report docs/audit/PORT_GAP_SWEEP.md, gaps filed as B270 (ticket #1329) and B271 (ticket #1330); sweep ticket #1332 closed. | 2026-12-13 |
+| B273 | Port evaluateNationActions (src/ai.js:21, unused game-theory evaluator) to C# as a callable evaluator, JS fixture test first; wiring into AI decisions needs owner approval (ticket #1333, GD33) | unverified | from planner, owner yes via coordinator, 13 Dec 2026 |  |
