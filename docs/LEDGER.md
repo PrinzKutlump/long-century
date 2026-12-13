@@ -3,7 +3,7 @@
 Generated from docs/ledger/*.json by tools/ledger.py. Do not edit by hand.
 Rules: docs/DEV_WORKFLOW.md section 'Feature ledger'. Done rows stay forever for later audits.
 
-Totals: done 145, partial 25, missing 9, unverified 109, closed 2  (audited 2026-11-25)
+Totals: done 147, partial 25, missing 9, unverified 108, closed 2  (audited 2026-11-25)
 
 ## A. Devlet-i Aliyye asks (Ottoman 1911+ game) as carried into the Long Century
 
@@ -231,7 +231,7 @@ Totals: done 145, partial 25, missing 9, unverified 109, closed 2  (audited 2026
 | B185 | GD24c: settings cheat (100 million per press) in test builds; part 3 of #757 | unverified | from planner, split of #757, 11 Dec 2026 |  |
 | B186 | GD28a: armies and fleets on the Godot map; part 1 of #761 | done | ticket merged (PR merged on main, planner audit 12 Dec 2026) | 12 Dec 2026 |
 | B187 | GD28b: buildings on the Godot map; part 2 of #761 | done | Ledger close (13 Dec 2026): work merged in PR #1188; checked from the merged PR body. Process/port row, no JS source probe. | 2026-12-13 |
-| B188 | GD29a: Godot parity audit of done ledger rows, A rows and B below B100; part 1 of #762 | unverified | from planner, split of #762, 11 Dec 2026 |  |
+| B188 | GD29a: Godot parity audit of done ledger rows, A rows and B below B100; part 1 of #762 | done | Done by GD29a #1074 (PR 1317): Godot probes for A rows and B2-B92 recorded; part 2 is #1075. | 2026-12-13 |
 | B189 | GD29b: Godot parity audit of done ledger rows, B100 and later; part 2 of #762 | unverified | from planner, split of #762, 11 Dec 2026 |  |
 | B190 | Planner: pre-split all remaining Godot port tickets so no worker asks the owner about splits; owner ask (Tipu, 11 Dec 2026 12:51 UTC) | done | done 11 Dec 2026: planner split merged in PR 1077 (e705c57) | 2026-12-11 |
 | B191 | GD15b-1: regional dispatches, Lahore Settlement and Revenue and Sovereignty (regional.js 41-52); part 1 of #1055 | done | done 11 Dec 2026: Lahore Settlement and Revenue and Sovereignty dispatches merged in PR 1084 (aeccc5d) | 2026-12-11 |
@@ -303,4 +303,5 @@ Totals: done 145, partial 25, missing 9, unverified 109, closed 2  (audited 2026
 | B264 | Planner: file the month 641 parity ticket (Wichalē advice gap in C#, seed 7) | done | Done: planner ticket #1299 closed, fix #1300 closed; fix on main in 782323d (#1311). | 2026-12-13 |
 | B265 | Parity: C# Wichalē dispatch takes cabinet advice like JS historicalAdvice.wichale, so seed 7 matches past month 641 | done | Done on main in 782323d (#1311); fix ticket #1300 closed. Probe checks the JS dispatch still exists. | 2026-12-13 |
 | B266 | Planner: close ledger gaps and refill the port ready pool (13 Dec 2026, ticket #1307) | done | Planner ticket #1307; tickets #1305 (B255) and #1306 (B257) added. | 2026-12-13 |
-| B267 | Parity: C# writes an indiaConcessionEnabled key that JS never sets (JS reads only indiaConcessionUntil, src/turn.js:5). Seed 7 first differs at month 1143 on main (key-order gap in c.GBR, set at month 83 by Regional.cs:496). | unverified | from planner, parity run on main 13 Dec 2026; ticket is the planner's filing for the coordinator's note |  |
+| B267 | Parity: C# writes an indiaConcessionEnabled key that JS never sets (JS reads only indiaConcessionUntil, src/turn.js:5). Seed 7 first differs at month 1143 on main (key-order gap in c.GBR, set at month 83 by Regional.cs:496). | done | Fixed by PARITY2 #1319. Parity seed 7 now matches to month 1200 on main (13 Dec 2026 run). | 2026-12-13 |
+| B268 | Godot New game builds month 0 in C# (switch from the embedded JS snapshot, CampaignHost.cs:17-20); follows NG3 #1292; audit gap owner yes 13 Dec | unverified | from planner, port audit 13 Dec 2026 |  |
