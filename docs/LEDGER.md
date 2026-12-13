@@ -3,7 +3,7 @@
 Generated from docs/ledger/*.json by tools/ledger.py. Do not edit by hand.
 Rules: docs/DEV_WORKFLOW.md section 'Feature ledger'. Done rows stay forever for later audits.
 
-Totals: done 154, partial 27, missing 9, unverified 109, closed 5  (audited 2026-11-25)
+Totals: done 154, partial 27, missing 9, unverified 111, closed 5  (audited 2026-11-25)
 
 ## A. Devlet-i Aliyye asks (Ottoman 1911+ game) as carried into the Long Century
 
@@ -318,3 +318,5 @@ Totals: done 154, partial 27, missing 9, unverified 109, closed 5  (audited 2026
 | B279 | GD43: prove the 15 build.js, modern.js and politics.js names have C# counterparts (read-only) | unverified | from planner, port sweep 13 Dec 2026, ticket #1348 |  |
 | B280 | GD44: prove the 15 names in the small JS files have C# counterparts (read-only) | unverified | from planner, port sweep 13 Dec 2026, ticket #1349 |  |
 | B281 | GD45: prove which C# methods with no production caller are reached or dead (read-only) | unverified | from planner, port audit 13 Dec 2026, ticket #1350 |  |
+| B283 | GD46: prove which data/export tables the C# simulation loads or ignores (read-only, docs/audit/DATA_TABLES_PROOF.md) | unverified | from planner, port audit 13 Dec 2026 |  |
+| B284 | GD47: check the Godot province, nation sheet and tooltip against the JS features (read-only) | unverified | from planner, port audit 13 Dec 2026 |  |
