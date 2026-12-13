@@ -22,6 +22,9 @@ func _run() -> void:
 	for target in [Vector2i(915, 412), Vector2i(640, 360)]:
 		for scale in [1.0, 1.25]:
 			await _check_view(view, target, scale)
+	_check_world_prices(view)
+	_check_research_previews(view)
+	_check_order_routing(view)
 	for message in failures:
 		push_error(message)
 	print("Trade and research sheet: %d failures" % failures.size())
@@ -53,23 +56,27 @@ func _check_view(view: Dictionary, target: Vector2i, scale: float) -> void:
 	trade.free()
 
 	var research := RESEARCH.new()
-	research.exec_command = _record_order
+	research.configure(Callable(), _record_order)
 	shell.sheet_host.add_child(research)
 	research.set_campaign_view(view)
 	_expect(research.get_child(1).text == "Research points 18.8 a month", "JS monthly points")
 	_expect(research.get_child(2).text == "Banked 21289 points", "JS banked points")
 	_expect(research.get_child(3).text == "Known studies 3 of 69", "JS known studies")
-	_expect(research.get_child(5).text == "Queue (0 of 5)", "JS queue capacity")
+	_expect(research.get_child(6).text == "Queue (0 of 5)", "JS queue capacity")
+	_expect(_has_label(research, "Mechanized spinning · fac +10% · 1836 · 400 points · Minister’s pick"),
+		"JS minister's study with its effect preview")
+	_expect(_has_label(research, "Private banking · tax +5%, inv +10% · 1836 · Known"),
+		"JS completed study with its effect preview")
+	_expect(_has_label(research, "Post-Napoleonic drill · atk +10% · 1836 · 400 points"),
+		"JS available study with its effect preview")
 
 	var with_queue := view.duplicate(true)
 	with_queue.nation.resQ = ["mil_drill", "army_mass"]
 	research.set_campaign_view(with_queue)
-	_expect(research.get_child(6).text == "1. Post-Napoleonic drill · 400 points", "JS queued study cost")
-	_expect(_has_label(research, "Mechanized spinning · 1836 · 400 points · Minister’s pick"), "JS minister's study")
-	_expect(_has_label(research, "Private banking · 1836 · Known"), "JS completed study")
+	_expect(research.get_child(7).text == "1. Post-Napoleonic drill · atk +10% · 400 points", "JS queued study")
 	await process_frame
 	_check_width(research, target)
-	var first_row: HBoxContainer = research.get_child(7)
+	var first_row: HBoxContainer = research.get_child(8)
 	var first: Button = first_row.get_child(1)
 	var second: Button = first_row.get_child(2)
 	_expect(first.disabled and not first.tooltip_text.is_empty(), "First queued study cannot move up")
@@ -80,6 +87,68 @@ func _check_view(view: Dictionary, target: Vector2i, scale: float) -> void:
 	_expect(research.get_node("OrderResult").text == "Queue order updated.", "Order feedback")
 	_expect(with_queue.nation.resQ == ["mil_drill", "army_mass"], "CampaignView is read-only")
 	viewport.queue_free()
+
+
+func _check_world_prices(view: Dictionary) -> void:
+	var changed := view.duplicate(true)
+	changed["world"]["price"]["grain"] = 2.0
+	var trade := TRADE.new()
+	root.add_child(trade)
+	trade.set_campaign_view(changed)
+	_expect(trade.get_child(4).text == "Grain · £6.4k", "World price drives the import total")
+	var pending := view.duplicate(true)
+	pending["nation"].erase("_tIm")
+	trade.set_campaign_view(pending)
+	_expect(trade.get_child(4).text == "Trade figures appear after the next month.",
+		"Missing trade figures wait for the next month")
+	trade.free()
+
+
+func _check_research_previews(view: Dictionary) -> void:
+	var current := view.duplicate(true)
+	current["nation"]["res"] = "mil_drill"
+	current["nation"]["rp"] = 120
+	var research := RESEARCH.new()
+	research.configure(_preview_cost, Callable())
+	root.add_child(research)
+	research.set_campaign_view(current)
+	_expect(_has_label(research, "Under way Post-Napoleonic drill"), "Current study comes from the view")
+	_expect(_has_label(research, "atk +10%"), "Current study shows its JS effect preview")
+	_expect(_has_label(research, "Progress 120 of 500"), "Preview sets the live study cost")
+	_expect(_has_label(research, "About 21 months at this pace."), "Months left use the live cost")
+	var queued := view.duplicate(true)
+	queued["nation"]["resQ"] = ["mil_drill"]
+	research.configure(_preview_cost, Callable())
+	research.set_campaign_view(queued)
+	_expect(_has_label(research, "1. Post-Napoleonic drill · atk +10% · 500 points"),
+		"Queue row shows the preview cost")
+	research.configure(Callable(), Callable())
+	research.set_campaign_view(queued)
+	_expect(_has_label(research, "1. Post-Napoleonic drill · atk +10% · 400 points"),
+		"Without a preview the view cost stands")
+	research.free()
+
+
+func _check_order_routing(view: Dictionary) -> void:
+	var research := RESEARCH.new()
+	research.configure(_preview_cost, _record_order)
+	root.add_child(research)
+	orders.clear()
+	research.set_campaign_view(view)
+	var start: Button = research.get_child(5).get_child(0)
+	_expect(start.text == "Start Mechanized spinning", "Idle screen offers the minister's pick")
+	start.pressed.emit()
+	_expect(orders == [{"kind": "research", "tech": "mech_spin"}], "The pick goes through ExecCommand")
+	_expect(research.get_node("OrderResult").text == "Queue order updated.", "Order feedback")
+	_expect(view.nation.res == null and view.nation.resQ.is_empty(), "The fixture view is unchanged")
+	var missing := RESEARCH.new()
+	root.add_child(missing)
+	missing.set_campaign_view(view)
+	var disabled: Button = missing.get_child(5).get_child(0)
+	_expect(disabled.disabled and disabled.tooltip_text == "Research orders are unavailable in this campaign view.",
+		"Without a command adapter an order says why it is disabled")
+	missing.free()
+	research.free()
 
 
 func _check_width(sheet: Control, target: Vector2i) -> void:
@@ -95,6 +164,12 @@ func _has_label(sheet: Control, expected: String) -> bool:
 		if child is Label and child.text == expected:
 			return true
 	return false
+
+
+func _preview_cost(tech: String) -> Dictionary:
+	if tech == "mil_drill":
+		return {"ok": true, "cost": 500}
+	return {"ok": false}
 
 
 func _record_order(order: Dictionary) -> Dictionary:
