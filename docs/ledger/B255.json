@@ -1,0 +1,6 @@
+{
+ "id": "B255",
+ "ask": "Parity: C# EndWar lacks the events.js endWar wrapper steps for unification wars (G.unif[w.unify]=winner) and German wars (HAN annex, SAX/BAV/WUR sphere). Seed 7 full run (1200 months, 13 Dec 2026) first differs at month 364: unif {ITA: SAR} in JS, missing in C#, from war w123 (SAR+FRA v AUS) won by SAR.",
+ "status": "unverified",
+ "note": "from planner, owner 'what is left before audits' parity run 13 Dec 2026"
+}
