@@ -1,0 +1,6 @@
+{
+ "id": "B236",
+ "ask": "Tooling: nightly CI job runs tools/parity.py at seed 7 for 120 months and reports the first differing month and field in the job summary, never failing the build (owner OK 13 Dec, exempt from the port freeze)",
+ "status": "unverified",
+ "note": "from planner, owner 'do it' 13 Dec 2026"
+}

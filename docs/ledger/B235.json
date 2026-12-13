@@ -1,0 +1,6 @@
+{
+ "id": "B235",
+ "ask": "Tooling: PR template pre-fills Closes, Ledger, Agent and the seed-7 before/after hash lines so worker checks stop failing on missing body lines (owner OK 13 Dec, exempt from the port freeze)",
+ "status": "unverified",
+ "note": "from planner, owner 'do it' 13 Dec 2026"
+}

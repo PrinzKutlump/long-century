@@ -3,7 +3,7 @@
 Generated from docs/ledger/*.json by tools/ledger.py. Do not edit by hand.
 Rules: docs/DEV_WORKFLOW.md section 'Feature ledger'. Done rows stay forever for later audits.
 
-Totals: done 106, partial 25, missing 9, unverified 121, closed 2  (audited 2026-11-25)
+Totals: done 106, partial 25, missing 9, unverified 123, closed 2  (audited 2026-11-25)
 
 ## A. Devlet-i Aliyye asks (Ottoman 1911+ game) as carried into the Long Century
 
@@ -277,3 +277,5 @@ Totals: done 106, partial 25, missing 9, unverified 121, closed 2  (audited 2026
 | B232 | GD28-live-3 (#1202): live nation sheet aims, ranking, credit and budget, held until #998; split of #1198 | unverified | from planner, 12 Dec |  |
 | B233 | GD17c-bridge: fixture-backed campaign command bridge for live port screens (split of #998, enables #1171-#1176) | unverified | from planner, 12 Dec |  |
 | B234 | GD17c-turn: Turn.cs advance follow-up after #1199 and #1186 merge (split of #998) | unverified | from planner, 12 Dec |  |
+| B235 | Tooling: PR template pre-fills Closes, Ledger, Agent and the seed-7 before/after hash lines so worker checks stop failing on missing body lines (owner OK 13 Dec, exempt from the port freeze) | unverified | from planner, owner 'do it' 13 Dec 2026 |  |
+| B236 | Tooling: nightly CI job runs tools/parity.py at seed 7 for 120 months and reports the first differing month and field in the job summary, never failing the build (owner OK 13 Dec, exempt from the port freeze) | unverified | from planner, owner 'do it' 13 Dec 2026 |  |
