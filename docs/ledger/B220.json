@@ -1,6 +1,8 @@
 {
  "id": "B220",
  "ask": "GD28b: live unit hookup and GPU timing (split from #1072, ticket #1171)",
- "status": "unverified",
- "note": "from planner, split of #1072, 12 Dec 2026"
+ "status": "done",
+ "note": "Ledger close (13 Dec 2026): work merged in PR #1220; checked from the merged PR body. Process/port row, no JS source probe.",
+ "nosrc": true,
+ "done": "2026-12-13"
 }

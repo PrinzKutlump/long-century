@@ -19,6 +19,7 @@ func _run() -> void:
 	for size in [Vector2i(915, 412), Vector2i(640, 360)]:
 		for font_size in [16, 20]:
 			await _check(view, size, font_size)
+	await _check_bridge(view)
 	print("Nation sheet: %d failures" % _failures)
 	quit(0 if _failures == 0 else 1)
 
@@ -73,10 +74,85 @@ func _check(view: Dictionary, size: Vector2i, font_size: int) -> void:
 	viewport.queue_free()
 
 
+func _check_bridge(fixture: Dictionary) -> void:
+	var view := fixture.duplicate(true)
+	view["ledger"] = [
+		{"tag": "GBR", "name": "United Kingdom", "rank": 1},
+		{"tag": "SWI", "name": "Switzerland", "rank": 2},
+		{"tag": "FRA", "name": "France", "rank": 3},
+	]
+	view["aims"] = [
+		{"t": "Become a Great Power", "now": "rank 2", "goal": "rank 8 or better", "p": 0.25},
+	]
+	view["nation"]["debt"] = 1000.0
+	view["nation"]["noBorrow"] = 1250.0
+	var bridge := Bridge.new(view)
+	var sheet := SHEET.new()
+	root.add_child(sheet)
+	sheet.configure_bridge(bridge)
+	sheet.set_campaign_view(bridge.view)
+	await process_frame
+
+	_expect(_row_matches(sheet, "Rank", "Rank · 2nd of 3"), "Live ledger rank")
+	var budget: Button = sheet.find_child("Budget", true, false)
+	budget.pressed.emit()
+	await process_frame
+	_expect(_row_matches(sheet, "InterestRate", "Interest rate · 3% a year"), "Interest rate from the live rank")
+	_expect(_row_matches(sheet, "CreditLock", "Lenders have shut their doors on us until 1941."), "Credit lock from noBorrow")
+	_expect(sheet.find_child("BudgetEditsUnavailable", true, false) != null, "Budget edits explain the missing order kinds")
+	var default_button: Button = sheet.find_child("DefaultDebt", true, false)
+	_expect(default_button != null and default_button.disabled, "Default is disabled")
+	_expect(_row_matches(sheet, "DefaultDebtReason", "Defaulting on the debt has no campaign order yet."),
+		"Default says why it is disabled")
+	var repay: Button = sheet.find_child("RepayLoans", true, false)
+	_expect(repay != null and not repay.disabled, "Repay is offered when debt is owed")
+	if repay != null:
+		repay.pressed.emit()
+		await process_frame
+	_expect(bridge.commands == [{"kind": "repayall"}], "Repay runs through the campaign bridge")
+	_expect(_row_matches(sheet, "Credit", "Debt · £0 of £125k"), "Repay applies the view returned by the bridge")
+	_expect(sheet._status.begins_with("We repaid"), "Bridge result is reported")
+
+	var aims: Button = sheet.find_child("Aims", true, false)
+	aims.pressed.emit()
+	await process_frame
+	_expect(_row_matches(sheet, "Aim0", "Become a Great Power · rank 2 → rank 8 or better"), "Aims come from the bridge")
+	_expect(_row_matches(sheet, "AimProgress0", "25% complete"), "Aim progress comes from the bridge")
+
+	var bare := SHEET.new()
+	root.add_child(bare)
+	var owed := fixture.duplicate(true)
+	owed["nation"]["debt"] = 500.0
+	bare.set_campaign_view(owed)
+	await process_frame
+	var bare_budget: Button = bare.find_child("Budget", true, false)
+	bare_budget.pressed.emit()
+	await process_frame
+	var barred: Button = bare.find_child("RepayLoans", true, false)
+	_expect(barred != null and barred.disabled and barred.tooltip_text != "",
+		"Without an order route the repay button says why it is disabled")
+	sheet.queue_free()
+	bare.queue_free()
+
+
+class Bridge:
+	var view: Dictionary
+	var commands: Array[Dictionary] = []
+
+	func _init(initial: Dictionary) -> void:
+		view = initial.duplicate(true)
+
+	func apply(command: Dictionary) -> Dictionary:
+		commands.append(command)
+		if command.get("kind") == "repayall":
+			view["nation"]["debt"] = 0.0
+			return {"ok": true, "txt": "We repaid £1.0k of our debt.", "view": view}
+		return {"ok": false, "why": "Unknown campaign order.", "view": view}
+
+
 func _row_matches(sheet: Control, row_name: String, value: String) -> bool:
 	var label := sheet.find_child(row_name, true, false) as Label
 	return label != null and label.text == value
-
 
 func _expect(condition: bool, description: String) -> void:
 	if not condition:
