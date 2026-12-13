@@ -11,6 +11,7 @@ var _candidates: Array[Dictionary] = []
 var _review_rows: Array = []
 var _preview: Callable
 var _exec_command: Callable
+var _bridge: Object
 var _status := ""
 var _treasury := 0.0
 var _current_kind := ""
@@ -32,6 +33,15 @@ func _ready() -> void:
 func configure(preview: Callable, exec_command: Callable) -> void:
 	_preview = preview
 	_exec_command = exec_command
+	_basket.clear()
+	_changed()
+
+
+## The campaign bridge exposes preview(basket) and apply(command); apply returns a fresh view.
+func configure_bridge(bridge: Object) -> void:
+	_bridge = bridge
+	_preview = Callable(bridge, "preview")
+	_exec_command = Callable(bridge, "apply")
 	_basket.clear()
 	_changed()
 
@@ -110,12 +120,15 @@ func confirm_orders() -> void:
 	var started := 0
 	var queued := 0
 	var skipped := 0
+	var refreshed: Dictionary = {}
 	for row: Dictionary in orders:
 		var command: Dictionary = row.get("command", {}).duplicate()
 		if command.is_empty():
 			skipped += 1
 			continue
 		var result: Dictionary = _exec_command.call(command)
+		if result.get("view") is Dictionary:
+			refreshed = result["view"]
 		if not result.get("ok", false):
 			skipped += 1
 		elif command["kind"] == "queue":
@@ -124,6 +137,8 @@ func confirm_orders() -> void:
 			started += 1
 	_basket.clear()
 	_changed("Started %d, queued %d, skipped %d" % [started, queued, skipped])
+	if not refreshed.is_empty():
+		set_campaign_view(refreshed)
 
 
 func clear_basket() -> void:
