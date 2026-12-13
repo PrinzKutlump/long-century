@@ -1,4 +1,5 @@
 #nullable enable
+using System;
 using System.Collections.Generic;
 using LongCentury.Sim;
 using Xunit;
@@ -37,13 +38,13 @@ public sealed class TurnTests
     }
 
     [Fact]
-    public void IndiaConcessionUsesTheNationFlagAndAppliesOnlyToControlledProvinces()
+    public void IndiaConcessionAppliesOnlyToTheSignatoryAndControlledProvinces()
     {
         var controlled = new JsObject { ["mil"] = .05 };
         var occupied = new JsObject { ["mil"] = 2.0 };
         var province = new JsObject
         {
-            ["o"] = "TST", ["ctl"] = "TST",
+            ["o"] = "GBR", ["ctl"] = "GBR",
             ["pops"] = new List<object?> { controlled },
         };
         var state = new State(new JsObject
@@ -51,9 +52,9 @@ public sealed class TurnTests
             ["t"] = 12.0,
             ["c"] = new JsObject
             {
-                ["TST"] = new JsObject
+                ["GBR"] = new JsObject
                 {
-                    ["tag"] = "TST", ["indiaConcessionEnabled"] = true, ["indiaConcessionUntil"] = 13.0,
+                    ["tag"] = "GBR", ["indiaConcessionUntil"] = 13.0,
                 },
             },
             ["prov"] = new JsObject
@@ -61,7 +62,7 @@ public sealed class TurnTests
                 ["DEL"] = province,
                 ["BOM"] = new JsObject
                 {
-                    ["o"] = "TST", ["ctl"] = "ALT",
+                    ["o"] = "GBR", ["ctl"] = "ALT",
                     ["pops"] = new List<object?> { occupied },
                 },
             },
@@ -79,7 +80,7 @@ public sealed class TurnTests
     }
 
     [Fact]
-    public void DisabledConcessionLeavesMilitancyUnchanged()
+    public void NonSignatoryConcessionLeavesMilitancyUnchanged()
     {
         var group = new JsObject { ["mil"] = 2.0 };
         var state = new State(new JsObject
@@ -89,7 +90,7 @@ public sealed class TurnTests
             {
                 ["TST"] = new JsObject
                 {
-                    ["tag"] = "TST", ["indiaConcessionEnabled"] = false, ["indiaConcessionUntil"] = 13.0,
+                    ["tag"] = "TST", ["indiaConcessionUntil"] = 13.0,
                 },
             },
             ["prov"] = new JsObject
@@ -173,5 +174,37 @@ public sealed class TurnTests
         var agenda = Assert.IsType<JsObject>(state.G["agenda"]);
         Assert.Equal("SWI", agenda.Get("tag"));
         Assert.Equal(3, ((List<object?>)agenda["goals"]!).Count);
+    }
+
+    [Fact]
+    public void IndiaConcessionWritesOnlyTheExpiryKey()
+    {
+        var province = new JsObject
+        {
+            ["id"] = "DEL", ["o"] = "GBR", ["ctl"] = "GBR",
+            ["pops"] = new List<object?> { new JsObject { ["mil"] = 3.0 } },
+        };
+        var country = new JsObject
+        {
+            ["tag"] = "GBR", ["n"] = "Britain", ["alive"] = true, ["ai"] = true,
+            ["tr"] = 1000.0, ["stat"] = new JsObject { ["inc"] = 100.0 },
+        };
+        var state = new State(new JsObject
+        {
+            ["t"] = 83.0, ["seed"] = 7.0, ["log"] = new List<object?>(), ["msgs"] = new List<object?>(),
+            ["c"] = new JsObject { ["GBR"] = country },
+            ["prov"] = new JsObject { ["DEL"] = province },
+            ["regionalChoices"] = new JsObject { ["salt"] = "talk" },
+        });
+
+        var card = Events.EventChoiceBuilders["indiaTalks"](state)!;
+        var option = (JsObject)((List<object?>)card["opts"]!)[0]!;
+        ((Action)option["run"]!)();
+
+        Assert.False(country.ContainsKey("indiaConcessionEnabled"));
+        Assert.Equal(95.0, Js.Num(country.Get("indiaConcessionUntil")));
+        Turn.ApplyIndiaConcessions(state);
+        var group = (JsObject)((List<object?>)province["pops"]!)[0]!;
+        Assert.Equal(2.9, Js.Num(group.Get("mil")), 3);
     }
 }
