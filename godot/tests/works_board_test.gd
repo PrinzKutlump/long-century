@@ -79,7 +79,8 @@ func _check_map_scenario(board: Control) -> void:
 	_expect(province_button != null, "Orders view lists the queued province for the map")
 	if province_button != null:
 		province_button.pressed.emit()
-	_expect(_province_requested == "ZUR", "Province button sends the map request at this size")
+	var expected := str(_queue_view()["provinces"][0]["id"])
+	_expect(_province_requested == expected, "Province button sends the map request at this size")
 
 
 func _check_construction_view() -> void:
