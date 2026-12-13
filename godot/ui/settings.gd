@@ -1,6 +1,8 @@
 extends Control
 
-## Port of the JavaScript settings sheet (GD24b). The cheat belongs to GD24c.
+## Port of the JavaScript settings sheet (GD24b and GD24c).
+## The cheat row appears only in test builds and only when the host supplies the
+## ExecCommand adapter, so a release build and a bare scene show no cheat.
 
 signal closed
 
@@ -11,6 +13,10 @@ const TEXT_KEYS := ["UI_SMALL", "UI_MEDIUM", "UI_LARGE", "UI_TEXT_125", "UI_TEXT
 
 var _sound_on := true
 var _text_scale := 1.0
+var exec_command: Callable
+var _test_build := OS.is_debug_build()
+var _cheat_uses := 0
+var _cheat_hint: Label
 
 
 func _ready() -> void:
@@ -58,6 +64,8 @@ func _build() -> void:
 	scroll.add_child(rows)
 	rows.add_child(_sound_row())
 	rows.add_child(_text_row())
+	if _test_build and exec_command.is_valid():
+		rows.add_child(_cheat_row())
 
 
 func _sound_row() -> HBoxContainer:
@@ -96,6 +104,50 @@ func _text_row() -> VBoxContainer:
 		button.pressed.connect(_set_text_scale.bind(TEXT_SCALES[index]))
 		row.add_child(button)
 	return column
+
+
+## The host supplies the ExecCommand route and says whether this is a test build.
+## Call it before the scene enters the tree, or again to refresh the rows.
+func configure(command: Callable, test_build: bool = OS.is_debug_build()) -> void:
+	exec_command = command
+	_test_build = test_build
+	if is_inside_tree():
+		for child in get_children():
+			remove_child(child)
+			child.queue_free()
+		_build()
+		_apply_text_scale()
+
+
+func _cheat_row() -> VBoxContainer:
+	var column := VBoxContainer.new()
+	column.name = "Cheats"
+	var button := Button.new()
+	button.name = "CheatButton"
+	button.text = tr("UI_CHEAT_ADD")
+	button.custom_minimum_size = TOUCH_SIZE
+	button.pressed.connect(_add_cheat)
+	column.add_child(button)
+	_cheat_hint = Label.new()
+	_cheat_hint.name = "CheatHint"
+	_cheat_hint.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	column.add_child(_cheat_hint)
+	_update_cheat_hint()
+	return column
+
+
+func _add_cheat() -> void:
+	if not _test_build or not exec_command.is_valid():
+		return
+	var result: Dictionary = exec_command.call({"kind": "cheat", "amount": 100000000})
+	_cheat_uses = int(result.get("cheat", _cheat_uses + 1))
+	_update_cheat_hint()
+
+
+func _update_cheat_hint() -> void:
+	if not is_instance_valid(_cheat_hint):
+		return
+	_cheat_hint.text = tr("UI_CHEAT_HINT") % [_cheat_uses, _cheat_uses * 100]
 
 
 func _set_sound(enabled: bool) -> void:
