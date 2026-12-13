@@ -92,4 +92,76 @@ public sealed class DiplomacyOrdersTests
         Assert.False(Js.Truthy(result.Get("ok")));
         Assert.Equal("No such state.", Js.Str(result.Get("txt")));
     }
+
+    [Fact]
+    public void RoutedInfluenceImproveAndFactsMatchTheFrozenReference()
+    {
+        var fixture = Fixture("diplomacy-treaties-fixture.json");
+        var state = State.FromCore(Canon.Write(fixture["before"]));
+        var a = Helpers.C(state, "AAA")!;
+        foreach (var value in (List<object?>)fixture["checkpoints"]!)
+        {
+            var step = (JsObject)value!;
+            var expected = State.FromCore(Canon.Write(step["state"]));
+            state.G["t"] = expected.G["t"];
+            var name = Js.Str(step.Get("name"));
+            var action = name switch
+            {
+                "guarantee" => "guarantee", "facts" => "dipFacts",
+                "improve" => "improveDo", "influence" => "influenceDo", _ => null,
+            };
+            var routed = action is null ? null : Run(state, action);
+            switch (name)
+            {
+                case "guarantee preview":
+                    Assert.Equal(Canon.Write(step["result"]), Canon.Write(Diplomacy.GuaranteeAsk(state, a, "BBB")));
+                    continue;
+                case "influence preview":
+                    Assert.Equal(Canon.Write(step["result"]), Canon.Write(Diplomacy.InfluenceAsk(state, a, "BBB")));
+                    continue;
+                case "withdraw":
+                    Diplomacy.RevokeGuarantee(state, a, "BBB");
+                    break;
+                case "fiscal compact":
+                    Helpers.C(state, "BBB")!["overlord"] = "AAA";
+                    Assert.Equal(Canon.Write(step["result"]), Canon.Write(
+                        Diplomacy.ProposeSubjectAgreement(state, Helpers.C(state, "BBB")!, a, "fiscal")));
+                    break;
+                case "failed release":
+                case "release":
+                    Assert.Equal(Canon.Write(step["result"]), Canon.Write(
+                        Diplomacy.ProposeSubjectAgreement(state, Helpers.C(state, "BBB")!, a, "release")));
+                    break;
+                case "transit":
+                    Assert.Equal(Canon.Write(step["result"]), Canon.Write(
+                        Diplomacy.ProposeCommercialTransit(state, a, Helpers.C(state, "BBB")!, "grain")));
+                    break;
+                case "early renewal":
+                case "renew":
+                    Assert.Equal(Canon.Write(step["result"]), Canon.Write(
+                        Diplomacy.ProposeCommercialTransit(state, a, Helpers.C(state, "BBB")!, "grain", renew: true)));
+                    break;
+            }
+            if (routed is not null)
+                Assert.Equal(Canon.Write(step["result"]), Canon.Write(name == "facts" ? routed["facts"] : routed));
+            Assert.Equal(expected.FullText(), state.FullText());
+        }
+    }
+
+    [Fact]
+    public void ClaimsCommandMatchesTheFrozenReference()
+    {
+        var fixture = Fixture("diplomacy-claims-fixture.json");
+        var state = State.FromCore(Canon.Write(fixture["before"]));
+
+        var result = Commands.ExecCommand(state, "GBR",
+            new JsObject { ["kind"] = "diplomacy", ["action"] = "cbsOf" }, auto: true);
+
+        Assert.True(Js.Truthy(result["ok"]));
+        Assert.Equal(Canon.Write(fixture["initialClaims"]), Canon.Write(result["claims"]));
+    }
+
+    private static JsObject Run(State state, string action) =>
+        Commands.ExecCommand(state, "AAA",
+            new JsObject { ["kind"] = "diplomacy", ["action"] = action, ["target"] = "BBB" }, auto: true);
 }
