@@ -1,0 +1,6 @@
+{
+ "id": "B269",
+ "ask": "NG3a (#1292 follow-up): correct the two month-0 expected hashes in NewGameMonthZeroTests to the JS dump answer key (seed 7 and 11); zero tolerance kept",
+ "status": "closed",
+ "note": "Superseded: folded into #1292 (NG3) on 13 Dec 2026; #1326 closed. Verified values: seed 7 69727f19..., seed 11 787897ad...; C# already matches JS on .NET 10 with zero tolerance."
+}
