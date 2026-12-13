@@ -1,6 +1,8 @@
 {
  "id": "B180",
  "ask": "GD19b: nation sheet in Godot; part 2 of #752",
- "status": "unverified",
- "note": "from planner, split of #752, 11 Dec 2026"
+ "status": "done",
+ "note": "Ledger close (13 Dec 2026): work merged in PR #1198; checked from the merged PR body. Process/port row, no JS source probe.",
+ "nosrc": true,
+ "done": "2026-12-13"
 }
