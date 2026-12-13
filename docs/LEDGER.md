@@ -4,6 +4,7 @@ Generated from docs/ledger/*.json by tools/ledger.py. Do not edit by hand.
 Rules: docs/DEV_WORKFLOW.md section 'Feature ledger'. Done rows stay forever for later audits.
 
 Totals: done 136, partial 25, missing 9, unverified 106, closed 2  (audited 2026-11-25)
+Totals: done 134, partial 25, missing 9, unverified 108, closed 2  (audited 2026-11-25)
 
 ## A. Devlet-i Aliyye asks (Ottoman 1911+ game) as carried into the Long Century
 
@@ -292,3 +293,4 @@ Totals: done 136, partial 25, missing 9, unverified 106, closed 2  (audited 2026
 | B253 | GD17f: recruit, theatre, works and nation order command kinds in ExecCommand (C# sim), the prerequisite for the live military, works and nation sheets (#1200 to #1202), found 13 Dec when opencode hit the gap | done | Ledger close (13 Dec 2026): work merged in PR #1259; checked from the merged PR body. Process/port row, no JS source probe. | 2026-12-13 |
 | B254 | Planner: record the #1207 duplicate of #1073 (B187) and the #761 umbrella close, 13 Dec 2026 | done | Ledger close (13 Dec 2026): work merged in PR #1255; checked from the merged PR body. Process/port row, no JS source probe. | 2026-12-13 |
 | B255 | Parity: C# EndWar lacks the events.js endWar wrapper steps for unification wars (G.unif[w.unify]=winner) and German wars (HAN annex, SAX/BAV/WUR sphere). Seed 7 full run (1200 months, 13 Dec 2026) first differs at month 364: unif {ITA: SAR} in JS, missing in C#, from war w123 (SAR+FRA v AUS) won by SAR. | unverified | from planner, owner 'what is left before audits' parity run 13 Dec 2026 |  |
+| B256 | GD17g: test-build cheat command (+100 million treasury per press) in ExecCommand, split from #1071 (GD24c part 4); the Settings row from #1257 is already on main | unverified | from planner, split of #1071, 13 Dec 2026 |  |
