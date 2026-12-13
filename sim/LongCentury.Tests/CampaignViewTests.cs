@@ -50,25 +50,34 @@ public sealed class CampaignViewTests(ITestOutputHelper output)
         var fixturePath = Path.Join(Data.FindExportDir(AppContext.BaseDirectory), "..", "..",
             "godot", "tests", "fixtures", "campaign_view_seed7.json");
         var fixture = Assert.IsType<JsObject>(Canon.Parse(File.ReadAllText(fixturePath)));
-        Assert.Equal(new CampaignView((int)Js.Num(fixture["month"]), Js.Str(fixture["country"]),
+        Assert.Equal((double)month, fixture["month"]);
+        Assert.Equal(new CampaignView(month, Js.Str(fixture["country"]),
             Js.Str(fixture["name"]), Js.Num(fixture["treasury"]), null), CampaignView.FromState(state));
         Assert.Null(fixture["decision"]);
 
+        for (var sample = 0; sample < 3; sample++)
+            AdvanceAndMeasure(state);
+
+        var campaign = State.FromCore(checkpoint);
         double totalMs = 0;
-        for (var sample = -3; sample < samples; sample++)
-        {
-            var campaign = State.FromCore(checkpoint);
-            var start = Stopwatch.GetTimestamp();
-            var result = Turn.AdvanceCampaign(campaign, month, headless: false);
-            var view = CampaignView.FromState(campaign);
-            var elapsed = Stopwatch.GetElapsedTime(start).TotalMilliseconds;
-            Assert.NotNull(result);
-            Assert.Equal(month + 1, view!.Month);
-            if (sample >= 0) totalMs += elapsed;
-        }
+        for (var sample = 0; sample < samples; sample++)
+            totalMs += AdvanceAndMeasure(campaign);
 
         var meanMs = totalMs / samples;
         output.WriteLine($"1936 campaign advance and view: {meanMs:F2} ms/month ({samples} samples)");
         Assert.True(meanMs <= budgetMs, $"1936 campaign advance and view took {meanMs:F2} ms/month (budget {budgetMs:F0} ms).");
+    }
+
+    private static double AdvanceAndMeasure(State campaign)
+    {
+        if (Js.Truthy(campaign.G.Get("card"))) Events.CardDefault(campaign);
+        var month = campaign.T;
+        var start = Stopwatch.GetTimestamp();
+        var result = Turn.AdvanceCampaign(campaign, month, headless: false);
+        var view = CampaignView.FromState(campaign);
+        var elapsed = Stopwatch.GetElapsedTime(start).TotalMilliseconds;
+        Assert.NotNull(result);
+        Assert.Equal(month + 1, view!.Month);
+        return elapsed;
     }
 }
