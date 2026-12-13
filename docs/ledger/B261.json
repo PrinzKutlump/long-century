@@ -1,6 +1,8 @@
 {
  "id": "B261",
  "ask": "New game in C#: port newGame set-up (pops, forces, leaders, relations, alliances, Mexico-Texas war, seedCash) so C# builds month 0 itself; audit gap, owner yes 13 Dec",
- "status": "unverified",
- "note": "from owner 13 Dec 2026 via coordinator, audit PORT_AUDIT_INVENTORY 2.2"
+ "status": "done",
+ "note": "NG3 #1292 merged (PR 1336): C# NewGame builds month 0 itself, byte-identical to JS. Godot switch tracked by B268 (#1322).",
+ "done": "2026-12-13",
+ "nosrc": true
 }
