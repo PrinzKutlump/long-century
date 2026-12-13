@@ -1,4 +1,6 @@
 #nullable enable
+using System.Linq;
+
 namespace LongCentury.Sim;
 
 /// <summary>The frozen summary returned by campaignView() in src/turn.js.</summary>
@@ -20,6 +22,19 @@ public sealed record CampaignView(int Month, string Country, string Name, double
             ["treasury"] = summary.Treasury,
         };
         CampaignNewsView.Populate(state, view);
+        var country = Helpers.C(state, summary.Country)!;
+        if (country.Get("rel") is JsObject && country.Get("truce") is JsObject)
+        {
+            var facts = new JsObject();
+            foreach (var (tag, row) in state.Nations)
+                if (tag != summary.Country && row is JsObject nation && Js.Truthy(nation.Get("alive")))
+                    facts[tag] = Diplomacy.Facts(state, country, tag);
+            view["diplomacy"] = new JsObject
+            {
+                ["casusBelli"] = Diplomacy.Claims(state, country).Cast<object?>().ToList(),
+                ["facts"] = facts,
+            };
+        }
         return view;
     }
 
