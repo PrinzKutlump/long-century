@@ -1,0 +1,8 @@
+{
+  "id": "B266",
+  "ask": "Planner: close ledger gaps and refill the port ready pool (13 Dec 2026, ticket #1307)",
+  "status": "done",
+  "done": "2026-12-13",
+  "nosrc": true,
+  "note": "Planner ticket #1307; tickets #1305 (B255) and #1306 (B257) added."
+}

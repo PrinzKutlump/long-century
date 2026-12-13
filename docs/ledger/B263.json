@@ -1,6 +1,8 @@
 {
- "id": "B263",
- "ask": "Planner: file new-game and diplomacy port tickets (ledger rows and tickets for B261, B262)",
- "status": "unverified",
- "note": "from planner ticket #1289"
+  "id": "B263",
+  "ask": "Planner: file new-game and diplomacy port tickets (ledger rows and tickets for B261, B262)",
+  "status": "done",
+  "note": "Filed as #1289 (closed). Port tickets #1290 to #1295 (NG1 to NG3, DP0 to DP2) exist.",
+  "done": "2026-12-13",
+  "nosrc": true
 }
