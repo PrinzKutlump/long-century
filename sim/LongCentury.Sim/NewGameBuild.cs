@@ -148,6 +148,185 @@ public static class NewGameBuild
         return g;
     }
 
+    private static readonly Dictionary<string, string[]> RailsAtStart = new(StringComparer.Ordinal)
+    {
+        ["GBR"] = ["LON", "MID", "SCO"],
+    };
+
+    /// <summary>newGame(player,seed) (src/state.js:141): the world, the starters and the warm-up months.</summary>
+    public static State NewGame(int seed, string? player = "SWI")
+    {
+        var g = new JsObject
+        {
+            ["v"] = 1.0, ["t"] = 0.0, ["seed"] = (double)seed, ["player"] = player,
+            ["c"] = new JsObject(), ["prov"] = new JsObject(), ["plist"] = new List<object?>(),
+            ["armies"] = new List<object?>(), ["wars"] = new List<object?>(),
+            ["price"] = new JsObject(), ["pricePrev"] = new JsObject(),
+            ["log"] = new List<object?>(), ["msgs"] = new List<object?>(), ["cbs"] = new List<object?>(),
+            ["ev"] = new JsObject(), ["gp"] = new List<object?>(), ["stats"] = new JsObject(),
+        };
+        var state = new State(g);
+        var world = (JsObject)Tables.Data["WORLD"]!;
+        foreach (var spec in ((List<object?>)world["nats"]!).Cast<JsObject>())
+            state.Nations[Js.Str(spec.Get("tag"))] = Events.MkNation(state, spec);
+        BuildProvinces(state, world);
+        state.RebuildPList();
+        g["plist"] = state.PList.Cast<object?>().ToList();
+        RailsAndForts(state);
+        Prices(state);
+        NewGameStart.StartingRelations(state);
+        foreach (var (_, value) in state.Nations) StartForces(state, (JsObject)value!);
+        foreach (var (_, value) in state.Nations) SpreadForces(state, (JsObject)value!);
+        foreach (var (_, value) in state.Nations) Military.StartLeaders(state, (JsObject)value!);
+        NewGameStart.StartingAlliances(state);
+        NewGameStart.MexicoTexasWar(state);
+        if (!string.IsNullOrEmpty(player) && Helpers.C(state, player) is { } seat) seat["ai"] = false;
+        Calibration.Calibrate(state);
+        Economy.SeedCash(state);
+        for (var i = 0; i < 4; i++) EconCore.Month(state, warm: true);
+        Prices(state);
+        for (var round = 0; round < 3; round++)
+        {
+            EconCore.Month(state, warm: true);
+            AdjustTaxes(state);
+        }
+        for (var i = 0; i < 2; i++) EconCore.Month(state, warm: true);
+        Finish(state);
+        return state;
+    }
+
+    private static void BuildProvinces(State state, JsObject world)
+    {
+        foreach (var w in ((List<object?>)world["provs"]!).Cast<JsObject>())
+        {
+            var id = Js.Str(w.Get("id"));
+            var owner = w.Get("o");
+            var flags = Js.Str(w.Get("f"));
+            var province = new JsObject
+            {
+                ["id"] = w.Get("id"), ["n"] = w.Get("n"), ["o"] = owner, ["ctl"] = owner,
+                ["x"] = w.Get("x"), ["y"] = w.Get("y"), ["t"] = w.Get("t"),
+                ["farm"] = w.Get("farm"), ["mine"] = w.Get("mine"), ["pop"] = w.Get("pop"),
+                ["c"] = w.Get("c"), ["mc"] = w.Get("mc"), ["mp"] = w.Get("mp"), ["f"] = w.Get("f"),
+                ["sea"] = w.Get("sea"), ["rail"] = 0.0, ["fort"] = 0.0,
+                ["port"] = Js.Truthy(w.Get("sea")) ? 1.0 : 0.0,
+                ["core"] = Js.Truthy(owner) ? new List<object?> { owner } : new List<object?>(),
+                ["un"] = 0.0, ["occ"] = 0.0, ["build"] = new List<object?>(), ["rebels"] = 0.0,
+                ["col"] = flags.Contains('U') ? 0.0 : 1.0, ["waste"] = flags.Contains('W'),
+            };
+            ((JsObject)state.G["prov"]!)[id] = province;
+            if (Js.Truthy(owner) && Helpers.C(state, Js.Str(owner)) is { } country) GenPops(province, country);
+            else UnownedPops(province, w);
+        }
+    }
+
+    private static void UnownedPops(JsObject province, JsObject w)
+    {
+        province["pops"] = new List<object?>();
+        var pop = Js.Num(w.Get("pop"));
+        var culture = Js.Str(w.Get("c"));
+        if (!Js.Truthy(province.Get("waste")) && pop > 0)
+        {
+            var pops = (List<object?>)province["pops"]!;
+            pops.Add(MkPop("FAR", culture, pop * .93, .02, FarmersIdeo(.6, .4)));
+            pops.Add(MkPop("LAB", culture, pop * .05, .02, FarmersIdeo(.6, .4)));
+            pops.Add(MkPop("ARI", culture, pop * .02, .05, FarmersIdeo(.7, .3)));
+        }
+        province["factories"] = new List<object?>();
+        province["farmCap"] = pop;
+        province["mineCap"] = pop * .05;
+    }
+
+    private static JsObject FarmersIdeo(double reactionary, double conservative) => new()
+    {
+        ["REA"] = reactionary, ["CON"] = conservative, ["LIB"] = 0.0,
+        ["SOC"] = 0.0, ["ANL"] = 0.0, ["COM"] = 0.0, ["FAS"] = 0.0,
+    };
+
+    private static void RailsAndForts(State state)
+    {
+        foreach (var province in state.PList)
+        {
+            var id = Js.Str(province.Get("id"));
+            var owner = province.Get("o");
+            if (Js.Truthy(owner) && Helpers.C(state, Js.Str(owner)) is { } country)
+            {
+                var factories = WorldFac(id).Count > 0;
+                if (Js.Truthy(country.Get("civ")) && (factories || Js.Num(province.Get("pop")) > 4000))
+                    province["rail"] = factories ? 1.0 : 0.0;
+                if (RailsAtStart.TryGetValue(Js.Str(owner), out var rails) && rails.Contains(id))
+                    province["rail"] = 1.0;
+                province["fort"] = Js.StrictEquals(id, country.Get("cap")) ? 2.0
+                    : Js.StrictEquals(province.Get("t"), "m") ? 1.0 : 0.0;
+            }
+            else
+            {
+                province["fort"] = Js.StrictEquals(province.Get("t"), "m") ? 1.0 : 0.0;
+            }
+        }
+    }
+
+    private static void Prices(State state)
+    {
+        var goods = (JsObject)Tables.Get("GOODS");
+        var price = (JsObject)state.G["price"]!;
+        var previous = (JsObject)state.G["pricePrev"]!;
+        foreach (var key in Tables.List("GK"))
+        {
+            var id = Js.Str(key);
+            var value = Js.Num(((JsObject)goods[id]!).Get("p"));
+            price[id] = value;
+            previous[id] = value;
+        }
+    }
+
+    private static void AdjustTaxes(State state)
+    {
+        foreach (var (_, value) in state.Nations)
+        {
+            var country = (JsObject)value!;
+            var stats = (JsObject)country["stat"]!;
+            var income = Js.Or0(stats.Get("taxes")) + Js.Or0(stats.Get("tariffs"));
+            var spending = Js.Or0(stats.Get("pay")) + Js.Or0(stats.Get("gov"));
+            if (!(income > 0)) continue;
+            var scale = Helpers.Clamp(spending * 1.03 / income, .2, 3);
+            var taxes = (List<object?>)country["tax"]!;
+            for (var i = 0; i < taxes.Count; i++)
+                taxes[i] = Helpers.Clamp(Js.Num(taxes[i]) * scale, .02, .8);
+        }
+    }
+
+    private static void Finish(State state)
+    {
+        foreach (var (_, value) in state.Nations)
+        {
+            var country = (JsObject)value!;
+            var stats = (JsObject)country["stat"]!;
+            country["tr"] = Math.Max(50, Js.Or0(stats.Get("taxes")) * 3);
+            country["inv"] = 0.0;
+            country["debt"] = 0.0;
+            stats["lit"] = LitOf(state, country);
+        }
+        Diplomacy.RankPowers(state);
+        EnsureExt(state.G);
+    }
+
+    private static double LitOf(State state, JsObject country)
+    {
+        var tag = Js.Str(country.Get("tag"));
+        double weighted = 0, total = 0;
+        foreach (var province in state.PList)
+        {
+            if (!Js.StrictEquals(province.Get("o"), tag)) continue;
+            foreach (var pop in ((List<object?>)province["pops"]!).OfType<JsObject>())
+            {
+                weighted += Js.Num(pop.Get("lit")) * Js.Num(pop.Get("n"));
+                total += Js.Num(pop.Get("n"));
+            }
+        }
+        return total != 0 ? weighted / total : 0;
+    }
+
     /// <summary>startForces(c): the starting land, fleet and historical extra armies.</summary>
     public static void StartForces(State state, JsObject c)
     {
