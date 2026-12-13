@@ -1,0 +1,6 @@
+{
+ "id": "B248",
+ "ask": "GD17e-1 (progMonth): AI programme choice (progBest, PROG_EVERY 3) and the auto order in the monthly programme phase, ported to C#; source of the seed-7 RNG divergence at month 36",
+ "status": "unverified",
+ "note": "from planner, 13 Dec 2026"
+}

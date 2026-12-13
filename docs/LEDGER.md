@@ -3,7 +3,7 @@
 Generated from docs/ledger/*.json by tools/ledger.py. Do not edit by hand.
 Rules: docs/DEV_WORKFLOW.md section 'Feature ledger'. Done rows stay forever for later audits.
 
-Totals: done 106, partial 25, missing 9, unverified 128, closed 2  (audited 2026-11-25)
+Totals: done 106, partial 25, missing 9, unverified 130, closed 2  (audited 2026-11-25)
 
 ## A. Devlet-i Aliyye asks (Ottoman 1911+ game) as carried into the Long Century
 
@@ -284,3 +284,5 @@ Totals: done 106, partial 25, missing 9, unverified 128, closed 2  (audited 2026
 | B245 | Planner: bookkeeping for the modMonth split (B241-B244, tickets #1225-#1228) | unverified | from planner, 13 Dec 2026 |  |
 | B246 | Tooling: PR template pre-fills Closes, Ledger, Agent and the seed-7 before/after hash lines so worker checks stop failing on missing body lines (owner OK 13 Dec, exempt from the port freeze) | unverified | from planner, owner 'do it' 13 Dec 2026 |  |
 | B247 | Tooling: nightly CI job runs tools/parity.py at seed 7 for 120 months and reports the first differing month and field in the job summary, never failing the build (owner OK 13 Dec, exempt from the port freeze) | unverified | from planner, owner 'do it' 13 Dec 2026 |  |
+| B248 | GD17e-1 (progMonth): AI programme choice (progBest, PROG_EVERY 3) and the auto order in the monthly programme phase, ported to C#; source of the seed-7 RNG divergence at month 36 | unverified | from planner, 13 Dec 2026 |  |
+| B249 | Planner: bookkeeping for the progBest ticket (B248) and the #1228 shiftMil scope | unverified | from planner, 13 Dec 2026 |  |
