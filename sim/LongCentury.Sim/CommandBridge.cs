@@ -13,9 +13,6 @@ public sealed class CommandBridge
     /// <summary>Builds the bridge from a core state dump (the fixture), as tools/state_dump.mjs writes it.</summary>
     public static CommandBridge FromCore(string coreJson) => new(State.FromCore(coreJson));
 
-    /// <summary>Canonical core text of the active campaign, for the month-0 host checks.</summary>
-    public string CoreText() => _state.CoreText();
-
     /// <summary>Returns a fresh snapshot of the current campaign, or null when no player is set.</summary>
     public JsObject? View() => CampaignView.ToScreenData(_state);
 
