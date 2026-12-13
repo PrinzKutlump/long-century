@@ -279,25 +279,33 @@ public static class EconCore
         var popD = new JsObject();
         g["_popD"] = popD;
         foreach (var gg in goods) popD[gg] = 0.0;
+        var demandGoods = new Dictionary<string, HashSet<string>>(StringComparer.Ordinal);
         foreach (var p in state.PList)
         {
             if (!Js.Truthy(p.Get("o"))) continue;
             var oTag = Js.Str(p.Get("o"));
             var c = (JsObject)state.Nations[oTag]!;
             if (!Js.Truthy(c.Get("alive"))) continue;
+            if (!demandGoods.TryGetValue(oTag, out var available))
+            {
+                available = goods.Where(good => Investment.GoodOk(c, good)).ToHashSet(StringComparer.Ordinal);
+                demandGoods.Add(oTag, available);
+            }
             var d = Obj(D, oTag);
             var tcList = (List<object?>)c["tc"]!;
+            var localDemand = pilotDemand.Get(Js.Str(p.Get("id"))) as JsObject;
             foreach (var qo in (List<object?>)p["pops"]!)
             {
                 var q = (JsObject)qo!;
                 var sType = (int)Num(Obj(ptypes, Js.Str(q.Get("t"))).Get("s"));
                 var tc = (List<object?>)tcList[sType]!;
+                var population = Num(q.Get("n"));
                 var B = Math.Max(0, Num(q.Get("cash"))) + Math.Max(0, Num(q.Get("inc")) - Or0(q.Get("_tax"))) * .85;
                 var a3 = new List<object?> { 0.0, 0.0, 0.0 };
                 q["_a"] = a3;
                 for (var i = 0; i < 3; i++)
                 {
-                    var cost = Num(tc[i]) * Num(q.Get("n"));
+                    var cost = Num(tc[i]) * population;
                     if (cost <= 0) { a3[i] = 1.0; continue; }
                     var a = Math.Min(1, B / cost);
                     B -= a * cost;
@@ -310,14 +318,14 @@ public static class EconCore
                     a3[i] = a;
                     if (a <= 0) continue;
                     var nd = (JsObject)((JsObject)needs[sType]!)[Tier[i]]!;
-                    foreach (var (gg, _) in nd)
+                    foreach (var (gg, need) in nd)
                     {
-                        if (!Investment.GoodOk(c, gg)) continue;
-                        var v = Num(nd[gg]) * Num(q.Get("n")) * a;
+                        if (!available.Contains(gg)) continue;
+                        var v = Num(need) * population * a;
                         d[gg] = Num(d.Get(gg)) + v;
                         popD[gg] = Num(popD.Get(gg)) + v;
-                        if (pilotDemand.Get(Js.Str(p.Get("id"))) is JsObject pdm && pdm.ContainsKey(gg))
-                            pdm[gg] = Num(pdm.Get(gg)) + v;
+                        if (localDemand is not null && localDemand.TryGetValue(gg, out var previous))
+                            localDemand[gg] = Num(previous) + v;
                     }
                     if (a < 1) break;
                 }
