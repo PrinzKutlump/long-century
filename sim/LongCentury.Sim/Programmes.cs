@@ -31,23 +31,12 @@ public static class Programmes
             return Refuse("Not begun.");
         if (Js.Truthy(programme.Get("done")))
             return Refuse(Js.StrictEquals(programme.Get("done"), "complete") ? "Finished." : "Failed.");
+        var (phase, reason) = OpenPhase(state, country, definition, programme);
+        if (phase is null) return Refuse(reason);
         var phases = (List<object?>)definition["phases"]!;
         var phaseIndex = N(programme, "phase");
-        if (phaseIndex < 0 || phaseIndex >= phases.Count || phaseIndex != Math.Truncate(phaseIndex))
-            return Refuse("No phase.");
-        var phase = (JsObject)phases[(int)phaseIndex]!;
-        var year = Z(phase, "from");
-        if (year > Helpers.YearOf(state.T)) return Refuse($"Not before {Js.Str(year)}.");
-
-        var history = (List<object?>)programme["hist"]!;
-        if (history.Count > 0 && history[^1] is JsObject last && !Js.Truthy(last.Get("win")) && state.T - N(last, "t") < 12)
-            return Refuse("The court needs a year after the last failed attempt.");
         var phaseId = (string)phase["id"]!;
-        if (phaseId != "p5")
-        {
-            if (country.Get("war") is List<object?> wars && wars.Count > 0) return Refuse("Not in the middle of a war.");
-            if (phaseId is "p1" or "p2" or "p6" && Z(country, "we") > 40) return Refuse("The army and treasury are too worn out.");
-        }
+        var history = (List<object?>)programme["hist"]!;
         var choices = (List<object?>)phase["choices"]!;
         var choice = choices.OfType<JsObject>().FirstOrDefault(row => Js.StrictEquals(row.Get("id"), command.Get("choice")));
         if (choice is null) return Refuse("Unknown choice.");
@@ -55,7 +44,7 @@ public static class Programmes
         var cost = (JsObject)choice["cost"]!;
         var treasury = N(country, "tr");
         var research = Z(country, "rp");
-        if (!(treasury >= Z(cost, "tr") && research >= Z(cost, "rp"))) return Refuse("We cannot pay for that.");
+        if (!CanAfford(country, cost)) return Refuse("We cannot pay for that.");
 
         var choiceId = (string)choice["id"]!;
         var flags = (JsObject)programme["flags"]!;
@@ -100,6 +89,59 @@ public static class Programmes
         }
         var result = won ? "succeeds." : "fails.";
         return new() { ["ok"] = true, ["win"] = won, ["txt"] = $"{phaseName}: {choice["n"]} {result}" };
+    }
+
+    internal static string? BestChoice(State state, JsObject country, JsObject definition, JsObject programme)
+    {
+        var (phase, _) = OpenPhase(state, country, definition, programme);
+        if (phase is null) return null;
+
+        var lean = definition.Get("lean") as JsObject;
+        var minimum = 5 - Z(lean, Js.Str(country.Get("tag")));
+        var income = Math.Max(1, Z(country.Get("stat") as JsObject, "inc"));
+        var research = Math.Max(1, Z(country, "rp"));
+        var support = (JsObject)programme["support"]!;
+        var flags = (JsObject)programme["flags"]!;
+        string? best = null;
+        foreach (var choice in ((List<object?>)phase["choices"]!).OfType<JsObject>())
+        {
+            var cost = (JsObject)choice["cost"]!;
+            if (!CanAfford(country, cost)) continue;
+            var id = (string)choice["id"]!;
+            var probability = Odds(country, programme, definition, support, flags, id, N(programme, "momentum"));
+            var spent = Z(cost, "tr") / income * 2 + Z(cost, "rp") / research * 2;
+            var value = probability * Z(choice, "gain") - (1 - probability) * Z(choice, "loss") - spent;
+            if (!(value > minimum)) continue;
+            minimum = value;
+            best = id;
+        }
+        return best;
+    }
+
+    private static bool CanAfford(JsObject country, JsObject cost) =>
+        N(country, "tr") >= Z(cost, "tr") && Z(country, "rp") >= Z(cost, "rp");
+
+    private static (JsObject? Phase, string Reason) OpenPhase(State state, JsObject country,
+        JsObject definition, JsObject programme)
+    {
+        var phases = (List<object?>)definition["phases"]!;
+        var phaseIndex = N(programme, "phase");
+        if (phaseIndex < 0 || phaseIndex >= phases.Count || phaseIndex != Math.Truncate(phaseIndex))
+            return (null, "No phase.");
+        var phase = (JsObject)phases[(int)phaseIndex]!;
+        var year = Z(phase, "from");
+        if (year > Helpers.YearOf(state.T)) return (null, $"Not before {Js.Str(year)}.");
+
+        var history = (List<object?>)programme["hist"]!;
+        if (history.Count > 0 && history[^1] is JsObject last && !Js.Truthy(last.Get("win")) && state.T - N(last, "t") < 12)
+            return (null, "The court needs a year after the last failed attempt.");
+        var phaseId = (string)phase["id"]!;
+        if (phaseId != "p5")
+        {
+            if (country.Get("war") is List<object?> wars && wars.Count > 0) return (null, "Not in the middle of a war.");
+            if (phaseId is "p1" or "p2" or "p6" && Z(country, "we") > 40) return (null, "The army and treasury are too worn out.");
+        }
+        return (phase, "");
     }
 
     private static double Odds(JsObject country, JsObject programme, JsObject definition, JsObject support,
