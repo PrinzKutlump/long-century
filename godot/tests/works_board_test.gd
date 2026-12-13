@@ -16,6 +16,7 @@ func _run() -> void:
 		for font_size in [16, 20]:
 			await _check(target, font_size)
 	_check_construction_view()
+	_check_campaign_bridge()
 	print("Works board: %d failures" % _failures)
 	quit(0 if _failures == 0 else 1)
 
@@ -65,7 +66,21 @@ func _check(target: Vector2i, font_size: int) -> void:
 	_expect(_commands.size() == 6, "One confirmation sends six reviewed commands once")
 	_expect(board._status == "Started 5, queued 1, skipped 0", "Confirmation reports actual results")
 	_expect(board._basket.is_empty(), "Confirmation clears the basket")
+	_check_map_scenario(board)
 	viewport.queue_free()
+
+
+func _check_map_scenario(board: Control) -> void:
+	_province_requested = ""
+	board.province_requested.connect(func(province: String): _province_requested = province)
+	board.set_campaign_view(_queue_view())
+	board.show_orders(true)
+	var province_button := _find_button(board, "School in Zurich")
+	_expect(province_button != null, "Orders view lists the queued province for the map")
+	if province_button != null:
+		province_button.pressed.emit()
+	var expected := str(_queue_view()["provinces"][0]["id"])
+	_expect(_province_requested == expected, "Province button sends the map request at this size")
 
 
 func _check_construction_view() -> void:
@@ -115,6 +130,73 @@ func _check_construction_view() -> void:
 		{"kind": "queueRemove", "id": 41},
 	], "Queue actions route through the command issuer")
 	board.queue_free()
+
+
+func _check_campaign_bridge() -> void:
+	var view: Variant = JSON.parse_string(FileAccess.get_file_as_string(CAMPAIGN_FIXTURE))
+	if not (view is Dictionary):
+		_expect(false, "Campaign fixture could not be read")
+		return
+	var bridge := Bridge.new(view)
+	var board = BOARD.new()
+	root.add_child(board)
+	board.configure_bridge(bridge)
+	board.set_campaign_view(view)
+	var candidates: Array[Dictionary] = [_candidate("school", "School", "ZUR", true, 0)]
+	board.set_candidates(candidates, 100)
+	board.choose_building("school")
+	board.toggle_order(candidates[0])
+	board.review_orders()
+	board.confirm_orders()
+	_expect(bridge.commands == [{"kind": "building", "province": "ZUR", "building": "school"}],
+		"Confirmation sends the order through the campaign bridge")
+	_expect(board._construction["queue"].size() == 1, "Confirmation applies the view returned by the bridge")
+	_expect(board._status == "Started 1, queued 0, skipped 0", "Bridge result is reported")
+	board.show_orders(true)
+	_expect(_find_button(board, "Move down") == null, "A single queued order cannot move down")
+	var remove := _find_button(board, "Remove queued order")
+	_expect(remove != null, "Queue controls come from the bridge view")
+	if remove != null:
+		remove.pressed.emit()
+	_expect(bridge.commands.back() == {"kind": "queueRemove", "id": 1},
+		"Queue remove runs through the campaign bridge")
+	_expect(board._construction["queue"].is_empty(), "Queue remove applies the returned view")
+	board.queue_free()
+
+
+func _queue_view() -> Dictionary:
+	return {
+		"country": "SWI", "month": 1200, "treasury": 100.0,
+		"construction": {"queue": [{"id": 1, "b": "school", "p": "ZUR"}], "buildings": {}, "ledger": {}},
+		"nation": {"completedWorks": []},
+		"provinces": [{"id": "ZUR", "name": "Zurich", "owner": "SWI"}],
+	}
+
+
+class Bridge:
+	var view: Dictionary
+	var commands: Array[Dictionary] = []
+
+	func _init(initial: Dictionary) -> void:
+		view = initial.duplicate(true)
+
+	func preview(basket: Array[Dictionary]) -> Array:
+		var rows := []
+		for order in basket:
+			rows.append({
+				"name": "School", "province_name": order["province"], "status": "Starts now",
+				"command": {"kind": "building", "province": order["province"], "building": order["building"]},
+				"materials": {"timber": 2}, "estimate": 10,
+			})
+		return rows
+
+	func apply(command: Dictionary) -> Dictionary:
+		commands.append(command)
+		if command["kind"] == "queueRemove":
+			view["construction"]["queue"] = []
+		else:
+			view["construction"]["queue"] = [{"id": 1, "b": "school", "p": "ZUR"}]
+		return {"ok": true, "view": view}
 
 
 func _find_button(board: Control, caption: String) -> Button:
