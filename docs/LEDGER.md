@@ -3,7 +3,7 @@
 Generated from docs/ledger/*.json by tools/ledger.py. Do not edit by hand.
 Rules: docs/DEV_WORKFLOW.md section 'Feature ledger'. Done rows stay forever for later audits.
 
-Totals: done 106, partial 25, missing 9, unverified 132, closed 2  (audited 2026-11-25)
+Totals: done 106, partial 25, missing 9, unverified 133, closed 2  (audited 2026-11-25)
 
 ## A. Devlet-i Aliyye asks (Ottoman 1911+ game) as carried into the Long Century
 
@@ -288,3 +288,4 @@ Totals: done 106, partial 25, missing 9, unverified 132, closed 2  (audited 2026
 | B249 | Planner: bookkeeping for the progBest ticket (B248) and the #1228 shiftMil scope | unverified | from planner, 13 Dec 2026 |  |
 | B250 | #998 follow-up: campaign view speed, 311 ms per month vs 130 ms budget (split of PR 1246, owner 'Merge, split follow-ups', 13 Dec 2026) | unverified | from planner, owner card 13 Dec 2026 |  |
 | B251 | #998 follow-up: C# replay parity at month 309, RNG divergence after Confederate armies fix (split of PR 1246, owner 'Merge, split follow-ups', 13 Dec 2026) | unverified | from planner, owner card 13 Dec 2026 |  |
+| B252 | Docs: one run rule for parity (docs/PARITY.md), so every worker sees the same first difference | unverified | from planner, 13 Dec 2026 |  |
