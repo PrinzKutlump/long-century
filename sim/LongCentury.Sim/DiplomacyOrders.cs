@@ -28,6 +28,16 @@ public static class DiplomacyOrders
             "guarAsk" => WithTarget(state, command, target => Diplomacy.GuaranteeAsk(state, country, target)),
             "guaranteeCan" => WithTarget(state, command, target => Diplomacy.CanGuarantee(state, country, target)),
             "guarantee" => WithTarget(state, command, target => Diplomacy.Guarantee(state, country, target)),
+            "influenceDo" => WithTarget(state, command, target => Diplomacy.Influence(state, country, target)),
+            "improveDo" => WithTarget(state, command, target => Diplomacy.Improve(state, country, target)),
+            "cbsOf" => new JsObject
+            {
+                ["ok"] = true, ["claims"] = Diplomacy.Claims(state, country).Cast<object?>().ToList(),
+            },
+            "dipFacts" => WithTarget(state, command, target => new JsObject
+            {
+                ["ok"] = true, ["facts"] = Diplomacy.Facts(state, country, target),
+            }),
             _ => Refuse("Unknown diplomacy order."),
         };
     }
