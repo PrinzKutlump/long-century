@@ -1,7 +1,8 @@
 {
  "id": "B274",
  "ask": "Planner: close the 13 Dec 2026 ledger gaps from tools/coord.py audit, and unblock NG4 #1322 (Godot New game from C# month 0)",
- "status": "partial",
- "note": "Ticket #1342 (planner bundle PR). B273 wiring ticket #1341 needs owner approval.",
- "nosrc": true
+ "status": "done",
+ "note": "Planner ticket #1351 (this PR): filled the ready pool with GD39-GD45 (#1344-#1350) and closed the audit gap. The NG4 clause duplicates B268 / #1322, so it is not a separate row. B273 wiring ticket #1341 still needs owner approval.",
+ "nosrc": true,
+ "done": "2026-12-13"
 }
