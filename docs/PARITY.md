@@ -50,6 +50,8 @@ python3 tools/parity.py --seed 7 --months 12            # runs both engines, nee
 python3 tools/parity.py --js DIR --cs DIR               # compare two existing dump folders
 ```
 
+Run rule (B252, 13 Dec 2026): use Node 22 (V8 12.4) and the .NET 10 SDK with `DOTNET_ROLL_FORWARD=Major` (the .NET 9 target rolls forward), and run from a clean `npx vite build`; a last-digit difference at month 1 in `c.GBR.fill.tobacco` means the C# side ran on another .NET runtime whose `Math` functions differ, so re-run on that setup before reporting a divergence. Verified 13 Dec 2026 on main 08b00de: JS and C# both print `0.9200844631272266` at month 1, matches to month 3.
+
 - The C# side is `sim/LongCentury.Dump`: it reads the JS month-0 dump into `State` (sim/LongCentury.Sim), runs `Turn.Month` for each month and writes the same files as `state_dump.mjs` with `State.CoreText()`. `newGame` is not ported yet (its parts belong to the module tickets), so the C# world starts from the JS month 0.
 - Output: `matches to month N`, or the first differing month and field in JS key order, JS value first: `month 1, t: 1 vs 0`. A same-values-different-bytes case names the first differing byte (a number or string format bug).
 - `--require N` sets how many months must match for exit 0 (default: all). The quick tier runs `--months 3 --require 0` while `Turn.Month` is empty; each module ticket raises it as its part lands.
