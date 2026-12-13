@@ -1,6 +1,7 @@
 {
  "id": "B273",
  "ask": "Port evaluateNationActions (src/ai.js:21, unused game-theory evaluator) to C# as a callable evaluator, JS fixture test first; wiring into AI decisions needs owner approval (ticket #1333, GD33)",
- "status": "unverified",
- "note": "from planner, owner yes via coordinator, 13 Dec 2026"
+ "status": "partial",
+ "note": "C# port NationActions.cs with JS answer key (23 cases, fixture from tools/nation_actions_fixture.js) on t/1333; nothing calls it. Wiring into AI decisions waits for owner approval.",
+ "probe": "ai.js::function evaluateNationActions"
 }
