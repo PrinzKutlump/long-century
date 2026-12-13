@@ -15,6 +15,26 @@ const CITIZENSHIP := {
 }
 
 const SOCIAL_LEVELS := ["None", "Trinket", "Low", "Acceptable", "Good"]
+
+# The nine modernisation reforms (src/modern.js MOD_REFORMS): id, name, effect, progress, cost in research points.
+const MODERNISATION := [
+	["army", "Army", [
+		["a1", "Foreign drill instructors", "+10% infantry quality", 10, 150],
+		["a2", "Arsenal and artillery school", "artillery as effective as a civilised state's", 12, 250],
+		["a3", "General staff and conscription law", "mobilisation pool +20%", 13, 350],
+	]],
+	["economy", "Economy", [
+		["e1", "Western merchants and treaty ports", "+10% trade income", 10, 150],
+		["e2", "State workshops and first mill", "factories buildable at 1.5x cost", 12, 250],
+		["e3", "Railway concession", "railways buildable before civilised status", 13, 350],
+	]],
+	["administration", "Administration", [
+		["d1", "Translation bureau and new schools", "literacy growth +50%", 10, 150],
+		["d2", "Land survey and tax reform", "tax collection +10%", 10, 250],
+		["d3", "Codified law and ministries", "stability; unlocks constitutional reforms", 10, 350],
+	]],
+]
+
 const POLITICAL_REFORMS := {
 	"slavery": ["Slavery", ["Allowed", "Freedom of womb", "Abolished"]],
 	"vote": ["Franchise", ["Landed", "Wealth-weighted", "Universal male", "Universal"]],
@@ -33,6 +53,8 @@ const SOCIAL_REFORMS := {
 	"health": ["Health care", SOCIAL_LEVELS],
 	"school": ["Schools", SOCIAL_LEVELS],
 }
+
+var exec_command: Callable
 
 
 func set_campaign_view(view: Dictionary) -> void:
@@ -62,6 +84,7 @@ func set_campaign_view(view: Dictionary) -> void:
 	var last_election: Variant = nation.get("lastVote")
 	if last_election is Dictionary:
 		_add_party_shares("Last election", last_election)
+	_add_modernisation(nation)
 	var reforms: Dictionary = nation.get("reforms", {})
 	_add_reforms("Political reforms", POLITICAL_REFORMS, reforms)
 	_add_reforms("Social reforms", SOCIAL_REFORMS, reforms)
@@ -116,3 +139,48 @@ func _add_line(value: String) -> void:
 	label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	label.text = value
 	add_child(label)
+
+
+func _add_modernisation(nation: Dictionary) -> void:
+	if bool(nation.get("civ", false)):
+		return
+	var points := float(nation.get("rp", 0.0))
+	var done: Array = nation.get("modRef", [])
+	_add_line("Modernisation: %d%% of 100" % floori(float(nation.get("modern", 0.0)) + 0.5))
+	_add_line("Research points: %d" % floori(points))
+	for track: Array in MODERNISATION:
+		_add_line(track[1])
+		for reform: Array in track[2]:
+			_add_reform_row(reform, done.has(reform[0]), points)
+
+
+func _add_reform_row(reform: Array, done: bool, points: float) -> void:
+	var row := HBoxContainer.new()
+	var text := Label.new()
+	text.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	text.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	var state := ""
+	if done:
+		state = " Done."
+	elif points < float(reform[4]):
+		state = " Not enough research points."
+	text.text = "%s: %s; +%d%%, %d points.%s" % [reform[1], reform[2], reform[3], reform[4], state]
+	row.add_child(text)
+	var button := Button.new()
+	button.custom_minimum_size = Vector2(44, 44)
+	button.text = "Done" if done else "Enact"
+	button.disabled = done or points < float(reform[4])
+	button.pressed.connect(func() -> void: _order({"kind": "reform", "reform": reform[0]}))
+	row.add_child(button)
+	add_child(row)
+
+
+func _order(command: Dictionary) -> void:
+	if not exec_command.is_valid():
+		_add_line("Campaign orders are unavailable.")
+		return
+	var result: Variant = exec_command.call(command)
+	if result is Dictionary:
+		_add_line(str(result.get("txt", result.get("why", "Order sent."))))
+	else:
+		_add_line("Order sent.")

@@ -20,7 +20,12 @@ func set_campaign_view(view: Dictionary) -> void:
 		_add_line("Campaign diplomacy is unavailable.")
 		return
 
-	_add_line("Infamy: %.1f" % float(nation.get("infamy", 0.0)))
+	_add_line("Infamy: %.1f of 25" % float(nation.get("infamy", 0.0)))
+	var coalitions: Dictionary = view.get("world", {}).get("coalitions", {})
+	var mine: Dictionary = coalitions.get(view.get("country", ""), {})
+	var members: Array = mine.get("mem", [])
+	if not members.is_empty():
+		_add_line("A coalition of %d states stands against us." % members.size())
 	_add_nations("Allies", nation.get("ally", []))
 	_add_nations("At war with", nation.get("war", []))
 	_add_nations("Truces", nation.get("truce", {}).keys())
@@ -47,10 +52,29 @@ func set_campaign_view(view: Dictionary) -> void:
 	for country: String in countries:
 		var details: Dictionary = facts.get(country, {})
 		var rating := int(details.get("rel", floori(float(relations.get(country, 0.0)) + 0.5)))
+		var tags: Array[String] = []
+		if bool(details.get("ally", false)):
+			tags.append("allied")
+		if bool(details.get("weGuar", false)):
+			tags.append("we guarantee")
+		if bool(details.get("atWar", false)):
+			tags.append("at war")
+		if details.get("sphere") != null:
+			tags.append("%s sphere" % details["sphere"])
+		if int(details.get("truce", 0)) > 0:
+			tags.append("truce")
 		var line := "%s: %d" % [country, rating]
 		if details.has("relBack"):
 			line += " · Their rating: %d" % int(details["relBack"])
+		if not tags.is_empty():
+			line += " · " + ", ".join(PackedStringArray(tags))
 		_add_line(line)
+
+	var overlord: Variant = nation.get("overlord")
+	for country: String in countries:
+		var details: Dictionary = facts.get(country, {})
+		if details.get("overlord") == view.get("country", "") or overlord == country:
+			_add_subject_stances(country)
 
 
 func _add_war_scores(wars: Array, country: String, month: int) -> void:
@@ -62,14 +86,42 @@ func _add_war_scores(wars: Array, country: String, month: int) -> void:
 		var attacks := country in attackers
 		var enemies := defenders if attacks else attackers
 		var score: float = float(war["ws"]) * (1 if attacks else -1)
-		_add_line("War with %s: score %d · %d months" % [
+		var line := "War with %s: score %d · %d months" % [
 			", ".join(PackedStringArray(enemies)), floori(score + 0.5), month - int(war["start"]),
-		])
+		]
+		if war.get("july") is Dictionary:
+			var wear: Dictionary = war["july"].get("wear", {})
+			line += " · exhaustion %d" % floori(float(wear.get(country, 0.0)) + 0.5)
+		_add_line(line)
 
 
 func _add_nations(heading: String, countries: Array) -> void:
 	var display := ", ".join(PackedStringArray(countries)) if not countries.is_empty() else "None"
 	_add_line("%s: %s" % [heading, display])
+
+
+func _add_subject_stances(country: String) -> void:
+	_add_line("Terms with %s" % country)
+	var row := HBoxContainer.new()
+	row.add_child(_stance_button("Fiscal compact", {"kind": "subject", "target": country, "term": "compact"}))
+	row.add_child(_stance_button("Independence", {"kind": "subject", "target": country, "term": "release"}))
+	add_child(row)
+
+
+func _stance_button(label: String, command: Dictionary) -> Button:
+	var button := Button.new()
+	button.text = label
+	button.custom_minimum_size = Vector2(44, 44)
+	button.pressed.connect(func() -> void: _run_stance(command))
+	return button
+
+
+func _run_stance(command: Dictionary) -> void:
+	var result: Variant = submit_stance(command)
+	if result is Dictionary:
+		_add_line(str(result.get("txt", result.get("why", "Order sent."))))
+	else:
+		_add_line("Order sent.")
 
 
 func _add_line(value: String) -> void:
