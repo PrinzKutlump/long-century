@@ -7,6 +7,14 @@ signal decision_requested
 const CARD = preload("res://ui/event_card.gd")
 
 
+func set_campaign_view(view: Dictionary) -> void:
+	var records: Array = []
+	for report: Dictionary in view.get("reports", []):
+		records.append({"t": report["month"], "x": report["text"]})
+	var decision: Variant = view.get("decision")
+	show_dispatches(records, decision if decision is Dictionary else {})
+
+
 func show_dispatches(records: Array, decision: Dictionary = {}) -> void:
 	for child in get_children():
 		remove_child(child)

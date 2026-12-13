@@ -28,7 +28,7 @@ public sealed class CommandBridgeTests
 
         var view = bridge.View();
         Assert.NotNull(view);
-        Assert.Equal("month,country,name,treasury,decision", string.Join(",", view!.Keys));
+        Assert.Equal("month,country,name,treasury,decision,reports,battles", string.Join(",", view!.Keys));
         Assert.Equal(24.0, view["month"]);
         Assert.Equal("AAA", view["country"]);
         Assert.Equal("Test nation", view["name"]);
@@ -41,6 +41,33 @@ public sealed class CommandBridgeTests
         decision["title"] = "Changed";
         Assert.Equal(9.5, Helpers.C(state, "AAA")!["tr"]);
         Assert.Equal("A test card", ((JsObject)state.G["card"]!)["title"]);
+    }
+
+    [Fact]
+    public void ViewIncludesLiveReportsAndDecisionOptions()
+    {
+        var state = Campaign();
+        state.G["msgs"] = new System.Collections.Generic.List<object?>();
+        Money.Msg(state, "economy", "Mills are expanding.");
+        state.G["card"] = Canon.Parse("""
+            {"title":"A decree","t":24,"txt":"Choose an option",
+             "opts":[{"k":"1","label":"Accept","txt":"Accept the decree"}]}
+            """);
+
+        var view = new CommandBridge(state).View()!;
+        var reports = Assert.IsType<System.Collections.Generic.List<object?>>(view["reports"]);
+        var report = Assert.IsType<JsObject>(Assert.Single(reports));
+        Assert.Equal("Mills are expanding.", report["text"]);
+        Assert.Equal("economy", report["category"]);
+
+        var decision = Assert.IsType<JsObject>(view["decision"]);
+        var options = Assert.IsType<System.Collections.Generic.List<object?>>(decision["opts"]);
+        var option = Assert.IsType<JsObject>(Assert.Single(options));
+        Assert.Equal("Accept", option["label"]);
+        option["label"] = "Changed";
+        var refreshed = Assert.IsType<JsObject>(new CommandBridge(state).View()!["decision"]);
+        Assert.Equal("Accept", Assert.IsType<JsObject>(
+            Assert.Single(Assert.IsType<System.Collections.Generic.List<object?>>(refreshed["opts"])))["label"]);
     }
 
     [Theory]
