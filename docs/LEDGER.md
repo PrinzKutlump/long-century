@@ -3,7 +3,7 @@
 Generated from docs/ledger/*.json by tools/ledger.py. Do not edit by hand.
 Rules: docs/DEV_WORKFLOW.md section 'Feature ledger'. Done rows stay forever for later audits.
 
-Totals: done 154, partial 27, missing 9, unverified 112, closed 5  (audited 2026-11-25)
+Totals: done 154, partial 27, missing 9, unverified 114, closed 5  (audited 2026-11-25)
 
 ## A. Devlet-i Aliyye asks (Ottoman 1911+ game) as carried into the Long Century
 
@@ -322,3 +322,4 @@ Totals: done 154, partial 27, missing 9, unverified 112, closed 5  (audited 2026
 | B283 | GD46: prove which data/export tables the C# simulation loads or ignores (read-only, docs/audit/DATA_TABLES_PROOF.md) | unverified | from planner, port audit 13 Dec 2026 |  |
 | B284 | GD47: check the Godot province, nation sheet and tooltip against the JS features (read-only) | unverified | from planner, port audit 13 Dec 2026 |  |
 | B285 | Re-evaluate all 195 paused:port-first tickets for Godot: needed after port, what each needs, Godot rewrite, owner or planner flags (proposals only) | unverified | from owner via coordinator, 13 Dec 2026, ticket #1361; table in docs/audit/POST_PORT_REEVAL_2026-12-13.md |  |
+| B286 | Owner decisions of 13 Dec 2026 (cards): label groups, design docs for #40 #41 #376 #378 #816 #917, presentation scope proposal, events after hardening, Workflows note on #1232 and chain 2 | unverified | from owner via coordinator, 13 Dec 2026 |  |
