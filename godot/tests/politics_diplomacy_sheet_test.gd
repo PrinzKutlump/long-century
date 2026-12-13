@@ -160,7 +160,7 @@ func _check_stance_orders() -> void:
 	var picker := diplomacy.find_child("StanceTarget", true, false) as OptionButton
 	picker.select(1)
 	_find_button(diplomacy, "Improve relations").pressed.emit()
-	_expect(sent.back().get("target") == "BBB", "stance target follows the picker")
+	_expect(sent.back().get("target") == picker.get_item_text(1), "stance target follows the picker")
 	var war := _find_button(diplomacy, "Declare war", false)
 	_expect(war != null and war.disabled, "declare war stays disabled")
 	_expect(war.tooltip_text == "Declare war has no campaign command in this build.",
