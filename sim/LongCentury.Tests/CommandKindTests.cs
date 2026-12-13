@@ -124,6 +124,42 @@ public sealed class CommandKindTests
         Assert.Equal(2.0, state.G["commandSerial"]);
     }
 
+    [Fact]
+    public void TestBuildCheatAddsExactlyOneHundredMillionPerPress()
+    {
+        var state = Campaign();
+        var bridge = new CommandBridge(state);
+        for (var press = 1; press <= 3; press++)
+        {
+            var order = bridge.Issue();
+            order["kind"] = "cheat";
+            order["amount"] = 100_000_000.0;
+            order["testBuild"] = true;
+            var result = bridge.Apply(order);
+            Assert.Equal(true, result["ok"]);
+            Assert.Equal((double)press, result["cheat"]);
+        }
+        Assert.Equal(300_001_000.0, Helpers.C(state, "AAA")!["tr"]);
+        Assert.Equal(3.0, state.G["commandSerial"]);
+    }
+
+    [Theory]
+    [InlineData(false)]
+    [InlineData(true)]
+    public void CheatRefusalPreservesStateAndSerial(bool scenarioActor)
+    {
+        var state = Campaign();
+        var actor = scenarioActor ? "BBB" : "AAA";
+        if (scenarioActor)
+            state.Nations[actor] = new JsObject { ["tag"] = actor, ["alive"] = true, ["tr"] = 1000.0 };
+        var order = Commands.IssueCampaignCommand(state, actor);
+        order["kind"] = "cheat";
+        order["testBuild"] = scenarioActor;
+        var before = state.FullText();
+        Assert.Equal(false, Commands.ExecCommand(state, actor, order)["ok"]);
+        Assert.Equal(before, state.FullText());
+    }
+
     private static JsObject Order(State state, string kind)
     {
         var command = Commands.IssueCampaignCommand(state, "AAA");

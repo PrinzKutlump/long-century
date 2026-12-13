@@ -45,6 +45,7 @@ public static class Commands
             "reform" => Politics.ModernisationOrder(state, country, command.Get("reform") as string),
             "programme" => Programmes.Order(state, country, command),
             "recruit" => Military.Recruit(state, country, Js.Str(command.Get("unit")), Js.Str(command.Get("province"))),
+            "cheat" => Cheat(state, actor, country, command),
             "theatre" => TheatreOrder(state, country, command),
             "works" => WorksOrder(state, country, command),
             "agenda" => AgendaOrder(state, country, command),
@@ -63,6 +64,18 @@ public static class Commands
             }
         }
         return result;
+    }
+
+    private static JsObject Cheat(State state, string? actor, JsObject country, JsObject command)
+    {
+        if (actor != state.Player ||
+            (state.G.Get("testBuild") is not true && command.Get("testBuild") is not true))
+            return Refuse("The treasury cheat is only available to the player in a test build.");
+
+        country["tr"] = Js.Num(country.Get("tr")) + 100_000_000;
+        var uses = Js.Or0(state.G.Get("cheat")) + 1;
+        state.G["cheat"] = uses;
+        return new() { ["ok"] = true, ["cheat"] = uses, ["treasury"] = country["tr"] };
     }
 
     private static JsObject Build(State state, JsObject country, JsObject command)

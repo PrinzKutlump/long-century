@@ -9,6 +9,14 @@ const PAGE_WIDTH := 560.0
 const TOUCH_SIZE := Vector2(140, 44)
 
 var _settings: Node
+var _exec_command: Callable
+
+
+## The campaign host supplies the adapter that stamps and applies orders.
+func configure(command: Callable) -> void:
+	_exec_command = command
+	if is_instance_valid(_settings):
+		_configure_settings()
 
 
 func _ready() -> void:
@@ -71,8 +79,25 @@ func _open_settings() -> void:
 	if is_instance_valid(_settings):
 		return
 	_settings = SETTINGS_SCENE.instantiate()
+	_configure_settings()
 	_settings.connect("closed", _close_settings)
 	add_child(_settings)
+
+
+func _configure_settings() -> void:
+	var test_build := OS.is_debug_build()
+	var command := Callable()
+	if test_build and _exec_command.is_valid():
+		command = _apply_test_command
+	_settings.configure(command, test_build)
+
+
+func _apply_test_command(order: Dictionary) -> Dictionary:
+	if not OS.is_debug_build() or not _exec_command.is_valid():
+		return {"ok": false, "cheat": 0}
+	var test_order := order.duplicate()
+	test_order["testBuild"] = true
+	return _exec_command.call(test_order)
 
 
 func _close_settings() -> void:
