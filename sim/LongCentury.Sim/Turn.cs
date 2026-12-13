@@ -26,11 +26,21 @@ public static class Turn
         Func<State, string?, JsObject?, bool, JsObject>? execCommand = null) =>
         AdvanceCampaign(state, () => Month(state, headless, execCommand));
 
-    /// <summary>The campaign wrapper around one month step, in the JS order.</summary>
-    public static bool AdvanceCampaign(State state, Action monthStep)
+    public static bool AdvanceCampaign(State state, Action monthStep) =>
+        AdvanceCampaign(state, state.T, monthStep) is not null;
+
+    public sealed record AdvanceResult(bool ChallengeEnded, bool ReportDone);
+
+    public static AdvanceResult? AdvanceCampaign(State state, int expectedMonth, bool headless = true,
+        Func<State, string?, JsObject?, bool, JsObject>? execCommand = null) =>
+        AdvanceCampaign(state, expectedMonth, () => Month(state, headless, execCommand));
+
+    /// <summary>Advances the requested month once and returns the campaign follow-up results.</summary>
+    public static AdvanceResult? AdvanceCampaign(State state, int expectedMonth, Action monthStep)
     {
-        if (state.Player is null || Helpers.C(state, state.Player) is not { } country ||
-            !Js.Truthy(country.Get("alive")) || Js.Truthy(state.G.Get("card"))) return false;
+        if (state.T != expectedMonth || state.Player is null ||
+            Helpers.C(state, state.Player) is not { } country ||
+            !Js.Truthy(country.Get("alive")) || Js.Truthy(state.G.Get("card"))) return null;
         if (state.G.Get("agenda") is not JsObject) Campaign.BeginAgenda(state, country);
         if (state.G.Get("cabinetBase") is not JsObject cabinet ||
             !Js.StrictEquals(cabinet.Get("tag"), country.Get("tag")))
@@ -39,9 +49,7 @@ public static class Turn
         monthStep();
         Campaign.AgendaMonth(state, country);
         Campaign.PunjabHistoricalOutcome(state, country);
-        Campaign.PunjabChallengeMonth(state, country);
-        Campaign.CabinetYear(state, country);
-        return true;
+        return new AdvanceResult(Campaign.PunjabChallengeMonth(state, country), Campaign.CabinetYear(state, country));
     }
 
     public static void Month(State state, bool headless = true,
