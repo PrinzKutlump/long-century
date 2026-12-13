@@ -24,6 +24,7 @@ func _run() -> void:
 	_check_stance_forwarding()
 	_check_modernisation_orders()
 	_check_subject_stance_orders()
+	_check_unavailable_stances()
 	for failure in failures:
 		push_error(failure)
 	print("Politics and diplomacy sheets: %d failures" % failures.size())
@@ -130,6 +131,21 @@ func _check_subject_stance_orders() -> void:
 		return {"ok": false, "why": "There is no active subject relationship."}
 	_find_button(diplomacy, "Independence").pressed.emit()
 	_expect(_has_line(diplomacy, "There is no active subject relationship."), "subject refusal is shown")
+	diplomacy.free()
+
+
+func _check_unavailable_stances() -> void:
+	var fact := {"rel": 5, "relBack": 4, "ally": false, "weGuar": false, "sphere": null,
+		"overlord": null, "truce": 0, "atWar": false}
+	var nation := {"n": "Switzerland", "overlord": null, "ally": [], "war": [], "truce": {},
+		"sphere": null, "rel": {"AAA": 5.0}, "infamy": 0.0, "reforms": {}}
+	var diplomacy := DIPLOMACY_SHEET.new()
+	diplomacy.set_campaign_view({"country": "SWI", "month": 1200, "nation": nation,
+		"diplomacy": {"facts": {"AAA": fact}}, "world": {}})
+	for label in ["Improve relations", "Alliance", "Guarantee", "Build influence", "Declare war"]:
+		_expect(_find_button(diplomacy, label, false) != null, "unavailable stance button: " + label)
+	_expect(_has_line(diplomacy, "Not available yet: these orders have no campaign command in this build."),
+		"unavailable stance reason")
 	diplomacy.free()
 
 
