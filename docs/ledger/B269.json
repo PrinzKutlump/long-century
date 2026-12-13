@@ -1,0 +1,6 @@
+{
+ "id": "B269",
+ "ask": "NG3a (#1292 follow-up): correct the two month-0 expected hashes in NewGameMonthZeroTests to the JS dump answer key (seed 7 and 11); zero tolerance kept",
+ "status": "unverified",
+ "note": "from planner, 13 Dec 2026, root-caused on .NET 10 for coordinator relay"
+}

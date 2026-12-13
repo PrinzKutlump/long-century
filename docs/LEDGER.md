@@ -3,7 +3,7 @@
 Generated from docs/ledger/*.json by tools/ledger.py. Do not edit by hand.
 Rules: docs/DEV_WORKFLOW.md section 'Feature ledger'. Done rows stay forever for later audits.
 
-Totals: done 147, partial 25, missing 9, unverified 108, closed 2  (audited 2026-11-25)
+Totals: done 147, partial 25, missing 9, unverified 109, closed 2  (audited 2026-11-25)
 
 ## A. Devlet-i Aliyye asks (Ottoman 1911+ game) as carried into the Long Century
 
@@ -305,3 +305,4 @@ Totals: done 147, partial 25, missing 9, unverified 108, closed 2  (audited 2026
 | B266 | Planner: close ledger gaps and refill the port ready pool (13 Dec 2026, ticket #1307) | done | Planner ticket #1307; tickets #1305 (B255) and #1306 (B257) added. | 2026-12-13 |
 | B267 | Parity: C# writes an indiaConcessionEnabled key that JS never sets (JS reads only indiaConcessionUntil, src/turn.js:5). Seed 7 first differs at month 1143 on main (key-order gap in c.GBR, set at month 83 by Regional.cs:496). | done | Fixed by PARITY2 #1319. Parity seed 7 now matches to month 1200 on main (13 Dec 2026 run). | 2026-12-13 |
 | B268 | Godot New game builds month 0 in C# (switch from the embedded JS snapshot, CampaignHost.cs:17-20); follows NG3 #1292; audit gap owner yes 13 Dec | unverified | from planner, port audit 13 Dec 2026 |  |
+| B269 | NG3a (#1292 follow-up): correct the two month-0 expected hashes in NewGameMonthZeroTests to the JS dump answer key (seed 7 and 11); zero tolerance kept | unverified | from planner, 13 Dec 2026, root-caused on .NET 10 for coordinator relay |  |
