@@ -1,6 +1,8 @@
 {
- "id": "B264",
- "ask": "Planner: file the month 641 parity ticket (Wichalē advice gap in C#, seed 7)",
- "status": "unverified",
- "note": "from planner ticket #1299 (found by read-only parity run on main 0683159)"
+  "id": "B264",
+  "ask": "Planner: file the month 641 parity ticket (Wichalē advice gap in C#, seed 7)",
+  "status": "done",
+  "note": "Done: planner ticket #1299 closed, fix #1300 closed; fix on main in 782323d (#1311).",
+  "done": "2026-12-13",
+  "probe": "history.js::wichale\\(country\\)"
 }
