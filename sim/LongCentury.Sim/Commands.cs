@@ -45,6 +45,7 @@ public static class Commands
             "reform" => Politics.ModernisationOrder(state, country, command.Get("reform") as string),
             "programme" => Programmes.Order(state, country, command),
             "recruit" => Military.Recruit(state, country, Js.Str(command.Get("unit")), Js.Str(command.Get("province"))),
+            "cheat" => Cheat(state, actor, country, command, auto),
             "theatre" => TheatreOrder(state, country, command),
             "works" => WorksOrder(state, country, command),
             "agenda" => AgendaOrder(state, country, command),
@@ -185,6 +186,23 @@ public static class Commands
         {
             ["ok"] = true, ["paid"] = paid, ["left"] = left,
             ["txt"] = $"We repaid £{Js.Str(Helpers.Round(paid))} of our debt{suffix}",
+        };
+    }
+
+    /// <summary>GD17g (B256): the test-build Settings cheat from src/ui.js (cheat), one press adds £100 million.</summary>
+    private static JsObject Cheat(State state, string? actor, JsObject country, JsObject command, bool auto)
+    {
+        if (auto || actor != state.Player) return Refuse("Cheats are only available to the player.");
+        if (!Js.Truthy(command.Get("testBuild")) && !Js.Truthy(state.G.Get("testBuild")))
+            return Refuse("Cheats are only available in test builds.");
+
+        var uses = Js.Or0(state.G.Get("cheat")) + 1;
+        state.G["cheat"] = uses;
+        country["tr"] = Js.Num(country.Get("tr")) + 100_000_000;
+        return new()
+        {
+            ["ok"] = true, ["cheat"] = uses,
+            ["txt"] = "£100 million added to the treasury.",
         };
     }
 

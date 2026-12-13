@@ -124,6 +124,80 @@ public sealed class CommandKindTests
         Assert.Equal(2.0, state.G["commandSerial"]);
     }
 
+    [Fact]
+    public void CheatOrderAddsHundredMillionPerPressInATestBuild()
+    {
+        var state = Campaign();
+        state.G["testBuild"] = true;
+        var country = Helpers.C(state, "AAA")!;
+
+        for (var press = 1; press <= 3; press++)
+        {
+            var order = Order(state, "cheat");
+            order["amount"] = 100_000_000.0;
+            var result = Commands.ExecCommand(state, "AAA", order);
+            Assert.True(Js.Truthy(result["ok"]), Js.Str(result["why"]));
+            Assert.Equal((double)press, result["cheat"]);
+        }
+
+        Assert.Equal(300_001_000.0, Js.Num(country.Get("tr")));
+        Assert.Equal(3.0, state.G["cheat"]);
+        Assert.Equal(3.0, state.G["commandSerial"]);
+    }
+
+    [Fact]
+    public void CheatOrderAcceptsTheSettingsRowWithTheAdapterFlag()
+    {
+        var state = Campaign();
+        var order = Commands.IssueCampaignCommand(state, "AAA");
+        order["kind"] = "cheat";
+        order["amount"] = 100_000_000.0;
+        order["testBuild"] = true;
+
+        var result = Commands.ExecCommand(state, "AAA", order);
+
+        Assert.True(Js.Truthy(result["ok"]), Js.Str(result["why"]));
+        Assert.Equal(1.0, result["cheat"]);
+        Assert.Equal(100_001_000.0, Js.Num(Helpers.C(state, "AAA")!.Get("tr")));
+    }
+
+    [Fact]
+    public void CheatOrderIsRefusedWithoutTheTestBuildFlag()
+    {
+        var state = Campaign();
+        var order = Order(state, "cheat");
+        order["amount"] = 100_000_000.0;
+
+        var result = Commands.ExecCommand(state, "AAA", order);
+
+        Assert.False(Js.Truthy(result["ok"]));
+        Assert.Equal("Cheats are only available in test builds.", result["why"]);
+        Assert.Equal(1000.0, Js.Num(Helpers.C(state, "AAA")!.Get("tr")));
+        Assert.False(state.G.ContainsKey("cheat"));
+        Assert.False(state.G.ContainsKey("commandSerial"));
+    }
+
+    [Fact]
+    public void CheatOrderIsRefusedForANonPlayerActor()
+    {
+        var state = Campaign();
+        state.G["testBuild"] = true;
+        ((JsObject)state.G["c"]!)["BBB"] = new JsObject
+        {
+            ["alive"] = true, ["tag"] = "BBB", ["n"] = "Other nation", ["tr"] = 50.0,
+        };
+        var order = Commands.IssueCampaignCommand(state, "BBB");
+        order["kind"] = "cheat";
+        order["amount"] = 100_000_000.0;
+
+        var result = Commands.ExecCommand(state, "BBB", order);
+
+        Assert.False(Js.Truthy(result["ok"]));
+        Assert.Equal("Cheats are only available to the player.", result["why"]);
+        Assert.Equal(50.0, Js.Num(Helpers.C(state, "BBB")!.Get("tr")));
+        Assert.False(state.G.ContainsKey("cheat"));
+    }
+
     private static JsObject Order(State state, string kind)
     {
         var command = Commands.IssueCampaignCommand(state, "AAA");
