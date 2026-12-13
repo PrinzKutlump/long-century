@@ -1,0 +1,6 @@
+{
+ "id": "B270",
+ "ask": "Port gap: Godot diplomacy stances (improve relations, alliance, guarantee, build influence, declare war) are disabled although the C# diplomacy orders are merged (DP0-DP3b). Route them from godot/ui/diplomacy_sheet.gd through the existing diplomacy command kind (Commands.cs:49).",
+ "status": "unverified",
+ "note": "from planner, port completeness sweep 13 Dec 2026 (owner ask via coordinator)"
+}

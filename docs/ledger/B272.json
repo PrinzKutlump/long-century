@@ -1,0 +1,6 @@
+{
+ "id": "B272",
+ "ask": "Planner: port completeness sweep (owner ask via coordinator, 13 Dec 2026). Read-only sweep; clear gaps filed as B270 and B271; report in docs/audit/PORT_GAP_SWEEP.md.",
+ "status": "unverified",
+ "note": "from owner via coordinator, 13 Dec 2026"
+}
