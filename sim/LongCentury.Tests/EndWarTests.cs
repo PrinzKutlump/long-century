@@ -11,12 +11,12 @@ public sealed class EndWarTests
     public void UnificationAndGermanSettlementFollowTheFrozenJsWrapper(string winner, bool attackerWon)
     {
         var state = State.FromCore("""
-            {"t":364,"player":"HAN","prov":{},"c":{
-              "PRU":{"tag":"PRU","alive":true,"n":"Prussia","war":["w123"]},
-              "AUS":{"tag":"AUS","alive":true,"n":"Austria","war":["w123"]},
-              "HAN":{"tag":"HAN","alive":true,"n":"Hanover","ai":false},
-              "SAX":{"tag":"SAX","alive":true,"overlord":"AUS"},
-              "BAV":{"tag":"BAV","alive":true},"WUR":{"tag":"WUR","alive":true}},
+            {"t":364,"player":"HAN","prov":{},"msgs":[],"log":[],"c":{
+              "PRU":{"tag":"PRU","alive":true,"n":"Prussia","war":["w123"],"truce":{}},
+              "AUS":{"tag":"AUS","alive":true,"n":"Austria","war":["w123"],"truce":{}},
+              "HAN":{"tag":"HAN","alive":true,"n":"Hanover","ai":false,"truce":{}},
+              "SAX":{"tag":"SAX","alive":true,"overlord":"AUS","truce":{}},
+              "BAV":{"tag":"BAV","alive":true,"truce":{}},"WUR":{"tag":"WUR","alive":true,"truce":{}}},
              "wars":[{"id":"w123","att":["PRU"],"def":["AUS"],"goal":{"k":"white"},
                       "unify":"GER","german":true}]}
             """);
