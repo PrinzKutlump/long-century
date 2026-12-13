@@ -1,0 +1,6 @@
+{
+ "id": "B281",
+ "ask": "GD45: prove which C# methods with no production caller are reached or dead (read-only)",
+ "status": "unverified",
+ "note": "from planner, port audit 13 Dec 2026, ticket #1350"
+}
