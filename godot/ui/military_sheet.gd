@@ -1,9 +1,44 @@
 extends VBoxContainer
+## The military sheet. Numbers come from the published CampaignView; the campaign must
+## supply the ExecCommand adapter for recruitment and theatre orders.
+## GD28-live-1 (#1200): live recruit and theatre orders through the campaign bridge.
 
 const THEATRES = preload("res://map/theatres.gd")
+const ENGLISH = preload("res://ui/military_sheet.en.translation")
+
+var exec_command: Callable
+var _view: Dictionary = {}
+var _muster: Array = []
+var _muster_supplied := false
+var _status := ""
+var _translated := false
+
+
+## command(order) runs ExecCommand and returns {ok, txt|why, view?}.
+func configure(command: Callable) -> void:
+	exec_command = command
+	if is_node_ready() and not _view.is_empty():
+		show_campaign(_view)
+
+
+## The campaign bridge exposes apply(command); apply returns a fresh view.
+func configure_bridge(bridge: Object) -> void:
+	configure(Callable(bridge, "apply"))
+
+
+## Muster rows come from the campaign: {unit, name, province, cost, naval, ok, why}.
+func set_muster(rows: Array) -> void:
+	_muster = rows.duplicate(true)
+	_muster_supplied = true
+	if is_node_ready() and not _view.is_empty():
+		show_campaign(_view)
 
 
 func show_campaign(view: Dictionary) -> void:
+	if not _translated:
+		TranslationServer.add_translation(ENGLISH)
+		_translated = true
+	_view = view
 	for child in get_children():
 		remove_child(child)
 		child.queue_free()
@@ -86,10 +121,82 @@ func show_campaign(view: Dictionary) -> void:
 		for amount: float in order.get("left", {}).values():
 			materials += amount
 		_add_row("On order · %s" % order["k"], "%d materials" % ceili(materials))
+	_muster_section()
 	if military.has("theatres"):
 		var theatres := THEATRES.new()
+		theatres.configure(exec_command)
+		theatres.order_sent.connect(_send)
 		add_child(theatres)
 		theatres.show_theatres(view, theatre_brigades)
+	if not _status.is_empty():
+		_add_row(tr("MILITARY_ORDER_RESULT"), _status)
+
+
+func _muster_section() -> void:
+	_add_row(tr("MILITARY_RAISE"), "")
+	if not _muster_supplied:
+		_add_row(tr("MILITARY_MUSTER"), tr("MILITARY_NO_MUSTER"))
+		return
+	for row: Dictionary in _muster:
+		_add_muster_row(row)
+
+
+func _add_muster_row(row: Dictionary) -> void:
+	var line := HBoxContainer.new()
+	line.custom_minimum_size.y = 44
+	var label := Label.new()
+	label.text = "%s · %s" % [row.get("name", row.get("unit", "")), row.get("cost", "")]
+	label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	line.add_child(label)
+	var button := Button.new()
+	button.name = "Recruit_%s" % row.get("unit", "")
+	button.custom_minimum_size = Vector2(44, 44)
+	button.text = tr("MILITARY_ORDER_SHIP") if row.get("naval", false) else tr("MILITARY_RECRUIT")
+	var ready: bool = bool(row.get("ok", false)) and exec_command.is_valid()
+	button.disabled = not ready
+	if ready:
+		button.pressed.connect(_send.bind({
+			"kind": "recruit", "unit": row["unit"], "province": row["province"],
+		}))
+	else:
+		button.tooltip_text = str(row.get("why", tr("MILITARY_ORDERS_UNAVAILABLE")))
+	line.add_child(button)
+	add_child(line)
+
+
+func _send(command: Dictionary) -> void:
+	if not exec_command.is_valid():
+		_status = tr("MILITARY_ORDERS_UNAVAILABLE")
+		show_campaign(_view)
+		return
+	var result: Variant = exec_command.call(command)
+	_status = tr("MILITARY_ORDER_SENT")
+	if result is Dictionary:
+		_status = str(result.get("txt", result.get("why", tr("MILITARY_ORDER_SENT"))))
+	if result is Dictionary and result.get("view") is Dictionary:
+		show_campaign(result["view"])
+		return
+	var local := _view.duplicate(true)
+	if result is Dictionary and bool(result.get("ok", false)):
+		_apply_locally(local, command)
+	show_campaign(local)
+
+
+## A successful order without a returned view updates the local copy so the screen agrees at once.
+func _apply_locally(view: Dictionary, command: Dictionary) -> void:
+	if command.get("kind") != "theatre":
+		return
+	var military: Variant = view.get("military")
+	if not military is Dictionary or not military.get("theatres") is Dictionary:
+		return
+	var orders: Variant = military["theatres"].get(view.get("country", ""), {})
+	if not orders is Dictionary or not orders.get(command.get("region")) is Dictionary:
+		return
+	var order: Dictionary = orders[command["region"]]
+	for pair: Array in [["stance", "st"], ["objective", "ob"], ["intensity", "it"], ["priority", "pr"]]:
+		if command.has(pair[0]):
+			order[pair[1]] = command[pair[0]]
 
 
 func _add_war_scores(wars: Array, player: String) -> void:

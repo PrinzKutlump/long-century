@@ -1,0 +1,10 @@
+keys,en
+MILITARY_RAISE,Raise
+MILITARY_MUSTER,Muster
+MILITARY_NO_MUSTER,The campaign does not publish the muster list yet.
+MILITARY_RECRUIT,Recruit
+MILITARY_ORDER_SHIP,Order ship
+MILITARY_ORDERS_UNAVAILABLE,Campaign orders are unavailable.
+MILITARY_ORDER_SENT,Order sent.
+MILITARY_ORDER_RESULT,Order result
+MILITARY_OBJECTIVE_UNAVAILABLE,The objective choices are not published in the campaign view yet.
