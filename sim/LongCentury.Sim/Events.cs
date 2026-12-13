@@ -906,7 +906,8 @@ public static partial class Events
                 army["u"] = ((List<object?>)army["u"]!).Where(item => !given.Contains(item)).ToList();
         var kept = armies.Where(army => ((List<object?>)army["u"]!).Count > 0 ||
             !Js.StrictEquals(army.Get("o"), "USA") || Js.Truthy(army.Get("naval"))).ToList();
-        state.G["armies"] = kept.Cast<object?>().ToList();
+        var active = kept.Cast<object?>().ToList();
+        state.G["armies"] = active;
         var half = (int)Math.Ceiling(given.Count / 2.0);
         var first = Military.NewArmy(state, "CSA", "RIC", false);
         first["u"] = given.Take(half).Cast<object?>().ToList();
@@ -915,7 +916,7 @@ public static partial class Events
         var second = Military.NewArmy(state, "CSA", secondLocation, false);
         second["u"] = given.Skip(half).Cast<object?>().ToList();
         foreach (var army in new[] { first, second })
-            if (((List<object?>)army["u"]!).Count > 0) kept.Add(army);
+            if (((List<object?>)army["u"]!).Count > 0) active.Add(army);
         var war = Diplomacy.DeclareWar(state, "USA", "CSA",
             new JsObject { ["k"] = "annex", ["tag"] = "CSA", ["hist"] = 1.0 });
         if (war is not null) war["civil"] = 1.0;
