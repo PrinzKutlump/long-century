@@ -12,8 +12,10 @@ public sealed class DiplomacyOrdersTests
 {
     private static string Here([CallerFilePath] string path = "") => Path.GetDirectoryName(path)!;
 
-    private static JsObject Fixture() =>
-        (JsObject)Canon.Parse(File.ReadAllText(Path.Combine(Here(), "peace-offer-command-fixture.json")))!;
+    private static JsObject Fixture(string name) =>
+        (JsObject)Canon.Parse(File.ReadAllText(Path.Combine(Here(), name)))!;
+
+    private static JsObject Fixture() => Fixture("peace-offer-command-fixture.json");
 
     private static JsObject Command() => new()
     {
@@ -57,5 +59,37 @@ public sealed class DiplomacyOrdersTests
 
         Assert.True(Js.Truthy(result.Get("ok")), Js.Str(result.Get("why")));
         Assert.Equal(1.0, state.G["commandSerial"]);
+    }
+
+    [Theory]
+    [InlineData("allyAsk")]
+    [InlineData("ally")]
+    [InlineData("unally")]
+    [InlineData("guarAsk")]
+    [InlineData("guaranteeCan")]
+    [InlineData("guarantee")]
+    public void AllianceAndGuaranteeOrdersMatchTheFrozenReference(string action)
+    {
+        var scenario = (JsObject)Fixture("diplomacy-orders-alliance-fixture.json")[action]!;
+        var state = State.FromCore(Canon.Write(scenario["before"]));
+        var command = new JsObject { ["kind"] = "diplomacy", ["action"] = action, ["target"] = "BBB" };
+        var result = Commands.ExecCommand(state, "AAA", command, auto: true);
+        var answer = (JsObject)scenario["answer"]!;
+
+        Assert.Equal(Js.Truthy(answer.Get("ok")), Js.Truthy(result.Get("ok")));
+        Assert.Equal(Js.Str(answer.Get("txt")), Js.Str(result.Get("txt")));
+        Assert.Equal(Js.Str(answer.Get("why")), Js.Str(result.Get("why")));
+        Assert.Equal(State.FromCore(Canon.Write(scenario["after"])).FullText(), state.FullText());
+    }
+
+    [Fact]
+    public void UnknownDiplomacyTargetIsRefused()
+    {
+        var scenario = (JsObject)Fixture("diplomacy-orders-alliance-fixture.json")["ally"]!;
+        var state = State.FromCore(Canon.Write(scenario["before"]));
+        var command = new JsObject { ["kind"] = "diplomacy", ["action"] = "ally", ["target"] = "NOPE" };
+        var result = Commands.ExecCommand(state, "AAA", command, auto: true);
+        Assert.False(Js.Truthy(result.Get("ok")));
+        Assert.Equal("No such state.", Js.Str(result.Get("txt")));
     }
 }
