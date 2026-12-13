@@ -120,7 +120,7 @@ public static class NewGameBuild
             });
         p["factories"] = factories;
         var farms = pops.OfType<JsObject>().Where(q => Js.Str(q.Get("t")) is "FAR" or "SLA").Sum(q => Js.Num(q.Get("n")));
-        var labour = pops.OfType<JsObject>().Where(q => Js.Str(q.Get("t")) == "LAB").Sum(q => Js.Num(q.Get("n")));
+        var labour = pops.OfType<JsObject>().Where(q => Js.StrictEquals(q.Get("t"), "LAB")).Sum(q => Js.Num(q.Get("n")));
         p["farmCap"] = Math.Max(1, farms) * 1.05;
         p["mineCap"] = Math.Max(1, labour) * 1.1;
     }
