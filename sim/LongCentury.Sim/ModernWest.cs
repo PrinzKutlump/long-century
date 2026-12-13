@@ -30,18 +30,26 @@ public static class ModernWest
         country["civ"] = 1.0;
         country["civT"] = (double)state.T;
         country["modern"] = 100.0;
+        ShiftMil(state, tag, "REA", 3, "LIB", -1);
+        country["pres"] = Js.Num(country.Get("pres")) + 10;
+        Money.Msg(state, "politics", Js.Str(country.Get("n")) +
+            " proclaims modernisation: it is now counted among the civilised nations.");
+        return true;
+    }
+
+    /// <summary>shiftMil (src/build.js): applies two ideology-weighted shifts to owned pops.</summary>
+    public static void ShiftMil(State state, string tag, string firstIdeology, double firstShift,
+        string secondIdeology, double secondShift)
+    {
         foreach (var province in Helpers.ProvsOf(state, tag))
         foreach (var item in (List<object?>)province["pops"]!)
         {
             var pop = (JsObject)item!;
             var ideology = (JsObject)pop["id"]!;
-            var militancy = Js.Num(pop.Get("mil")) + 3 * Js.Or0(ideology.Get("REA")) - Js.Or0(ideology.Get("LIB"));
+            var militancy = Js.Num(pop.Get("mil")) + firstShift * Js.Or0(ideology.Get(firstIdeology))
+                + secondShift * Js.Or0(ideology.Get(secondIdeology));
             pop["mil"] = Helpers.Clamp(militancy, 0, 10);
         }
-        country["pres"] = Js.Num(country.Get("pres")) + 10;
-        Money.Msg(state, "politics", Js.Str(country.Get("n")) +
-            " proclaims modernisation: it is now counted among the civilised nations.");
-        return true;
     }
 
     /// <summary>Handles the westernising branch and tells the monthly caller whether to skip reforms.</summary>

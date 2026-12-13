@@ -57,6 +57,33 @@ public sealed class ModernWestTests
     }
 
     [Fact]
+    public void ShiftMilUsesIdeologyWeightsAndClampsOnlyOwnedPops()
+    {
+        var state = State.FromCore("""
+            {"prov":{
+              "A":{"o":"AAA","pops":[
+                {"mil":4,"id":{"LIB":0.5,"REA":0.25}},
+                {"mil":9,"id":{"LIB":1}},
+                {"mil":0.5,"id":{"REA":1}},
+                {"mil":4,"id":{}}
+              ]},
+              "B":{"o":"BBB","pops":[{"mil":4,"id":{"LIB":1}}]}
+            }}
+            """);
+
+        ModernWest.ShiftMil(state, "AAA", "LIB", 4, "REA", -2);
+
+        var owned = Assert.IsType<System.Collections.Generic.List<object?>>(state.PList[0]["pops"]);
+        Assert.Collection(owned,
+            pop => Assert.Equal(5.5, Assert.IsType<JsObject>(pop)["mil"]),
+            pop => Assert.Equal(10.0, Assert.IsType<JsObject>(pop)["mil"]),
+            pop => Assert.Equal(0.0, Assert.IsType<JsObject>(pop)["mil"]),
+            pop => Assert.Equal(4.0, Assert.IsType<JsObject>(pop)["mil"]));
+        var foreign = Assert.IsType<System.Collections.Generic.List<object?>>(state.PList[1]["pops"]);
+        Assert.Equal(4.0, Assert.IsType<JsObject>(Assert.Single(foreign))["mil"]);
+    }
+
+    [Fact]
     public void AiProclaimsWithoutOpeningACard()
     {
         var state = Campaign();
