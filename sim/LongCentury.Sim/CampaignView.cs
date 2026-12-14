@@ -23,6 +23,9 @@ public sealed record CampaignView(int Month, string Country, string Name, double
         };
         CampaignNewsView.Populate(state, view);
         var country = Helpers.C(state, summary.Country)!;
+        // flagOf (src/flags.js:30) shows the formed nation's flag; the top bar needs that tag.
+        var formed = country.Get("formed");
+        if (Js.Truthy(formed)) view["formed"] = formed;
         if (country.Get("rel") is JsObject && country.Get("truce") is JsObject)
         {
             var facts = new JsObject();

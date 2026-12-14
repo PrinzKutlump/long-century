@@ -23,8 +23,27 @@ public static class Society
     private static List<object?> List(JsObject o, string k) => (List<object?>)o.Get(k)!;
     private static IEnumerable<JsObject> Pops(JsObject p) => List(p, "pops").Cast<JsObject>();
     private static JsObject Table(string name) => (JsObject)Tables.Get(name);
-    private static double Stratum(JsObject q) => N(Obj(Table("PTYPES"), S(q, "t")), "s");
+    private static readonly string[] Ideologies = Tables.List("IK").Cast<string>().ToArray();
+    private static readonly string[] PopTypes = Tables.List("PTK").Cast<string>().ToArray();
+    private static readonly Dictionary<string, int> PopTypeIndex = PopTypes
+        .Select((type, index) => (type, index)).ToDictionary(x => x.type, x => x.index, StringComparer.Ordinal);
+    private static readonly int TypeCra = Array.IndexOf(PopTypes, "CRA"), TypeClk = Array.IndexOf(PopTypes, "CLK");
+    private static readonly int TypeLab = Array.IndexOf(PopTypes, "LAB"), TypeFar = Array.IndexOf(PopTypes, "FAR");
+    private static readonly int TypeArt = Array.IndexOf(PopTypes, "ART"), TypeCle = Array.IndexOf(PopTypes, "CLE");
+    private static readonly int TypeBur = Array.IndexOf(PopTypes, "BUR"), TypeCap = Array.IndexOf(PopTypes, "CAP");
+    private static readonly int TypeSol = Array.IndexOf(PopTypes, "SOL"), TypeOff = Array.IndexOf(PopTypes, "OFF");
+    private static readonly Dictionary<string, (double Stratum, double Lit)> Facts = BuildFacts();
+    private static double Stratum(JsObject q) => Facts[S(q, "t")].Stratum;
     private static double Levels(JsObject p) => Helpers.Sum(List(p, "factories").Cast<JsObject>(), f => N(f, "lv"));
+
+    private static Dictionary<string, (double Stratum, double Lit)> BuildFacts()
+    {
+        var map = new Dictionary<string, (double Stratum, double Lit)>(StringComparer.Ordinal);
+        var lit = (JsObject)Tables.Get("LITM");
+        foreach (var (type, row) in (JsObject)Tables.Get("PTYPES"))
+            map[type] = (N((JsObject)row!, "s"), Js.Num(lit.Get(type)));
+        return map;
+    }
 
     public static void AcceptCultures(State s)
     {
@@ -105,8 +124,9 @@ public static class Society
         var weight = amount / (N(target, "n") + amount);
         foreach (var key in new[] { "lit", "mil", "con" }) target[key] = N(target, key) * (1 - weight) + N(source, key) * weight;
         var ideology = Obj(target, "id");
-        foreach (var key in ideology.Select(pair => pair.Key).ToArray())
-            ideology[key] = N(ideology, key) * (1 - weight) + Z(Obj(source, "id"), key) * weight;
+        var sourceIdeology = Obj(source, "id");
+        foreach (var key in ideology.Keys)
+            ideology[key] = N(ideology, key) * (1 - weight) + Z(sourceIdeology, key) * weight;
         var share = amount / N(source, "n");
         var cash = N(source, "cash") * share;
         target["cash"] = N(target, "cash") + cash;
@@ -125,8 +145,14 @@ public static class Society
     private static void Shift(JsObject p, string from, string to, double amount, double minLiteracy = 0)
     {
         if (amount <= 0) return;
-        var source = Pops(p).Where(q => S(q, "t") == from && (minLiteracy == 0 || N(q, "lit") >= minLiteracy)).ToArray();
-        var total = Helpers.Sum(source, q => N(q, "n"));
+        var source = new List<JsObject>();
+        double total = 0;
+        foreach (var q in Pops(p))
+        {
+            if (S(q, "t") != from || (minLiteracy != 0 && N(q, "lit") < minLiteracy)) continue;
+            source.Add(q);
+            total += N(q, "n");
+        }
         if (total <= 0) return;
         amount = Math.Min(amount, total * .04);
         foreach (var q in source) MoveTo(p, q, to, amount * N(q, "n") / total);
@@ -144,10 +170,48 @@ public static class Society
         return people > 0 ? income / people : 0;
     }
 
-    public static double Literacy(State s, JsObject country)
+    private static double[] PopCounts(JsObject p)
+    {
+        var counts = new double[PopTypes.Length];
+        foreach (var q in Pops(p)) counts[PopTypeIndex[S(q, "t")]] += N(q, "n");
+        return counts;
+    }
+
+    private static double CountType(JsObject p, string type)
+    {
+        double total = 0;
+        foreach (var q in Pops(p))
+            if (S(q, "t") == type) total += N(q, "n");
+        return total;
+    }
+
+    private static (double First, double Second) PerHead2(JsObject p, string first, string second)
+    {
+        double firstIncome = 0, firstPeople = 0, secondIncome = 0, secondPeople = 0;
+        foreach (var q in Pops(p))
+        {
+            var type = S(q, "t");
+            if (type == first)
+            {
+                firstIncome += N(q, "inc");
+                firstPeople += N(q, "n");
+            }
+            else if (type == second)
+            {
+                secondIncome += N(q, "inc");
+                secondPeople += N(q, "n");
+            }
+        }
+        return (firstPeople > 0 ? firstIncome / firstPeople : 0, secondPeople > 0 ? secondIncome / secondPeople : 0);
+    }
+
+    public static double Literacy(State s, JsObject country) =>
+        Literacy(Helpers.ProvsOf(s, S(country, "tag")));
+
+    private static double Literacy(List<JsObject> provs)
     {
         double total = 0, people = 0;
-        foreach (var p in Helpers.ProvsOf(s, S(country, "tag")))
+        foreach (var p in provs)
         foreach (var q in Pops(p))
         {
             total += N(q, "lit") * N(q, "n");
@@ -156,59 +220,68 @@ public static class Society
         return Js.Truthy(people) ? total / people : 0;
     }
 
-    private static JsObject Ideology(State s, JsObject c, JsObject q)
+    private static readonly int Rea = Array.IndexOf(Ideologies, "REA");
+    private static readonly int Con = Array.IndexOf(Ideologies, "CON");
+    private static readonly int Lib = Array.IndexOf(Ideologies, "LIB");
+    private static readonly int Soc = Array.IndexOf(Ideologies, "SOC");
+    private static readonly int Anl = Array.IndexOf(Ideologies, "ANL");
+    private static readonly int Com = Array.IndexOf(Ideologies, "COM");
+    private static readonly int Fas = Array.IndexOf(Ideologies, "FAS");
+
+    /// <summary>ideoTarget: the target ideology shares, in IK order (src/society.js line 19).</summary>
+    private static double[] Ideology(State s, JsObject c, string type, double stratum, bool accepted,
+        double lit, double con, double mil, double ed, double ld)
     {
-        var stratum = Stratum(q);
-        var type = S(q, "t");
         var year = Helpers.YearOf(s.T);
-        var accepted = Investment.Accepted(c, q.Get("c"));
-        var w = new JsObject { ["REA"] = .2, ["CON"] = .4, ["LIB"] = .15, ["SOC"] = 0.0, ["ANL"] = 0.0, ["COM"] = 0.0, ["FAS"] = 0.0 };
-        void Add(string key, double amount) => w[key] = N(w, key) + amount;
+        var w = new double[Ideologies.Length];
+        w[Rea] = .2;
+        w[Con] = .4;
+        w[Lib] = .15;
+        void Add(int key, double amount) => w[key] += amount;
         if (stratum == 2)
         {
-            Add("CON", .3);
-            Add("REA", .15);
-            if (type == "CAP") Add("LIB", .4);
+            Add(Con, .3);
+            Add(Rea, .15);
+            if (type is "CAP") Add(Lib, .4);
         }
         if (stratum == 1)
         {
-            Add("LIB", .3 * N(q, "lit"));
-            Add("CON", .1);
+            Add(Lib, .3 * lit);
+            Add(Con, .1);
         }
         if (stratum == 0)
         {
-            Add("REA", (1 - N(q, "lit")) * .3);
-            Add("CON", .2);
+            Add(Rea, (1 - lit) * .3);
+            Add(Con, .2);
         }
         if (!accepted)
         {
-            Add("LIB", .3);
-            Add("CON", -.15);
+            Add(Lib, .3);
+            Add(Con, -.15);
         }
-        if (S(c, "ideo") == "REA" && N(q, "con") > 4) Add("LIB", .2);
-        var pain = (1 - N(q, "ld")) + (1 - N(q, "ed")) * .4;
+        if (S(c, "ideo") is "REA" && con > 4) Add(Lib, .2);
+        var pain = (1 - ld) + (1 - ed) * .4;
         if (year >= 1848)
         {
-            Add("SOC", (stratum == 0 ? .25 : .08) * (N(q, "con") / 5) + (type == "CRA" ? .2 : 0) + pain * .3 * (stratum == 0 ? 1 : 0));
-            Add("ANL", stratum == 1 ? .05 * (N(q, "con") / 5) : 0);
+            Add(Soc, (stratum == 0 ? .25 : .08) * (con / 5) + (type is "CRA" ? .2 : 0) + pain * .3 * (stratum == 0 ? 1 : 0));
+            Add(Anl, stratum == 1 ? .05 * (con / 5) : 0);
         }
         if (year >= 1875 && stratum == 0)
-            Add("COM", (N(q, "con") / 10) * (N(q, "mil") / 6) * (type is "CRA" or "LAB" ? .6 : .25));
-        if (year >= 1905) Add("FAS", (N(q, "mil") / 10) * (stratum == 1 ? .35 : .15) + (N(c, "we") > 40 ? .1 : 0));
+            Add(Com, (con / 10) * (mil / 6) * (type is "CRA" or "LAB" ? .6 : .25));
+        if (year >= 1905) Add(Fas, (mil / 10) * (stratum == 1 ? .35 : .15) + (N(c, "we") > 40 ? .1 : 0));
         if (Js.StrictEquals(c.Get("civ"), 0.0) && year < 1880)
         {
-            w["SOC"] = N(w, "SOC") * .2;
-            w["COM"] = N(w, "COM") * .1;
-            w["LIB"] = N(w, "LIB") * .5;
+            w[Soc] *= .2;
+            w[Com] *= .1;
+            w[Lib] *= .5;
         }
-        var keys = Tables.List("IK").Cast<string>();
         double total = 0;
-        foreach (var key in keys)
+        for (var i = 0; i < w.Length; i++)
         {
-            w[key] = Math.Max(0, N(w, key));
-            total += N(w, key);
+            w[i] = Math.Max(0, w[i]);
+            total += w[i];
         }
-        foreach (var key in keys) w[key] = N(w, key) / total;
+        for (var i = 0; i < w.Length; i++) w[i] /= total;
         return w;
     }
 
@@ -219,42 +292,56 @@ public static class Society
             var c = (JsObject)value!;
             if (!Has(c, "alive")) continue;
             var reforms = Obj(c, "reforms");
-            Obj(c, "stat")["lit"] = Literacy(s, c);
+            var provs = Helpers.ProvsOf(s, tag);
+            Obj(c, "stat")["lit"] = Literacy(provs);
             var growth = (Has(c, "civ") ? .0003 : .00012) + Techs.TechFx(c, "growth") + Z(reforms, "health") * .00004;
             var military = Techs.TechFx(c, "mil");
             var satisfaction = (N(reforms, "vote") + N(reforms, "press") + N(reforms, "meet") + N(reforms, "unions") + N(reforms, "parties")) * .12;
             satisfaction += (Z(reforms, "wage") + Z(reforms, "hours") + Z(reforms, "safety") + Z(reforms, "unemp")
                 + Z(reforms, "pension") + Z(reforms, "health")) * .06;
-            foreach (var p in Helpers.ProvsOf(s, tag))
+            var frontierCountry = ((JsSet)Tables.Get("FRONTIER_C")).Contains(tag);
+            var acceptedCultures = new HashSet<string>(StringComparer.Ordinal) { S(c, "cul") };
+            foreach (var culture in List(c, "acc"))
+                if (culture is string name) acceptedCultures.Add(name);
+            foreach (var p in provs)
             {
-                GrowProvince(s, c, p, reforms, growth, military, satisfaction);
+                GrowProvince(s, c, p, reforms, growth, military, satisfaction, frontierCountry, acceptedCultures);
                 Jobs(s, c, p);
             }
             if (N(reforms, "slavery") >= 2)
-                foreach (var p in Helpers.ProvsOf(s, tag))
-                foreach (var q in Pops(p).Where(x => S(x, "t") == "SLA").ToArray())
+                foreach (var p in provs)
+                foreach (var q in Pops(p).Where(x => S(x, "t") is "SLA").ToArray())
                     MoveTo(p, q, "FAR", N(q, "n") * .3);
             if (s.T % 3 == 0) Migrate(s, c);
         }
         if (s.T % 3 == 0) Emigrate(s);
         foreach (var p in s.PList)
         {
-            var groups = Pops(p).Where(q => N(q, "n") >= .05).ToArray();
-            p["pops"] = groups.Cast<object?>().ToList();
-            p["pop"] = Helpers.Sum(groups, q => N(q, "n"));
+            var groups = new List<object?>();
+            double people = 0;
+            foreach (var q in Pops(p))
+            {
+                var amount = N(q, "n");
+                if (amount < .05) continue;
+                groups.Add(q);
+                people += amount;
+            }
+            p["pops"] = groups;
+            p["pop"] = people;
         }
     }
 
     public static double InfluenzaGrowthPenalty(State s, JsObject p) =>
         s.T < Z(s.G, "influenzaUntil") ? .0014 / (1 + .35 * Z(p, "hosp")) : 0;
 
-    private static void GrowProvince(State s, JsObject c, JsObject p, JsObject rf, double growth, double military, double satisfaction)
+    private static void GrowProvince(State s, JsObject c, JsObject p, JsObject rf, double growth, double military,
+        double satisfaction, bool frontierCountry, HashSet<string> acceptedCultures)
     {
         var bx = p.Get("bx") as JsObject;
         var court = Z(bx, "court");
         if (Js.Truthy(court) && N(p, "un") > 0) p["un"] = Math.Max(0, N(p, "un") - 2 * court);
         var flu = InfluenzaGrowthPenalty(s, p);
-        var clergy = Z(Investment.Counts(p), "CLE") / Math.Max(1, N(p, "pop"));
+        var clergy = CountType(p, "CLE") / Math.Max(1, N(p, "pop"));
         var silo = Z(bx, "silo");
         var water = Z(bx, "water");
         var police = Z(bx, "police");
@@ -264,10 +351,10 @@ public static class Society
         var education = N(Obj(c, "sp"), "edu");
         var litTarget = Helpers.Clamp(N(c, "lit") + (education - .5) * .15 + Z(rf, "school") * .1 + Techs.TechFx(c, "lit") * .45
             + Math.Min(1.3, clergy / .02) * .08 + Z(p, "uni") * .05 + Z(bx, "school") * .03, 0, .97) / .9;
-        var frontier = ((JsSet)Tables.Get("FRONTIER_C")).Contains(S(c, "tag")) || FrontierProvinces.Contains(S(p, "id"));
+        var frontier = frontierCountry || FrontierProvinces.Contains(S(p, "id"));
+        var baseline = Has(p, "_pop0") ? N(p, "_pop0") : N(p, "pop");
         if (frontier)
         {
-            var baseline = Has(p, "_pop0") ? N(p, "_pop0") : N(p, "pop");
             p["_pop0"] = baseline;
             if (N(p, "pop") < baseline * 8) p["farmCap"] = N(p, "farmCap") * 1.0016;
         }
@@ -276,52 +363,68 @@ public static class Society
         var warExhaustion = N(c, "we");
         var unemployment = N(p, "un") / 100;
         var modernEducation = c.Get("modRef") is List<object?> reforms && reforms.Contains("d1");
+        var regime = S(c, "ideo");
+        var citizenship = S(c, "cit") switch { "culture" => 2.5, "limited" => 1.2, _ => .4 };
+        var id = S(p, "id");
+        var idCycle = id.Length >= 2 && (s.T + id[1]) % 4 == 0;
         foreach (var q in Pops(p))
         {
             var type = S(q, "t");
-            var stratum = Stratum(q);
-            var acc = Investment.Accepted(c, q.Get("c")) ? 0 : 1;
-            var ld = N(q, "ld");
+            var facts = Facts[type];
+            var stratum = facts.Stratum;
+            var acc = acceptedCultures.Contains(S(q, "c")) ? 0 : 1;
+            var ldRaw = N(q, "ld");
+            var ld = ldRaw;
             if (Js.Truthy(silo) && ld < .8) ld = Math.Min(.8, ld + .12 * silo);
-            var frontierGrowth = frontier && N(p, "pop") < (Has(p, "_pop0") ? N(p, "_pop0") : N(p, "pop")) * 8 ? .0014 : 0;
+            var frontierGrowth = frontier && N(p, "pop") < baseline * 8 ? .0014 : 0;
             var g = growth + hospital * .00015 + water * .0002 + (ld - .85) * .002 - (ld < .6 ? (.6 - ld) * .01 : 0) + frontierGrowth;
             g -= flu;
-            if (type == "SLA") g -= .0003;
+            if (type is "SLA") g -= .0003;
             q["n"] = N(q, "n") * (1 + Helpers.Clamp(g, -.006, .0025));
-            var literacy = Math.Min(.98, litTarget * N(Table("LITM"), type) * (acc == 1 ? .7 : 1));
-            q["lit"] = N(q, "lit") + (literacy - N(q, "lit")) * .004 * (modernEducation ? 1.5 : 1);
-            var consciousness = Helpers.Clamp(N(q, "lit") * 6 + (pressLaw == 2 ? 1 : pressLaw == 0 ? -.5 : 0)
-                + (1 - N(q, "ed")) * 1.5 * (stratum > 0 ? 1 : 0) + acc * 1.5 + (warExhaustion > 30 ? 1 : 0) + press * .6 + police * .1, 0, 10);
-            q["con"] = N(q, "con") + (consciousness - N(q, "con")) * .03;
-            var mismatch = 1 - Z(Obj(q, "id"), S(c, "ideo"));
-            var citizenship = S(c, "cit") switch { "culture" => 2.5, "limited" => 1.2, _ => .4 };
-            var militancy = Helpers.Clamp((1 - ld) * 7 + (1 - N(q, "ed")) * (stratum == 0 ? .8 : 1.6) + warExhaustion / 25
-                + acc * citizenship + mismatch * 1.2 + N(q, "con") * .15 - satisfaction + military * 3 + unemployment * 2
-                + (type == "SLA" ? 2 : 0) - hospital * .4 - water * .2 - police * .35 - worship * (acc == 1 ? .15 : .3), 0, 10);
-            q["mil"] = N(q, "mil") + (militancy - N(q, "mil")) * .04;
-            var id = S(p, "id");
-            if (id.Length < 2 || (s.T + id[1]) % 4 != 0) continue;
-            var target = Ideology(s, c, q);
+            var litBefore = N(q, "lit");
+            var literacy = Math.Min(.98, litTarget * facts.Lit * (acc == 1 ? .7 : 1));
+            var litAfter = litBefore + (literacy - litBefore) * .004 * (modernEducation ? 1.5 : 1);
+            q["lit"] = litAfter;
+            var ed = N(q, "ed");
+            var consciousness = Helpers.Clamp(litAfter * 6 + (pressLaw == 2 ? 1 : pressLaw == 0 ? -.5 : 0)
+                + (1 - ed) * 1.5 * (stratum > 0 ? 1 : 0) + acc * 1.5 + (warExhaustion > 30 ? 1 : 0) + press * .6 + police * .1, 0, 10);
+            var conBefore = N(q, "con");
+            var conAfter = conBefore + (consciousness - conBefore) * .03;
+            q["con"] = conAfter;
             var current = Obj(q, "id");
-            foreach (var key in Tables.List("IK").Cast<string>())
-                current[key] = Turn.HouseholdPrecision(N(current, key) * .94 + N(target, key) * .06);
+            var mismatch = 1 - Z(current, regime);
+            var militancy = Helpers.Clamp((1 - ld) * 7 + (1 - ed) * (stratum == 0 ? .8 : 1.6) + warExhaustion / 25
+                + acc * citizenship + mismatch * 1.2 + conAfter * .15 - satisfaction + military * 3 + unemployment * 2
+                + (type is "SLA" ? 2 : 0) - hospital * .4 - water * .2 - police * .35 - worship * (acc == 1 ? .15 : .3), 0, 10);
+            var milBefore = N(q, "mil");
+            var milAfter = milBefore + (militancy - milBefore) * .04;
+            q["mil"] = milAfter;
+            if (!idCycle) continue;
+            var target = Ideology(s, c, type, stratum, acc == 0, litAfter, conAfter, milAfter, ed, ldRaw);
+            for (var i = 0; i < Ideologies.Length; i++)
+            {
+                var key = Ideologies[i];
+                current[key] = Turn.HouseholdPrecision(N(current, key) * .94 + target[i] * .06);
+            }
         }
     }
 
     public static void Jobs(State s, JsObject c, JsObject p)
     {
-        var n = Investment.Counts(p);
+        var n = PopCounts(p);
         var pop = Math.Max(1, N(p, "pop"));
         var civilized = Has(c, "civ");
         var policy = Obj(c, "sp");
-        double craft = 0, clerks = 0;
-        foreach (var f in List(p, "factories").Cast<JsObject>())
+        double craft = 0, clerks = 0, levels = 0;
+        foreach (var item in List(p, "factories"))
         {
-            craft += N(f, "lv") * FactoryWork * .9;
-            clerks += N(f, "lv") * FactoryWork * .1;
+            var factoryLevel = N((JsObject)item!, "lv");
+            levels += factoryLevel;
+            craft += factoryLevel * FactoryWork * .9;
+            clerks += factoryLevel * FactoryWork * .1;
         }
-        var workers = N(n, "CRA");
-        var clerkCount = N(n, "CLK");
+        var workers = n[TypeCra];
+        var clerkCount = n[TypeClk];
         var mine = Has(p, "mine");
         if (Js.StrictEquals(p.Get("ctl"), p.Get("o")))
         {
@@ -329,8 +432,9 @@ public static class Society
             if (vacancies > 0)
             {
                 Shift(p, "FAR", "CRA", vacancies * .08);
-                var remaining = craft - N(Investment.Counts(p), "CRA");
-                if (PerHead(p, "ART") < PerHead(p, "CRA")) Shift(p, "ART", "CRA", remaining * .04);
+                var remaining = craft - CountType(p, "CRA");
+                var (artisanPay, craftPay) = PerHead2(p, "ART", "CRA");
+                if (artisanPay < craftPay) Shift(p, "ART", "CRA", remaining * .04);
             }
             else Shift(p, "CRA", mine ? "LAB" : "FAR", -vacancies * .05);
             if (clerks > clerkCount) Shift(p, "ART", "CLK", (clerks - clerkCount) * .08, ClerkLiteracy);
@@ -341,21 +445,21 @@ public static class Society
             if (workers < craft * .98)
             {
                 Shift(p, "FAR", "CRA", (craft - workers) * .08);
-                if (PerHead(p, "ART") < PerHead(p, "CRA")) Shift(p, "ART", "CRA", (craft - workers) * .04);
+                var (artisanPay, craftPay) = PerHead2(p, "ART", "CRA");
+                if (artisanPay < craftPay) Shift(p, "ART", "CRA", (craft - workers) * .04);
             }
             else if (workers > craft * 1.08) Shift(p, "CRA", mine ? "LAB" : "FAR", (workers - craft) * .05);
             if (clerkCount < clerks) Shift(p, "ART", "CLK", (clerks - clerkCount) * .08, .2);
             else if (clerkCount > clerks * 1.2) Shift(p, "CLK", "ART", (clerkCount - clerks) * .05);
         }
 
-        var labour = N(n, "LAB");
+        var labour = n[TypeLab];
         if (mine)
         {
             var good = S(p, "mine");
-            var farmerIncome = PerHead(p, "FAR");
-            var mineIncome = PerHead(p, "LAB");
+            var (farmerIncome, mineIncome) = PerHead2(p, "FAR", "LAB");
             var price = N(Obj(s.G, "price"), good) / N(Obj(Table("GOODS"), good), "p");
-            if (mineIncome > farmerIncome * 1.12 && price > .85) Shift(p, "FAR", "LAB", N(n, "FAR") * .008);
+            if (mineIncome > farmerIncome * 1.12 && price > .85) Shift(p, "FAR", "LAB", n[TypeFar] * .008);
             else if (farmerIncome > mineIncome * 1.12 || price < .7)
                 Shift(p, "LAB", "FAR", labour * (price < .7 ? .012 : .003));
             var capacity = N(p, "mineCap");
@@ -364,24 +468,23 @@ public static class Society
         }
         else if (labour > pop * .03) Shift(p, "LAB", "FAR", labour * .01);
 
-        var artisanIncome = PerHead(p, "ART");
-        var farmIncome = PerHead(p, "FAR");
-        if (artisanIncome > farmIncome * 2.2 && N(n, "ART") < pop * .12) Shift(p, "FAR", "ART", N(n, "FAR") * .0008);
-        else if (artisanIncome < farmIncome * 1.1) Shift(p, "ART", "FAR", N(n, "ART") * .006);
+        var (artisanIncome, farmIncome) = PerHead2(p, "ART", "FAR");
+        if (artisanIncome > farmIncome * 2.2 && n[TypeArt] < pop * .12) Shift(p, "FAR", "ART", n[TypeFar] * .0008);
+        else if (artisanIncome < farmIncome * 1.1) Shift(p, "ART", "FAR", n[TypeArt] * .006);
         var clergy = pop * (civilized ? .02 : .012) * (.5 + .5 * N(policy, "edu"));
-        if (N(n, "CLE") < clergy) Shift(p, "FAR", "CLE", (clergy - N(n, "CLE")) * .01, .15);
-        else if (N(n, "CLE") > clergy * 1.15) Shift(p, "CLE", "ART", (N(n, "CLE") - clergy) * .02);
+        if (n[TypeCle] < clergy) Shift(p, "FAR", "CLE", (clergy - n[TypeCle]) * .01, .15);
+        else if (n[TypeCle] > clergy * 1.15) Shift(p, "CLE", "ART", (n[TypeCle] - clergy) * .02);
         var bureaucrats = pop * (civilized ? .011 : .007) * (.5 + .5 * N(policy, "adm"));
-        if (N(n, "BUR") < bureaucrats) Shift(p, "ART", "BUR", (bureaucrats - N(n, "BUR")) * .01, .25);
-        else if (N(n, "BUR") > bureaucrats * 1.15) Shift(p, "BUR", "ART", (N(n, "BUR") - bureaucrats) * .02);
-        var capitalists = pop * (civilized ? .004 + Levels(p) * .0004 : .001);
-        if (N(n, "CAP") < capitalists && N(Obj(Table("ECON"), S(c, "econ")), "cap") > 0)
-            Shift(p, "ART", "CAP", (capitalists - N(n, "CAP")) * .01, .3);
+        if (n[TypeBur] < bureaucrats) Shift(p, "ART", "BUR", (bureaucrats - n[TypeBur]) * .01, .25);
+        else if (n[TypeBur] > bureaucrats * 1.15) Shift(p, "BUR", "ART", (n[TypeBur] - bureaucrats) * .02);
+        var capitalists = pop * (civilized ? .004 + levels * .0004 : .001);
+        if (n[TypeCap] < capitalists && N(Obj(Table("ECON"), S(c, "econ")), "cap") > 0)
+            Shift(p, "ART", "CAP", (capitalists - n[TypeCap]) * .01, .3);
         var soldiers = Z(c, "_men") * 1.08 * N(p, "pop") / Math.Max(1, Z(Obj(c, "stat"), "pop"));
-        if (N(n, "SOL") < soldiers) Shift(p, "FAR", "SOL", (soldiers - N(n, "SOL")) * .2);
-        else if (N(n, "SOL") > soldiers * 1.1) Shift(p, "SOL", "FAR", (N(n, "SOL") - soldiers) * .2);
+        if (n[TypeSol] < soldiers) Shift(p, "FAR", "SOL", (soldiers - n[TypeSol]) * .2);
+        else if (n[TypeSol] > soldiers * 1.1) Shift(p, "SOL", "FAR", (n[TypeSol] - soldiers) * .2);
         var officers = soldiers * .06;
-        if (N(n, "OFF") < officers) Shift(p, "ART", "OFF", (officers - N(n, "OFF")) * .05, .2);
+        if (n[TypeOff] < officers) Shift(p, "ART", "OFF", (officers - n[TypeOff]) * .05, .2);
     }
 
     private static bool CanMigrate(JsObject group) =>
@@ -393,13 +496,15 @@ public static class Society
         var eligible = Helpers.ProvsOf(s, tag).Where(p => List(p, "pops").Count > 0 && Js.StrictEquals(p.Get("ctl"), p.Get("o"))).ToArray();
         foreach (var p in eligible)
         {
-            var score = (PerHead(p, "FAR") + PerHead(p, "CRA") * .5) * 1.25;
+            var (farmPay, craftPay) = PerHead2(p, "FAR", "CRA");
+            var score = (farmPay + craftPay * .5) * 1.25;
             JsObject? best = null;
             foreach (var id in World.Map.Adj[S(p, "id")])
             {
                 if (Helpers.P(s, id) is not JsObject candidate || candidate.Get("o") as string != tag || List(candidate, "pops").Count == 0) continue;
-                var value = PerHead(candidate, "FAR") + PerHead(candidate, "CRA") * .5
-                    + (Levels(candidate) * FactoryWork > N(Investment.Counts(candidate), "CRA") ? score * .2 : 0);
+                var (candidateFarm, candidateCraft) = PerHead2(candidate, "FAR", "CRA");
+                var value = candidateFarm + candidateCraft * .5
+                    + (Levels(candidate) * FactoryWork > CountType(candidate, "CRA") ? score * .2 : 0);
                 if (value <= score) continue;
                 score = value;
                 best = candidate;
@@ -411,7 +516,7 @@ public static class Society
                 var amount = N(q, "n") * .002;
                 if (amount < .05) continue;
                 var type = S(q, "t");
-                var dest = FindOrCreatePop(best, q, type == "LAB" && !Has(best, "mine") ? "FAR" : type);
+                var dest = FindOrCreatePop(best, q, type is "LAB" && !Has(best, "mine") ? "FAR" : type);
                 dest["n"] = N(dest, "n") + amount;
                 q["n"] = N(q, "n") - amount;
             }
@@ -469,17 +574,17 @@ public static class Society
 
     public static JsObject Households(JsObject p)
     {
-        var n = Investment.Counts(p);
+        var n = PopCounts(p);
         var capacity = Levels(p) * FactoryWork;
         return new JsObject
         {
             ["population"] = Helpers.Sum(Pops(p), q => N(q, "n")),
-            ["subsistence"] = N(n, "FAR"),
-            ["craft"] = N(n, "CRA"),
-            ["clerks"] = N(n, "CLK"),
-            ["craftVacancies"] = Math.Max(0, capacity * .9 - N(n, "CRA")),
-            ["clerkVacancies"] = Math.Max(0, capacity * .1 - N(n, "CLK")),
-            ["qualifiedArtisans"] = Helpers.Sum(Pops(p), q => S(q, "t") == "ART" && N(q, "lit") >= ClerkLiteracy ? N(q, "n") : 0),
+            ["subsistence"] = n[TypeFar],
+            ["craft"] = n[TypeCra],
+            ["clerks"] = n[TypeClk],
+            ["craftVacancies"] = Math.Max(0, capacity * .9 - n[TypeCra]),
+            ["clerkVacancies"] = Math.Max(0, capacity * .1 - n[TypeClk]),
+            ["qualifiedArtisans"] = Helpers.Sum(Pops(p), q => S(q, "t") is "ART" && N(q, "lit") >= ClerkLiteracy ? N(q, "n") : 0),
             ["income"] = Helpers.Sum(Pops(p), q => Z(q, "inc")),
             ["tax"] = Helpers.Sum(Pops(p), q => Z(q, "_tax")),
             ["spending"] = Helpers.Sum(Pops(p), q => Z(q, "_spent")),

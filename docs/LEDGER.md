@@ -4,6 +4,7 @@ Generated from docs/ledger/*.json by tools/ledger.py. Do not edit by hand.
 Rules: docs/DEV_WORKFLOW.md section 'Feature ledger'. Done rows stay forever for later audits.
 
 Totals: done 160, partial 28, missing 9, unverified 120, closed 6  (audited 2026-11-25)
+Totals: done 160, partial 27, missing 9, unverified 122, closed 6  (audited 2026-11-25)
 
 ## A. Devlet-i Aliyye asks (Ottoman 1911+ game) as carried into the Long Century
 
@@ -337,3 +338,4 @@ Totals: done 160, partial 28, missing 9, unverified 120, closed 6  (audited 2026
 | B298 | H1.1 data: which of the 96 data/export tables the C# simulation and Godot read, and which are ignored; read-only report docs/audit/DATA_USE_AUDIT.md | unverified | from planner, 14 Dec 2026, owner via coordinator |  |
 | B299 | H1.1 tests: map the 52 JS test_*.js files to their C# and Godot counterparts and list gaps; read-only report docs/audit/TEST_MAP_AUDIT.md | unverified | from planner, 14 Dec 2026, owner via coordinator |  |
 | B300 | H1.4: list duplicated helpers and C# methods without a production caller or test, and files over 600 lines in sim/ and godot/, not already in docs/audit/PORT_GAP_SWEEP.md; read-only report docs/audit/DEAD_DUP_AUDIT.md | unverified | from planner, 14 Dec 2026, owner via coordinator |  |
+| B302 | GD48: wire the 78 flag SVGs into the Godot nation sheet and top bar, including formed nations (follow-up to GD44/B280) | unverified | from owner (chat), 14 Dec 2026, ticket #1382 |  |

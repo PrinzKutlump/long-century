@@ -4,6 +4,7 @@ extends VBoxContainer
 ## GD28-live-3 (#1202): ranking from the live ledger, credit details and the repay order.
 
 const ENGLISH = preload("res://ui/nation_sheet.en.translation")
+const FLAG = preload("res://ui/nation_flag.gd")
 const MIN_TOUCH := Vector2(44, 44)
 const CREDIT_MONTHS := 60
 const START_YEAR := 1836
@@ -11,6 +12,7 @@ const START_YEAR := 1836
 var exec_command: Callable
 var _view: Dictionary = {}
 var _tabs := ButtonGroup.new()
+var _flag: TextureRect
 var _title: Label
 var _body: VBoxContainer
 var _selected := "summary"
@@ -19,7 +21,21 @@ var _status := ""
 
 func _ready() -> void:
 	TranslationServer.add_translation(ENGLISH)
-	_title = _add_text(self, "NationName", "")
+	var header := HBoxContainer.new()
+	header.name = "Header"
+	header.add_theme_constant_override("separation", 8)
+	add_child(header)
+	_flag = TextureRect.new()
+	_flag.name = "NationFlag"
+	_flag.custom_minimum_size = Vector2(45, 30)
+	_flag.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	_flag.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	_flag.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
+	_flag.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	header.add_child(_flag)
+	_title = _add_text(header, "NationName", "")
+	_title.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_title.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	var tabs := HBoxContainer.new()
 	add_child(tabs)
 	_add_tab(tabs, "summary", "NATION_TAB_SUMMARY", "Summary")
@@ -75,8 +91,10 @@ func _render() -> void:
 	_title.text = str(_view.get("name", ""))
 	var nation: Dictionary = _view.get("nation", {})
 	if nation.is_empty():
+		_flag.texture = null
 		_add_text(_body, "Unavailable", tr("NATION_UNAVAILABLE"))
 		return
+	_set_flag(nation)
 	var stats: Dictionary = nation.get("stat", {})
 	match _selected:
 		"summary":
@@ -87,6 +105,14 @@ func _render() -> void:
 			_aims()
 	if not _status.is_empty():
 		_add_text(_body, "OrderStatus", _status)
+
+
+## flagOf: a formed nation shows the formed tag's flag, as src/flags.js:30 does.
+func _set_flag(nation: Dictionary) -> void:
+	var tag := str(nation.get("tag", _view.get("country", "")))
+	var raw_formed: Variant = nation.get("formed", _view.get("formed"))
+	var formed := "" if raw_formed == null else str(raw_formed)
+	_flag.texture = FLAG.texture_for(tag, formed)
 
 
 func _summary(nation: Dictionary, stats: Dictionary) -> void:
