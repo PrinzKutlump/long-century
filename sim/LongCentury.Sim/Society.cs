@@ -242,7 +242,7 @@ public static class Society
         {
             Add(Con, .3);
             Add(Rea, .15);
-            if (type == "CAP") Add(Lib, .4);
+            if (type is "CAP") Add(Lib, .4);
         }
         if (stratum == 1)
         {
@@ -259,11 +259,11 @@ public static class Society
             Add(Lib, .3);
             Add(Con, -.15);
         }
-        if (S(c, "ideo") == "REA" && con > 4) Add(Lib, .2);
+        if (S(c, "ideo") is "REA" && con > 4) Add(Lib, .2);
         var pain = (1 - ld) + (1 - ed) * .4;
         if (year >= 1848)
         {
-            Add(Soc, (stratum == 0 ? .25 : .08) * (con / 5) + (type == "CRA" ? .2 : 0) + pain * .3 * (stratum == 0 ? 1 : 0));
+            Add(Soc, (stratum == 0 ? .25 : .08) * (con / 5) + (type is "CRA" ? .2 : 0) + pain * .3 * (stratum == 0 ? 1 : 0));
             Add(Anl, stratum == 1 ? .05 * (con / 5) : 0);
         }
         if (year >= 1875 && stratum == 0)
@@ -310,7 +310,7 @@ public static class Society
             }
             if (N(reforms, "slavery") >= 2)
                 foreach (var p in provs)
-                foreach (var q in Pops(p).Where(x => S(x, "t") == "SLA").ToArray())
+                foreach (var q in Pops(p).Where(x => S(x, "t") is "SLA").ToArray())
                     MoveTo(p, q, "FAR", N(q, "n") * .3);
             if (s.T % 3 == 0) Migrate(s, c);
         }
@@ -379,7 +379,7 @@ public static class Society
             var frontierGrowth = frontier && N(p, "pop") < baseline * 8 ? .0014 : 0;
             var g = growth + hospital * .00015 + water * .0002 + (ld - .85) * .002 - (ld < .6 ? (.6 - ld) * .01 : 0) + frontierGrowth;
             g -= flu;
-            if (type == "SLA") g -= .0003;
+            if (type is "SLA") g -= .0003;
             q["n"] = N(q, "n") * (1 + Helpers.Clamp(g, -.006, .0025));
             var litBefore = N(q, "lit");
             var literacy = Math.Min(.98, litTarget * facts.Lit * (acc == 1 ? .7 : 1));
@@ -395,7 +395,7 @@ public static class Society
             var mismatch = 1 - Z(current, regime);
             var militancy = Helpers.Clamp((1 - ld) * 7 + (1 - ed) * (stratum == 0 ? .8 : 1.6) + warExhaustion / 25
                 + acc * citizenship + mismatch * 1.2 + conAfter * .15 - satisfaction + military * 3 + unemployment * 2
-                + (type == "SLA" ? 2 : 0) - hospital * .4 - water * .2 - police * .35 - worship * (acc == 1 ? .15 : .3), 0, 10);
+                + (type is "SLA" ? 2 : 0) - hospital * .4 - water * .2 - police * .35 - worship * (acc == 1 ? .15 : .3), 0, 10);
             var milBefore = N(q, "mil");
             var milAfter = milBefore + (militancy - milBefore) * .04;
             q["mil"] = milAfter;
@@ -516,7 +516,7 @@ public static class Society
                 var amount = N(q, "n") * .002;
                 if (amount < .05) continue;
                 var type = S(q, "t");
-                var dest = FindOrCreatePop(best, q, type == "LAB" && !Has(best, "mine") ? "FAR" : type);
+                var dest = FindOrCreatePop(best, q, type is "LAB" && !Has(best, "mine") ? "FAR" : type);
                 dest["n"] = N(dest, "n") + amount;
                 q["n"] = N(q, "n") - amount;
             }
@@ -584,7 +584,7 @@ public static class Society
             ["clerks"] = n[TypeClk],
             ["craftVacancies"] = Math.Max(0, capacity * .9 - n[TypeCra]),
             ["clerkVacancies"] = Math.Max(0, capacity * .1 - n[TypeClk]),
-            ["qualifiedArtisans"] = Helpers.Sum(Pops(p), q => S(q, "t") == "ART" && N(q, "lit") >= ClerkLiteracy ? N(q, "n") : 0),
+            ["qualifiedArtisans"] = Helpers.Sum(Pops(p), q => S(q, "t") is "ART" && N(q, "lit") >= ClerkLiteracy ? N(q, "n") : 0),
             ["income"] = Helpers.Sum(Pops(p), q => Z(q, "inc")),
             ["tax"] = Helpers.Sum(Pops(p), q => Z(q, "_tax")),
             ["spending"] = Helpers.Sum(Pops(p), q => Z(q, "_spent")),
