@@ -1,0 +1,6 @@
+{
+ "id": "B293",
+ "ask": "H1.2b: Check that each of the 155 paused JS tickets in docs/GODOT_TICKET_MAP.md section 3 ends done in Godot, owner-closed or with an open successor; read-only report docs/audit/PAUSED_JS_MAP_AUDIT.md",
+ "status": "unverified",
+ "note": "from planner, 14 Dec 2026, owner via coordinator"
+}
