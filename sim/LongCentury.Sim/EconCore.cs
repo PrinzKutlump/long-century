@@ -18,6 +18,8 @@ public static class EconCore
 
     private static readonly string[] PilotGoods = { "grain", "timber", "fabric", "clothes", "livestock" };
     private static readonly string[] Tier = { "l", "e", "x" };
+    private static readonly string[] IndustryPriority = { "machinery", "iron", "coal", "steel", "timber" };
+    private static readonly string[] FoodPriority = { "grain", "livestock", "fish", "fruit", "fabric" };
 
     private static double Num(object? v) => Js.Num(v);
     private static double Or0(object? v) => Js.Or0(v);
@@ -38,9 +40,7 @@ public static class EconCore
         var policy = country.Get("importPolicy");
         var p = Js.Truthy(policy) ? Js.Str(policy) : "balanced";
         if (p == "balanced") return 1;
-        var priority = p == "industry"
-            ? new[] { "machinery", "iron", "coal", "steel", "timber" }
-            : new[] { "grain", "livestock", "fish", "fruit", "fabric" };
+        var priority = p == "industry" ? IndustryPriority : FoodPriority;
         var centres = Math.Max(0, Js.Or0(country.Get("_bx") is JsObject bx ? bx.Get("cust") : null));
         return Array.IndexOf(priority, good) >= 0 ? 1 : Math.Min(1, .35 + centres);
     }
@@ -168,7 +168,8 @@ public static class EconCore
                 p["landUse"] = landUse;
             }
             var mq = Economy.MobLoss(c, p, farmW + (Js.Truthy(p.Get("mine")) ? Num(n.Get("LAB")) : 0));
-            var fxRgo = Num(((JsObject)c["fx"]!).Get("rgo"));
+            var cFx = (JsObject)c["fx"]!;
+            var fxRgo = Num(cFx.Get("rgo"));
             if (Js.Truthy(p.Get("farm")) && farmW > 0)
             {
                 var farm = Js.Str(p.Get("farm"));
@@ -217,6 +218,8 @@ public static class EconCore
             var staff = reqC != 0 ? Math.Min(1, Num(n.Get("CRA")) / reqC) * (.7 + .3 * Math.Min(1, Num(n.Get("CLK")) / Math.Max(.01, reqK))) : 0;
             p["_staff"] = staff;
             p["_craUn"] = reqC != 0 ? Math.Max(0, Num(n.Get("CRA")) - reqC) / Math.Max(.01, Num(n.Get("CRA"))) : 1.0;
+            var cFill = Obj(c, "fill");
+            var dOwn = Obj(D, oTag);
             foreach (var fo in factories)
             {
                 var f = (JsObject)fo!;
@@ -229,7 +232,6 @@ public static class EconCore
                 var r = (JsObject)recipe[fg]!;
                 var fi = 1.0;
                 f["_limitingInput"] = null;
-                var cFill = Obj(c, "fill");
                 foreach (var (x, _) in (JsObject)r["I"]!)
                 {
                     var fill = Nullish(cFill.Get(x), 1);
@@ -239,7 +241,7 @@ public static class EconCore
                 var e = staff * Math.Max(.05, fi) * om * un;
                 var capfac = (Js.StrictEquals(p.Get("id"), c.Get("cap")) && Js.Truthy(c.Get("gwx")) && Js.Truthy(Obj(c, "gwx").Get("capfac")))
                     ? Num(Obj(c, "gwx").Get("capfac")) : 0;
-                var mult = 1 + Num(((JsObject)c["fx"]!).Get("fac")) + rail * .5 + capfac + .08 * Projects.Bxl(p, "power");
+                var mult = 1 + Num(cFx.Get("fac")) + rail * .5 + capfac + .08 * Projects.Bxl(p, "power");
                 f["_e"] = e;
                 var method = MethodOf(f);
                 var mm = 1 + .2 * method;
@@ -248,7 +250,6 @@ public static class EconCore
                 var mo = MethodOperation(f, cFill);
                 f["_out"] = Num(r.Get("O")) * Num(f.Get("lv")) * e * mult * mm * mo;
                 s[fg] = Num(s.Get(fg)) + Num(f.Get("_out"));
-                var dOwn = Obj(D, oTag);
                 foreach (var (x, _) in (JsObject)r["I"]!)
                     dOwn[x] = Num(dOwn.Get(x)) + Num(((JsObject)r["I"]!).Get(x)) * Num(f.Get("lv")) * e * im;
             }
@@ -267,7 +268,7 @@ public static class EconCore
                     art[gg] = o;
                     s[gg] = Num(s.Get(gg)) + o;
                     foreach (var (x, _) in (JsObject)r["I"]!)
-                        Obj(D, oTag)[x] = Num(Obj(D, oTag).Get(x)) + Num(((JsObject)r["I"]!).Get(x)) * k * 1.1;
+                        dOwn[x] = Num(dOwn.Get(x)) + Num(((JsObject)r["I"]!).Get(x)) * k * 1.1;
                 }
             }
             if (previous != null)
@@ -279,21 +280,63 @@ public static class EconCore
         var popD = new JsObject();
         g["_popD"] = popD;
         foreach (var gg in goods) popD[gg] = 0.0;
-        var demandGoods = new Dictionary<string, HashSet<string>>(StringComparer.Ordinal);
+
+        // Build the demand lookups once per month: per-good indexes, the need amounts, and one array per nation.
+        var goodIndex = new Dictionary<string, int>(StringComparer.Ordinal);
+        for (var gi = 0; gi < goods.Count; gi++) goodIndex[goods[gi]] = gi;
+        var pilotIndex = new int[goods.Count];
+        Array.Fill(pilotIndex, -1);
+        for (var pi = 0; pi < PilotGoods.Length; pi++) pilotIndex[goodIndex[PilotGoods[pi]]] = pi;
+        var needIndex = new int[needs.Count][][];
+        var needAmount = new double[needs.Count][][];
+        for (var s = 0; s < needs.Count; s++)
+        {
+            if (needs[s] is not JsObject needRow) continue;
+            needIndex[s] = new int[3][];
+            needAmount[s] = new double[3][];
+            for (var i = 0; i < 3; i++)
+            {
+                var nd = (JsObject)needRow[Tier[i]]!;
+                var idxs = new int[nd.Count];
+                var amounts = new double[nd.Count];
+                var k = 0;
+                foreach (var (gg, need) in nd)
+                {
+                    if (!goodIndex.TryGetValue(gg, out var gi))
+                        throw new InvalidOperationException($"demand good {gg} is not in GK");
+                    idxs[k] = gi;
+                    amounts[k] = Num(need);
+                    k++;
+                }
+                needIndex[s][i] = idxs;
+                needAmount[s][i] = amounts;
+            }
+        }
+        var popArr = new double[goods.Count];
+        var demandData = new Dictionary<string, (bool[] Available, double[] D, List<object?> Tc)>(StringComparer.Ordinal);
         foreach (var p in state.PList)
         {
             if (!Js.Truthy(p.Get("o"))) continue;
             var oTag = Js.Str(p.Get("o"));
             var c = (JsObject)state.Nations[oTag]!;
             if (!Js.Truthy(c.Get("alive"))) continue;
-            if (!demandGoods.TryGetValue(oTag, out var available))
+            if (!demandData.TryGetValue(oTag, out var info))
             {
-                available = goods.Where(good => Investment.GoodOk(c, good)).ToHashSet(StringComparer.Ordinal);
-                demandGoods.Add(oTag, available);
+                var availableNew = new bool[goods.Count];
+                for (var gi = 0; gi < goods.Count; gi++) availableNew[gi] = Investment.GoodOk(c, goods[gi]);
+                var dObj = Obj(D, oTag);
+                var dArray = new double[goods.Count];
+                for (var gi = 0; gi < goods.Count; gi++) dArray[gi] = Num(dObj.Get(goods[gi]));
+                info = (availableNew, dArray, (List<object?>)c["tc"]!);
+                demandData.Add(oTag, info);
             }
-            var d = Obj(D, oTag);
-            var tcList = (List<object?>)c["tc"]!;
+            var dArr = info.D;
+            var available = info.Available;
+            var tcList = info.Tc;
             var localDemand = pilotDemand.Get(Js.Str(p.Get("id"))) as JsObject;
+            var localArr = localDemand is null ? null : new double[PilotGoods.Length];
+            if (localArr is not null)
+                for (var pi = 0; pi < PilotGoods.Length; pi++) localArr[pi] = Num(localDemand!.Get(PilotGoods[pi]));
             foreach (var qo in (List<object?>)p["pops"]!)
             {
                 var q = (JsObject)qo!;
@@ -317,20 +360,33 @@ public static class EconCore
                     }
                     a3[i] = a;
                     if (a <= 0) continue;
-                    var nd = (JsObject)((JsObject)needs[sType]!)[Tier[i]]!;
-                    foreach (var (gg, need) in nd)
+                    var idxs = needIndex[sType][i];
+                    var amounts = needAmount[sType][i];
+                    for (var k = 0; k < idxs.Length; k++)
                     {
-                        if (!available.Contains(gg)) continue;
-                        var v = Num(need) * population * a;
-                        d[gg] = Num(d.Get(gg)) + v;
-                        popD[gg] = Num(popD.Get(gg)) + v;
-                        if (localDemand is not null && localDemand.TryGetValue(gg, out var previous))
-                            localDemand[gg] = Num(previous) + v;
+                        var gi = idxs[k];
+                        if (!available[gi]) continue;
+                        var v = amounts[k] * population * a;
+                        dArr[gi] += v;
+                        popArr[gi] += v;
+                        if (localArr is not null)
+                        {
+                            var pi = pilotIndex[gi];
+                            if (pi >= 0) localArr[pi] += v;
+                        }
                     }
                     if (a < 1) break;
                 }
             }
+            if (localArr is not null)
+                for (var pi = 0; pi < PilotGoods.Length; pi++) localDemand![PilotGoods[pi]] = localArr[pi];
         }
+        foreach (var (tag, info) in demandData)
+        {
+            var d = Obj(D, tag);
+            for (var gi = 0; gi < goods.Count; gi++) d[goods[gi]] = info.D[gi];
+        }
+        for (var gi = 0; gi < goods.Count; gi++) popD[goods[gi]] = popArr[gi];
         foreach (var (tag, cv) in state.Nations)
         {
             var c = (JsObject)cv!;
@@ -387,12 +443,17 @@ public static class EconCore
         foreach (var (tag, _) in S)
         {
             var nation = (JsObject)state.Nations[tag]!;
+            var sObj = Obj(S, tag);
+            var dObj = Obj(D, tag);
+            var exObj = Obj(EXs, tag);
+            var imObj = Obj(IMs, tag);
             var acc = Nullish(nation.Get("access"), 1);
             foreach (var gg in goods)
             {
-                var s = Num(Obj(S, tag).Get(gg)) * acc - Or0(Obj(EXs, tag).Get(gg));
-                var d = Num(Obj(D, tag).Get(gg)) - Or0(Obj(IMs, tag).Get(gg));
-                TS[gg] = Num(TS.Get(gg)) + Num(Obj(S, tag).Get(gg));
+                var rawS = Num(sObj.Get(gg));
+                var s = rawS * acc - Or0(exObj.Get(gg));
+                var d = Num(dObj.Get(gg)) - Or0(imObj.Get(gg));
+                TS[gg] = Num(TS.Get(gg)) + rawS;
                 TD[gg] = Num(TD.Get(gg)) + d;
                 if (s > d) WS[gg] = Num(WS.Get(gg)) + (s - d);
                 else WD[gg] = Num(WD.Get(gg)) + (d - s) * ImportOrderShare(nation, gg);
@@ -404,45 +465,61 @@ public static class EconCore
             wf[gg] = Num(WD.Get(gg)) > 0 ? Math.Min(1, Num(WS.Get(gg)) / Num(WD.Get(gg))) : 1.0;
             ws[gg] = Num(WS.Get(gg)) > 0 ? Math.Min(1, Num(WD.Get(gg)) / Num(WS.Get(gg))) : 1.0;
         }
+        var playerTag = g.Get("player");
+        var priceObj = Obj(g, "price");
         foreach (var (tag, _) in S)
         {
             var c = (JsObject)state.Nations[tag]!;
-            c["fill"] = new JsObject();
-            c["sold"] = new JsObject();
-            c["impSh"] = new JsObject();
-            c["home"] = new JsObject();
-            c["sphI"] = new JsObject();
-            if (Js.StrictEquals(tag, g.Get("player")))
+            var cFill = new JsObject();
+            var cSold = new JsObject();
+            var cImpSh = new JsObject();
+            var cHome = new JsObject();
+            var cSphI = new JsObject();
+            c["fill"] = cFill;
+            c["sold"] = cSold;
+            c["impSh"] = cImpSh;
+            c["home"] = cHome;
+            c["sphI"] = cSphI;
+            JsObject? cTIm = null, cTEx = null;
+            var isPlayer = Js.StrictEquals(tag, playerTag);
+            if (isPlayer)
             {
-                c["_tIm"] = new JsObject();
-                c["_tEx"] = new JsObject();
+                cTIm = new JsObject();
+                cTEx = new JsObject();
+                c["_tIm"] = cTIm;
+                c["_tEx"] = cTEx;
             }
+            var sObj = Obj(S, tag);
+            var dObj = Obj(D, tag);
+            var exObj = Obj(EXs, tag);
+            var imObj = Obj(IMs, tag);
             double imp = 0, exp = 0, impS = 0;
             var acc = Nullish(c.Get("access"), 1);
             foreach (var gg in goods)
             {
-                var s = Num(Obj(S, tag).Get(gg));
+                var s = Num(sObj.Get(gg));
                 var sa = s * acc;
-                var d = Num(Obj(D, tag).Get(gg));
-                var ex = Or0(Obj(EXs, tag).Get(gg));
-                var im = Or0(Obj(IMs, tag).Get(gg));
+                var d = Num(dObj.Get(gg));
+                var ex = Or0(exObj.Get(gg));
+                var im = Or0(imObj.Get(gg));
                 var home = Math.Min(sa, d);
                 var got = home + im + Math.Max(0, d - sa - im) * Num(wf.Get(gg)) * acc * ImportOrderShare(c, gg);
-                Obj(c, "fill")[gg] = d > 0 ? got / d : 1.0;
+                cFill[gg] = d > 0 ? got / d : 1.0;
                 var soldQ = home + ex + Math.Max(0, sa - d - ex) * Num(ws.Get(gg));
-                Obj(c, "sold")[gg] = s > 0 ? soldQ / s : 1.0;
-                Obj(c, "home")[gg] = soldQ > 0 ? home / soldQ : 1.0;
+                cSold[gg] = s > 0 ? soldQ / s : 1.0;
+                cHome[gg] = soldQ > 0 ? home / soldQ : 1.0;
                 var mq = Math.Max(0, got - home);
                 var xq = Math.Max(0, soldQ - home);
-                Obj(c, "impSh")[gg] = d > 0 ? Math.Max(0, mq - im) / d : 0.0;
-                imp += mq * Num(g.Get("price") is JsObject pr2 ? pr2.Get(gg) : null);
-                impS += im * Num(g.Get("price") is JsObject pr3 ? pr3.Get(gg) : null);
-                exp += xq * Num(g.Get("price") is JsObject pr4 ? pr4.Get(gg) : null);
-                if (im > 1e-6) Obj(c, "sphI")[gg] = im;
-                if (Js.StrictEquals(tag, g.Get("player")))
+                cImpSh[gg] = d > 0 ? Math.Max(0, mq - im) / d : 0.0;
+                var goodPrice = Num(priceObj.Get(gg));
+                imp += mq * goodPrice;
+                impS += im * goodPrice;
+                exp += xq * goodPrice;
+                if (im > 1e-6) cSphI[gg] = im;
+                if (isPlayer)
                 {
-                    if (mq > 1e-6) Obj(c, "_tIm")[gg] = new List<object?> { mq, im };
-                    if (xq > 1e-6) Obj(c, "_tEx")[gg] = new List<object?> { xq, ex };
+                    if (mq > 1e-6) cTIm![gg] = new List<object?> { mq, im };
+                    if (xq > 1e-6) cTEx![gg] = new List<object?> { xq, ex };
                 }
             }
             var stat = Obj(c, "stat");
