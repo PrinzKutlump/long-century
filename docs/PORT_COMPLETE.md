@@ -8,7 +8,7 @@ The port is complete when all of these hold:
 
 | # | Item | Rule | Status on main, 14 Dec 2026 | Who |
 |---|---|---|---|---|
-| 1 | Month speed | C# campaign month at 1936 is at most **2.0x** the JS month on the same box. Report both numbers. (Owner card, 14 Dec 06:58 UTC.) | Merged PRs report 0.97x (month only, PR 1400), 1.05x (month only, PR 1401), 1.32x (with view, PR 1400). Shared box, not one clean run. Before PR 1396 it was 2.10x. **Not yet one clean same-box measurement after all three merged.** | Worker ticket (below) |
+| 1 | Month speed | C# campaign month at 1936 is at most **2.0x** the JS month on the same box. Report both numbers. (Owner card, 14 Dec 06:58 UTC.) | Merged PRs report 0.97x (month only, PR 1400), 1.05x (month only, PR 1401), 1.32x (with view, PR 1400). Shared box, not one clean run. Before PR 1396 it was 2.10x. Clean same-box measurement (#1407, `docs/audit/PORT_SPEED_CHECK_2026-12-14.md`): **2.04x** month only, **2.10x** with the campaign view. Gate 2.0x **not met**; the last slice is #1411. | Open: #1411 (speed slice), then owner decision |
 | 2 | Parity | Seed-7 month-1200 core hash equals the pin `b6c8020c` in `tools/state_core_hash.txt`. Months 0 to 363 byte-identical to the JS dump. | Met. #762 (GD29) closed; pin checked in `docs/PARITY.md`. | Done |
 | 3 | New game from C# | New game starts from C# month 0, not the JS snapshot. | Met. #1322 (NG4) closed. | Done |
 | 4 | Phone test, Gate 1 | Owner runs the map checklist on the Galaxy A56. | Open: #738 (GD5). | Owner |
@@ -23,6 +23,8 @@ Item 1 replaces the 130 ms per month target in `docs/GODOT_PLAN.md` as the port 
 ## Worker ticket (item 1)
 
 One clean measurement on main: run the 1936 month timing on one box, JS and C# in the same run, report both numbers and the ratio. If the ratio is above 2.0x, the ticket reports the largest cost centres and stops. It does not change game code.
+
+Result (14 Dec 2026): ratio above 2.0x (2.04x month only, 2.10x with view). Largest cost centres are in the speed check doc. No game code changed.
 
 ## Phone-test checklist (items 4 and 5)
 
