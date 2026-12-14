@@ -87,6 +87,9 @@ jobs:
         id: deployment
         uses: actions/deploy-pages@v5
   apk:
+    # Paused (owner, 14 Dec 2026): android.yml only runs by hand, so no debug APK
+    # is ever uploaded for a push and this job always failed. Remove this line to re-enable.
+    if: ${{ false }}
     needs: release
     runs-on: ubuntu-latest
     timeout-minutes: 35
