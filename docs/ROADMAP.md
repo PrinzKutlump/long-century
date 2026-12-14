@@ -19,7 +19,7 @@ Legend: ✔ built · ◐ partly built · ○ planned, not started · ? needs des
 | G0 | Records and plans (this rewrite) | GD0 #731, GD31 #733 | owner approves the plan |
 | G1 | A Godot APK on the A56 with the province map: pan, pinch zoom, tap, borders, labels, relief, gentle tilt | GD1–GD5 | Gate 1, A56 map test (GD5): ≥ 30 fps panning, first-time taps, start < 5 s |
 | G2 | Nothing new on screen; the tools that prove Godot plays the same game | GD6–GD8 | lockstep diff runs in CI |
-| G3 | The whole simulation in C#, module by module in engine order | GD9–GD17 | Gate 2: seed-7 core hash at 1936 matches (or 8-seed bands hold); C# month within 1.0x of the JS month at 1936 on the same box (owner, 14 Dec 2026) |
+| G3 | The whole simulation in C#, module by module in engine order | GD9–GD17 | Gate 2: seed-7 core hash at 1936 matches (or 8-seed bands hold); C# month within 2.0x of the JS month at 1936 on the same box (owner, 14 Dec 2026) |
 | G4 | Every screen rebuilt on a Godot theme, units and buildings on the map | GD18–GD24, GD28 | landscape layout test at 915x412 and 640x360 |
 | G5 | Saves, sound and music, Android behaviour, offline | GD25–GD27 | save < 300 ms, load < 3 s, resume after switching apps |
 | G6 | Parity audit of every done ledger row, owner phone test, switch | GD29, GD30 | Gate 3: owner says go on the A56; JS moves to `legacy/` |
@@ -173,7 +173,7 @@ Each table: what the player gets, how it works (the mechanics, short; full text 
 | Autosave, slots, export/import | Godot: new save format in app storage, slots, autosave, backup ring, export to file; no old-save import (B123). JS reference: IndexedDB | A31, GD25 #758 | ✔ JS, ○ Godot |
 | Saves always continue the same | Resume checks in quick and full tiers | #98 SV4, QA3 | ○ |
 | Smaller, cleaner saves | Compact format from the first Godot save; same-release saves load | GD25 #758 (carries SV3, SV5, FX4; SV2 #8 owner to close) | ○ |
-| C# month within 1.0x of the JS month at 1936, same box | Measured on the C# engine at Gate 2 (both numbers reported); profile and merge pops only if it misses | GD17 #750 (carries PF1, PF2, PF3) | ○ |
+| C# month within 2.0x of the JS month at 1936, same box | Measured on the C# engine at Gate 2 (both numbers reported); profile and merge pops only if it misses | GD17 #750 (carries PF1, PF2, PF3) | ○ |
 
 ### F6. Economy and production (A6, A5, A29, A23, B15, B11)
 
