@@ -73,6 +73,8 @@ Put this in `opencode.jsonc` in the root of `C:\long-century-opencode`. The docs
     { "action": "shell", "resource": "python3 tools/coord.py *", "effect": "allow" },
     { "action": "shell", "resource": "py -3 tools/ledger.py *", "effect": "allow" },
     { "action": "shell", "resource": "py -3 tools/coord.py *", "effect": "allow" },
+    { "action": "shell", "resource": "python3 tools/next_ticket.py *", "effect": "allow" },
+    { "action": "shell", "resource": "py -3 tools/next_ticket.py *", "effect": "allow" },
     { "action": "shell", "resource": "git push origin t/*", "effect": "allow" },
     { "action": "shell", "resource": "git push -u origin t/*", "effect": "allow" },
     { "action": "shell", "resource": "gh api repos/PrinzKutlump/long-century/*", "effect": "allow" },
@@ -207,3 +209,12 @@ The worker setup on your PC stays as it is until the Godot port is complete. Do 
 1. Confirm the OpenCode subscription is set up and tell Claude which model you chose.
 2. Approve the allow list above, or ask for changes.
 3. Approve the first trial ticket (Step 6) before the queue starts.
+
+## Part 3: Start a ticket with one word (B301, ticket #1398)
+
+Instead of pasting a ticket number, type `/next` in a worker window (the folder must be `C:\long-century-opencode`). The command file is `.opencode/command/next.md`, and it runs `python3 tools/next_ticket.py`. That script only reads GitHub. It prints the first Ready ticket that is unclaimed, unblocked, not paused and has no file overlap with a claimed ticket. The worker then posts the `/claim opencode t/...` comment itself and works the ticket as the port prompt says.
+
+- One `/next` takes one ticket. Type it again in the same window after the PR is open.
+- If it prints `NONE`, the ready pool is empty or every ready ticket overlaps a claim. Nothing is wrong; wait for the planner.
+- Check that OpenCode lists `/next` in its command menu. If it does not, the command folder is in the wrong place: it must sit inside the project folder as `.opencode/command/`. Tell Claude.
+- Run `python3 tools/next_ticket.py` once by hand in PowerShell first. It should print one ticket or `NONE`.
