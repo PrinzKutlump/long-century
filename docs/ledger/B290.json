@@ -1,0 +1,6 @@
+{
+ "id": "B290",
+ "ask": "Month speed rule: C# campaign month within 1.0x of the JS month on the same box, both numbers reported; replaces fixed 130 ms (owner, 14 Dec 2026). Splits #1369-#1371 (parent #1274)",
+ "status": "unverified",
+ "note": "from owner via coordinator, 14 Dec 2026"
+}
