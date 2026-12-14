@@ -5,6 +5,7 @@ const STRIP_HEIGHT := 44.0
 const MAP_FRACTION := 0.55
 const MAX_SHEET_WIDTH := 420.0
 const ENGLISH = preload("res://ui/strings.en.translation")
+const FLAG = preload("res://ui/nation_flag.gd")
 const ANDROID_LIFECYCLE = preload("res://app/android_lifecycle.gd")
 const NO_MARGINS := {"left": 0, "top": 0, "right": 0, "bottom": 0}
 const CAMPAIGN_PAGES := {
@@ -46,10 +47,27 @@ func _ready() -> void:
 
 func set_campaign_view(view: Dictionary) -> void:
 	_campaign_view = view
+	_set_flag()
 	if is_instance_valid(_campaign_page) and _campaign_page.has_method("set_campaign_view"):
 		_campaign_page.set_campaign_view(view)
 	if is_instance_valid(_event_card) and _event_card.visible:
 		_show_campaign_decision()
+
+
+## The player's flag for the top bar, with the formed fallback of flagOf (src/flags.js:30).
+func _set_flag() -> void:
+	var nation: Variant = _campaign_view.get("nation", {})
+	var tag := str(_campaign_view.get("country", ""))
+	var formed := ""
+	var raw_formed: Variant = _campaign_view.get("formed")
+	if raw_formed != null:
+		formed = str(raw_formed)
+	if nation is Dictionary:
+		tag = str(nation.get("tag", tag))
+		var nation_formed: Variant = nation.get("formed")
+		if nation_formed != null:
+			formed = str(nation_formed)
+	$TopStrip/Gauges/Flag.texture = FLAG.texture_for(tag, formed)
 
 
 func _toggle_campaign_menu() -> void:

@@ -30,6 +30,17 @@ public sealed class CampaignViewTests(ITestOutputHelper output)
     }
 
     [Fact]
+    public void ScreenDataPublishesTheFormedTagForTheFlag()
+    {
+        var state = State.FromCore("""
+            {"t":1836,"player":"SAR","prov":{},"c":{"SAR":{"tag":"SAR","n":"Sardinia","tr":1,"formed":"ITA"}}}
+            """);
+        var view = new CommandBridge(state).View();
+        Assert.NotNull(view);
+        Assert.Equal("ITA", Js.Str(view!["formed"]));
+    }
+
+    [Fact]
     public void NoPlayerHasNoView()
     {
         Assert.Null(CampaignView.FromState(State.FromCore("""{"t":0,"player":null,"prov":{},"c":{}}""")));
