@@ -4,7 +4,6 @@ Generated from docs/ledger/*.json by tools/ledger.py. Do not edit by hand.
 Rules: docs/DEV_WORKFLOW.md section 'Feature ledger'. Done rows stay forever for later audits.
 
 Totals: done 160, partial 27, missing 9, unverified 123, closed 6  (audited 2026-11-25)
-Totals: done 160, partial 27, missing 9, unverified 122, closed 6  (audited 2026-11-25)
 
 ## A. Devlet-i Aliyye asks (Ottoman 1911+ game) as carried into the Long Century
 
