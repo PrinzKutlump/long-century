@@ -15,6 +15,8 @@ public static class EconIncome
     private static readonly string[] Ptk = { "ARI", "CAP", "CLE", "BUR", "OFF", "ART", "CLK", "CRA", "FAR", "LAB", "SOL", "SLA" };
     private static readonly string[] Tier = { "l", "e", "x" };
     private static readonly double[] KeepMonths = { 1, 3, 6 };
+    private static readonly Dictionary<string, int> PtIndex =
+        Ptk.Select((k, i) => (k, i)).ToDictionary(x => x.k, x => x.i, StringComparer.Ordinal);
 
     private static double Num(object? v) => Js.Num(v);
     private static double Or0(object? v) => Js.Or0(v);
@@ -37,15 +39,10 @@ public static class EconIncome
             var st = Obj(c0, "stat");
             st["dividendsIn"] = 0.0;
             st["dividendsOut"] = 0.0;
-        }
-        foreach (var (_, cv) in state.Nations)
-        {
-            var c = (JsObject)cv!;
-            if (!Js.Truthy(c.Get("alive"))) continue;
-            c["_inc"] = new JsObject();
-            c["_gdp"] = 0.0;
-            c["_ari"] = 0.0;
-            c["_cap"] = 0.0;
+            c0["_inc"] = new JsObject();
+            c0["_gdp"] = 0.0;
+            c0["_ari"] = 0.0;
+            c0["_cap"] = 0.0;
         }
 
         // incomes: what each province produces, paid out to the classes
@@ -55,11 +52,9 @@ public static class EconIncome
             var c = (JsObject)state.Nations[Js.Str(p.Get("o"))]!;
             if (!Js.Truthy(c.Get("alive"))) continue;
             var n = Obj(p, "_n");
-            var give = new JsObject();
-            foreach (var k in Ptk) give[k] = 0.0;
-            var pout = Obj(p, "_out");
-            var sold = Obj(c, "sold");
-            var price = Obj(g, "price");
+            var give = new double[Ptk.Length];
+            double gdp = Num(c.Get("_gdp")), treasury = Num(c.Get("tr"));
+            var pout = Obj(p, "_out"); var sold = Obj(c, "sold"); var price = Obj(g, "price");
             if (Js.Truthy(pout.Get("farm")))
             {
                 var farm = Js.Str(p.Get("farm"));
@@ -69,16 +64,16 @@ public static class EconIncome
                 var rent = Num(n.Get("ARI")) > 0 ? .2 : 0;
                 var sv = v * slv;
                 var fv = v - sv;
-                give["ARI"] = Num(give.Get("ARI")) + (fv * rent + sv * .85);
-                give["SLA"] = Num(give.Get("SLA")) + sv * .15;
+                give[PtIndex["ARI"]] += fv * rent + sv * .85;
+                give[PtIndex["SLA"]] += sv * .15;
                 var fw = Num(n.Get("FAR")) + (Js.Truthy(p.Get("mine")) ? 0 : Num(n.Get("LAB")) * .6);
                 var fr = fv * (1 - rent);
                 if (fw > 0)
                 {
-                    give["FAR"] = Num(give.Get("FAR")) + fr * Num(n.Get("FAR")) / fw;
-                    give["LAB"] = Num(give.Get("LAB")) + (Js.Truthy(p.Get("mine")) ? 0 : fr * Num(n.Get("LAB")) * .6 / fw);
+                    give[PtIndex["FAR"]] += fr * Num(n.Get("FAR")) / fw;
+                    give[PtIndex["LAB"]] += Js.Truthy(p.Get("mine")) ? 0 : fr * Num(n.Get("LAB")) * .6 / fw;
                 }
-                c["_gdp"] = Num(c.Get("_gdp")) + v;
+                gdp += v;
             }
             if (Js.Truthy(pout.Get("mine")))
             {
@@ -86,10 +81,10 @@ public static class EconIncome
                 var raw = Num(pout.Get("mine")) * Num(price.Get(mg));
                 var mint = mg == "gold" ? raw * .5 : 0;
                 var v = (raw - mint) * Num(sold.Get(mg)) + mint;
-                c["tr"] = Num(c.Get("tr")) + mint * .4;
-                give["LAB"] = Num(give.Get("LAB")) + (v * .8 - mint * .4);
+                treasury += mint * .4;
+                give[PtIndex["LAB"]] += v * .8 - mint * .4;
                 c["_cap"] = Num(c.Get("_cap")) + v * .2;
-                c["_gdp"] = Num(c.Get("_gdp")) + v;
+                gdp += v;
             }
 
             var wC = 0.0; var wK = 0.0;
@@ -123,7 +118,7 @@ public static class EconIncome
                 {
                     var x = Num(f.Get("cash")) - fcap;
                     f["cash"] = fcap;
-                    if (Js.StrictEquals(f.Get("own"), "state")) c["tr"] = Num(c.Get("tr")) + x;
+                    if (Js.StrictEquals(f.Get("own"), "state")) treasury += x;
                     else CapTo(state, f, c, x);
                 }
                 f["loss"] = prof < 0 ? Num(f.Get("loss")) + 1 : Math.Max(0, Num(f.Get("loss")) - 1);
@@ -132,11 +127,11 @@ public static class EconIncome
                 var isState = Js.StrictEquals(f.Get("own"), "state");
                 if (prof > 0)
                 {
-                    if (isState) c["tr"] = Num(c.Get("tr")) + prof * .7;
+                    if (isState) treasury += prof * .7;
                     else CapTo(state, f, c, prof * .7);
                 }
-                else if (isState || Js.Truthy(f.Get("sub"))) c["tr"] = Num(c.Get("tr")) + prof;
-                c["_gdp"] = Num(c.Get("_gdp")) + va;
+                else if (isState || Js.Truthy(f.Get("sub"))) treasury += prof;
+                gdp += va;
                 if (Num(f.Get("loss")) >= 8 && Num(f.Get("cash")) < 0 && !(isState || Js.Truthy(f.Get("sub"))))
                 {
                     f["lv"] = Math.Max(0, Num(f.Get("lv")) - .5);
@@ -151,8 +146,8 @@ public static class EconIncome
                 }
                 if (Num(f.Get("lv")) <= 0) f["_out"] = 0.0;
             }
-            give["CRA"] = Num(give.Get("CRA")) + wC;
-            give["CLK"] = Num(give.Get("CLK")) + wK;
+            give[PtIndex["CRA"]] += wC;
+            give[PtIndex["CLK"]] += wK;
 
             if (Num(n.Get("ART")) > 0 && p.Get("_art") is JsObject art)
             {
@@ -170,8 +165,8 @@ public static class EconIncome
                     va += v;
                     mgd[ag] = cost > 0 ? v / cost : 0.0;
                 }
-                give["ART"] = Num(give.Get("ART")) + Math.Max(0, va);
-                c["_gdp"] = Num(c.Get("_gdp")) + Math.Max(0, va);
+                give[PtIndex["ART"]] += Math.Max(0, va);
+                gdp += Math.Max(0, va);
                 if (!warm && Num(g.Get("t")) % 3 == (double)(p["id"] as string ?? "\0")[0] % 3)
                 {
                     var nw = new JsObject();
@@ -188,13 +183,13 @@ public static class EconIncome
                     p["artW"] = nw;
                 }
             }
-            c["_ari"] = Num(c.Get("_ari")) + Num(give.Get("ARI"));
-            give["ARI"] = 0.0;
+            c["_ari"] = Num(c.Get("_ari")) + give[PtIndex["ARI"]]; c["_gdp"] = gdp; c["tr"] = treasury; give[PtIndex["ARI"]] = 0.0;
             foreach (var qo in (List<object?>)p["pops"]!)
             {
                 var q = (JsObject)qo!;
-                var tot = Num(n.Get(Js.Str(q.Get("t"))));
-                q["_gross"] = tot > 0 && Js.Truthy(give.Get(Js.Str(q.Get("t")))) ? Num(give.Get(Js.Str(q.Get("t")))) * Num(q.Get("n")) / tot : 0.0;
+                var type = Js.Str(q.Get("t"));
+                var tot = Num(n.Get(type));
+                q["_gross"] = tot > 0 && Js.Truthy(give[PtIndex[type]]) ? give[PtIndex[type]] * Num(q.Get("n")) / tot : 0.0;
             }
         }
 
@@ -236,34 +231,25 @@ public static class EconIncome
     private static void Rents(State state, EconCore.Result core)
     {
         var ptypes = (JsObject)Tables.Get("PTYPES");
+        var sClass = Ptk.Select(t => (int)Num(Obj(ptypes, t).Get("s"))).ToArray();
         foreach (var (tag, cv) in state.Nations)
         {
             var c = (JsObject)cv!;
             if (!Js.Truthy(c.Get("alive"))) continue;
-            var nCount = new JsObject();
-            foreach (var k in Ptk) nCount[k] = 0.0;
+            var counts = new double[Ptk.Length];
             foreach (var p in core.Provinces(tag))
                 foreach (var qo in (List<object?>)p["pops"]!)
-                {
-                    var q = (JsObject)qo!;
-                    var t = Js.Str(q.Get("t"));
-                    nCount[t] = Num(nCount.Get(t)) + Num(q.Get("n"));
-                }
-            var tc = (List<object?>)c["tc"]!;
-            var tc0 = (List<object?>)tc[0]!;
-            var tc1 = (List<object?>)tc[1]!;
-            var midCost = Num(tc1[0]) + Num(tc1[1]);
-            var poorCost = Num(tc0[0]) + Num(tc0[1]);
-            var sp = Obj(c, "sp");
+                    counts[PtIndex[Js.Str(((JsObject)qo!).Get("t"))]] += Num(((JsObject)qo!).Get("n"));
+            var nCount = new JsObject();
             double pop = 0;
-            foreach (var k in Ptk) pop += Num(nCount.Get(k));
-            var pay = new Dictionary<string, double>(StringComparer.Ordinal)
-            {
-                ["CLE"] = Num(sp.Get("edu")) * midCost * 1.1,
-                ["BUR"] = Num(sp.Get("adm")) * midCost * 1.2,
-                ["OFF"] = Num(sp.Get("mil")) * midCost * 1.5,
-                ["SOL"] = Num(sp.Get("mil")) * poorCost * 1.1,
-            };
+            for (var i = 0; i < Ptk.Length; i++) { nCount[Ptk[i]] = counts[i]; pop += counts[i]; }
+            var tc = (List<object?>)c["tc"]!; var tc0 = (List<object?>)tc[0]!; var tc1 = (List<object?>)tc[1]!;
+            var midCost = Num(tc1[0]) + Num(tc1[1]); var poorCost = Num(tc0[0]) + Num(tc0[1]);
+            var sp = Obj(c, "sp"); var payRate = new double[Ptk.Length];
+            payRate[PtIndex["CLE"]] = Num(sp.Get("edu")) * midCost * 1.1;
+            payRate[PtIndex["BUR"]] = Num(sp.Get("adm")) * midCost * 1.2;
+            payRate[PtIndex["OFF"]] = Num(sp.Get("mil")) * midCost * 1.5;
+            payRate[PtIndex["SOL"]] = Num(sp.Get("mil")) * poorCost * 1.1;
             var capInc = Num(c.Get("_cap"));
             var ariInc = Num(c.Get("_ari"));
             var stat = Obj(c, "stat");
@@ -271,7 +257,7 @@ public static class EconIncome
             stat["pop"] = pop;
             var lastInc = Math.Max(1, Or0(stat.Get("inc")));
             var works = Js.Truthy(c.Get("ai")) && Num(c.Get("tr")) > lastInc * 4 ? (Num(c.Get("tr")) - lastInc * 4) * .15 : 0;
-            var poorN = Num(nCount.Get("FAR")) + Num(nCount.Get("LAB")) + Num(nCount.Get("CRA"));
+            var poorN = counts[PtIndex["FAR"]] + counts[PtIndex["LAB"]] + counts[PtIndex["CRA"]];
             c["_works"] = works;
             var ur = Obj(c, "reforms");
             var soc = Num(sp.Get("soc")) * (Or0(ur.Get("unemp")) + Or0(ur.Get("pension")) + Or0(ur.Get("health"))) / 12;
@@ -286,25 +272,28 @@ public static class EconIncome
                 {
                     var q = (JsObject)qo!;
                     var t = Js.Str(q.Get("t"));
+                    var ti = PtIndex[t];
+                    var qn = Num(q.Get("n"));
                     var gv = Or0(q.Get("_gross"));
-                    if (t == "ARI") gv += Num(nCount.Get("ARI")) > 0 ? ariInc * Num(q.Get("n")) / Num(nCount.Get("ARI")) : 0;
-                    if (t == "CAP") gv += Num(nCount.Get("CAP")) > 0 ? capInc * Num(q.Get("n")) / Num(nCount.Get("CAP")) : 0;
-                    if (pay.TryGetValue(t, out var payRate) && payRate != 0 && !double.IsNaN(payRate))
+                    if (ti == PtIndex["ARI"]) gv += counts[PtIndex["ARI"]] > 0 ? ariInc * qn / counts[PtIndex["ARI"]] : 0;
+                    if (ti == PtIndex["CAP"]) gv += counts[PtIndex["CAP"]] > 0 ? capInc * qn / counts[PtIndex["CAP"]] : 0;
+                    var rate = payRate[ti];
+                    if (rate != 0 && !double.IsNaN(rate))
                     {
-                        var w = payRate * Num(q.Get("n"));
+                        var w = rate * qn;
                         gv += w;
                         govPay += w;
                     }
-                    var s = (int)Num(Obj(ptypes, t).Get("s"));
+                    var s = sClass[ti];
                     if (s == 0 && soc > 0)
                     {
-                        var w = soc * Num(tc0[0]) * Num(q.Get("n")) * ((t == "CRA" ? Num(p.Get("_craUn")) : 0) * 2 + .3);
+                        var w = soc * Num(tc0[0]) * qn * ((ti == PtIndex["CRA"] ? Num(p.Get("_craUn")) : 0) * 2 + .3);
                         gv += w;
                         govPay += w;
                     }
-                    if (works > 0 && (t == "FAR" || t == "LAB" || t == "CRA") && poorN > 0)
+                    if (works > 0 && (ti == PtIndex["FAR"] || ti == PtIndex["LAB"] || ti == PtIndex["CRA"]) && poorN > 0)
                     {
-                        var w = works * Num(q.Get("n")) / poorN;
+                        var w = works * qn / poorN;
                         gv += w;
                         govPay += w;
                     }
@@ -313,8 +302,8 @@ public static class EconIncome
                     q["_tax"] = tax;
                     q["cash"] = Math.Max(0, Num(q.Get("cash"))) + gv - tax;
                 }
-            if (Num(nCount.Get("CAP")) <= 0) c["tr"] = Num(c.Get("tr")) + capInc * .5;
-            if (Num(nCount.Get("ARI")) <= 0) c["tr"] = Num(c.Get("tr")) + ariInc * .5;
+            if (counts[PtIndex["CAP"]] <= 0) c["tr"] = Num(c.Get("tr")) + capInc * .5;
+            if (counts[PtIndex["ARI"]] <= 0) c["tr"] = Num(c.Get("tr")) + ariInc * .5;
             c["_govPay"] = govPay;
         }
     }
@@ -348,21 +337,39 @@ public static class EconIncome
             return tierGoods[s] = tiers;
         }
         for (var s = 0; s < needs.Count; s++) if (needs[s] is not null) TierGoods(s);
-        var orders = new List<(JsObject Row, double Quantity, double Base, double Freight)>();
+        var popClass = ptypes.ToDictionary(kv => kv.Key, kv => (int)Num(((JsObject)kv.Value!).Get("s")));
+        var nationGoods = new Dictionary<string, (double[] Base, double[] Fill, bool[] Ok)>(StringComparer.Ordinal); var orders = new List<(JsObject Row, double Quantity, double Base, double Freight)>();
         foreach (var p in state.PList)
         {
             if (!Js.Truthy(p.Get("o"))) continue;
-            var c = (JsObject)state.Nations[Js.Str(p.Get("o"))]!;
+            var oTag = Js.Str(p.Get("o"));
+            var c = (JsObject)state.Nations[oTag]!;
             if (!Js.Truthy(c.Get("alive"))) continue;
-            var pdm = core.PilotDemand.Get(Js.Str(p.Get("id")));
-            var pilotHere = Js.Truthy(pdm);
+            var pdm = core.PilotDemand.Get(Js.Str(p.Get("id"))); var pilotHere = Js.Truthy(pdm);
             var pops = (List<object?>)p["pops"]!;
             if (pops.Count == 0) continue;
-            var goods = PilotGoodsValues(p, c, pilotHere, t);
+            if (!nationGoods.TryGetValue(oTag, out var ng))
+            {
+                var bp = Obj(c, "bp");
+                var cf = Obj(c, "fill");
+                var baseArr = new double[goodNames.Count]; var fillArr = new double[goodNames.Count]; var okArr = new bool[goodNames.Count];
+                for (var gi = 0; gi < goodNames.Count; gi++)
+                {
+                    var gg = goodNames[gi];
+                    baseArr[gi] = Num(bp.Get(gg));
+                    var fillValue = cf.Get(gg);
+                    fillArr[gi] = fillValue is null or JsUndefined ? 1 : Num(fillValue);
+                    okArr[gi] = Investment.GoodOk(c, gg);
+                }
+                ng = (baseArr, fillArr, okArr);
+                nationGoods.Add(oTag, ng);
+            }
+            var goods = PilotGoodsValues(p, pilotHere, t, ng.Base, ng.Fill, ng.Ok);
             foreach (var qo in pops)
             {
                 var q = (JsObject)qo!;
-                var s = (int)Num(Obj(ptypes, Js.Str(q.Get("t"))).Get("s"));
+                var s = popClass[Js.Str(q.Get("t"))];
+                var qn = Num(q.Get("n")); var qinc = Num(q.Get("inc")); var cash = Num(q.Get("cash"));
                 double spent = 0;
                 var got = new double[3];
                 var qa = q.Get("_a") as List<object?>;
@@ -379,13 +386,13 @@ public static class EconIncome
                         if (!v.Ok) continue;
                         var basePrice = v.BasePrice;
                         var fill = v.Fill;
-                        var quantity = amt * Num(q.Get("n")) * a * fill;
+                        var quantity = amt * qn * a * fill;
                         full += amt * basePrice;
                         filled += amt * basePrice * fill;
                         bill += quantity * (basePrice + v.Freight);
                         if (v.Row != null) orders.Add((v.Row, quantity, basePrice, v.Freight));
                     }
-                    var affordable = pilotHere && bill > 0 ? Math.Min(1, Math.Max(0, Num(q.Get("cash")) - spent) / bill) : 1;
+                    var affordable = pilotHere && bill > 0 ? Math.Min(1, Math.Max(0, cash - spent) / bill) : 1;
                     got[i] = Math.Min(1, a) * (full > 0 ? filled / full : 1) * affordable;
                     spent += bill * affordable;
                     foreach (var o in orders)
@@ -397,13 +404,14 @@ public static class EconIncome
                     }
                 }
                 if (pilotHere) q["_spent"] = spent;
-                q["cash"] = Math.Max(0, Num(q.Get("cash")) - spent);
+                cash = Math.Max(0, cash - spent);
+                q["cash"] = cash;
                 var keep = KeepMonths[s];
-                if (Num(q.Get("cash")) > Num(q.Get("inc")) * keep + 1)
+                if (cash > qinc * keep + 1)
                 {
-                    var x = Num(q.Get("cash")) - Num(q.Get("inc")) * keep;
+                    var x = cash - qinc * keep;
                     c["capPool"] = Num(c.Get("capPool")) + x;
-                    q["cash"] = Num(q.Get("inc")) * keep;
+                    q["cash"] = qinc * keep;
                 }
                 q["ld"] = Num(q.Get("ld")) * .6 + got[0] * .4;
                 q["ed"] = Num(q.Get("ed")) * .6 + got[1] * .4;
@@ -412,26 +420,23 @@ public static class EconIncome
         }
 
         // The per-good values of one province's market: constant for the whole pass over its people.
-        GoodValues[] PilotGoodsValues(JsObject p, JsObject c, bool pilotHere, double t)
+        GoodValues[] PilotGoodsValues(JsObject p, bool pilotHere, double t,
+            double[] baseArr, double[] fillArr, bool[] okArr)
         {
             var values = new GoodValues[goodNames.Count];
+            var lm = pilotHere ? p.Get("localMarket") as JsObject : null;
             for (var gi = 0; gi < goodNames.Count; gi++)
             {
-                var gg = goodNames[gi];
-                var basePrice = Num(Obj(c, "bp").Get(gg));
-                var market = pilotHere && p.Get("localMarket") is JsObject lm ? lm.Get(gg) as JsObject : null;
+                var basePrice = baseArr[gi];
+                var market = lm?.Get(goodNames[gi]) as JsObject;
                 var row = market != null && Js.StrictEquals(market.Get("month"), t) ? market : null;
                 double fill;
                 var rowFill = row?.Get("fill");
                 if (rowFill is not null and not JsUndefined) fill = Num(rowFill);
-                else
-                {
-                    var cf = Obj(c, "fill").Get(gg);
-                    fill = cf is null or JsUndefined ? 1 : Num(cf);
-                }
+                else fill = fillArr[gi];
                 var remote = row != null && Js.Truthy(row.Get("received")) ? Num(row.Get("delivered")) / Num(row.Get("received")) : 0;
                 var freight = basePrice * Or0(row?.Get("freight")) * remote;
-                values[gi] = new GoodValues(Investment.GoodOk(c, gg), basePrice, fill, freight, row);
+                values[gi] = new GoodValues(okArr[gi], basePrice, fill, freight, row);
             }
             return values;
         }
