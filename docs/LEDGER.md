@@ -3,7 +3,6 @@
 Generated from docs/ledger/*.json by tools/ledger.py. Do not edit by hand.
 Rules: docs/DEV_WORKFLOW.md section 'Feature ledger'. Done rows stay forever for later audits.
 
-Totals: done 160, partial 28, missing 9, unverified 123, closed 6  (audited 2026-11-25)
 
 ## A. Devlet-i Aliyye asks (Ottoman 1911+ game) as carried into the Long Century
 
@@ -340,3 +339,4 @@ Totals: done 160, partial 28, missing 9, unverified 123, closed 6  (audited 2026
 | B301 | Link OpenCode to the ticket board: workers pick the next ready ticket themselves, so the owner stops pasting ticket numbers into each OpenCode window (owner, 14 Dec 2026) | unverified | from owner via coordinator, 14 Dec 2026 |  |
 | B302 | GD48: wire the 78 flag SVGs into the Godot nation sheet and top bar, including formed nations (follow-up to GD44/B280) | unverified | from owner (chat), 14 Dec 2026, ticket #1382 |  |
 | B303 | Post-port hardening: bring the C# campaign month from within 2.0x down to 1.0x of the JS month on the same box (split of #1274; owner card 14 Dec 2026) | unverified | from planner, 14 Dec 2026, owner via coordinator |  |
+| B304 | Stop the generated Totals line in docs/LEDGER.md from clashing in merges: render it on demand (--totals) and make --check tolerate it (owner card 14 Dec 2026; ticket #1405) | unverified | from owner card, 14 Dec 2026, ticket #1405 |  |
