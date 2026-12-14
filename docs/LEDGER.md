@@ -4,6 +4,7 @@ Generated from docs/ledger/*.json by tools/ledger.py. Do not edit by hand.
 Rules: docs/DEV_WORKFLOW.md section 'Feature ledger'. Done rows stay forever for later audits.
 
 Totals: done 160, partial 27, missing 9, unverified 113, closed 6  (audited 2026-11-25)
+Totals: done 160, partial 27, missing 9, unverified 121, closed 6  (audited 2026-11-25)
 
 ## A. Devlet-i Aliyye asks (Ottoman 1911+ game) as carried into the Long Century
 
@@ -329,3 +330,12 @@ Totals: done 160, partial 27, missing 9, unverified 113, closed 6  (audited 2026
 | B290 | Month speed rule: C# campaign month within 1.0x of the JS month on the same box, both numbers reported; replaces fixed 130 ms (owner, 14 Dec 2026). Splits #1369-#1371 (parent #1274) | unverified | from owner via coordinator, 14 Dec 2026 |  |
 | B291 | Release apk job paused: no debug APK per push while android.yml is hand-run only (owner, 14 Dec 2026) | unverified | from owner via coordinator, 14 Dec 2026 |  |
 | B301 | Link OpenCode to the ticket board: workers pick the next ready ticket themselves, so the owner stops pasting ticket numbers into each OpenCode window (owner, 14 Dec 2026) | unverified | from owner via coordinator, 14 Dec 2026 |  |
+| B292 | H1.2a: Cross-check every done or partial ledger row (docs/ledger/*.json) against its probe or evidence; read-only audit report docs/audit/LEDGER_PROBE_AUDIT.md (hardening phase 1, owner request #1281) | unverified | from planner, 14 Dec 2026, owner via coordinator |  |
+| B293 | H1.2b: Check that each of the 155 paused JS tickets in docs/GODOT_TICKET_MAP.md section 3 ends done in Godot, owner-closed or with an open successor; read-only report docs/audit/PAUSED_JS_MAP_AUDIT.md | unverified | from planner, 14 Dec 2026, owner via coordinator |  |
+| B294 | H1.3: Check each owner promise (flags, 100 million cheat in test builds only, offline play, same rules for every nation, hero nations, 415 provinces, AI art prompts) against the build; read-only report docs/audit/OWNER_PROMISES_AUDIT.md | unverified | from planner, 14 Dec 2026, owner via coordinator |  |
+| B295 | H1.1 screens A: map each JS economy, trade, research, politics, diplomacy and military screen to its Godot screen and status; read-only report docs/audit/SCREEN_MAP_A.md | unverified | from planner, 14 Dec 2026, owner via coordinator |  |
+| B296 | H1.1 screens B: map each JS build, works, province, nation, tooltip and dispatch or event screen to its Godot screen and status; read-only report docs/audit/SCREEN_MAP_B.md | unverified | from planner, 14 Dec 2026, owner via coordinator |  |
+| B297 | H1.1 screens C: map each JS title, settings, cheat, flags, save, sound and Android screen to its Godot screen and status; read-only report docs/audit/SCREEN_MAP_C.md | unverified | from planner, 14 Dec 2026, owner via coordinator |  |
+| B298 | H1.1 data: which of the 96 data/export tables the C# simulation and Godot read, and which are ignored; read-only report docs/audit/DATA_USE_AUDIT.md | unverified | from planner, 14 Dec 2026, owner via coordinator |  |
+| B299 | H1.1 tests: map the 52 JS test_*.js files to their C# and Godot counterparts and list gaps; read-only report docs/audit/TEST_MAP_AUDIT.md | unverified | from planner, 14 Dec 2026, owner via coordinator |  |
+| B300 | H1.4: list duplicated helpers and C# methods without a production caller or test, and files over 600 lines in sim/ and godot/, not already in docs/audit/PORT_GAP_SWEEP.md; read-only report docs/audit/DEAD_DUP_AUDIT.md | unverified | from planner, 14 Dec 2026, owner via coordinator |  |

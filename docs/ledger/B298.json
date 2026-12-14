@@ -1,0 +1,6 @@
+{
+ "id": "B298",
+ "ask": "H1.1 data: which of the 96 data/export tables the C# simulation and Godot read, and which are ignored; read-only report docs/audit/DATA_USE_AUDIT.md",
+ "status": "unverified",
+ "note": "from planner, 14 Dec 2026, owner via coordinator"
+}
