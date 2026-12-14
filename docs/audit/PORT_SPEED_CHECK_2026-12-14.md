@@ -1,6 +1,6 @@
 # Port speed check: C# vs JS, 1936 campaign month (14 Dec 2026)
 
-Ticket #1407 (B305). Measurement only: no game code changed. Owner rule: the C# month must be within 2.0x of the JS month on the same box.
+Ticket #1407 (ledger B306; the ticket names B305, which PR #1408 uses). Measurement only: no game code changed. Owner rule: the C# month must be within 2.0x of the JS month on the same box.
 
 **Verdict: the speed gate is not met on this run.** C# is about 2.04x JS for the month alone and about 2.10x with the campaign view. Both are just above 2.0x. The top cost centres are listed below. No game code was changed, as the ticket requires.
 

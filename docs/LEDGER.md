@@ -340,4 +340,4 @@ Rules: docs/DEV_WORKFLOW.md section 'Feature ledger'. Done rows stay forever for
 | B302 | GD48: wire the 78 flag SVGs into the Godot nation sheet and top bar, including formed nations (follow-up to GD44/B280) | unverified | from owner (chat), 14 Dec 2026, ticket #1382 |  |
 | B303 | Post-port hardening: bring the C# campaign month from within 2.0x down to 1.0x of the JS month on the same box (split of #1274; owner card 14 Dec 2026) | unverified | from planner, 14 Dec 2026, owner via coordinator |  |
 | B304 | Stop the generated Totals line in docs/LEDGER.md from clashing in merges: render it on demand (--totals) and make --check tolerate it (owner card 14 Dec 2026; ticket #1405) | unverified | from owner card, 14 Dec 2026, ticket #1405 |  |
-| B305 | Measure port speed: C# vs JS 1936 campaign month on one box, seed 7 (ticket #1407; owner rule month within 2.0x of JS) | unverified | from ticket #1407, 14 Dec 2026 |  |
+| B306 | Measure port speed: C# vs JS 1936 campaign month on one box, seed 7 (ticket #1407; owner rule month within 2.0x of JS) | unverified | from ticket #1407, 14 Dec 2026 |  |
