@@ -22,7 +22,7 @@ Use the public Long Century repository for project continuity. The owner reviews
 | --- | --- |
 | 1. A Godot map on the phone (G1) | GD1 Godot project and CI APK, GD2 C# library running inside the APK, GD3 and GD4 the province map. Exit: Gate 1, the owner's A56 test (GD5): at least 30 fps panning, first-time taps, start under 5 s. |
 | 2. Proof tools before porting (G2) | GD6 exports the JS data tables to `data/export/*.json`; GD7 dumps the JS state every month; GD8 builds the C# state, the copied random generator and `tools/parity.py`. Exit: the lockstep diff runs in CI. |
-| 3. Port the simulation (G3) | GD9–GD16 one module per ticket in engine order, GD17 the turn loop and `ExecCommand`. Each PR shows its lockstep result. Exit: Gate 2, seed-7 core hash at 1936 matches (or the 8-seed bands hold) and ≤ 130 ms per month. |
+| 3. Port the simulation (G3) | GD9–GD16 one module per ticket in engine order, GD17 the turn loop and `ExecCommand`. Each PR shows its lockstep result. Exit: Gate 2, seed-7 core hash at 1936 matches (or the 8-seed bands hold) and the C# month is within 1.0x of the JS month on the same box (both numbers reported). |
 | 4. Screens, saves, sound, Android (G4, G5) | GD18–GD24 and GD28 screens and map content on one Theme; GD25 saves, GD26 sound, GD27 Android behaviour. Exit: landscape layout test at both sizes, save under 300 ms, load under 3 s. |
 | 5. Parity and switch (G6) | GD29 audits every done ledger row in Godot; GD30 the owner's full phone test. Exit: owner's go; JS moves to `legacy/`. |
 | 6. Features and release (G7) | GD101–GD112 carry the paused JS tickets ([GODOT_TICKET_MAP.md](GODOT_TICKET_MAP.md)), then the closed test and the store. |
