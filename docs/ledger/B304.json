@@ -1,0 +1,6 @@
+{
+ "id": "B304",
+ "ask": "Stop the generated Totals line in docs/LEDGER.md from clashing in merges: render it on demand (--totals) and make --check tolerate it (owner card 14 Dec 2026; ticket #1405)",
+ "status": "unverified",
+ "note": "from owner card, 14 Dec 2026, ticket #1405"
+}

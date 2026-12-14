@@ -3,7 +3,8 @@
 
   python3 tools/ledger.py --open      list open items (read this at the start of every session)
   python3 tools/ledger.py --check     validate; fail on removed ids, stale md, dead probes
-  python3 tools/ledger.py --render    rewrite docs/LEDGER.md
+  python3 tools/ledger.py --render    rewrite docs/LEDGER.md (no Totals line; see --totals)
+  python3 tools/ledger.py --totals    print status counts on demand (B304)
   python3 tools/ledger.py --add ID "ask text" --src "who/where"   append a new ask as 'unverified'
 
 Status values: done, partial, missing, unverified, closed (owner dropped it). Rows are never deleted.
@@ -59,14 +60,23 @@ def render(d):
         "Rules: docs/DEV_WORKFLOW.md section 'Feature ledger'. Done rows stay forever for later audits.",
         "",
     ]
-    n = {s: sum(1 for r in d["items"] if r["status"] == s) for s in STATUS}
-    out.append("Totals: " + ", ".join(f"{s} {n[s]}" for s in STATUS) + "  (audited " + d["audited"] + ")")
     for g in d["groups"]:
         out += ["", f"## {g['id']}. {g['title']}", "", "| ID | Ask | Status | Ticket or evidence | Done on |", "|---|---|---|---|---|"]
         for r in d["items"]:
             if r["id"].startswith(g["id"]):
                 out.append(f"| {r['id']} | {r['ask']} | {r['status']} | {r.get('note','')} | {r.get('done','')} |")
     return "\n".join(out) + "\n"
+
+
+def totals(d):
+    """One-line status counts, computed on demand (not written to LEDGER.md: every PR would clash on it)."""
+    n = {s: sum(1 for r in d["items"] if r["status"] == s) for s in STATUS}
+    return "Totals: " + ", ".join(f"{s} {n[s]}" for s in STATUS) + "  (audited " + d["audited"] + ")"
+
+
+def strip_totals(text):
+    """Drop any Totals line so an old or hand-merged one does not fail --check."""
+    return "\n".join(line for line in text.split("\n") if not line.startswith("Totals: "))
 
 
 def src_text():
@@ -129,7 +139,7 @@ def check():
                 f, rx = r["probe"].split("::", 1)
                 if not re.search(rx, txt.get(f, ""), re.I):
                     bad.append(f"{r['id']}: probe {r['probe']} no longer matches: feature removed?")
-    if not os.path.exists(MD) or open(MD, encoding="utf-8").read() != render(d):
+    if not os.path.exists(MD) or strip_totals(open(MD, encoding="utf-8").read()) != strip_totals(render(d)):
         bad.append("docs/LEDGER.md is stale: run python3 tools/ledger.py --render")
     for b in bad:
         print("FAIL", b)
@@ -143,6 +153,9 @@ def main(a):
         return 0
     if "--check" in a:
         return check()
+    if "--totals" in a:
+        print(totals(load()))
+        return 0
     if "--add" in a:
         i = a.index("--add")
         d = load()
