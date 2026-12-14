@@ -1,0 +1,6 @@
+{
+ "id": "B296",
+ "ask": "H1.1 screens B: map each JS build, works, province, nation, tooltip and dispatch or event screen to its Godot screen and status; read-only report docs/audit/SCREEN_MAP_B.md",
+ "status": "unverified",
+ "note": "from planner, 14 Dec 2026, owner via coordinator"
+}

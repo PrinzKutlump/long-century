@@ -1,0 +1,6 @@
+{
+ "id": "B294",
+ "ask": "H1.3: Check each owner promise (flags, 100 million cheat in test builds only, offline play, same rules for every nation, hero nations, 415 provinces, AI art prompts) against the build; read-only report docs/audit/OWNER_PROMISES_AUDIT.md",
+ "status": "unverified",
+ "note": "from planner, 14 Dec 2026, owner via coordinator"
+}

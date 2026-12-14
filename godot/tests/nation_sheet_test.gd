@@ -19,6 +19,7 @@ func _run() -> void:
 	for size in [Vector2i(915, 412), Vector2i(640, 360)]:
 		for font_size in [16, 20]:
 			await _check(view, size, font_size)
+	await _check_formed(view)
 	await _check_bridge(view)
 	print("Nation sheet: %d failures" % _failures)
 	quit(0 if _failures == 0 else 1)
@@ -33,6 +34,7 @@ func _check(view: Dictionary, size: Vector2i, font_size: int) -> void:
 	shell.theme = shell.theme.duplicate()
 	shell.theme.default_font_size = font_size
 	viewport.add_child(shell)
+	shell.set_campaign_view(view)
 	shell.set_sheet_open(true)
 
 	var sheet := SHEET.new()
@@ -41,6 +43,8 @@ func _check(view: Dictionary, size: Vector2i, font_size: int) -> void:
 	await process_frame
 
 	_expect(_row_matches(sheet, "NationName", "Switzerland"), "JS nation title")
+	_expect(_flag_matches(sheet, "SWI"), "Nation sheet shows the country flag")
+	_expect(_flag_matches(shell, "SWI"), "Top bar shows the player flag")
 	_expect(_row_matches(sheet, "People", "People · 2.6M"), "JS population")
 	_expect(_row_matches(sheet, "Literacy", "Literacy · 74%"), "JS literacy")
 	_expect(_row_matches(sheet, "AnnualIncome", "National income a year · £337k"), "JS annual income")
@@ -72,6 +76,38 @@ func _check(view: Dictionary, size: Vector2i, font_size: int) -> void:
 	aims.pressed.emit()
 	_expect(sheet.find_child("AimsUnavailable", true, false) != null, "Aims report missing data explicitly")
 	viewport.queue_free()
+
+
+func _check_formed(fixture: Dictionary) -> void:
+	var view := fixture.duplicate(true)
+	view["nation"]["formed"] = "GER"
+	var sheet := SHEET.new()
+	root.add_child(sheet)
+	sheet.set_campaign_view(view)
+	var shell := SHELL.instantiate()
+	shell.map_scene = null
+	root.add_child(shell)
+	shell.set_campaign_view(view)
+	await process_frame
+	_expect(_flag_matches(sheet, "GER"), "Formed nation shows the formed flag")
+	_expect(_flag_matches(shell, "GER"), "Top bar follows the formed tag")
+	view["nation"]["formed"] = "ZZZ"
+	sheet.set_campaign_view(view)
+	await process_frame
+	_expect(_flag_matches(sheet, ""), "Missing flag art is left blank")
+	sheet.queue_free()
+	shell.queue_free()
+
+
+func _flag_matches(root: Node, tag: String) -> bool:
+	var rect := root.get_node_or_null("TopStrip/Gauges/Flag") as TextureRect
+	if rect == null:
+		rect = root.find_child("NationFlag", true, false) as TextureRect
+	if rect == null:
+		return false
+	if tag.is_empty():
+		return rect.texture == null
+	return rect.texture != null and rect.texture.resource_path.ends_with(tag + ".svg")
 
 
 func _check_bridge(fixture: Dictionary) -> void:
