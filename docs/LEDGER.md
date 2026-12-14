@@ -3,7 +3,7 @@
 Generated from docs/ledger/*.json by tools/ledger.py. Do not edit by hand.
 Rules: docs/DEV_WORKFLOW.md section 'Feature ledger'. Done rows stay forever for later audits.
 
-Totals: done 159, partial 27, missing 9, unverified 111, closed 6  (audited 2026-11-25)
+Totals: done 160, partial 27, missing 9, unverified 110, closed 6  (audited 2026-11-25)
 
 ## A. Devlet-i Aliyye asks (Ottoman 1911+ game) as carried into the Long Century
 
@@ -314,7 +314,7 @@ Totals: done 159, partial 27, missing 9, unverified 111, closed 6  (audited 2026
 | B275 | GD39: prove the 38 theatre.js names have C# counterparts (read-only, docs/audit/THEATRE_PROOF.md) | unverified | from planner, port sweep 13 Dec 2026, ticket #1344 |  |
 | B276 | GD40: prove the 26 mil.js names have C# counterparts (read-only, docs/audit/MIL_PROOF.md) | unverified | from planner, port sweep 13 Dec 2026, ticket #1345 |  |
 | B277 | GD41: prove the 21 society.js and state.js names have C# counterparts (read-only) | unverified | from planner, port sweep 13 Dec 2026, ticket #1346 |  |
-| B278 | GD42: prove the 23 programmes.js and prog_tanzimat.js names have C# counterparts (read-only) | unverified | from planner, port sweep 13 Dec 2026, ticket #1347 |  |
+| B278 | GD42: prove the 23 programmes.js and prog_tanzimat.js names have C# counterparts (read-only) | done | Ledger close (14 Dec 2026): proof in docs/audit/PROGRAMMES_PROOF.md; 5 ported, 15 ported inlined, 0 gaps, 3 dropped on purpose. Process/audit row, no JS source probe. | 2026-12-14 |
 | B279 | GD43: prove the 15 build.js, modern.js and politics.js names have C# counterparts (read-only) | unverified | from planner, port sweep 13 Dec 2026, ticket #1348 |  |
 | B280 | GD44: prove the 15 names in the small JS files have C# counterparts (read-only) | unverified | from planner, port sweep 13 Dec 2026, ticket #1349 |  |
 | B281 | GD45: prove which C# methods with no production caller are reached or dead (read-only) | unverified | from planner, port audit 13 Dec 2026, ticket #1350 |  |

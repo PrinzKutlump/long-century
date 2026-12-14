@@ -1,6 +1,8 @@
 {
  "id": "B278",
  "ask": "GD42: prove the 23 programmes.js and prog_tanzimat.js names have C# counterparts (read-only)",
- "status": "unverified",
- "note": "from planner, port sweep 13 Dec 2026, ticket #1347"
+ "status": "done",
+ "note": "Ledger close (14 Dec 2026): proof in docs/audit/PROGRAMMES_PROOF.md; 5 ported, 15 ported inlined, 0 gaps, 3 dropped on purpose. Process/audit row, no JS source probe.",
+ "nosrc": true,
+ "done": "2026-12-14"
 }
