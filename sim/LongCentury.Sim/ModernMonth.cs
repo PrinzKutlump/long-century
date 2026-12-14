@@ -30,12 +30,19 @@ public static class ModernMonth
             if (!Js.Truthy(country.Get("ai"))) continue;
             if (country.Get("modLast") is not (null or JsUndefined) && state.T - Js.Num(country.Get("modLast")) < ModernTables.Gap) continue;
 
+            // modRoll (src/modern.js:60) is pure, and the JS gate weighs it by at most 1. A roll that fails the
+            // unweighted check therefore cannot lead to an order, so the expensive scoring (modPlan) is skipped
+            // for that nation in this month; the state and the RNG stream are identical to the JS order.
+            var tag = Js.Str(country.Get("tag"));
+            var inclination = ModernTables.InclinationOf(country, state.T);
+            var roll = Roll(state, tag);
+            if (roll >= inclination) continue;
+
             var first = ModernAi.Plan(state, country).FirstOrDefault(row => CanEnact(state, country, row.Id));
             if (first is null) continue;
 
-            var tag = Js.Str(country.Get("tag"));
             var weight = first.Score > 0 ? 1 : .4;
-            if (Roll(state, tag) < ModernTables.InclinationOf(country, state.T) * weight)
+            if (roll < inclination * weight)
             {
                 var command = new JsObject { ["kind"] = "reform", ["reform"] = first.Id };
                 Commands.ExecCommand(state, tag, command, true);

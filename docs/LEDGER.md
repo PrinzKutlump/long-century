@@ -3,7 +3,7 @@
 Generated from docs/ledger/*.json by tools/ledger.py. Do not edit by hand.
 Rules: docs/DEV_WORKFLOW.md section 'Feature ledger'. Done rows stay forever for later audits.
 
-Totals: done 160, partial 27, missing 9, unverified 123, closed 6  (audited 2026-11-25)
+Totals: done 160, partial 28, missing 9, unverified 122, closed 6  (audited 2026-11-25)
 
 ## A. Devlet-i Aliyye asks (Ottoman 1911+ game) as carried into the Long Century
 
@@ -325,7 +325,7 @@ Totals: done 160, partial 27, missing 9, unverified 123, closed 6  (audited 2026
 | B286 | Owner decisions of 13 Dec 2026 (cards): label groups, design docs for #40 #41 #376 #378 #816 #917, presentation scope proposal, events after hardening, Workflows note on #1232 and chain 2 | unverified | from owner via coordinator, 13 Dec 2026 |  |
 | B287 | GD17c-a: campaign month speed, EconCore and EconIncome (split of #1274) | unverified | from planner, split of #1274, 14 Dec 2026 |  |
 | B288 | GD17c-b: campaign month speed, Society GrowProvince and Jobs (split of #1274) | unverified | from planner, split of #1274, 14 Dec 2026 |  |
-| B289 | GD17c-c: campaign month speed, MilitaryPhase and modMonth (split of #1274) | unverified | from planner, split of #1274, 14 Dec 2026 |  |
+| B289 | GD17c-c: campaign month speed, MilitaryPhase and modMonth (split of #1274) | partial | Partial 14 Dec 2026: early pure modRoll skips modPlan; isolated 1936 modMonth 27-46 -> 0.06-0.13 ms. Seed-7 parity months 0-365 matches JS. Whole-month JS ratio not proven; parent #1274. |  |
 | B290 | Month speed rule: C# campaign month within 1.0x of the JS month on the same box, both numbers reported; replaces fixed 130 ms (owner, 14 Dec 2026). Splits #1369-#1371 (parent #1274) | unverified | from owner via coordinator, 14 Dec 2026 |  |
 | B291 | Release apk job paused: no debug APK per push while android.yml is hand-run only (owner, 14 Dec 2026) | unverified | from owner via coordinator, 14 Dec 2026 |  |
 | B292 | H1.2a: Cross-check every done or partial ledger row (docs/ledger/*.json) against its probe or evidence; read-only audit report docs/audit/LEDGER_PROBE_AUDIT.md (hardening phase 1, owner request #1281) | unverified | from planner, 14 Dec 2026, owner via coordinator |  |
