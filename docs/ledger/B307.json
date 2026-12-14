@@ -1,0 +1,6 @@
+{
+ "id": "B307",
+ "ask": "Speed up JsObject property writes for the C# month (EconCore cost, port speed gate; ticket #1411)",
+ "status": "unverified",
+ "note": "from ticket #1411, 14 Dec 2026"
+}
