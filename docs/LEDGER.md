@@ -3,7 +3,7 @@
 Generated from docs/ledger/*.json by tools/ledger.py. Do not edit by hand.
 Rules: docs/DEV_WORKFLOW.md section 'Feature ledger'. Done rows stay forever for later audits.
 
-Totals: done 159, partial 27, missing 9, unverified 108, closed 6  (audited 2026-11-25)
+Totals: done 159, partial 27, missing 9, unverified 111, closed 6  (audited 2026-11-25)
 
 ## A. Devlet-i Aliyye asks (Ottoman 1911+ game) as carried into the Long Century
 
@@ -323,3 +323,6 @@ Totals: done 159, partial 27, missing 9, unverified 108, closed 6  (audited 2026
 | B284 | GD47: check the Godot province, nation sheet and tooltip against the JS features (read-only) | done | ticket #1359 closed | 2026-12-13 |
 | B285 | Re-evaluate all 195 paused:port-first tickets for Godot: needed after port, what each needs, Godot rewrite, owner or planner flags (proposals only) | done | ticket #1361 closed; table in docs/audit/POST_PORT_REEVAL_2026-12-13.md | 2026-12-13 |
 | B286 | Owner decisions of 13 Dec 2026 (cards): label groups, design docs for #40 #41 #376 #378 #816 #917, presentation scope proposal, events after hardening, Workflows note on #1232 and chain 2 | unverified | from owner via coordinator, 13 Dec 2026 |  |
+| B287 | GD17c-a: campaign month speed, EconCore and EconIncome (split of #1274) | unverified | from planner, split of #1274, 14 Dec 2026 |  |
+| B288 | GD17c-b: campaign month speed, Society GrowProvince and Jobs (split of #1274) | unverified | from planner, split of #1274, 14 Dec 2026 |  |
+| B289 | GD17c-c: campaign month speed, MilitaryPhase and modMonth (split of #1274) | unverified | from planner, split of #1274, 14 Dec 2026 |  |
