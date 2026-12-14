@@ -343,3 +343,4 @@ Rules: docs/DEV_WORKFLOW.md section 'Feature ledger'. Done rows stay forever for
 | B305 | Port complete: one frozen definition (speed gate, parity pin, phone tests #738 and #763); anything else goes to hardening | unverified | from from coordinator relay, owner 14 Dec 2026: Let's complete port now |  |
 | B306 | Measure port speed: C# vs JS 1936 campaign month on one box, seed 7 (ticket #1407; owner rule month within 2.0x of JS) | unverified | from ticket #1407, 14 Dec 2026 |  |
 | B308 | Planner: clear coord audit gaps on main (B305 row, B306 ticket, B307 planner ticket, model label) | unverified | from from planner, 14 Dec 2026, coordinator relay |  |
+| B307 | Speed up JsObject property writes for the C# month (EconCore cost, port speed gate; ticket #1411) | unverified | from ticket #1411, 14 Dec 2026 |  |
