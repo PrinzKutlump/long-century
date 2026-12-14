@@ -3,7 +3,7 @@
 Generated from docs/ledger/*.json by tools/ledger.py. Do not edit by hand.
 Rules: docs/DEV_WORKFLOW.md section 'Feature ledger'. Done rows stay forever for later audits.
 
-Totals: done 160, partial 28, missing 9, unverified 122, closed 6  (audited 2026-11-25)
+Totals: done 160, partial 28, missing 9, unverified 123, closed 6  (audited 2026-11-25)
 
 ## A. Devlet-i Aliyye asks (Ottoman 1911+ game) as carried into the Long Century
 
@@ -326,7 +326,7 @@ Totals: done 160, partial 28, missing 9, unverified 122, closed 6  (audited 2026
 | B287 | GD17c-a: campaign month speed, EconCore and EconIncome (split of #1274) | unverified | from planner, split of #1274, 14 Dec 2026 |  |
 | B288 | GD17c-b: campaign month speed, Society GrowProvince and Jobs (split of #1274) | unverified | from planner, split of #1274, 14 Dec 2026 |  |
 | B289 | GD17c-c: campaign month speed, MilitaryPhase and modMonth (split of #1274) | partial | Partial 14 Dec 2026: early pure modRoll skips modPlan; isolated 1936 modMonth 27-46 -> 0.06-0.13 ms. Seed-7 parity months 0-365 matches JS. Whole-month JS ratio not proven; parent #1274. |  |
-| B290 | Month speed rule: C# campaign month within 1.0x of the JS month on the same box, both numbers reported; replaces fixed 130 ms (owner, 14 Dec 2026). Splits #1369-#1371 (parent #1274) | unverified | from owner via coordinator, 14 Dec 2026 |  |
+| B290 | Month speed rule (owner card 14 Dec 2026 06:58 UTC, 'Merge slices, finish port at 2x'): C# campaign month within 2.0x of the JS month on the same box, both numbers reported; the rest to 1.0x is a post-port hardening ticket. Replaces the 1.0x rule. Splits #1369-#1371 (parent #1274) | unverified | from owner via coordinator, 14 Dec 2026; 1.0x rule replaced by 2.0x the same day |  |
 | B291 | Release apk job paused: no debug APK per push while android.yml is hand-run only (owner, 14 Dec 2026) | unverified | from owner via coordinator, 14 Dec 2026 |  |
 | B292 | H1.2a: Cross-check every done or partial ledger row (docs/ledger/*.json) against its probe or evidence; read-only audit report docs/audit/LEDGER_PROBE_AUDIT.md (hardening phase 1, owner request #1281) | unverified | from planner, 14 Dec 2026, owner via coordinator |  |
 | B293 | H1.2b: Check that each of the 155 paused JS tickets in docs/GODOT_TICKET_MAP.md section 3 ends done in Godot, owner-closed or with an open successor; read-only report docs/audit/PAUSED_JS_MAP_AUDIT.md | unverified | from planner, 14 Dec 2026, owner via coordinator |  |
@@ -339,3 +339,4 @@ Totals: done 160, partial 28, missing 9, unverified 122, closed 6  (audited 2026
 | B300 | H1.4: list duplicated helpers and C# methods without a production caller or test, and files over 600 lines in sim/ and godot/, not already in docs/audit/PORT_GAP_SWEEP.md; read-only report docs/audit/DEAD_DUP_AUDIT.md | unverified | from planner, 14 Dec 2026, owner via coordinator |  |
 | B301 | Link OpenCode to the ticket board: workers pick the next ready ticket themselves, so the owner stops pasting ticket numbers into each OpenCode window (owner, 14 Dec 2026) | unverified | from owner via coordinator, 14 Dec 2026 |  |
 | B302 | GD48: wire the 78 flag SVGs into the Godot nation sheet and top bar, including formed nations (follow-up to GD44/B280) | unverified | from owner (chat), 14 Dec 2026, ticket #1382 |  |
+| B303 | Post-port hardening: bring the C# campaign month from within 2.0x down to 1.0x of the JS month on the same box (split of #1274; owner card 14 Dec 2026) | unverified | from planner, 14 Dec 2026, owner via coordinator |  |
