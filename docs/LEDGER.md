@@ -3,7 +3,7 @@
 Generated from docs/ledger/*.json by tools/ledger.py. Do not edit by hand.
 Rules: docs/DEV_WORKFLOW.md section 'Feature ledger'. Done rows stay forever for later audits.
 
-Totals: done 160, partial 27, missing 9, unverified 111, closed 6  (audited 2026-11-25)
+Totals: done 160, partial 27, missing 9, unverified 112, closed 6  (audited 2026-11-25)
 
 ## A. Devlet-i Aliyye asks (Ottoman 1911+ game) as carried into the Long Century
 
@@ -327,3 +327,4 @@ Totals: done 160, partial 27, missing 9, unverified 111, closed 6  (audited 2026
 | B288 | GD17c-b: campaign month speed, Society GrowProvince and Jobs (split of #1274) | unverified | from planner, split of #1274, 14 Dec 2026 |  |
 | B289 | GD17c-c: campaign month speed, MilitaryPhase and modMonth (split of #1274) | unverified | from planner, split of #1274, 14 Dec 2026 |  |
 | B290 | Month speed rule: C# campaign month within 1.0x of the JS month on the same box, both numbers reported; replaces fixed 130 ms (owner, 14 Dec 2026). Splits #1369-#1371 (parent #1274) | unverified | from owner via coordinator, 14 Dec 2026 |  |
+| B291 | Release apk job paused: no debug APK per push while android.yml is hand-run only (owner, 14 Dec 2026) | unverified | from owner via coordinator, 14 Dec 2026 |  |
