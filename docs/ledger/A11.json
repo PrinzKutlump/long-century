@@ -1,6 +1,6 @@
 {
  "id": "A11",
  "ask": "Province tap hits first time",
- "status": "unverified",
- "note": "tap_probe: 0 failures at 390 px (2026-11-25)"
+ "status": "closed",
+ "note": "tap_probe: 0 failures at 390 px (2026-11-25) Obsolete in plan v5 (owner said yes, 19 Dec 2026): JS tap probe; replaced by the A56 phone test (#85)."
 }

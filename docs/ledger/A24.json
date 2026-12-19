@@ -2,6 +2,6 @@
  "id": "A24",
  "ask": "Great works by history, renovation of old works, historic buildings",
  "status": "partial",
- "note": "34 great works, no renovation path",
+ "note": "34 great works, no renovation path Post-1.0 (plan v5, owner decision 19 Dec 2026): Label v1.1 (#66).",
  "probe": "build.js::great"
 }

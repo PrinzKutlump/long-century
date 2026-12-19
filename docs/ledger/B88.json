@@ -1,6 +1,6 @@
 {
  "id": "B88",
  "ask": "Adopt master plan v3.1: four waves with checkpoints, no scope cut; daily clock speed test with fallback; calibration time limits; owner play session at every gate; releases in steps; simulation in a worker with a fixed map summary and a map engine trial; deep simulation, few levers (budget sheet and top bar); cheat stays test-build only; DeepSeek not adopted. Issue #472",
- "status": "unverified",
- "note": "from owner, Claude chat, 2026-12-01; follow-up #480"
+ "status": "closed",
+ "note": "from owner, Claude chat, 2026-12-01; follow-up #480 Obsolete in plan v5 (owner said yes, 19 Dec 2026): Replaced by v5's six phases; no scope cut kept."
 }
