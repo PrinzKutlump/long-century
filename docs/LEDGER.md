@@ -344,3 +344,107 @@ Rules: docs/DEV_WORKFLOW.md section 'Feature ledger'. Done rows stay forever for
 | B306 | Measure port speed: C# vs JS 1936 campaign month on one box, seed 7 (ticket #1407; owner rule month within 2.0x of JS) | unverified | from ticket #1407, 14 Dec 2026 |  |
 | B307 | Speed up JsObject property writes for the C# month (EconCore cost, port speed gate; ticket #1411) | unverified | from ticket #1411, 14 Dec 2026 |  |
 | B308 | Planner: clear coord audit gaps on main (B305 row, B306 ticket, B307 planner ticket, model label) | closed | from from planner, 14 Dec 2026, coordinator relay Obsolete in plan v5 (owner said yes, 19 Dec 2026): Done when coord audit is clean. |  |
+| B309 | Owner decisions Q1-Q11 on game-dev plan (issue #1417, 19 Dec 2026): evaluator decides builds and budget; 415 provinces before 1.0; religion in 1.0; laws by bills and votes; bonds and creditor control; tech prerequisites; auto-advance stops at events; event card stop; ads outside the map only; hard AI horizon; only 1836 start | unverified | from owner #1417, 19 Dec 2026 |  |
+| B310 | Build plan v1 H1a: Pin turn order as a test (DESIGN.md 2.1 order) | unverified | from build-plan-v1, 19 Dec 2026 |  |
+| B311 | Build plan v1 H1b: Turn.cs follows the pinned order | unverified | from build-plan-v1, 19 Dec 2026 |  |
+| B312 | Build plan v1 H1c: Record the chosen turn order in DESIGN.md | unverified | from build-plan-v1, 19 Dec 2026 |  |
+| B313 | Build plan v1 H2a: Stress run test: no phantom income | unverified | from build-plan-v1, 19 Dec 2026 |  |
+| B314 | Build plan v1 H2b: Fix level-0 factory income leak | unverified | from build-plan-v1, 19 Dec 2026 |  |
+| B315 | Build plan v1 H3a: Campaign.cs:16 nation tag to data | unverified | from build-plan-v1, 19 Dec 2026 |  |
+| B316 | Build plan v1 H3b: EconIncome.cs:521 nation tag to data | unverified | from build-plan-v1, 19 Dec 2026 |  |
+| B317 | Build plan v1 H3c: Events.HistoricalCards.cs:99 and :109 nation tags to data | unverified | from build-plan-v1, 19 Dec 2026 |  |
+| B318 | Build plan v1 H3d1: Remaining nation tag sites, 1 of 3 | unverified | from build-plan-v1, 19 Dec 2026 |  |
+| B319 | Build plan v1 H3d2: Remaining nation tag sites, 2 of 3 | unverified | from build-plan-v1, 19 Dec 2026 |  |
+| B320 | Build plan v1 H3d3: Remaining nation tag sites, 3 of 3 | unverified | from build-plan-v1, 19 Dec 2026 |  |
+| B321 | Build plan v1 H3e: Grep gate test: no nation tag literal in sim logic | unverified | from build-plan-v1, 19 Dec 2026 |  |
+| B322 | Build plan v1 H4a: Resume harness: 100 checks reported | unverified | from build-plan-v1, 19 Dec 2026 |  |
+| B323 | Build plan v1 H4b: Fix resume divergences | unverified | from build-plan-v1, 19 Dec 2026 |  |
+| B324 | Build plan v1 V22a: Settings cheat compiled out of release builds | unverified | from build-plan-v1, 19 Dec 2026 |  |
+| B325 | Build plan v1 V22b: Keep the cheat test for test builds | unverified | from build-plan-v1, 19 Dec 2026 |  |
+| B326 | Build plan v1 LED1: Ledger and ticket intake check for build plan v1 | unverified | from build-plan-v1, 19 Dec 2026 |  |
+| B327 | Build plan v1 H5: Phase 1 gate run | unverified | from build-plan-v1, 19 Dec 2026 |  |
+| B328 | Build plan v1 H6: Whole-month fuse test in pinned order | unverified | from build-plan-v1, 19 Dec 2026 |  |
+| B329 | Build plan v1 MAP2a: 415 province rows in sim data, file 1 of 3 | unverified | from build-plan-v1, 19 Dec 2026 |  |
+| B330 | Build plan v1 MAP2b: 415 population and terrain rows, file 2 of 3 | unverified | from build-plan-v1, 19 Dec 2026 |  |
+| B331 | Build plan v1 MAP2c: 415 id mapping check against data/geo/map_to_sim.csv | unverified | from build-plan-v1, 19 Dec 2026 |  |
+| B332 | Build plan v1 MAP2d: Re-record seed pin for 415 provinces | unverified | from build-plan-v1, 19 Dec 2026 |  |
+| B333 | Build plan v1 AI2a: Evaluator called for building choice | unverified | from build-plan-v1, 19 Dec 2026 |  |
+| B334 | Build plan v1 AI2b: Budget options passed to the evaluator | unverified | from build-plan-v1, 19 Dec 2026 |  |
+| B335 | Build plan v1 AI2c: Seed pin for evaluator build run | unverified | from build-plan-v1, 19 Dec 2026 |  |
+| B336 | Build plan v1 AI1: Evaluator review against DESIGN.md (decision note) | unverified | from build-plan-v1, 19 Dec 2026 |  |
+| B337 | Build plan v1 RES2a: Prerequisite table, field 1 of 5 | unverified | from build-plan-v1, 19 Dec 2026 |  |
+| B338 | Build plan v1 RES2b1: Prerequisite table, field 2 | unverified | from build-plan-v1, 19 Dec 2026 |  |
+| B339 | Build plan v1 RES2b2: Prerequisite table, field 3 | unverified | from build-plan-v1, 19 Dec 2026 |  |
+| B340 | Build plan v1 RES2b3: Prerequisite table, field 4 | unverified | from build-plan-v1, 19 Dec 2026 |  |
+| B341 | Build plan v1 RES2b4: Prerequisite table, field 5 | unverified | from build-plan-v1, 19 Dec 2026 |  |
+| B342 | Build plan v1 RES2c: Prerequisite check in Research.cs | unverified | from build-plan-v1, 19 Dec 2026 |  |
+| B343 | Build plan v1 RES2d: Locked tech row in the research screen | unverified | from build-plan-v1, 19 Dec 2026 |  |
+| B344 | Build plan v1 CLK2a: Speed and pause state | unverified | from build-plan-v1, 19 Dec 2026 |  |
+| B345 | Build plan v1 CLK2b: Auto-advance driver in the shell | unverified | from build-plan-v1, 19 Dec 2026 |  |
+| B346 | Build plan v1 CLK2c: Speed buttons | unverified | from build-plan-v1, 19 Dec 2026 |  |
+| B347 | Build plan v1 CLK2d: Auto-advance test | unverified | from build-plan-v1, 19 Dec 2026 |  |
+| B348 | Build plan v1 CLK3a: Stop at card: UI prompt check | unverified | from build-plan-v1, 19 Dec 2026 |  |
+| B349 | Build plan v1 CLK3b: Stop-at-card test | unverified | from build-plan-v1, 19 Dec 2026 |  |
+| B350 | Build plan v1 V24a: Test: no HTTP calls in godot/*.gd | unverified | from build-plan-v1, 19 Dec 2026 |  |
+| B351 | Build plan v1 V24b: 1936 run in airplane mode | unverified | from build-plan-v1, 19 Dec 2026 |  |
+| B352 | Build plan v1 PERF2: Speed spike on the Galaxy A56 | unverified | from build-plan-v1, 19 Dec 2026 |  |
+| B353 | Build plan v1 DEM1a: Pop types and culture data | unverified | from build-plan-v1, 19 Dec 2026 |  |
+| B354 | Build plan v1 DEM1b: Pop groups in Society.cs | unverified | from build-plan-v1, 19 Dec 2026 |  |
+| B355 | Build plan v1 DEM3a: Religion data: five faith groups | unverified | from build-plan-v1, 19 Dec 2026 |  |
+| B356 | Build plan v1 DEM3b: Faith to unrest hook | unverified | from build-plan-v1, 19 Dec 2026 |  |
+| B357 | Build plan v1 DEM3c: Religion row in the pop screen | unverified | from build-plan-v1, 19 Dec 2026 |  |
+| B358 | Build plan v1 DEM3d: Save format bump for pops | unverified | from build-plan-v1, 19 Dec 2026 |  |
+| B359 | Build plan v1 DEM4a: One tolerance law data | unverified | from build-plan-v1, 19 Dec 2026 |  |
+| B360 | Build plan v1 DEM4b: Tolerance law effect on unrest | unverified | from build-plan-v1, 19 Dec 2026 |  |
+| B361 | Build plan v1 POL3a: Bill data and vote record | unverified | from build-plan-v1, 19 Dec 2026 |  |
+| B362 | Build plan v1 POL3b: Vote calculation by majority | unverified | from build-plan-v1, 19 Dec 2026 |  |
+| B363 | Build plan v1 POL3c: Bill proposal path in Politics | unverified | from build-plan-v1, 19 Dec 2026 |  |
+| B364 | Build plan v1 POL3d1: Six big laws data, 1 of 2 (N3) | unverified | from build-plan-v1, 19 Dec 2026 |  |
+| B365 | Build plan v1 POL3d2: Six big laws data, 2 of 2 (N3) | unverified | from build-plan-v1, 19 Dec 2026 |  |
+| B366 | Build plan v1 POL3e: Bill vote screen | unverified | from build-plan-v1, 19 Dec 2026 |  |
+| B367 | Build plan v1 POL3f: Bill tests: pass and fail cases | unverified | from build-plan-v1, 19 Dec 2026 |  |
+| B368 | Build plan v1 FIN2a: Bond data and maturities | unverified | from build-plan-v1, 19 Dec 2026 |  |
+| B369 | Build plan v1 FIN2b: Interest by bond | unverified | from build-plan-v1, 19 Dec 2026 |  |
+| B370 | Build plan v1 FIN2c: Default pays creditors | unverified | from build-plan-v1, 19 Dec 2026 |  |
+| B371 | Build plan v1 FIN2d: Bond screen | unverified | from build-plan-v1, 19 Dec 2026 |  |
+| B372 | Build plan v1 FIN2e: Bond test: maturity | unverified | from build-plan-v1, 19 Dec 2026 |  |
+| B373 | Build plan v1 FIN3a: Creditor control data | unverified | from build-plan-v1, 19 Dec 2026 |  |
+| B374 | Build plan v1 FIN3b: Customs follow creditor control | unverified | from build-plan-v1, 19 Dec 2026 |  |
+| B375 | Build plan v1 AI3a: Hard difficulty horizon value (Q10) | unverified | from build-plan-v1, 19 Dec 2026 |  |
+| B376 | Build plan v1 AI3b: Hard win-rate test | unverified | from build-plan-v1, 19 Dec 2026 |  |
+| B377 | Build plan v1 POL4a: Unrest movement data | unverified | from build-plan-v1, 19 Dec 2026 |  |
+| B378 | Build plan v1 POL4b: Civil war check at threshold | unverified | from build-plan-v1, 19 Dec 2026 |  |
+| B379 | Build plan v1 POL5: Ideology shift test | unverified | from build-plan-v1, 19 Dec 2026 |  |
+| B380 | Build plan v1 MAP3a: Map mode data: political, economy, unrest | unverified | from build-plan-v1, 19 Dec 2026 |  |
+| B381 | Build plan v1 MAP3b: Tint switch in tint.gd | unverified | from build-plan-v1, 19 Dec 2026 |  |
+| B382 | Build plan v1 MAP3c: Map mode test | unverified | from build-plan-v1, 19 Dec 2026 |  |
+| B383 | Build plan v1 UI4a: Tutorial design note | unverified | from build-plan-v1, 19 Dec 2026 |  |
+| B384 | Build plan v1 UI4b: Tutorial step 1 | unverified | from build-plan-v1, 19 Dec 2026 |  |
+| B385 | Build plan v1 UI4c: Tutorial step 2 | unverified | from build-plan-v1, 19 Dec 2026 |  |
+| B386 | Build plan v1 UI4d: Tutorial step 3 | unverified | from build-plan-v1, 19 Dec 2026 |  |
+| B387 | Build plan v1 UI4e: Tutorial step 4 | unverified | from build-plan-v1, 19 Dec 2026 |  |
+| B388 | Build plan v1 UI5a: Colour-blind palette data | unverified | from build-plan-v1, 19 Dec 2026 |  |
+| B389 | Build plan v1 UI5b: Palette switch test | unverified | from build-plan-v1, 19 Dec 2026 |  |
+| B390 | Build plan v1 AI4a: Decision card with game table | unverified | from build-plan-v1, 19 Dec 2026 |  |
+| B391 | Build plan v1 AI4b: Decision card UI | unverified | from build-plan-v1, 19 Dec 2026 |  |
+| B392 | Build plan v1 V23a: Licence manifest in docs/ASSETS.md (Q14 settled: AI-made or CC0) | unverified | from build-plan-v1, 19 Dec 2026 |  |
+| B393 | Build plan v1 V23b: Manifest check test | unverified | from build-plan-v1, 19 Dec 2026 |  |
+| B394 | Build plan v1 ADS1a: Rewarded video design note (N1 settled: rewarded only) | unverified | from build-plan-v1, 19 Dec 2026 |  |
+| B395 | Build plan v1 ADS1b: No ad during a month test | unverified | from build-plan-v1, 19 Dec 2026 |  |
+| B396 | Build plan v1 ADS1c: Rewarded video button | unverified | from build-plan-v1, 19 Dec 2026 |  |
+| B397 | Build plan v1 ADS1d: Reward grant | unverified | from build-plan-v1, 19 Dec 2026 |  |
+| B398 | Build plan v1 ADS1e: Consent text | unverified | from build-plan-v1, 19 Dec 2026 |  |
+| B399 | Build plan v1 BUILD2a: Build menu redesign design (owner approves) | unverified | from build-plan-v1, 19 Dec 2026 |  |
+| B400 | Build plan v1 BUILD2b: Build menu screen 1 | unverified | from build-plan-v1, 19 Dec 2026 |  |
+| B401 | Build plan v1 BUILD2c: Build menu screen 2 | unverified | from build-plan-v1, 19 Dec 2026 |  |
+| B402 | Build plan v1 BUILD2d: Build menu screen 3 | unverified | from build-plan-v1, 19 Dec 2026 |  |
+| B403 | Build plan v1 CRASH1a: Crash report consent screen | unverified | from build-plan-v1, 19 Dec 2026 |  |
+| B404 | Build plan v1 CRASH1b: Crash report sent only with consent | unverified | from build-plan-v1, 19 Dec 2026 |  |
+| B405 | Build plan v1 AUD1a: Music licence line per track | unverified | from build-plan-v1, 19 Dec 2026 |  |
+| B406 | Build plan v1 AUD1b: Audio playback test | unverified | from build-plan-v1, 19 Dec 2026 |  |
+| B407 | Build plan v1 ECO2: Price band 0.6 to 1.8 with guardrail 0.25 to 1.75 | unverified | from build-plan-v1, 19 Dec 2026 |  |
+| B408 | Build plan v1 PERF3: Full 1836-1936 run on the A56 | unverified | from build-plan-v1, 19 Dec 2026 |  |
+| B409 | Build plan v1 REL1: Signed AAB build | unverified | from build-plan-v1, 19 Dec 2026 |  |
+| B410 | Build plan v1 REL2a: Play listing text | unverified | from build-plan-v1, 19 Dec 2026 |  |
+| B411 | Build plan v1 REL2b: Privacy and data-safety text | unverified | from build-plan-v1, 19 Dec 2026 |  |
+| B412 | Build plan v1 REL3: Cliopatria credit in game | unverified | from build-plan-v1, 19 Dec 2026 |  |
