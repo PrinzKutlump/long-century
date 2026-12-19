@@ -1,6 +1,6 @@
 {
  "id": "B308",
  "ask": "Planner: clear coord audit gaps on main (B305 row, B306 ticket, B307 planner ticket, model label)",
- "status": "unverified",
- "note": "from from planner, 14 Dec 2026, coordinator relay"
+ "status": "closed",
+ "note": "from from planner, 14 Dec 2026, coordinator relay Obsolete in plan v5 (owner said yes, 19 Dec 2026): Done when coord audit is clean."
 }

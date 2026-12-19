@@ -2,6 +2,6 @@
  "id": "A14",
  "ask": "Modernise administration, army, navy, education, constitution with historical projects",
  "status": "partial",
- "note": "modern.js and prog_tanzimat.js exist; navy, education, constitution unverified",
+ "note": "modern.js and prog_tanzimat.js exist; navy, education, constitution unverified Post-1.0 (plan v5, owner decision 19 Dec 2026): Label v1.1 (#67).",
  "probe": "modern.js::moderni"
 }

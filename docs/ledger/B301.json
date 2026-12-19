@@ -1,6 +1,6 @@
 {
  "id": "B301",
  "ask": "Link OpenCode to the ticket board: workers pick the next ready ticket themselves, so the owner stops pasting ticket numbers into each OpenCode window (owner, 14 Dec 2026)",
- "status": "unverified",
- "note": "from owner via coordinator, 14 Dec 2026"
+ "status": "closed",
+ "note": "from owner via coordinator, 14 Dec 2026 Obsolete in plan v5 (owner said yes, 19 Dec 2026): Worker tooling, not game scope."
 }
