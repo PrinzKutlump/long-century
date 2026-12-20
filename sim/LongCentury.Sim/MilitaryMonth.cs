@@ -112,7 +112,7 @@ public static partial class Military
 
     private static void CheckRebellions(State state)
     {
-        var occupied = state.PList.Where(p => Js.StrictEquals(p.Get("ctl"), "REB") && Js.Truthy(p.Get("o")))
+        var occupied = state.PList.Where(p => Js.StrictEquals(p.Get("ctl"), NationTags.Rebels) && Js.Truthy(p.Get("o")))
             .ToLookup(p => Js.Str(p.Get("o")), StringComparer.Ordinal);
         foreach (var tag in state.Nations.Keys.ToArray())
         {
@@ -157,7 +157,7 @@ public static partial class Military
         var tag = Js.Str(country.Get("tag"));
         var configured = ((JsObject)Tables.Get("TANZ_PATRON"))[tag] as JsObject;
         var patron = configured?[culture] as string;
-        if (string.IsNullOrEmpty(patron) && Tables.List("TANZ_ORTHODOX").Contains(culture)) patron = "RUS";
+        if (string.IsNullOrEmpty(patron) && Tables.List("TANZ_ORTHODOX").Contains(culture)) patron = NationTags.Of("Russia");
 
         var month = Num(state.G.Get("t"));
         var weaknesses = 0;
