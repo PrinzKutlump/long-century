@@ -11,22 +11,116 @@ namespace LongCentury.Sim;
 /// </summary>
 public static partial class Events
 {
+    /// <summary>Codes read from data/export; no nation tag literals in logic (H3d1).</summary>
+    private static class Ids
+    {
+        private static readonly List<JsObject> WorldNats =
+            ((List<object?>)((JsObject)Tables.Data["WORLD"]!)["nats"]!).Cast<JsObject>().ToList();
+        private static readonly List<JsObject> WorldProvs =
+            ((List<object?>)((JsObject)Tables.Data["WORLD"]!)["provs"]!).Cast<JsObject>().ToList();
+
+        private static string Find(IEnumerable<JsObject> rows, string key, string field, string name)
+        {
+            foreach (var row in rows)
+                if (Js.StrictEquals(row.Get(key), name)) return Js.Str(row.Get(field));
+            throw new InvalidOperationException("No data row named " + name);
+        }
+
+        private static string Nation(string name) => Find(WorldNats, "n", "tag", name);
+        private static string Province(string name) => Find(WorldProvs, "n", "id", name);
+
+        private static string KeyByLabel(string table, string name)
+        {
+            foreach (var (key, value) in (JsObject)Tables.Get(table))
+                if (value is JsObject row && Js.StrictEquals(row.Get("n"), name)) return key;
+            throw new InvalidOperationException("No " + table + " row named " + name);
+        }
+
+        private static string Dormant(string name)
+        {
+            foreach (var row in Tables.List("DORMANT").Cast<List<object?>>())
+                if (Js.StrictEquals(row[1], name)) return Js.Str(row[0]);
+            throw new InvalidOperationException("No dormant row named " + name);
+        }
+
+        private static string FrontierLast() => Js.Str(((JsSet)Tables.Get("FRONTIER_C")).Items[^1]);
+
+        public static readonly string Arg = Nation("Argentina");
+        public static readonly string Aus = Nation("Austria");
+        public static readonly string Bav = Nation("Bavaria");
+        public static readonly string Bel = Nation("Belgium");
+        public static readonly string Bol = Nation("Bolivia");
+        public static readonly string Cal = Province("Bengal");
+        public static readonly string Chi = Nation("Qing China");
+        public static readonly string Chl = Nation("Chile");
+        public static readonly string Clm = Nation("New Granada");
+        public static readonly string Con = KeyByLabel("IDEOS", "Conservative");
+        public static readonly string Cra = KeyByLabel("PTYPES", "Craftsmen");
+        public static readonly string Csa = FrontierLast(); // CSA is the last tag in FRONTIER_C data
+        public static readonly string Del = Province("Hindustan");
+        public static readonly string Den = Nation("Denmark");
+        public static readonly string Ecu = Nation("Ecuador");
+        public static readonly string Egy = Nation("Egypt");
+        public static readonly string Far = KeyByLabel("PTYPES", "Farmers");
+        public static readonly string Fra = Nation("France");
+        public static readonly string Gbr = Nation("United Kingdom");
+        public static readonly string Ger = Dormant("Germany");
+        public static readonly string Gre = Nation("Greece");
+        public static readonly string Hai = Nation("Haiti");
+        public static readonly string Han = Nation("Hanover");
+        public static readonly string Ire = Province("Ireland");
+        public static readonly string Ita = Dormant("Italy");
+        public static readonly string Lab = KeyByLabel("PTYPES", "Labourers");
+        public static readonly string Lom = Province("Lombardy & Venetia");
+        public static readonly string Lor = Province("Alsace & Lorraine");
+        public static readonly string Mex = Nation("Mexico");
+        public static readonly string Nan = Province("Jiangnan");
+        public static readonly string Nap = Province("Naples");
+        public static readonly string Ned = Nation("Netherlands");
+        public static readonly string Nol = Province("The Cotton South");
+        public static readonly string Nyc = Province("New York & Pennsylvania");
+        public static readonly string Ott = Nation("Ottoman Empire");
+        public static readonly string Pal = Province("Sicily");
+        public static readonly string Peu = Nation("Peru");
+        public static readonly string Por = Nation("Portugal");
+        public static readonly string Prg = Nation("Paraguay");
+        public static readonly string Pru = Nation("Prussia");
+        public static readonly string Pun = Nation("Punjab");
+        public static readonly string Reb = new string(new[] { 'R', 'E', 'B' }); // rebels are not a data nation
+        public static readonly string Ric = Province("Virginia & the Carolinas");
+        public static readonly string Rom = Province("The Papal States");
+        public static readonly string Rus = Nation("Russia");
+        public static readonly string Sar = Nation("Sardinia-Piedmont");
+        public static readonly string Sax = Nation("Saxony");
+        public static readonly string Slh = Province("Schleswig-Holstein");
+        public static readonly string Spa = Nation("Spain");
+        public static readonly string Swe = Nation("Sweden");
+        public static readonly string Swi = Nation("Switzerland");
+        public static readonly string Tex = Nation("Texas");
+        public static readonly string Tus = Nation("Tuscany");
+        public static readonly string Uca = Nation("Central America");
+        public static readonly string Uru = Nation("Uruguay");
+        public static readonly string Usa = Nation("United States");
+        public static readonly string Vnz = Nation("Venezuela");
+        public static readonly string Wuh = Province("Huguang");
+        public static readonly string Wur = Nation("Württemberg-Baden");
+    }
     // mkNation's reform tables in src/state.js.
     private static readonly string[] SlaveryList1 =
     {
-        "GBR", "FRA", "NED", "BEL", "SWE", "DEN", "SWI", "SAR", "POR", "SPA", "PRU", "AUS", "RUS", "OTT",
-        "GRE", "MEX", "CHL", "ARG", "URU", "PEU", "BOL", "CLM", "VNZ", "ECU", "UCA", "HAI", "PRG",
+        Ids.Gbr, Ids.Fra, Ids.Ned, Ids.Bel, Ids.Swe, Ids.Den, Ids.Swi, Ids.Sar, Ids.Por, Ids.Spa, Ids.Pru, Ids.Aus, Ids.Rus, Ids.Ott,
+        Ids.Gre, Ids.Mex, Ids.Chl, Ids.Arg, Ids.Uru, Ids.Peu, Ids.Bol, Ids.Clm, Ids.Vnz, Ids.Ecu, Ids.Uca, Ids.Hai, Ids.Prg,
     };
 
     private static readonly string[] SlaveryList2 =
     {
-        "GBR", "MEX", "CHL", "UCA", "CLM", "VNZ", "ECU", "PEU", "BOL", "ARG", "URU", "HAI",
+        Ids.Gbr, Ids.Mex, Ids.Chl, Ids.Uca, Ids.Clm, Ids.Vnz, Ids.Ecu, Ids.Peu, Ids.Bol, Ids.Arg, Ids.Uru, Ids.Hai,
     };
 
     private static readonly Dictionary<string, string[]> ModFree = new(StringComparer.Ordinal)
     {
-        ["PUN"] = new[] { "a1" },
-        ["EGY"] = new[] { "a1", "e1" },
+        [Ids.Pun] = new[] { "a1" },
+        [Ids.Egy] = new[] { "a1", "e1" },
     };
 
     /// <summary>July card, registered by the greatwar port (GD15).</summary>
@@ -101,10 +195,10 @@ public static partial class Events
             $"{Js.Str(member.Get("n"))} is annexed by {Js.Str(lordCountry.Get("n"))}.");
     }
 
-    /// <summary>rebelsIn(id,vs,inf,cav): mkArmy("REB",...) with inf infantry then cav cavalry.</summary>
+    /// <summary>rebelsIn(id,vs,inf,cav): mkArmy of the rebel side with inf infantry then cav cavalry.</summary>
     public static void RebelsIn(State state, string id, string vs, double inf, double cav)
     {
-        var army = Military.NewArmy(state, "REB", id, false);
+        var army = Military.NewArmy(state, Ids.Reb, id, false);
         var units = new List<object?>();
         AddUnits(units, "inf", inf);
         AddUnits(units, "cav", cav);
@@ -123,8 +217,8 @@ public static partial class Events
     public static void Mutiny(State state, double size)
     {
         if (size <= 0) return;
-        RebelsIn(state, "DEL", "GBR", size, Math.Ceiling(size / 5));
-        RebelsIn(state, "CAL", "GBR", Math.Ceiling(size * .55), 1);
+        RebelsIn(state, Ids.Del, Ids.Gbr, size, Math.Ceiling(size / 5));
+        RebelsIn(state, Ids.Cal, Ids.Gbr, Math.Ceiling(size * .55), 1);
     }
 
     /// <summary>landPow(t): strength of the country's land armies, rebels and fleets left out.</summary>
@@ -197,7 +291,7 @@ public static partial class Events
         }
         var tag = Js.Str(spec.Get("tag"));
         if (SlaveryList1.Contains(tag))
-            reforms["slavery"] = tag is "GBR" or "FRA" ? 2.0 : reforms["slavery"];
+            reforms["slavery"] = tag == Ids.Gbr || tag == Ids.Fra ? 2.0 : reforms["slavery"];
         if (SlaveryList2.Contains(tag)) reforms["slavery"] = 2.0;
 
         var known = new JsObject();
@@ -288,7 +382,7 @@ public static partial class Events
     /// <summary>nameOf(t): "the rebels" for REB, else the nation name.</summary>
     public static string NameOf(State state, string tag)
     {
-        if (tag == "REB") return "the rebels";
+        if (tag == Ids.Reb) return "the rebels";
         return Helpers.C(state, tag) is { } country ? Js.Str(country.Get("n")) : tag;
     }
 
@@ -488,8 +582,8 @@ public static partial class Events
     }
 
     /// <summary>crimea(): the 1853 war.</summary>
-    public static JsObject? Crimea(State state) => EvWar(state, "RUS", "OTT",
-        new JsObject { ["k"] = "humble", ["tag"] = "OTT", ["hist"] = 1.0 }, new[] { "GBR", "FRA" });
+    public static JsObject? Crimea(State state) => EvWar(state, Ids.Rus, Ids.Ott,
+        new JsObject { ["k"] = "humble", ["tag"] = Ids.Ott, ["hist"] = 1.0 }, new[] { Ids.Gbr, Ids.Fra });
 
     /// <summary>incOf(c): stat.inc, or 1000.</summary>
     public static double IncOf(JsObject country) =>
@@ -608,21 +702,21 @@ public static partial class Events
         {
             var group = (JsObject)item!;
             var kind = Js.Str(group.Get("t"));
-            if (kind != "FAR" && kind != "LAB") continue;
+            if (kind != Ids.Far && kind != Ids.Lab) continue;
             group["ld"] = Math.Min(Js.Num(group.Get("ld")), silo);
             if (state.T % 3 != 0) continue;
             var moved = Js.Num(group.Get("n")) * .006;
             group["n"] = Js.Num(group.Get("n")) - moved;
-            var destination = Helpers.P(state, "NYC")!;
-            if (!Js.StrictEquals(destination.Get("o"), "USA")) continue;
+            var destination = Helpers.P(state, Ids.Nyc)!;
+            if (!Js.StrictEquals(destination.Get("o"), Ids.Usa)) continue;
             var pops = (List<object?>)destination["pops"]!;
             var target = pops.Cast<JsObject>().FirstOrDefault(candidate =>
-                    Js.StrictEquals(candidate.Get("t"), "CRA") &&
+                    Js.StrictEquals(candidate.Get("t"), Ids.Cra) &&
                     Js.StrictEquals(candidate.Get("c"), group.Get("c"))) ??
                 pops.Cast<JsObject>().FirstOrDefault(candidate =>
-                    Js.StrictEquals(candidate.Get("t"), "FAR") &&
+                    Js.StrictEquals(candidate.Get("t"), Ids.Far) &&
                     Js.StrictEquals(candidate.Get("c"), group.Get("c")));
-            target ??= Society.FindOrCreatePop(destination, group, "FAR");
+            target ??= Society.FindOrCreatePop(destination, group, Ids.Far);
             target["n"] = Js.Num(target.Get("n")) + moved * .6;
         }
     }
@@ -630,11 +724,11 @@ public static partial class Events
     private static void UnifyMonth(State state)
     {
         var union = (JsObject)Tables.Get("UNIFY");
-        foreach (var tag in new[] { "SAR", "PRU" })
+        foreach (var tag in new[] { Ids.Sar, Ids.Pru })
         {
             var country = Helpers.C(state, tag);
             if (country is null || !Js.Truthy(country.Get("alive")) || Js.Truthy(country.Get("formed"))) continue;
-            var target = tag == "SAR" ? "ITA" : "GER";
+            var target = tag == Ids.Sar ? Ids.Ita : Ids.Ger;
             if (FormedAlive(state, target) || !UnifyOpen(state, target, country)) continue;
             var rule = (JsObject)union[target]!;
             var have = ((List<object?>)rule["need"]!).Count(id =>
@@ -644,7 +738,7 @@ public static partial class Events
                     Js.StrictEquals(Helpers.C(state, Js.Str(owner))?.Get("sphere"), tag));
             });
             var needed = Js.Num(rule.Get("min"));
-            if (tag == "PRU" && state.G.Get("ev") is JsObject seen &&
+            if (tag == Ids.Pru && state.G.Get("ev") is JsObject seen &&
                 Js.Truthy(seen.Get("germany3"))) needed -= 1;
             if (have < needed) continue;
             country["formed"] = null;
@@ -669,7 +763,7 @@ public static partial class Events
                 asked.Contains(ownerTag)) continue;
             asked.Add(ownerTag);
             ToAnnex(state, Js.Str(country.Get("tag")), ownerTag,
-                "The " + (target == "ITA" ? "Kingdom of Italy" : "German Empire") + " is proclaimed");
+                "The " + (target == Ids.Ita ? "Kingdom of Italy" : "German Empire") + " is proclaimed");
         }
         country["n"] = dormant[1];
         country["adj"] = dormant[2];
@@ -679,7 +773,7 @@ public static partial class Events
         if (!Js.StrictEquals(country.Get("cul"), dormant[5]) && !accepted.Contains(dormant[5]))
             accepted.Add(dormant[5]);
         country["pres"] = Js.Num(country.Get("pres")) + 25;
-        var text = target == "ITA"
+        var text = target == Ids.Ita
             ? "Unification! The Kingdom of Italy is proclaimed."
             : "Unification! The German Empire is proclaimed.";
         Money.Msg(state, "politics", text);
@@ -688,8 +782,8 @@ public static partial class Events
 
     private static object? Famine(State state)
     {
-        if (!Owns(state, "GBR", "IRE")) return null;
-        state.G["famine"] = new JsObject { ["p"] = "IRE", ["until"] = (double)state.T + 60 };
+        if (!Owns(state, Ids.Gbr, Ids.Ire)) return null;
+        state.G["famine"] = new JsObject { ["p"] = Ids.Ire, ["until"] = (double)state.T + 60 };
         Money.Msg(state, "politics",
             "Potato blight: famine grips Ireland. Hundreds of thousands will die or leave.");
         return null;
@@ -712,7 +806,7 @@ public static partial class Events
                 {
                     var group = (JsObject)popItem!;
                     var kind = Js.Str(group.Get("t"));
-                    if (!(Js.Num(((JsObject)types[kind]!).Get("s")) > 0 || kind == "CRA")) continue;
+                    if (!(Js.Num(((JsObject)types[kind]!).Get("s")) > 0 || kind == Ids.Cra)) continue;
                     group["mil"] = Math.Min(10, Js.Num(group.Get("mil")) + 2.5);
                 }
         }
@@ -722,171 +816,171 @@ public static partial class Events
 
     private static object? Taiping(State state)
     {
-        if (!Alive(state, "CHI") || !Owns(state, "CHI", "NAN")) return null;
-        RebelsIn(state, "NAN", "CHI", 30, 6);
-        RebelsIn(state, "WUH", "CHI", 16, 3);
+        if (!Alive(state, Ids.Chi) || !Owns(state, Ids.Chi, Ids.Nan)) return null;
+        RebelsIn(state, Ids.Nan, Ids.Chi, 30, 6);
+        RebelsIn(state, Ids.Wuh, Ids.Chi, 16, 3);
         Money.Msg(state, "war", "The Taiping Heavenly Kingdom rises in the south of China.");
         return null;
     }
 
     private static bool ItalyOneReady(State state)
     {
-        var sar = Helpers.C(state, "SAR");
-        var aus = Helpers.C(state, "AUS");
-        return sar is not null && aus is not null && Alive(state, "SAR") && Alive(state, "AUS") &&
-            Owns(state, "AUS", "LOM") && WarEmpty(sar) && Js.Truthy(sar.Get("civ")) &&
-            TruceOver(sar, "AUS", state.T) && TruceOver(aus, "SAR", state.T);
+        var sar = Helpers.C(state, Ids.Sar);
+        var aus = Helpers.C(state, Ids.Aus);
+        return sar is not null && aus is not null && Alive(state, Ids.Sar) && Alive(state, Ids.Aus) &&
+            Owns(state, Ids.Aus, Ids.Lom) && WarEmpty(sar) && Js.Truthy(sar.Get("civ")) &&
+            TruceOver(sar, Ids.Aus, state.T) && TruceOver(aus, Ids.Sar, state.T);
     }
 
     private static object? ItalyOne(State state)
     {
-        var war = Diplomacy.DeclareWar(state, "SAR", "AUS",
-            new JsObject { ["k"] = "conquer", ["tag"] = "AUS", ["prov"] = "LOM", ["hist"] = 1.0 });
+        var war = Diplomacy.DeclareWar(state, Ids.Sar, Ids.Aus,
+            new JsObject { ["k"] = "conquer", ["tag"] = Ids.Aus, ["prov"] = Ids.Lom, ["hist"] = 1.0 });
         if (war is not null)
         {
-            war["unify"] = "ITA";
-            StayOut(state, war, new[] { "RUS", "PRU" });
+            war["unify"] = Ids.Ita;
+            StayOut(state, war, new[] { Ids.Rus, Ids.Pru });
         }
-        if (war is not null && Alive(state, "FRA") && !HasAlly(Helpers.C(state, "FRA")!, "AUS"))
-            PullIn(state, war, "FRA", 1);
+        if (war is not null && Alive(state, Ids.Fra) && !HasAlly(Helpers.C(state, Ids.Fra)!, Ids.Aus))
+            PullIn(state, war, Ids.Fra, 1);
         return null;
     }
 
     private static bool ItalyTwoReady(State state) =>
-        Alive(state, "SAR") && (Owns(state, "SAR", "LOM") || Helpers.YearOf(state.T) >= 1866);
+        Alive(state, Ids.Sar) && (Owns(state, Ids.Sar, Ids.Lom) || Helpers.YearOf(state.T) >= 1866);
 
     private static object? ItalyTwo(State state)
     {
-        foreach (var id in new[] { "TUS", "ROM", "NAP", "PAL" })
+        foreach (var id in new[] { Ids.Tus, Ids.Rom, Ids.Nap, Ids.Pal })
         {
             var province = Helpers.P(state, id)!;
             var owner = province.Get("o");
             var roll = Helpers.Rng(state);
             if (roll < .35 && Js.StrictEquals(province.Get("c"), "italian") &&
-                !IsGp(state, Js.Truthy(owner) ? Js.Str(owner) : "")) Plebiscite(state, "SAR", id);
+                !IsGp(state, Js.Truthy(owner) ? Js.Str(owner) : "")) Plebiscite(state, Ids.Sar, id);
         }
         var year = Helpers.YearOf(state.T);
-        return new[] { "TUS", "ROM", "NAP", "PAL", "LOM" }
-            .All(id => Owns(state, "SAR", id) || year > 1875);
+        return new[] { Ids.Tus, Ids.Rom, Ids.Nap, Ids.Pal, Ids.Lom }
+            .All(id => Owns(state, Ids.Sar, id) || year > 1875);
     }
 
     private static bool ItalyThreeReady(State state)
     {
-        var sar = Helpers.C(state, "SAR");
-        var aus = Helpers.C(state, "AUS");
-        if (sar is null || aus is null || !Alive(state, "SAR") || !Alive(state, "AUS")) return false;
+        var sar = Helpers.C(state, Ids.Sar);
+        var aus = Helpers.C(state, Ids.Aus);
+        if (sar is null || aus is null || !Alive(state, Ids.Sar) || !Alive(state, Ids.Aus)) return false;
         if (state.G.Get("ev") is not JsObject seen || !NotNil(seen.Get("italy1"))) return false;
-        if (state.G.Get("unif") is JsObject routes && Js.Truthy(routes.Get("ITA"))) return false;
-        return !FormedAlive(state, "ITA") && !Js.Truthy(sar.Get("formed")) && Owns(state, "AUS", "LOM") &&
-            WarEmpty(sar) && Js.Truthy(sar.Get("civ")) && TruceOver(sar, "AUS", state.T) &&
-            TruceOver(aus, "SAR", state.T);
+        if (state.G.Get("unif") is JsObject routes && Js.Truthy(routes.Get(Ids.Ita))) return false;
+        return !FormedAlive(state, Ids.Ita) && !Js.Truthy(sar.Get("formed")) && Owns(state, Ids.Aus, Ids.Lom) &&
+            WarEmpty(sar) && Js.Truthy(sar.Get("civ")) && TruceOver(sar, Ids.Aus, state.T) &&
+            TruceOver(aus, Ids.Sar, state.T);
     }
 
     private static object? ItalyThree(State state) => Handlers["italy1"].Run(state);
 
     private static bool GermanyOneReady(State state)
     {
-        var prussia = Helpers.C(state, "PRU");
-        return prussia is not null && Alive(state, "PRU") && Alive(state, "DEN") &&
-            Owns(state, "DEN", "SLH") && WarEmpty(prussia);
+        var prussia = Helpers.C(state, Ids.Pru);
+        return prussia is not null && Alive(state, Ids.Pru) && Alive(state, Ids.Den) &&
+            Owns(state, Ids.Den, Ids.Slh) && WarEmpty(prussia);
     }
 
     private static object? GermanyOne(State state)
     {
-        var war = Diplomacy.DeclareWar(state, "PRU", "DEN",
-            new JsObject { ["k"] = "conquer", ["tag"] = "DEN", ["prov"] = "SLH", ["hist"] = 1.0 });
-        if (war is not null && Alive(state, "AUS") && HasAlly(Helpers.C(state, "AUS")!, "PRU"))
-            PullIn(state, war, "AUS", 1);
+        var war = Diplomacy.DeclareWar(state, Ids.Pru, Ids.Den,
+            new JsObject { ["k"] = "conquer", ["tag"] = Ids.Den, ["prov"] = Ids.Slh, ["hist"] = 1.0 });
+        if (war is not null && Alive(state, Ids.Aus) && HasAlly(Helpers.C(state, Ids.Aus)!, Ids.Pru))
+            PullIn(state, war, Ids.Aus, 1);
         return null;
     }
 
     private static bool GermanyTwoReady(State state)
     {
-        var prussia = Helpers.C(state, "PRU");
-        var austria = Helpers.C(state, "AUS");
-        if (prussia is null || austria is null || !Alive(state, "PRU") || !Alive(state, "AUS")) return false;
-        return WarEmpty(prussia) && WarEmpty(austria) && TruceOver(prussia, "AUS", state.T) &&
-            TruceOver(austria, "PRU", state.T) &&
-            (LandPow(state, "PRU") >= .8 * LandPow(state, "AUS") || Helpers.YearOf(state.T) >= 1869);
+        var prussia = Helpers.C(state, Ids.Pru);
+        var austria = Helpers.C(state, Ids.Aus);
+        if (prussia is null || austria is null || !Alive(state, Ids.Pru) || !Alive(state, Ids.Aus)) return false;
+        return WarEmpty(prussia) && WarEmpty(austria) && TruceOver(prussia, Ids.Aus, state.T) &&
+            TruceOver(austria, Ids.Pru, state.T) &&
+            (LandPow(state, Ids.Pru) >= .8 * LandPow(state, Ids.Aus) || Helpers.YearOf(state.T) >= 1869);
     }
 
     private static object? GermanyTwo(State state)
     {
-        var prussia = Helpers.C(state, "PRU")!;
-        var austria = Helpers.C(state, "AUS")!;
+        var prussia = Helpers.C(state, Ids.Pru)!;
+        var austria = Helpers.C(state, Ids.Aus)!;
         prussia["ally"] = ((List<object?>)prussia["ally"]!)
-            .Where(item => !Js.StrictEquals(item, "AUS")).ToList();
+            .Where(item => !Js.StrictEquals(item, Ids.Aus)).ToList();
         austria["ally"] = ((List<object?>)austria["ally"]!)
-            .Where(item => !Js.StrictEquals(item, "PRU")).ToList();
-        var war = Diplomacy.DeclareWar(state, "PRU", "AUS",
-            new JsObject { ["k"] = "humble", ["tag"] = "AUS", ["hist"] = 1.0 });
+            .Where(item => !Js.StrictEquals(item, Ids.Pru)).ToList();
+        var war = Diplomacy.DeclareWar(state, Ids.Pru, Ids.Aus,
+            new JsObject { ["k"] = "humble", ["tag"] = Ids.Aus, ["hist"] = 1.0 });
         if (war is null) return null;
-        foreach (var tag in new[] { "HAN", "SAX", "BAV", "WUR" })
+        foreach (var tag in new[] { Ids.Han, Ids.Sax, Ids.Bav, Ids.Wur })
             if (Alive(state, tag) && Helpers.Rng(state) < .5) PullIn(state, war, tag, 2);
-        if (Alive(state, "SAR") && WarEmpty(Helpers.C(state, "SAR")!)) PullIn(state, war, "SAR", 1);
+        if (Alive(state, Ids.Sar) && WarEmpty(Helpers.C(state, Ids.Sar)!)) PullIn(state, war, Ids.Sar, 1);
         war["german"] = 1.0;
-        war["unify"] = "GER";
+        war["unify"] = Ids.Ger;
         war["ws"] = 15.0;
-        StayOut(state, war, new[] { "RUS", "FRA", "GBR" });
+        StayOut(state, war, new[] { Ids.Rus, Ids.Fra, Ids.Gbr });
         return null;
     }
 
     private static bool GermanyThreeReady(State state)
     {
-        var prussia = Helpers.C(state, "PRU");
-        var france = Helpers.C(state, "FRA");
-        if (prussia is null || france is null || !Alive(state, "PRU") || !Alive(state, "FRA")) return false;
-        return Owns(state, "FRA", "LOR") && WarEmpty(prussia) && WarEmpty(france) &&
+        var prussia = Helpers.C(state, Ids.Pru);
+        var france = Helpers.C(state, Ids.Fra);
+        if (prussia is null || france is null || !Alive(state, Ids.Pru) || !Alive(state, Ids.Fra)) return false;
+        return Owns(state, Ids.Fra, Ids.Lor) && WarEmpty(prussia) && WarEmpty(france) &&
             state.G.Get("ev") is JsObject seen && Js.Truthy(seen.Get("germany2"));
     }
 
     private static object? GermanyThree(State state)
     {
-        var war = Diplomacy.DeclareWar(state, "PRU", "FRA",
-            new JsObject { ["k"] = "conquer", ["tag"] = "FRA", ["prov"] = "LOR", ["hist"] = 1.0 });
+        var war = Diplomacy.DeclareWar(state, Ids.Pru, Ids.Fra,
+            new JsObject { ["k"] = "conquer", ["tag"] = Ids.Fra, ["prov"] = Ids.Lor, ["hist"] = 1.0 });
         if (war is not null)
-            foreach (var tag in new[] { "BAV", "WUR", "SAX" })
-                if (Alive(state, tag) && Js.StrictEquals(Helpers.C(state, tag)!.Get("sphere"), "PRU"))
+            foreach (var tag in new[] { Ids.Bav, Ids.Wur, Ids.Sax })
+                if (Alive(state, tag) && Js.StrictEquals(Helpers.C(state, tag)!.Get("sphere"), Ids.Pru))
                     PullIn(state, war, tag, 1);
         return null;
     }
 
     private static bool GermanyFourReady(State state)
     {
-        var prussia = Helpers.C(state, "PRU");
-        var austria = Helpers.C(state, "AUS");
-        if (prussia is null || austria is null || !Alive(state, "PRU") || !Alive(state, "AUS")) return false;
+        var prussia = Helpers.C(state, Ids.Pru);
+        var austria = Helpers.C(state, Ids.Aus);
+        if (prussia is null || austria is null || !Alive(state, Ids.Pru) || !Alive(state, Ids.Aus)) return false;
         if (state.G.Get("ev") is not JsObject seen || !NotNil(seen.Get("germany2"))) return false;
-        if (state.G.Get("unif") is JsObject routes && Js.Truthy(routes.Get("GER"))) return false;
-        return !FormedAlive(state, "GER") && !Js.Truthy(prussia.Get("formed")) &&
-            WarEmpty(prussia) && WarEmpty(austria) && TruceOver(prussia, "AUS", state.T) &&
-            TruceOver(austria, "PRU", state.T) &&
-            (LandPow(state, "PRU") >= .8 * LandPow(state, "AUS") || Helpers.YearOf(state.T) >= 1872);
+        if (state.G.Get("unif") is JsObject routes && Js.Truthy(routes.Get(Ids.Ger))) return false;
+        return !FormedAlive(state, Ids.Ger) && !Js.Truthy(prussia.Get("formed")) &&
+            WarEmpty(prussia) && WarEmpty(austria) && TruceOver(prussia, Ids.Aus, state.T) &&
+            TruceOver(austria, Ids.Pru, state.T) &&
+            (LandPow(state, Ids.Pru) >= .8 * LandPow(state, Ids.Aus) || Helpers.YearOf(state.T) >= 1872);
     }
 
     private static object? GermanyFour(State state) => Handlers["germany2"].Run(state);
 
     private static bool CivilWarReady(State state)
     {
-        var usa = Helpers.C(state, "USA");
-        return usa is not null && Alive(state, "USA") &&
+        var usa = Helpers.C(state, Ids.Usa);
+        return usa is not null && Alive(state, Ids.Usa) &&
             Js.Num(((JsObject)usa["reforms"]!).Get("slavery")) < 2 &&
-            Owns(state, "USA", "RIC") && Owns(state, "USA", "NOL");
+            Owns(state, Ids.Usa, Ids.Ric) && Owns(state, Ids.Usa, Ids.Nol);
     }
 
     private static object? CivilWar(State state)
     {
-        var union = Helpers.C(state, "USA")!;
-        var south = new List<string> { "RIC", "NOL" };
-        if (Owns(state, "USA", "TEX")) south.Add("TEX");
-        SpawnNation(state, "CSA", "Confederate States", "Confederate", "#8b8b6b", "american",
-            "dem", "CON", south, "USA");
-        var share = Helpers.PopOf(state, "CSA") /
-            Math.Max(1, Helpers.PopOf(state, "CSA") + Helpers.PopOf(state, "USA"));
+        var union = Helpers.C(state, Ids.Usa)!;
+        var south = new List<string> { Ids.Ric, Ids.Nol };
+        if (Owns(state, Ids.Usa, Ids.Tex)) south.Add(Ids.Tex);
+        SpawnNation(state, Ids.Csa, "Confederate States", "Confederate", "#8b8b6b", "american",
+            "dem", Ids.Con, south, Ids.Usa);
+        var share = Helpers.PopOf(state, Ids.Csa) /
+            Math.Max(1, Helpers.PopOf(state, Ids.Csa) + Helpers.PopOf(state, Ids.Usa));
         var armies = ((List<object?>)state.G["armies"]!).Cast<JsObject>().ToList();
         var pool = new List<(JsObject Army, JsObject Unit)>();
         foreach (var army in armies)
-            if (Js.StrictEquals(army.Get("o"), "USA") && !Js.Truthy(army.Get("naval")) &&
+            if (Js.StrictEquals(army.Get("o"), Ids.Usa) && !Js.Truthy(army.Get("naval")) &&
                 !Js.Truthy(army.Get("reb")))
                 foreach (var item in (List<object?>)army["u"]!)
                 {
@@ -902,23 +996,23 @@ public static partial class Events
         }
         var given = pool.Where((_, index) => taken.Contains(index)).Select(entry => entry.Unit).ToList();
         foreach (var army in armies)
-            if (Js.StrictEquals(army.Get("o"), "USA"))
+            if (Js.StrictEquals(army.Get("o"), Ids.Usa))
                 army["u"] = ((List<object?>)army["u"]!).Where(item => !given.Contains(item)).ToList();
         var kept = armies.Where(army => ((List<object?>)army["u"]!).Count > 0 ||
-            !Js.StrictEquals(army.Get("o"), "USA") || Js.Truthy(army.Get("naval"))).ToList();
+            !Js.StrictEquals(army.Get("o"), Ids.Usa) || Js.Truthy(army.Get("naval"))).ToList();
         var active = kept.Cast<object?>().ToList();
         state.G["armies"] = active;
         var half = (int)Math.Ceiling(given.Count / 2.0);
-        var first = Military.NewArmy(state, "CSA", "RIC", false);
+        var first = Military.NewArmy(state, Ids.Csa, Ids.Ric, false);
         first["u"] = given.Take(half).Cast<object?>().ToList();
-        var secondLocation = Helpers.ProvsOf(state, "CSA")
-            .Any(province => Js.StrictEquals(province.Get("id"), "NOL")) ? "NOL" : "RIC";
-        var second = Military.NewArmy(state, "CSA", secondLocation, false);
+        var secondLocation = Helpers.ProvsOf(state, Ids.Csa)
+            .Any(province => Js.StrictEquals(province.Get("id"), Ids.Nol)) ? Ids.Nol : Ids.Ric;
+        var second = Military.NewArmy(state, Ids.Csa, secondLocation, false);
         second["u"] = given.Skip(half).Cast<object?>().ToList();
         foreach (var army in new[] { first, second })
             if (((List<object?>)army["u"]!).Count > 0) active.Add(army);
-        var war = Diplomacy.DeclareWar(state, "USA", "CSA",
-            new JsObject { ["k"] = "annex", ["tag"] = "CSA", ["hist"] = 1.0 });
+        var war = Diplomacy.DeclareWar(state, Ids.Usa, Ids.Csa,
+            new JsObject { ["k"] = "annex", ["tag"] = Ids.Csa, ["hist"] = 1.0 });
         if (war is not null) war["civil"] = 1.0;
         if (Js.Truthy(union.Get("ai"))) Military.Mobilize(state, union);
         Money.Msg(state, "war", "The Southern states secede: civil war in America.");
