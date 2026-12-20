@@ -414,3 +414,16 @@ YUC,Yucatán & Oaxaca,colonizable,,YUC,same id,True
 ZAN,Zanzibar & Swahili Coast,colonizable,,ZAN,same id,False
 ZHE,Zhejiang,colonizable,,FUZ,largest overlap,True
 ZUR,Northern Switzerland,colonizable,,ZUR,same id,False
+NCA,Northern Canada (Nunavut and Arctic islands),inhospitable,,NCA,"filler, own id",True
+WCA,"Western Canada North (NWT, Yukon)",inhospitable,,WCA,"filler, own id",True
+ALA,Alaska,inhospitable,,ALA,"filler, own id",True
+NAU,"Northern Australia (Top End, Kimberley)",colonizable,,NAU,"filler, own id",True
+CAU,Central and Western Australia (desert),inhospitable,,CAU,"filler, own id",True
+WSA,Western Sahara and Mauritania,inhospitable,,WSA,"filler, own id",True
+CSA,"Central Sahara (Algeria south, Niger north)",inhospitable,,CSA,"filler, own id",True
+LSA,Libyan and Egyptian Desert,inhospitable,,LSA,"filler, own id",True
+CAF,Central African Republic and southern Chad,colonizable,,CAF,"filler, own id",True
+DRC,Congo basin,colonizable,,DRC,"filler, own id",True
+ANG,Angola interior,colonizable,,ANG,"filler, own id",True
+ZAM,Zambia and Zimbabwe interior,colonizable,,ZAM,"filler, own id",True
+NAJ,Najd and central Arabia,inhospitable,,NAJ,"filler, own id",True
