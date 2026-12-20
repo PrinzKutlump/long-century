@@ -1,6 +1,7 @@
 #nullable enable
 using System.Collections;
 using System.Collections.Generic;
+using System.Runtime.InteropServices;
 
 namespace LongCentury.Sim;
 
@@ -12,8 +13,8 @@ namespace LongCentury.Sim;
 /// </summary>
 public sealed class JsObject : IEnumerable<KeyValuePair<string, object?>>
 {
-    private readonly Dictionary<string, object?> _values = new();
-    private readonly List<string> _order = new();          // non-index keys, in insertion order
+    private readonly Dictionary<string, object?> _values = new(8);
+    private readonly List<string> _order = new(8);         // non-index keys, in insertion order
     private readonly SortedList<uint, string> _indexKeys = new();
     private int _removed;                                  // tombstones left in _order
 
@@ -36,12 +37,13 @@ public sealed class JsObject : IEnumerable<KeyValuePair<string, object?>>
         set
         {
             if (IsProvince && key == "o") ProvinceOwnerVersion++;
-            if (!_values.ContainsKey(key))
+            ref var slot = ref CollectionsMarshal.GetValueRefOrAddDefault(_values, key, out var exists);
+            if (!exists)
             {
                 if (IsArrayIndex(key, out var index)) _indexKeys.Add(index, key);
                 else _order.Add(key);
             }
-            _values[key] = value;
+            slot = value;
         }
     }
 
