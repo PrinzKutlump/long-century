@@ -33,7 +33,7 @@ public static partial class Military
             if (!(progress >= 1)) continue;
 
             army["siege"] = 0.0;
-            var controller = owner == tag ? owner : rebel ? "REB" : tag;
+            var controller = owner == tag ? owner : rebel ? NationTags.Rebels : tag;
             province["ctl"] = controller;
             province["un"] = Math.Min(100, Num(province.Get("un")) + 10);
             if (!rebel)
