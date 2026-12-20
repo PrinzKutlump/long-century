@@ -34,14 +34,14 @@ public static partial class Military
         var tag = Js.Str(country.Get("tag"));
         var room = LandRoom(state, tag);
         var targets = new JsObject();
-        var men = Num(Tables.Get("MEN"));
+        var men = Num(Tables.Get(NationTags.MenTable));
         var rate = .012 * (1 + 2 * Techs.TechFx(country, "mob")) * (Bonuses.ModHas(country, "a3") ? 1.2 : 1);
         var units = 0.0;
         foreach (var province in Helpers.ProvsOf(state, tag))
         {
             if (Js.Truthy(province.Get("waste")) || !Js.StrictEquals(province.Get("ctl"), tag)) continue;
             var population = Investment.Counts(province);
-            var workers = Num(population.Get("FAR")) + Num(population.Get("LAB"));
+            var workers = Num(population.Get(NationTags.FarPop)) + Num(population.Get(NationTags.LabPop));
             var x = workers * rate / men * (1 + .25 * Projects.Bxl(province, "barracks"));
             var location = Js.Str(province.Get("id"));
             var count = Math.Min(Math.Floor(x) + (x % 1 > .5 ? 1 : 0),
@@ -154,7 +154,7 @@ public static partial class Military
     {
         var room = LandRoom(state, tag);
         var taken = (JsObject)mob["tk"]!;
-        var men = Num(Tables.Get("MEN"));
+        var men = Num(Tables.Get(NationTags.MenTable));
         foreach (var (location, value) in (JsObject)mob["tg"]!)
         {
             var province = Helpers.P(state, location)!;
@@ -165,8 +165,8 @@ public static partial class Military
             var count = Math.Min(target - Num(prior[2]), Math.Max(0, SupplyLimit(province) - room.GetValueOrDefault(location)));
             if (count <= 0) continue;
             var pops = ((List<object?>)province["pops"]!).Cast<JsObject>().ToArray();
-            var farmers = pops.Where(pop => Js.StrictEquals(pop.Get("t"), "FAR")).ToArray();
-            var labourers = pops.Where(pop => Js.StrictEquals(pop.Get("t"), "LAB")).ToArray();
+            var farmers = pops.Where(pop => Js.StrictEquals(pop.Get("t"), NationTags.FarPop)).ToArray();
+            var labourers = pops.Where(pop => Js.StrictEquals(pop.Get("t"), NationTags.LabPop)).ToArray();
             var farmerCount = farmers.Sum(pop => Num(pop.Get("n")));
             var labourerCount = labourers.Sum(pop => Num(pop.Get("n")));
             count = Math.Min(count, Math.Floor((farmerCount + labourerCount) * .9 / men));
@@ -190,7 +190,7 @@ public static partial class Military
     {
         var armies = ((List<object?>)state.G["armies"]!).Cast<JsObject>().ToArray();
         var home = new JsObject();
-        var men = Num(Tables.Get("MEN"));
+        var men = Num(Tables.Get(NationTags.MenTable));
         foreach (var army in armies)
         {
             if (!Js.StrictEquals(army.Get("o"), tag) || Js.Truthy(army.Get("naval")) || Js.Truthy(army.Get("reb"))) continue;
@@ -219,9 +219,9 @@ public static partial class Military
             var province = Helpers.P(state, location)!;
             var prior = taken[location] as List<object?> ?? new List<object?> { 1.0, 0.0, 1.0 };
             var farming = Num(prior[0]) / Math.Max(.01, Num(prior[0]) + Num(prior[1]));
-            ReturnWorkers(province, "FAR", Num(count) * farming);
+            ReturnWorkers(province, NationTags.FarPop, Num(count) * farming);
             var workers = Num(count) * (1 - farming);
-            if (workers > 0) ReturnWorkers(province, "LAB", workers);
+            if (workers > 0) ReturnWorkers(province, NationTags.LabPop, workers);
         }
 
         country["mob"] = new JsObject
@@ -299,14 +299,14 @@ public static partial class Military
             .OrderByDescending(pop => Num(pop.Get("n"))).FirstOrDefault();
         if (group is null)
         {
-            var source = groups.FirstOrDefault(pop => Js.StrictEquals(pop.Get("t"), "FAR")) ?? groups.FirstOrDefault();
+            var source = groups.FirstOrDefault(pop => Js.StrictEquals(pop.Get("t"), NationTags.FarPop)) ?? groups.FirstOrDefault();
             var literacy = source is null ? .1 : Num(source.Get("lit"));
             var ideology = new JsObject();
             if (source is null)
             {
-                ideology["REA"] = .6;
-                ideology["CON"] = .4;
-                foreach (var key in new[] { "LIB", "SOC", "ANL", "COM", "FAS" }) ideology[key] = 0.0;
+                ideology[NationTags.ReaKey] = .6;
+                ideology[NationTags.ConKey] = .4;
+                foreach (var key in new[] { NationTags.LibKey, NationTags.SocKey, NationTags.AnlKey, NationTags.ComKey, NationTags.FasKey }) ideology[key] = 0.0;
             }
             else if (source["id"] is JsObject sourceIdeology)
                 foreach (var (key, value) in sourceIdeology) ideology[key] = value;

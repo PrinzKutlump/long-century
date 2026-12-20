@@ -104,7 +104,7 @@ public static partial class Military
     {
         var d = new JsObject();
         var units = (JsObject)Tables.Get("UNITS");
-        var men = Num(Tables.Get("MEN"));
+        var men = Num(Tables.Get(NationTags.MenTable));
         var total = 0.0;
         var war = ((List<object?>)c["war"]!).Count > 0;
         var sp = (JsObject)c["sp"]!;
@@ -154,7 +154,7 @@ public static partial class Military
         if (Js.Truthy(unit.Get("land")))
         {
             var soldiers = ((JsObject)country["stat"]!)["N"] as JsObject;
-            var pool = Js.Or0(soldiers?.Get("SOL"));
+            var pool = Js.Or0(soldiers?.Get(NationTags.SolPop));
             var queuedLand = 0;
             if (country["recq"] is List<object?> queue)
                 foreach (var item in queue)
@@ -164,7 +164,7 @@ public static partial class Military
                     if (Js.Truthy(queuedUnit.Get("land"))) queuedLand++;
                 }
 
-            var men = Js.Or0(country.Get("_men")) + Num(Tables.Get("MEN")) * (queuedLand + 1);
+            var men = Js.Or0(country.Get("_men")) + Num(Tables.Get(NationTags.MenTable)) * (queuedLand + 1);
             if (pool < men * .85)
                 return RecruitmentResult(false, $"Not enough soldiers: the conscription pool is {Js.Str(Helpers.Round(pool))}k men.");
         }
@@ -261,7 +261,7 @@ public static partial class Military
     };
 
     // Historical fleet targets from aiRecruit in the frozen reference.
-    private static readonly Dictionary<string, int> FleetTargets = new() { ["GBR"] = 60 };
+    private static readonly Dictionary<string, int> FleetTargets = new() { [NationTags.Of("United Kingdom")] = 60 };
 
     public static void AiRecruit(State state, JsObject country)
     {
@@ -302,7 +302,7 @@ public static partial class Military
             }
         }
 
-        if (Js.Or0(country.Get("_men")) + Num(Tables.Get("MEN")) < target &&
+        if (Js.Or0(country.Get("_men")) + Num(Tables.Get(NationTags.MenTable)) < target &&
             LandUnits(state, country) < Helpers.ProvsOf(state, tag).Sum(SupplyLimit) * .85)
         {
             var kind = HasTech("breech") && Helpers.Rng(state) < .25 ? "art" :
@@ -398,7 +398,7 @@ public static partial class Military
         var militarySpending = Num(((JsObject)country["sp"]!).Get("mil"));
         var threshold = Num(Tables.Get("GEN_AT"));
         var lead = Math.Min(threshold, Js.Or0(country.Get("lead")) +
-            Math.Sqrt(Js.Or0(officers?.Get("OFF"))) * (.3 + militarySpending) * .25);
+            Math.Sqrt(Js.Or0(officers?.Get(NationTags.OffPop))) * (.3 + militarySpending) * .25);
         country["lead"] = lead;
         var player = Js.StrictEquals(tag, state.G.Get("player"));
         if (lead >= threshold && leaders.Count + assigned.Length < Math.Min(10, 1 + Math.Ceiling(LandUnits(state, country) / 10.0)))
