@@ -34,9 +34,7 @@ public sealed class ConservationTests
                 province["mine"] = null;
                 province["farmCap"] = 0.0;
                 province["mineCap"] = 0.0;
-                province["artW"] = null;
-                foreach (var pop in ((List<object?>)province["pops"]!).Cast<JsObject>())
-                    if (Js.Str(pop.Get("t")) == "ART") pop["n"] = 0.0;
+                province["artW"] = new JsObject();
             }
         }
 
