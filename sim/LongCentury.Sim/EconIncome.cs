@@ -473,6 +473,9 @@ public static class EconIncome
         var g = state.G;
         var ptypes = (JsObject)Tables.Get("PTYPES");
         var t = Num(g.Get("t"));
+        // The COMPANY_DISTRICTS rows name the provinces whose original owner runs the Company budget.
+        var companyOwners = ((List<object?>)Tables.Get("COMPANY_DISTRICTS"))
+            .Select(id => Helpers.P(state, Js.Str(id))?.Get("o")).OfType<string>().ToHashSet(StringComparer.Ordinal);
         foreach (var (tag, cv) in state.Nations)
         {
             var c = (JsObject)cv!;
@@ -518,7 +521,7 @@ public static class EconIncome
             }
             var interest = Num(c.Get("debt")) * Money.InterestRate(state, c) / 12;
             var stat = Obj(c, "stat");
-            var companyBudget = !warm && tag == "GBR" ? LandRevenue.CompanyBudget(state, c) : 0;
+            var companyBudget = !warm && companyOwners.Contains(tag) ? LandRevenue.CompanyBudget(state, c) : 0;
             var inc = taxes + Num(stat.Get("tariffs")) - companyBudget;
             var bx = c.Get("_bx") as JsObject;
             var exp = relief + Num(c.Get("_govPay")) + govCost + interest + (bx != null ? Num(bx.Get("up")) : 0);
