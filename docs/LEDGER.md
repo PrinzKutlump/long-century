@@ -457,3 +457,4 @@ Rules: docs/DEV_WORKFLOW.md section 'Feature ledger'. Done rows stay forever for
 | B419 | Build plan v1 H3d8: nation tags in politics and history political, financial and land revenue files to data | unverified | from planner thread, 20 Dec 2026 |  |
 | B420 | Build plan v1 H3d9: nation tags in domestic cards, military, programmes and projects files to data | unverified | from planner thread, 20 Dec 2026 |  |
 | B421 | Build plan v1 H3d10: nation tags in the small sim files (war, diplomacy, theatre, modern, great war, bonuses, research, state) to data | unverified | from planner thread, 20 Dec 2026 |  |
+| B428 | Retire Codex as an active worker: docs and labels say Codex builds code; remove it from roles, prompts and rules (owner, 20 Dec 2026: Codex will not do anything now) | unverified | from owner via coordinator, 20 Dec 2026 |  |

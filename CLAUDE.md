@@ -1,6 +1,6 @@
 # The Long Century: agent guide
 
-Read [docs/AGENT_QUICKSTART.md](docs/AGENT_QUICKSTART.md) first. Standing Godot briefs: [docs/CLAUDE_PROMPT.md](docs/CLAUDE_PROMPT.md) and [docs/CODEX_PROMPT.md](docs/CODEX_PROMPT.md).
+Read [docs/AGENT_QUICKSTART.md](docs/AGENT_QUICKSTART.md) first. Standing Godot brief: [docs/CLAUDE_PROMPT.md](docs/CLAUDE_PROMPT.md). Codex is retired as a worker (ledger B428, 20 Dec 2026).
 
 ## Direction and roles
 - **Godot port (B122, B123, #730):** Android game first, built in Godot (`sim/` C# simulation, `godot/` GDScript scenes/map). No old-save compatibility. Plan & port rules: [docs/GODOT_PLAN.md](docs/GODOT_PLAN.md) (wins on engine matters).
@@ -20,7 +20,7 @@ Read [docs/AGENT_QUICKSTART.md](docs/AGENT_QUICKSTART.md) first. Standing Godot 
 - Report format (100–150 words): commit, observed result with numbers, tests run, first remaining risk.
 
 ## Shared rules for every agent (B102, #627)
-Claude, Codex (`AGENTS.md`), and Gemini (`GEMINI.md`) follow these rules:
+Claude, OpenCode, and Gemini (`GEMINI.md`) follow these rules:
 - Change code step by step; never rewrite a working part in one pass (`d80b29e` = `v0-baseline`).
 - Never test a nation tag (`=== "GBR"`); nation differences come from data (rule 1).
 - Province map (`MAPID1` #630): `id = R + G*256` (16-bit, ocean 0), integer `texelFetch`, integer byte owner compare, `Uint16Array` picker decoded once; static map memory <= 80.25 MiB (4096) / 20.25 MiB (2048).
