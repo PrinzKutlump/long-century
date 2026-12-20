@@ -33,107 +33,19 @@ All 98 paused tickets mapped to GD101-GD112 have no successor issue to point at:
 post-parity tickets "are not opened as issues yet" and are opened at phase G7. `gh issue list --state all` finds no
 GD101-GD112 issues, so none of these rows has a closed GD issue, an owner close, or an open successor issue number.
 
-| # | Kind | Map line | Successor | Missing reason |
-|---|---|---|---|---|
-| #710 | issue | 35 | GD102 | GD post-parity ticket not opened as an issue (`docs/GODOT_TICKET_MAP.md:8`) |
-| #702 | issue | 37 | GD102 | GD post-parity ticket not opened as an issue (`docs/GODOT_TICKET_MAP.md:8`) |
-| #701 | issue | 38 | GD102 | GD post-parity ticket not opened as an issue (`docs/GODOT_TICKET_MAP.md:8`) |
-| #682 | issue | 41 | GD101 | GD post-parity ticket not opened as an issue (`docs/GODOT_TICKET_MAP.md:8`) |
-| #650 | issue | 47 | GD112 | GD post-parity ticket not opened as an issue (`docs/GODOT_TICKET_MAP.md:8`) |
-| #636 | issue | 50 | GD109 | GD post-parity ticket not opened as an issue (`docs/GODOT_TICKET_MAP.md:8`) |
-| #635 | issue | 51 | GD107 | GD post-parity ticket not opened as an issue (`docs/GODOT_TICKET_MAP.md:8`) |
-| #634 | issue | 52 | GD103 | GD post-parity ticket not opened as an issue (`docs/GODOT_TICKET_MAP.md:8`) |
-| #633 | issue | 53 | GD103 | GD post-parity ticket not opened as an issue (`docs/GODOT_TICKET_MAP.md:8`) |
-| #622 | issue | 58 | GD109 | GD post-parity ticket not opened as an issue (`docs/GODOT_TICKET_MAP.md:8`) |
-| #621 | issue | 59 | GD112 | GD post-parity ticket not opened as an issue (`docs/GODOT_TICKET_MAP.md:8`) |
-| #620 | issue | 60 | GD112 | GD post-parity ticket not opened as an issue (`docs/GODOT_TICKET_MAP.md:8`) |
-| #569 | issue | 83 | GD106 | GD post-parity ticket not opened as an issue (`docs/GODOT_TICKET_MAP.md:8`) |
-| #548 | PR | 85 | GD112 | GD post-parity ticket not opened as an issue (`docs/GODOT_TICKET_MAP.md:8`) |
-| #524 | issue | 88 | GD102 | GD post-parity ticket not opened as an issue (`docs/GODOT_TICKET_MAP.md:8`) |
-| #504 | issue | 89 | GD111 | GD post-parity ticket not opened as an issue (`docs/GODOT_TICKET_MAP.md:8`) |
-| #497 | issue | 93 | GD105 | GD post-parity ticket not opened as an issue (`docs/GODOT_TICKET_MAP.md:8`) |
-| #495 | issue | 95 | GD103 | GD post-parity ticket not opened as an issue (`docs/GODOT_TICKET_MAP.md:8`) |
-| #494 | issue | 96 | GD103 | GD post-parity ticket not opened as an issue (`docs/GODOT_TICKET_MAP.md:8`) |
-| #493 | issue | 97 | GD105 | GD post-parity ticket not opened as an issue (`docs/GODOT_TICKET_MAP.md:8`) |
-| #492 | issue | 98 | GD104 | GD post-parity ticket not opened as an issue (`docs/GODOT_TICKET_MAP.md:8`) |
-| #449 | issue | 104 | GD102 | GD post-parity ticket not opened as an issue (`docs/GODOT_TICKET_MAP.md:8`) |
-| #431 | issue | 115 | GD102 | GD post-parity ticket not opened as an issue (`docs/GODOT_TICKET_MAP.md:8`) |
-| #430 | issue | 116 | GD102 | GD post-parity ticket not opened as an issue (`docs/GODOT_TICKET_MAP.md:8`) |
-| #429 | issue | 117 | GD102 | GD post-parity ticket not opened as an issue (`docs/GODOT_TICKET_MAP.md:8`) |
-| #428 | issue | 118 | GD102 | GD post-parity ticket not opened as an issue (`docs/GODOT_TICKET_MAP.md:8`) |
-| #427 | issue | 119 | GD102 | GD post-parity ticket not opened as an issue (`docs/GODOT_TICKET_MAP.md:8`) |
-| #425 | issue | 121 | GD102 | GD post-parity ticket not opened as an issue (`docs/GODOT_TICKET_MAP.md:8`) |
-| #424 | issue | 122 | GD102 | GD post-parity ticket not opened as an issue (`docs/GODOT_TICKET_MAP.md:8`) |
-| #377 | issue | 128 | GD101 | GD post-parity ticket not opened as an issue (`docs/GODOT_TICKET_MAP.md:8`) |
-| #360 | issue | 132 | GD112 | GD post-parity ticket not opened as an issue (`docs/GODOT_TICKET_MAP.md:8`) |
-| #319 | issue | 137 | GD105 | GD post-parity ticket not opened as an issue (`docs/GODOT_TICKET_MAP.md:8`) |
-| #289 | issue | 139 | GD101 | GD post-parity ticket not opened as an issue (`docs/GODOT_TICKET_MAP.md:8`) |
-| #229 | issue | 141 | GD111 | GD post-parity ticket not opened as an issue (`docs/GODOT_TICKET_MAP.md:8`) |
-| #196 | issue | 143 | GD109 | GD post-parity ticket not opened as an issue (`docs/GODOT_TICKET_MAP.md:8`) |
-| #195 | issue | 144 | GD109 | GD post-parity ticket not opened as an issue (`docs/GODOT_TICKET_MAP.md:8`) |
-| #194 | issue | 145 | GD109 | GD post-parity ticket not opened as an issue (`docs/GODOT_TICKET_MAP.md:8`) |
-| #193 | issue | 146 | GD109 | GD post-parity ticket not opened as an issue (`docs/GODOT_TICKET_MAP.md:8`) |
-| #192 | issue | 147 | GD109 | GD post-parity ticket not opened as an issue (`docs/GODOT_TICKET_MAP.md:8`) |
-| #191 | issue | 148 | GD109 | GD post-parity ticket not opened as an issue (`docs/GODOT_TICKET_MAP.md:8`) |
-| #190 | issue | 149 | GD109 | GD post-parity ticket not opened as an issue (`docs/GODOT_TICKET_MAP.md:8`) |
-| #189 | issue | 150 | GD109 | GD post-parity ticket not opened as an issue (`docs/GODOT_TICKET_MAP.md:8`) |
-| #188 | issue | 151 | GD109 | GD post-parity ticket not opened as an issue (`docs/GODOT_TICKET_MAP.md:8`) |
-| #187 | issue | 152 | GD109 | GD post-parity ticket not opened as an issue (`docs/GODOT_TICKET_MAP.md:8`) |
-| #176 | issue | 153 | GD108 | GD post-parity ticket not opened as an issue (`docs/GODOT_TICKET_MAP.md:8`) |
-| #175 | issue | 154 | GD108 | GD post-parity ticket not opened as an issue (`docs/GODOT_TICKET_MAP.md:8`) |
-| #174 | issue | 155 | GD108 | GD post-parity ticket not opened as an issue (`docs/GODOT_TICKET_MAP.md:8`) |
-| #163 | issue | 157 | GD110 | GD post-parity ticket not opened as an issue (`docs/GODOT_TICKET_MAP.md:8`) |
-| #149 | issue | 158 | GD105 | GD post-parity ticket not opened as an issue (`docs/GODOT_TICKET_MAP.md:8`) |
-| #148 | issue | 159 | GD108 | GD post-parity ticket not opened as an issue (`docs/GODOT_TICKET_MAP.md:8`) |
-| #140 | issue | 160 | GD110 | GD post-parity ticket not opened as an issue (`docs/GODOT_TICKET_MAP.md:8`) |
-| #139 | issue | 161 | GD109 | GD post-parity ticket not opened as an issue (`docs/GODOT_TICKET_MAP.md:8`) |
-| #134 | issue | 163 | GD110 | GD post-parity ticket not opened as an issue (`docs/GODOT_TICKET_MAP.md:8`) |
-| #129 | issue | 164 | GD110 | GD post-parity ticket not opened as an issue (`docs/GODOT_TICKET_MAP.md:8`) |
-| #128 | issue | 165 | GD110 | GD post-parity ticket not opened as an issue (`docs/GODOT_TICKET_MAP.md:8`) |
-| #127 | issue | 166 | GD110 | GD post-parity ticket not opened as an issue (`docs/GODOT_TICKET_MAP.md:8`) |
-| #124 | issue | 167 | GD112 | GD post-parity ticket not opened as an issue (`docs/GODOT_TICKET_MAP.md:8`) |
-| #123 | issue | 168 | GD104 | GD post-parity ticket not opened as an issue (`docs/GODOT_TICKET_MAP.md:8`) |
-| #122 | issue | 169 | GD109 | GD post-parity ticket not opened as an issue (`docs/GODOT_TICKET_MAP.md:8`) |
-| #121 | issue | 170 | GD109 | GD post-parity ticket not opened as an issue (`docs/GODOT_TICKET_MAP.md:8`) |
-| #120 | issue | 171 | GD109 | GD post-parity ticket not opened as an issue (`docs/GODOT_TICKET_MAP.md:8`) |
-| #119 | issue | 172 | GD109 | GD post-parity ticket not opened as an issue (`docs/GODOT_TICKET_MAP.md:8`) |
-| #113 | issue | 178 | GD101 | GD post-parity ticket not opened as an issue (`docs/GODOT_TICKET_MAP.md:8`) |
-| #112 | issue | 179 | GD101 | GD post-parity ticket not opened as an issue (`docs/GODOT_TICKET_MAP.md:8`) |
-| #111 | issue | 180 | GD101 | GD post-parity ticket not opened as an issue (`docs/GODOT_TICKET_MAP.md:8`) |
-| #110 | issue | 181 | GD101 | GD post-parity ticket not opened as an issue (`docs/GODOT_TICKET_MAP.md:8`) |
-| #109 | issue | 182 | GD101 | GD post-parity ticket not opened as an issue (`docs/GODOT_TICKET_MAP.md:8`) |
-| #108 | issue | 183 | GD101 | GD post-parity ticket not opened as an issue (`docs/GODOT_TICKET_MAP.md:8`) |
-| #107 | issue | 184 | GD101 | GD post-parity ticket not opened as an issue (`docs/GODOT_TICKET_MAP.md:8`) |
-| #106 | issue | 185 | GD101 | GD post-parity ticket not opened as an issue (`docs/GODOT_TICKET_MAP.md:8`) |
-| #105 | issue | 186 | GD101 | GD post-parity ticket not opened as an issue (`docs/GODOT_TICKET_MAP.md:8`) |
-| #101 | issue | 188 | GD112 | GD post-parity ticket not opened as an issue (`docs/GODOT_TICKET_MAP.md:8`) |
-| #97 | issue | 189 | GD112 | GD post-parity ticket not opened as an issue (`docs/GODOT_TICKET_MAP.md:8`) |
-| #96 | issue | 190 | GD111 | GD post-parity ticket not opened as an issue (`docs/GODOT_TICKET_MAP.md:8`) |
-| #84 | issue | 193 | GD108 | GD post-parity ticket not opened as an issue (`docs/GODOT_TICKET_MAP.md:8`) |
-| #83 | issue | 194 | GD107 | GD post-parity ticket not opened as an issue (`docs/GODOT_TICKET_MAP.md:8`) |
-| #76 | issue | 195 | GD105 | GD post-parity ticket not opened as an issue (`docs/GODOT_TICKET_MAP.md:8`) |
-| #70 | issue | 197 | GD103 | GD post-parity ticket not opened as an issue (`docs/GODOT_TICKET_MAP.md:8`) |
-| #69 | issue | 198 | GD109 | GD post-parity ticket not opened as an issue (`docs/GODOT_TICKET_MAP.md:8`) |
-| #68 | issue | 199 | GD105 | GD post-parity ticket not opened as an issue (`docs/GODOT_TICKET_MAP.md:8`) |
-| #67 | issue | 200 | GD104 | GD post-parity ticket not opened as an issue (`docs/GODOT_TICKET_MAP.md:8`) |
-| #66 | issue | 201 | GD103 | GD post-parity ticket not opened as an issue (`docs/GODOT_TICKET_MAP.md:8`) |
-| #65 | issue | 202 | GD103 | GD post-parity ticket not opened as an issue (`docs/GODOT_TICKET_MAP.md:8`) |
-| #64 | issue | 203 | GD103 | GD post-parity ticket not opened as an issue (`docs/GODOT_TICKET_MAP.md:8`) |
-| #61 | issue | 204 | GD107 | GD post-parity ticket not opened as an issue (`docs/GODOT_TICKET_MAP.md:8`) |
-| #56 | issue | 205 | GD107 | GD post-parity ticket not opened as an issue (`docs/GODOT_TICKET_MAP.md:8`) |
-| #54 | issue | 206 | GD103 | GD post-parity ticket not opened as an issue (`docs/GODOT_TICKET_MAP.md:8`) |
-| #49 | issue | 207 | GD112 | GD post-parity ticket not opened as an issue (`docs/GODOT_TICKET_MAP.md:8`) |
-| #47 | issue | 208 | GD105 | GD post-parity ticket not opened as an issue (`docs/GODOT_TICKET_MAP.md:8`) |
-| #46 | issue | 209 | GD103 | GD post-parity ticket not opened as an issue (`docs/GODOT_TICKET_MAP.md:8`) |
-| #45 | issue | 210 | GD103 | GD post-parity ticket not opened as an issue (`docs/GODOT_TICKET_MAP.md:8`) |
-| #43 | issue | 211 | GD109 | GD post-parity ticket not opened as an issue (`docs/GODOT_TICKET_MAP.md:8`) |
-| #42 | issue | 212 | GD105 | GD post-parity ticket not opened as an issue (`docs/GODOT_TICKET_MAP.md:8`) |
-| #41 | issue | 213 | GD109 | GD post-parity ticket not opened as an issue (`docs/GODOT_TICKET_MAP.md:8`) |
-| #40 | issue | 214 | GD107 | GD post-parity ticket not opened as an issue (`docs/GODOT_TICKET_MAP.md:8`) |
-| #39 | issue | 215 | GD105 | GD post-parity ticket not opened as an issue (`docs/GODOT_TICKET_MAP.md:8`) |
-| #6 | issue | 217 | GD112 | GD post-parity ticket not opened as an issue (`docs/GODOT_TICKET_MAP.md:8`) |
-| #5 | issue | 218 | GD103 | GD post-parity ticket not opened as an issue (`docs/GODOT_TICKET_MAP.md:8`) |
-| #1010 | issue | not in map | none mapped | extra `paused:js` issue not in GODOT_TICKET_MAP.md; state OPEN; labels `paused:js`, `paused:port-first`, `post-1.0` |
+- GD101 (12): #682, #377, #289, #113, #112, #111, #110, #109, #108, #107, #106, #105
+- GD102 (12): #710, #702, #701, #524, #449, #431, #430, #429, #428, #427, #425, #424
+- GD103 (12): #634, #633, #495, #494, #70, #66, #65, #64, #54, #46, #45, #5
+- GD104 (3): #492, #123, #67
+- GD105 (9): #497, #493, #319, #149, #76, #68, #47, #42, #39
+- GD106 (1): #569
+- GD107 (5): #635, #83, #61, #56, #40
+- GD108 (5): #176, #175, #174, #148, #84
+- GD109 (20): #636, #622, #196, #195, #194, #193, #192, #191, #190, #189, #188, #187, #139, #122, #121, #120, #119, #69, #43, #41
+- GD110 (6): #163, #140, #134, #129, #128, #127
+- GD111 (3): #504, #229, #96
+- GD112 (10): #650, #621, #620, #548, #360, #124, #101, #97, #49, #6
+- not in map: #1010 ? extra `paused:js` issue, OPEN; not in `docs/GODOT_TICKET_MAP.md`.
 
 Additional cleanup notes (not counted as gaps because their successor is closed):
 - `#227` (`LAND6: tablets and foldables use the ra?`) maps to closed GD18 (#751) but is still OPEN: `gh issue view #227`; `docs/GODOT_TICKET_MAP.md:142`.
