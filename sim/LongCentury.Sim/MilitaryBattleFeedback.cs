@@ -11,7 +11,7 @@ public static partial class Military
     // warScore (mil.js): a battle counts in each war in which the leaders oppose each other.
     private static void LandWarScore(State state, string winner, string loser, double amount)
     {
-        if (winner == "REB" || loser == "REB") return;
+        if (winner == NationTags.Rebels || loser == NationTags.Rebels) return;
         foreach (var war in ((List<object?>)state.G["wars"]!).Cast<JsObject>())
         {
             var attackers = (List<object?>)war["att"]!;
