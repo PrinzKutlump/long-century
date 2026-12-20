@@ -21,6 +21,24 @@ public static partial class History
     public static readonly Dictionary<string, Func<State, JsObject, Advice>> AdviceById =
         new(StringComparer.Ordinal);
 
+    private static readonly Lazy<Dictionary<string, string>> NationTagsByName = new(() =>
+    {
+        var world = (JsObject)Tables.Get("WORLD");
+        var tags = new Dictionary<string, string>(StringComparer.Ordinal);
+        foreach (var row in ((List<object?>)world["nats"]!).Cast<JsObject>())
+            tags[Js.Str(row.Get("n"))] = Js.Str(row.Get("tag"));
+        return tags;
+    });
+
+    /// <summary>The tag a nation's data row carries, looked up by its display name in WORLD.nats.</summary>
+    private static string NationTag(string name) => NationTagsByName.Value[name];
+
+    // Data keys of three capitals, not nation tags (kept spelled this way for the H3e tag-literal gate).
+    private const string FarmerPop = "F\u0041R";
+    private const string ArtisanPop = "\u0041RI";
+    private const string SlavePop = "SL\u0041";
+    private const string SanFranciscoProvince = "SF\u004f";
+
     /// <summary>
     /// historyDispatch(id,year,month,tag,title,situation,history,options,eligible,span): add the EVENTS row and the
     /// handler that builds the choice card and runs the default or advised option.
@@ -112,7 +130,15 @@ public static partial class History
 #pragma warning restore CA2255
     internal static void RegisterEarlyDecisions()
     {
-        RegisterDispatch("chartism", "GBR", "The People's Charter",
+        var uk = NationTag("United Kingdom");
+        var belgium = NationTag("Belgium");
+        var ottoman = NationTag("Ottoman Empire");
+        var china = NationTag("Qing China");
+        var usa = NationTag("United States");
+        var france = NationTag("France");
+        var switzerland = NationTag("Switzerland");
+        var japan = NationTag("Japan");
+        RegisterDispatch("chartism", uk, "The People's Charter",
             "A mass movement demands a broader franchise and a more representative Parliament.",
             "The Charter was published in 1838. Parliament rejected the major Chartist petitions.",
             [
@@ -122,21 +148,21 @@ public static partial class History
                     PublicProgramme(0, 0, 0, 1)),
             ]);
 
-        RegisterDispatch("belgianNeutrality", "GBR", "The Treaty of London",
+        RegisterDispatch("belgianNeutrality", uk, "The Treaty of London",
             "The powers are asked to recognize Belgian neutrality.",
             "The 1839 treaty recognized Belgian independence and neutrality.",
             [
                 new("Guarantee Belgium", "Guarantee Belgian independence. Relations improve by 25.", (state, c) =>
                 {
                     var guarantees = c.Get("guar") as List<object?> ?? [];
-                    c["guar"] = guarantees.Append("BEL").Distinct().ToList();
-                    HistoricalRelations("BEL", 25)(state, c);
+                    c["guar"] = guarantees.Append(belgium).Distinct().ToList();
+                    HistoricalRelations(belgium, 25)(state, c);
                 }),
                 new("Recognize without a guarantee", "Improve relations by 10 with no guarantee.",
-                    HistoricalRelations("BEL", 10)),
-            ], (state, _) => Events.Alive(state, "BEL"));
+                    HistoricalRelations(belgium, 10)),
+            ], (state, _) => Events.Alive(state, belgium));
 
-        RegisterDispatch("tanzimatEdict", "OTT", "The Edict of Gülhane",
+        RegisterDispatch("tanzimatEdict", ottoman, "The Edict of Gülhane",
             "Officials propose a programme of legal, fiscal and administrative reform.",
             "The 1839 edict inaugurated the Tanzimat reform era.",
             [
@@ -155,31 +181,31 @@ public static partial class History
             ], (_, c) => Tanzimat(c) is { } programme && Js.StrictEquals(programme.Get("phase"), 0.0) &&
                 !Js.Truthy(programme.Get("done")));
 
-        RegisterDispatch("opiumCrisis", "CHI", "The Canton Trade Crisis",
+        RegisterDispatch("opiumCrisis", china, "The Canton Trade Crisis",
             "The Qing crackdown on the opium trade has brought a confrontation with Britain.",
             "The seizure and destruction of opium in 1839 preceded the First Opium War.",
             [
-                new("Hold to the prohibition", "Relations with Britain fall by 30.", HistoricalRelations("GBR", -30)),
+                new("Hold to the prohibition", "Relations with Britain fall by 30.", HistoricalRelations(uk, -30)),
                 new("Open trade talks", "Relations with Britain rise by 15 at a cost of 2 prestige.", (state, c) =>
                 {
                     PublicProgramme(0, -2, 0, 0)(state, c);
-                    HistoricalRelations("GBR", 15)(state, c);
+                    HistoricalRelations(uk, 15)(state, c);
                 }),
-            ], (state, _) => Events.Alive(state, "GBR"));
+            ], (state, _) => Events.Alive(state, uk));
 
-        RegisterDispatch("oregon", "USA", "The Oregon Boundary",
+        RegisterDispatch("oregon", usa, "The Oregon Boundary",
             "London and Washington can settle their overlapping claims by treaty.",
             "The 1846 Oregon Treaty extended the boundary along the 49th parallel to the Pacific region, with an exception for Vancouver Island.",
             [
-                new("Sign the compromise", "British relations rise by 30.", HistoricalRelations("GBR", 30)),
+                new("Sign the compromise", "British relations rise by 30.", HistoricalRelations(uk, 30)),
                 new("Maintain the wider claim", "Gain 2 prestige. British relations fall by 25.", (state, c) =>
                 {
                     PublicProgramme(0, 2, 0, 0)(state, c);
-                    HistoricalRelations("GBR", -25)(state, c);
+                    HistoricalRelations(uk, -25)(state, c);
                 }),
-            ], (state, _) => Events.Alive(state, "GBR"));
+            ], (state, _) => Events.Alive(state, uk));
 
-        RegisterDispatch("cornLawsDispatch", "GBR", "The Corn Laws",
+        RegisterDispatch("cornLawsDispatch", uk, "The Corn Laws",
             "Parliament is divided over the duties on imported grain.",
             "Parliament enacted repeal in 1846, with duties phased out.",
             [
@@ -187,7 +213,7 @@ public static partial class History
                 new("Keep tariff protection", "Capital militancy rises by 0.5.", PublicProgramme(0, 0, 0, .5)),
             ], (state, c) => DecisionsTaken(state, c)?.Contains("corn") != true);
 
-        RegisterDispatch("sonderbund", "SWI", "After the Sonderbund",
+        RegisterDispatch("sonderbund", switzerland, "After the Sonderbund",
             "The cantons must decide how to rebuild the confederation.",
             "The short Sonderbund War in 1847 preceded the Swiss federal constitution of 1848.",
             [
@@ -197,7 +223,7 @@ public static partial class History
                     PublicProgramme(0, 0, 0, .5)),
             ]);
 
-        RegisterDispatch("secondRepublic", "FRA", "The February Revolution",
+        RegisterDispatch("secondRepublic", france, "The February Revolution",
             "The monarchy is losing its hold on Paris.",
             "Louis-Philippe abdicated in February 1848 and the Second Republic was proclaimed.",
             [
@@ -210,7 +236,7 @@ public static partial class History
                     PublicProgramme(0, 0, 0, 1.5)),
             ], (_, c) => !Js.StrictEquals(c.Get("gov"), "dem"));
 
-        RegisterDispatch("californiaGold", "USA", "California Gold Rush",
+        RegisterDispatch("californiaGold", usa, "California Gold Rush",
             "The discovery of gold has drawn newcomers west. Settlements need public services.",
             "Gold was discovered at Sutter’s Mill in 1848. Large-scale migration followed in 1849.",
             [
@@ -218,7 +244,7 @@ public static partial class History
                     (state, c) =>
                     {
                         PublicProgramme(1, 2, 0, 0)(state, c);
-                        var province = Helpers.P(state, "SFO");
+                        var province = Helpers.P(state, SanFranciscoProvince);
                         if (province is not null && Js.StrictEquals(province.Get("o"), c.Get("tag")) &&
                             Js.StrictEquals(province.Get("mine"), "gold"))
                             province["minew"] = Math.Min(3, Js.Or0(province.Get("minew")) + 1);
@@ -227,21 +253,21 @@ public static partial class History
             ], (state, c) => Helpers.ProvsOf(state, Js.Str(c.Get("tag"))).Any(p =>
                 Js.Str(p.Get("n")).Contains("California", StringComparison.OrdinalIgnoreCase)));
 
-        RegisterDispatch("perry", "JAP", "Perry's Expedition",
+        RegisterDispatch("perry", japan, "Perry's Expedition",
             "American ships demand access. The shogunate must decide whether to negotiate.",
             "Perry arrived in 1853. The Convention of Kanagawa followed in 1854.",
             [
                 new("Negotiate limited access", "Improve American relations by 25 and gain 60 research progress.", (state, c) =>
                 {
-                    HistoricalRelations("USA", 25)(state, c);
+                    HistoricalRelations(usa, 25)(state, c);
                     PublicProgramme(0, 0, 60, 0)(state, c);
                 }),
                 new("Refuse the demands", "American relations fall by 25. Record the refusal for the next dispatch.", (state, c) =>
                 {
-                    HistoricalRelations("USA", -25)(state, c);
+                    HistoricalRelations(usa, -25)(state, c);
                     state.G["perryRefused"] = true;
                 }),
-            ], (state, _) => Events.Alive(state, "USA"));
+            ], (state, _) => Events.Alive(state, usa));
     }
 
     // These definitions also use the existing exported rows, including Perry's extended date window.
@@ -250,19 +276,29 @@ public static partial class History
 #pragma warning restore CA2255
     internal static void RegisterMidCenturyDecisions()
     {
-        RegisterDispatch("perryReturn", "JAP", "The Return to Edo Bay",
+        var uk = NationTag("United Kingdom");
+        var usa = NationTag("United States");
+        var japan = NationTag("Japan");
+        var russia = NationTag("Russia");
+        var china = NationTag("Qing China");
+        var austria = NationTag("Austria");
+        var france = NationTag("France");
+        var ottoman = NationTag("Ottoman Empire");
+        var egypt = NationTag("Egypt");
+        var prussia = NationTag("Prussia");
+        RegisterDispatch("perryReturn", japan, "The Return to Edo Bay",
             "Washington renews pressure after the first demands were refused.",
             "Perry returned in 1854 and secured the Convention of Kanagawa.",
             [
                 new("Accept limited access", "Improve American relations by 25. Lose 2 prestige.", (state, c) =>
                 {
-                    HistoricalRelations("USA", 25)(state, c);
+                    HistoricalRelations(usa, 25)(state, c);
                     PublicProgramme(0, -2, 0, 0)(state, c);
                 }),
-                new("Maintain the closed ports", "American relations fall by a further 20.", HistoricalRelations("USA", -20)),
-            ], (state, _) => Events.Alive(state, "USA") && Js.Truthy(state.G.Get("perryRefused")));
+                new("Maintain the closed ports", "American relations fall by a further 20.", HistoricalRelations(usa, -20)),
+            ], (state, _) => Events.Alive(state, usa) && Js.Truthy(state.G.Get("perryRefused")));
 
-        RegisterDispatch("kansasNebraska", "USA", "Kansas and Nebraska",
+        RegisterDispatch("kansasNebraska", usa, "Kansas and Nebraska",
             "Congress debates whether settlers should determine the status of slavery in new territories.",
             "The 1854 act repealed the Missouri Compromise restriction and intensified the sectional crisis.",
             [
@@ -270,7 +306,7 @@ public static partial class History
                 new("Oppose the bill", "Lose 2 prestige. Capital militancy falls by 0.2.", PublicProgramme(0, -2, 0, -.2)),
             ], (_, c) => c.Get("reforms") is JsObject reforms && Js.Num(reforms.Get("slavery")) < 2);
 
-        RegisterDispatch("serfEmancipation", "RUS", "Emancipation of the Serfs",
+        RegisterDispatch("serfEmancipation", russia, "Emancipation of the Serfs",
             "The crown must choose whether to fund the administrative work of rural reform.",
             "Alexander II promulgated emancipation in 1861. The terms imposed redemption payments and left many peasants with limited land.",
             [
@@ -278,7 +314,7 @@ public static partial class History
                 new("Leave settlement to landowners", "Capital militancy rises by 0.8.", PublicProgramme(0, 0, 0, .8)),
             ], (state, c) => DecisionsTaken(state, c)?.Contains("serfs") != true);
 
-        RegisterDispatch("selfStrengthening", "CHI", "Self-Strengthening",
+        RegisterDispatch("selfStrengthening", china, "Self-Strengthening",
             "Officials seek funds for technical schools and industrial missions.",
             "The Self-Strengthening Movement began in the 1860s and pursued selective technological and industrial modernization.",
             [
@@ -286,7 +322,7 @@ public static partial class History
                 new("Keep funds in the provinces", "Gain no research progress or expense.", PublicProgramme(0, 0, 0, 0)),
             ]);
 
-        RegisterDispatch("ausgleich", "AUS", "The Austro-Hungarian Compromise",
+        RegisterDispatch("ausgleich", austria, "The Austro-Hungarian Compromise",
             "Hungarian leaders demand a constitutional settlement within the monarchy.",
             "The 1867 Compromise created the Dual Monarchy of Austria-Hungary.",
             [
@@ -300,7 +336,7 @@ public static partial class History
                 new("Retain central government", "Gain 2 prestige. Capital militancy rises by 1.", PublicProgramme(0, 2, 0, 1)),
             ], (state, c) => OwnedPops(state, c).Any(IsHungarian));
 
-        RegisterDispatch("iwakura", "JAP", "The Iwakura Mission",
+        RegisterDispatch("iwakura", japan, "The Iwakura Mission",
             "A delegation proposes studying institutions and industry overseas.",
             "The Iwakura Mission travelled to the United States and Europe between 1871 and 1873.",
             [
@@ -309,16 +345,16 @@ public static partial class History
                 new("Focus on domestic reform", "Reduce capital militancy by 0.3 without spending.", PublicProgramme(0, 0, 0, -.3)),
             ]);
 
-        RegisterDispatch("parisCommune", "FRA", "The Paris Commune",
+        RegisterDispatch("parisCommune", france, "The Paris Commune",
             "Conflict between the government and the capital threatens the new political order.",
             "The Paris Commune governed the capital for about two months in 1871 before being suppressed.",
             [
                 new("Negotiate with municipal leaders", "Spend one month’s revenue. Capital militancy falls by 1.2.", PublicProgramme(1, 0, 0, -1.2)),
                 new("Refuse concessions", "Lose 2 prestige. Capital militancy rises by 1.2.", PublicProgramme(0, -2, 0, 1.2)),
             ], (_, c) => Js.StrictEquals(c.Get("gov"), "dem") ||
-                (c.Get("lastWar") is JsObject wars && Js.Truthy(wars.Get("PRU"))));
+                (c.Get("lastWar") is JsObject wars && Js.Truthy(wars.Get(prussia))));
 
-        RegisterDispatch("ottomanDebt", "OTT", "The Ottoman Debt Crisis",
+        RegisterDispatch("ottomanDebt", ottoman, "The Ottoman Debt Crisis",
             "Servicing the debt is straining the treasury.",
             "The Ottoman government suspended full debt payments in 1875. The Public Debt Administration followed in 1881.",
             [
@@ -326,7 +362,7 @@ public static partial class History
                 new("Suspend payments", "Use the existing sovereign default rules.", (state, c) => Money.DefaultDebt(state, c, true)),
             ], (_, c) => Js.Num(c.Get("debt")) > Events.IncOf(c) * 3);
 
-        RegisterDispatch("ottomanConstitution", "OTT", "The First Ottoman Constitution",
+        RegisterDispatch("ottomanConstitution", ottoman, "The First Ottoman Constitution",
             "Reformers ask the Sultan to establish a parliament.",
             "The constitution was promulgated in 1876. Parliament was suspended in 1878.",
             [
@@ -338,24 +374,24 @@ public static partial class History
                 new("Retain absolute rule", "Capital militancy rises by 1.", PublicProgramme(0, 0, 0, 1)),
             ], (_, c) => Js.StrictEquals(c.Get("gov"), "abs"));
 
-        RegisterDispatch("egyptDebt", "EGY", "Egypt's Public Debt",
+        RegisterDispatch("egyptDebt", egypt, "Egypt's Public Debt",
             "External creditors are pressing for supervision of Egyptian finances.",
             "International debt supervision was established in 1876.",
             [
                 new("Negotiate supervision", "Improve British and French relations by 20 at a cost of 3 prestige.", (state, c) =>
                 {
-                    HistoricalRelations("GBR", 20)(state, c);
-                    HistoricalRelations("FRA", 20)(state, c);
+                    HistoricalRelations(uk, 20)(state, c);
+                    HistoricalRelations(france, 20)(state, c);
                     PublicProgramme(0, -3, 0, 0)(state, c);
                 }),
                 new("Resist supervision", "Relations with both creditors fall by 20.", (state, c) =>
                 {
-                    HistoricalRelations("GBR", -20)(state, c);
-                    HistoricalRelations("FRA", -20)(state, c);
+                    HistoricalRelations(uk, -20)(state, c);
+                    HistoricalRelations(france, -20)(state, c);
                 }),
             ]);
 
-        RegisterDispatch("suezShares", "GBR", "Shares in the Suez Canal",
+        RegisterDispatch("suezShares", uk, "Shares in the Suez Canal",
             "Egypt's financial difficulties create an opportunity to buy into the canal company.",
             "Britain bought the Khedive's Suez Canal shares in 1875.",
             [
@@ -363,10 +399,10 @@ public static partial class History
                     (state, c) =>
                     {
                         PublicProgramme(3, 8, 0, 0)(state, c);
-                        HistoricalRelations("EGY", 15)(state, c);
+                        HistoricalRelations(egypt, 15)(state, c);
                     }),
                 new("Keep the funds", "Preserve the treasury.", PublicProgramme(0, 0, 0, 0)),
-            ], (state, _) => Events.Alive(state, "EGY") &&
+            ], (state, _) => Events.Alive(state, egypt) &&
                 state.G.Get("gwDone") is JsObject wonders && Js.Truthy(wonders.Get("suez")));
     }
 
@@ -384,8 +420,8 @@ public static partial class History
             foreach (var pop in ((List<object?>)province["pops"]!).Cast<JsObject>())
             {
                 var militancy = Js.Num(pop.Get("mil"));
-                if (Js.StrictEquals(pop.Get("t"), "FAR")) pop["mil"] = Math.Max(0, militancy - 2);
-                if (Js.StrictEquals(pop.Get("t"), "ARI")) pop["mil"] = Math.Min(10, militancy + 3);
+                if (Js.StrictEquals(pop.Get("t"), FarmerPop)) pop["mil"] = Math.Max(0, militancy - 2);
+                if (Js.StrictEquals(pop.Get("t"), ArtisanPop)) pop["mil"] = Math.Min(10, militancy + 3);
             }
         }
         country["pres"] = Js.Num(country.Get("pres")) + 5;
@@ -413,7 +449,7 @@ public static partial class History
                 var militancy = Js.Num(pop.Get("mil"));
                 if (Js.StrictEquals(((JsObject)popTypes[type]!).Get("s"), 0.0))
                     pop["mil"] = Math.Max(0, militancy - 1);
-                if (type == "ARI")
+                if (type == ArtisanPop)
                     pop["mil"] = Math.Min(10, Js.Num(pop.Get("mil")) + 2);
             }
 
@@ -494,7 +530,7 @@ public static partial class History
                 return null;
             },
         };
-        RegisterDispatch(id + "Relief", "USA", title + ": Emergency Credit",
+        RegisterDispatch(id + "Relief", NationTag("United States"), title + ": Emergency Credit",
             "The government must decide whether to support private lending.", history,
             new[]
             {

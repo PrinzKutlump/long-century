@@ -236,7 +236,7 @@ public static partial class Military
         record["m"] = months;
         record["la"] = Num(record.Get("la")) + lossA;
         record["ld"] = Num(record.Get("ld")) + lossD;
-        var men = Num(Tables.Get("MEN"));
+        var men = Num(Tables.Get(NationTags.MenTable));
         if (!broken && months < 4)
         {
             MarkBattleArmies(attackers.Concat(defenders), true);
@@ -311,7 +311,7 @@ public static partial class Military
     private static bool IsPlayerBattleArmy(State state, JsObject army) => Js.StrictEquals(army.Get("o"), state.G.Get("player"));
 
     private static string BattleNationName(State state, string tag) =>
-        tag == "REB" ? "the rebels" : Helpers.C(state, tag) is { } country ? Js.Str(country.Get("n")) : tag;
+        tag == NationTags.Rebels ? "the rebels" : Helpers.C(state, tag) is { } country ? Js.Str(country.Get("n")) : tag;
 
     private static void ApplyBattleCasualties(State state, JsObject[] armies, double men)
     {
@@ -344,7 +344,7 @@ public static partial class Military
         }
 
         if (record is not null) NoteLandBattle(state, province, attackers, defenders, attackWins, record, sizeA, sizeD);
-        var men = Num(Tables.Get("MEN"));
+        var men = Num(Tables.Get(NationTags.MenTable));
         var menA = lossA * men;
         var menD = lossD * men;
         var big = menA + menD >= 20;
