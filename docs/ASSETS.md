@@ -15,6 +15,31 @@ Every shipped asset: file, source, licence, author.
 
 Geodata above is tracked by the geodata workflow; files under assets/ are covered by the checker below.
 
+## Licence manifest (V23a, B392; Q14: AI-made or CC0)
+
+Owner decision Q14 (19 Dec 2026): new pictures and music are AI-made (`AI`) or CC0. Existing entries keep their recorded
+licence. One line per shipped asset group; the exact file, source, licence and author follow.
+
+| Asset files | Source / tool | Licence | Author |
+|---|---|---|---|
+| `assets/samples/era1_map_frame.webp`, `assets/samples/era1_army_token.webp`, `assets/samples/era1_event_picture.webp` | Gemini image generation, AI Studio; prompt/date/reviewed_by below and `docs/assets.json` | AI (commercial terms) | Google AI Studio (`B42`) |
+| `assets/map/land.geojson` | Natural Earth 10m land minus lakes, projected by `tools/gis_land.py` | public domain (PD) | Natural Earth contributors |
+| `public/fonts/old-standard-tt-{400,400-italic,700}.woff2`, `public/fonts/OFL-old-standard-tt.txt` | npm `@fontsource/old-standard-tt` 5.3.0, latin subset; OFL text shipped beside the fonts | OFL-1.1 | The Old Standard Project Authors |
+| `public/fonts/libre-caslon-text-{400,400-italic,700}.woff2`, `public/fonts/OFL-libre-caslon-text.txt` | npm `@fontsource/libre-caslon-text` 5.3.0, latin subset; OFL text shipped beside the fonts | OFL-1.1 | The Libre Caslon Text Project Authors |
+| `public/fonts/cinzel-{400,700}.woff2`, `public/fonts/OFL-cinzel.txt` | npm `@fontsource/cinzel` 5.3.0, latin subset; OFL text shipped beside the fonts | OFL-1.1 | The Cinzel Project Authors |
+| `public/icon.svg`, `public/apple-touch-icon.png`, `public/pwa-192x192.png`, `public/pwa-512x512.png`, `public/pwa-maskable-512x512.png` | Original compass emblem in `tools/gen_pwa_icons.mjs` | original (dedicated CC0) | Long Century contributors |
+| `godot/art/flags/*.svg` (78 flags, tags listed below) | Original project artwork from `src/flags.js`, exported by `node tools/export_flags.mjs` | original (dedicated CC0) | Long Century contributors |
+| `godot/map/relief.png` | Natural Earth 1:50m shaded relief SR_50M 2.0.0, re-projected by `godot/map/relief_bake.py` | public domain (Natural Earth terms) | Natural Earth contributors |
+| `data/raw/geo/natural_earth/ne_10m_{land,lakes,coastline,rivers_lake_centerlines}.zip`, `ne2_50m_sr.webp`, `sr_50m.webp` | Natural Earth downloads (naturalearthdata.com), checksums in that folder | public domain | Natural Earth contributors |
+| `data/geo/provinces_1836_km.geojson`, `data/geo/boundaries/cliopatria_1836_polities.geojson`, `data/geo/boundaries/provinces_1836_cliopatria.geojson` | Natural Earth admin-1 and Cliopatria polities by `tools/shapes_1836.py`; credit in `NOTICE.md` | Natural Earth PD; Cliopatria CC BY 4.0 | Natural Earth; Seshat Global History Databank |
+| `data/geo/anchors.csv`, `map_to_sim.csv`, `land_classes.csv`, `shapes_1836_report.csv`, `transfers.csv`, `reconcile_184_to_415.csv`, `sim_gap_table.csv` | Original project tables built and edited in this repository | original (dedicated CC0) | Long Century contributors |
+| `src/platform/audio.js`, `src/ui_audio.js`, `godot/audio/*.gd` | Procedural WebAudio/Godot synthesis in code; no recorded audio media shipped | original (dedicated CC0) | Long Century contributors |
+| `src/flags.js`, `tools/export_flags.mjs`, `tools/gen_pwa_icons.mjs`, `tools/gis_land.py`, `tools/shapes_1836.py` | Source and generator scripts for the original/derived assets above | original (dedicated CC0) | Long Century contributors |
+
+Not assets: code, tests, plans and CI files not listed above. No third-party AI music or pictures are recorded yet;
+when added they need an `AI` row with tool, model, prompt, created and reviewed_by, or a `CC0` row with source,
+author and retrieved date.
+
 ## Free-licence rules for pictures, audio and other assets (2026-11-25, AI art added 2026-11-27)
 
 Owner rule (2026-11-25): pictures, audio and other assets must be free of licence strings. Only these kinds are allowed in this repo:
