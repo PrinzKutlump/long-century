@@ -25,7 +25,7 @@ public static class Research
         var stat = Obj(country, "stat");
         var weights = (JsObject)Tables.Get("RP_W");
         var pop = Math.Max(1, Js.Truthy(stat.Get("pop")) ? N(stat, "pop") : 1);
-        var clergy = Math.Min(1, Z(stat.Get("N") as JsObject, "CLE") / pop / .02);
+        var clergy = Math.Min(1, Z(stat.Get("N") as JsObject, War.Ids.Cle) / pop / .02);
         var literacy = Js.Truthy(stat.Get("lit")) ? N(stat, "lit") : N(country, "lit");
         double universities = 0, factories = 0, schools = 0;
         foreach (var p in Helpers.ProvsOf(s, S(country, "tag")))

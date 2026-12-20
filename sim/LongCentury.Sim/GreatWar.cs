@@ -9,8 +9,8 @@ namespace LongCentury.Sim;
 public static class GreatWar
 {
     private const string OutbreakEvent = "july1914";
-    private const string Target = "SER";
-    private const string Mediator = "RUS";
+    private static readonly string Target = War.Ids.Ser;
+    private static readonly string Mediator = War.Ids.Rus;
     private const double ExitWear = 65;
 
 #pragma warning disable CA2255

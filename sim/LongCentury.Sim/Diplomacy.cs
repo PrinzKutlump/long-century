@@ -97,7 +97,7 @@ public static partial class Diplomacy
         var rivals = Object(country, "rel").Keys.Where(other => other != target &&
             Helpers.C(state, other) is { } candidate && Js.Truthy(candidate.Get("alive")) &&
             Relation(country, other) < -30 && Relation(partner, other) < -30)
-            .Take(3).Select(other => other == "REB" ? "the rebels" : Js.Str(Helpers.C(state, other)!.Get("n"))).ToArray();
+            .Take(3).Select(other => other == War.Ids.Reb ? "the rebels" : Js.Str(Helpers.C(state, other)!.Get("n"))).ToArray();
         var shared = rivals.Length > 0 ? " Shared rivals: " + string.Join(", ", rivals) + "." : "";
         return Verdict(true, FormattableString.Invariant($"Would accept: they rate us at {standing}.{shared} Allies join each other's wars most of the time."));
     }

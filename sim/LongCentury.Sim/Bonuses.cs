@@ -25,7 +25,7 @@ public static class Bonuses
     public static void BxAgg(State state)
     {
         var nations = state.Nations;
-        var bld = (JsObject)Tables.Get("BLD");
+        var bld = (JsObject)Tables.Get(War.Ids.Bld);
         foreach (var (_, cv) in nations)
         {
             var c = (JsObject)cv!;
