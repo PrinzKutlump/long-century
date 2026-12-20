@@ -1,6 +1,6 @@
 # Coordination: one system for every contributor
 
-Status: adopted 27 Nov 2026 (owner, ledger B23); roles updated 12 Dec 2026 (ledger B204): Codex is a parallel worker again alongside OpenCode, and any worker takes the first ready ticket (B211, first `/claim` wins); roles updated 11 Dec 2026 (ledger B164, B166): Claude reviews every PR; Codex and DeepSeek stay active as workers until their credits drain; OpenCode Go is the successor bulk worker once the owner subscribes (section 6). Applies to the owner, Claude, OpenCode and Google AI Studio alike. Where another document disagrees about *who works on what and how work is tracked*, this file wins.
+Status: adopted 27 Nov 2026 (owner, ledger B23); Codex retired as a worker 20 Dec 2026 (owner, ledger B428): it takes no claims and builds nothing, and the workers are OpenCode (with DeepSeek Flash) and Claude; roles updated 12 Dec 2026 (ledger B204): Codex is a parallel worker again alongside OpenCode, and any worker takes the first ready ticket (B211, first `/claim` wins); roles updated 11 Dec 2026 (ledger B164, B166): Claude reviews every PR; Codex and DeepSeek stay active as workers until their credits drain; OpenCode Go is the successor bulk worker once the owner subscribes (section 6). Applies to the owner, Claude, OpenCode and Google AI Studio alike. Where another document disagrees about *who works on what and how work is tracked*, this file wins.
 
 ## 1. Why
 
@@ -30,7 +30,7 @@ For M1, each step closes only after the owner check is complete and a filled Pho
 
 ## 3. The life of a request
 
-1. **The owner asks for something in any tool** (Claude chat, Codex, AI Studio).
+1. **The owner asks for something in any tool** (Claude chat, AI Studio).
 2. **Intake, before any code.** The AI that hears the ask records it the same day, in one of two ways:
    - It can use GitHub: open an issue with the **Owner request** form (label `owner-ask`), quoting the owner's words. Or add the ledger row and ticket directly in its PR.
    - It cannot use GitHub issues (AI Studio): it writes a file `docs/inbox/<yyyy-mm-dd>-<slug>.md` with the owner's words, on its own branch, and opens or asks the owner to open a PR.
@@ -69,8 +69,8 @@ Release a claim you cannot finish: `/release <what is done, what is left>`. A ti
 | Agent | Reads at start | Writes | Notes |
 |---|---|---|---|
 | Claude | `CLAUDE.md`, board | issues, branches, PRs, reviews; planner and triage | Scheduled review runs `tools/coord.py audit` and triages the inbox |
-| OpenCode (successor bulk worker, DeepSeek-family models; not yet subscribed as of 11 Dec 2026, B164/B166) | `docs/OPENCODE_PORT_PROMPT.md`, board | branches and PRs for tickets it claims; `needs:claude` after two failures | Takes the first ready ticket with no file overlap, like any worker (B211); the owner's setup is in `docs/OPENCODE_SETUP.md`. DeepSeek pay-as-you-go is retired: no new claims. Codex is a parallel worker (B204) |
-| Codex/GPT (parallel worker again, 12 Dec 2026, B204) | `docs/CODEX_PROMPT.md` (per-task brief), `AGENTS.md`, board | branches and PRs for tickets it claims, up to 6 to 7 at once | Takes the first ready ticket with no file overlap, like any worker (B211); one claim and one `t/` branch per task; claims only when its Files do not overlap an active claim. Not a reviewer. Its credits are the limit |
+| OpenCode (successor bulk worker, DeepSeek-family models; not yet subscribed as of 11 Dec 2026, B164/B166) | `docs/OPENCODE_PORT_PROMPT.md`, board | branches and PRs for tickets it claims; `needs:claude` after two failures | Takes the first ready ticket with no file overlap, like any worker (B211); the owner's setup is in `docs/OPENCODE_SETUP.md`. DeepSeek pay-as-you-go is retired: no new claims. |
+| Codex/GPT (retired 20 Dec 2026, B428) | none | none | Takes no claims. Its old prompts stay in `docs/` as history only |
 | DeepSeek (pay-as-you-go via `claude-ds`) | `docs/DEEPSEEK_PORT_PROMPT.md`, board | branches and PRs for its queue | Active until its credits drain (B166); not a reviewer; same queue order |
 | Google AI Studio | `docs/AI_STUDIO.md` (paste into its system instructions) | its own branch only; asks go in `docs/inbox/` | If its GitHub sync can only push to `main`, branch protection refuses it; then download the zip and give it to Claude or Codex, who open the PR |
 | Owner | the board | decisions, merges, `owner-ask` issues | Can type `/release`, `/blocked`, set priority labels |
