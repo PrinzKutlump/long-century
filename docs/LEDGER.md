@@ -448,3 +448,4 @@ Rules: docs/DEV_WORKFLOW.md section 'Feature ledger'. Done rows stay forever for
 | B410 | Build plan v1 REL2a: Play listing text | unverified | from build-plan-v1, 19 Dec 2026 |  |
 | B411 | Build plan v1 REL2b: Privacy and data-safety text | unverified | from build-plan-v1, 19 Dec 2026 |  |
 | B412 | Build plan v1 REL3: Cliopatria credit in game | unverified | from build-plan-v1, 19 Dec 2026 |  |
+| B413 | Port speed script fix: export LC_BUILD, record C# ms/month and ratio (PR for #1415, B306) | unverified | from owner 20 Dec 2026 'yes pl fix it'; coordinator relay |  |
