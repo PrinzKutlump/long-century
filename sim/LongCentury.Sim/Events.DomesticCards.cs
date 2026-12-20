@@ -13,10 +13,10 @@ public static partial class Events
 #pragma warning restore CA2255
     internal static void RegisterDomesticCards()
     {
-        AttachCard("famine", _ => ["GBR"], FamineCard);
+        AttachCard("famine", _ => [NationTags.Of("United Kingdom")], FamineCard);
         AttachCard("y1848", RevolutionaryCapitals, RevolutionCard);
-        AttachCard("taiping", _ => ["CHI"], TaipingCard);
-        AttachCard("civilwar", _ => ["USA"], CivilWarCard);
+        AttachCard("taiping", _ => [NationTags.Of("Qing China")], TaipingCard);
+        AttachCard("civilwar", _ => [NationTags.Of("United States")], CivilWarCard);
     }
 
     private static void AttachCard(string id, Func<State, string[]> who, Func<State, JsObject> build)
@@ -36,9 +36,9 @@ public static partial class Events
         HistoricalOption("relief", "Open the ports and fund relief",
             "It costs six months of income, but the famine lasts about two years and many fewer die.", () =>
             {
-                var country = Helpers.C(state, "GBR")!;
+                var country = Helpers.C(state, NationTags.Of("United Kingdom"))!;
                 Pay(country, IncOf(country) * 6);
-                state.G["famine"] = new JsObject { ["p"] = "IRE", ["until"] = (double)state.T + 24 };
+                state.G["famine"] = new JsObject { ["p"] = NationTags.IrelandProvince, ["until"] = (double)state.T + 24 };
                 Money.Msg(state, "politics", "Potato blight: famine in Ireland. Relief works and open ports ease it.");
             }));
 
@@ -76,7 +76,7 @@ public static partial class Events
                         foreach (var pop in ((List<object?>)province["pops"]!).Cast<JsObject>())
                         {
                             var type = Js.Str(pop.Get("t"));
-                            if (Js.Num(((JsObject)types[type]!).Get("s")) > 0 || type == "CRA")
+                            if (Js.Num(((JsObject)types[type]!).Get("s")) > 0 || type == NationTags.CraPop)
                                 pop["mil"] = Math.Min(10, Js.Num(pop.Get("mil")) + 1);
                         }
                     ChangePrestige(country, 3);
@@ -90,18 +90,18 @@ public static partial class Events
         HistoricalOption("relief", "Cut taxes and feed the south",
             "It costs six months of income, but the rebellion is half the size.", () =>
             {
-                var country = Helpers.C(state, "CHI")!;
+                var country = Helpers.C(state, NationTags.Of("Qing China"))!;
                 Pay(country, IncOf(country) * 6);
-                RebelsIn(state, "NAN", "CHI", 15, 3);
-                RebelsIn(state, "WUH", "CHI", 8, 1);
+                RebelsIn(state, NationTags.NanjingProvince, NationTags.Of("Qing China"), 15, 3);
+                RebelsIn(state, NationTags.WuhanProvince, NationTags.Of("Qing China"), 8, 1);
                 Money.Msg(state, "war", "The Taiping Heavenly Kingdom rises in the south of China; tax relief weakens it.");
             }),
         HistoricalOption("west", "Hire Western drill",
             "We pay four months of income for 8 trained regiments, but the Great Powers gain a foothold: the rebellion stays large.", () =>
             {
-                var country = Helpers.C(state, "CHI")!;
+                var country = Helpers.C(state, NationTags.Of("Qing China"))!;
                 Pay(country, IncOf(country) * 4);
-                var army = Military.NewArmy(state, "CHI", "NAN", false);
+                var army = Military.NewArmy(state, NationTags.Of("Qing China"), NationTags.NanjingProvince, false);
                 AddUnits((List<object?>)army["u"]!, "inf", 8);
                 ((List<object?>)state.G["armies"]!).Add(army);
                 Taiping(state);
@@ -113,7 +113,7 @@ public static partial class Events
             "War against the Confederacy. The Union mobilizes fully: more troops, but workers leave farms and mills.", () =>
             {
                 CivilWar(state);
-                if (Alive(state, "USA")) Military.Mobilize(state, Helpers.C(state, "USA")!);
+                if (Alive(state, NationTags.Of("United States"))) Military.Mobilize(state, Helpers.C(state, NationTags.Of("United States"))!);
             }),
         HistoricalOption("fight", "Fight with the regular army",
             "War against the Confederacy with no mass call-up. The economy is spared but the war may be longer.", () => CivilWar(state)),
@@ -123,6 +123,6 @@ public static partial class Events
                 CivilWar(state);
                 var war = ((List<object?>)state.G["wars"]!).Cast<JsObject>().FirstOrDefault(w => Js.Truthy(w.Get("civil")));
                 if (war is not null) Diplomacy.EndWar(state, war, "white");
-                ChangePrestige(Helpers.C(state, "USA")!, -10);
+                ChangePrestige(Helpers.C(state, NationTags.Of("United States"))!, -10);
             }));
 }
