@@ -34,6 +34,10 @@ public sealed class State
     /// <summary>G.plist: the provinces in world order (a cache, not saved).</summary>
     public List<JsObject> PList { get; } = new();
 
+    /// <summary>Provinces grouped by owner tag (Helpers.ProvsOf); null until built, reset by RebuildPList.</summary>
+    internal Dictionary<string, List<JsObject>>? OwnerCache;
+    internal int OwnerCacheVersion = -1;
+
     public State(JsObject g)
     {
         G = g;
@@ -52,8 +56,13 @@ public sealed class State
     public void RebuildPList()
     {
         PList.Clear();
+        OwnerCache = null;
         if (G["prov"] is JsObject prov)
-            foreach (var (_, p) in prov) PList.Add((JsObject)p!);
+            foreach (var (_, p) in prov)
+            {
+                PList.Add((JsObject)p!);
+                ((JsObject)p!).IsProvince = true;
+            }
     }
 
     /// <summary>Reads a core or full dump (month-NNNN.json, step-*.json): G plus the trailing nextArmyId, saveSchema and ruleset.</summary>

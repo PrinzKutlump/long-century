@@ -67,7 +67,29 @@ public static class Helpers
     public static string DateStr(int t) => Months[MonthOf(t)] + " " + YearOf(t);
 
     /// <summary>provsOf(tag): the provinces owned by tag, in world order.</summary>
-    public static List<JsObject> ProvsOf(State state, string tag) => state.PList.FindAll(p => p["o"] as string == tag);
+    public static List<JsObject> ProvsOf(State state, string tag)
+    {
+        if (tag == null) return state.PList.FindAll(p => p["o"] as string == tag);
+        if (state.OwnerCache == null || state.OwnerCacheVersion != JsObject.ProvinceOwnerVersion)
+        {
+            state.OwnerCache = OwnersByTag(state);
+            state.OwnerCacheVersion = JsObject.ProvinceOwnerVersion;
+        }
+        // A copy, so callers may change the list they get back.
+        return state.OwnerCache.TryGetValue(tag, out var owned) ? new List<JsObject>(owned) : new List<JsObject>();
+    }
+
+    private static Dictionary<string, List<JsObject>> OwnersByTag(State state)
+    {
+        var byTag = new Dictionary<string, List<JsObject>>();
+        foreach (var p in state.PList)
+        {
+            if (p["o"] is not string owner) continue;
+            if (!byTag.TryGetValue(owner, out var list)) byTag[owner] = list = new List<JsObject>();
+            list.Add(p);
+        }
+        return byTag;
+    }
 
     /// <summary>popOf(tag): total population of tag's provinces, summed in world order.</summary>
     public static double PopOf(State state, string tag)

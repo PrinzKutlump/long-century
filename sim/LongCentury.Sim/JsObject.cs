@@ -17,6 +17,12 @@ public sealed class JsObject : IEnumerable<KeyValuePair<string, object?>>
     private readonly SortedList<uint, string> _indexKeys = new();
     private int _removed;                                  // tombstones left in _order
 
+    /// <summary>Set on province objects (State.PList): writes to their "o" key bump <see cref="ProvinceOwnerVersion"/>.</summary>
+    internal bool IsProvince;
+
+    /// <summary>Counts every change to a province's owner, so cached owner lists know when to rebuild.</summary>
+    public static int ProvinceOwnerVersion;
+
     public int Count => _values.Count;
 
     public bool ContainsKey(string key) => _values.ContainsKey(key);
@@ -29,6 +35,7 @@ public sealed class JsObject : IEnumerable<KeyValuePair<string, object?>>
         get => _values.TryGetValue(key, out var value) ? value : null;
         set
         {
+            if (IsProvince && key == "o") ProvinceOwnerVersion++;
             if (!_values.ContainsKey(key))
             {
                 if (IsArrayIndex(key, out var index)) _indexKeys.Add(index, key);
@@ -44,6 +51,7 @@ public sealed class JsObject : IEnumerable<KeyValuePair<string, object?>>
     public bool Remove(string key)
     {
         if (!_values.Remove(key)) return false;
+        if (IsProvince && key == "o") ProvinceOwnerVersion++;
         if (IsArrayIndex(key, out var index)) _indexKeys.Remove(index);
         else
         {
