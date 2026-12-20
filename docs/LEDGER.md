@@ -462,3 +462,4 @@ Rules: docs/DEV_WORKFLOW.md section 'Feature ledger'. Done rows stay forever for
 | B424 | Map check: ~20 port anchors snapped to coast; harbour check report | unverified | from map-review-415 NOTE item 5, 20 Dec 2026 |  |
 | B425 | Map gate: every land pixel belongs to a province (coverage check) | unverified | from owner-approved plan 20 Dec 2026 (coordinator relay) |  |
 | B426 | Map review: re-render 415-to-428 pictures and coverage result for owner shape approval | unverified | from map-review-415 NOTE, 20 Dec 2026 |  |
+| B427 | Record owner card decisions of 20 Dec 2026 (about 10 faith groups, six big laws take bills, design notes for ads, tutorial and build menu approved) in docs/OWNER_DECISIONS_2026-12-20.md | unverified | from owner decision cards, 20 Dec 2026 |  |
