@@ -462,3 +462,4 @@ Rules: docs/DEV_WORKFLOW.md section 'Feature ledger'. Done rows stay forever for
 | B424 | Map check: ~20 port anchors snapped to coast; harbour check report | unverified | from map-review-415 NOTE item 5, 20 Dec 2026 |  |
 | B425 | Map gate: every land pixel belongs to a province (coverage check) | unverified | from owner-approved plan 20 Dec 2026 (coordinator relay) |  |
 | B426 | Map review: re-render 415-to-428 pictures and coverage result for owner shape approval | unverified | from map-review-415 NOTE, 20 Dec 2026 |  |
+| B430 | Coord gates: /claim refuses tickets not Ready or paused, blocked, needs-owner or with open Depends on; plan IDs checked against MASTER_PLAN; audit checks owner requests; seed-7 hash and test lines on every sim/, src/, godot/ PR | unverified | from owner card 'Fix all three gaps', 20 Dec 2026 |  |
