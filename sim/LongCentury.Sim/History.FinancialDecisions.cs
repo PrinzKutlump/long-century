@@ -24,7 +24,7 @@ public static partial class History
         RegisterFinancialPanic("crash1929", "Stock Market Crash of 1929",
             "The Wall Street crash accompanied the onset of a prolonged international depression.", 30, .34, true);
 
-        RegisterDispatch("gold1931", "GBR", "Sterling Under Pressure",
+        RegisterDispatch("gold1931", NationDataIds.Gbr, "Sterling Under Pressure",
             "The government faces a choice between defending monetary commitments and easing credit.",
             "Britain suspended gold convertibility in September 1931.",
             [
@@ -33,7 +33,7 @@ public static partial class History
             ], (state, _) => state.G.Get("creditShock") is JsObject shock &&
                 Js.Truthy(shock.Get("worldwide")) && Js.Num(shock.Get("until")) > state.T);
 
-        RegisterDispatch("newDeal", "USA", "The First Hundred Days",
+        RegisterDispatch("newDeal", NationDataIds.Usa, "The First Hundred Days",
             "Bank failures and unemployment have intensified demands for federal intervention.",
             "The Roosevelt administration passed a series of banking, relief and recovery measures in 1933.",
             [

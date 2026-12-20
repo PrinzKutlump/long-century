@@ -7,7 +7,7 @@ namespace LongCentury.Sim;
 /// <summary>
 /// landRevenueVote, landRevenueRate (src/politics.js, src/econ.js), companyBudget and indiaAdministrator (src/regional.js);
 /// GD9h2 #802. Port first: the JS order of sums and the rounding are kept.
-/// Note: indiaAdministrator tests the nation tag "GBR" as the frozen JS does (copied as is, not new code).
+/// Note: indiaAdministrator tests the nation tag NationDataIds.Gbr as the frozen JS does (copied as is, not new code).
 /// </summary>
 public static class LandRevenue
 {
@@ -29,10 +29,10 @@ public static class LandRevenue
         {
             if (!Js.StrictEquals(p.Get("ctl"), tag)) continue;
             var n = Investment.Counts(p);
-            landholders += Js.Num(n.Get("ARI")) * 10;
-            cultivators += Js.Num(n.Get("FAR"));
-            towns += (Js.Num(n.Get("CRA")) + Js.Num(n.Get("ART"))) * 2 + Js.Num(n.Get("CAP")) * 8;
-            staff += Js.Num(n.Get("BUR"));
+            landholders += Js.Num(n.Get(NationDataIds.Ari)) * 10;
+            cultivators += Js.Num(n.Get(NationDataIds.Far));
+            towns += (Js.Num(n.Get(NationDataIds.Cra)) + Js.Num(n.Get(NationDataIds.Art))) * 2 + Js.Num(n.Get(NationDataIds.Cap)) * 8;
+            staff += Js.Num(n.Get(NationDataIds.Bur));
         }
         var weight = System.Math.Max(1, landholders + cultivators + towns);
         var amend = Js.Truthy(amended);
@@ -56,18 +56,18 @@ public static class LandRevenue
         if (!Js.StrictEquals(province.Get("ctl"), country.Get("tag"))) return 0;
         var amended = Js.Truthy(lr.Get("amended"));
         var t = Js.Str(pop.Get("t"));
-        if (t == "FAR") return -strength * (amended ? .006 : .012);
-        if (t == "ARI") return strength * (amended ? .008 : .02);
+        if (t == NationDataIds.Far) return -strength * (amended ? .006 : .012);
+        if (t == NationDataIds.Ari) return strength * (amended ? .008 : .02);
         return 0;
     }
 
     /// <summary>indiaAdministrator(province): who runs an Indian district, or null.</summary>
     public static string? IndiaAdministrator(State state, JsObject? province)
     {
-        if (province is null || !Js.StrictEquals(province.Get("o"), "GBR")) return null;
+        if (province is null || !Js.StrictEquals(province.Get("o"), NationDataIds.Gbr)) return null;
         var districts = (List<object?>)Tables.Get("COMPANY_DISTRICTS");
         if (!districts.Any(d => Js.StrictEquals(d, province.Get("id")))) return null;
-        if (!Js.StrictEquals(province.Get("ctl"), "GBR")) return "Occupied";
+        if (!Js.StrictEquals(province.Get("ctl"), NationDataIds.Gbr)) return "Occupied";
         return state.T < Js.Num(Tables.Get("COMPANY_TRANSFER")) ? "East India Company" : "Crown administration";
     }
 
@@ -84,7 +84,7 @@ public static class LandRevenue
         foreach (var p in districts) taxes += SumPops(p, q => Js.Or0(q.Get("_tax")));
         var retained = taxes * .12;
         var officials = districts.SelectMany(p => ((List<object?>)p["pops"]!).Select(q => (JsObject)q!))
-            .Where(q => Js.StrictEquals(q.Get("t"), "BUR")).ToList();
+            .Where(q => Js.StrictEquals(q.Get("t"), NationDataIds.Bur)).ToList();
         double population = 0;
         foreach (var q in officials) population += Js.Num(q.Get("n"));
         var prev = country.Get("companyBudget");

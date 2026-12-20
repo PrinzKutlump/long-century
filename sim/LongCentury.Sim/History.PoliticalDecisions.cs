@@ -23,7 +23,7 @@ public static partial class History
             },
         };
 
-        RegisterDispatch("zollverein", "PRU", "Extend the Zollverein",
+        RegisterDispatch("zollverein", NationDataIds.Pru, "Extend the Zollverein",
             "Prussia can use its customs union to build influence among the German states.",
             "The Zollverein began in 1834 under Prussian leadership and added members over the following decades.",
             [
@@ -33,7 +33,7 @@ public static partial class History
                 new("Leave membership as it stands", "Make no change to influence or relations.", PublicProgramme(0, 0, 0, 0)),
             ], (state, c) => DecisionsTaken(state, c)?.Contains("zoll") != true);
 
-        RegisterDispatch("polish1863", "RUS", "The January Uprising",
+        RegisterDispatch("polish1863", NationDataIds.Rus, "The January Uprising",
             "Polish leaders demand greater autonomy under the empire.",
             "The January Uprising in Russian-ruled Poland began in 1863 and was defeated in 1864.",
             [
@@ -43,9 +43,9 @@ public static partial class History
                     UpdatePolishMilitancy(state, c, -1);
                 }),
                 new("Refuse autonomy", "Spend nothing. Polish militancy rises by 1.", (state, c) => UpdatePolishMilitancy(state, c, 1)),
-            ], (state, c) => OwnsProvince(state, Js.Str(c.Get("tag")), "WAR"));
+            ], (state, c) => OwnsProvince(state, Js.Str(c.Get("tag")), NationDataIds.War));
 
-        RegisterDispatch("meijiChoice", "JAP", "The Meiji Restoration",
+        RegisterDispatch("meijiChoice", NationDataIds.Jap, "The Meiji Restoration",
             "The imperial court challenges the shogunate and proposes a new government.",
             "The Restoration returned governing authority to the emperor in 1868. The Meiji Constitution came later, in 1889.",
             [
@@ -60,7 +60,7 @@ public static partial class History
                 (state.G.Get("ev") as JsObject)?.Get("meiji") is null or JsUndefined &&
                 !(Js.Num(c.Get("hold")) > state.T) && DecisionsTaken(state, c)?.Contains("meiji") != true);
 
-        RegisterDispatch("congoReform", "BEL", "Responsibility for the Congo",
+        RegisterDispatch("congoReform", NationDataIds.Bel, "Responsibility for the Congo",
             "International scrutiny puts pressure on Belgium to answer for abuses in the Congo.",
             "Belgium annexed the Congo Free State in 1908 following international criticism of its administration and abuses.",
             [
@@ -73,21 +73,21 @@ public static partial class History
                 new("Decline funding", "Keep the treasury intact and lose 4 prestige.", PublicProgramme(0, -4, 0, 0)),
             ], (state, c) => CongoProvinces(state, c).Any());
 
-        RegisterDispatch("washingtonNaval", "JAP", "The Washington Naval Treaty",
+        RegisterDispatch("washingtonNaval", NationDataIds.Jap, "The Washington Naval Treaty",
             "The maritime powers are negotiating limits on capital ships.",
             "The Five-Power Treaty signed in 1922 set limits on capital-ship tonnage for Britain, the United States, Japan, France and Italy.",
             [
                 new("Support the agreement", "Improve American and British relations by 15. Fleet capacity stays the same.", (state, c) =>
                 {
-                    HistoricalRelations("USA", 15)(state, c);
-                    HistoricalRelations("GBR", 15)(state, c);
+                    HistoricalRelations(NationDataIds.Usa, 15)(state, c);
+                    HistoricalRelations(NationDataIds.Gbr, 15)(state, c);
                 }),
                 new("Stay outside the agreement", "Gain 2 prestige domestically but lose 15 American relations.", (state, c) =>
                 {
                     PublicProgramme(0, 2, 0, 0)(state, c);
-                    HistoricalRelations("USA", -15)(state, c);
+                    HistoricalRelations(NationDataIds.Usa, -15)(state, c);
                 }),
-            ], (state, c) => Js.Truthy(c.Get("civ")) && Events.Alive(state, "USA") && Events.Alive(state, "GBR"));
+            ], (state, c) => Js.Truthy(c.Get("civ")) && Events.Alive(state, NationDataIds.Usa) && Events.Alive(state, NationDataIds.Gbr));
     }
 
     private static void FoundZollverein(State state, JsObject country)
