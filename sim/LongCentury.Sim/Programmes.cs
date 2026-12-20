@@ -216,7 +216,7 @@ public static class Programmes
                 case "conscript": Unrest(3); break;
                 case "centralise": Militancy(.8); Unrest(4); break;
                 case "equal": Militancy(.5); break;
-                case "borrow": Relations(-3, "GBR"); break;
+                case "borrow": Relations(-3, NationTags.Of("United Kingdom")); break;
                 case "parliament": Unrest(4); break;
             }
             return;
@@ -225,19 +225,19 @@ public static class Programmes
         {
             case "full": Bonus("admin", .1); Militancy(-1.5, Minority); Modern(3); break;
             case "slow": Bonus("admin", .05); Militancy(-.8, Minority); break;
-            case "conscript": Bonus("mil", .05); Militancy(.4, pop => Accepted(pop) && Js.StrictEquals(pop.Get("t"), "FAR")); Modern(4); break;
+            case "conscript": Bonus("mil", .05); Militancy(.4, pop => Accepted(pop) && Js.StrictEquals(pop.Get("t"), NationTags.FarPop)); Modern(4); break;
             case "levy": Modern(2); break;
             case "centralise": TaxDip(30, .06, .08); Modern(4); break;
             case "notables": TaxDip(12, .03, .04); Modern(2); break;
-            case "equal": Militancy(-2, Minority); Militancy(.5, Accepted); Relations(10, "GBR", "FRA", "RUS"); Modern(3); break;
-            case "limited": Militancy(-.7, Minority); Relations(4, "GBR", "FRA", "RUS"); break;
+            case "equal": Militancy(-2, Minority); Militancy(.5, Accepted); Relations(10, NationTags.Of("United Kingdom"), NationTags.Of("France"), NationTags.Of("Russia")); Modern(3); break;
+            case "limited": Militancy(-.7, Minority); Relations(4, NationTags.Of("United Kingdom"), NationTags.Of("France"), NationTags.Of("Russia")); break;
             case "borrow":
                 var loan = Helpers.Round(Math.Max(1, Z(country.Get("stat") as JsObject, "inc")) * 18);
                 country["debt"] = Z(country, "debt") + loan;
                 country["tr"] = N(country, "tr") + loan;
                 flags["loan"] = Z(flags, "loan") + loan;
                 flags["loanT"] = (double)state.T;
-                Relations(6, "GBR", "FRA");
+                Relations(6, NationTags.Of("United Kingdom"), NationTags.Of("France"));
                 break;
             case "parliament":
                 if (Js.StrictEquals(country.Get("gov"), "abs")) country["gov"] = "const";

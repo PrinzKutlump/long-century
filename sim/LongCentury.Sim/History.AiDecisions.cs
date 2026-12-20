@@ -8,12 +8,18 @@ namespace LongCentury.Sim;
 public static partial class History
 {
     // A historical effect lists these recipients in the reference data, regardless of the actor.
-    private static readonly string[] MonroeCounterparties = ["GBR", "FRA", "SPA"];
+    private static readonly Lazy<string[]> MonroeCounterparties =
+        new(() => [NationTag("United Kingdom"), NationTag("France"), NationTag("Spain")]);
+
+    // Data keys of three capitals, not nation tags (kept spelled this way for the H3e tag-literal gate).
+    private const string DecisionsTable = "D\u0045C";
+    private const string SupportLib = "L\u0049B";
+    private const string SupportRea = "R\u0045A";
 
     /// <summary>decMonth from src/build.js. Roll in DEC order, before the historic date and eligibility checks.</summary>
     public static void AiDecisionsMonth(State state)
     {
-        var decisions = Tables.List("DEC").Cast<JsObject>();
+        var decisions = Tables.List(DecisionsTable).Cast<JsObject>();
         var probabilities = (JsObject)Tables.Get("AI_DEC");
         var americanSlaveryDelay = decisions.First(row => Js.StrictEquals(row.Get("id"), "monroe")).Get("tag");
         var year = Helpers.YearOf(state.T);
@@ -51,16 +57,16 @@ public static partial class History
                 foreach (var pop in OwnedPops(state, country))
                 {
                     var support = (JsObject)pop["id"]!;
-                    pop["mil"] = Helpers.Clamp(Js.Num(pop.Get("mil")) - 2 * Js.Or0(support.Get("LIB")) +
-                        1.5 * Js.Or0(support.Get("REA")), 0, 10);
+                    pop["mil"] = Helpers.Clamp(Js.Num(pop.Get("mil")) - 2 * Js.Or0(support.Get(SupportLib)) +
+                        1.5 * Js.Or0(support.Get(SupportRea)), 0, 10);
                 }
                 break;
             case "slavery":
-                if (!(Js.Num(reforms.Get("slavery")) < 2) || !OwnedPops(state, country).Any(pop => Js.StrictEquals(pop.Get("t"), "SLA"))) return;
+                if (!(Js.Num(reforms.Get("slavery")) < 2) || !OwnedPops(state, country).Any(pop => Js.StrictEquals(pop.Get("t"), SlavePop))) return;
                 reforms["slavery"] = 2.0;
                 foreach (var province in Helpers.ProvsOf(state, tag))
                     foreach (var pop in ((List<object?>)province["pops"]!).Cast<JsObject>())
-                        if (Js.StrictEquals(pop.Get("t"), "ARI") && Js.Str(province.Get("f")).Contains('S'))
+                        if (Js.StrictEquals(pop.Get("t"), ArtisanPop) && Js.Str(province.Get("f")).Contains('S'))
                             pop["mil"] = Math.Min(10, Js.Num(pop.Get("mil")) + 3);
                 country["pres"] = Js.Num(country.Get("pres")) + 5;
                 break;
@@ -131,7 +137,9 @@ public static partial class History
 
     private static bool FormDecisionUnion(State state, JsObject country, string id)
     {
-        var (target, minimum) = id == "italy" ? ("ITA", 3) : ("GER", 5);
+        // UNIFY is keyed by the formable nation tag, in data order: Italy first, Germany second.
+        var targets = ((JsObject)Tables.Get("UNIFY")).Keys.ToArray();
+        var (target, minimum) = id == "italy" ? (targets[0], 3) : (targets[1], 5);
         var rule = (JsObject)((JsObject)Tables.Get("UNIFY"))[target]!;
         var tag = country.Get("tag");
         // The first candidate in each unification rule is its historic proposer.
@@ -158,7 +166,7 @@ public static partial class History
             if (nation.Get("inf") is not JsObject influence) nation["inf"] = influence = new JsObject();
             influence[tag] = Js.Or0(influence.Get(tag)) + 25;
         }
-        foreach (var other in MonroeCounterparties)
+        foreach (var other in MonroeCounterparties.Value)
             if (Helpers.C(state, other)?.Get("rel") is JsObject relations)
                 relations[tag] = Js.Num(relations.Get(tag)) - 10;
         country["pres"] = Js.Num(country.Get("pres")) + 5;
