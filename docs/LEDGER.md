@@ -450,3 +450,10 @@ Rules: docs/DEV_WORKFLOW.md section 'Feature ledger'. Done rows stay forever for
 | B412 | Build plan v1 REL3: Cliopatria credit in game | unverified | from build-plan-v1, 19 Dec 2026 |  |
 | B413 | Port speed script fix: export LC_BUILD, record C# ms/month and ratio (PR for #1415, B306) | unverified | from owner 20 Dec 2026 'yes pl fix it'; coordinator relay |  |
 | B414 | ProvsOf owner index: speed only, seed-7 hash unchanged (ticket from #1411 / #1415) | unverified | from thread speed 20 Dec 2026 |  |
+| B415 | Build plan v1 H3d4: nation tags in History.cs and History.AiDecisions.cs to data (no behaviour change) | unverified | from planner thread, 20 Dec 2026 (OpenCode night run) |  |
+| B416 | Build plan v1 H3d5: nation tags in NewGameBuild.cs and NewGameStart.cs to data | unverified | from planner thread, 20 Dec 2026 |  |
+| B417 | Build plan v1 H3d6: nation tags in Regional.cs and Events.UnificationCards.cs to data | unverified | from planner thread, 20 Dec 2026 |  |
+| B418 | Build plan v1 H3d7: nation tags in History.FinalDecisions.cs and History.LateDecisions.cs to data | unverified | from planner thread, 20 Dec 2026 |  |
+| B419 | Build plan v1 H3d8: nation tags in politics and history political, financial and land revenue files to data | unverified | from planner thread, 20 Dec 2026 |  |
+| B420 | Build plan v1 H3d9: nation tags in domestic cards, military, programmes and projects files to data | unverified | from planner thread, 20 Dec 2026 |  |
+| B421 | Build plan v1 H3d10: nation tags in the small sim files (war, diplomacy, theatre, modern, great war, bonuses, research, state) to data | unverified | from planner thread, 20 Dec 2026 |  |
