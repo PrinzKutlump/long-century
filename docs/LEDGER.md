@@ -457,3 +457,4 @@ Rules: docs/DEV_WORKFLOW.md section 'Feature ledger'. Done rows stay forever for
 | B419 | Build plan v1 H3d8: nation tags in politics and history political, financial and land revenue files to data | unverified | from planner thread, 20 Dec 2026 |  |
 | B420 | Build plan v1 H3d9: nation tags in domestic cards, military, programmes and projects files to data | unverified | from planner thread, 20 Dec 2026 |  |
 | B421 | Build plan v1 H3d10: nation tags in the small sim files (war, diplomacy, theatre, modern, great war, bonuses, research, state) to data | unverified | from planner thread, 20 Dec 2026 |  |
+| B427 | Coord gates: /claim refuses tickets not Ready or paused, blocked, needs-owner or with open Depends on; plan IDs checked against MASTER_PLAN; audit checks owner requests; seed-7 hash and test lines on every sim/, src/, godot/ PR | unverified | from owner card 'Fix all three gaps', 20 Dec 2026 |  |

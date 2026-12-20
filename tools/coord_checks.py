@@ -11,6 +11,17 @@ OVERLAP_OK_RE = re.compile(r"^\s*\**Overlap-approved\**\s*:\s*yes\b", re.I | re.
 # The audit warns when the ready pool is smaller than the number of workers. Override with env COORD_WORKERS (integer).
 WORKERS = int(os.environ.get("COORD_WORKERS", 9))
 PAUSED = ("paused:js", "paused:port-first")
+NEEDS_OWNER_LABEL = "needs-owner"
+# `Ledger: A5` in a body, or the issue form's "### Ledger" heading followed by its answer (B427: moved here from coord.py)
+LEDGER_RE = re.compile(r"^\s*(?:\**Ledger\**\s*:|###\s*Ledger\s*\n+)\s*(?:Ledger\s*:\s*)?(.+)$", re.I | re.M)
+ID_RE = re.compile(r"\b([AB]\d{1,3})\b")
+PLAN_LINE_RE = re.compile(r"^\s*\**Ledger\**\s*:\s*plan\b(.*)$", re.I | re.M)  # `Ledger: plan GD17`
+# Owner request issues open on 20 Dec 2026 that may skip the ledger-row or plan-ID rule. None were open, so the list is empty.
+OWNER_ASK_GRANDFATHERED = frozenset()
+CODE_DIRS = ("sim/", "src/", "godot/")  # a PR changing these needs the seed-7 hash lines and a test line (B427)
+HASH_BEFORE_RE = re.compile(r"State hash, seed 7, before\s*:\s*(?!<)\S", re.I)
+HASH_AFTER_RE = re.compile(r"State hash, seed 7, after\s*:\s*(?!<)\S", re.I)
+LOCAL_TEST_RE = re.compile(r"^\s*[-*]?\s*\**Local\**\s*:\s*(?!<)\S", re.I | re.M)  # template: `- Local: <command and result>`
 
 
 def labels(issue):
@@ -94,6 +105,64 @@ def ready_pool(tickets, open_numbers, pr_linked, claimed_files):
     return pool
 
 
+def dependency_numbers(issue):
+    """Every issue number named on the ticket's `Depends on:` line."""
+    m = DEPS_RE.search(issue.get("body") or "")
+    return [int(n) for n in re.findall(r"#(\d+)", m.group(1))] if m else []
+
+
+def claim_refusal(issue, open_dep_numbers):
+    """Why /claim must refuse this ticket, or None. open_dep_numbers: the Depends on numbers that are still open."""
+    ls = labels(issue)
+    if "ready" not in ls:
+        return "the ticket is not labelled `ready`"
+    paused = sorted(l for l in ls if l.startswith("paused:"))
+    if paused:
+        return "the ticket is labelled " + ", ".join(f"`{l}`" for l in paused)
+    if "blocked" in ls:
+        return "the ticket is labelled `blocked`"
+    if NEEDS_OWNER_LABEL in ls:
+        return "the ticket is labelled `needs-owner` and waits for the owner"
+    deps = open_blockers(issue, open_dep_numbers)
+    if deps:
+        return "the ticket depends on open " + ", ".join(f"#{n}" for n in deps)
+    return None
+
+
+def plan_id(body):
+    """The ID after `Ledger: plan` in a body, without decoration; "" when there is no such line."""
+    m = PLAN_LINE_RE.search(body or "")
+    words = m.group(1).split() if m else []
+    return words[0].strip("`*_.,;:()") if words else ""
+
+
+def plan_id_in(plan_text, pid):
+    """True when pid appears as a whole token (GD17 does not match GD170 or GD17c) in the plan text."""
+    return bool(pid) and re.search(r"(?<![A-Za-z0-9])" + re.escape(pid) + r"(?![A-Za-z0-9])", plan_text or "") is not None
+
+
+def ask_has_home(body, known_ids, plan_text):
+    """An owner request is placed when its Ledger line names a known ledger row or a plan ID in the plan."""
+    m = LEDGER_RE.search(body or "")
+    if m and set(ID_RE.findall(m.group(1))) & set(known_ids):
+        return True
+    return plan_id_in(plan_text, plan_id(body))
+
+
+def code_pr_problems(body, paths):
+    """A PR that changes sim/, src/ or godot/ needs both seed-7 hash lines and a test line. Docs-only PRs pass."""
+    if not any(p.startswith(CODE_DIRS) for p in paths):
+        return []
+    out = []
+    if not HASH_BEFORE_RE.search(body or ""):
+        out.append("changes sim/, src/ or godot/ but the body has no `State hash, seed 7, before:` line with a value")
+    if not HASH_AFTER_RE.search(body or ""):
+        out.append("changes sim/, src/ or godot/ but the body has no `State hash, seed 7, after:` line with a value")
+    if not LOCAL_TEST_RE.search(body or ""):
+        out.append("changes sim/, src/ or godot/ but the body has no test line (`- Local: <command and result>`)")
+    return out
+
+
 def command_text(text):
     """First line of a comment with markdown decoration removed, so `**/release**` or a leading space still count."""
     lines = (text or "").strip().splitlines()
@@ -125,5 +194,33 @@ def selftest():
     assert ready_pool([t(16, "", ["ready"])], set(), set(), set()) == [], "no Files line: not counted"
     assert file_overlaps([t(20, "Files: q.py", ["claimed"])], {7: {"ticket": None, "files": {"q.py"}}}) == \
         ["#20 and PR #7 share q.py"]
+    # B427: /claim refusals, in order: not ready, paused, blocked, needs-owner, open Depends on; a clean ready ticket passes
+    assert "not labelled `ready`" in claim_refusal(t(30, "", ["ticket"]), set())
+    assert "paused:port-first" in claim_refusal(t(31, "", ["ticket", "ready", "paused:port-first"]), set())
+    assert "paused:js" in claim_refusal(t(31, "", ["ticket", "ready", "paused:js"]), set())
+    assert "`blocked`" in claim_refusal(t(32, "", ["ticket", "ready", "blocked"]), set())
+    assert "needs-owner" in claim_refusal(t(33, "", ["ticket", "ready", "needs-owner"]), set())
+    assert "#751" in claim_refusal(t(34, "Depends on: #751", ["ticket", "ready"]), {751})
+    assert claim_refusal(t(35, "Depends on: #751 (merged)", ["ticket", "ready"]), set()) is None
+    assert claim_refusal(t(36, "Files: a.py", ["ticket", "ready", "p1", "model:haiku"]), set()) is None
+    assert dependency_numbers(t(37, "**Depends on:** #5 and #6")) == [5, 6]
+    # plan IDs: a whole token only; GD17 is not GD170 or GD17c
+    assert plan_id("Ledger: plan GD17\nFiles: a.py") == "GD17"
+    assert plan_id("Ledger: plan `GD17`.") == "GD17"
+    assert plan_id("Ledger: B12") == "" and plan_id("") == ""
+    assert plan_id_in("| PF | GD17 | x |", "GD17") and not plan_id_in("| PF | GD170 |", "GD17")
+    assert not plan_id_in("| PF | GD17c |", "GD17") and not plan_id_in("anything", "")
+    # owner requests need a ledger row or a plan ID
+    assert ask_has_home("Ledger: B412", {"B412"}, "")
+    assert not ask_has_home("Ledger: B999", {"B412"}, "")
+    assert ask_has_home("Ledger: plan PF", set(), "| PF | GD17 |")
+    assert not ask_has_home("no link at all", {"B412"}, "| PF | GD17 |")
+    # code PRs: hash lines and a test line; docs-only PRs pass; template placeholders do not count
+    good = "State hash, seed 7, before: abc\nState hash, seed 7, after: abc\n- Local: python3 tools/coord.py --selftest, ok\n"
+    assert code_pr_problems(good, ["sim/LongCentury.Sim/Foo.cs"]) == []
+    assert code_pr_problems("docs only", ["docs/x.md"]) == []
+    assert len(code_pr_problems(good.replace("before: abc", "before: <hash>"), ["godot/a.gd"])) == 1
+    assert len(code_pr_problems("", ["src/x.js"])) == 3
+    assert code_pr_problems(good, ["godot/a.gd"]) == []
     print("selftest ok")
     return 0
