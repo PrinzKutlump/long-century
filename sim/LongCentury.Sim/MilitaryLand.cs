@@ -171,7 +171,7 @@ public static partial class Military
     }
 
     private static string LandArmyTag(JsObject army) =>
-        Js.Truthy(army.Get("reb")) ? "REB" : Js.Str(army.Get("o"));
+        Js.Truthy(army.Get("reb")) ? NationTags.Rebels : Js.Str(army.Get("o"));
 
     public static string? LandRetreatDestination(State state, JsObject army, string from)
     {
@@ -184,7 +184,7 @@ public static partial class Military
             var province = Helpers.P(state, next)!;
             if (Js.Truthy(province.Get("waste"))) continue;
             var controller = province["ctl"] as string ?? "";
-            if (Js.Truthy(army.Get("reb")) ? controller != "REB" : !FriendlyLand(state, tag, controller)) continue;
+            if (Js.Truthy(army.Get("reb")) ? controller != NationTags.Rebels : !FriendlyLand(state, tag, controller)) continue;
             var enemy = armies.Any(other => Js.StrictEquals(other.Get("loc"), next) &&
                 War.Hostile(state, tag, LandArmyTag(other)));
             var score = (enemy ? -50 : 0) + (controller == tag ? 10 : 0) + Helpers.Rng(state);
@@ -287,13 +287,13 @@ public static partial class Military
     public static void ApplyLandCasualties(State state, string tag, double casualties)
     {
         var country = Helpers.C(state, tag);
-        if (tag == "REB" || country is null || casualties <= 0) return;
+        if (tag == NationTags.Rebels || country is null || casualties <= 0) return;
         var population = ((JsObject)country["stat"]!).Get("pop");
         var divisor = Math.Max(100, (Js.Truthy(population) ? Num(population) : 1) * .004);
         country["we"] = Math.Min(100, Num(country.Get("we")) + casualties / divisor * 2);
         var soldiers = Helpers.ProvsOf(state, tag)
             .SelectMany(province => ((List<object?>)province["pops"]!).Cast<JsObject>())
-            .Where(pop => Js.StrictEquals(pop.Get("t"), "SOL")).ToArray();
+            .Where(pop => Js.StrictEquals(pop.Get("t"), NationTags.SolPop)).ToArray();
         var pool = soldiers.Sum(pop => Num(pop.Get("n")));
         if (pool <= 0) return;
         foreach (var pop in soldiers)
