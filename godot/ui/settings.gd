@@ -2,7 +2,7 @@ extends Control
 
 ## Port of the JavaScript settings sheet (GD24b and GD24c).
 ## The cheat row appears only in test builds and only when the host supplies the
-## ExecCommand adapter, so a release build and a bare scene show no cheat.
+## ExecCommand adapter; the C# cheat command is compiled out of Release builds.
 
 signal closed
 
