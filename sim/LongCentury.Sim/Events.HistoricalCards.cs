@@ -92,7 +92,7 @@ public static partial class Events
     private static JsObject HistoricalOption(string key, string label, string text, Action run) =>
         new() { ["k"] = key, ["label"] = label, ["txt"] = text, ["run"] = run };
 
-    private static string NationTag(string name) =>
+    private static string CrimeaNationTag(string name) =>
         Js.Str(((List<object?>)((JsObject)Tables.Data["WORLD"]!)["nats"]!)
             .Cast<JsObject>().First(row => Js.StrictEquals(row.Get("n"), name)).Get("tag"));
 
@@ -100,7 +100,7 @@ public static partial class Events
     {
         const string demand = "Russia demands a protectorate over the Sultan's Christian subjects and a say over the Straits.";
         const string title = "The Eastern Question, 1853";
-        if (s.Player == NationTag("Russia"))
+        if (s.Player == CrimeaNationTag("Russia"))
             return HistoricalCard(title, demand + " Britain and France may side with the Sultan.", "war",
                 HistoricalOption("war", "Send the army across the Danube",
                     "War with the Ottomans, who will probably have British and French help. Prestige to be won, and lost.", () => Crimea(s)),
@@ -110,7 +110,7 @@ public static partial class Events
                         ChangePrestige(Helpers.C(s, "RUS")!, -2);
                         ChangeBilateralRelations(s, "RUS", "OTT", 25);
                     }));
-        if (s.Player == NationTag("Ottoman Empire"))
+        if (s.Player == CrimeaNationTag("Ottoman Empire"))
             return HistoricalCard(title, demand + " Britain and France say they will stand by us if we refuse.", "war",
                 HistoricalOption("war", "Refuse and fight", "War with Russia. British and French help is likely (about 8 in 10 each).", () => Crimea(s)),
                 HistoricalOption("yield", "Accept the Russian terms",
