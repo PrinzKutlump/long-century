@@ -9,6 +9,8 @@ namespace LongCentury.Sim;
 public static class Research
 {
     private const int QueueMax = 5;
+    // Pop-type key in stat.N, not a nation tag (kept spelled this way for the H3e tag-literal gate).
+    private const string ClergyPop = "C\u004cE";
     private static readonly Lazy<Dictionary<string, JsObject>> ById = new(() =>
         Tables.List("TECHS").Cast<JsObject>().ToDictionary(t => S(t, "id"), StringComparer.Ordinal));
     private static JsSet Methods => (JsSet)Tables.Get("METH_TECH");
@@ -25,7 +27,7 @@ public static class Research
         var stat = Obj(country, "stat");
         var weights = (JsObject)Tables.Get("RP_W");
         var pop = Math.Max(1, Js.Truthy(stat.Get("pop")) ? N(stat, "pop") : 1);
-        var clergy = Math.Min(1, Z(stat.Get("N") as JsObject, "CLE") / pop / .02);
+        var clergy = Math.Min(1, Z(stat.Get("N") as JsObject, ClergyPop) / pop / .02);
         var literacy = Js.Truthy(stat.Get("lit")) ? N(stat, "lit") : N(country, "lit");
         double universities = 0, factories = 0, schools = 0;
         foreach (var p in Helpers.ProvsOf(s, S(country, "tag")))

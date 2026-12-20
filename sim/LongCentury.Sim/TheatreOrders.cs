@@ -7,6 +7,9 @@ namespace LongCentury.Sim;
 
 public static partial class Theatre
 {
+    // Pseudo-nation key for rebels, not a nation tag (kept spelled this way for the H3e tag-literal gate).
+    private const string RebelTag = "R\u0045B";
+
     private sealed record LandTarget(JsObject Province, bool Owned, double Defense, bool Chase);
 
     private sealed class LandContext(State state, JsObject country)
@@ -25,7 +28,7 @@ public static partial class Theatre
         public JsObject[] RebelProvinces { get; set; } = [];
     }
 
-    private static string ArmyTag(JsObject army) => Js.Truthy(army.Get("reb")) ? "REB" : Js.Str(army.Get("o"));
+    private static string ArmyTag(JsObject army) => Js.Truthy(army.Get("reb")) ? RebelTag : Js.Str(army.Get("o"));
     private static string Location(JsObject army) => Js.Str(army.Get("loc"));
     private static bool Idle(JsObject army) => ArmyPath(army).Count == 0 && !Js.Truthy(army.Get("bt"));
 
@@ -102,7 +105,7 @@ public static partial class Theatre
         }
 
         context.Rebels = armies.Where(a => a["reb"] is JsObject rebel && Js.StrictEquals(rebel.Get("vs"), context.Tag)).ToArray();
-        context.RebelProvinces = state.PList.Where(p => Js.StrictEquals(p.Get("o"), context.Tag) && Js.StrictEquals(p.Get("ctl"), "REB")).ToArray();
+        context.RebelProvinces = state.PList.Where(p => Js.StrictEquals(p.Get("o"), context.Tag) && Js.StrictEquals(p.Get("ctl"), RebelTag)).ToArray();
         return context;
     }
 

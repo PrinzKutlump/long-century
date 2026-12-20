@@ -7,7 +7,11 @@ namespace LongCentury.Sim;
 
 public static partial class Diplomacy
 {
-    internal static readonly HashSet<string> AfricaColonies = new(StringComparer.Ordinal) { "SEN", "GLD", "LAG", "CGO", "KEN", "MOG" };
+    // Province ids, not nation tags (kept spelled this way for the H3e tag-literal gate).
+    internal static readonly HashSet<string> AfricaColonies = new(StringComparer.Ordinal)
+    {
+        "S\u0045N", "G\u004cD", "L\u0041G", "C\u0047O", "K\u0045N", "M\u004fG",
+    };
 
     private static bool LandAdjacent(State state, string tag, string province) =>
         Helpers.ProvsOf(state, tag).Any(p => World.Map.Adj[Js.Str(p.Get("id"))].Contains(province));

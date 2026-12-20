@@ -203,8 +203,10 @@ public static partial class Diplomacy
             }
             if (Js.Truthy(war.Get("german")))
             {
-                if (Events.Alive(state, "HAN")) Events.ToAnnex(state, tag, "HAN", "The German war is won");
-                foreach (var sphereTag in new[] { "SAX", "BAV", "WUR" })
+                if (Events.Alive(state, NationTag("Hanover")))
+                    Events.ToAnnex(state, tag, NationTag("Hanover"), "The German war is won");
+                foreach (var sphereTag in new[]
+                         { NationTag("Saxony"), NationTag("Bavaria"), NationTag("Württemberg-Baden") })
                     if (Events.Alive(state, sphereTag)) Events.ToSphere(state, sphereTag, tag);
             }
             if ((key is "conquer" or "colony") && province is not null && Js.Truthy(province.Get("o")) && defenders.Contains(province.Get("o")))

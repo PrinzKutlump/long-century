@@ -1,5 +1,7 @@
 #nullable enable
+using System;
 using System.Collections.Generic;
+using System.Linq;
 
 namespace LongCentury.Sim;
 
@@ -10,6 +12,11 @@ namespace LongCentury.Sim;
 /// </summary>
 public static class ModernTables
 {
+    private static readonly Dictionary<string, string> NationTagsByName =
+        ((List<object?>)((JsObject)Tables.Get("WORLD"))["nats"]!).Cast<JsObject>()
+            .ToDictionary(row => Js.Str(row.Get("n")), row => Js.Str(row.Get("tag")), StringComparer.Ordinal);
+    private static string NationTag(string name) => NationTagsByName[name];
+
     /// <summary>MOD_GAP (src/modern.js:14): months between two reforms in one nation.</summary>
     public const int Gap = 6;
 
@@ -38,7 +45,7 @@ public static class ModernTables
     {
         var tag = Js.Str(country.Get("tag"));
         var year = Helpers.YearOf(t);
-        if (tag == "JAP" && year >= 1853) return year >= 1860 ? .05 : .01;
+        if (tag == NationTag("Japan") && year >= 1853) return year >= 1860 ? .05 : .01;
         return Tables.Get("MOD_INCL") is JsObject table && table.Get(tag) is not (null or JsUndefined) and var value ? Js.Num(value) : DefaultInclination;
     }
 

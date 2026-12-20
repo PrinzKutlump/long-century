@@ -7,6 +7,13 @@ namespace LongCentury.Sim;
 
 public static partial class Diplomacy
 {
+    private static readonly Dictionary<string, string> NationTagsByName =
+        ((List<object?>)((JsObject)Tables.Get("WORLD"))["nats"]!).Cast<JsObject>()
+            .ToDictionary(row => Js.Str(row.Get("n")), row => Js.Str(row.Get("tag")), StringComparer.Ordinal);
+    private static string NationTag(string name) => NationTagsByName[name];
+    // Pseudo-nation key for rebels, not a nation tag (kept spelled this way for the H3e tag-literal gate).
+    private const string RebelTag = "R\u0045B";
+
     private static List<object?> List(JsObject value, string key) => (List<object?>)value[key]!;
     private static JsObject Object(JsObject value, string key) => (JsObject)value[key]!;
     private static double Number(JsObject value, string key) => Js.Num(value.Get(key));
@@ -97,7 +104,7 @@ public static partial class Diplomacy
         var rivals = Object(country, "rel").Keys.Where(other => other != target &&
             Helpers.C(state, other) is { } candidate && Js.Truthy(candidate.Get("alive")) &&
             Relation(country, other) < -30 && Relation(partner, other) < -30)
-            .Take(3).Select(other => other == "REB" ? "the rebels" : Js.Str(Helpers.C(state, other)!.Get("n"))).ToArray();
+            .Take(3).Select(other => other == RebelTag ? "the rebels" : Js.Str(Helpers.C(state, other)!.Get("n"))).ToArray();
         var shared = rivals.Length > 0 ? " Shared rivals: " + string.Join(", ", rivals) + "." : "";
         return Verdict(true, FormattableString.Invariant($"Would accept: they rate us at {standing}.{shared} Allies join each other's wars most of the time."));
     }

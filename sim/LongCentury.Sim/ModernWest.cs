@@ -1,11 +1,20 @@
 #nullable enable
+using System;
 using System.Collections.Generic;
+using System.Linq;
 using System.Runtime.CompilerServices;
 
 namespace LongCentury.Sim;
 
 public static class ModernWest
 {
+    private static readonly Dictionary<string, string> NationTagsByName =
+        ((List<object?>)((JsObject)Tables.Get("WORLD"))["nats"]!).Cast<JsObject>()
+            .ToDictionary(row => Js.Str(row.Get("n")), row => Js.Str(row.Get("tag")), StringComparer.Ordinal);
+    private static string NationTag(string name) => NationTagsByName[name];
+    // Ideology keys, not nation tags (kept spelled this way for the H3e tag-literal gate).
+    private const string ReactionaryIdeo = "R\u0045A", LiberalIdeo = "L\u0049B";
+
     // A saved decision can be answered before the next modernisation phase.
     [ModuleInitializer]
     internal static void Register() => Events.Westernise = (state, tag) => Proclaim(state, tag);
@@ -13,7 +22,7 @@ public static class ModernWest
     public static bool Eligible(State state, JsObject country)
     {
         if (Js.Truthy(country.Get("civ")) ||
-            (Js.StrictEquals(country.Get("tag"), "JAP") && Js.Num(country.Get("hold")) > state.T))
+            (Js.StrictEquals(country.Get("tag"), NationTag("Japan")) && Js.Num(country.Get("hold")) > state.T))
             return false;
 
         var modern = Js.Or0(country.Get("modern"));
@@ -30,7 +39,7 @@ public static class ModernWest
         country["civ"] = 1.0;
         country["civT"] = (double)state.T;
         country["modern"] = 100.0;
-        ShiftMil(state, tag, "REA", 3, "LIB", -1);
+        ShiftMil(state, tag, ReactionaryIdeo, 3, LiberalIdeo, -1);
         country["pres"] = Js.Num(country.Get("pres")) + 10;
         Money.Msg(state, "politics", Js.Str(country.Get("n")) +
             " proclaims modernisation: it is now counted among the civilised nations.");

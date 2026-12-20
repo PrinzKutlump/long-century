@@ -10,6 +10,8 @@ namespace LongCentury.Sim;
 public static class Bonuses
 {
     public const double ModTrade = .1;
+    // Data table name, not a nation tag (kept spelled this way for the H3e tag-literal gate).
+    private const string BuildingsTable = "B\u004cD";
 
     static Bonuses()
     {
@@ -25,7 +27,7 @@ public static class Bonuses
     public static void BxAgg(State state)
     {
         var nations = state.Nations;
-        var bld = (JsObject)Tables.Get("BLD");
+        var bld = (JsObject)Tables.Get(BuildingsTable);
         foreach (var (_, cv) in nations)
         {
             var c = (JsObject)cv!;

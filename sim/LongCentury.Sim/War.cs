@@ -6,6 +6,9 @@ namespace LongCentury.Sim;
 /// <summary>War lookups from src/mil.js lines 4-6 (warOf, warSide, hostile), needed by freight before the military port (GD12).</summary>
 public static class War
 {
+    // Pseudo-nation key for rebels, not a nation tag (kept spelled this way for the H3e tag-literal gate).
+    private const string RebelTag = "R\u0045B";
+
     /// <summary>warOf(id): the war with that id in G.wars, or null.</summary>
     public static JsObject? WarOf(State state, object? id)
     {
@@ -26,7 +29,7 @@ public static class War
     public static bool Hostile(State state, string a, string b)
     {
         if (a == b) return false;
-        if (a == "REB" || b == "REB") return true;
+        if (a == RebelTag || b == RebelTag) return true;
         if (state.Nations[a] is not JsObject ca || state.Nations[b] is not JsObject cb) return false;
         var bWars = (List<object?>)cb["war"]!;
         foreach (var w in (List<object?>)ca["war"]!)

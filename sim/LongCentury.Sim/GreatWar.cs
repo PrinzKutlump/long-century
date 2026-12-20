@@ -1,4 +1,5 @@
 #nullable enable
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Runtime.CompilerServices;
@@ -8,9 +9,13 @@ namespace LongCentury.Sim;
 /// <summary>The July Crisis outbreak and intervention decisions.</summary>
 public static class GreatWar
 {
+    private static readonly Dictionary<string, string> NationTagsByName =
+        ((List<object?>)((JsObject)Tables.Get("WORLD"))["nats"]!).Cast<JsObject>()
+            .ToDictionary(row => Js.Str(row.Get("n")), row => Js.Str(row.Get("tag")), StringComparer.Ordinal);
+    private static string NationTag(string name) => NationTagsByName[name];
     private const string OutbreakEvent = "july1914";
-    private const string Target = "SER";
-    private const string Mediator = "RUS";
+    private static readonly string Target = NationTag("Serbia");
+    private static readonly string Mediator = NationTag("Russia");
     private const double ExitWear = 65;
 
 #pragma warning disable CA2255
