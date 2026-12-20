@@ -236,6 +236,24 @@ Templates cover the rest: German and Italian minors, Balkan nations (awakening a
 
 Calibration: forecast error at 3 and 12 months, Brier score by probability band, compared with "always wait" and the old heuristics on held-out seeds.
 
+### AI1 evaluator review against this section (decision note, 21 Dec 2026)
+
+Reviewed `NationActions.Evaluate` (`sim/LongCentury.Sim/NationActions.cs:63-117`) against steps 1-5 above. The callable
+core is ported (B273, GD33): it adds the explicit `wait` baseline (`:73-76`), filters legal actions with unique ids,
+bounds 64 actions and 16 replies, scores the five metrics over short/medium/long horizons (`:56-57,77-101`), chooses
+each reply that maximises the rival's weighted score (`:86-94`), sums actor effects and the reply effects, and returns
+the sorted options, pick, runner-up and reversal utility gap with tie winner (`:103-116`). Checks reject non-finite
+payoffs or weights (`:137-147`). These match the deterministic and reporting parts of steps 1-5.
+
+Gaps to close when B273 is wired by the AI2 tickets: there is no cheap-candidate shortlist or natural-unit-to-utility
+translation inside the evaluator (callers supply effects and weights); bargains use one deterministic best legal reply,
+not expected utility over accept, counter, defer and refuse; `NationEvaluation` has no decisive-assumption text and no
+decision-state cache/invalidation; and nothing in the game or decision sheet calls the evaluator yet
+(`NationActions.cs:51-53`), while `Ai.cs`, `ModernAi.cs`, `DiplomacyGuaranteeAi.cs` and `TheatreEvaluation.cs` still
+use their own heuristics. Decision: keep `NationActions.Evaluate` as the single evaluator core for the AI2 wiring, do
+not add a second evaluator, and add the shortlist, bargain, narrative and cache pieces in follow-up work after AI2a-AI2c;
+calibration remains the acceptance gate for that work. This note changes no code.
+
 ## 11. Interface and dashboard
 
 - **Deep simulation, few levers** (owner, 1 Dec 2026; plan rule 19): every page opens on a few controls, each a row of cost → lever → effect (money in, slider, projected result out), with the adviser's suggested position marked and Apply or Cancel only. Previews never draw from `rng()`. Every effect number opens its causes (CAUSE1); the full depth is one tap below. First pages: the budget sheet (UIR2) and the top bar (UIR3, five headline numbers with trends).
