@@ -13,7 +13,7 @@ public static class ModernWest
     public static bool Eligible(State state, JsObject country)
     {
         if (Js.Truthy(country.Get("civ")) ||
-            (Js.StrictEquals(country.Get("tag"), "JAP") && Js.Num(country.Get("hold")) > state.T))
+            (Js.StrictEquals(country.Get("tag"), War.Ids.Jap) && Js.Num(country.Get("hold")) > state.T))
             return false;
 
         var modern = Js.Or0(country.Get("modern"));
@@ -30,7 +30,7 @@ public static class ModernWest
         country["civ"] = 1.0;
         country["civT"] = (double)state.T;
         country["modern"] = 100.0;
-        ShiftMil(state, tag, "REA", 3, "LIB", -1);
+        ShiftMil(state, tag, War.Ids.Rea, 3, War.Ids.Lib, -1);
         country["pres"] = Js.Num(country.Get("pres")) + 10;
         Money.Msg(state, "politics", Js.Str(country.Get("n")) +
             " proclaims modernisation: it is now counted among the civilised nations.");

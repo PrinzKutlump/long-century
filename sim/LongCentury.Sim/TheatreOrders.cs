@@ -25,7 +25,7 @@ public static partial class Theatre
         public JsObject[] RebelProvinces { get; set; } = [];
     }
 
-    private static string ArmyTag(JsObject army) => Js.Truthy(army.Get("reb")) ? "REB" : Js.Str(army.Get("o"));
+    private static string ArmyTag(JsObject army) => Js.Truthy(army.Get("reb")) ? War.Ids.Reb : Js.Str(army.Get("o"));
     private static string Location(JsObject army) => Js.Str(army.Get("loc"));
     private static bool Idle(JsObject army) => ArmyPath(army).Count == 0 && !Js.Truthy(army.Get("bt"));
 
@@ -102,7 +102,7 @@ public static partial class Theatre
         }
 
         context.Rebels = armies.Where(a => a["reb"] is JsObject rebel && Js.StrictEquals(rebel.Get("vs"), context.Tag)).ToArray();
-        context.RebelProvinces = state.PList.Where(p => Js.StrictEquals(p.Get("o"), context.Tag) && Js.StrictEquals(p.Get("ctl"), "REB")).ToArray();
+        context.RebelProvinces = state.PList.Where(p => Js.StrictEquals(p.Get("o"), context.Tag) && Js.StrictEquals(p.Get("ctl"), War.Ids.Reb)).ToArray();
         return context;
     }
 

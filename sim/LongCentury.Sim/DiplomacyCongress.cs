@@ -28,7 +28,7 @@ public static partial class Diplomacy
         Helpers.C(state, tag) is { } country && !Js.Truthy(country.Get("ai"));
 
     private static string NationName(State state, string tag) =>
-        tag == "REB" ? "the rebels" : Helpers.C(state, tag) is { } country ? Js.Str(country.Get("n")) : tag;
+        tag == War.Ids.Reb ? "the rebels" : Helpers.C(state, tag) is { } country ? Js.Str(country.Get("n")) : tag;
 
     public static JsObject CongressContext(State state, JsObject attacker, JsObject defender, JsObject goal)
     {

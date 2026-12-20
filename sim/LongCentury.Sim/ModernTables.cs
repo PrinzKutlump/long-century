@@ -38,7 +38,7 @@ public static class ModernTables
     {
         var tag = Js.Str(country.Get("tag"));
         var year = Helpers.YearOf(t);
-        if (tag == "JAP" && year >= 1853) return year >= 1860 ? .05 : .01;
+        if (tag == War.Ids.Jap && year >= 1853) return year >= 1860 ? .05 : .01;
         return Tables.Get("MOD_INCL") is JsObject table && table.Get(tag) is not (null or JsUndefined) and var value ? Js.Num(value) : DefaultInclination;
     }
 

@@ -80,7 +80,8 @@ public sealed class State
     /// newGame(player,seed) (NG3, B261): builds the month-0 state in C# from the exported world data.
     /// <see cref="FromCore"/> stays for the parity tests that start from a JS dump.
     /// </summary>
-    public static State NewGame(int seed, string? player = "SWI") => NewGameBuild.NewGame(seed, player);
+    public static State NewGame(int seed) => NewGame(seed, War.Ids.Swi);
+    public static State NewGame(int seed, string? player) => NewGameBuild.NewGame(seed, player);
 
     /// <summary>
     /// The canonical core text of docs/PARITY.md: saveJSON() without modelRev, every "ext" key dropped. Same bytes as
