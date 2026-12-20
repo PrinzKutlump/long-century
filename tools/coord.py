@@ -18,8 +18,10 @@ import json, os, re, subprocess, sys, time
 from datetime import datetime, timedelta, timezone
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from coord_checks import (OVERLAP_OK_RE, PAUSED, WORKERS, claim_overlaps, command_text,  # noqa: E402
-                          file_overlaps, labels, prio, ready_pool, selftest, ticket_files)
+from coord_checks import (ID_RE, LEDGER_RE, OVERLAP_OK_RE, OWNER_ASK_GRANDFATHERED, PAUSED, WORKERS,  # noqa: E402
+                          ask_has_home, claim_overlaps, claim_refusal, code_pr_problems, command_text,
+                          dependency_numbers, file_overlaps, labels, plan_id, plan_id_in, prio, ready_pool,
+                          selftest, ticket_files)
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 REPO = os.environ.get("GITHUB_REPOSITORY", "PrinzKutlump/long-century")
@@ -34,9 +36,6 @@ STALE_NOTE = "**Stale claim**"
 GENERATED = {"docs/LEDGER.md", "docs/LEDGER.json", "docs/REPOMAP.md"}  # rebuilt by tools; shared edits are merge work, not overlap
 RELEASED_NOTE = "**Stale claim released automatically**"
 NEEDS_OWNER = "needs-owner"  # blocked work waiting for an owner decision (B114, QUE1)
-# `Ledger: A5` in a body, or the issue form's "### Ledger" heading followed by its answer
-LEDGER_RE = re.compile(r"^\s*(?:\**Ledger\**\s*:|###\s*Ledger\s*\n+)\s*(?:Ledger\s*:\s*)?(.+)$", re.I | re.M)
-ID_RE = re.compile(r"\b([AB]\d{1,3})\b")
 
 
 def gh(*args, data=None):
@@ -76,6 +75,26 @@ def ticket_ledger_ids(issue):
         head = re.split(r"[:\s]\s", issue["title"], maxsplit=1)[0]
         ids = set(ID_RE.findall(head))
     return ids
+
+
+def plan_text():
+    """docs/MASTER_PLAN.md, the list of plan IDs that `Ledger: plan <ID>` lines may name (B427). "" if missing."""
+    try:
+        return open(os.path.join(ROOT, "docs", "MASTER_PLAN.md"), encoding="utf-8").read()
+    except OSError:
+        return ""
+
+
+def open_issue_numbers(numbers):
+    """The numbers from `numbers` that are open issues or pull requests. A number that does not exist is not open."""
+    out = set()
+    for n in numbers:
+        try:
+            if gh(f"repos/{REPO}/issues/{n}").get("state") == "open":
+                out.add(n)
+        except SystemExit:
+            pass
+    return out
 
 
 def load_ledger():
@@ -396,15 +415,25 @@ def missing_ticket_labels(tickets):
 def cmd_audit():
     issues, prs, tickets, asks = gather()
     closed = [i for i in paged("issues?state=closed&per_page=100") if "pull_request" not in i and "ticket" in labels(i)]
-    no_ticket, no_row, bad_row, asks, inbox = gaps(load_ledger(), tickets, asks, closed)
+    ledger = load_ledger()
+    no_ticket, no_row, bad_row, asks, inbox = gaps(ledger, tickets, asks, closed)
     for r in no_ticket:
         print(f"GAP ledger {r['id']} ({r['status']}) has no ticket")
     for t in no_row:
         print(f"GAP ticket #{t['number']} names no ledger row")
     for t, ids in bad_row:
         print(f"GAP ticket #{t['number']} names unknown rows {ids}")
+    asks = [a for a in asks if a["number"] not in OWNER_ASK_GRANDFATHERED]
+    known, plan = {r["id"] for r in ledger}, plan_text()
     for a in asks:
         print(f"INTAKE owner-ask #{a['number']} {a['title']}")
+    # B427: an owner request must have a ledger row or a plan ID; a plan-linked ticket's ID must exist in the plan
+    homeless = [a for a in asks if not ask_has_home(a.get("body"), known, plan)]
+    for a in homeless:
+        print(f"GAP owner request #{a['number']} has no ledger row or plan ID (add `Ledger: <id>` or `Ledger: plan <ID>`)")
+    bad_plan = [t for t in tickets if plan_id(t.get("body")) and not plan_id_in(plan, plan_id(t.get("body")))]
+    for t in bad_plan:
+        print(f"GAP ticket #{t['number']} names plan ID {plan_id(t.get('body'))}, not found in docs/MASTER_PLAN.md")
     for f in inbox:
         print(f"INTAKE inbox {f}")
     missing = plan_ids_missing()
@@ -441,7 +470,7 @@ def cmd_audit():
     if len(pool) < WORKERS:
         print(f"WARN ready pool has {len(pool)} unblocked, unclaimed, file-disjoint port ticket(s) for {WORKERS} worker(s); "
               f"keep at least {WORKERS} so workers do not wait on planning")
-    n = len(no_ticket) + len(no_row) + len(bad_row) + len(asks) + len(inbox) + len(missing) + len(overlaps) + (1 if repomap_rc else 0)
+    n = len(no_ticket) + len(no_row) + len(bad_row) + len(asks) + len(inbox) + len(missing) + len(overlaps) + len(homeless) + len(bad_plan) + (1 if repomap_rc else 0)
     print(f"{n} item(s)" if n else "audit ok")
     return 1 if n else 0
 
@@ -467,6 +496,8 @@ def cmd_command(issue_no, comment_file):
         elif "claimed" in ls:
             c = last_claim(int(issue_no))
             reply = f"Not claimed: already claimed by {c[0] if c else 'someone'} (`{c[1] if c else '?'}`). Pick another Ready ticket or ask for a handoff here."
+        elif (refusal := claim_refusal(issue, open_issue_numbers(dependency_numbers(issue)))):
+            reply = f"Not claimed: {refusal}. Only a Ready ticket with no open dependency can be claimed; ask the planner if this one should be."
         else:
             for x in [l for l in ls if l.startswith("agent:")]:
                 subprocess.run(["gh", "api", "-X", "DELETE", f"repos/{REPO}/issues/{issue_no}/labels/{x}"], capture_output=True)
@@ -522,6 +553,10 @@ def cmd_pr_check(pr_no):
             problems.append(f"#{n} is not an issue labelled `ticket`")
     if not ledger_ids(body) and not re.search(r"^\s*\**Ledger\**\s*:\s*plan\b", body, re.I | re.M):
         problems.append("the body has no `Ledger: <id>` (or `Ledger: plan <PLAN-ID>`) line")
+    if plan_id(body) and not plan_id_in(plan_text(), plan_id(body)):
+        problems.append(f"`Ledger: plan {plan_id(body)}` names an ID that is not in docs/MASTER_PLAN.md")
+    pr_paths = [f["filename"] for f in (gh(f"repos/{REPO}/pulls/{pr_no}/files?per_page=100") or [])]
+    problems += code_pr_problems(body, pr_paths)  # every PR that changes sim/, src/ or godot/ (B427)
     if not re.search(r"^\s*\**Agent\**\s*:\s*(codex|claude|kimi|aistudio|deepseek|opencode|owner)\b", body, re.I | re.M):
         problems.append("the body has no `Agent: claude|opencode|kimi|aistudio|owner` line")
     import ledger as _ledger
@@ -529,7 +564,7 @@ def cmd_pr_check(pr_no):
     if base_items and "Owner-approved ledger change" not in body:
         problems += removed_or_weakened(base_items, load_ledger())
     if not OVERLAP_OK_RE.search(body):
-        mine = {f["filename"] for f in (gh(f"repos/{REPO}/pulls/{pr_no}/files?per_page=100") or [])}
+        mine = set(pr_paths)
         for other in prs_open():
             if other["number"] == int(pr_no) or other.get("draft") or other["user"]["login"].startswith("dependabot"):
                 continue
