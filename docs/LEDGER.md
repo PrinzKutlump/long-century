@@ -463,3 +463,4 @@ Rules: docs/DEV_WORKFLOW.md section 'Feature ledger'. Done rows stay forever for
 | B425 | Map gate: every land pixel belongs to a province (coverage check) | unverified | from owner-approved plan 20 Dec 2026 (coordinator relay) |  |
 | B426 | Map review: re-render 415-to-428 pictures and coverage result for owner shape approval | unverified | from map-review-415 NOTE, 20 Dec 2026 |  |
 | B429 | Record owner card decisions of 20 Dec 2026 (about 10 faith groups, six big laws take bills, design notes for ads, tutorial and build menu approved) in docs/OWNER_DECISIONS_2026-12-20.md | unverified | from owner decision cards, 20 Dec 2026 |  |
+| B430 | Coord gates: /claim refuses tickets not Ready or paused, blocked, needs-owner or with open Depends on; plan IDs checked against MASTER_PLAN; audit checks owner requests; seed-7 hash and test lines on every sim/, src/, godot/ PR | unverified | from owner card 'Fix all three gaps', 20 Dec 2026 |  |
