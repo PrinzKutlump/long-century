@@ -46,3 +46,26 @@ The owner approved the three design notes. The notes are written by the worker a
 
 - Play account (Q13): owner said "Decide later". #1520, #1521, #1522 stay held.
 - Map shapes: owner chose "Review first". #1440-#1443 and #1491-#1493 stay held until the pictures are reviewed.
+
+## 5. Q1-Q11 mapped to tickets (B309, #1525, issue #1417)
+
+All eleven answers are 1.0 scope, after the port completes and the hardening freeze allows new development
+(issue #1417). The DD references named in #1417 are kept; where #1417 did not name a DD, the build-plan tickets
+are the mapping.
+
+| Q | Owner answer | Design ticket(s) and build-plan tickets |
+|---|---|---|
+| Q1 | Building and budget decisions use the game-theory evaluator first (#1341) | DD5; B273 #1341, AI1 #1447, AI2a #1444, AI2b #1445, AI2c #1446 |
+| Q2 | 415 provinces before 1.0, after shapes are approved | GIS2d #862; MAP2a-d #1440-#1443, MAP3a-c #1491-#1493, MAP4a-d #1543-#1546 (B422-B426) |
+| Q3 | Religion in 1.0, after the province split | DD13; DEM1a-b #1464-#1465, DEM3a-d #1466-#1469, DEM4a-b #1470-#1471 |
+| Q4 | Laws pass through bills and votes | DD11; POL3a-f #1472-#1478 (B361-B367) |
+| Q5 | Bonds and creditor control | DD10; FIN2a-e #1479-#1483, FIN3a-b #1484-#1485 (B368-B374) |
+| Q6 | Technology prerequisites | DD12; RES2a-d #1448-#1454 (B348-B357) |
+| Q7 | Months auto-advance and pause on events | CLK2a-d #1455-#1458, CLK3a-b #1459-#1460 |
+| Q8 | An event card stops the game until the player chooses | CLK3a-b #1459-#1460 |
+| Q9 | Ads outside the map only, never during a month, EU/UK consent, offline | ADS1a-e #1505-#1509; V24a-b #1461-#1462 |
+| Q10 | Hard difficulty gives the AI a longer horizon; no resource cheats | AI3a #1486, AI3b #1487 |
+| Q11 | Only the 1836 start in 1.0; later bookmarks post-1.0 | No build-plan ticket; DESIGN.md section 13 later bookmarks are post-1.0 |
+
+Issue #1417 is closed with a comment pointing to ticket #1525 and ledger row B309. No code is changed by this
+mapping; `tools/coord.py audit` is the check.
