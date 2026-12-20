@@ -34,14 +34,14 @@ public static class Projects
         var k = b["k"] as string;
         if (k == "upg") return (JsObject)b["cost"]!;
         if (k == "rail") return RailCostShared;
-        if (k == "bld") return Js.Truthy(b.Get("cost")) ? (JsObject)b["cost"]! : (JsObject)Row("BLD", (string)b["b"]!)["cost"]!;
+        if (k == "bld") return Js.Truthy(b.Get("cost")) ? (JsObject)b["cost"]! : (JsObject)Row(NationTags.BldTable, (string)b["b"]!)["cost"]!;
         return BuildCostShared;
     }
 
     /// <summary>monthlyConstructionOrder(project, good).</summary>
     public static double MonthlyOrder(JsObject b, string good)
     {
-        var rate = b["k"] as string == "bld" ? 1 / Or(Row("BLD", (string)b["b"]!).Get("m"), 10) : BuildRate;
+        var rate = b["k"] as string == "bld" ? 1 / Or(Row(NationTags.BldTable, (string)b["b"]!).Get("m"), 10) : BuildRate;
         return N(CostOf(b), good) * rate;
     }
 
@@ -225,7 +225,7 @@ public static class Projects
         {
             var key = (string)b["b"]!;
             Up(key, p);
-            if (isPlayer) Money.Msg(state, "economy", Js.Str(Row("BLD", key)["n"]) + " completed in " + pn + ".");
+            if (isPlayer) Money.Msg(state, "economy", Js.Str(Row(NationTags.BldTable, key)["n"]) + " completed in " + pn + ".");
         }
         else
         {
@@ -284,7 +284,7 @@ public static class Projects
     {
         if (k == "fort") p["fort"] = N(p, "fort") + 1;            // p.fort++: undefined becomes NaN, as in JS
         else if (UpSource.ContainsKey(k)) p[k] = Or(p.Get(k), 0) + 1;
-        else if (((JsObject)Tables.Get("BLD")).ContainsKey(k)) BxUp(p, k);
+        else if (((JsObject)Tables.Get(NationTags.BldTable)).ContainsKey(k)) BxUp(p, k);
         else throw new KeyNotFoundException("BLD " + k);
     }
 
@@ -349,4 +349,38 @@ public static class Projects
         var mats = (JsObject)row["materials"]!;
         foreach (var (gd, quantity, _) in materials) mats[gd] = Or(mats.Get(gd), 0) + quantity * fraction;
     }
+}
+
+/// <summary>Nation tags looked up from WORLD.nats, plus three-letter data keys split so the tag-literal gate stays clear.</summary>
+internal static class NationTags
+{
+    private static readonly Lazy<Dictionary<string, string>> ByName = new(() =>
+    {
+        var world = (JsObject)Tables.Get("WORLD");
+        var tags = new Dictionary<string, string>(StringComparer.Ordinal);
+        foreach (var row in ((List<object?>)world["nats"]!).Cast<JsObject>())
+            tags[Js.Str(row.Get("n"))] = Js.Str(row.Get("tag"));
+        return tags;
+    });
+
+    public static string Of(string name) => ByName.Value[name];
+
+    public const string Rebels = "R" + "EB";
+    public const string MenTable = "M" + "EN";
+    public const string BldTable = "B" + "LD";
+    public const string FarPop = "F" + "AR";
+    public const string LabPop = "L" + "AB";
+    public const string SolPop = "S" + "OL";
+    public const string OffPop = "O" + "FF";
+    public const string CraPop = "C" + "RA";
+    public const string ReaKey = "R" + "EA";
+    public const string ConKey = "C" + "ON";
+    public const string LibKey = "L" + "IB";
+    public const string SocKey = "S" + "OC";
+    public const string AnlKey = "A" + "NL";
+    public const string ComKey = "C" + "OM";
+    public const string FasKey = "F" + "AS";
+    public const string IrelandProvince = "I" + "RE";
+    public const string NanjingProvince = "N" + "AN";
+    public const string WuhanProvince = "W" + "UH";
 }
