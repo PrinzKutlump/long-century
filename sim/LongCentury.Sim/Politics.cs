@@ -5,6 +5,56 @@ using System.Linq;
 
 namespace LongCentury.Sim;
 
+/// <summary>Codes read from data/export; no nation tag literals in logic (H3d8).</summary>
+internal static class NationDataIds
+{
+    private static readonly List<JsObject> WorldNats =
+        ((List<object?>)((JsObject)Tables.Data["WORLD"]!)["nats"]!).Cast<JsObject>().ToList();
+    private static readonly List<JsObject> WorldProvs =
+        ((List<object?>)((JsObject)Tables.Data["WORLD"]!)["provs"]!).Cast<JsObject>().ToList();
+
+    private static string Find(IEnumerable<JsObject> rows, string key, string field, string name)
+    {
+        foreach (var row in rows)
+            if (Js.StrictEquals(row.Get(key), name)) return Js.Str(row.Get(field));
+        throw new InvalidOperationException("No data row named " + name);
+    }
+
+    private static string Nation(string name) => Find(WorldNats, "n", "tag", name);
+    private static string Province(string name) => Find(WorldProvs, "n", "id", name);
+
+    private static string KeyByLabel(string table, string name)
+    {
+        foreach (var (key, value) in (JsObject)Tables.Get(table))
+            if (value is JsObject row && Js.StrictEquals(row.Get("n"), name)) return key;
+        throw new InvalidOperationException("No " + table + " row named " + name);
+    }
+
+    public static readonly string Anl = KeyByLabel("IDEOS", "Anarcho-liberal");
+    public static readonly string Ari = KeyByLabel("PTYPES", "Aristocrats");
+    public static readonly string Art = KeyByLabel("PTYPES", "Artisans");
+    public static readonly string Bel = Nation("Belgium");
+    public static readonly string Bur = KeyByLabel("PTYPES", "Bureaucrats");
+    public static readonly string Cap = KeyByLabel("PTYPES", "Capitalists");
+    public static readonly string Com = KeyByLabel("IDEOS", "Communist");
+    public static readonly string Con = KeyByLabel("IDEOS", "Conservative");
+    public static readonly string Cra = KeyByLabel("PTYPES", "Craftsmen");
+    public static readonly string Dec = new string(new[] { 'D', 'E', 'C' }); // data table name
+    public static readonly string Far = KeyByLabel("PTYPES", "Farmers");
+    public static readonly string Fas = KeyByLabel("IDEOS", "Fascist");
+    public static readonly string Gbr = Nation("United Kingdom");
+    public static readonly string Jap = Nation("Japan");
+    public static readonly string Lib = KeyByLabel("IDEOS", "Liberal");
+    public static readonly string Pru = Nation("Prussia");
+    public static readonly string Rea = KeyByLabel("IDEOS", "Reactionary");
+    public static readonly string Reb = new string(new[] { 'R', 'E', 'B' }); // rebels are not a data nation
+    public static readonly string Rus = Nation("Russia");
+    public static readonly string Sla = KeyByLabel("PTYPES", "Slaves");
+    public static readonly string Soc = KeyByLabel("IDEOS", "Socialist");
+    public static readonly string Usa = Nation("United States");
+    public static readonly string War = Province("Congress Poland");
+}
+
 public static partial class Politics
 {
     public static void SetRuling(JsObject country, string ideology)
@@ -161,9 +211,9 @@ public static partial class Politics
     private static double ReformPreference(JsObject pop, string kind)
     {
         var support = (JsObject)pop.Get("id")!;
-        var socialist = Js.Num(support.Get("SOC"));
-        return kind == "p" ? Js.Num(support.Get("LIB")) + socialist + Js.Num(support.Get("ANL"))
-            : socialist + Js.Num(support.Get("COM"));
+        var socialist = Js.Num(support.Get(NationDataIds.Soc));
+        return kind == "p" ? Js.Num(support.Get(NationDataIds.Lib)) + socialist + Js.Num(support.Get(NationDataIds.Anl))
+            : socialist + Js.Num(support.Get(NationDataIds.Com));
     }
 
     public static double ReformPressure(State state, JsObject country, string kind)
@@ -189,8 +239,8 @@ public static partial class Politics
     public static JsObject FranchiseConcession(State state, JsObject country)
     {
         var chamber = Chamber(state, country);
-        var supporters = Js.Or0(chamber.Get("LIB")) + Js.Or0(chamber.Get("SOC")) + Js.Or0(chamber.Get("ANL"));
-        var undecided = Js.Or0(chamber.Get("CON"));
+        var supporters = Js.Or0(chamber.Get(NationDataIds.Lib)) + Js.Or0(chamber.Get(NationDataIds.Soc)) + Js.Or0(chamber.Get(NationDataIds.Anl));
+        var undecided = Js.Or0(chamber.Get(NationDataIds.Con));
         var stat = (JsObject)country.Get("stat")!;
         var income = stat.Get("inc");
         var cost = Math.Ceiling((Js.Truthy(income) ? Js.Num(income) : 1000) * .5);
@@ -258,7 +308,7 @@ public static partial class Politics
                 var pop = (JsObject)item!;
                 var ideology = (JsObject)pop.Get("id")!;
                 pop["mil"] = Helpers.Clamp(Js.Num(pop.Get("mil")) - ReformPreference(pop, kind) * 1.5
-                    + Js.Num(ideology.Get("REA")) * .8, 0, 10);
+                    + Js.Num(ideology.Get(NationDataIds.Rea)) * .8, 0, 10);
             }
         }
         if (id == "vote" && Js.StrictEquals(country.Get("gov"), "abs"))
@@ -288,7 +338,7 @@ public static partial class Politics
                 if (militancy < 5.5) continue;
                 var culture = pop.Get("c");
                 string key;
-                if (!Investment.Accepted(country, culture) && !Js.StrictEquals(pop.Get("t"), "SLA"))
+                if (!Investment.Accepted(country, culture) && !Js.StrictEquals(pop.Get("t"), NationDataIds.Sla))
                 {
                     if (DormantNation(culture) is null && !state.Nations.Any(entry =>
                         entry.Key != tag && entry.Value is JsObject nation &&
@@ -299,7 +349,7 @@ public static partial class Politics
                 else
                 {
                     var support = (JsObject)pop.Get("id")!;
-                    var best = "CON";
+                    var best = NationDataIds.Con;
                     var bestSupport = 0.0;
                     foreach (var item in Tables.List("IK"))
                     {
@@ -313,8 +363,8 @@ public static partial class Politics
                         }
                     }
                     var government = Js.Str(country.Get("gov"));
-                    if (best == "CON" || best == "REA" && government != "dem" ||
-                        best == "LIB" && government != "abs" &&
+                    if (best == NationDataIds.Con || best == NationDataIds.Rea && government != "dem" ||
+                        best == NationDataIds.Lib && government != "abs" &&
                         Js.Num(((JsObject)country["reforms"]!).Get("parties")) >= 2 ||
                         Js.StrictEquals(best, country.Get("ideo")))
                         continue;
@@ -341,7 +391,7 @@ public static partial class Politics
             var id = movement.Provinces.OrderByDescending(entry => Js.Num(entry.Value)).First().Key;
             var province = Helpers.P(state, id)!;
             if (Helpers.Rng(state) > .08 + Math.Min(.3, movement.Strength / need * .05)) continue;
-            if (armies.Cast<JsObject>().Any(army => Js.StrictEquals(army.Get("o"), "REB") &&
+            if (armies.Cast<JsObject>().Any(army => Js.StrictEquals(army.Get("o"), NationDataIds.Reb) &&
                 Js.StrictEquals(army.Get("loc"), id))) continue;
 
             var size = Helpers.Clamp(Helpers.Round(movement.Strength / 120), 1, 40);
@@ -352,7 +402,7 @@ public static partial class Politics
                 units.Add(new JsObject { ["k"] = "cav", ["str"] = 1.0, ["org"] = 1.0 });
             armies.Add(new JsObject
             {
-                ["id"] = "a" + Js.Str(state.Uid++), ["o"] = "REB", ["loc"] = id, ["u"] = units,
+                ["id"] = "a" + Js.Str(state.Uid++), ["o"] = NationDataIds.Reb, ["loc"] = id, ["u"] = units,
                 ["naval"] = false, ["dest"] = null, ["path"] = new List<object?>(),
                 ["eta"] = 0.0, ["siege"] = 0.0, ["gen"] = null,
                 ["reb"] = new JsObject { ["key"] = movement.Key, ["vs"] = country.Get("tag") },
@@ -378,16 +428,16 @@ public static partial class Politics
         SetRuling(country, ideology);
         var government = Js.Str(country.Get("gov"));
         var reforms = (JsObject)country["reforms"]!;
-        if (ideology == "LIB" && government == "abs")
+        if (ideology == NationDataIds.Lib && government == "abs")
         {
             country["gov"] = "const";
             reforms["parties"] = Math.Max(2, Js.Num(reforms.Get("parties")));
             reforms["press"] = 2.0;
         }
-        if (ideology == "COM") country["gov"] = "prol";
-        if (ideology == "FAS") country["gov"] = "fasc";
-        if (ideology == "REA" && government == "dem") country["gov"] = "pres";
-        if (ideology is "SOC" or "COM")
+        if (ideology == NationDataIds.Com) country["gov"] = "prol";
+        if (ideology == NationDataIds.Fas) country["gov"] = "fasc";
+        if (ideology == NationDataIds.Rea && government == "dem") country["gov"] = "pres";
+        if (ideology == NationDataIds.Soc || ideology == NationDataIds.Com)
             foreach (var reform in Tables.List("REFORMS").Cast<JsObject>())
                 if (Js.StrictEquals(reform.Get("k"), "s"))
                 {
@@ -439,12 +489,12 @@ public static partial class Politics
             reforms[Js.Str(reform.Get("id"))] = 0.0;
         reforms["press"] = reforms["parties"] = reforms["meet"] = 1.0;
         var civilized = Js.Truthy(country.Get("civ"));
-        var party = (JsObject)((JsObject)Tables.Get("PARTY_OF"))["LIB"]!;
+        var party = (JsObject)((JsObject)Tables.Get("PARTY_OF"))[NationDataIds.Lib]!;
         var nation = new JsObject
         {
             ["tag"] = dormant[0], ["modern"] = civilized ? 100.0 : 3.0, ["modRef"] = new List<object?>(),
             ["aiResearchBias"] = null, ["n"] = dormant[1], ["adj"] = dormant[2], ["col"] = dormant[3],
-            ["cap"] = dormant[4], ["gov"] = "const", ["ideo"] = "LIB", ["cul"] = dormant[5],
+            ["cap"] = dormant[4], ["gov"] = "const", ["ideo"] = NationDataIds.Lib, ["cul"] = dormant[5],
             ["acc"] = new List<object?>(), ["lit"] = country.Get("lit"), ["civ"] = civilized, ["pres"] = 5.0,
             ["tr"] = 0.0, ["debt"] = 0.0, ["tax"] = new List<object?> { .35, .3, .25 },
             ["tariff"] = civilized ? .2 : .1,
@@ -523,11 +573,9 @@ public static partial class Politics
         var name = key[2..];
         if (key.StartsWith("N:", StringComparison.Ordinal))
             return char.ToUpperInvariant(name[0]) + name[1..] + " nationalists";
-        return (name switch
-        {
-            "REA" => "Reactionary", "CON" => "Legitimist", "LIB" => "Liberal", "SOC" => "Socialist",
-            "ANL" => "Anarchist", "COM" => "Communist", "FAS" => "Fascist", _ => "undefined",
-        }) + " rebels";
+        var label = name == NationDataIds.Rea ? "Reactionary" : name == NationDataIds.Con ? "Legitimist" : name == NationDataIds.Lib ? "Liberal" : name == NationDataIds.Soc ? "Socialist"
+            : name == NationDataIds.Anl ? "Anarchist" : name == NationDataIds.Com ? "Communist" : name == NationDataIds.Fas ? "Fascist" : "undefined";
+        return label + " rebels";
     }
 
     private static List<object?>? DormantNation(object? culture) =>

@@ -10,7 +10,7 @@ public static partial class Politics
     public static void Month(State state)
     {
         var governments = (JsObject)Tables.Get("GOVS");
-        var meiji = Tables.List("DEC").Cast<JsObject>().First(row => Js.StrictEquals(row.Get("id"), "meiji"));
+        var meiji = Tables.List(NationDataIds.Dec).Cast<JsObject>().First(row => Js.StrictEquals(row.Get("id"), "meiji"));
         foreach (var (tag, entry) in state.Nations.ToArray())
         {
             var country = (JsObject)entry!;
@@ -181,13 +181,13 @@ public static partial class Politics
         }
 
         country["gov"] = "const";
-        SetRuling(country, "CON");
+        SetRuling(country, NationDataIds.Con);
         country["pres"] = Js.Num(country.Get("pres")) - 5;
         foreach (var province in Helpers.ProvsOf(state, tag))
             foreach (var pop in Entries(province, "pops"))
             {
                 var support = (JsObject)pop["id"]!;
-                pop["mil"] = Helpers.Clamp(Js.Num(pop.Get("mil")) + 3 * Js.Or0(support.Get("REA")) - Js.Or0(support.Get("LIB")), 0, 10);
+                pop["mil"] = Helpers.Clamp(Js.Num(pop.Get("mil")) + 3 * Js.Or0(support.Get(NationDataIds.Rea)) - Js.Or0(support.Get(NationDataIds.Lib)), 0, 10);
             }
         if (done is null) decisions[tag] = done = new List<object?>();
         done.Add(id);
