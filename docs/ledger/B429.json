@@ -1,5 +1,5 @@
 {
- "id": "B427",
+ "id": "B429",
  "ask": "Coord gates: /claim refuses tickets not Ready or paused, blocked, needs-owner or with open Depends on; plan IDs checked against MASTER_PLAN; audit checks owner requests; seed-7 hash and test lines on every sim/, src/, godot/ PR",
  "status": "unverified",
  "note": "from owner card 'Fix all three gaps', 20 Dec 2026"
