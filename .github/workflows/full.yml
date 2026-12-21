@@ -19,6 +19,7 @@ jobs:
     timeout-minutes: 40
     strategy:
       fail-fast: false
+      max-parallel: 2  # B467: fewer parallel jobs to avoid rate limits
       matrix:
         shard: [0, 1, 2, 3]
     steps:
