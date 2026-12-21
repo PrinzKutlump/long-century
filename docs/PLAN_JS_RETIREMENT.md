@@ -30,7 +30,9 @@ Ledger B446 (owner ask, 21 Dec 2026, issue #1648). Tickets JR1-JR14 = #1634-#164
 
 A and B and C and D are reversible and may run in parallel where Files do not overlap (JR1/JR2/JR8/JR10 are file-disjoint). E is not released until the owner says yes on a card; JR12 also needs one phone-tested Godot release candidate (JR13) so the frozen JS build is not the only playable copy.
 
+**Owner decision (21 Dec 2026, card "Yes, move then delete"):** approved. Phase E may run, but only after the hardening and speed gates close (#1438 H5, #1402). Until then JR12-JR14 stay not ready.
+
 ## Rules
-- JR12-JR14 carry `needs-owner`; no worker claims them.
+- JR12-JR14 (#1645-#1647): owner approved 21 Dec; `needs-owner` removed. Release only after the hardening and speed gates (#1438 H5, #1402) close. Not ready until then; no worker claims them early.
 - Never delete the JS answer key before JR1 and JR3 pass without node.
 - After JR13, `docs/PARITY.md` becomes historical; the native pins are the regression check.
