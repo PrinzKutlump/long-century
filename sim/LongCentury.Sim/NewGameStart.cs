@@ -71,6 +71,7 @@ public static class NewGameStart
         StartingRelations(state);
         StartingAlliances(state);
         MexicoTexasWar(state);
+        Money.SeedHomeBonds(state);
     }
 
     /// <summary>newGame src/state.js:129 and :132-134: every pair starts at 0, then the historical values.</summary>
