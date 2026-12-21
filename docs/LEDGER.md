@@ -502,3 +502,4 @@ Rules: docs/DEV_WORKFLOW.md section 'Feature ledger'. Done rows stay forever for
 | B467 | Auto-merge for green worker PRs, CI retries and parallel cap | unverified | from owner approved 21 Dec via planner thread |  |
 | B468 | Parity seed matrix: extra seeds for JS=C# parity (ticket) | unverified | from owner approved 21 Dec via planner thread |  |
 | B469 | Parity player matrix: extra players for JS=C# parity (ticket) | unverified | from owner approved 21 Dec via planner thread |  |
+| B470 | P1 auto-merge enable step: use a route GitHub supports (ticket #1683) | unverified | from planner 21 Dec, ticket #1683 |  |
