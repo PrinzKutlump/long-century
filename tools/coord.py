@@ -19,7 +19,7 @@ from datetime import datetime, timedelta, timezone
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from coord_checks import (ID_RE, LEDGER_RE, OVERLAP_OK_RE, OWNER_ASK_GRANDFATHERED, PAUSED, WORKERS,  # noqa: E402
-                          ask_has_home, claim_overlaps, claim_refusal, code_pr_problems, command_text,
+                          APPEND_ONLY, ask_has_home, claim_overlaps, claim_refusal, code_pr_problems, command_text,
                           dependency_numbers, file_overlaps, labels, plan_id, plan_id_in, prio, ready_pool,
                           selftest, ticket_files)
 
@@ -569,7 +569,7 @@ def cmd_pr_check(pr_no):
             if other["number"] == int(pr_no) or other.get("draft") or other["user"]["login"].startswith("dependabot"):
                 continue
             theirs = {f["filename"] for f in (gh(f"repos/{REPO}/pulls/{other['number']}/files?per_page=100") or [])}
-            shared = (mine & theirs) - GENERATED
+            shared = (mine & theirs) - GENERATED - APPEND_ONLY
             if shared:
                 problems.append(f"changes files also changed by open PR #{other['number']} ({', '.join(sorted(shared)[:5])}): "
                                 "merge one first, or add an `Overlap-approved: yes` line if the planner agreed")

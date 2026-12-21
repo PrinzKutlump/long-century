@@ -118,6 +118,17 @@ jobs:
         run: godot --headless --path godot --script res://tests/province_sheet_test.gd
       - name: Colonization tint rule (GD33)
         run: godot --headless --path godot --script res://map/tint_check.gd
+      - name: All headless GDScript tests (non-blocking until B463)
+        continue-on-error: true
+        run: |
+          fail=0
+          for t in godot/tests/*_test.gd godot/tests/test_*.gd; do
+            [ -f "$t" ] || continue
+            echo "== $t"
+            godot --headless --path godot --script "res://tests/$(basename "$t")" > "$RUNNER_TEMP/t.log" 2>&1 || { echo "FAILED $t"; fail=1; }
+            tail -3 "$RUNNER_TEMP/t.log"
+          done
+          exit $fail
       - name: Check APK signature and 16 KB alignment
         run: |
           apk="$RUNNER_TEMP/apk/long-century-godot-debug.apk"

@@ -54,6 +54,8 @@ Release a claim you cannot finish: `/release <what is done, what is left>`. A ti
 4. **Engine changes keep the game identical unless the ticket says otherwise.** The PR states the seed-7 state hash before and after and why it changed; CI compares with `tools/check_century.py`.
 5. **Plans change only through a PR to the plan files**, never by a chat alone. A plan PR keeps every open ledger row mapped to a ticket.
 6. **Session end:** comment on your ticket what is done, what is left, last commit, tests run. The next agent starts from that comment, not from a chat.
+7. **Do not respec a ticket while a worker PR on it is open.** Editing the `Files:` line under an open PR makes the Files check fail the PR (four false rejections on 20 Dec). Comment on the PR or ask the worker to push instead; respec only after the PR is merged or closed.
+8. **Shared append-only files.** `godot/ui/strings.csv` is listed in `APPEND_ONLY` in `tools/coord_checks.py`: it never counts as an overlap between tickets or PRs. Workers merge `origin/main` before pushing and keep both sides' rows.
 
 ## 5. Session start (every agent, every time)
 

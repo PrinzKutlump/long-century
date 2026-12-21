@@ -4,7 +4,8 @@
 """
 import os, re
 
-FILES_RE = re.compile(r"^\s*\**Files\**\s*:\s*(.+)$", re.I | re.M)  # bold **Files:** too (planner, 12 Dec 2026)
+APPEND_ONLY = {"godot/ui/strings.csv"}  # many tickets add rows at the end; never counts as an overlap (B462)
+FILES_RE = re.compile(r"^\s*(?:[-*]\s+)?\**Files\**\s*:\s*(.+)$", re.I | re.M)  # bold **Files:** too (planner, 12 Dec 2026)
 DEPS_RE = re.compile(r"^\s*\**(?:Depends on|Dependencies)\**\s*:\s*(.+)$", re.I | re.M)  # also **Dependencies:** (12 Dec 2026)
 OVERLAP_OK_RE = re.compile(r"^\s*\**Overlap-approved\**\s*:\s*yes\b", re.I | re.M)
 # One pool for every worker (B211, owner 12 Dec 2026): any worker takes the first ready ticket, and the first /claim wins.
@@ -60,7 +61,7 @@ def open_blockers(issue, open_numbers):
 
 def claim_overlaps(tickets):
     """Pairs of claimed tickets whose Files lists share a path."""
-    files = {t["number"]: ticket_files(t) for t in tickets}
+    files = {t["number"]: ticket_files(t) - APPEND_ONLY for t in tickets}
     files = {k: v for k, v in files.items() if v}
     nums, out = sorted(files), []
     for i, a in enumerate(nums):
@@ -77,7 +78,7 @@ def file_overlaps(tickets, pr_files):
     pr_files: {pr number: {"ticket": linked number or None, "files": set}}.
     """
     out = set(claim_overlaps(tickets))
-    files = {t["number"]: ticket_files(t) for t in tickets}
+    files = {t["number"]: ticket_files(t) - APPEND_ONLY for t in tickets}
     for pr, data in sorted(pr_files.items()):
         for n, paths in files.items():
             if n == data.get("ticket"):
@@ -98,10 +99,10 @@ def ready_pool(tickets, open_numbers, pr_linked, claimed_files):
     taken, pool = set(claimed_files), []
     for t in ready:
         files = ticket_files(t)
-        if not files or files & taken:
+        if not files or (files - APPEND_ONLY) & taken:
             continue
         pool.append(t)
-        taken |= files
+        taken |= files - APPEND_ONLY
     return pool
 
 

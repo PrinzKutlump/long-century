@@ -75,6 +75,13 @@ ANDROID TICKETS (GD27, GD24 flag export)
 NATION-NAME RULE
 - The JS India concession check reads a nation tag. Port it as a flag on the nation record, loaded from the data tables. The rule reads the flag. No tag is written in C# logic.
 
+PLANNER LESSONS (21 Dec 2026, B462)
+- `godot/ui/strings.csv` is append-only and shared: the overlap gate ignores it, so tickets that add strings run in parallel. Add your rows at the very end, one block, keys prefixed with your feature (`TUT_`, `ADS_`). Before you push, `git fetch origin main && git merge origin/main`; on a conflict in strings.csv keep both sides' rows. Never reorder or edit existing rows.
+- Merge `origin/main` before every push so ledger rows and `docs/LEDGER.md` from other PRs survive. Never delete ledger rows.
+- The ticket's `Files:` line is a plain line at column 0 (`Files: a, b`). A bullet (`- Files:`) is accepted by the parsers now, but plain is the rule. Name the test file in Files.
+- A ticket whose Test is `T:<name>` or has no exact command is not ready: stop and comment `/blocked needs-spec`, do not guess.
+- godot.yml now runs every `godot/tests/*_test.gd` (non-blocking until B463). Your test must exit non-zero on failure (`quit(1)`) and print `<name>: N failure(s)`.
+
 STOP AND REPORT (do not guess) when:
 - the ticket is unclear or bigger than one PR,
 - a dependency is not merged,
