@@ -223,6 +223,7 @@ def selftest():
     assert len(code_pr_problems(good.replace("before: abc", "before: <hash>"), ["godot/a.gd"])) == 1
     assert len(code_pr_problems("", ["src/x.js"])) == 3
     assert code_pr_problems(good, ["godot/a.gd"]) == []
+    selftest_b472()
     print("selftest ok")
     return 0
 
@@ -256,3 +257,79 @@ def lint_ticket(issue, others):
             out.append(f"shares files with ready #{o['number']} and neither names the other as a dependency")
             break
     return out
+
+
+# B472 (planner, 21 Dec 2026): the stuck-ticket fixes. Pure functions; coord.py does the GitHub calls.
+PATH_TOKEN_RE = re.compile(r"[\w.*/-]*[/][\w.*/-]+|[\w-]+\.(?:py|gd|cs|js|mjs|sh|csv|json|tscn|md)\b")
+NEW_FILE_RE = re.compile(r"\b(?:new|create[sd]?|add[se]?)\b", re.I)
+
+
+def ticket_path_problems(issue, exists, open_numbers=()):
+    """Why a ready ticket would get stuck (B472). exists(path) -> bool, checked against main.
+    1. A Files path that is not on main, unless the Files line says new/create.
+    2. A path named on the Test line that is neither in Files nor on main (the worker cannot run it or edit it).
+    3. A `Depends on` issue that is still open (claim refuses it; the board should not show it as Ready)."""
+    body = issue.get("body") or ""
+    out = []
+    m = FILES_RE.search(body)
+    raw = m.group(1) if m else ""
+    files = ticket_files(issue)
+    for f in sorted(files):
+        if not exists(f) and not NEW_FILE_RE.search(raw):
+            out.append(f"Files names `{f}`, which is not on main; write (new) on the Files line if the ticket creates it")
+    tm = TEST_RE.search(body)
+    if tm:
+        for tok in sorted(set(PATH_TOKEN_RE.findall(tm.group(1)))):
+            tok = tok.lstrip("/")  # `res://tests/x.gd` is godot/tests/x.gd
+            if "*" in tok or tok in files or exists(tok) or ("godot/" + tok) in files or exists("godot/" + tok):
+                continue
+            out.append(f"Test names `{tok}`, which is neither in Files nor on main")
+    deps = open_blockers(issue, set(open_numbers))
+    if deps:
+        out.append("depends on open " + ", ".join(f"#{n}" for n in deps))
+    return out
+
+
+def claim_winner(comments, my_id=None):
+    """The comment id of the first /claim since the last release, or None (B472: a race between two claims).
+    comments: issue comments in order, as {id, body}. A release is a /release line or the stale-release note."""
+    winner = None
+    for c in comments:
+        first = command_text(c.get("body"))
+        if re.match(r"/release\b", first) or first.startswith("Stale claim released") or first.startswith("Released"):
+            winner = None
+        elif re.match(r"/claim\s", first) and winner is None:
+            winner = c["id"]
+    return winner
+
+
+def selftest_b472():
+    def t(n, body="", labs=(), title="x"):
+        return {"number": n, "title": title, "body": body, "labels": [{"name": x} for x in labs]}
+
+    real = {"tools/coord.py", "godot/tests/x_test.gd"}
+    ex = lambda p: p in real
+    ok = t(40, "Files: tools/coord.py\nTest: `python3 tools/coord.py --selftest`", ["ready"])
+    assert ticket_path_problems(ok, ex) == [], ticket_path_problems(ok, ex)
+    new = t(41, "Files: godot/tests/new_test.gd (new), tools/coord.py\nTest: `node tools/coord.py`", ["ready"])
+    assert ticket_path_problems(new, ex) == [], ticket_path_problems(new, ex)
+    miss = t(42, "Files: tools/gone.py\nTest: `python3 tools/coord.py --selftest`", ["ready"])
+    assert any("tools/gone.py" in p for p in ticket_path_problems(miss, ex))
+    tst = t(43, "Files: tools/coord.py\nTest: `godot --script tests/tutorial_test.gd`", ["ready"])
+    assert any("tests/tutorial_test.gd" in p for p in ticket_path_problems(tst, ex)), ticket_path_problems(tst, ex)
+    res = t(46, "Files: godot/tests/x_test.gd\nTest: `godot --headless --script res://tests/x_test.gd`", ["ready"])
+    assert ticket_path_problems(res, ex) == [], ticket_path_problems(res, ex)
+    dep = t(44, "Files: tools/coord.py\nDepends on: #9\nTest: `python3 tools/coord.py --selftest`", ["ready"])
+    assert ticket_path_problems(dep, ex, open_numbers={9}) == ["depends on open #9"]
+    assert ticket_path_problems(dep, ex, open_numbers=set()) == []
+    glob = t(45, "Files: tools/coord.py\nTest: `dotnet test sim/**/*.cs`", ["ready"])
+    assert ticket_path_problems(glob, ex) == [], "globs are not checked"
+    # claim race: the first /claim since the last release wins
+    cs = [{"id": 1, "body": "/claim opencode t/a"}, {"id": 2, "body": "/claim claude t/b"}]
+    assert claim_winner(cs) == 1 and claim_winner(cs, 2) == 1
+    cs2 = cs + [{"id": 3, "body": "/release done"}, {"id": 4, "body": "/claim claude t/b"}]
+    assert claim_winner(cs2) == 4
+    assert claim_winner([{"id": 5, "body": "**Stale claim released automatically** x"}, {"id": 6, "body": "/claim claude t/c"}]) == 6
+    assert claim_winner([{"id": 7, "body": "Claimed by **opencode**"}]) is None
+    print("selftest b472 ok")
+    return 0

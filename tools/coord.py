@@ -21,7 +21,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from coord_checks import (ID_RE, LEDGER_RE, OVERLAP_OK_RE, OWNER_ASK_GRANDFATHERED, PAUSED, WORKERS,  # noqa: E402
                           APPEND_ONLY, lint_ticket, ask_has_home, claim_overlaps, claim_refusal, code_pr_problems, command_text,
                           dependency_numbers, file_overlaps, labels, plan_id, plan_id_in, prio, ready_pool,
-                          selftest, ticket_files)
+                          selftest, ticket_files, ticket_path_problems, claim_winner)
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 REPO = os.environ.get("GITHUB_REPOSITORY", "PrinzKutlump/long-century")
@@ -478,13 +478,43 @@ def cmd_audit():
             print(f"LINT #{t['number']} {problem}")
     if lint:
         print(f"{lint} lint warning(s): fix the ticket against the template in docs/COORDINATION.md section 3b (not counted as gaps)")
-    n = len(no_ticket) + len(no_row) + len(bad_row) + len(asks) + len(inbox) + len(missing) + len(overlaps) + len(homeless) + len(bad_plan) + (1 if repomap_rc else 0)
+    # B472: a ready ticket that would get stuck (missing Files path, Test file outside Files, open dependency) is a gap
+    stuck = 0
+    for t in ready_t:
+        for problem in ticket_path_problems(t, on_main, open_issue_numbers(dependency_numbers(t))):
+            stuck += 1
+            print(f"GAP ready #{t['number']} {problem}")
+    n = stuck + len(no_ticket) + len(no_row) + len(bad_row) + len(asks) + len(inbox) + len(missing) + len(overlaps) + len(homeless) + len(bad_plan) + (1 if repomap_rc else 0)
     print(f"{n} item(s)" if n else "audit ok")
     return 1 if n else 0
 
 
 def ensure_label(name, color="ededed"):
     subprocess.run(["gh", "api", f"repos/{REPO}/labels", "-f", f"name={name}", "-f", f"color={color}"], capture_output=True)
+
+
+def on_main(path):
+    return os.path.exists(os.path.join(ROOT, path))
+
+
+def cmd_gate(issue_no, action):
+    """B472, run on issue label and edit events. A ready ticket that would get stuck loses `ready` with the reasons.
+    A blocked ticket whose body was edited (a planner respec) is unblocked, so no stale `blocked` label stays."""
+    issue = gh(f"repos/{REPO}/issues/{issue_no}")
+    ls = labels(issue)
+    if "ticket" not in ls or "pull_request" in issue:
+        return 0
+    if "ready" in ls and not ls & set(PAUSED):
+        problems = ticket_path_problems(issue, on_main, open_issue_numbers(dependency_numbers(issue)))
+        if problems:
+            subprocess.run(["gh", "api", "-X", "DELETE", f"repos/{REPO}/issues/{issue_no}/labels/ready"], capture_output=True)
+            body = "Ready removed by the ticket gate (B472), so no worker claims it until fixed:\n" + "\n".join(f"- {p}" for p in problems)
+            gh(f"repos/{REPO}/issues/{issue_no}/comments", "--input", "-", data={"body": body})
+            print(body)
+    if "blocked" in ls and action == "edited":
+        subprocess.run(["gh", "api", "-X", "DELETE", f"repos/{REPO}/issues/{issue_no}/labels/blocked"], capture_output=True)
+        gh(f"repos/{REPO}/issues/{issue_no}/comments", "--input", "-", data={"body": "Unblocked: the ticket body was edited. Use `/blocked <reason>` again if it is still stuck."})
+    return 0
 
 
 def cmd_command(issue_no, comment_file):
@@ -511,7 +541,15 @@ def cmd_command(issue_no, comment_file):
                 subprocess.run(["gh", "api", "-X", "DELETE", f"repos/{REPO}/issues/{issue_no}/labels/{x}"], capture_output=True)
             ensure_label("claimed", "fbca04"); ensure_label("agent:" + agent, "c5def5")
             gh(f"repos/{REPO}/issues/{issue_no}/labels", "--input", "-", data={"labels": ["claimed", "agent:" + agent]})
-            reply = f"Claimed by **{agent}** on `{branch}`. Push early; release with `/release <note>` if you stop."
+            # B472: two /claim runs can read the labels before either writes. The first /claim comment since the last release wins;
+            # a loser drops its own agent label (the winner keeps `claimed`) and says so.
+            my_id = os.environ.get("COMMENT_ID", "")
+            winner = claim_winner(paged(f"issues/{issue_no}/comments")) if my_id else None
+            if winner is not None and str(winner) != my_id:
+                subprocess.run(["gh", "api", "-X", "DELETE", f"repos/{REPO}/issues/{issue_no}/labels/agent:{agent}"], capture_output=True)
+                reply = f"Not claimed: another /claim (comment {winner}) came first. Pick another Ready ticket."
+            else:
+                reply = f"Claimed by **{agent}** on `{branch}`. Push early; release with `/release <note>` if you stop."
     elif re.match(r"/release\b", text):
         for x in ["claimed"] + [l for l in ls if l.startswith("agent:")]:
             subprocess.run(["gh", "api", "-X", "DELETE", f"repos/{REPO}/issues/{issue_no}/labels/{x}"], capture_output=True)
@@ -616,6 +654,8 @@ def main(a):
         return cmd_digest(rest[0] if rest else None)
     if a[0] == "command":
         return cmd_command(a[1], a[2])
+    if a[0] == "gate":
+        return cmd_gate(a[1], a[2] if len(a) > 2 else "")
     if a[0] == "stale":
         return cmd_stale("--notify" in a, "--release" in a)
     if a[0] == "speed":
