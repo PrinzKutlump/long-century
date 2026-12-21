@@ -71,6 +71,9 @@ public sealed class NativeHashPinTests
             if (got != pin.Hash) diffs.Add($"month {pin.Month}: expected {pin.Hash} got {got}");
         }
         if (diffs.Count > 0) DumpTexts(seed, player, texts);
+        // TS1 (B487): the typed pop copy built at the last pinned month must equal the JsObject pops.
+        PopStore.Build(state);
+        PopGroupsTests.AssertCopyMatchesJs(state);
         Assert.True(diffs.Count == 0, $"seed {seed} player {player}: " + string.Join("; ", diffs));
     }
 

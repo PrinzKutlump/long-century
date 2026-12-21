@@ -1,12 +1,11 @@
 #nullable enable
-using System;
 using System.Collections.Generic;
-using System.IO;
 using LongCentury.Sim;
 using Xunit;
 
 namespace LongCentury.Tests;
 
+[Collection("Static event tables")]
 public sealed class PopGroupsTests
 {
     private static JsObject Province(params JsObject[] groups) => new()
@@ -54,12 +53,19 @@ public sealed class PopGroupsTests
     }
 
     [Fact]
-    public void CapturedCopyEqualsJsObjectForEveryProvinceAtMonth1200()
+    public void CapturedCopyEqualsJsObjectForEveryProvince()
     {
-        var state = Month1200State();
-        Assert.Equal(1200, state.T);
+        var state = State.NewGame(7);
         PopStore.Build(state);
+        AssertCopyMatchesJs(state);
+    }
 
+    /// <summary>
+    /// TS1 (B487): checks the typed copy against the JsObject pops for every province. The month-1200 run is done by
+    /// NativeHashPinTests, which calls this after its own run; a second full run here would race or leak into it.
+    /// </summary>
+    internal static void AssertCopyMatchesJs(State state)
+    {
         Assert.NotEmpty(state.PList);
         foreach (var province in state.PList)
         {
@@ -100,19 +106,5 @@ public sealed class PopGroupsTests
             groups.Add(new PopGroup(Js.Str(pop.Get("t")), Js.Str(pop.Get("c")), Js.Num(pop.Get("n"))));
         }
         return groups;
-    }
-
-    private static State Month1200State()
-    {
-        var snapshotPath = Environment.GetEnvironmentVariable("LC_CAMPAIGN_1936");
-        if (!string.IsNullOrEmpty(snapshotPath) && File.Exists(snapshotPath))
-            return State.FromCore(File.ReadAllText(snapshotPath));
-        var state = State.NewGame(7);
-        while (state.T < 1200)
-        {
-            if (Js.Truthy(state.G.Get("card"))) Events.CardDefault(state);
-            if (!Turn.AdvanceCampaign(state)) Turn.Month(state, headless: true);
-        }
-        return state;
     }
 }
