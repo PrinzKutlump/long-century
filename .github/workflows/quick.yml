@@ -78,6 +78,8 @@ jobs:
       - name: C# simulation tests and lockstep parity (GD8)
         # Month 0 must match the JS dump byte for byte; later months report the first differing field until the
         # modules are ported (GD9-GD17 raise --require as they land).
+        env:
+          PIN_ARTIFACT_DIR: ${{ github.workspace }}/pin-artifacts
         run: |
           mkdir -p /tmp/logs
           if dotnet test sim/LongCentury.Tests/LongCentury.Tests.csproj --configuration Release > /tmp/logs/dotnet-test.log 2>&1; then
@@ -106,4 +108,10 @@ jobs:
         with:
           name: quick-logs
           path: /tmp/logs/
+          if-no-files-found: ignore
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: native-pin-core-text
+          path: pin-artifacts/
           if-no-files-found: ignore

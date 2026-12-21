@@ -176,7 +176,7 @@ public static class EconIncome
                     {
                         if (!Investment.GoodOk(c, ag)) { nw[ag] = 0.0; continue; }
                         var w = Or0(W.Get(ag)) == 0 ? .02 : Num(W.Get(ag));
-                        w = w * Math.Exp(Clamp(Or0(mgd.Get(ag)) * 1.5, -.6, .6));
+                        w = w * JsMath.Exp(Clamp(Or0(mgd.Get(ag)) * 1.5, -.6, .6));
                         nw[ag] = Math.Max(.02, w);
                         tw += Num(nw.Get(ag));
                     }
