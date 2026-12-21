@@ -235,3 +235,7 @@ ADS_CONSENT_BODY,The Long Century uses Google AdMob for optional rewarded video 
 ADS_CONSENT_ALLOW,Allow ads
 ADS_CONSENT_REFUSE,Refuse ads (play offline)
 ADS_CONSENT_CHANGE,Change ad consent
+CLK_PAUSE,Pause
+CLK_SPEED_1,1x
+CLK_SPEED_2,2x
+CLK_SPEED_3,3x
