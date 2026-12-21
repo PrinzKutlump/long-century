@@ -100,25 +100,29 @@ public static partial class Military
                 BattleUnits(army).Any(u => steamships.Contains(u.Get("k"))) && !CoalZones(state, snapshot, owner).Contains(location);
             var fought = Js.Truthy(army.Get("_fought"));
             var cut = Js.Truthy(army.Get("cut"));
+            // Army-level terms are the same for every unit, so they are computed once, in the original operation order.
+            var recovering = !fought && !cut;
+            var funding = recovering ? (country is null ? .8 : .5 + .5 * Num(((JsObject)country["sp"]!).Get("mil"))) : 0;
+            var orgGain = .12 * (.4 + .6 * supply) * funding;
+            var captured = country is not null && !rebel && !cut && !fought && Js.StrictEquals(province.Get("ctl"), owner);
+            var dock = captured && naval ? .06 * Projects.Bxl(province, "dock") : 0;
+            var factor = 1.0;
+            if (captured && !naval && priority is not null)
+                factor = JsObject.IsArrayIndex(Js.Str(priority), out var i) && i < priorities.Count ? Num(priorities[(int)i]) : double.NaN;
+            var strGain = (.05 + dock) * supply * factor;
+            var cutCap = cut ? Math.Max(0, 1 - Num(army.Get("cut")) / 3) : 0;
             foreach (var unit in units.Cast<JsObject>())
             {
-                if (!fought && !cut)
+                if (recovering)
                 {
-                    var funding = country is null ? .8 : .5 + .5 * Num(((JsObject)country["sp"]!).Get("mil"));
                     var coal = farFromCoal && steamships.Contains(unit.Get("k")) ? .5 : 1;
-                    unit["org"] = Math.Min(1, Num(unit.Get("org")) + .12 * (.4 + .6 * supply) * funding * coal);
+                    unit["org"] = Math.Min(1, Num(unit.Get("org")) + orgGain * coal);
                 }
-                if (country is not null && !rebel && !cut && !fought && Js.StrictEquals(province.Get("ctl"), owner))
-                {
-                    var dock = naval ? .06 * Projects.Bxl(province, "dock") : 0;
-                    var factor = 1.0;
-                    if (!naval && priority is not null)
-                        factor = JsObject.IsArrayIndex(Js.Str(priority), out var i) && i < priorities.Count ? Num(priorities[(int)i]) : double.NaN;
-                    unit["str"] = Math.Min(1, Num(unit.Get("str")) + (.05 + dock) * supply * factor);
-                }
+                if (captured)
+                    unit["str"] = Math.Min(1, Num(unit.Get("str")) + strGain);
                 if (over > 0) unit["str"] = Num(unit.Get("str")) - .1 * over;
                 if (rebel) unit["str"] = Num(unit.Get("str")) - .01;
-                if (cut) unit["org"] = Math.Min(Num(unit.Get("org")), Math.Max(0, 1 - Num(army.Get("cut")) / 3));
+                if (cut) unit["org"] = Math.Min(Num(unit.Get("org")), cutCap);
             }
 
             if (Num(army.Get("cut")) > 3)

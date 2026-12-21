@@ -48,7 +48,7 @@ Release a claim you cannot finish: `/release <what is done, what is left>`. A ti
 
 ## 3b. Ticket template (planner, B462; `coord.py audit` prints `LINT` for ready tickets that break it)
 A ticket may carry `ready` only if all of these hold:
-1. `Ledger: B<id>` line, then a one-paragraph goal.
+1. `Ledger: B<id>` line, then a one-paragraph goal. Also one line `Plan: <system> > <feature> · phase <n>` (owner 21 Dec 2026; `phase none` is allowed). A ticket without it is not released: `coord.py audit` prints a GAP for every open ticket that lacks it. Closed tickets are not checked.
 2. `Files:` is a plain line at column 0, paths separated by commas (semicolons also parse), each with its folder; new files marked `(new)`; notes in parentheses without commas. It names the test file.
 3. `Test:` is one exact command that runs in under 10 minutes (`dotnet test ... --filter "FullyQualifiedName~X"`, or `godot --headless --path godot --script res://tests/x_test.gd`, or `python3 tools/x.py`). Never `T:Name` shorthand.
 4. Seed 7: yes or no. A fast C# seed-7 command is `dotnet test sim/LongCentury.Tests --filter "FullyQualifiedName~ParityTests"`; the 1200-month JS dump is too slow for workers.

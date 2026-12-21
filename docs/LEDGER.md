@@ -513,5 +513,7 @@ Rules: docs/DEV_WORKFLOW.md section 'Feature ledger'. Done rows stay forever for
 | B478 | Resume and conservation coverage across more seeds and players (hardening H4 follow-up): tests only | unverified | from planner 21 Dec 2026, OpenCode pool |  |
 | B479 | Repo tooling for the planner: sim size report, test-file map, UI string key check (generated docs, no game code) | unverified | from planner 21 Dec 2026, OpenCode pool |  |
 | B481 | Refresh stale docs/REPOMAP.md so coord audit is clean (generated doc, no game code) | unverified | from planner 21 Dec 2026, coordinator note |  |
+| B482 | Re-plan the SPD speed chain (#1402): file-disjoint tickets, C# hash pin gates, 5% floor, phase targets; prompt doc docs/OPENCODE_SPEED_PROMPT.md. No game code change. | unverified | from planner thread 21 Dec 2026, coordinator note |  |
 | B483 | Owner asked for a paste-ready OpenCode prompt that does speed tickets SPD0-SPD9 (#1623-#1632) one by one in chain order | unverified | from project thread, 21 Dec 2026 |  |
 | B484 | Owner asks for a whole-game tidy-up plan: clean obsolete data and code first, then tune up the C# port, then all features grouped by system and feature, nothing blocked for 1.0, and recommendations after speed and JS retirement (issue #1757) | unverified | from owner, project thread, 21 Dec 2026 (issue #1757) |  |
+| B497 | Add a Plan line rule: every open ticket carries 'Plan: <system> > <feature> · phase <n>'; coord.py audit flags tickets without it (owner approved by card, 21 Dec 2026) | unverified | from project thread, 21 Dec 2026 |  |

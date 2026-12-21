@@ -9,6 +9,7 @@ Read [docs/AGENT_QUICKSTART.md](docs/AGENT_QUICKSTART.md) first. Standing Godot 
 
 ## Session & ticket flow
 - **Session start:** Read board (issue #1), run `python3 tools/ledger.py --open`, record new owner asks (`--add` or `docs/inbox/`), then resume or claim a Ready ticket (`/claim <agent> t/<id>-<slug>` on the ticket issue). Details: [docs/COORDINATION.md](docs/COORDINATION.md).
+- **Ticket Plan line:** every open ticket carries `Plan: <system> > <feature> · phase <n>` (owner 21 Dec 2026); `coord.py audit` flags tickets without it. Rule: [docs/COORDINATION.md](docs/COORDINATION.md) section 3b.
 - **Branches & PRs:** One ticket, one branch `t/<id>-<slug>`, one worktree. PR needs `Closes #<ticket>`, `Ledger: <id>`, `Agent: <name>`, hash change/reason, and `.github/pull_request_template.md`. Comment done/left on the ticket at session end.
 - **Tests & CI:** Run only tests for touched files (`node test_<name>.js` or `dotnet test`), never `node run_tests.js` locally. Tiers: `quick`, `full`, `browser` (`ui`), `release`. Read only pass/fail summary or last 20 lines on failure.
 - **Port rules (`GODOT_PLAN.md` §7):** Port first, one module per ticket, lockstep parity diff in every port PR.
