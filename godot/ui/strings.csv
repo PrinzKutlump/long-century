@@ -240,3 +240,7 @@ EVENT_SEAL_DECREE,Seal the decree
 EVENT_LAY_ASIDE,Lay it aside
 EVENT_CLOSE,Close
 EVENT_PAUSED_PROMPT,The game waits until you choose.
+CLK_PAUSE,Pause
+CLK_SPEED_1,1x
+CLK_SPEED_2,2x
+CLK_SPEED_3,3x
