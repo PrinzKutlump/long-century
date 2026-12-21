@@ -1,6 +1,8 @@
 # Codex work environment for The Long Century
 
-Owner guide (7 Dec 2026, ledger B153). Plain steps for setting up Codex cloud so it can work on `PrinzKutlump/long-century`. Read with [CODEX_PROMPT.md](CODEX_PROMPT.md), [AGENTS.md](../AGENTS.md), [CLAUDE.md](../CLAUDE.md) and [COORDINATION.md](COORDINATION.md).
+> **Historical (archived 21 Dec 2026).** Kept for the record. Not current guidance.
+
+Owner guide (7 Dec 2026, ledger B153). Plain steps for setting up Codex cloud so it can work on `PrinzKutlump/long-century`. Read with [CODEX_PROMPT.md](../CODEX_PROMPT.md), [AGENTS.md](../../AGENTS.md), [CLAUDE.md](../../CLAUDE.md) and [COORDINATION.md](../COORDINATION.md).
 
 **Status of this guide.** The OpenAI pages were read on 6–7 Dec 2026 (see Sources at the end). The Codex screens change often, so button names may differ. Anything marked **not verified** has not been tried in a live Codex environment yet. The first real test is step 6.
 
@@ -76,7 +78,7 @@ What each check proves:
 
 ## Codex settings that stop stalling
 
-Repo side (already in place): the resume rule in [AGENTS.md](../AGENTS.md) and [CODEX_PROMPT.md](CODEX_PROMPT.md) (PR 932, B152). An owner message such as "continue" makes Codex keep its claimed ticket until it opens a draft pull request or writes `/blocked`. The GitHub dispatch that starts Codex from a ticket label is in PR 934 (`.github/workflows/agent-dispatch.yml`).
+Repo side (already in place): the resume rule in [AGENTS.md](../../AGENTS.md) and [CODEX_PROMPT.md](../CODEX_PROMPT.md) (PR 932, B152). An owner message such as "continue" makes Codex keep its claimed ticket until it opens a draft pull request or writes `/blocked`. The GitHub dispatch that starts Codex from a ticket label is in PR 934 (`.github/workflows/agent-dispatch.yml`).
 
 Codex side (what to check, not verified in detail):
 - **Task length or time limit:** look for a setting on the environment or in the task. Pick the longest the plan allows.

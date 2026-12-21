@@ -1,5 +1,7 @@
 # The Long Century: Creative and Art Lead Plan (B45b #158)
 
+> **Historical (archived 21 Dec 2026).** Kept for the record. Not current guidance.
+
 Ticket: `#158` · Author: AI Studio (Gemini) · Implementation: Codex · Status: Approved Plan
 
 > **Godot (owner, 5 Dec 2026, ledger B122 and B123, #730; reworked by GD31 #733).** The look and asset rules stand. Art files (PNG, WebP, SVG, OGG, Blender sources) carry into Godot unchanged; the map renderer is Godot (GODOT_PLAN §3.2). Milestones read as Godot phases: M1 = G1 map, M2 = G4 screens and G7 pictures, M3 = closed test.

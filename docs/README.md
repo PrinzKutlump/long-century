@@ -40,7 +40,10 @@ Older plans and point-in-time reviews. Some (`STATUS.md`, `EXECUTION_STRATEGY.md
 | `EXECUTION_STRATEGY.md` | `PLAN_V3.md`, `COORDINATION.md` |
 | `DEV_WORKFLOW.md` | `MASTER_PLAN.md` §1 and §6 where they differ |
 | `PLAN_V3.md` | detail in `PLAN_1_0.md` and `PLAN_1_1.md` (approved direction, still true) |
-| `ANALYSIS_GPT_2026-11.md`, `AUDIT_2026-11-28.md`, `REVIEW_2026-12-02_external_audit.md` | reviews at a point in time; actions live in tickets |
+| `AUDIT_2026-11-28.md`, `REVIEW_2026-12-02_external_audit.md` | reviews at a point in time; actions live in tickets |
+| `archive/ANALYSIS_GPT_2026-11.md` | 30 Nov 2026 owner review; actions live in tickets |
+| `archive/CODEX_ENV_SETUP.md` | Codex cloud setup guide (Codex retired, B428) |
+| `archive/ART_PLAN.md` | AI Studio art plan (B45b #158); art rules live in `ASSETS.md` |
 | `OTTOMAN_HANDOFF.md` | source review of the Ottoman prototype (history) |
 | `archive/`, `retro/` | older plans and retrospectives |
 
