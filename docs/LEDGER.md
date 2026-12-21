@@ -551,3 +551,4 @@ Rules: docs/DEV_WORKFLOW.md section 'Feature ledger'. Done rows stay forever for
 | B522 | Settings row to choose difficulty easy, normal or hard (UI6) | unverified | from planner, 21 Dec 2026, coordinator note (owner Q10) |  |
 | B523 | Colour-blind palette applied to map owner colours (UI5c, follow-on to B388 and B389) | unverified | from planner, 21 Dec 2026, coordinator note (B128) |  |
 | B524 | Difficulty and palette choices survive a settings round trip (UI5d) | unverified | from planner, 21 Dec 2026, coordinator note |  |
+| B517 | Settings row to choose the colour-blind palette (UI5b, ticket #1855); the map recolour is a follow-on | unverified | from planner thread, 21 Dec 2026, from plan v5 (owner B128) |  |
