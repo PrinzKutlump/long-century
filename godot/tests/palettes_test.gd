@@ -36,10 +36,30 @@ func _run() -> void:
 	_expect(Palettes.colors("nonsense") == Palettes.colors("normal"), "unknown palette must use normal")
 	_expect(Palettes.color_at("red_green", 9) == Palettes.color_at("red_green", 1), "index must wrap forward")
 	_expect(Palettes.color_at("normal", -1) == Palettes.color_at("normal", 7), "index must wrap backward")
+	_check_palette_api()
 	for failure in failures:
 		push_error(failure)
 	print("palettes_test: %d failure(s)" % failures.size())
 	quit(0 if failures.is_empty() else 1)
+
+
+func _check_palette_api() -> void:
+	var palette_names: Array = Palettes.names()
+	var first_colours: Array[Color] = []
+	for name: String in palette_names:
+		var cols: Array[Color] = Palettes.colors(name)
+		_expect(not cols.is_empty(), name + ": colors() must not be empty")
+		if cols.is_empty():
+			continue
+		_expect(Palettes.color_at(name, 0) == cols[0],
+			name + ": color_at(name, 0) must equal colors(name)[0]")
+		first_colours.append(cols[0])
+	var distinct := false
+	for i in first_colours.size():
+		for j in range(i + 1, first_colours.size()):
+			if first_colours[i] != first_colours[j]:
+				distinct = true
+	_expect(distinct, "at least two palettes must give different colour 0")
 
 
 func _expect(condition: bool, message: String) -> void:
