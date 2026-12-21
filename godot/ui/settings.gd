@@ -10,6 +10,7 @@ const TOUCH_SIZE := Vector2(64, 44)
 const BASE_FONT_SIZE := 16
 const TEXT_SCALES: Array[float] = [0.9, 1.0, 1.12, 1.25, 1.5]
 const TEXT_KEYS := ["UI_SMALL", "UI_MEDIUM", "UI_LARGE", "UI_TEXT_125", "UI_TEXT_150"]
+const CREDIT_TEXT := "Historical boundaries: Cliopatria, Seshat Global History Databank, CC BY 4.0 (doi:10.1038/s41597-025-04516-9)."
 
 var _sound_on := true
 var _text_scale := 1.0
@@ -64,6 +65,7 @@ func _build() -> void:
 	scroll.add_child(rows)
 	rows.add_child(_sound_row())
 	rows.add_child(_text_row())
+	rows.add_child(_credit_row())
 	if _test_build and exec_command.is_valid():
 		rows.add_child(_cheat_row())
 
@@ -117,6 +119,15 @@ func configure(command: Callable, test_build: bool = OS.is_debug_build()) -> voi
 			child.queue_free()
 		_build()
 		_apply_text_scale()
+
+
+func _credit_row() -> Label:
+	var credit := Label.new()
+	credit.name = "Credit"
+	credit.text = CREDIT_TEXT
+	credit.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	credit.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	return credit
 
 
 func _cheat_row() -> VBoxContainer:
