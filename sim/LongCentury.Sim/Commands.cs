@@ -45,7 +45,9 @@ public static class Commands
             "reform" => Politics.ModernisationOrder(state, country, command.Get("reform") as string),
             "programme" => Programmes.Order(state, country, command),
             "recruit" => Military.Recruit(state, country, Js.Str(command.Get("unit")), Js.Str(command.Get("province"))),
+#if DEBUG
             "cheat" => Cheat(state, actor, country, command),
+#endif
             "diplomacy" => DiplomacyOrders.Apply(state, country, command),
             "theatre" => TheatreOrder(state, country, command),
             "works" => WorksOrder(state, country, command),
@@ -67,6 +69,7 @@ public static class Commands
         return result;
     }
 
+#if DEBUG
     private static JsObject Cheat(State state, string? actor, JsObject country, JsObject command)
     {
         if (actor != state.Player ||
@@ -78,6 +81,7 @@ public static class Commands
         state.G["cheat"] = uses;
         return new() { ["ok"] = true, ["cheat"] = uses, ["treasury"] = country["tr"] };
     }
+#endif
 
     private static JsObject Build(State state, JsObject country, JsObject command)
     {
