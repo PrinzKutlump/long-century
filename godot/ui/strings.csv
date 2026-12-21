@@ -214,3 +214,24 @@ ADS_WATCH,Watch an ad
 ADS_PAUSE_FIRST,Pause the game before watching an ad
 ADS_NOT_ON_MAP,Ads are only available outside the map
 ADS_CONSENT_NEEDED,Choose an ad consent setting first
+TUT_TITLE,Guided tour
+TUT_STEP_1_TITLE,Find your nation
+TUT_STEP_1_BODY,Open your Nation sheet to see who you lead and what you own.
+TUT_STEP_1_ACTION,Open Nation
+TUT_STEP_2_TITLE,Check the economy
+TUT_STEP_2_BODY,Read the treasury and budget so you know what you can afford.
+TUT_STEP_2_ACTION,Open Economy
+TUT_STEP_3_TITLE,Review your army
+TUT_STEP_3_BODY,Open the Military sheet to see your armies and navies.
+TUT_STEP_3_ACTION,Open Military
+TUT_STEP_4_TITLE,See your government
+TUT_STEP_4_BODY,Open Politics to review reforms and the government's course.
+TUT_STEP_4_ACTION,Open Politics
+TUT_NEXT,Next
+TUT_SKIP,Skip tutorial
+TUT_DONE,Tour complete.
+ADS_CONSENT_TITLE,Ad consent
+ADS_CONSENT_BODY,The Long Century uses Google AdMob for optional rewarded video ads outside the map. Your game progress is stored on this device. If you refuse consent ads stay off and the full game still works offline.
+ADS_CONSENT_ALLOW,Allow ads
+ADS_CONSENT_REFUSE,Refuse ads (play offline)
+ADS_CONSENT_CHANGE,Change ad consent

@@ -6,16 +6,24 @@ const TOPICS := ["over", "eco", "war", "navy", "dip", "pol", "tech", "news"]
 const TARGETS := {"war": "mil", "navy": "mil"}
 const COACH_TOPICS := ["over", "news", "nat", "eco", "mil", "dip"]
 const PREFERENCES := "user://guide.cfg"
+const TUTORIAL_TOTAL_STEPS := 4
+const TUTORIAL_PAGES := ["nat"]
 
 var _preferences := ConfigFile.new()
+var _preferences_loaded := false
 var _coach: VBoxContainer
+var _tutorial: VBoxContainer
 
 
 func _ready() -> void:
-	_preferences.load(PREFERENCES)
+	_load_preferences()
 	_add_text(self, tr("GN_GUIDE"))
 	_coach = VBoxContainer.new()
 	add_child(_coach)
+	_tutorial = VBoxContainer.new()
+	_tutorial.name = "TutorialCard"
+	_tutorial.add_theme_constant_override("separation", 6)
+	add_child(_tutorial)
 	for topic in TOPICS:
 		var key: String = "GN_GUIDE_" + topic.to_upper()
 		_add_text(self, tr(key))
@@ -50,6 +58,70 @@ func _reset_tips() -> void:
 	_preferences.clear()
 	_preferences.save(PREFERENCES)
 	show_coach("over", 0)
+
+
+func _load_preferences() -> void:
+	if _preferences_loaded:
+		return
+	_preferences.load(PREFERENCES)
+	_preferences_loaded = true
+
+
+## Tutorial step (0-4): 0 is the first step, 4 means all steps are complete.
+func tutorial_step() -> int:
+	_load_preferences()
+	return int(_preferences.get_value("tutorial", "step", 0))
+
+
+## Shows the current tutorial step card when it is due (new campaign, month <= 36).
+func show_tutorial(month: int) -> void:
+	_load_preferences()
+	_clear_tutorial()
+	if month > 36:
+		return
+	if bool(_preferences.get_value("tutorial", "done", false)) or bool(_preferences.get_value("tutorial", "skipped", false)):
+		return
+	var step := tutorial_step()
+	if step < 0 or step >= TUTORIAL_PAGES.size():
+		return
+	var number := step + 1
+	_add_text(_tutorial, tr("TUT_TITLE"))
+	_add_text(_tutorial, tr("TUT_STEP_%d_TITLE" % number))
+	_add_text(_tutorial, tr("TUT_STEP_%d_BODY" % number))
+	var page: String = TUTORIAL_PAGES[step]
+	_add_button(_tutorial, tr("TUT_STEP_%d_ACTION" % number), func(): tutorial_action(page))
+	_add_button(_tutorial, tr("TUT_SKIP"), skip_tutorial)
+
+
+## Records the agreed action for the current step, emits the page and advances one step.
+func tutorial_action(page: String) -> void:
+	_load_preferences()
+	if bool(_preferences.get_value("tutorial", "done", false)) or bool(_preferences.get_value("tutorial", "skipped", false)):
+		return
+	var step := tutorial_step()
+	if step < 0 or step >= TUTORIAL_PAGES.size() or page != TUTORIAL_PAGES[step]:
+		return
+	page_requested.emit(page)
+	_preferences.set_value("tutorial", "step", step + 1)
+	if step + 1 >= TUTORIAL_TOTAL_STEPS:
+		_preferences.set_value("tutorial", "done", true)
+	_preferences.save(PREFERENCES)
+	_clear_tutorial()
+
+
+func skip_tutorial() -> void:
+	_load_preferences()
+	_preferences.set_value("tutorial", "skipped", true)
+	_preferences.save(PREFERENCES)
+	_clear_tutorial()
+
+
+func _clear_tutorial() -> void:
+	if not is_instance_valid(_tutorial):
+		return
+	for child in _tutorial.get_children():
+		_tutorial.remove_child(child)
+		child.queue_free()
 
 
 func _add_text(parent: VBoxContainer, copy: String) -> void:
