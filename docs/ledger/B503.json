@@ -1,5 +1,5 @@
 {
- "id": "B492",
+ "id": "B503",
  "ask": "Tidy-up T1b: after T1a, move the Famine month block of Events.cs into Events.Handlers.cs; the planner specs the rest",
  "status": "unverified",
  "note": "from planner 21 Dec 2026, owner request #1757 (B484 plan)"
