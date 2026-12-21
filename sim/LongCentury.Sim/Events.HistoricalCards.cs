@@ -13,9 +13,10 @@ public static partial class Events
 #pragma warning restore CA2255
     internal static void RegisterHistoricalCards()
     {
-        RegisterHistoricalCard("crimea", _ => ["RUS", "OTT", "GBR", "FRA"], s =>
+        string[] crimeaTags = ["RUS", "OTT", "GBR", "FRA"];
+        RegisterHistoricalCard("crimea", _ => crimeaTags, s =>
             Alive(s, "RUS") && Alive(s, "OTT") && WarEmpty(Helpers.C(s, "RUS")!) && WarEmpty(Helpers.C(s, "OTT")!) &&
-            !Js.StrictEquals(Helpers.C(s, "OTT")!.Get("sphere"), "RUS") && Js.Num(Relations(s, "RUS").Get("OTT")) < 20,
+            !Js.StrictEquals(Helpers.C(s, "OTT")!.Get("sphere"), crimeaTags[0]) && Js.Num(Relations(s, "RUS").Get("OTT")) < 20,
             s =>
             {
                 if (Helpers.Rng(s) < .6) Crimea(s);
@@ -74,6 +75,11 @@ public static partial class Events
                 Money.Msg(s, "war", "The Boxers rise in northern China against foreigners and Christians.");
             }, BoxersCard);
     }
+
+    // Cards that branch on a nation take its tag from the card's registration list, in order.
+    private static void RegisterHistoricalCard(string id, Func<State, string[]> who, Func<State, bool> condition,
+        Action<State> run, Func<State, string[], JsObject> build) =>
+        RegisterHistoricalCard(id, who, condition, run, state => build(state, who(state)));
 
     private static void RegisterHistoricalCard(string id, Func<State, string[]> who, Func<State, bool> condition,
         Action<State> run, Func<State, JsObject> build)
@@ -209,10 +215,10 @@ public static partial class Events
             }));
     }
 
-    private static JsObject RussoJapaneseCard(State s)
+    private static JsObject RussoJapaneseCard(State s, string[] tags)
     {
         const string title = "Manchuria and Korea, 1904";
-        if (s.Player == "JAP")
+        if (s.Player == tags[1])
             return HistoricalCard(title,
                 "Russia's railway and fleet at Port Arthur threaten our hold on Korea. The army and navy want to strike before Russia grows stronger.", "talk",
                 HistoricalOption("strike", "Strike first at Port Arthur",
@@ -235,10 +241,10 @@ public static partial class Events
             }));
     }
 
-    private static JsObject BalkanCard(State s)
+    private static JsObject BalkanCard(State s, string[] tags)
     {
         var player = s.Player!;
-        var austrian = player == "AUS";
+        var austrian = player == tags[0];
         var other = austrian ? "RUS" : "AUS";
         var name = Js.Str(Helpers.C(s, other)!.Get("n"));
         var country = Helpers.C(s, player)!;
