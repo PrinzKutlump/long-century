@@ -1,0 +1,6 @@
+{
+ "id": "B504",
+ "ask": "Tidy-up T2: replace Math.Pow with Js.Pow at sim/LongCentury.Sim/EconCore.cs:117 so the power matches the JS engine",
+ "status": "unverified",
+ "note": "from planner 21 Dec 2026, owner request #1757 (B484 plan)"
+}
