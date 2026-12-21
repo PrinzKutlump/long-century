@@ -527,4 +527,4 @@ Rules: docs/DEV_WORKFLOW.md section 'Feature ledger'. Done rows stay forever for
 | B505 | Tidy-up T3: replace Math.Exp at sim/LongCentury.Sim/EconIncome.cs:179 with a helper that matches V8 (planner specs the helper first) | unverified | from planner 21 Dec 2026, owner request #1757 (B484 plan) |  |
 | B506 | Tidy-up T4: measure the C# compiler warnings in sim and tests and write them to a list (no code change) | unverified | from planner 21 Dec 2026, owner request #1757 (B484 plan) |  |
 | B507 | Tidy-up T5: find the slowest C# test files and write a timing list (planner specs the run command first) | unverified | from planner 21 Dec 2026, owner request #1757 (B484 plan) |  |
-| B509 | Tidy-up C2: delete data/raw/geo/natural_earth/ne2_50m_sr.webp and sr_50m.webp (image copies; the source zips stay) | unverified | from planner 21 Dec 2026, owner request #1757 (B484 plan) |  |
+| B511 | Tidy-up C2: delete data/raw/geo/natural_earth/ne2_50m_sr.webp and sr_50m.webp (image copies; the source zips stay) | unverified | from planner 21 Dec 2026, owner request #1757 (B484 plan) |  |
