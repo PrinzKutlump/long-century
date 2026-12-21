@@ -514,3 +514,4 @@ Rules: docs/DEV_WORKFLOW.md section 'Feature ledger'. Done rows stay forever for
 | B479 | Repo tooling for the planner: sim size report, test-file map, UI string key check (generated docs, no game code) | unverified | from planner 21 Dec 2026, OpenCode pool |  |
 | B481 | Refresh stale docs/REPOMAP.md so coord audit is clean (generated doc, no game code) | unverified | from planner 21 Dec 2026, coordinator note |  |
 | B482 | Re-plan the SPD speed chain (#1402): file-disjoint tickets, C# hash pin gates, 5% floor, phase targets; prompt doc docs/OPENCODE_SPEED_PROMPT.md. No game code change. | unverified | from planner thread 21 Dec 2026, coordinator note |  |
+| B483 | Owner asked for a paste-ready OpenCode prompt that does speed tickets SPD0-SPD9 (#1623-#1632) one by one in chain order | unverified | from project thread, 21 Dec 2026 |  |
