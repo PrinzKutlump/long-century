@@ -42,7 +42,7 @@ def ticket_paths(body):
     if not m:
         return set()
     out = set()
-    for part in re.split(r",|\band\b", m.group(1)):
+    for part in re.split(r",|;|\band\b", m.group(1)):
         path = part.split(" (")[0].strip(" `;")
         path = re.sub(r"^\*\*|\*\*$", "", path).strip(" `;").rstrip(".").strip(" `;")  # bold markers only; `*` in a glob stays
         if path and ("/" in path or "." in path):

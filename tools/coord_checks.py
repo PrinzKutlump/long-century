@@ -43,7 +43,7 @@ def ticket_files(issue):
     if not m:
         return set()
     out = set()
-    for part in re.split(r",|\band\b", m.group(1)):
+    for part in re.split(r",|;|\band\b", m.group(1)):
         path = part.split(" (")[0].strip(" `*_;").rstrip(". `*_;")
         if path and ("/" in path or "." in path):
             out.add(path)
