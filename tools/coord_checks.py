@@ -4,7 +4,8 @@
 """
 import os, re
 
-FILES_RE = re.compile(r"^\s*\**Files\**\s*:\s*(.+)$", re.I | re.M)  # bold **Files:** too (planner, 12 Dec 2026)
+APPEND_ONLY = {"godot/ui/strings.csv"}  # many tickets add rows at the end; never counts as an overlap (B462)
+FILES_RE = re.compile(r"^\s*(?:[-*]\s+)?\**Files\**\s*:\s*(.+)$", re.I | re.M)  # bold **Files:** too (planner, 12 Dec 2026)
 DEPS_RE = re.compile(r"^\s*\**(?:Depends on|Dependencies)\**\s*:\s*(.+)$", re.I | re.M)  # also **Dependencies:** (12 Dec 2026)
 OVERLAP_OK_RE = re.compile(r"^\s*\**Overlap-approved\**\s*:\s*yes\b", re.I | re.M)
 # One pool for every worker (B211, owner 12 Dec 2026): any worker takes the first ready ticket, and the first /claim wins.
@@ -42,7 +43,7 @@ def ticket_files(issue):
     if not m:
         return set()
     out = set()
-    for part in re.split(r",|\band\b", m.group(1)):
+    for part in re.split(r",|;|\band\b", m.group(1)):
         path = part.split(" (")[0].strip(" `*_;").rstrip(". `*_;")
         if path and ("/" in path or "." in path):
             out.add(path)
@@ -60,7 +61,7 @@ def open_blockers(issue, open_numbers):
 
 def claim_overlaps(tickets):
     """Pairs of claimed tickets whose Files lists share a path."""
-    files = {t["number"]: ticket_files(t) for t in tickets}
+    files = {t["number"]: ticket_files(t) - APPEND_ONLY for t in tickets}
     files = {k: v for k, v in files.items() if v}
     nums, out = sorted(files), []
     for i, a in enumerate(nums):
@@ -77,7 +78,7 @@ def file_overlaps(tickets, pr_files):
     pr_files: {pr number: {"ticket": linked number or None, "files": set}}.
     """
     out = set(claim_overlaps(tickets))
-    files = {t["number"]: ticket_files(t) for t in tickets}
+    files = {t["number"]: ticket_files(t) - APPEND_ONLY for t in tickets}
     for pr, data in sorted(pr_files.items()):
         for n, paths in files.items():
             if n == data.get("ticket"):
@@ -98,10 +99,10 @@ def ready_pool(tickets, open_numbers, pr_linked, claimed_files):
     taken, pool = set(claimed_files), []
     for t in ready:
         files = ticket_files(t)
-        if not files or files & taken:
+        if not files or (files - APPEND_ONLY) & taken:
             continue
         pool.append(t)
-        taken |= files
+        taken |= files - APPEND_ONLY
     return pool
 
 
@@ -224,3 +225,34 @@ def selftest():
     assert code_pr_problems(good, ["godot/a.gd"]) == []
     print("selftest ok")
     return 0
+
+
+TEST_RE = re.compile(r"^\s*(?:[-*]\s+)?\**Test\**\s*:\s*(.+)$", re.I | re.M)
+
+
+def lint_ticket(issue, others):
+    """Template problems of a ready ticket (B462): plain Files line with real paths, an exact Test command,
+    no `T:` shorthand, and no shared file with another ready ticket that has no dependency link. Advice, not a gap."""
+    body = issue.get("body") or ""
+    out = []
+    if re.search(r"^\s*[-*]\s+\**Files", body, re.I | re.M):
+        out.append("Files line is a bullet (use a plain line `Files: a, b`)")
+    files = ticket_files(issue)
+    if not files:
+        out.append("no `Files:` line")
+    elif any("/" not in f for f in files):
+        out.append("Files has a path without a folder: " + ", ".join(sorted(f for f in files if "/" not in f)))
+    m = TEST_RE.search(body)
+    if not m:
+        out.append("no `Test:` line")
+    elif re.match(r"\s*`?T:", m.group(1)) or not re.search(r"`|python3|dotnet|godot|node", m.group(1)):
+        out.append("Test is not an exact command (`T:` shorthand or prose)")
+    elif not any("test" in f.lower() or "check" in f.lower() for f in files):
+        out.append("Files names no test file")
+    mine = files - APPEND_ONLY
+    for o in others:
+        if o["number"] != issue["number"] and (mine & (ticket_files(o) - APPEND_ONLY)) \
+                and f"#{o['number']}" not in body and f"#{issue['number']}" not in (o.get("body") or ""):
+            out.append(f"shares files with ready #{o['number']} and neither names the other as a dependency")
+            break
+    return out
