@@ -516,18 +516,6 @@ Rules: docs/DEV_WORKFLOW.md section 'Feature ledger'. Done rows stay forever for
 | B482 | Re-plan the SPD speed chain (#1402): file-disjoint tickets, C# hash pin gates, 5% floor, phase targets; prompt doc docs/OPENCODE_SPEED_PROMPT.md. No game code change. | unverified | from planner thread 21 Dec 2026, coordinator note |  |
 | B483 | Owner asked for a paste-ready OpenCode prompt that does speed tickets SPD0-SPD9 (#1623-#1632) one by one in chain order | unverified | from project thread, 21 Dec 2026 |  |
 | B485 | Tidy-up C1: delete data/geo/reconcile_184_to_415.csv and data/geo/sim_gap_table.csv (one-off files; no code reads them) | unverified | from planner 21 Dec 2026, owner request #1757 (B484 plan) |  |
-| B497 | Add a Plan line rule: every open ticket carries 'Plan: <system> > <feature> · phase <n>'; coord.py audit flags tickets without it (owner approved by card, 21 Dec 2026) | unverified | from project thread, 21 Dec 2026 |  |
-| B498 | Tidy-up C3 (owner decision): delete data/geo/boundaries/ne_10m_admin1_simplified.geojson (7.9 MB, no code reads it) | unverified | from planner 21 Dec 2026, owner request #1757 (B484 plan) |  |
-| B499 | Tidy-up C4 (owner decision): move retired Codex, Kimi and DeepSeek prompt files from docs/ into docs/archive/ | unverified | from planner 21 Dec 2026, owner request #1757 (B484 plan) |  |
-| B500 | Tidy-up C5 (owner decision): approve the cleanup list for the 131 paused:js tickets (1 close, 61 merge, 23 keep, 46 unclear) | unverified | from planner 21 Dec 2026, owner request #1757 (B484 plan) |  |
-| B501 | Tidy-up C6: delete six tools/ scripts that nothing calls (JS tools held until JR9 #1642 is released) | unverified | from planner 21 Dec 2026, owner request #1757 (B484 plan) |  |
-| B502 | Tidy-up T1a: move the last block of sim/LongCentury.Sim/Events.cs (from Famine to the end of the class) into Events.Handlers.cs | unverified | from planner 21 Dec 2026, owner request #1757 (B484 plan) |  |
-| B503 | Tidy-up T1b: after T1a, move the Famine month block of Events.cs into Events.Handlers.cs; the planner specs the rest | unverified | from planner 21 Dec 2026, owner request #1757 (B484 plan) |  |
-| B504 | Tidy-up T2: replace Math.Pow with Js.Pow at sim/LongCentury.Sim/EconCore.cs:117 so the power matches the JS engine | unverified | from planner 21 Dec 2026, owner request #1757 (B484 plan) |  |
-| B505 | Tidy-up T3: replace Math.Exp at sim/LongCentury.Sim/EconIncome.cs:179 with a helper that matches V8 (planner specs the helper first) | unverified | from planner 21 Dec 2026, owner request #1757 (B484 plan) |  |
-| B506 | Tidy-up T4: measure the C# compiler warnings in sim and tests and write them to a list (no code change) | unverified | from planner 21 Dec 2026, owner request #1757 (B484 plan) |  |
-| B507 | Tidy-up T5: find the slowest C# test files and write a timing list (planner specs the run command first) | unverified | from planner 21 Dec 2026, owner request #1757 (B484 plan) |  |
-| B511 | Tidy-up C2: delete data/raw/geo/natural_earth/ne2_50m_sr.webp and sr_50m.webp (image copies; the source zips stay) | unverified | from planner 21 Dec 2026, owner request #1757 (B484 plan) |  |
 | B486 | Plan typed storage migration of hot sim data (owner option A, speed card 21 Dec) | unverified | from planner thread 21 Dec 2026 |  |
 | B487 | Typed storage chain step TS1 for the C# month (plan docs/PLAN_TYPED_STORAGE.md) | unverified | from planner thread 21 Dec 2026 |  |
 | B488 | Typed storage chain step TS2 for the C# month (plan docs/PLAN_TYPED_STORAGE.md) | unverified | from planner thread 21 Dec 2026 |  |
@@ -539,4 +527,15 @@ Rules: docs/DEV_WORKFLOW.md section 'Feature ledger'. Done rows stay forever for
 | B494 | Typed storage chain step TS8 for the C# month (plan docs/PLAN_TYPED_STORAGE.md) | unverified | from planner thread 21 Dec 2026 |  |
 | B495 | Typed storage chain step TS9 for the C# month (plan docs/PLAN_TYPED_STORAGE.md) | unverified | from planner thread 21 Dec 2026 |  |
 | B497 | Add a Plan line rule: every open ticket carries 'Plan: <system> > <feature> · phase <n>'; coord.py audit flags tickets without it (owner approved by card, 21 Dec 2026) | unverified | from project thread, 21 Dec 2026 |  |
+| B498 | Tidy-up C3 (owner decision): delete data/geo/boundaries/ne_10m_admin1_simplified.geojson (7.9 MB, no code reads it) | unverified | from planner 21 Dec 2026, owner request #1757 (B484 plan) |  |
+| B499 | Tidy-up C4 (owner decision): move retired Codex, Kimi and DeepSeek prompt files from docs/ into docs/archive/ | unverified | from planner 21 Dec 2026, owner request #1757 (B484 plan) |  |
+| B500 | Tidy-up C5 (owner decision): approve the cleanup list for the 131 paused:js tickets (1 close, 61 merge, 23 keep, 46 unclear) | unverified | from planner 21 Dec 2026, owner request #1757 (B484 plan) |  |
+| B501 | Tidy-up C6: delete six tools/ scripts that nothing calls (JS tools held until JR9 #1642 is released) | unverified | from planner 21 Dec 2026, owner request #1757 (B484 plan) |  |
+| B502 | Tidy-up T1a: move the last block of sim/LongCentury.Sim/Events.cs (from Famine to the end of the class) into Events.Handlers.cs | unverified | from planner 21 Dec 2026, owner request #1757 (B484 plan) |  |
+| B503 | Tidy-up T1b: after T1a, move the Famine month block of Events.cs into Events.Handlers.cs; the planner specs the rest | unverified | from planner 21 Dec 2026, owner request #1757 (B484 plan) |  |
+| B504 | Tidy-up T2: replace Math.Pow with Js.Pow at sim/LongCentury.Sim/EconCore.cs:117 so the power matches the JS engine | unverified | from planner 21 Dec 2026, owner request #1757 (B484 plan) |  |
+| B505 | Tidy-up T3: replace Math.Exp at sim/LongCentury.Sim/EconIncome.cs:179 with a helper that matches V8 (planner specs the helper first) | unverified | from planner 21 Dec 2026, owner request #1757 (B484 plan) |  |
+| B506 | Tidy-up T4: measure the C# compiler warnings in sim and tests and write them to a list (no code change) | unverified | from planner 21 Dec 2026, owner request #1757 (B484 plan) |  |
+| B507 | Tidy-up T5: find the slowest C# test files and write a timing list (planner specs the run command first) | unverified | from planner 21 Dec 2026, owner request #1757 (B484 plan) |  |
 | B510 | Add a Plan line rule: every open ticket carries 'Plan: <system> > <feature> · phase <n>'; coord.py audit flags tickets without it (owner approved by card, 21 Dec 2026) | closed | Duplicate of B497 (Plan line rule, #1773), recorded by mistake on the typed-storage plan branch; kept so rows are not deleted |  |
+| B511 | Tidy-up C2: delete data/raw/geo/natural_earth/ne2_50m_sr.webp and sr_50m.webp (image copies; the source zips stay) | unverified | from planner 21 Dec 2026, owner request #1757 (B484 plan) |  |
