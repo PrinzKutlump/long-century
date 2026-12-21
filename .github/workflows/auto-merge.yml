@@ -64,11 +64,11 @@ jobs:
 
           def run(*args):
               # Retry GitHub API calls that hit rate limits or transient errors.
-              for attempt in range(4):
+              for attempt in range(6):
                   result = subprocess.run(["gh", "api", *args], capture_output=True, text=True)
                   if result.returncode == 0:
                       return result.stdout
-                  time.sleep(5 * (2 ** attempt))
+                  time.sleep(min(120, 15 * (2 ** attempt)))  # B509: longer waits for rate limits
               print(result.stderr, file=sys.stderr)
               raise SystemExit(1)
 

@@ -1,0 +1,6 @@
+{
+ "id": "B484",
+ "ask": "Owner asks for a whole-game tidy-up plan: clean obsolete data and code first, then tune up the C# port, then all features grouped by system and feature, nothing blocked for 1.0, and recommendations after speed and JS retirement (issue #1757)",
+ "status": "unverified",
+ "note": "from owner, project thread, 21 Dec 2026 (issue #1757)"
+}

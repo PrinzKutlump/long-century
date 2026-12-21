@@ -19,7 +19,10 @@ Size override (planner, 12 Dec 2026): a PR body with a `Size-approved: yes` line
 and check 6 is unchanged. Use it only for a single coherent change that cannot be split; the
 planner adds the line, not the worker.
 """
-import fnmatch, json, os, re, subprocess, sys
+import fnmatch, json, os, re, sys
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import gh_retry  # noqa: E402  (B509: retries GitHub rate limits; works under python3 -I)
 
 REPO = os.environ.get("GITHUB_REPOSITORY", "PrinzKutlump/long-century")
 MAX_ADDED = 300
@@ -118,7 +121,7 @@ def check_pr(body, ticket_body, ticket_ok, files):
 
 
 def gh_json(path):
-    r = subprocess.run(["gh", "api", "--paginate", path], capture_output=True, text=True)
+    r = gh_retry.run(["gh", "api", "--paginate", path])
     if r.returncode != 0:
         raise SystemExit(f"gh api {path} failed: {r.stderr.strip()[:200]}")
     # --paginate may print several JSON arrays back to back; merge them
