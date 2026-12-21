@@ -20,10 +20,19 @@ jobs:
       - uses: actions/setup-dotnet@v6
         with:
           dotnet-version: '9.0.x'
-      - run: |
+      - name: Fixture check and C# tests
+        env:
+          PIN_ARTIFACT_DIR: ${{ github.workspace }}/pin-artifacts
+        run: |
           node sim/LongCentury.Tests/generate-fixture.mjs
           git diff --exit-code -- sim/LongCentury.Tests/seed7.txt
           dotnet test sim/LongCentury.Tests/LongCentury.Tests.csproj --configuration Release
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: native-pin-core-text
+          path: pin-artifacts/
+          if-no-files-found: ignore
 
   campaign-timing:
     runs-on: ubuntu-24.04
