@@ -23,6 +23,7 @@ func show_decision(decision: Dictionary) -> void:
 		add_paragraph(_body, campaign_date(int(month)), "Date")
 	add_paragraph(_body, decision.get("txt", ""), "Situation")
 	add_paragraph(_body, decision.get("history", ""), "HistoricalRecord")
+	add_paragraph(_body, tr("EVENT_PAUSED_PROMPT"), "PausedPrompt")
 	for option: Dictionary in decision.get("opts", []):
 		var id: String = option["k"]
 		var button := _button(option["label"], func(): _select(id))
@@ -30,10 +31,10 @@ func show_decision(decision: Dictionary) -> void:
 		button.button_group = _choices
 		_body.add_child(button)
 		add_paragraph(_body, option.get("txt", ""), "OptionDetails")
-	_confirm = _button("Choose an option", _confirm_selection)
+	_confirm = _button(tr("EVENT_CHOOSE_OPTION"), _confirm_selection)
 	_confirm.disabled = true
 	_body.add_child(_confirm)
-	_body.add_child(_button("Lay it aside", _set_aside))
+	_body.add_child(_button(tr("EVENT_LAY_ASIDE"), _set_aside))
 
 
 func show_event_record(record: Dictionary) -> void:
@@ -45,7 +46,7 @@ func show_event_record(record: Dictionary) -> void:
 	add_paragraph(_body, str(year), "Year")
 	add_paragraph(_body, record.get("txt", ""), "Situation")
 	add_paragraph(_body, record.get("history", ""), "HistoricalRecord")
-	_body.add_child(_button("Close", _set_aside))
+	_body.add_child(_button(tr("EVENT_CLOSE"), _set_aside))
 
 
 func _ensure_panel() -> void:
@@ -82,7 +83,7 @@ func _reset() -> void:
 func _select(id: String) -> void:
 	_selection = id
 	_confirm.disabled = false
-	_confirm.text = "Seal the decree"
+	_confirm.text = tr("EVENT_SEAL_DECREE")
 
 
 func _confirm_selection() -> void:
