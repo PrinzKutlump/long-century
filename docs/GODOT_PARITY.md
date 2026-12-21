@@ -255,3 +255,11 @@ not rerun every test here. Ledger status is unchanged in this ticket.
 - The month-1200 full-state equality gate (#998, GD17c) is closed; B267 records seed-7 matches to
   month 1200.
 - GD29b (#1075) covers the done rows with ids B100 and above; its table is above.
+
+## Seed 7 re-pin (B476, 21 Dec 2026)
+
+Owner decision (decision card, 21 Dec 2026): keep the four planned changes and re-pin seed 7 to the C# simulation.
+- Turn order (H1b, #1650), AI building evaluator (AI2a, #1658), bond interest (FIN2b, #1480) and tech prerequisites (RES2c, #1453) change the game on purpose, so C# no longer equals the frozen JS past month 522.
+- JS parity (`tools/state_core_hash.txt`, `b6c8020c...`) stays the answer key for months 1 to 522 only. Run `python3 tools/parity.py --seed 7 --months 522` for that check.
+- New C# reference: month 1200 core hash `0d32ec48cfe3719d80099c296cfecfd50c7897cb02923ca2c091b2322c4cd4d0`, in `tools/state_core_hash_cs.txt`. Any later change to the C# simulation must keep this hash or re-pin with an owner decision.
+- Restoring JS order is still possible: the patch is `/mnt/project-files/parity/seed7-restore-js-order.patch` (covers H1b, AI2a and FIN2b, not RES2c).
