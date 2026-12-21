@@ -66,7 +66,7 @@ func _build() -> void:
 	rows.add_child(_sound_row())
 	rows.add_child(_text_row())
 	rows.add_child(_credit_row())
-	if _test_build and exec_command.is_valid():
+	if OS.is_debug_build() and _test_build and exec_command.is_valid():
 		rows.add_child(_cheat_row())
 
 

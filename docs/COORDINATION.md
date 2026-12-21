@@ -112,6 +112,8 @@ Model routing per ticket (`model:haiku|sonnet|opus` label) and the unattended lo
 
 ## Owner-approved automatic merges
 
+Auto-merge (B467): `.github/workflows/auto-merge.yml` turns on GitHub's squash auto-merge for an eligible `t/` PR (Closes, Ledger and Agent lines present; no draft, needs-fix, needs-owner or paused label; no `.github/` or seed-7 pin change). GitHub merges it once quick, full and coord pass. Turning it off again needs a manual step.
+
 The Owner-approved merge workflow evaluates same-repository `t/` PRs into `main` after CI, on a periodic check, or by manual dispatch. The repository owner must approve the current head commit, and its quick, full and coord pull-request workflows must pass. Both state-hash pin files must match the base. Drafts, UI and balance PRs, and changes under `.github/` stay in manual review. The workflow uses the regular merge endpoint with the verified head SHA, so GitHub still enforces branch protection. The latest owner decision and base and head revisions are checked again before the merge request.
 
 **Standing rule (owner, 12 Dec 2026: "Keep auto review and merge to stop blockage").** A scheduled review pass, run by a Claude session about hourly, may review and squash-merge open PRs without a per-PR approval, under these limits:
