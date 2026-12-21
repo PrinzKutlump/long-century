@@ -64,7 +64,11 @@ public static partial class Politics
                 continue;
             }
 
-            if (state.T % 3 == 0) Uprisings(state, country);
+            if (state.T % 3 == 0)
+            {
+                Uprisings(state, country);
+                CivilWarCheck.Month(state, country);
+            }
             Unify(state, country);
         }
     }
