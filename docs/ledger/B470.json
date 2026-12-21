@@ -1,6 +1,6 @@
 {
  "id": "B470",
- "ask": "P1 auto-merge enable step: use a route GitHub supports (ticket #1683)",
+ "ask": "Auto-merge enable step fails with 404 on PRs 1656, 1680, 1681, 1682: it calls a Claude-session-only route (pulls/N/ccr/auto_merge) that GitHub Actions does not have. Switch to gh pr merge --auto --squash.",
  "status": "unverified",
- "note": "from planner 21 Dec, ticket #1683"
+ "note": "from planner thread, coordinator relay 21 Dec 2026"
 }

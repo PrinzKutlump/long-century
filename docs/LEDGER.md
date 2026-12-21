@@ -502,4 +502,5 @@ Rules: docs/DEV_WORKFLOW.md section 'Feature ledger'. Done rows stay forever for
 | B467 | Auto-merge for green worker PRs, CI retries and parallel cap | unverified | from owner approved 21 Dec via planner thread |  |
 | B468 | Parity seed matrix: extra seeds for JS=C# parity (ticket) | unverified | from owner approved 21 Dec via planner thread |  |
 | B469 | Parity player matrix: extra players for JS=C# parity (ticket) | unverified | from owner approved 21 Dec via planner thread |  |
-| B470 | P1 auto-merge enable step: use a route GitHub supports (ticket #1683) | unverified | from planner 21 Dec, ticket #1683 |  |
+| B470 | Auto-merge enable step fails with 404 on PRs 1656, 1680, 1681, 1682: it calls a Claude-session-only route (pulls/N/ccr/auto_merge) that GitHub Actions does not have. Switch to gh pr merge --auto --squash. | unverified | from planner thread, coordinator relay 21 Dec 2026 |  |
+| B471 | Refresh docs/REPOMAP.md so the coord audit gap clears (tools/repomap.py, add check_port_harbours.py) | unverified | from coord audit gap, planner thread 21 Dec 2026 |  |
