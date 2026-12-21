@@ -527,3 +527,4 @@ Rules: docs/DEV_WORKFLOW.md section 'Feature ledger'. Done rows stay forever for
 | B505 | Tidy-up T3: replace Math.Exp at sim/LongCentury.Sim/EconIncome.cs:179 with a helper that matches V8 (planner specs the helper first) | unverified | from planner 21 Dec 2026, owner request #1757 (B484 plan) |  |
 | B506 | Tidy-up T4: measure the C# compiler warnings in sim and tests and write them to a list (no code change) | unverified | from planner 21 Dec 2026, owner request #1757 (B484 plan) |  |
 | B507 | Tidy-up T5: find the slowest C# test files and write a timing list (planner specs the run command first) | unverified | from planner 21 Dec 2026, owner request #1757 (B484 plan) |  |
+| B497 | Add a Plan line rule: every open ticket carries 'Plan: <system> > <feature> · phase <n>'; coord.py audit flags tickets without it (owner approved by card, 21 Dec 2026) | unverified | from project thread, 21 Dec 2026 |  |
