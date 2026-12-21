@@ -160,6 +160,13 @@ public sealed class CommandKindTests
         Assert.Equal(false, Commands.ExecCommand(state, actor, order)["ok"]);
         Assert.Equal(before, state.FullText());
     }
+
+    [Fact]
+    public void CheatTestsStayCompiledInDebugBuilds()
+    {
+        Assert.NotNull(typeof(CommandKindTests).GetMethod(nameof(TestBuildCheatAddsExactlyOneHundredMillionPerPress)));
+        Assert.NotNull(typeof(CommandKindTests).GetMethod(nameof(CheatRefusalPreservesStateAndSerial)));
+    }
 #endif
 
 #if !DEBUG
