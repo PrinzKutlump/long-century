@@ -8,6 +8,7 @@ const ENGLISH = preload("res://ui/strings.en.translation")
 const FLAG = preload("res://ui/nation_flag.gd")
 const ANDROID_LIFECYCLE = preload("res://app/android_lifecycle.gd")
 const NO_MARGINS := {"left": 0, "top": 0, "right": 0, "bottom": 0}
+const SPEED_VALUES := [1, 2, 3]
 const CAMPAIGN_PAGES := {
 	"dispatches": preload("res://ui/dispatch.gd"),
 	"guide": preload("res://ui/guide.gd"),
@@ -27,6 +28,9 @@ var _campaign_view: Dictionary
 var _campaign_page: Control
 var _event_card: Control
 var _elapsed := 0.0
+var _speed_bar: HBoxContainer
+var _pause_button: Button
+var _speed_buttons: Dictionary = {}
 
 signal campaign_choice_requested(option_id: String)
 
@@ -38,6 +42,7 @@ func _ready() -> void:
 	$TopStrip/Gauges/DateLabel.text = tr("UI_DATE")
 	$TopStrip/Gauges/TreasuryLabel.text = tr("UI_TREASURY")
 	set_gauges(tr("UI_UNAVAILABLE"), tr("UI_UNAVAILABLE"))
+	_build_speed_bar()
 	$Rail/Menu.pressed.connect(_toggle_campaign_menu)
 	$Sheet/Body/Close.pressed.connect(func(): set_sheet_open(false))
 	resized.connect(_layout)
@@ -52,6 +57,7 @@ func _process(delta: float) -> void:
 		return
 	_elapsed += delta
 	clock_step_now(_elapsed)
+	sync_clock_buttons()
 
 
 func clock_step_now(seconds: float) -> Dictionary:
@@ -64,6 +70,67 @@ func clock_step_now(seconds: float) -> Dictionary:
 		var view: Dictionary = result.get("view", {})
 		set_campaign_view(view)
 	return result
+
+
+func _build_speed_bar() -> void:
+	_speed_bar = HBoxContainer.new()
+	_speed_bar.name = "SpeedBar"
+	_speed_bar.add_theme_constant_override("separation", 4)
+	add_child(_speed_bar)
+	_pause_button = _clock_button("Pause", tr("CLK_PAUSE"))
+	_pause_button.toggle_mode = true
+	_pause_button.pressed.connect(_toggle_clock_pause)
+	var group := ButtonGroup.new()
+	for speed: int in SPEED_VALUES:
+		var button := _clock_button("Speed%d" % speed, tr("CLK_SPEED_%d" % speed))
+		button.toggle_mode = true
+		button.button_group = group
+		button.pressed.connect(_set_clock_speed.bind(speed))
+		_speed_buttons[speed] = button
+	sync_clock_buttons()
+
+
+func _clock_button(node_name: String, caption: String) -> Button:
+	var button := Button.new()
+	button.name = node_name
+	button.text = caption
+	button.custom_minimum_size = Vector2(48, 44)
+	_speed_bar.add_child(button)
+	return button
+
+
+func _toggle_clock_pause() -> void:
+	var host := get_node_or_null("/root/CampaignHost")
+	if host == null:
+		return
+	var state: Dictionary = host.call("ClockState")
+	if bool(state.get("paused", true)):
+		host.call("ClockResume")
+	else:
+		host.call("ClockPause")
+	sync_clock_buttons()
+
+
+func _set_clock_speed(speed: int) -> void:
+	var host := get_node_or_null("/root/CampaignHost")
+	if host == null:
+		return
+	host.call("ClockSetSpeed", speed)
+	sync_clock_buttons()
+
+
+func sync_clock_buttons() -> void:
+	if not is_instance_valid(_pause_button):
+		return
+	var host := get_node_or_null("/root/CampaignHost")
+	if host == null:
+		return
+	var state: Dictionary = host.call("ClockState")
+	_pause_button.button_pressed = bool(state.get("paused", true))
+	var speed := int(state.get("speed", 1))
+	for key: int in _speed_buttons:
+		var button: Button = _speed_buttons[key]
+		button.button_pressed = key == speed
 
 
 func set_campaign_view(view: Dictionary) -> void:
@@ -168,6 +235,10 @@ func _layout() -> void:
 	$Map.size = Vector2(maxf(0.0, inner.x - rail_width - visible_sheet_width), body_height)
 	$Sheet.position = origin + Vector2(inner.x - sheet_width, strip_height)
 	$Sheet.size = Vector2(sheet_width, body_height)
+	if is_instance_valid(_speed_bar):
+		var bar_size := _speed_bar.get_combined_minimum_size()
+		_speed_bar.size = bar_size
+		_speed_bar.position = $Map.position + Vector2(8, maxf(0.0, $Map.size.y - bar_size.y - 8))
 
 
 func _safe_margins() -> Dictionary:
