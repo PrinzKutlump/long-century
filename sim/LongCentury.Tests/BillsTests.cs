@@ -94,6 +94,29 @@ public sealed class BillsTests
     }
 
     [Fact]
+    public void DecidePassesOnlyWithMoreThanHalfFor()
+    {
+        var passed = Bills.Decide(6, 4, "b1", 12);
+        Assert.Equal("b1", passed.BillId);
+        Assert.Equal(12, passed.Month);
+        Assert.Equal(0.6, passed.ForShare);
+        Assert.Equal(0.4, passed.AgainstShare);
+        Assert.True(passed.Passed);
+        Assert.Null(passed.VetoedBy);
+        Assert.True(passed.IsValid());
+
+        var tie = Bills.Decide(5, 5, "b1", 12);
+        Assert.False(tie.Passed);
+        Assert.Equal(0.5, tie.ForShare);
+        Assert.Equal(0.5, tie.AgainstShare);
+
+        var empty = Bills.Decide(0, 0, "b1", 12);
+        Assert.False(empty.Passed);
+        Assert.Equal(0.0, empty.ForShare);
+        Assert.Equal(1.0, empty.AgainstShare);
+    }
+
+    [Fact]
     public void BillsSourceHasNoNationTagLiteral()
     {
         var dir = new DirectoryInfo(AppContext.BaseDirectory);

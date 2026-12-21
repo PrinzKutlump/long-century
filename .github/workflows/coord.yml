@@ -32,9 +32,21 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           BODY: ${{ github.event.comment.body }}
+          COMMENT_ID: ${{ github.event.comment.id }}
         run: |
           printf '%s' "$BODY" > /tmp/comment.txt
           python3 tools/coord.py command ${{ github.event.issue.number }} /tmp/comment.txt
+  gate:
+    # B472: a ready ticket that would get stuck loses `ready`; an edited blocked ticket is unblocked.
+    name: ticket gate
+    if: github.event_name == 'issues' && (github.event.action == 'labeled' || github.event.action == 'edited')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Check the ticket against main (Files, Test, open dependencies)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 tools/coord.py gate ${{ github.event.issue.number }} ${{ github.event.action }}
   pr-check:
     name: coord
     if: github.event_name == 'pull_request' && github.event.action != 'closed'

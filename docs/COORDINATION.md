@@ -126,3 +126,10 @@ The Owner-approved merge workflow evaluates same-repository `t/` PRs into `main`
 - Only a PR that needs the owner, or a decision, is posted to the project; a merge gets one short summary line. A merge call blocked by auto mode is reported with the exact command.
 
 Set the repository variable `AUTO_MERGE_APP_CLIENT_ID` and the Actions secret `AUTO_MERGE_APP_PRIVATE_KEY` for a GitHub App installed only on this repo. Grant Contents write and Pull requests read. The workflow stays disabled without the client ID. An installation token preserves the usual push-triggered release workflows. Keep the app outside branch-protection bypass lists.
+
+## 3c. Stuck-ticket rules (B472, owner 21 Dec 2026)
+
+Tickets used to get stuck for four reasons: a `Files:` line named a file that is not on main, a `Test:` line named a file that is in neither `Files:` nor on main, a Ready ticket still had an open `Depends on:` issue, and a `blocked` label stayed after the planner fixed the ticket. The workflow now checks these:
+- The **ticket gate** (`coord.py gate`, on label and edit events) removes `ready` from a ticket that would get stuck and says why. A `Files:` path that does not exist on main needs `(new)` on that line. An edited `blocked` ticket is unblocked, so a planner respec clears the label.
+- `coord.py audit` lists every ready ticket with those problems as `GAP ready #n`.
+- **Claim race:** when two `/claim` comments arrive together, the first one since the last `/release` wins; the other says so and does not keep the `agent:` label.

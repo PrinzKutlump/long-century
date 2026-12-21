@@ -1,0 +1,6 @@
+{
+ "id": "B473",
+ "ask": "OpenCode workers use their own git worktree per ticket so windows never share one folder (ticket #1697, replaces PR #1690)",
+ "status": "unverified",
+ "note": "from planner thread, 21 Dec 2026"
+}
