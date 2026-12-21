@@ -468,6 +468,17 @@ Rules: docs/DEV_WORKFLOW.md section 'Feature ledger'. Done rows stay forever for
 | B431 | Owner confirmed Codex is removed: remove the @codex dispatch and resume steps from agent-dispatch.yml, then delete labels agent:codex and for:codex if unused | unverified | from owner message 20 Dec 2026 'codex removed'; PR on t/codex-removal-workflow |  |
 | B432 | Draft missing specs for blocked tickets: tech prerequisites (#1448), bills (#1472), bonds (#1479), evaluator decisions (#1341, #1444), Buildings split (#1430, #1431); docs/specs/ | unverified | from coordinator note 21 Dec 2026; ticket #1604; specs proposed, owner approval before merge |  |
 | B433 | Worker prompt lessons: pre-push checklist, needs-spec rule, ready-label queue (rejections #1602, #1603, #1606) | unverified | from owner 21 Dec 2026 'review its work and improve your instructions' |  |
+| B435 | Owner 21 Dec 2026 (message cmsg_012vbUwKjQ4odk1pLpskjFbRKCwEC7s56v19Ay4A1MaeCs): 'Hardening and speed should be priority.' Phase 1 hardening and C# speed tickets are p1; feature tickets lowered to p2. | unverified | from owner via coordinator, 21 Dec 2026 |  |
+| B436 | SPD0 per-phase timing harness (#1623): C# month speed toward 1.0x of JS (split of #1402, B303) | unverified | from planner, 21 Dec 2026 |  |
+| B437 | SPD1 EconCore.Run reads (#1624): C# month speed toward 1.0x of JS (split of #1402, B303) | unverified | from planner, 21 Dec 2026 |  |
+| B438 | SPD2 EconIncome Spend and Run (#1625): C# month speed toward 1.0x of JS (split of #1402, B303) | unverified | from planner, 21 Dec 2026 |  |
+| B439 | SPD3 Society GrowProvince and Jobs (#1626): C# month speed toward 1.0x of JS (split of #1402, B303) | unverified | from planner, 21 Dec 2026 |  |
+| B440 | SPD4 Military ApplyMonthlySupply (#1627): C# month speed toward 1.0x of JS (split of #1402, B303) | unverified | from planner, 21 Dec 2026 |  |
+| B441 | SPD5 Military ArmyMonth (#1628): C# month speed toward 1.0x of JS (split of #1402, B303) | unverified | from planner, 21 Dec 2026 |  |
+| B442 | SPD6 RoundHouseholdState (#1629): C# month speed toward 1.0x of JS (split of #1402, B303) | unverified | from planner, 21 Dec 2026 |  |
+| B443 | SPD7 Investment.InvestMonth (#1630): C# month speed toward 1.0x of JS (split of #1402, B303) | unverified | from planner, 21 Dec 2026 |  |
+| B444 | SPD8 FreightMatch (#1631): C# month speed toward 1.0x of JS (split of #1402, B303) | unverified | from planner, 21 Dec 2026 |  |
+| B445 | SPD9 TheatreMonth and Money.MoneyMonth (#1632): C# month speed toward 1.0x of JS (split of #1402, B303) | unverified | from planner, 21 Dec 2026 |  |
 | B446 | Make the game independent of the JS version: verify port, then remove dead JS, stale docs and data, native C#/Godot pins and data (plan JR1-JR14) | unverified | from owner 21 Dec 2026 via thread |  |
 | B447 | JR1: Own the hash pins in C# (#1634) | unverified | from docs/PLAN_JS_RETIREMENT.md |  |
 | B448 | JR2: Audit which C# tests still need JS at run time (#1635) | unverified | from docs/PLAN_JS_RETIREMENT.md |  |
@@ -483,14 +494,3 @@ Rules: docs/DEV_WORKFLOW.md section 'Feature ledger'. Done rows stay forever for
 | B458 | JR12: Move the JS game to legacy/ (needs owner yes) (#1645) | unverified | from docs/PLAN_JS_RETIREMENT.md |  |
 | B459 | JR13: Remove JS parity tooling and Capacitor/PWA shell (needs owner yes) (#1646) | unverified | from docs/PLAN_JS_RETIREMENT.md |  |
 | B460 | JR14: Delete legacy/ (needs owner yes, last step) (#1647) | unverified | from docs/PLAN_JS_RETIREMENT.md |  |
-| B435 | Owner 21 Dec 2026 (message cmsg_012vbUwKjQ4odk1pLpskjFbRKCwEC7s56v19Ay4A1MaeCs): 'Hardening and speed should be priority.' Phase 1 hardening and C# speed tickets are p1; feature tickets lowered to p2. | unverified | from owner via coordinator, 21 Dec 2026 |  |
-| B436 | SPD0 per-phase timing harness (#1623): C# month speed toward 1.0x of JS (split of #1402, B303) | unverified | from planner, 21 Dec 2026 |  |
-| B437 | SPD1 EconCore.Run reads (#1624): C# month speed toward 1.0x of JS (split of #1402, B303) | unverified | from planner, 21 Dec 2026 |  |
-| B438 | SPD2 EconIncome Spend and Run (#1625): C# month speed toward 1.0x of JS (split of #1402, B303) | unverified | from planner, 21 Dec 2026 |  |
-| B439 | SPD3 Society GrowProvince and Jobs (#1626): C# month speed toward 1.0x of JS (split of #1402, B303) | unverified | from planner, 21 Dec 2026 |  |
-| B440 | SPD4 Military ApplyMonthlySupply (#1627): C# month speed toward 1.0x of JS (split of #1402, B303) | unverified | from planner, 21 Dec 2026 |  |
-| B441 | SPD5 Military ArmyMonth (#1628): C# month speed toward 1.0x of JS (split of #1402, B303) | unverified | from planner, 21 Dec 2026 |  |
-| B442 | SPD6 RoundHouseholdState (#1629): C# month speed toward 1.0x of JS (split of #1402, B303) | unverified | from planner, 21 Dec 2026 |  |
-| B443 | SPD7 Investment.InvestMonth (#1630): C# month speed toward 1.0x of JS (split of #1402, B303) | unverified | from planner, 21 Dec 2026 |  |
-| B444 | SPD8 FreightMatch (#1631): C# month speed toward 1.0x of JS (split of #1402, B303) | unverified | from planner, 21 Dec 2026 |  |
-| B445 | SPD9 TheatreMonth and Money.MoneyMonth (#1632): C# month speed toward 1.0x of JS (split of #1402, B303) | unverified | from planner, 21 Dec 2026 |  |
