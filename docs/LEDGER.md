@@ -442,7 +442,7 @@ Rules: docs/DEV_WORKFLOW.md section 'Feature ledger'. Done rows stay forever for
 | B404 | Build plan v1 CRASH1b: Crash report sent only with consent | unverified | from build-plan-v1, 19 Dec 2026 |  |
 | B405 | Build plan v1 AUD1a: Music licence line per track | unverified | from build-plan-v1, 19 Dec 2026 |  |
 | B406 | Build plan v1 AUD1b: Audio playback test | unverified | from build-plan-v1, 19 Dec 2026 |  |
-| B407 | Build plan v1 ECO2: Price band 0.6 to 1.8 with guardrail 0.25 to 1.75 | unverified | from build-plan-v1, 19 Dec 2026 |  |
+| B407 | Build plan v1 ECO2: Price band 0.6 to 1.8 with guardrail 0.25 to 1.75 | unverified | Owner decided 21 Dec 2026: soft band 0.6 to 1.8, hard band 0.25 to 2.0 (replaces cap 5.0). Ticket #1518 ready. |  |
 | B408 | Build plan v1 PERF3: Full 1836-1936 run on the A56 | unverified | from build-plan-v1, 19 Dec 2026 |  |
 | B409 | Build plan v1 REL1: Signed AAB build | unverified | from build-plan-v1, 19 Dec 2026 |  |
 | B410 | Build plan v1 REL2a: Play listing text | unverified | from build-plan-v1, 19 Dec 2026 |  |
