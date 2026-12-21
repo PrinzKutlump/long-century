@@ -264,6 +264,67 @@ public static class Money
         }
     }
 
+    /// <summary>FIN2b (#1480, B369): a nation's saved bond rows decoded to Bond records in docs/specs/BONDS.md fields.</summary>
+    public static List<Bond> BondsOf(JsObject country)
+    {
+        var bonds = new List<Bond>();
+        if (country.Get("bonds") is not List<object?> rows) return bonds;
+        foreach (var row in rows.OfType<JsObject>()) bonds.Add(BondFromRow(row));
+        return bonds;
+    }
+
+    /// <summary>FIN2b (#1480): appends one Bond to the nation's saved bond list.</summary>
+    public static void AddBond(JsObject country, Bond bond)
+    {
+        if (country.Get("bonds") is not List<object?> rows)
+        {
+            rows = new List<object?>();
+            country["bonds"] = rows;
+        }
+        rows.Add(new JsObject
+        {
+            ["id"] = bond.Id, ["debtor"] = bond.Debtor, ["creditor"] = bond.Creditor,
+            ["principal"] = bond.Principal, ["rateYear"] = bond.RateYear,
+            ["issuedMonth"] = (double)bond.IssuedMonth, ["termMonths"] = (double)bond.TermMonths,
+            ["maturityMonth"] = (double)bond.MaturityMonth, ["status"] = bond.Status,
+            ["controlShare"] = bond.ControlShare,
+        });
+    }
+
+    private static Bond BondFromRow(JsObject row) => new()
+    {
+        Id = Js.Str(row.Get("id")), Debtor = Js.Str(row.Get("debtor")), Creditor = Js.Str(row.Get("creditor")),
+        Principal = Js.Num(row.Get("principal")), RateYear = Js.Num(row.Get("rateYear")),
+        IssuedMonth = (int)Js.Num(row.Get("issuedMonth")), TermMonths = (int)Js.Num(row.Get("termMonths")),
+        MaturityMonth = (int)Js.Num(row.Get("maturityMonth")), Status = Js.Str(row.Get("status")),
+        ControlShare = Js.Num(row.Get("controlShare")),
+    };
+
+    /// <summary>FIN2b (#1480): each active bond costs Principal x RateYear / 12 a month.</summary>
+    public static double BondInterest(JsObject country)
+    {
+        double interest = 0;
+        foreach (var bond in BondsOf(country))
+            if (bond.Status == Bonds.ActiveStatus) interest += bond.Principal * bond.RateYear / 12;
+        return interest;
+    }
+
+    /// <summary>FIN2b (#1480): turns each nation's existing debt into one home bond at new-game start.</summary>
+    public static void SeedHomeBonds(State state)
+    {
+        var next = 1;
+        foreach (var (_, value) in state.Nations)
+            foreach (var bond in BondsOf((JsObject)value!))
+                if (bond.Id.Length > 1 && int.TryParse(bond.Id.AsSpan(1), out var number) && number >= next)
+                    next = number + 1;
+        foreach (var (_, value) in state.Nations)
+        {
+            var country = (JsObject)value!;
+            if (!(Js.Num(country.Get("debt")) > 0)) continue;
+            AddBond(country, Bonds.FromDebt(state, country, "d" + next++));
+        }
+    }
+
     /// <summary>for(const t in G.c)if(G.c[t].alive): living nations in key order.</summary>
     private static IEnumerable<JsObject> AliveNations(State state)
     {
