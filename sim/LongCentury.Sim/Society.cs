@@ -173,17 +173,12 @@ public static class Society
     private static double[] PopCounts(JsObject p)
     {
         var counts = new double[PopTypes.Length];
-        foreach (var q in Pops(p)) counts[PopTypeIndex[S(q, "t")]] += N(q, "n");
+        foreach (var group in PopGroups.Of(p)) counts[PopTypeIndex[group.Type]] += group.Size;
         return counts;
     }
 
-    private static double CountType(JsObject p, string type)
-    {
-        double total = 0;
-        foreach (var q in Pops(p))
-            if (S(q, "t") == type) total += N(q, "n");
-        return total;
-    }
+    private static double CountType(JsObject p, string type) =>
+        PopGroups.ByType(p).TryGetValue(type, out var total) ? total : 0;
 
     private static (double First, double Second) PerHead2(JsObject p, string first, string second)
     {

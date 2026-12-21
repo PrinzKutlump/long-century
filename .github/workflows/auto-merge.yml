@@ -1,0 +1,97 @@
+# Auto-merge for green worker PRs (B467, planner 21 Dec 2026, owner approved).
+# Enables GitHub's own squash auto-merge on a PR only when it is safe. GitHub then merges it
+# itself once every required check (quick, full, coord) passes. Not eligible: drafts, PRs not
+# from a same-repo t/ branch, missing Closes/Ledger/Agent lines, labels needs-fix, needs-owner,
+# paused:*, the paused drafts #674, #591, #587, PRs that touch .github/ or the seed-7 hash pins.
+name: auto-merge
+on:
+  pull_request:
+    types: [opened, reopened, edited, synchronize, ready_for_review, labeled, unlabeled]
+permissions:
+  contents: write
+  pull-requests: write
+concurrency:
+  group: auto-merge-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+jobs:
+  enable:
+    if: github.event.pull_request.base.ref == 'main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - name: Enable squash auto-merge when eligible
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+          PR_BODY: ${{ github.event.pull_request.body }}
+          PR_DRAFT: ${{ github.event.pull_request.draft }}
+          PR_HEAD_REF: ${{ github.event.pull_request.head.ref }}
+          PR_HEAD_REPO: ${{ github.event.pull_request.head.repo.full_name }}
+          PR_LABELS: ${{ join(github.event.pull_request.labels.*.name, ',') }}
+          PR_HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+          PR_BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          REPO: ${{ github.repository }}
+        run: |
+          python3 -I - <<'PY'
+          import json, os, re, subprocess, sys, time
+
+          number = os.environ["PR_NUMBER"]
+          repo = os.environ["REPO"]
+          body = os.environ.get("PR_BODY") or ""
+          labels = [item.strip() for item in os.environ.get("PR_LABELS", "").split(",") if item.strip()]
+          blocked_labels = {"needs-fix", "needs-owner"}
+          paused_drafts = {"674", "591", "587"}
+          reasons = []
+
+          if os.environ["PR_DRAFT"] == "true":
+              reasons.append("draft")
+          if not os.environ["PR_HEAD_REF"].startswith("t/"):
+              reasons.append("head branch is not t/")
+          if os.environ["PR_HEAD_REPO"].casefold() != repo.casefold():
+              reasons.append("fork PR")
+          for line in ("Closes #", "Ledger:", "Agent:"):
+              if not re.search(r"(?m)^\s*\**" + re.escape(line), body):
+                  reasons.append("missing " + line.rstrip(" #:") + " line")
+          for label in labels:
+              low = label.casefold()
+              if low in blocked_labels or low.startswith("paused"):
+                  reasons.append("label " + label)
+          if number in paused_drafts:
+              reasons.append("paused draft")
+
+          def run(*args):
+              # Retry GitHub API calls that hit rate limits or transient errors.
+              for attempt in range(4):
+                  result = subprocess.run(["gh", "api", *args], capture_output=True, text=True)
+                  if result.returncode == 0:
+                      return result.stdout
+                  time.sleep(5 * (2 ** attempt))
+              print(result.stderr, file=sys.stderr)
+              raise SystemExit(1)
+
+          if not reasons:
+              files = run(f"repos/{repo}/pulls/{number}/files?per_page=100")
+              names = [item["filename"] for item in json.loads(files)]
+              if any(name.startswith(".github/") for name in names):
+                  reasons.append("changes .github/")
+              if "tools/state_hash.txt" in names or "tools/state_core_hash.txt" in names:
+                  reasons.append("changes a seed-7 hash pin")
+
+          if reasons:
+              print("Not eligible for auto-merge: " + "; ".join(reasons))
+              sys.exit(0)
+
+          # GitHub's own CLI turns on squash auto-merge (GraphQL under the hood). Retry transient errors.
+          for attempt in range(4):
+              merge = subprocess.run(["gh", "pr", "merge", number, "--repo", repo, "--auto", "--squash"], capture_output=True, text=True)
+              if merge.returncode == 0:
+                  break
+              time.sleep(5 * (2 ** attempt))
+          else:
+              print(merge.stderr, file=sys.stderr)
+              raise SystemExit(1)
+          print(f"Squash auto-merge enabled on PR #{number}; GitHub merges it when required checks pass.")
+          PY

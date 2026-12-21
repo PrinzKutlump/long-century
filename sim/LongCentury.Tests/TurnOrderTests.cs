@@ -8,7 +8,7 @@ using Xunit;
 
 namespace LongCentury.Tests;
 
-/// <summary>H1a (B310): pin the monthly phase order of docs/DESIGN.md section 2.1 against Turn.cs:64-139.</summary>
+/// <summary>H1a (B310), H1b (B311): pin the monthly phase order of docs/DESIGN.md section 2.1 against Turn.Month.</summary>
 public sealed class TurnOrderTests
 {
     private static string Here([CallerFilePath] string path = "") => Path.GetDirectoryName(path)!;
@@ -20,7 +20,7 @@ public sealed class TurnOrderTests
         "Society and politics", "Research", "Diplomacy", "War", "Events and programmes", "Close",
     };
 
-    // The phase each top-level call in Turn.Month (Turn.cs:64-139) belongs to in DESIGN.md section 2.1.
+    // The phase each top-level call in Turn.Month belongs to in DESIGN.md section 2.1.
     private static readonly Dictionary<string, string> PhaseOfCall = new()
     {
         ["Diplomacy.PurgeWars"] = "War",
@@ -43,13 +43,13 @@ public sealed class TurnOrderTests
         ["state.G[\"t\"] = month + 1.0"] = "Close",
     };
 
-    // The order played by the frozen JS reference before H1b moves war and events into the DESIGN.md 2.1 order.
-    private static readonly string[] LegacyOrder =
+    // DESIGN.md 2.1 order after H1b.
+    private static readonly string[] NewOrder =
     {
         "Diplomacy.PurgeWars", "EconCore.Month", "Society.Month", "Research.Month",
-        "RunPendingPort(\"modMonth\")", "Politics.Month", "Events.EventsMonth", "Buildings.GwMonth",
-        "History.AiDecisionsMonth", "Diplomacy.Month", "ApplyIndiaConcessions(state)", "MilitaryPhase(state,",
-        "Ai.AiMonth(state,", "ProgrammeMonth.Run", "Society.AcceptCultures", "Money.HistYear",
+        "RunPendingPort(\"modMonth\")", "Politics.Month", "Diplomacy.Month", "ApplyIndiaConcessions(state)",
+        "MilitaryPhase(state,", "Ai.AiMonth(state,", "Events.EventsMonth", "Buildings.GwMonth",
+        "History.AiDecisionsMonth", "ProgrammeMonth.Run", "Society.AcceptCultures", "Money.HistYear",
         "RoundHouseholdState", "state.G[\"t\"] = month + 1.0",
     };
 
@@ -76,34 +76,21 @@ public sealed class TurnOrderTests
     public void TurnMonthOrderIsPinnedAgainstDesignSection21()
     {
         var turn = File.ReadAllLines(Path.Combine(Root(), "sim", "LongCentury.Sim", "Turn.cs"));
-        Assert.True(turn.Length >= 139, "Turn.cs is shorter than lines 64-139");
-        var range = string.Join("\n", turn.Skip(63).Take(139 - 63));
+        var start = Array.FindIndex(turn, line => line.Contains("public static void Month(", StringComparison.Ordinal));
+        Assert.True(start >= 0, "Turn.Month not found");
+        var end = Array.FindIndex(turn, start, line => line.Contains("state.G[\"t\"] = month + 1.0", StringComparison.Ordinal));
+        Assert.True(end >= start, "Turn.Month close line not found");
+        var range = string.Join("\n", turn.Skip(start).Take(end - start + 1));
 
         var actual = new List<(int Index, string Call)>();
         foreach (var call in PhaseOfCall.Keys)
         {
             var index = range.IndexOf(call, StringComparison.Ordinal);
-            Assert.True(index >= 0, "Turn.cs:64-139 is missing " + call);
+            Assert.True(index >= 0, "Turn.Month is missing " + call);
             Assert.Equal(index, range.LastIndexOf(call, StringComparison.Ordinal));
             actual.Add((index, call));
         }
         var order = actual.OrderBy(entry => entry.Index).Select(entry => entry.Call).ToArray();
-
-        foreach (var call in order)
-            Assert.Contains(PhaseOfCall[call], DesignPhases);
-
-        if (order.SequenceEqual(LegacyOrder)) return;
-
-        // After H1b the source follows DESIGN.md 2.1: research, diplomacy, war, then events and programmes, then close.
-        var at = order.Select((call, index) => (call, index)).ToDictionary(entry => entry.call, entry => entry.index);
-        var research = at["Research.Month"];
-        var diplomacy = at["Diplomacy.Month"];
-        var war = at["MilitaryPhase(state,"];
-        Assert.True(research < diplomacy && diplomacy < war, "research, diplomacy and war are out of DESIGN.md 2.1 order");
-        foreach (var events in new[] { "Events.EventsMonth", "Buildings.GwMonth", "History.AiDecisionsMonth", "ProgrammeMonth.Run" })
-            Assert.True(war < at[events], events + " must run after war (DESIGN.md 2.1 phases 9 and 10)");
-        var close = new[] { "Money.HistYear", "RoundHouseholdState", "state.G[\"t\"] = month + 1.0" };
-        Assert.Equal(order.Length - close.Length, at[close[0]]);
-        Assert.True(at[close[0]] < at[close[1]] && at[close[1]] < at[close[2]], "close phase must run last");
+        Assert.Equal(NewOrder, order);
     }
 }

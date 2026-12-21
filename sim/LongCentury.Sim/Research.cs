@@ -58,7 +58,8 @@ public static class Research
 
     public static bool Ready(State s, JsObject country, string id, IReadOnlyCollection<string> ahead) =>
         ById.Value.TryGetValue(id, out var tech) && Available(s, country, tech) && !ahead.Contains(id)
-        && Items(tech, "pre").Cast<string>().All(p => Js.Truthy(Obj(country, "tech").Get(p)) || ahead.Contains(p));
+        && Items(tech, "pre").Cast<string>().Concat(TechPrereqs.Of(id)).Distinct()
+            .All(p => Js.Truthy(Obj(country, "tech").Get(p)) || ahead.Contains(p));
 
     public static bool ChainOk(State s, JsObject country, string? current, IEnumerable<string> queue)
     {
@@ -137,7 +138,8 @@ public static class Research
 
     public static string? Pick(State s, JsObject country)
     {
-        var candidates = Tables.List("TECHS").Cast<JsObject>().Where(t => Available(s, country, t));
+        var candidates = Tables.List("TECHS").Cast<JsObject>()
+            .Where(t => Ready(s, country, S(t, "id"), Array.Empty<string>()));
         var weights = new Dictionary<string, double> { ["army"] = 1, ["navy"] = .7, ["com"] = 1, ["cul"] = 1, ["ind"] = 1.3 };
         if (country.Get("aiResearchBias") is JsObject bias)
             foreach (var (field, value) in bias) weights[field] = Js.Num(value);
