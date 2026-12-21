@@ -9,6 +9,7 @@ using Xunit;
 namespace LongCentury.Tests;
 
 /// <summary>JR1 (B447): C# native hash pins, checked with no node and no dist.</summary>
+[Collection("Static event tables")]
 public sealed class NativeHashPinTests
 {
     private static string Here([CallerFilePath] string path = "") => Path.GetDirectoryName(path)!;

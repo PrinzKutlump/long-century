@@ -9,8 +9,23 @@ namespace LongCentury.Tests;
 
 /// <summary>GD14c: historyDispatch, advice, publicProgramme, historicalRelations and financialPanic.</summary>
 [Collection("Static event tables")]
-public sealed class HistoryEngineTests
+public sealed class HistoryEngineTests : IDisposable
 {
+    // Dispatch and FinancialPanic add rows to the shared EVENTS table and handlers to Events.Handlers. Put them back
+    // after each test, so later games (for example the native hash pins) do not fire test-only events.
+    private readonly int _eventRows = Tables.List("EVENTS").Count;
+    private readonly HashSet<string> _handlerIds = new(Events.Handlers.Keys);
+    private readonly HashSet<string> _choiceIds = new(Events.EventChoiceBuilders.Keys);
+
+    public void Dispose()
+    {
+        var rows = Tables.List("EVENTS");
+        if (rows.Count > _eventRows) rows.RemoveRange(_eventRows, rows.Count - _eventRows);
+        foreach (var id in Events.Handlers.Keys.Where(id => !_handlerIds.Contains(id)).ToList()) Events.Handlers.Remove(id);
+        foreach (var id in Events.EventChoiceBuilders.Keys.Where(id => !_choiceIds.Contains(id)).ToList())
+            Events.EventChoiceBuilders.Remove(id);
+    }
+
     private static State MakeState(string tag, string other, int month = 768)
     {
         var template = """
