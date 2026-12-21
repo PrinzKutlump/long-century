@@ -15,8 +15,11 @@ public static class Investment
 {
     public const double Fc = 17000, FacLit = .04;
 
-    /// <summary>PIPE and LVG: module-level caches outside G, rebuilt at the start of investMonth.</summary>
-    private static Dictionary<string, double> _pipe = new(StringComparer.Ordinal), _lvg = new(StringComparer.Ordinal);
+    /// <summary>PIPE and LVG: per-thread caches outside G, rebuilt at the start of investMonth (H4b: parallel states).</summary>
+    [ThreadStatic]
+    private static Dictionary<string, double>? _pipe;
+    [ThreadStatic]
+    private static Dictionary<string, double>? _lvg;
 
     static Investment()
     {
@@ -36,7 +39,8 @@ public static class Investment
         return set;
     });
 
-    private static double Get(Dictionary<string, double> d, string k) => d.TryGetValue(k, out var v) && v != 0 && !double.IsNaN(v) ? v : 0;
+    private static double Get(Dictionary<string, double>? d, string k) =>
+        d != null && d.TryGetValue(k, out var v) && v != 0 && !double.IsNaN(v) ? v : 0;
 
     private static void Add(Dictionary<string, double> d, string k, double v) => d[k] = Get(d, k) + v;
 
@@ -49,13 +53,15 @@ public static class Investment
     public static void InvestMonth(State state)
     {
         var g = state.G;
-        _pipe = new(StringComparer.Ordinal);
-        _lvg = new(StringComparer.Ordinal);
+        var pipe = new Dictionary<string, double>(StringComparer.Ordinal);
+        var lvg = new Dictionary<string, double>(StringComparer.Ordinal);
+        _pipe = pipe;
+        _lvg = lvg;
         foreach (var p in state.PList)
         {
             if (!Js.Truthy(p.Get("o"))) continue;
-            foreach (var f in Items(p, "factories").Cast<JsObject>()) Add(_lvg, (string)f["g"]!, N(f, "lv"));
-            foreach (var b in Items(p, "build").Cast<JsObject>()) if (b["k"] as string == "fac") Add(_pipe, (string)b["g"]!, 1);
+            foreach (var f in Items(p, "factories").Cast<JsObject>()) Add(lvg, (string)f["g"]!, N(f, "lv"));
+            foreach (var b in Items(p, "build").Cast<JsObject>()) if (b["k"] as string == "fac") Add(pipe, (string)b["g"]!, 1);
         }
         var nations = state.Nations;
         foreach (var tag in nations.Keys.ToList())
