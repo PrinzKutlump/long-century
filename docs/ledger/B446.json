@@ -1,0 +1,6 @@
+{
+ "id": "B446",
+ "ask": "Make the game independent of the JS version: verify port, then remove dead JS, stale docs and data, native C#/Godot pins and data (plan JR1-JR14)",
+ "status": "unverified",
+ "note": "from owner 21 Dec 2026 via thread"
+}

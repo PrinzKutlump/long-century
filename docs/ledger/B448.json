@@ -1,0 +1,6 @@
+{
+ "id": "B448",
+ "ask": "JR2: Audit which C# tests still need JS at run time (#1635)",
+ "status": "unverified",
+ "note": "from docs/PLAN_JS_RETIREMENT.md"
+}
