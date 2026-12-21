@@ -516,3 +516,4 @@ Rules: docs/DEV_WORKFLOW.md section 'Feature ledger'. Done rows stay forever for
 | B482 | Re-plan the SPD speed chain (#1402): file-disjoint tickets, C# hash pin gates, 5% floor, phase targets; prompt doc docs/OPENCODE_SPEED_PROMPT.md. No game code change. | unverified | from planner thread 21 Dec 2026, coordinator note |  |
 | B483 | Owner asked for a paste-ready OpenCode prompt that does speed tickets SPD0-SPD9 (#1623-#1632) one by one in chain order | unverified | from project thread, 21 Dec 2026 |  |
 | B497 | Add a Plan line rule: every open ticket carries 'Plan: <system> > <feature> · phase <n>'; coord.py audit flags tickets without it (owner approved by card, 21 Dec 2026) | unverified | from project thread, 21 Dec 2026 |  |
+| B508 | Stop ledger id collisions between parallel planner PRs: reserve ids with tools/ledger.py --next and flag clashes in coord.py audit | unverified | from project thread, 21 Dec 2026 (coordinator note on B480-B507 collisions) |  |
