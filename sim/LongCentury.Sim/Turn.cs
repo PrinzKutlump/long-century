@@ -53,6 +53,35 @@ public static class Turn
         return new AdvanceResult(Campaign.PunjabChallengeMonth(state, country), Campaign.CabinetYear(state, country));
     }
 
+    /// <summary>H6 (B328): test hook that reports each pinned monthly phase call, in order. Null in normal play.
+    /// Thread-static so parallel xUnit tests calling Month on other threads do not write into it.</summary>
+    [ThreadStatic] public static Action<string>? PhaseTrace;
+
+    /// <summary>Names reported to PhaseTrace, indexed by the Trace(n) call before each phase call in Month.</summary>
+    private static readonly string[] PhaseNames =
+    {
+        "Diplomacy.PurgeWars",
+        "EconCore.Month",
+        "Society.Month",
+        "Research.Month",
+        "RunPendingPort(\"modMonth\")",
+        "Politics.Month",
+        "Diplomacy.Month",
+        "ApplyIndiaConcessions(state)",
+        "MilitaryPhase(state,",
+        "Ai.AiMonth(state,",
+        "Events.EventsMonth",
+        "Buildings.GwMonth",
+        "History.AiDecisionsMonth",
+        "ProgrammeMonth.Run",
+        "Society.AcceptCultures",
+        "Money.HistYear",
+        "RoundHouseholdState",
+        "state.G[\"t\"] = month + 1.0",
+    };
+
+    private static void Trace(int index) => PhaseTrace?.Invoke(PhaseNames[index]);
+
     public static void Month(State state, bool headless = true,
         Func<State, string?, JsObject?, bool, JsObject>? execCommand = null)
     {
@@ -61,30 +90,54 @@ public static class Turn
             Js.Truthy(Helpers.C(state, state.Player)?.Get("ai"))))
             Events.CardDefault(state);
 
+        Trace(0);
         Diplomacy.PurgeWars(state);
+        Trace(1);
         EconCore.Month(state, false);
+        Trace(2);
         Society.Month(state);
+        Trace(3);
         Research.Month(state);
 
+        Trace(4);
         RunPendingPort("modMonth");
+        Trace(5);
         Politics.Month(state);
 
+        Trace(6);
         Diplomacy.Month(state);
+        Trace(7);
         ApplyIndiaConcessions(state);
+        Trace(8);
         MilitaryPhase(state, (_, country) => Buildings.AiBld(state, country, command => Order(state, country, command, execCommand)));
         // The only orders emitted by Ai.AiMonth are rail and factory orders in the issuing nation's provinces.
+        Trace(9);
         Ai.AiMonth(state, command =>
         {
             var province = Helpers.P(state, Js.Str(command.Get("province")));
             return Order(state, Helpers.C(state, Js.Str(province?.Get("o"))), command, execCommand);
         });
+        Trace(10);
         Events.EventsMonth(state);
+        Trace(11);
         Buildings.GwMonth(state);
+        Trace(12);
         History.AiDecisionsMonth(state);
+        Trace(13);
         ProgrammeMonth.Run(state);
-        if (month % 12 == 6) Society.AcceptCultures(state);
-        if (month % 12 == 0) Money.HistYear(state);
+        if (month % 12 == 6)
+        {
+                Trace(14);
+            Society.AcceptCultures(state);
+        }
+        if (month % 12 == 0)
+        {
+                Trace(15);
+            Money.HistYear(state);
+        }
+        Trace(16);
         RoundHouseholdState(state);
+        Trace(17);
         state.G["t"] = month + 1.0;
 
         // The JS phases keep their positions while the missing C# modules are ported independently.
