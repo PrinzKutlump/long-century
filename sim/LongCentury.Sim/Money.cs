@@ -13,6 +13,18 @@ public static class Money
 {
     public const double CreditMonths = 60;
 
+    private static readonly Lazy<Dictionary<string, string>> NationTagsByName = new(() =>
+    {
+        var world = (JsObject)Tables.Get("WORLD");
+        var tags = new Dictionary<string, string>(StringComparer.Ordinal);
+        foreach (var row in ((List<object?>)world["nats"]!).Cast<JsObject>())
+            tags[Js.Str(row.Get("n"))] = Js.Str(row.Get("tag"));
+        return tags;
+    });
+
+    // econ.js reads the relief tag directly; read it from the nation data row instead (H3d3).
+    private static string CreditShockNation => NationTagsByName.Value["United States"];
+
     static Money()
     {
         Steps.Ported["moneyMonth"] = (state, args) => MoneyMonth(state, (JsObject)args[0]!, Js.Truthy(args.Count > 1 ? args[1] : null));
@@ -47,7 +59,7 @@ public static class Money
         var s = g.Get("creditShock");
         if (!Js.Truthy(s)) return 1;
         var shock = (JsObject)s!;
-        if (state.T >= Js.Num(shock.Get("until")) || (!Js.Truthy(shock.Get("worldwide")) && !Js.StrictEquals(c.Get("tag"), "USA"))) return 1;
+        if (state.T >= Js.Num(shock.Get("until")) || (!Js.Truthy(shock.Get("worldwide")) && !Js.StrictEquals(c.Get("tag"), CreditShockNation))) return 1;
         var decDone = g.Get("decDone");
         var decisions = Js.Truthy(decDone) ? ((JsObject)decDone!).Get(Js.Str(c.Get("tag"))) : JsUndefined.Value;
         var banked = Js.Truthy(decisions) && ((List<object?>)decisions!).Exists(x => Js.StrictEquals(x, "bank"));
