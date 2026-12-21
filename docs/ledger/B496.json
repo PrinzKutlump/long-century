@@ -1,0 +1,6 @@
+{
+ "id": "B496",
+ "ask": "Tidy-up T5: find the slowest C# test files and write a timing list (planner specs the run command first)",
+ "status": "unverified",
+ "note": "from planner 21 Dec 2026, owner request #1757 (B484 plan)"
+}

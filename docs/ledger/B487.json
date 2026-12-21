@@ -1,0 +1,6 @@
+{
+ "id": "B487",
+ "ask": "Tidy-up C3 (owner decision): delete data/geo/boundaries/ne_10m_admin1_simplified.geojson (7.9 MB, no code reads it)",
+ "status": "unverified",
+ "note": "from planner 21 Dec 2026, owner request #1757 (B484 plan)"
+}

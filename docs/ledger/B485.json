@@ -1,0 +1,6 @@
+{
+ "id": "B485",
+ "ask": "Tidy-up C1: delete data/geo/reconcile_184_to_415.csv and data/geo/sim_gap_table.csv (one-off files; no code reads them)",
+ "status": "unverified",
+ "note": "from planner 21 Dec 2026, owner request #1757 (B484 plan)"
+}

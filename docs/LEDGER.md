@@ -514,3 +514,15 @@ Rules: docs/DEV_WORKFLOW.md section 'Feature ledger'. Done rows stay forever for
 | B479 | Repo tooling for the planner: sim size report, test-file map, UI string key check (generated docs, no game code) | unverified | from planner 21 Dec 2026, OpenCode pool |  |
 | B481 | Refresh stale docs/REPOMAP.md so coord audit is clean (generated doc, no game code) | unverified | from planner 21 Dec 2026, coordinator note |  |
 | B483 | Owner asked for a paste-ready OpenCode prompt that does speed tickets SPD0-SPD9 (#1623-#1632) one by one in chain order | unverified | from project thread, 21 Dec 2026 |  |
+| B485 | Tidy-up C1: delete data/geo/reconcile_184_to_415.csv and data/geo/sim_gap_table.csv (one-off files; no code reads them) | unverified | from planner 21 Dec 2026, owner request #1757 (B484 plan) |  |
+| B486 | Tidy-up C2: delete data/raw/geo/natural_earth/ne2_50m_sr.webp and sr_50m.webp (image copies; the source zips stay) | unverified | from planner 21 Dec 2026, owner request #1757 (B484 plan) |  |
+| B487 | Tidy-up C3 (owner decision): delete data/geo/boundaries/ne_10m_admin1_simplified.geojson (7.9 MB, no code reads it) | unverified | from planner 21 Dec 2026, owner request #1757 (B484 plan) |  |
+| B488 | Tidy-up C4 (owner decision): move retired Codex, Kimi and DeepSeek prompt files from docs/ into docs/archive/ | unverified | from planner 21 Dec 2026, owner request #1757 (B484 plan) |  |
+| B489 | Tidy-up C5 (owner decision): approve the cleanup list for the 131 paused:js tickets (1 close, 61 merge, 23 keep, 46 unclear) | unverified | from planner 21 Dec 2026, owner request #1757 (B484 plan) |  |
+| B490 | Tidy-up C6: delete six tools/ scripts that nothing calls (JS tools held until JR9 #1642 is released) | unverified | from planner 21 Dec 2026, owner request #1757 (B484 plan) |  |
+| B491 | Tidy-up T1a: move the last block of sim/LongCentury.Sim/Events.cs (from Famine to the end of the class) into Events.Handlers.cs | unverified | from planner 21 Dec 2026, owner request #1757 (B484 plan) |  |
+| B492 | Tidy-up T1b: after T1a, move the Famine month block of Events.cs into Events.Handlers.cs; the planner specs the rest | unverified | from planner 21 Dec 2026, owner request #1757 (B484 plan) |  |
+| B493 | Tidy-up T2: replace Math.Pow with Js.Pow at sim/LongCentury.Sim/EconCore.cs:117 so the power matches the JS engine | unverified | from planner 21 Dec 2026, owner request #1757 (B484 plan) |  |
+| B494 | Tidy-up T3: replace Math.Exp at sim/LongCentury.Sim/EconIncome.cs:179 with a helper that matches V8 (planner specs the helper first) | unverified | from planner 21 Dec 2026, owner request #1757 (B484 plan) |  |
+| B495 | Tidy-up T4: measure the C# compiler warnings in sim and tests and write them to a list (no code change) | unverified | from planner 21 Dec 2026, owner request #1757 (B484 plan) |  |
+| B496 | Tidy-up T5: find the slowest C# test files and write a timing list (planner specs the run command first) | unverified | from planner 21 Dec 2026, owner request #1757 (B484 plan) |  |

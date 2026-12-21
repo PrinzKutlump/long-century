@@ -1,0 +1,6 @@
+{
+ "id": "B486",
+ "ask": "Tidy-up C2: delete data/raw/geo/natural_earth/ne2_50m_sr.webp and sr_50m.webp (image copies; the source zips stay)",
+ "status": "unverified",
+ "note": "from planner 21 Dec 2026, owner request #1757 (B484 plan)"
+}
