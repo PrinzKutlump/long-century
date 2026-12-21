@@ -468,3 +468,18 @@ Rules: docs/DEV_WORKFLOW.md section 'Feature ledger'. Done rows stay forever for
 | B431 | Owner confirmed Codex is removed: remove the @codex dispatch and resume steps from agent-dispatch.yml, then delete labels agent:codex and for:codex if unused | unverified | from owner message 20 Dec 2026 'codex removed'; PR on t/codex-removal-workflow |  |
 | B432 | Draft missing specs for blocked tickets: tech prerequisites (#1448), bills (#1472), bonds (#1479), evaluator decisions (#1341, #1444), Buildings split (#1430, #1431); docs/specs/ | unverified | from coordinator note 21 Dec 2026; ticket #1604; specs proposed, owner approval before merge |  |
 | B433 | Worker prompt lessons: pre-push checklist, needs-spec rule, ready-label queue (rejections #1602, #1603, #1606) | unverified | from owner 21 Dec 2026 'review its work and improve your instructions' |  |
+| B446 | Make the game independent of the JS version: verify port, then remove dead JS, stale docs and data, native C#/Godot pins and data (plan JR1-JR14) | unverified | from owner 21 Dec 2026 via thread |  |
+| B447 | JR1: Own the hash pins in C# (#1634) | unverified | from docs/PLAN_JS_RETIREMENT.md |  |
+| B448 | JR2: Audit which C# tests still need JS at run time (#1635) | unverified | from docs/PLAN_JS_RETIREMENT.md |  |
+| B449 | JR3: C# month 0 for the dump tool and parity step (#1636) | unverified | from docs/PLAN_JS_RETIREMENT.md |  |
+| B450 | JR4: Rename data/export to data/game and own it (#1637) | unverified | from docs/PLAN_JS_RETIREMENT.md |  |
+| B451 | JR5: Own the nation flags and the campaign-1836 start file (#1638) | unverified | from docs/PLAN_JS_RETIREMENT.md |  |
+| B452 | JR6: C#-only CI tier (#1639) | unverified | from docs/PLAN_JS_RETIREMENT.md |  |
+| B453 | JR7: Move JS-only parity workflows to manual (#1640) | unverified | from docs/PLAN_JS_RETIREMENT.md |  |
+| B454 | JR8: Dead data and dead art audit (#1641) | unverified | from docs/PLAN_JS_RETIREMENT.md |  |
+| B455 | JR9: Delete dead data from the JR8 list (#1642) | unverified | from docs/PLAN_JS_RETIREMENT.md |  |
+| B456 | JR10: Archive stale docs (#1643) | unverified | from docs/PLAN_JS_RETIREMENT.md |  |
+| B457 | JR11: Rewrite agent guides for C# and Godot only (#1644) | unverified | from docs/PLAN_JS_RETIREMENT.md |  |
+| B458 | JR12: Move the JS game to legacy/ (needs owner yes) (#1645) | unverified | from docs/PLAN_JS_RETIREMENT.md |  |
+| B459 | JR13: Remove JS parity tooling and Capacitor/PWA shell (needs owner yes) (#1646) | unverified | from docs/PLAN_JS_RETIREMENT.md |  |
+| B460 | JR14: Delete legacy/ (needs owner yes, last step) (#1647) | unverified | from docs/PLAN_JS_RETIREMENT.md |  |
