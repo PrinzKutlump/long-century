@@ -137,6 +137,16 @@ def plan_id(body):
     return words[0].strip("`*_.,;:()") if words else ""
 
 
+PLAN_RELEASE_RE = re.compile(r"^[ \t]*\**Plan\**[ \t]*:[ \t]*(.+)$", re.I | re.M)  # `Plan: <system> > <feature> · phase <n>`
+
+
+def plan_line(body):
+    """The value of the `Plan:` line (owner 21 Dec 2026), or "" when there is none or it is still the template placeholder."""
+    m = PLAN_RELEASE_RE.search(body or "")
+    value = m.group(1).strip().strip("*_` ") if m else ""
+    return "" if not value or value.startswith("<") else value
+
+
 def plan_id_in(plan_text, pid):
     """True when pid appears as a whole token (GD17 does not match GD170 or GD17c) in the plan text."""
     return bool(pid) and re.search(r"(?<![A-Za-z0-9])" + re.escape(pid) + r"(?![A-Za-z0-9])", plan_text or "") is not None
@@ -224,6 +234,7 @@ def selftest():
     assert len(code_pr_problems("", ["src/x.js"])) == 3
     assert code_pr_problems(good, ["godot/a.gd"]) == []
     selftest_b472()
+    selftest_plan_line()
     print("selftest ok")
     return 0
 
@@ -301,6 +312,18 @@ def claim_winner(comments, my_id=None):
         elif re.match(r"/claim\s", first) and winner is None:
             winner = c["id"]
     return winner
+
+
+def selftest_plan_line():
+    assert plan_line("Files: x\nPlan: 33. Speed and phone test > PERF-1 month speed · phase 0") == \
+        "33. Speed and phone test > PERF-1 month speed · phase 0"
+    assert plan_line("**Plan:** Art > map · phase none") == "Art > map · phase none"
+    assert plan_line("Plan: not in plan v5 (support) > test coverage · phase 1") == "not in plan v5 (support) > test coverage · phase 1"
+    assert plan_line("Plan: <system> > <feature> · phase <n>") == "", "template placeholder is not a Plan line"
+    assert plan_line("Plan:") == "" and plan_line("") == "" and plan_line(None) == ""
+    assert plan_line("Ledger: plan GD17\nno plan line here") == ""
+    assert plan_line("Ledger: B484\nPlanning notes: none") == "", "Planning is not Plan:"
+    print("selftest plan line ok")
 
 
 def selftest_b472():

@@ -21,7 +21,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from coord_checks import (ID_RE, LEDGER_RE, OVERLAP_OK_RE, OWNER_ASK_GRANDFATHERED, PAUSED, WORKERS,  # noqa: E402
                           APPEND_ONLY, lint_ticket, ask_has_home, claim_overlaps, claim_refusal, code_pr_problems, command_text,
                           dependency_numbers, file_overlaps, labels, plan_id, plan_id_in, prio, ready_pool,
-                          selftest, ticket_files, ticket_path_problems, claim_winner)
+                          selftest, ticket_files, ticket_path_problems, claim_winner, plan_line)
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 REPO = os.environ.get("GITHUB_REPOSITORY", "PrinzKutlump/long-century")
@@ -442,6 +442,10 @@ def cmd_audit():
     no_model = missing_ticket_labels(tickets)
     for t in no_model:
         print(f"LABEL #{t['number']} missing model: label")
+    # Owner 21 Dec 2026: every open ticket carries one `Plan: <system> > <feature> · phase <n>` line; closed tickets are not checked
+    no_plan = [t for t in tickets if not plan_line(t.get("body"))]
+    for t in no_plan:
+        print(f"GAP ticket #{t['number']} has no `Plan: <system> > <feature> · phase <n>` line")
     repomap_rc = subprocess.run(
         [sys.executable, os.path.join(ROOT, "tools", "repomap.py"), "--check"],
         capture_output=True, text=True,
@@ -484,7 +488,7 @@ def cmd_audit():
         for problem in ticket_path_problems(t, on_main, open_issue_numbers(dependency_numbers(t))):
             stuck += 1
             print(f"GAP ready #{t['number']} {problem}")
-    n = stuck + len(no_ticket) + len(no_row) + len(bad_row) + len(asks) + len(inbox) + len(missing) + len(overlaps) + len(homeless) + len(bad_plan) + (1 if repomap_rc else 0)
+    n = stuck + len(no_ticket) + len(no_row) + len(bad_row) + len(asks) + len(inbox) + len(missing) + len(overlaps) + len(homeless) + len(bad_plan) + len(no_plan) + (1 if repomap_rc else 0)
     print(f"{n} item(s)" if n else "audit ok")
     return 1 if n else 0
 
