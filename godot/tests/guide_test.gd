@@ -36,9 +36,28 @@ func _run() -> void:
 	root.add_child(reloaded)
 	await process_frame
 	_expect(reloaded.tutorial_step() == 1, "step 1 progress should persist in guide.cfg")
+	reloaded.page_requested.connect(func(page: String) -> void: pages.append(page))
 	reloaded.show_tutorial(0)
-	_expect(reloaded.find_child("TutorialCard", true, false).get_child_count() == 0, "finished step should not show again")
+	var card2: Node = reloaded.find_child("TutorialCard", true, false)
+	_expect(card2 != null and card2.get_child_count() == 5, "step 2 card should show after step 1")
+	reloaded.tutorial_action("mil")
+	_expect(pages == ["nat"] and reloaded.tutorial_step() == 1, "wrong page must not complete step 2")
+	var action2 := _button(card2, tr("TUT_STEP_2_ACTION"))
+	_expect(action2 != null, "step 2 action button missing")
+	if action2 != null:
+		action2.pressed.emit()
+	await process_frame
+	_expect(pages == ["nat", "eco"], "step 2 action should request eco page")
+	_expect(reloaded.tutorial_step() == 2, "step 2 should advance to step 3")
 	reloaded.queue_free()
+	await process_frame
+	var after_two: Node = GUIDE.new()
+	root.add_child(after_two)
+	await process_frame
+	_expect(after_two.tutorial_step() == 2, "step 2 progress should persist in guide.cfg")
+	after_two.show_tutorial(0)
+	_expect(after_two.find_child("TutorialCard", true, false).get_child_count() == 0, "completed step 2 should not show again")
+	after_two.queue_free()
 	await process_frame
 	_remove_prefs()
 	var skipper: Node = GUIDE.new()
