@@ -546,3 +546,4 @@ Rules: docs/DEV_WORKFLOW.md section 'Feature ledger'. Done rows stay forever for
 | B513 | Owner request #1757 and the tidy-up plan: C# unit tests for every sim file with no test file (tickets #1797-#1816) | unverified | from planner 21 Dec, thread File new tune-up and cleanup tickets |  |
 | B514 | Owner request #1757: read-only audits of C# warnings, test speed, memory, Math calls, unused code, nation tags, JS leftovers and CI jobs (tickets #1817-#1824) | unverified | from planner 21 Dec |  |
 | B515 | Owner request #1757: tune-ups and docs for the C# port: Events.cs split, data export schema check, quickstart and ops guide refresh (tickets #1825-#1828) | unverified | from planner 21 Dec |  |
+| B516 | Next ticket and release read Needs by label; one claim gate; release-ready for blocked:dependency tickets | unverified | from coordinator relay, 21 Dec 2026 |  |

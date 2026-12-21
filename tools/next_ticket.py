@@ -46,7 +46,9 @@ def candidates(count):
     pr_linked = coord.open_pr_tickets(prs)
     claimed = [t for t in tickets if "claimed" in labels(t)]
     claimed_files = set().union(*(ticket_files(t) for t in claimed)) if claimed else set()
-    pool = ready_pool(tickets, open_numbers, pr_linked, claimed_files)
+    # The same gate /claim uses (coord.claim_refusal): Needs labels resolve to numbers, unresolved labels block.
+    needs = coord.needs_resolution(tickets)
+    pool = ready_pool(tickets, open_numbers, pr_linked, claimed_files, needs)
     out = []
     for t in pool[:count]:
         tid, rest = split_title(t["title"])

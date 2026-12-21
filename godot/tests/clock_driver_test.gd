@@ -3,6 +3,7 @@ extends SceneTree
 ## CLK2b (#1456): CampaignHost clock driver advances by GameClock rules and stops at cards.
 
 const TITLE = preload("res://ui/title.tscn")
+const SHELL = preload("res://ui/shell.tscn")
 var failures: Array[String] = []
 
 
@@ -42,17 +43,30 @@ func _run() -> void:
 	month += 1
 	host.call("ClockSetSpeed", 1)
 
+	var viewport := SubViewport.new()
+	viewport.size = Vector2i(915, 412)
+	root.add_child(viewport)
+	var shell := SHELL.instantiate()
+	shell.map_scene = null
+	viewport.add_child(shell)
+	shell.set_process(false)
+	var idle_step: Dictionary = shell.clock_step_now(0.0)
+	_expect(not bool(idle_step.get("card", true)), "a zero-second step must not report a card")
+	_expect(not _card_shown(shell), "a non-card stop must not show the decision card")
+
 	var played := 0
 	var stopped_at_card := false
-	for _index in range(12):
+	for _index in range(200):
 		var before := _month(host)
-		var step: Dictionary = host.call("ClockStep", 4.0)
+		var step: Dictionary = shell.clock_step_now(4.0)
 		if bool(step.get("card", false)):
 			stopped_at_card = true
 			var state: Dictionary = host.call("ClockState")
 			_expect(bool(state.get("paused", false)), "a card must pause the clock")
+			_expect(_card_shown(shell), "a card stop must show the decision card without a tap")
 			break
 		_expect(bool(step.get("advanced", false)), "an unpaused due step must advance")
+		_expect(not _card_shown(shell), "a non-card stop must not show the decision card")
 		var after := _month_from_step(step)
 		_expect(after == before + 1, "each loop step must advance month by exactly 1")
 		played += 1
@@ -63,13 +77,18 @@ func _run() -> void:
 		_expect(_month_from_step(after_card) == frozen, "after a card, month must stay frozen")
 		print("clock_driver_test: stopped at card after %d months" % played)
 	else:
-		_expect(played == 12, "loop should play 12 months when no card stops it")
-		print("clock_driver_test: played 12 months")
+		_expect(false, "a card must stop the clock within 200 months")
+		print("clock_driver_test: played %d months with no card" % played)
 
 	for failure in failures:
 		push_error(failure)
 	print("clock_driver_test: %d failure(s)" % failures.size())
 	quit(0 if failures.is_empty() else 1)
+
+
+func _card_shown(shell: Node) -> bool:
+	var card: Variant = shell.get("_event_card")
+	return card is Control and (card as Control).visible
 
 
 func _month(host: Node) -> int:
