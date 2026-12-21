@@ -528,3 +528,15 @@ Rules: docs/DEV_WORKFLOW.md section 'Feature ledger'. Done rows stay forever for
 | B506 | Tidy-up T4: measure the C# compiler warnings in sim and tests and write them to a list (no code change) | unverified | from planner 21 Dec 2026, owner request #1757 (B484 plan) |  |
 | B507 | Tidy-up T5: find the slowest C# test files and write a timing list (planner specs the run command first) | unverified | from planner 21 Dec 2026, owner request #1757 (B484 plan) |  |
 | B511 | Tidy-up C2: delete data/raw/geo/natural_earth/ne2_50m_sr.webp and sr_50m.webp (image copies; the source zips stay) | unverified | from planner 21 Dec 2026, owner request #1757 (B484 plan) |  |
+| B486 | Plan typed storage migration of hot sim data (owner option A, speed card 21 Dec) | unverified | from planner thread 21 Dec 2026 |  |
+| B487 | Typed storage chain step TS1 for the C# month (plan docs/PLAN_TYPED_STORAGE.md) | unverified | from planner thread 21 Dec 2026 |  |
+| B488 | Typed storage chain step TS2 for the C# month (plan docs/PLAN_TYPED_STORAGE.md) | unverified | from planner thread 21 Dec 2026 |  |
+| B489 | Typed storage chain step TS3 for the C# month (plan docs/PLAN_TYPED_STORAGE.md) | unverified | from planner thread 21 Dec 2026 |  |
+| B490 | Typed storage chain step TS4 for the C# month (plan docs/PLAN_TYPED_STORAGE.md) | unverified | from planner thread 21 Dec 2026 |  |
+| B491 | Typed storage chain step TS5 for the C# month (plan docs/PLAN_TYPED_STORAGE.md) | unverified | from planner thread 21 Dec 2026 |  |
+| B492 | Typed storage chain step TS6 for the C# month (plan docs/PLAN_TYPED_STORAGE.md) | unverified | from planner thread 21 Dec 2026 |  |
+| B493 | Typed storage chain step TS7 for the C# month (plan docs/PLAN_TYPED_STORAGE.md) | unverified | from planner thread 21 Dec 2026 |  |
+| B494 | Typed storage chain step TS8 for the C# month (plan docs/PLAN_TYPED_STORAGE.md) | unverified | from planner thread 21 Dec 2026 |  |
+| B495 | Typed storage chain step TS9 for the C# month (plan docs/PLAN_TYPED_STORAGE.md) | unverified | from planner thread 21 Dec 2026 |  |
+| B497 | Add a Plan line rule: every open ticket carries 'Plan: <system> > <feature> · phase <n>'; coord.py audit flags tickets without it (owner approved by card, 21 Dec 2026) | unverified | from project thread, 21 Dec 2026 |  |
+| B510 | Add a Plan line rule: every open ticket carries 'Plan: <system> > <feature> · phase <n>'; coord.py audit flags tickets without it (owner approved by card, 21 Dec 2026) | closed | Duplicate of B497 (Plan line rule, #1773), recorded by mistake on the typed-storage plan branch; kept so rows are not deleted |  |
