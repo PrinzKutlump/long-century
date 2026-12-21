@@ -22,7 +22,8 @@ import gh_retry  # noqa: E402  (B509: retries GitHub rate limits)
 from coord_checks import (ID_RE, LEDGER_RE, OVERLAP_OK_RE, OWNER_ASK_GRANDFATHERED, PAUSED, WORKERS,  # noqa: E402
                           APPEND_ONLY, lint_ticket, ask_has_home, claim_overlaps, claim_refusal, code_pr_problems, command_text,
                           dependency_numbers, file_overlaps, labels, plan_id, plan_id_in, prio, ready_pool,
-                          selftest, ticket_files, ticket_path_problems, claim_winner, plan_line)
+                          selftest, ticket_files, ticket_path_problems, claim_winner, plan_line,
+                          ledger_clashes, ledger_rows_added)
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 REPO = os.environ.get("GITHUB_REPOSITORY", "PrinzKutlump/long-century")
@@ -476,8 +477,14 @@ def cmd_audit():
     pr_files = {}
     for p in (prs if claimed else []):  # B509: PR file lists are only needed for overlap checks against claims
         m = re.search(r"(?:close[sd]?|fix(?:e[sd])?|resolve[sd]?)\s+#(\d+)", p.get("body") or "", re.I)
+        api_files = gh(f"repos/{REPO}/pulls/{p['number']}/files?per_page=100") or []
         pr_files[p["number"]] = {"ticket": int(m.group(1)) if m else None,
-                                 "files": {f["filename"] for f in (gh(f"repos/{REPO}/pulls/{p['number']}/files?per_page=100") or [])}}
+                                 "files": {f["filename"] for f in api_files},
+                                 "rows": ledger_rows_added((f["filename"], f.get("status")) for f in api_files)}
+    # B508: two open PRs may not add the same ledger row, and no PR may re-add an id the default branch has.
+    import ledger as _ledger
+    for line in ledger_clashes({n: d["rows"] for n, d in pr_files.items() if d["rows"]}, set(_ledger.base_ids())):
+        print(f"GAP ledger clash: {line} (renumber one PR; run: python3 tools/ledger.py --next)")
     overlaps = claim_overlaps(claimed)
     for line in overlaps:
         print(f"CLAIM-OVERLAP {line} (two claimed tickets touch the same files; one must wait)")

@@ -180,7 +180,59 @@ def command_text(text):
     return re.sub(r"^[\s*_`>#-]+", "", lines[0]) if lines else ""
 
 
+# Ledger row ids (B-numbers) reserved by planner PRs (ledger B508, owner rule 21 Dec 2026): a row file is docs/ledger/<id>.json.
+LEDGER_FILE_RE = re.compile(r"(?:^|/)docs/ledger/([A-Za-z]+\d+[a-z]*)\.json$")
+
+
+def ledger_rows_added(files):
+    """Ledger ids a PR adds as new row files. files: iterable of (filename, status) from the GitHub PR files API."""
+    return {m.group(1) for f, st in files if st == "added" and (m := LEDGER_FILE_RE.search(f))}
+
+
+def ledger_clashes(pr_rows, taken):
+    """Clashes between open PRs' new ledger rows. pr_rows: {PR number: ids it adds}; taken: ids already on the default branch.
+
+    A clash names the id and every PR involved: two open PRs add the same id, or a PR adds an id the default branch already has."""
+    out, owners = [], {}
+    for pr, ids in sorted(pr_rows.items()):
+        for i in sorted(ids):
+            if i in taken:
+                out.append(f"ledger {i}: PR #{pr} adds it, but the default branch already has {i}")
+            owners.setdefault(i, []).append(pr)
+    for i, prs in sorted(owners.items()):
+        if len(prs) > 1:
+            out.append(f"ledger {i}: added by PRs " + ", ".join(f"#{p}" for p in prs))
+    return out
+
+
+def next_ledger_ids(taken, n=1, prefix="B"):
+    """The next n free ids above every id in `taken` (any reserved or merged id counts, even on an open branch)."""
+    nums = [int(m.group(1)) for i in taken for m in [re.fullmatch(prefix + r"(\d+)[a-z]*", i)] if m]
+    start = max(nums, default=0)
+    return [f"{prefix}{start + k}" for k in range(1, n + 1)]
+
+
+def selftest_ledger_ids():
+    files = [("docs/ledger/B486.json", "added"), ("docs/ledger/B497.json", "added"),
+             ("docs/ledger/B9.json", "modified"), ("docs/LEDGER.md", "added"), ("docs/ledger/_meta.json", "added")]
+    assert ledger_rows_added(files) == {"B486", "B497"}, ledger_rows_added(files)
+    rows = {1774: {"B485", "B497"}, 1786: {"B486", "B497"}, 1759: {"B484"}}
+    clashes = ledger_clashes(rows, taken={"B483", "B497"})
+    assert "ledger B497: added by PRs #1774, #1786" in clashes, clashes
+    assert any(c.startswith("ledger B497: PR #1774 adds it") for c in clashes), clashes
+    assert any(c.startswith("ledger B497: PR #1786 adds it") for c in clashes), clashes
+    assert ledger_clashes({1: {"B500"}, 2: {"B501"}}, taken={"B499"}) == [], "distinct new ids are fine"
+    dup = ledger_clashes({1: {"B500"}, 2: {"B500"}}, taken=set())
+    assert dup == ["ledger B500: added by PRs #1, #2"], dup
+    assert next_ledger_ids({"B483", "B497", "B507"}) == ["B508"]
+    assert next_ledger_ids({"B483", "B497"}, n=3) == ["B498", "B499", "B500"]
+    assert next_ledger_ids(set()) == ["B1"]
+    assert next_ledger_ids({"A5", "B4"}, prefix="A") == ["A6"]
+    print("selftest ledger ids ok")
+
+
 def selftest():
+    selftest_ledger_ids()
     def t(n, body="", labs=(), title="x"):
         return {"number": n, "title": title, "body": body, "labels": [{"name": x} for x in labs]}
 

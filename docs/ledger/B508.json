@@ -1,0 +1,6 @@
+{
+ "id": "B508",
+ "ask": "Stop ledger id collisions between parallel planner PRs: reserve ids with tools/ledger.py --next and flag clashes in coord.py audit",
+ "status": "unverified",
+ "note": "from project thread, 21 Dec 2026 (coordinator note on B480-B507 collisions)"
+}

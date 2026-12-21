@@ -26,6 +26,8 @@ The game moves to Godot; plan and phases in [GODOT_PLAN.md](GODOT_PLAN.md). Coor
 
 Every open ledger row must have a ticket (or a stated reason it waits). Every ticket names its ledger row in a line `Ledger: A5` (several: `Ledger: A1, B5`). `tools/coord.py audit` checks both directions every night and on every board refresh; gaps are listed at the top of the board until someone fixes them.
 
+**Ledger ids are reserved (B508).** Before adding a row, a planner runs `python3 tools/ledger.py --next [N]`: it prints the next free id(s) above every id on `origin/main` and on every `origin/t/*` branch, so an open planner PR counts as a reservation. `tools/coord.py audit` prints `GAP ledger clash` naming the id and both PRs when two open PRs add the same row, or a PR re-adds an id the default branch already has. Renumber the later PR (its row file, its ticket's `Ledger:` line and its own id mentions), never the merged one.
+
 For M1, each step closes only after the owner check is complete and a filled Phone check issue is linked to the step; include the night-report link when it provides gate evidence.
 
 ## 3. The life of a request
