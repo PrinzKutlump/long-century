@@ -60,4 +60,60 @@ public sealed class BondsTests
         var empty = NewState(0);
         Assert.Throws<ArgumentOutOfRangeException>(() => Bonds.FromDebt(empty, Country(empty), "d1"));
     }
+
+    [Fact]
+    public void HomeBondSeedAndMonthlyInterestMatchTheFormula()
+    {
+        var state = NewState();
+        var country = Country(state);
+        Money.SeedHomeBonds(state);
+        var bonds = Money.BondsOf(country);
+        var bond = Assert.Single(bonds);
+        Assert.Equal("d1", bond.Id);
+        Assert.Equal("home", bond.Creditor);
+        Assert.Equal(1000.0, bond.Principal);
+        Assert.Equal(120, bond.TermMonths);
+        Assert.Equal(state.T + 120, bond.MaturityMonth);
+        Assert.Equal(bond.Principal * bond.RateYear / 12, Money.BondInterest(country), 12);
+        Assert.Equal(Money.InterestRate(state, country), bond.RateYear);
+    }
+
+    [Fact]
+    public void OnlyActiveBondsPayInterest()
+    {
+        var state = NewState();
+        var country = Country(state);
+        Money.AddBond(country, new Bond
+        {
+            Id = "d1", Debtor = "Testland", Creditor = "home", Principal = 1000, RateYear = 0.06,
+            IssuedMonth = 120, TermMonths = 120, MaturityMonth = 240, Status = "active", ControlShare = 0,
+        });
+        Money.AddBond(country, new Bond
+        {
+            Id = "d2", Debtor = "Testland", Creditor = "home", Principal = 500, RateYear = 0.03,
+            IssuedMonth = 120, TermMonths = 60, MaturityMonth = 180, Status = "active", ControlShare = 0,
+        });
+        Money.AddBond(country, new Bond
+        {
+            Id = "d3", Debtor = "Testland", Creditor = "home", Principal = 300, RateYear = 0.09,
+            IssuedMonth = 120, TermMonths = 60, MaturityMonth = 180, Status = "defaulted", ControlShare = 0.25,
+        });
+        Assert.Equal(1000 * 0.06 / 12 + 500 * 0.03 / 12, Money.BondInterest(country), 12);
+    }
+
+    [Fact]
+    public void BondsSurviveSaveAndLoad()
+    {
+        var state = NewState();
+        var country = Country(state);
+        Money.SeedHomeBonds(state);
+        var loaded = State.FromCore(state.CoreText());
+        var loadedCountry = Helpers.C(loaded, "Testland")!;
+        var bond = Assert.Single(Money.BondsOf(loadedCountry));
+        Assert.Equal("d1", bond.Id);
+        Assert.Equal(1000.0, bond.Principal);
+        Assert.Equal("active", bond.Status);
+        Assert.Equal(Money.BondInterest(country), Money.BondInterest(loadedCountry));
+        Assert.Equal(state.CoreText(), loaded.CoreText());
+    }
 }

@@ -105,6 +105,19 @@ public static class Bills
         return value is JsUndefined ? o.Get(camel) : value;
     }
 
+    /// <summary>POL3b (#1473): majority vote from for and against weights; a tie fails.</summary>
+    public static VoteRecord Decide(double forWeight, double againstWeight, string billId, int month)
+    {
+        var total = forWeight + againstWeight;
+        var forShare = total == 0 ? 0 : Helpers.R2(forWeight / total);
+        var againstShare = Helpers.R2(1 - forShare);
+        return new VoteRecord
+        {
+            BillId = billId, Month = month, ForShare = forShare, AgainstShare = againstShare,
+            Passed = forShare > 0.5, VetoedBy = null, Turnout = 0,
+        };
+    }
+
     /// <summary>Open bills on a country, at most MaxOpen (oldest first).</summary>
     public static List<Bill> Open(JsObject country)
     {
