@@ -42,6 +42,29 @@ One month runs these phases in this order for every nation. Each phase reads onl
 | 10 | Events and programmes | world state | event cards (paused for humans), programme phases, journals |
 | 11 | Close | everything | month totals, history records, autosave |
 
+**Turn.cs order (pinned by `TurnOrderTests`).** `Turn.Month` on main makes these calls in this order. The number after each call is its phase in the table above:
+
+- `Diplomacy.PurgeWars` (9, War)
+- `EconCore.Month` (3, Labour and production)
+- `Society.Month` (2, Demography)
+- `Research.Month` (7, Research)
+- `modMonth` port step (6, Society and politics)
+- `Politics.Month` (6, Society and politics)
+- `Diplomacy.Month` (8, Diplomacy)
+- `ApplyIndiaConcessions` (6, Society and politics)
+- `MilitaryPhase` (9, War)
+- `Ai.AiMonth` orders (1, Orders)
+- `Events.EventsMonth` (10, Events and programmes)
+- `Buildings.GwMonth` (10, Events and programmes)
+- `History.AiDecisionsMonth` (10, Events and programmes)
+- `ProgrammeMonth.Run` (10, Events and programmes)
+- `Society.AcceptCultures` (2, Demography)
+- `Money.HistYear` (11, Close)
+- `RoundHouseholdState` (11, Close)
+- month counter `t + 1` (11, Close)
+
+Two known deviations from the table, both kept on purpose: `Society.Month` (demography, phase 2) runs after `EconCore.Month` (phase 3), and `Ai.AiMonth` (orders, phase 1) runs after war (phase 9), because the port keeps the JS economics ahead of demography.
+
 Newly built capacity works next month. Phases 2, 6 and 7 may run every second or third month for small pops (quarterly demography) if the phone budget needs it; the rule is identical for every nation.
 
 ### 2.2 Data model (one object per real thing)
