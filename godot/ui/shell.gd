@@ -69,6 +69,8 @@ func clock_step_now(seconds: float) -> Dictionary:
 		_elapsed = 0.0
 		var view: Dictionary = result.get("view", {})
 		set_campaign_view(view)
+		if bool(result.get("card", false)):
+			_show_campaign_decision()
 	return result
 
 
