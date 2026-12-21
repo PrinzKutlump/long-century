@@ -114,7 +114,7 @@ public static class EconCore
         }
 
         var PE = new Dictionary<string, double>(StringComparer.Ordinal);
-        foreach (var gg in goods) PE[gg] = Helpers.Clamp(Math.Pow(Num(g.Get("price") is JsObject pr ? pr.Get(gg) : null) / Num(goodsDef.Get(gg) is JsObject gd ? gd.Get("p") : null), 1), .45, 1.5);
+        foreach (var gg in goods) PE[gg] = Helpers.Clamp(JsMath.Pow(Num(g.Get("price") is JsObject pr ? pr.Get(gg) : null) / Num(goodsDef.Get(gg) is JsObject gd ? gd.Get("p") : null), 1), .45, 1.5);
 
         var participants = warm
             ? new List<string>()

@@ -262,4 +262,65 @@ public static class JsMath
         else z = SetHigh(z, Hi(z) + (int)((uint)n << 20));
         return s * z;
     }
+
+    private static readonly double[] ExpLn2Hi = [6.93147180369123816490e-01, -6.93147180369123816490e-01];
+    private static readonly double[] ExpLn2Lo = [1.90821492927058770002e-10, -1.90821492927058770002e-10];
+    private static readonly double[] ExpHalf = [0.5, -0.5];
+
+    private const double ExpOverflow = 7.09782712893383973096e+02, ExpUnderflow = -7.45133219101941108420e+02,
+        ExpInvLn2 = 1.44269504088896338700e+00, Twom1000 = 9.33263618503218878990e-302,
+        ExpP1 = 1.66666666666666019037e-01, ExpP2 = -2.77777777770155933842e-03, ExpP3 = 6.61375632143793436117e-05,
+        ExpP4 = -1.65339022054652515390e-06, ExpP5 = 4.13813679705723846039e-08;
+
+    /// <summary>Node 22's V8 Math.exp: fdlibm e_exp.c as in V8 12.4 src/base/ieee754.cc (same Sun notice as above). Math.Exp
+    /// calls the C library, which can differ in the last bit between platforms, so simulation code uses this instead.</summary>
+    public static double Exp(double x)
+    {
+        var hx = Hi(x);
+        var xsb = (int)((uint)hx >> 31) & 1;
+        hx &= 0x7fffffff;
+        if (hx >= 0x40862E42)
+        {
+            if (hx >= 0x7ff00000)
+            {
+                if (((uint)(hx & 0xfffff) | Lo(x)) != 0) return x + x;
+                return xsb == 0 ? x : Zero;
+            }
+            if (x > ExpOverflow) return Huge * Huge;
+            if (x < ExpUnderflow) return Twom1000 * Twom1000;
+        }
+
+        var k = 0;
+        var hi = 0.0;
+        var lo = 0.0;
+        if (hx > 0x3fd62e42)
+        {
+            if (hx < 0x3FF0A2B2)
+            {
+                hi = x - ExpLn2Hi[xsb];
+                lo = ExpLn2Lo[xsb];
+                k = 1 - xsb - xsb;
+            }
+            else
+            {
+                k = (int)(ExpInvLn2 * x + ExpHalf[xsb]);
+                var t = (double)k;
+                hi = x - t * ExpLn2Hi[0];
+                lo = t * ExpLn2Lo[0];
+            }
+            x = hi - lo;
+        }
+        else if (hx < 0x3e300000)
+        {
+            if (Huge + x > One) return One + x;
+        }
+        else k = 0;
+
+        var sq = x * x;
+        var c = x - sq * (ExpP1 + sq * (ExpP2 + sq * (ExpP3 + sq * (ExpP4 + sq * ExpP5))));
+        if (k == 0) return One - ((x * c) / (c - Two) - x);
+        var y = One - ((lo - (x * c) / (Two - c)) - hi);
+        if (k >= -1021) return SetHigh(y, Hi(y) + (k << 20));
+        return SetHigh(y, Hi(y) + ((k + 1000) << 20)) * Twom1000;
+    }
 }
