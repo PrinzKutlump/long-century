@@ -1,0 +1,6 @@
+{
+ "id": "B472",
+ "ask": "Tipu (owner, 21 Dec 2026): tickets keep getting stuck, blocked and reopened (wrong Files lines, dependencies not checked, stale blocked labels, double claims). Find the causes and make a permanent fix.",
+ "status": "unverified",
+ "note": "planner thread 21 Dec 2026; fix in tools/coord.py, tools/coord_checks.py and .github/workflows/coord.yml (ticket gate, claim race guard, blocked cleared on edit)"
+}
