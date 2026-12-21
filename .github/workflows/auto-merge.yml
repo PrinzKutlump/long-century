@@ -84,6 +84,14 @@ jobs:
               print("Not eligible for auto-merge: " + "; ".join(reasons))
               sys.exit(0)
 
-          run(f"repos/{repo}/pulls/{number}/ccr/auto_merge", "-X", "PUT", "-f", "merge_method=squash")
+          # GitHub's own CLI turns on squash auto-merge (GraphQL under the hood). Retry transient errors.
+          for attempt in range(4):
+              merge = subprocess.run(["gh", "pr", "merge", number, "--repo", repo, "--auto", "--squash"], capture_output=True, text=True)
+              if merge.returncode == 0:
+                  break
+              time.sleep(5 * (2 ** attempt))
+          else:
+              print(merge.stderr, file=sys.stderr)
+              raise SystemExit(1)
           print(f"Squash auto-merge enabled on PR #{number}; GitHub merges it when required checks pass.")
           PY
