@@ -8,15 +8,6 @@ const COACH_TOPICS := ["over", "news", "nat", "eco", "mil", "dip"]
 const PREFERENCES := "user://guide.cfg"
 const TUTORIAL_TOTAL_STEPS := 4
 const TUTORIAL_PAGES := ["nat"]
-const TUTORIAL_TEXT := {
-	"TUT_TITLE": "Guided tour",
-	"TUT_STEP_1_TITLE": "Find your nation",
-	"TUT_STEP_1_BODY": "Open your Nation sheet to see who you lead and what you own.",
-	"TUT_STEP_1_ACTION": "Open Nation",
-	"TUT_NEXT": "Next",
-	"TUT_SKIP": "Skip tutorial",
-	"TUT_DONE": "Tour complete.",
-}
 
 var _preferences := ConfigFile.new()
 var _preferences_loaded := false
@@ -26,7 +17,6 @@ var _tutorial: VBoxContainer
 
 func _ready() -> void:
 	_load_preferences()
-	_install_tutorial_text()
 	_add_text(self, tr("GN_GUIDE"))
 	_coach = VBoxContainer.new()
 	add_child(_coach)
@@ -77,19 +67,6 @@ func _load_preferences() -> void:
 	_preferences_loaded = true
 
 
-func _install_tutorial_text() -> void:
-	var translation := Translation.new()
-	translation.locale = "en"
-	for key in TUTORIAL_TEXT:
-		translation.add_message(key, TUTORIAL_TEXT[key])
-	TranslationServer.add_translation(translation)
-
-
-func _tut(key: String) -> String:
-	var translated := tr(key)
-	return translated if translated != key else str(TUTORIAL_TEXT.get(key, key))
-
-
 ## Tutorial step (0-4): 0 is the first step, 4 means all steps are complete.
 func tutorial_step() -> int:
 	_load_preferences()
@@ -108,12 +85,12 @@ func show_tutorial(month: int) -> void:
 	if step < 0 or step >= TUTORIAL_PAGES.size():
 		return
 	var number := step + 1
-	_add_text(_tutorial, _tut("TUT_TITLE"))
-	_add_text(_tutorial, _tut("TUT_STEP_%d_TITLE" % number))
-	_add_text(_tutorial, _tut("TUT_STEP_%d_BODY" % number))
+	_add_text(_tutorial, tr("TUT_TITLE"))
+	_add_text(_tutorial, tr("TUT_STEP_%d_TITLE" % number))
+	_add_text(_tutorial, tr("TUT_STEP_%d_BODY" % number))
 	var page: String = TUTORIAL_PAGES[step]
-	_add_button(_tutorial, _tut("TUT_STEP_%d_ACTION" % number), func(): tutorial_action(page))
-	_add_button(_tutorial, _tut("TUT_SKIP"), skip_tutorial)
+	_add_button(_tutorial, tr("TUT_STEP_%d_ACTION" % number), func(): tutorial_action(page))
+	_add_button(_tutorial, tr("TUT_SKIP"), skip_tutorial)
 
 
 ## Records the agreed action for the current step, emits the page and advances one step.
