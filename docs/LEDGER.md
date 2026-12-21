@@ -512,3 +512,4 @@ Rules: docs/DEV_WORKFLOW.md section 'Feature ledger'. Done rows stay forever for
 | B477 | Test coverage for sim helper modules (Canon, JsMath, JsObject, Js, Techs, Projects, Bonuses, World, Helpers, JsCollections): new test files only, no game code change | unverified | from planner 21 Dec 2026, OpenCode pool (owner: hardening first) |  |
 | B478 | Resume and conservation coverage across more seeds and players (hardening H4 follow-up): tests only | unverified | from planner 21 Dec 2026, OpenCode pool |  |
 | B479 | Repo tooling for the planner: sim size report, test-file map, UI string key check (generated docs, no game code) | unverified | from planner 21 Dec 2026, OpenCode pool |  |
+| B480 | Refresh stale docs/REPOMAP.md so coord audit is clean (generated doc, no game code) | unverified | from planner 21 Dec 2026, coordinator note |  |
