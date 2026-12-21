@@ -10,9 +10,17 @@ public sealed record PopGroup(string Type, string Culture, double Size);
 /// <summary>DEM1a (#1464, B353): read-only helpers over a province's stored pop groups.</summary>
 public static class PopGroups
 {
-    /// <summary>The groups in stored order, read from province.pops fields t (type), c (culture) and n (size).</summary>
+    /// <summary>The groups in stored order, from the typed PopStore copy when one is built (TS1), else province.pops.</summary>
     public static List<PopGroup> Of(JsObject province)
     {
+        if (PopStore.TryGet(province, out var snapshot))
+        {
+            var stored = snapshot!.Groups;
+            var cached = new List<PopGroup>(stored.Length);
+            foreach (var group in stored)
+                cached.Add(new PopGroup(group.Type, group.Culture, group.Size));
+            return cached;
+        }
         var groups = new List<PopGroup>();
         if (province.Get("pops") is not List<object?> pops) return groups;
         foreach (var item in pops)
