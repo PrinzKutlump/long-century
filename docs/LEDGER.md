@@ -544,3 +544,6 @@ Rules: docs/DEV_WORKFLOW.md section 'Feature ledger'. Done rows stay forever for
 | B511 | Tidy-up C2: delete data/raw/geo/natural_earth/ne2_50m_sr.webp and sr_50m.webp (image copies; the source zips stay) | unverified | from planner 21 Dec 2026, owner request #1757 (B484 plan) |  |
 | B512 | Refresh docs/REPOMAP.md with tools/repomap.py (ticket #1792) | unverified | from project thread, 21 Dec 2026 (coordinator note, step 5) |  |
 | B516 | Next ticket and release read Needs by label; one claim gate; release-ready for blocked:dependency tickets | unverified | from coordinator relay, 21 Dec 2026 |  |
+| B513 | Owner request #1757 and the tidy-up plan: C# unit tests for every sim file with no test file (tickets #1797-#1816) | unverified | from planner 21 Dec, thread File new tune-up and cleanup tickets |  |
+| B514 | Owner request #1757: read-only audits of C# warnings, test speed, memory, Math calls, unused code, nation tags, JS leftovers and CI jobs (tickets #1817-#1824) | unverified | from planner 21 Dec |  |
+| B515 | Owner request #1757: tune-ups and docs for the C# port: Events.cs split, data export schema check, quickstart and ops guide refresh (tickets #1825-#1828) | unverified | from planner 21 Dec |  |
