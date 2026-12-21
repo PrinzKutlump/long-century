@@ -1,6 +1,6 @@
 extends SceneTree
 
-## UI4b (#1495): tutorial step 1 completes on the agreed action and persists in guide.cfg.
+## UI4b-UI4d (#1495-#1497): tutorial steps 1-3 complete on the agreed action and persist in guide.cfg.
 
 const GUIDE = preload("res://ui/guide.gd")
 const PREF_PATH := "user://guide.cfg"
@@ -55,9 +55,29 @@ func _run() -> void:
 	root.add_child(after_two)
 	await process_frame
 	_expect(after_two.tutorial_step() == 2, "step 2 progress should persist in guide.cfg")
+	after_two.page_requested.connect(func(page: String) -> void: pages.append(page))
 	after_two.show_tutorial(0)
-	_expect(after_two.find_child("TutorialCard", true, false).get_child_count() == 0, "completed step 2 should not show again")
+	var card3: Node = after_two.find_child("TutorialCard", true, false)
+	_expect(card3 != null and card3.get_child_count() == 5, "step 3 card should show after step 2")
+	after_two.tutorial_action("pol")
+	_expect(pages == ["nat", "eco"] and after_two.tutorial_step() == 2, "wrong page must not complete step 3")
+	var action3 := _button(card3, tr("TUT_STEP_3_ACTION"))
+	_expect(action3 != null, "step 3 action button missing")
+	if action3 != null:
+		action3.pressed.emit()
+	await process_frame
+	_expect(pages == ["nat", "eco", "mil"], "step 3 action should request mil page")
+	_expect(after_two.tutorial_step() == 3, "step 3 should advance to step 4")
 	after_two.queue_free()
+	await process_frame
+	var after_three: Node = GUIDE.new()
+	root.add_child(after_three)
+	await process_frame
+	_expect(after_three.tutorial_step() == 3, "step 3 progress should persist in guide.cfg")
+	after_three.show_tutorial(0)
+	_expect(after_three.find_child("TutorialCard", true, false).get_child_count() == 0,
+		"completed step 3 should not show again")
+	after_three.queue_free()
 	await process_frame
 	_remove_prefs()
 	var skipper: Node = GUIDE.new()
