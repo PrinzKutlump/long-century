@@ -8,6 +8,7 @@ public partial class CampaignHost : Node
 {
     private State _state = null!;
     private CommandBridge _campaign = null!;
+    private readonly GameClock _clock = new();
 
     public override void _Ready()
     {
@@ -30,6 +31,38 @@ public partial class CampaignHost : Node
     public string GetCoreHash() => Canon.Sha256(_state.CoreText());
 
     public Dictionary GetCampaignView() => AsDictionary(_campaign.View());
+
+    /// <summary>CLK2b: current speed and paused flag of the UI clock.</summary>
+    public Dictionary ClockState() => new() { ["speed"] = _clock.Speed, ["paused"] = _clock.Paused };
+
+    public void ClockSetSpeed(int speed) => _clock.SetSpeed(speed);
+
+    public void ClockPause() => _clock.Pause();
+
+    public void ClockResume() => _clock.Resume();
+
+    /// <summary>CLK2b: one clock call. A visible card always pauses and blocks advancing.</summary>
+    public Dictionary ClockStep(double elapsedSeconds)
+    {
+        if (Js.Truthy(_state.G.Get("card")))
+        {
+            _clock.Pause();
+            return ClockResult(false, true);
+        }
+        if (_clock.MonthsDue(elapsedSeconds) == 0)
+            return ClockResult(false, false);
+        var advanced = Turn.AdvanceCampaign(_state, _state.T, headless: false) is not null;
+        var card = Js.Truthy(_state.G.Get("card"));
+        if (card) _clock.Pause();
+        return ClockResult(advanced, card);
+    }
+
+    private Dictionary ClockResult(bool advanced, bool card) => new()
+    {
+        ["advanced"] = advanced,
+        ["card"] = card,
+        ["view"] = GetCampaignView(),
+    };
 
     private void AttachScreen(Node screen)
     {

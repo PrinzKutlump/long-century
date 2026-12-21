@@ -124,6 +124,7 @@ public sealed class CommandKindTests
         Assert.Equal(2.0, state.G["commandSerial"]);
     }
 
+#if DEBUG
     [Fact]
     public void TestBuildCheatAddsExactlyOneHundredMillionPerPress()
     {
@@ -159,6 +160,29 @@ public sealed class CommandKindTests
         Assert.Equal(false, Commands.ExecCommand(state, actor, order)["ok"]);
         Assert.Equal(before, state.FullText());
     }
+
+    [Fact]
+    public void CheatTestsStayCompiledInDebugBuilds()
+    {
+        Assert.NotNull(typeof(CommandKindTests).GetMethod(nameof(TestBuildCheatAddsExactlyOneHundredMillionPerPress)));
+        Assert.NotNull(typeof(CommandKindTests).GetMethod(nameof(CheatRefusalPreservesStateAndSerial)));
+    }
+#endif
+
+#if !DEBUG
+    [Fact]
+    public void ReleaseBuildRefusesCheat()
+    {
+        var state = Campaign();
+        var before = state.FullText();
+        var order = Order(state, "cheat");
+        order["testBuild"] = true;
+        var result = Commands.ExecCommand(state, "AAA", order);
+        Assert.Equal(false, result["ok"]);
+        Assert.Equal(1000.0, Helpers.C(state, "AAA")!["tr"]);
+        Assert.Equal(before, state.FullText());
+    }
+#endif
 
     private static JsObject Order(State state, string kind)
     {

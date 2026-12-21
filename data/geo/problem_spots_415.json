@@ -1,0 +1,99 @@
+{
+ "ADE": [
+  "modern admin area used"
+ ],
+ "ALG": [
+  "port snapped to coast: check harbour"
+ ],
+ "AUI": [
+  "modern admin area used"
+ ],
+ "BAD": [
+  "fallback shape (no admin-1 match)"
+ ],
+ "BCN": [
+  "modern admin area used"
+ ],
+ "BOM": [
+  "port snapped to coast: check harbour"
+ ],
+ "CAT": [
+  "port snapped to coast: check harbour"
+ ],
+ "CRT": [
+  "anchor point falls outside shape"
+ ],
+ "FIN": [
+  "port snapped to coast: check harbour"
+ ],
+ "GEN": [
+  "port snapped to coast: check harbour"
+ ],
+ "IST": [
+  "port snapped to coast: check harbour"
+ ],
+ "KAL": [
+  "modern admin area used"
+ ],
+ "KEN": [
+  "modern admin area used"
+ ],
+ "MIN": [
+  "modern admin area used"
+ ],
+ "MOG": [
+  "tiny (99 km2)",
+  "modern admin area used"
+ ],
+ "MOZ": [
+  "port snapped to coast: check harbour"
+ ],
+ "MRS": [
+  "port snapped to coast: check harbour"
+ ],
+ "NAP": [
+  "port snapped to coast: check harbour"
+ ],
+ "NAT": [
+  "modern admin area used"
+ ],
+ "ORG": [
+  "anchor point falls outside shape"
+ ],
+ "PAL": [
+  "anchor point falls outside shape"
+ ],
+ "PEL": [
+  "port snapped to coast: check harbour"
+ ],
+ "PFZ": [
+  "fallback shape (no admin-1 match)"
+ ],
+ "RWP": [
+  "port snapped to coast: check harbour"
+ ],
+ "SAE": [
+  "modern admin area used"
+ ],
+ "SAH": [
+  "modern admin area used"
+ ],
+ "SEN": [
+  "port snapped to coast: check harbour"
+ ],
+ "TRB": [
+  "port snapped to coast: check harbour"
+ ],
+ "TRV": [
+  "modern admin area used"
+ ],
+ "UMB": [
+  "port snapped to coast: check harbour"
+ ],
+ "VBG": [
+  "port snapped to coast: check harbour"
+ ],
+ "VEN": [
+  "port snapped to coast: check harbour"
+ ]
+}

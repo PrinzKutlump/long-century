@@ -1,0 +1,6 @@
+{
+ "id": "B463",
+ "ask": "Make the headless GDScript test step in godot.yml blocking",
+ "status": "unverified",
+ "note": "from planner 21 Dec"
+}

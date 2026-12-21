@@ -28,7 +28,7 @@ WORKER_RE = re.compile(r"^\s*\**Agent\**\s*:\s*(opencode|deepseek)\b", re.I | re
 HASH_BEFORE_RE = re.compile(r"State hash, seed 7, before\s*:", re.I)
 HASH_AFTER_RE = re.compile(r"State hash, seed 7, after\s*:", re.I)
 CLOSES_RE = re.compile(r"\b(?:closes|fixes|resolves)\s+#(\d+)", re.I)
-FILES_RE = re.compile(r"^\s*\**Files\**\s*:\s*(.+)$", re.I | re.M)
+FILES_RE = re.compile(r"^\s*(?:[-*]\s+)?\**Files\**\s*:\s*(.+)$", re.I | re.M)
 SIZE_OK_RE = re.compile(r"^\s*\**Size-approved\**\s*:\s*yes\b", re.I | re.M)
 NATION_RE = re.compile(r"[=!]==?\s*\"[A-Z]{3}\"")
 CODE_DIRS = ("sim/", "src/", "godot/")
@@ -42,7 +42,7 @@ def ticket_paths(body):
     if not m:
         return set()
     out = set()
-    for part in re.split(r",|\band\b", m.group(1)):
+    for part in re.split(r",|;|\band\b", m.group(1)):
         path = part.split(" (")[0].strip(" `;")
         path = re.sub(r"^\*\*|\*\*$", "", path).strip(" `;").rstrip(".").strip(" `;")  # bold markers only; `*` in a glob stays
         if path and ("/" in path or "." in path):

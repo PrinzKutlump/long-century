@@ -442,7 +442,7 @@ Rules: docs/DEV_WORKFLOW.md section 'Feature ledger'. Done rows stay forever for
 | B404 | Build plan v1 CRASH1b: Crash report sent only with consent | unverified | from build-plan-v1, 19 Dec 2026 |  |
 | B405 | Build plan v1 AUD1a: Music licence line per track | unverified | from build-plan-v1, 19 Dec 2026 |  |
 | B406 | Build plan v1 AUD1b: Audio playback test | unverified | from build-plan-v1, 19 Dec 2026 |  |
-| B407 | Build plan v1 ECO2: Price band 0.6 to 1.8 with guardrail 0.25 to 1.75 | unverified | from build-plan-v1, 19 Dec 2026 |  |
+| B407 | Build plan v1 ECO2: Price band 0.6 to 1.8 with guardrail 0.25 to 1.75 | unverified | Owner decided 21 Dec 2026: soft band 0.6 to 1.8, hard band 0.25 to 2.0 (replaces cap 5.0). Ticket #1518 ready. |  |
 | B408 | Build plan v1 PERF3: Full 1836-1936 run on the A56 | unverified | from build-plan-v1, 19 Dec 2026 |  |
 | B409 | Build plan v1 REL1: Signed AAB build | unverified | from build-plan-v1, 19 Dec 2026 |  |
 | B410 | Build plan v1 REL2a: Play listing text | unverified | from build-plan-v1, 19 Dec 2026 |  |
@@ -468,6 +468,7 @@ Rules: docs/DEV_WORKFLOW.md section 'Feature ledger'. Done rows stay forever for
 | B431 | Owner confirmed Codex is removed: remove the @codex dispatch and resume steps from agent-dispatch.yml, then delete labels agent:codex and for:codex if unused | unverified | from owner message 20 Dec 2026 'codex removed'; PR on t/codex-removal-workflow |  |
 | B432 | Draft missing specs for blocked tickets: tech prerequisites (#1448), bills (#1472), bonds (#1479), evaluator decisions (#1341, #1444), Buildings split (#1430, #1431); docs/specs/ | unverified | from coordinator note 21 Dec 2026; ticket #1604; specs proposed, owner approval before merge |  |
 | B433 | Worker prompt lessons: pre-push checklist, needs-spec rule, ready-label queue (rejections #1602, #1603, #1606) | unverified | from owner 21 Dec 2026 'review its work and improve your instructions' |  |
+| B434 | Draft specs for the 15 needs-spec gameplay tickets (DEM1, DEM3, DEM4, POL4, POL5, AI3, FIN3); docs/specs/ | unverified | from coordinator note 21 Dec 2026 |  |
 | B435 | Owner 21 Dec 2026 (message cmsg_012vbUwKjQ4odk1pLpskjFbRKCwEC7s56v19Ay4A1MaeCs): 'Hardening and speed should be priority.' Phase 1 hardening and C# speed tickets are p1; feature tickets lowered to p2. | unverified | from owner via coordinator, 21 Dec 2026 |  |
 | B436 | SPD0 per-phase timing harness (#1623): C# month speed toward 1.0x of JS (split of #1402, B303) | unverified | from planner, 21 Dec 2026 |  |
 | B437 | SPD1 EconCore.Run reads (#1624): C# month speed toward 1.0x of JS (split of #1402, B303) | unverified | from planner, 21 Dec 2026 |  |
@@ -479,3 +480,26 @@ Rules: docs/DEV_WORKFLOW.md section 'Feature ledger'. Done rows stay forever for
 | B443 | SPD7 Investment.InvestMonth (#1630): C# month speed toward 1.0x of JS (split of #1402, B303) | unverified | from planner, 21 Dec 2026 |  |
 | B444 | SPD8 FreightMatch (#1631): C# month speed toward 1.0x of JS (split of #1402, B303) | unverified | from planner, 21 Dec 2026 |  |
 | B445 | SPD9 TheatreMonth and Money.MoneyMonth (#1632): C# month speed toward 1.0x of JS (split of #1402, B303) | unverified | from planner, 21 Dec 2026 |  |
+| B446 | Make the game independent of the JS version: verify port, then remove dead JS, stale docs and data, native C#/Godot pins and data (plan JR1-JR14) | unverified | from owner 21 Dec 2026 via thread |  |
+| B447 | JR1: Own the hash pins in C# (#1634) | unverified | from docs/PLAN_JS_RETIREMENT.md |  |
+| B448 | JR2: Audit which C# tests still need JS at run time (#1635) | unverified | from docs/PLAN_JS_RETIREMENT.md |  |
+| B449 | JR3: C# month 0 for the dump tool and parity step (#1636) | unverified | from docs/PLAN_JS_RETIREMENT.md |  |
+| B450 | JR4: Rename data/export to data/game and own it (#1637) | unverified | from docs/PLAN_JS_RETIREMENT.md |  |
+| B451 | JR5: Own the nation flags and the campaign-1836 start file (#1638) | unverified | from docs/PLAN_JS_RETIREMENT.md |  |
+| B452 | JR6: C#-only CI tier (#1639) | unverified | from docs/PLAN_JS_RETIREMENT.md |  |
+| B453 | JR7: Move JS-only parity workflows to manual (#1640) | unverified | from docs/PLAN_JS_RETIREMENT.md |  |
+| B454 | JR8: Dead data and dead art audit (#1641) | unverified | from docs/PLAN_JS_RETIREMENT.md |  |
+| B455 | JR9: Delete dead data from the JR8 list (#1642) | unverified | from docs/PLAN_JS_RETIREMENT.md |  |
+| B456 | JR10: Archive stale docs (#1643) | unverified | from docs/PLAN_JS_RETIREMENT.md |  |
+| B457 | JR11: Rewrite agent guides for C# and Godot only (#1644) | unverified | from docs/PLAN_JS_RETIREMENT.md |  |
+| B458 | JR12: Move the JS game to legacy/ (needs owner yes) (#1645) | unverified | from docs/PLAN_JS_RETIREMENT.md |  |
+| B459 | JR13: Remove JS parity tooling and Capacitor/PWA shell (needs owner yes) (#1646) | unverified | from docs/PLAN_JS_RETIREMENT.md |  |
+| B460 | JR14: Delete legacy/ (needs owner yes, last step) (#1647) | unverified | from docs/PLAN_JS_RETIREMENT.md |  |
+| B461 | Re-pin state hash after the 15 spec-approved gameplay tickets (#1657) | unverified | from planner 21 Dec, ticket #1657 |  |
+| B462 | Planner: strings.csv append-only gate, lessons, godot tests in CI | unverified | from planner 21 Dec |  |
+| B463 | Make the headless GDScript test step in godot.yml blocking | unverified | from planner 21 Dec |  |
+| B464 | ECO2 price band: soft 0.6-1.8, hard 0.25-2.0 (owner decision, #1518) | unverified | from planner 21 Dec, PR 1670 |  |
+| B467 | Auto-merge for green worker PRs, CI retries and parallel cap | unverified | from owner approved 21 Dec via planner thread |  |
+| B468 | Parity seed matrix: extra seeds for JS=C# parity (ticket) | unverified | from owner approved 21 Dec via planner thread |  |
+| B469 | Parity player matrix: extra players for JS=C# parity (ticket) | unverified | from owner approved 21 Dec via planner thread |  |
+| B470 | Auto-merge enable step fails with 404 on PRs 1656, 1680, 1681, 1682: it calls a Claude-session-only route (pulls/N/ccr/auto_merge) that GitHub Actions does not have. Switch to gh pr merge --auto --squash. | unverified | from planner thread, coordinator relay 21 Dec 2026 |  |

@@ -92,6 +92,7 @@ public static class EconIncome
             {
                 var f = (JsObject)fo!;
                 f["employerAccount"] = new JsObject { ["revenue"] = 0.0, ["inputs"] = 0.0, ["wages"] = 0.0, ["profit"] = 0.0 };
+                if (Num(f.Get("lv")) <= 0) continue;
                 if (!Js.Truthy(f.Get("_out")))
                 {
                     f["_out"] = 0.0;

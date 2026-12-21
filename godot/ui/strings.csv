@@ -230,3 +230,8 @@ TUT_STEP_4_ACTION,Open Politics
 TUT_NEXT,Next
 TUT_SKIP,Skip tutorial
 TUT_DONE,Tour complete.
+ADS_CONSENT_TITLE,Ad consent
+ADS_CONSENT_BODY,The Long Century uses Google AdMob for optional rewarded video ads outside the map. Your game progress is stored on this device. If you refuse consent ads stay off and the full game still works offline.
+ADS_CONSENT_ALLOW,Allow ads
+ADS_CONSENT_REFUSE,Refuse ads (play offline)
+ADS_CONSENT_CHANGE,Change ad consent
