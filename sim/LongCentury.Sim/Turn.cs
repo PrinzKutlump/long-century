@@ -53,8 +53,9 @@ public static class Turn
         return new AdvanceResult(Campaign.PunjabChallengeMonth(state, country), Campaign.CabinetYear(state, country));
     }
 
-    /// <summary>H6 (B328): test hook that reports each pinned monthly phase call, in order. Null in normal play.</summary>
-    public static Action<string>? PhaseTrace;
+    /// <summary>H6 (B328): test hook that reports each pinned monthly phase call, in order. Null in normal play.
+    /// Thread-static so parallel xUnit tests calling Month on other threads do not write into it.</summary>
+    [ThreadStatic] public static Action<string>? PhaseTrace;
 
     /// <summary>Names reported to PhaseTrace, indexed by the Trace(n) call before each phase call in Month.</summary>
     private static readonly string[] PhaseNames =
