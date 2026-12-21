@@ -12,8 +12,17 @@ namespace LongCentury.Sim;
 /// </summary>
 public static class Campaign
 {
-    // campaign.js reads the Punjab tag directly; Regional.cs holds the same seat constant until a data flag replaces it.
-    private const string Punjab = "PUN";
+    private static readonly Lazy<Dictionary<string, string>> NationTagsByName = new(() =>
+    {
+        var world = (JsObject)Tables.Get("WORLD");
+        var tags = new Dictionary<string, string>(StringComparer.Ordinal);
+        foreach (var row in ((List<object?>)world["nats"]!).Cast<JsObject>())
+            tags[Js.Str(row.Get("n"))] = Js.Str(row.Get("tag"));
+        return tags;
+    });
+
+    // campaign.js reads the Punjab tag directly; read it from the nation data row instead (H3a).
+    private static string Punjab => NationTagsByName.Value["Punjab"];
     private const int PunjabChallengeMonths = 15 * 12;
 
     /// <summary>agendaChoices(c): the goals this nation can take, in focus-first order, without duplicates.</summary>
