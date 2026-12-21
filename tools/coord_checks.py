@@ -6,7 +6,11 @@ import os, re
 
 APPEND_ONLY = {"godot/ui/strings.csv"}  # many tickets add rows at the end; never counts as an overlap (B462)
 FILES_RE = re.compile(r"^\s*(?:[-*]\s+)?\**Files\**\s*:\s*(.+)$", re.I | re.M)  # bold **Files:** too (planner, 12 Dec 2026)
-DEPS_RE = re.compile(r"^\s*\**(?:Depends on|Dependencies)\**\s*:\s*(.+)$", re.I | re.M)  # also **Dependencies:** (12 Dec 2026)
+DEPS_RE = re.compile(r"^\s*(?:[-*]\s*)?\**(?:Depends on|Dependencies|Needs[^:\n]{0,40})\**\s*:\s*(.+)$", re.I | re.M)  # **Dependencies:** (12 Dec 2026); "- Needs (merge first): JR1" (21 Dec 2026)
+NEEDS_LINE_RE = re.compile(r"^\s*(?:[-*]\s*)?\**Needs[^:\n]{0,40}\**\s*:\s*(.+)$", re.I | re.M)  # label tokens only on Needs lines
+NEEDS_TOKEN_RE = re.compile(r"\b[A-Z]{1,4}-?[A-Z]{0,2}\d+[a-z]?(?:-[a-z])?\b")  # JR1, SPD4, OC-T03, GD17c-a, B480
+TITLE_ID_RE = re.compile(r"^\s*(?:\[[Pp]\d\]\s*)?([A-Za-z]{1,4}-?[A-Za-z]{0,2}\d+[a-z]?(?:-[a-z])?)(?=[\s:(]|$)")  # titles read "[P3] JR1 ..." (21 Dec 2026)
+LEDGER_LINE_RE = re.compile(r"^\s*\**Ledger\**\s*:\s*(.+)$", re.I | re.M)
 OVERLAP_OK_RE = re.compile(r"^\s*\**Overlap-approved\**\s*:\s*yes\b", re.I | re.M)
 # One pool for every worker (B211, owner 12 Dec 2026): any worker takes the first ready ticket, and the first /claim wins.
 # The audit warns when the ready pool is smaller than the number of workers. Override with env COORD_WORKERS (integer).
@@ -50,13 +54,99 @@ def ticket_files(issue):
     return out
 
 
-def open_blockers(issue, open_numbers):
-    """Open issue numbers named by the ticket's `Depends on:` line (a closed or merged one does not block)."""
-    m = DEPS_RE.search(issue.get("body") or "")
-    if not m:
-        return []
-    nums = [int(n) for n in re.findall(r"#(\d+)", m.group(1))]
-    return [n for n in nums if n in open_numbers and n != issue["number"]]
+def _dep_numbers(issue):
+    """Every #number on the ticket's Depends on / Dependencies / Needs lines (all of them, in order)."""
+    return [int(n) for line in DEPS_RE.findall(issue.get("body") or "") for n in re.findall(r"#(\d+)", line)]
+
+
+def gate(issue, open_numbers, needs=None):
+    """(open blockers, unresolved Needs tokens): the one blocking rule for /claim, ready_pool and the audit (21 Dec 2026).
+    open_numbers: issue numbers that are open. needs: {number: (numbers, unresolved)} from coord.needs_resolution.
+    A closed or merged parent does not block; an unresolved label blocks."""
+    nums, unres = (needs or {}).get(issue["number"], ([], []))
+    deps = {n for n in _dep_numbers(issue) + list(nums) if n in open_numbers and n != issue["number"]}
+    return sorted(deps), list(unres)
+
+
+def open_blockers(issue, open_numbers, needs=None):
+    """Open issue numbers named by the ticket's `Depends on:` or `Needs:` lines (a closed or merged one does not block)."""
+    return gate(issue, open_numbers, needs)[0]
+
+
+def need_tokens(issue):
+    """Label tokens (JR1, OC-T03, B480) written on the ticket's Needs line, as written. #numbers are not included."""
+    return [tok for line in NEEDS_LINE_RE.findall(issue.get("body") or "") for tok in NEEDS_TOKEN_RE.findall(line)]
+
+
+def ticket_keys(issue):
+    """Keys a Needs token can name this ticket by: the title's leading id (JR1, GD17c-a) and its Ledger ids (B480)."""
+    keys = set()
+    m = TITLE_ID_RE.match(issue.get("title") or "")
+    if m:
+        keys.add(m.group(1).upper())
+    for line in LEDGER_LINE_RE.findall(issue.get("body") or ""):
+        keys |= {b.upper() for b in re.findall(r"\bB\d+\b", line)}
+    return keys
+
+
+def index_tickets(tickets):
+    """{KEY: {issue numbers}} over tickets, for resolve_needs."""
+    index = {}
+    for t in tickets:
+        for k in ticket_keys(t):
+            index.setdefault(k, set()).add(t["number"])
+    return index
+
+
+def resolve_needs(issue, index):
+    """(numbers, unresolved): the issue numbers the Needs line names by label, and the tokens no ticket in index has."""
+    numbers, unresolved = set(), []
+    for tok in need_tokens(issue):
+        hits = index.get(tok.upper())
+        if hits:
+            numbers |= hits
+        else:
+            unresolved.append(tok)
+    return sorted(numbers - {issue["number"]}), unresolved
+
+
+RELEASE_NEVER_KEYS = {"JR9", "JR12", "JR13", "JR14"}  # 21 Dec 2026: the owner's post-speed decisions stay manual
+
+
+def release_plan(tickets, open_numbers, needs):
+    """[(ticket, action, problems)] for tickets labelled blocked:dependency whose parents are all merged.
+    action is "release" (template passes: lift the label to ready) or "missing" (problems lists the gaps).
+    Never touches needs-owner, needs-spec, paused:* or the RELEASE_NEVER_KEYS tickets (21 Dec 2026)."""
+    out = []
+    for t in tickets:
+        ls = labels(t)
+        if "blocked:dependency" not in ls or "claimed" in ls:
+            continue
+        if ls & {"needs-owner", "needs-spec"} or any(l.startswith("paused:") for l in ls):
+            continue
+        if "needs spec" in (t.get("title") or "").lower():  # a title that says so is held even without the label
+            continue
+        if ticket_keys(t) & RELEASE_NEVER_KEYS:
+            continue
+        deps, unres = gate(t, open_numbers, needs)
+        if deps or unres:
+            continue
+        body = t.get("body") or ""
+        problems = lint_ticket(t, [])
+        if not plan_line(body):
+            problems.append("no Plan line")
+        if not re.search(r"^\s*\**Ledger\**\s*:", body, re.M):
+            problems.append("no Ledger line")
+        out.append((t, "missing" if problems else "release", problems))
+    return out
+
+
+def with_needs(issue, numbers):
+    """A copy of the ticket with its resolved Needs numbers added as a Depends on line, so open_blockers sees them."""
+    if not numbers:
+        return issue
+    body = (issue.get("body") or "") + "\nDepends on: " + ", ".join(f"#{n}" for n in numbers) + "\n"
+    return {**issue, "body": body}
 
 
 def claim_overlaps(tickets):
@@ -89,12 +179,12 @@ def file_overlaps(tickets, pr_files):
     return sorted(out)
 
 
-def ready_pool(tickets, open_numbers, pr_linked, claimed_files):
-    """Greedy list of Ready port tickets that can start now: unclaimed, unblocked, no open PR, and file-disjoint
-    from the active claims and from each other. A ticket with no Files line cannot be shown disjoint, so it is skipped."""
+def ready_pool(tickets, open_numbers, pr_linked, claimed_files, needs=None):
+    """Greedy list of Ready port tickets that can start now: unclaimed, no open PR, passes claim_refusal (the same gate
+    /claim uses), and file-disjoint from the active claims and from each other. A ticket with no Files line is skipped."""
     ready = [t for t in tickets
-             if "ready" in labels(t) and not labels(t) & ({"claimed", "blocked"} | set(PAUSED))
-             and t["number"] not in pr_linked and not open_blockers(t, open_numbers)]
+             if "claimed" not in labels(t) and t["number"] not in pr_linked
+             and claim_refusal(t, open_numbers, needs) is None]
     ready.sort(key=lambda t: (prio(t), t["number"]))
     taken, pool = set(claimed_files), []
     for t in ready:
@@ -107,13 +197,13 @@ def ready_pool(tickets, open_numbers, pr_linked, claimed_files):
 
 
 def dependency_numbers(issue):
-    """Every issue number named on the ticket's `Depends on:` line."""
-    m = DEPS_RE.search(issue.get("body") or "")
-    return [int(n) for n in re.findall(r"#(\d+)", m.group(1))] if m else []
+    """Every issue number named on the ticket's `Depends on:` or `Needs:` lines."""
+    return _dep_numbers(issue)
 
 
-def claim_refusal(issue, open_dep_numbers):
-    """Why /claim must refuse this ticket, or None. open_dep_numbers: the Depends on numbers that are still open."""
+def claim_refusal(issue, open_numbers, needs=None):
+    """Why /claim must refuse this ticket, or None. The single gate for /claim, ready_pool (next_ticket) and the audit.
+    open_numbers: issue numbers that are open; needs: {number: (numbers, unresolved)} from coord.needs_resolution."""
     ls = labels(issue)
     if "ready" not in ls:
         return "the ticket is not labelled `ready`"
@@ -124,7 +214,9 @@ def claim_refusal(issue, open_dep_numbers):
         return "the ticket is labelled `blocked`"
     if NEEDS_OWNER_LABEL in ls:
         return "the ticket is labelled `needs-owner` and waits for the owner"
-    deps = open_blockers(issue, open_dep_numbers)
+    deps, unres = gate(issue, open_numbers, needs)
+    if unres:
+        return "its Needs line names " + ", ".join(unres) + ", which matches no ticket title or Ledger id"
     if deps:
         return "the ticket depends on open " + ", ".join(f"#{n}" for n in deps)
     return None
@@ -231,8 +323,67 @@ def selftest_ledger_ids():
     print("selftest ledger ids ok")
 
 
+def selftest_needs():
+    """21 Dec 2026: Needs lines name parents by label (JR1); they must resolve to issue numbers and block until merged."""
+    def t(n, title="x", body="", labs=()):
+        return {"number": n, "title": title, "body": body, "labels": [{"name": x} for x in labs]}
+
+    jr1 = t(10, "JR1 retire the JS engine tests", "Ledger: B490\nFiles: a.py")
+    jr11 = t(11, "JR11 rewrite the guides", "Files: b.md")
+    idx = index_tickets([jr1, jr11])
+    assert set(idx) == {"JR1", "JR11", "B490"}, idx  # JR1 must not match JR11
+    jr3 = t(3, "JR3 C# month 0", "- Needs (merge first): JR1\nFiles: c.py")
+    assert need_tokens(jr3) == ["JR1"], need_tokens(jr3)
+    assert resolve_needs(jr3, idx) == ([10], []), resolve_needs(jr3, idx)
+    assert resolve_needs(t(4, "x", "- Needs (merge first): JR9"), idx) == ([], ["JR9"])
+    assert resolve_needs(t(5, "x", "Needs: B490 and #7"), idx)[0] == [10]
+    assert open_blockers(with_needs(jr3, [10]), {10}) == [10], "label parent blocks while open"
+    assert open_blockers(with_needs(jr3, [10]), set()) == [], "merged parent does not block"
+    assert dependency_numbers(t(6, "x", "- Needs (merge first): #12")) == [12]
+    assert need_tokens(t(7, "x", "Depends on: #751 (GD17c)")) == [], "Depends on prose is not a label Needs"
+    assert ticket_keys(t(8, "GD17c-a: campaign speed")) == {"GD17C-A"}
+    assert ticket_keys(t(9, "[P1] SPD1 EconCore.Run reads")) == {"SPD1"}, "priority prefix is skipped"
+    # One gate for /claim and next_ticket (21 Dec 2026): needs-owner, paused and blocked tickets are refused everywhere
+    owner = t(20, "[P2] X", "Files: a.py", ["ready", "needs-owner"])
+    assert claim_refusal(owner, set()) is not None and "needs-owner" in claim_refusal(owner, set())
+    assert ready_pool([owner], set(), set(), set()) == [], "ready pool skips needs-owner, as /claim does"
+    assert ready_pool([t(21, "[P2] Y", "Files: b.py", ["ready", "paused:js"])], set(), set(), set()) == []
+    # label parent: open blocks, merged does not, unresolved refuses (the ticket must be ready, or the test proves nothing)
+    jr3 = t(3, "JR3 C# month 0", "- Needs (merge first): JR1\nFiles: c.py", ["ready"])
+    assert claim_refusal(jr3, {10}, {3: ([10], [])}) is not None
+    assert claim_refusal(jr3, set(), {3: ([10], [])}) is None, "merged label parent does not block"
+    assert "JR9" in claim_refusal(t(4, "JR4 x", "Files: a.py", ["ready"]), set(), {4: ([], ["JR9"])})
+    pool = ready_pool([t(3, "JR3 C#", "Files: c.py\n- Needs (merge first): JR1", ["ready"])], {10}, set(), set(), {3: ([10], [])})
+    assert pool == [], "ready pool and /claim use the same blocker"
+    assert [x["number"] for x in ready_pool([jr3], set(), set(), set(), {3: ([], [])})] == [3]
+
+
+def selftest_release():
+    """21 Dec 2026: blocked:dependency tickets are released when every parent is merged and the template passes."""
+    def t(n, title, body, labs):
+        return {"number": n, "title": title, "body": body, "labels": [{"name": x} for x in labs]}
+
+    good = ("Ledger: B513\nPlan: not in plan v5 (support) > coordination tooling · phase none\n"
+            "Files: tools/coord_checks.py, tools/coord.py\nTest: `python3 tools/coord.py --selftest`\n"
+            "- Needs (merge first): #5\n\nMake the ticket release when its parent merges.\n")
+    waiting = t(31, "[P2] R1 waiting", good, ["ticket", "blocked:dependency"])
+    ready_now = t(32, "[P2] R2 parent merged", good.replace("#5", "none"), ["ticket", "blocked:dependency"])
+    plan = {x[0]["number"]: x[1] for x in release_plan([waiting, ready_now], {5}, {})}
+    assert plan == {32: "release"}, plan  # a clean template with its parent merged is released; the waiting one is absent
+    assert 31 not in plan, "an open parent keeps the ticket blocked"
+    assert release_plan([t(33, "JR9 retire", good, ["ticket", "blocked:dependency"])], set(), {}) == [], "JR9 never released"
+    assert release_plan([t(34, "[P2] R4", good, ["ticket", "blocked:dependency", "needs-owner"])], set(), {}) == []
+    assert release_plan([t(37, "[P2] R7 (needs spec)", good, ["ticket", "blocked:dependency"])], set(), {}) == [], "held by title"
+    assert release_plan([t(35, "[P2] R5", good, ["ticket", "blocked:dependency", "paused:js"])], set(), {}) == []
+    bad = t(36, "[P2] R6", good.replace("Files: tools/coord_checks.py, tools/coord.py\n", ""), ["ticket", "blocked:dependency"])
+    out = release_plan([bad], set(), {})
+    assert out and out[0][1] == "missing" and out[0][2], out  # a missing Files line is reported, not released
+
+
 def selftest():
     selftest_ledger_ids()
+    selftest_needs()
+    selftest_release()
     def t(n, body="", labs=(), title="x"):
         return {"number": n, "title": title, "body": body, "labels": [{"name": x} for x in labs]}
 
