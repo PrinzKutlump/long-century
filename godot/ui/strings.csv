@@ -235,3 +235,8 @@ ADS_CONSENT_BODY,The Long Century uses Google AdMob for optional rewarded video 
 ADS_CONSENT_ALLOW,Allow ads
 ADS_CONSENT_REFUSE,Refuse ads (play offline)
 ADS_CONSENT_CHANGE,Change ad consent
+EVENT_CHOOSE_OPTION,Choose an option
+EVENT_SEAL_DECREE,Seal the decree
+EVENT_LAY_ASIDE,Lay it aside
+EVENT_CLOSE,Close
+EVENT_PAUSED_PROMPT,The game waits until you choose.
