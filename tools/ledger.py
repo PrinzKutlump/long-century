@@ -12,6 +12,7 @@ A done or partial row needs a probe (or nosrc:true for process rows): a regex th
 feature, the probe stops matching and --check fails, so features cannot vanish silently.
 """
 import json, re, subprocess, sys, glob, os
+from coord_checks import LEDGER_FILE_RE, next_ledger_ids as next_ids  # tools/ is on sys.path (script dir or coord.py's)
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DIR = os.path.join(ROOT, "docs", "ledger")
@@ -106,6 +107,20 @@ def load_git_items(ref="origin/main"):
     return {r["id"]: r for r in json.loads(s.stdout)["items"]} if s.returncode == 0 else {}
 
 
+def reserved_ids():
+    """Every ledger id that origin/main or an origin/t/* branch already has (a row file on the branch is a reservation)."""
+    refs = subprocess.run(["git", "for-each-ref", "--format=%(refname:short)", "refs/remotes/origin/t/", "refs/remotes/origin/main"],
+                          cwd=ROOT, capture_output=True, text=True).stdout.split()
+    taken = set()
+    for ref in refs:
+        ls = subprocess.run(["git", "ls-tree", "-r", "--name-only", ref, "docs/ledger"], cwd=ROOT, capture_output=True, text=True)
+        for path in ls.stdout.splitlines():
+            m = LEDGER_FILE_RE.search(path)
+            if m:
+                taken.add(m.group(1))
+    return taken
+
+
 def base_ids():
     try:
         return load_git_items("origin/main")
@@ -153,6 +168,11 @@ def main(a):
         return 0
     if "--check" in a:
         return check()
+    if "--next" in a:
+        # B508: next free ids, counting origin/main and every origin/t/* branch, so parallel planner PRs do not collide.
+        n = int(a[a.index("--next") + 1]) if len(a) > a.index("--next") + 1 and a[a.index("--next") + 1].isdigit() else 1
+        print(" ".join(next_ids(reserved_ids(), n)))
+        return 0
     if "--totals" in a:
         print(totals(load()))
         return 0
