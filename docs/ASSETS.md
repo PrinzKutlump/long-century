@@ -133,6 +133,20 @@ Owner words: "from now on add a rule for music to be stereo and have high bitrat
 - *The Stars and Stripes Forever* (`war`, John Philip Sousa, 1854–1932) | PD score (`https://imslp.org/wiki/The_Stars_and_Stripes_Forever_(Sousa,_John_Philip)`) | Public Domain; Sousa manuscript & 1897 John Church / US Marine Band score `PMLP03235-Stars_and_Stripes_score.pdf` (verified 2026-11-28); game audio to be rendered by us in `#190` | Public Domain | John Philip Sousa
 - *3 Gymnopédies* (`crisis`, Erik Satie, 1866–1925) | PD score (`https://imslp.org/wiki/3_Gymnop%C3%A9dies_(Satie,_Erik)`) | Public Domain; BnF MS-8537 / 1895 first edition `TroisGymnopediesMSS.pdf` (verified 2026-11-28); game audio to be rendered by us in `#190` | Public Domain | Erik Satie
 - *Rule, Britannia!* (`victory`, Thomas Arne, 1710–1778) | PD score (`https://imslp.org/wiki/Rule_Britannia_(Arne,_Thomas_Augustine)`) | Public Domain; London: Henry Waylett First Edition c. 1740 `PMLP146712-Arne_Rule_Britannia.pdf` (verified 2026-11-28; Bundies CC-BY-NC-SA edition excluded); game audio to be rendered by us in `#190` | Public Domain | Thomas Arne
+### Music track licence lines (AUD1a, B405)
+
+| Slot | Work or source | Licence line | Shipped media |
+|---|---|---|---|
+| `menu` | Marche favorite du Sultan Mahmud, Giuseppe Donizetti (1788-1856), IMSLP PMLP410555 | Public Domain score | none yet; procedural fallback |
+| `peace_1836` | Nocturnes Op. 9, Frederic Chopin (1810-1849), Kistner 1832 PMLP02312 | Public Domain score | none yet; procedural fallback |
+| `peace_1848` | The Blue Danube Op. 314, Johann Strauss II (1825-1899), pre-1900 full score | Public Domain score | none yet; procedural fallback |
+| `war` | The Stars and Stripes Forever, John Philip Sousa (1854-1932), 1897 PMLP03235 | Public Domain score | none yet; procedural fallback |
+| `crisis` | 3 Gymnopedies No. 1, Erik Satie (1866-1925), BnF MS-8537 / 1895 | Public Domain score | none yet; procedural fallback |
+| `victory` | Rule, Britannia!, Thomas Arne (1710-1778), Waylett c.1740 PMLP146712 (not Bundies) | Public Domain score | none yet; procedural fallback |
+| `procedural` | `godot/audio/music_player.gd` synth loops and `godot/audio/sound_cues.gd` cues | original (dedicated CC0) | no files; generated in code |
+
+`godot/audio/audio_manager.gd` keeps the same lines in `TRACK_LICENCES` and returns them through `track_licence(slot)`.
+
 - Ticket #158 (B45b Era-1 visual samples):
   - `assets/samples/era1_map_frame.webp` | AI | tool: Gemini image generation in AI Studio; model: image generator; prompt: "1836 copper-plate engraved historical atlas map of Western Europe and the Mediterranean on warm cream parchment (#f4ecd8) with fine dark sepia ink (#2c221e) coastlines, hachured mountain ranges, hand-tinted muted washes for borders (#8b2635 crimson, #2d5a7b indigo, #4a6b53 sage), delicate latitude graticule lines, stippled ocean water-lining, thin dotted railway lines, and crisp serif cartography aesthetic. No modern UI, no text labels, no watermarks, flat top-down museum atlas plate."; created: 2026-11-28; reviewed_by: aistudio (owner review pending) | AI (commercial terms via Google AI Studio; no living artists/watermarks; note live map text comes from vector `labelLayer`, not raster) | Google AI Studio (`B42`)
   - `assets/samples/era1_army_token.webp` | AI | tool: Gemini image generation in AI Studio; model: image generator; prompt: "Single 1836 military army unit counter token for a historical strategy board game, centered on warm cream parchment (#f4ecd8) background: antique burnished brass shield frame (#d4af37) with navy (#141b26) enamel inner rim, hand-painted copper-plate engraving illustration of a 19th-century line infantry soldier in shako hat and tunic standing at attention, clean silhouette readable at small sizes, no text, no numbers, no drop shadow clutter, no watermark."; created: 2026-11-28; reviewed_by: aistudio (owner review pending) | AI (commercial terms via Google AI Studio) | Google AI Studio (`B42`)
