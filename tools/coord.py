@@ -19,7 +19,7 @@ from datetime import datetime, timedelta, timezone
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from coord_checks import (ID_RE, LEDGER_RE, OVERLAP_OK_RE, OWNER_ASK_GRANDFATHERED, PAUSED, WORKERS,  # noqa: E402
-                          APPEND_ONLY, ask_has_home, claim_overlaps, claim_refusal, code_pr_problems, command_text,
+                          APPEND_ONLY, lint_ticket, ask_has_home, claim_overlaps, claim_refusal, code_pr_problems, command_text,
                           dependency_numbers, file_overlaps, labels, plan_id, plan_id_in, prio, ready_pool,
                           selftest, ticket_files)
 
@@ -470,6 +470,14 @@ def cmd_audit():
     if len(pool) < WORKERS:
         print(f"WARN ready pool has {len(pool)} unblocked, unclaimed, file-disjoint port ticket(s) for {WORKERS} worker(s); "
               f"keep at least {WORKERS} so workers do not wait on planning")
+    ready_t = [t for t in tickets if "ready" in labels(t) and not labels(t) & (set(PAUSED) | {"blocked"})]
+    lint = 0
+    for t in ready_t:
+        for problem in lint_ticket(t, ready_t):
+            lint += 1
+            print(f"LINT #{t['number']} {problem}")
+    if lint:
+        print(f"{lint} lint warning(s): fix the ticket against the template in docs/COORDINATION.md section 3b (not counted as gaps)")
     n = len(no_ticket) + len(no_row) + len(bad_row) + len(asks) + len(inbox) + len(missing) + len(overlaps) + len(homeless) + len(bad_plan) + (1 if repomap_rc else 0)
     print(f"{n} item(s)" if n else "audit ok")
     return 1 if n else 0

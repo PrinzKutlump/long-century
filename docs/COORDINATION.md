@@ -46,6 +46,19 @@ Release a claim you cannot finish: `/release <what is done, what is left>`. A ti
 
 **Stalled runs (B152, B206).** `tools/coord.py audit` lists a claim with no push, comment or claim for 2 hours as `STALE`. The audit does not fail on it. `tools/coord.py stale --notify --release` posts the notice and releases it (the hourly job runs this). The planner can still reassign it. An agent that stops mid-ticket posts `/release` with what is done and what is left. Each run ends with a checkpoint comment (CODEX_PROMPT "Resume rule").
 
+## 3b. Ticket template (planner, B462; `coord.py audit` prints `LINT` for ready tickets that break it)
+A ticket may carry `ready` only if all of these hold:
+1. `Ledger: B<id>` line, then a one-paragraph goal.
+2. `Files:` is a plain line at column 0, paths separated by commas (semicolons also parse), each with its folder; new files marked `(new)`; notes in parentheses without commas. It names the test file.
+3. `Test:` is one exact command that runs in under 10 minutes (`dotnet test ... --filter "FullyQualifiedName~X"`, or `godot --headless --path godot --script res://tests/x_test.gd`, or `python3 tools/x.py`). Never `T:Name` shorthand.
+4. Seed 7: yes or no. A fast C# seed-7 command is `dotnet test sim/LongCentury.Tests --filter "FullyQualifiedName~ParityTests"`; the 1200-month JS dump is too slow for workers.
+5. `Needs (merge first): #n` lists every dependency; none open means "none". Two ready tickets that share a file (except append-only strings.csv) name each other, or one waits.
+6. Behaviour is spelled out: names, signatures, numbers, fixture inputs and expected outputs. No "as agreed", "per plan" or "see chat". Reading the ticket must be enough.
+7. At most 300 added lines; otherwise split before releasing.
+8. Never respec (edit Files or Test) while a worker PR on the ticket is open.
+9. After a respec or release, post one comment "Released by the planner" so old `/blocked` comments are not read as current.
+10. Gameplay choices not covered by an owner-approved spec stay `needs-owner` until a decision card is answered.
+
 ## 4. Rules that stop solo streaks
 
 1. **Nothing reaches `main` except a reviewed PR.** Branch protection on `main`: require a pull request and the `quick` and `coord` checks, and do **not** allow administrators to bypass (AI Studio pushes with the owner's account, so a bypass lets it through). Owner action, see §7.

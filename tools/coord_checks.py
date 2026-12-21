@@ -225,3 +225,34 @@ def selftest():
     assert code_pr_problems(good, ["godot/a.gd"]) == []
     print("selftest ok")
     return 0
+
+
+TEST_RE = re.compile(r"^\s*(?:[-*]\s+)?\**Test\**\s*:\s*(.+)$", re.I | re.M)
+
+
+def lint_ticket(issue, others):
+    """Template problems of a ready ticket (B462): plain Files line with real paths, an exact Test command,
+    no `T:` shorthand, and no shared file with another ready ticket that has no dependency link. Advice, not a gap."""
+    body = issue.get("body") or ""
+    out = []
+    if re.search(r"^\s*[-*]\s+\**Files", body, re.I | re.M):
+        out.append("Files line is a bullet (use a plain line `Files: a, b`)")
+    files = ticket_files(issue)
+    if not files:
+        out.append("no `Files:` line")
+    elif any("/" not in f for f in files):
+        out.append("Files has a path without a folder: " + ", ".join(sorted(f for f in files if "/" not in f)))
+    m = TEST_RE.search(body)
+    if not m:
+        out.append("no `Test:` line")
+    elif re.match(r"\s*`?T:", m.group(1)) or not re.search(r"`|python3|dotnet|godot|node", m.group(1)):
+        out.append("Test is not an exact command (`T:` shorthand or prose)")
+    elif not any("test" in f.lower() or "check" in f.lower() for f in files):
+        out.append("Files names no test file")
+    mine = files - APPEND_ONLY
+    for o in others:
+        if o["number"] != issue["number"] and (mine & (ticket_files(o) - APPEND_ONLY)) \
+                and f"#{o['number']}" not in body and f"#{issue['number']}" not in (o.get("body") or ""):
+            out.append(f"shares files with ready #{o['number']} and neither names the other as a dependency")
+            break
+    return out
