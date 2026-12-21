@@ -23,7 +23,7 @@ from coord_checks import (ID_RE, LEDGER_RE, OVERLAP_OK_RE, OWNER_ASK_GRANDFATHER
                           APPEND_ONLY, lint_ticket, ask_has_home, claim_overlaps, claim_refusal, code_pr_problems, command_text,
                           dependency_numbers, file_overlaps, labels, plan_id, plan_id_in, prio, ready_pool,
                           selftest, ticket_files, ticket_path_problems, claim_winner, plan_line,
-                          ledger_clashes, ledger_rows_added)
+                          ledger_clashes, ledger_rows_added, index_tickets, need_tokens, resolve_needs, with_needs, release_plan)
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 REPO = os.environ.get("GITHUB_REPOSITORY", "PrinzKutlump/long-century")
@@ -197,6 +197,55 @@ def gather():
     tickets = [i for i in issues if "ticket" in labels(i)]
     asks = [i for i in issues if "owner-ask" in labels(i)]
     return issues, prs, tickets, asks
+
+
+def cmd_release_ready():
+    """Release blocked:dependency tickets whose parents are all merged (21 Dec 2026). Changes labels and may comment once
+    per distinct gap. Run by .github/workflows/release-ready.yml after each merge and every 15 minutes."""
+    issues, _prs, tickets, _asks = gather()
+    open_numbers = {i["number"] for i in issues}
+    released = 0
+    for t, action, problems in release_plan(tickets, open_numbers, needs_resolution(tickets)):
+        n = t["number"]
+        if action == "release":
+            gh_retry.run(["gh", "api", "-X", "DELETE", f"repos/{REPO}/issues/{n}/labels/blocked:dependency"], capture_output=True)
+            ensure_label("ready", "0e8a16")
+            gh(f"repos/{REPO}/issues/{n}/labels", "--input", "-", data={"labels": ["ready"]})
+            print(f"released #{n} {t['title'][:70]}")
+            released += 1
+        else:
+            text = "Release-ready: the parents are merged, but this ticket cannot be released yet: " + "; ".join(problems) + \
+                   ". Fix these and the release runs again."
+            if not any(text in (c.get("body") or "") for c in paged(f"issues/{n}/comments")):
+                gh(f"repos/{REPO}/issues/{n}/comments", "--input", "-", data={"body": text})
+            print(f"waiting #{n}: " + "; ".join(problems))
+    print(f"{released} ticket(s) released")
+    return 0
+
+
+def needs_for(issue):
+    """(numbers, unresolved) for one ticket, resolved against every open ticket and, if needed, the closed ones."""
+    _issues, _prs, tickets, _asks = gather()
+    if issue["number"] not in {t["number"] for t in tickets}:
+        tickets = tickets + [issue]
+    return needs_resolution(tickets).get(issue["number"], ([], []))
+
+
+def claim_gate(issue):
+    """Why /claim must refuse this ticket, or None: the same claim_refusal that next_ticket's ready pool uses (21 Dec 2026)."""
+    needs = {issue["number"]: needs_for(issue)}
+    cands = set(dependency_numbers(issue)) | set(needs[issue["number"]][0])
+    return claim_refusal(issue, open_issue_numbers(cands), needs)
+
+
+def needs_resolution(tickets):
+    """{number: (numbers, unresolved)} for tickets whose Needs line names parents by label (JR1, B480).
+    Closed tickets are read only when a token has no open match, so a merged parent resolves without blocking."""
+    index = index_tickets(tickets)
+    if any(tok.upper() not in index for t in tickets for tok in need_tokens(t)):
+        closed = [i for i in paged("issues?state=closed&labels=ticket") if "pull_request" not in i]
+        index = index_tickets(list(tickets) + closed)
+    return {t["number"]: resolve_needs(t, index) for t in tickets if need_tokens(t)}
 
 
 def plan_ids_missing():
@@ -494,7 +543,8 @@ def cmd_audit():
     open_numbers = {i["number"] for i in issues}
     pr_linked = open_pr_tickets(prs)
     claimed_files = set().union(*(ticket_files(t) for t in claimed)) if claimed else set()
-    pool = ready_pool(tickets, open_numbers, pr_linked, claimed_files)
+    needs = needs_resolution(tickets)  # 21 Dec 2026: the same gate /claim and next_ticket use
+    pool = ready_pool(tickets, open_numbers, pr_linked, claimed_files, needs)
     if len(pool) < WORKERS:
         print(f"WARN ready pool has {len(pool)} unblocked, unclaimed, file-disjoint port ticket(s) for {WORKERS} worker(s); "
               f"keep at least {WORKERS} so workers do not wait on planning")
@@ -507,12 +557,18 @@ def cmd_audit():
     if lint:
         print(f"{lint} lint warning(s): fix the ticket against the template in docs/COORDINATION.md section 3b (not counted as gaps)")
     # B472: a ready ticket that would get stuck (missing Files path, Test file outside Files, open dependency) is a gap
+    unresolved = 0  # 21 Dec 2026: Needs lines by label must resolve, or the ticket is stuck
+    for num, (_nums, unres) in sorted(needs.items()):
+        if unres:
+            unresolved += 1
+            print(f"GAP #{num} Needs names {', '.join(unres)}, which matches no ticket title or Ledger id")
     stuck = 0
     for t in ready_t:
-        for problem in ticket_path_problems(t, on_main, open_issue_numbers(dependency_numbers(t))):
+        resolved = needs.get(t["number"], ([], []))[0]
+        for problem in ticket_path_problems(with_needs(t, resolved), on_main, open_issue_numbers(dependency_numbers(with_needs(t, resolved)))):
             stuck += 1
             print(f"GAP ready #{t['number']} {problem}")
-    n = stuck + len(no_ticket) + len(no_row) + len(bad_row) + len(asks) + len(inbox) + len(missing) + len(overlaps) + len(homeless) + len(bad_plan) + len(no_plan) + (1 if repomap_rc else 0)
+    n = unresolved + stuck + len(no_ticket) + len(no_row) + len(bad_row) + len(asks) + len(inbox) + len(missing) + len(overlaps) + len(homeless) + len(bad_plan) + len(no_plan) + (1 if repomap_rc else 0)
     print(f"{n} item(s)" if n else "audit ok")
     return 1 if n else 0
 
@@ -562,7 +618,7 @@ def cmd_command(issue_no, comment_file):
         elif "claimed" in ls:
             c = last_claim(int(issue_no))
             reply = f"Not claimed: already claimed by {c[0] if c else 'someone'} (`{c[1] if c else '?'}`). Pick another Ready ticket or ask for a handoff here."
-        elif (refusal := claim_refusal(issue, open_issue_numbers(dependency_numbers(issue)))):
+        elif (refusal := claim_gate(issue)):
             reply = f"Not claimed: {refusal}. Only a Ready ticket with no open dependency can be claimed; ask the planner if this one should be."
         else:
             for x in [l for l in ls if l.startswith("agent:")]:
@@ -686,6 +742,8 @@ def main(a):
         return cmd_gate(a[1], a[2] if len(a) > 2 else "")
     if a[0] == "stale":
         return cmd_stale("--notify" in a, "--release" in a)
+    if a[0] == "release-ready":
+        return cmd_release_ready()
     if a[0] == "speed":
         import coord_speed
         rest = a[a.index("--sample") + 1:] if "--sample" in a else []
