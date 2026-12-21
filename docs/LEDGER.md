@@ -527,4 +527,5 @@ Rules: docs/DEV_WORKFLOW.md section 'Feature ledger'. Done rows stay forever for
 | B494 | Typed storage chain step TS8 for the C# month (plan docs/PLAN_TYPED_STORAGE.md) | unverified | from planner thread 21 Dec 2026 |  |
 | B495 | Typed storage chain step TS9 for the C# month (plan docs/PLAN_TYPED_STORAGE.md) | unverified | from planner thread 21 Dec 2026 |  |
 | B497 | Add a Plan line rule: every open ticket carries 'Plan: <system> > <feature> · phase <n>'; coord.py audit flags tickets without it (owner approved by card, 21 Dec 2026) | unverified | from project thread, 21 Dec 2026 |  |
+| B509 | Stop GitHub rate-limit failures in coord and worker checks: retry with backoff, skip unchanged board writes, lighter audit | unverified | from project thread 21 Dec 2026, coordinator note |  |
 | B510 | Add a Plan line rule: every open ticket carries 'Plan: <system> > <feature> · phase <n>'; coord.py audit flags tickets without it (owner approved by card, 21 Dec 2026) | closed | Duplicate of B497 (Plan line rule, #1773), recorded by mistake on the typed-storage plan branch; kept so rows are not deleted |  |

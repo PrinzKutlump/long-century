@@ -1,0 +1,6 @@
+{
+ "id": "B509",
+ "ask": "Stop GitHub rate-limit failures in coord and worker checks: retry with backoff, skip unchanged board writes, lighter audit",
+ "status": "unverified",
+ "note": "from project thread 21 Dec 2026, coordinator note"
+}
