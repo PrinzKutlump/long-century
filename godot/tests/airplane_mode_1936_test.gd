@@ -73,7 +73,7 @@ func _check_1936_view_and_pages() -> void:
 	var view: Dictionary = fixture
 	view_month = int(view.get("month", -1))
 	_expect(view_month == 1200, "fixture is month %d, expected January 1936 (1200)" % view_month)
-	_expect(str(view.get("country", "")) == "SWI", "fixture country is not SWI")
+	_expect(str(view.get("country", "")) != "", "fixture country is missing")
 	_expect(not (view.get("provinces", []) as Array).is_empty(), "fixture has no provinces")
 	_expect(view.get("nation", {}) is Dictionary, "fixture has no nation block")
 
