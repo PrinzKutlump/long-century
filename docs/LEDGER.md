@@ -516,7 +516,7 @@ Rules: docs/DEV_WORKFLOW.md section 'Feature ledger'. Done rows stay forever for
 | B482 | Re-plan the SPD speed chain (#1402): file-disjoint tickets, C# hash pin gates, 5% floor, phase targets; prompt doc docs/OPENCODE_SPEED_PROMPT.md. No game code change. | unverified | from planner thread 21 Dec 2026, coordinator note |  |
 | B483 | Owner asked for a paste-ready OpenCode prompt that does speed tickets SPD0-SPD9 (#1623-#1632) one by one in chain order | unverified | from project thread, 21 Dec 2026 |  |
 | B485 | Tidy-up C1: delete data/geo/reconcile_184_to_415.csv and data/geo/sim_gap_table.csv (one-off files; no code reads them) | unverified | from planner 21 Dec 2026, owner request #1757 (B484 plan) |  |
-| B509 | Tidy-up C2: delete data/raw/geo/natural_earth/ne2_50m_sr.webp and sr_50m.webp (image copies; the source zips stay) | unverified | from planner 21 Dec 2026, owner request #1757 (B484 plan) |  |
+| B497 | Add a Plan line rule: every open ticket carries 'Plan: <system> > <feature> · phase <n>'; coord.py audit flags tickets without it (owner approved by card, 21 Dec 2026) | unverified | from project thread, 21 Dec 2026 |  |
 | B498 | Tidy-up C3 (owner decision): delete data/geo/boundaries/ne_10m_admin1_simplified.geojson (7.9 MB, no code reads it) | unverified | from planner 21 Dec 2026, owner request #1757 (B484 plan) |  |
 | B499 | Tidy-up C4 (owner decision): move retired Codex, Kimi and DeepSeek prompt files from docs/ into docs/archive/ | unverified | from planner 21 Dec 2026, owner request #1757 (B484 plan) |  |
 | B500 | Tidy-up C5 (owner decision): approve the cleanup list for the 131 paused:js tickets (1 close, 61 merge, 23 keep, 46 unclear) | unverified | from planner 21 Dec 2026, owner request #1757 (B484 plan) |  |
@@ -527,4 +527,4 @@ Rules: docs/DEV_WORKFLOW.md section 'Feature ledger'. Done rows stay forever for
 | B505 | Tidy-up T3: replace Math.Exp at sim/LongCentury.Sim/EconIncome.cs:179 with a helper that matches V8 (planner specs the helper first) | unverified | from planner 21 Dec 2026, owner request #1757 (B484 plan) |  |
 | B506 | Tidy-up T4: measure the C# compiler warnings in sim and tests and write them to a list (no code change) | unverified | from planner 21 Dec 2026, owner request #1757 (B484 plan) |  |
 | B507 | Tidy-up T5: find the slowest C# test files and write a timing list (planner specs the run command first) | unverified | from planner 21 Dec 2026, owner request #1757 (B484 plan) |  |
-| B497 | Add a Plan line rule: every open ticket carries 'Plan: <system> > <feature> · phase <n>'; coord.py audit flags tickets without it (owner approved by card, 21 Dec 2026) | unverified | from project thread, 21 Dec 2026 |  |
+| B509 | Tidy-up C2: delete data/raw/geo/natural_earth/ne2_50m_sr.webp and sr_50m.webp (image copies; the source zips stay) | unverified | from planner 21 Dec 2026, owner request #1757 (B484 plan) |  |
