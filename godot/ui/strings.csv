@@ -210,3 +210,7 @@ RESEARCH_UNIT_AIR,aircraft
 TRADE_PENDING,Trade figures appear after the next month.
 UI_CHEAT_ADD,Add £100 million to the treasury
 UI_CHEAT_HINT,Each press adds £100 million. Used %d time(s): £%d million added.
+ADS_WATCH,Watch an ad
+ADS_PAUSE_FIRST,Pause the game before watching an ad
+ADS_NOT_ON_MAP,Ads are only available outside the map
+ADS_CONSENT_NEEDED,Choose an ad consent setting first
