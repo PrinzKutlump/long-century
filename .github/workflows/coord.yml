@@ -85,7 +85,8 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: if [ -f tools/coord.py ]; then python3 tools/coord.py board --write; else echo "main has no tools/coord.py yet"; fi
-      - name: Audit (gaps are listed on the board; this step only reports)
+      - name: Audit (B509 - daily and manual runs only; gaps are listed on the board and this step only reports)
+        if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
         env:
           GH_TOKEN: ${{ github.token }}
         run: if [ -f tools/coord.py ]; then python3 tools/coord.py audit | tee -a "$GITHUB_STEP_SUMMARY" || true; fi
