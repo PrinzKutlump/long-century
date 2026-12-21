@@ -1,5 +1,7 @@
 # What stands between The Long Century and a playable Android release?
 
+> **Historical (archived 21 Dec 2026).** Kept for the record. Not current guidance.
+
 **Owner review · 30 November 2026 · main at `8e7b2c2` · ticket #414**
 
 ## The ten things I would fix first
