@@ -1,6 +1,6 @@
 # OpenCode speed-chain prompt: SPD0 to SPD9
 
-Planner-written (21 Dec 2026, ledger B480, ticket: see the PR that adds this file). Owner request: a paste-ready prompt so an OpenCode window (DeepSeek Flash) does the speed tickets one by one in chain order. It sits beside [OPENCODE_PORT_PROMPT.md](OPENCODE_PORT_PROMPT.md), which holds the general worker rules (worktree, claim, PR body, pre-push checklist). This prompt adds the speed chain and wins where the two differ on speed work.
+Planner-written (21 Dec 2026, ledger B482, ticket: see the PR that adds this file). Owner request: a paste-ready prompt so an OpenCode window (DeepSeek Flash) does the speed tickets one by one in chain order. It sits beside [OPENCODE_PORT_PROMPT.md](OPENCODE_PORT_PROMPT.md), which holds the general worker rules (worktree, claim, PR body, pre-push checklist). This prompt adds the speed chain and wins where the two differ on speed work.
 
 Paste everything between the two lines into the tool's first message.
 
