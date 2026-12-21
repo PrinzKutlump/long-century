@@ -1,5 +1,5 @@
 {
- "id": "B485",
+ "id": "B497",
  "ask": "Add a Plan line rule: every open ticket carries 'Plan: <system> > <feature> · phase <n>'; coord.py audit flags tickets without it (owner approved by card, 21 Dec 2026)",
  "status": "unverified",
  "note": "from project thread, 21 Dec 2026"
