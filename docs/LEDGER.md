@@ -497,3 +497,4 @@ Rules: docs/DEV_WORKFLOW.md section 'Feature ledger'. Done rows stay forever for
 | B460 | JR14: Delete legacy/ (needs owner yes, last step) (#1647) | unverified | from docs/PLAN_JS_RETIREMENT.md |  |
 | B462 | Planner: strings.csv append-only gate, lessons, godot tests in CI | unverified | from planner 21 Dec |  |
 | B463 | Make the headless GDScript test step in godot.yml blocking | unverified | from planner 21 Dec |  |
+| B464 | ECO2 price band decided by owner (21 Dec 2026): soft band 0.6 to 1.8 drift, hard clamp 0.25 to 2.0 (replaces cap 5.0); ticket #1518 ready | unverified | from owner card cmsg_012vbUwKjQ4odk1pLpskjFbRTTbxJeCiQ9RE6Kpsj4Diri via coordinator |  |
