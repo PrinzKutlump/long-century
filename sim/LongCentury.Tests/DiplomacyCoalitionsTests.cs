@@ -66,7 +66,8 @@ public sealed class DiplomacyCoalitionsTests
     {
         var provinces = Provinces();
         Activate(provinces, "MID", "ZZZ", "Midland");
-        var neighbors = World.Map.Adj["MID"].Where(id => id != "MID").Take(2).ToArray();
+        var mid = "MID";
+        var neighbors = World.Map.Adj[mid].Where(id => id != mid).Take(2).ToArray();
         Activate(provinces, neighbors[0], "AAA", "Aland");
         Activate(provinces, neighbors[1], "BBB", "Bland");
         var target = Country("ZZZ", "Zed", infamy);
