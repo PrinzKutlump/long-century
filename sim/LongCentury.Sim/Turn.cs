@@ -68,11 +68,8 @@ public static class Turn
 
         RunPendingPort("modMonth");
         Politics.Month(state);
-        Events.EventsMonth(state);
-        Buildings.GwMonth(state);
-        History.AiDecisionsMonth(state);
-        Diplomacy.Month(state);
 
+        Diplomacy.Month(state);
         ApplyIndiaConcessions(state);
         MilitaryPhase(state, (_, country) => Buildings.AiBld(state, country, command => Order(state, country, command, execCommand)));
         // The only orders emitted by Ai.AiMonth are rail and factory orders in the issuing nation's provinces.
@@ -81,6 +78,9 @@ public static class Turn
             var province = Helpers.P(state, Js.Str(command.Get("province")));
             return Order(state, Helpers.C(state, Js.Str(province?.Get("o"))), command, execCommand);
         });
+        Events.EventsMonth(state);
+        Buildings.GwMonth(state);
+        History.AiDecisionsMonth(state);
         ProgrammeMonth.Run(state);
         if (month % 12 == 6) Society.AcceptCultures(state);
         if (month % 12 == 0) Money.HistYear(state);

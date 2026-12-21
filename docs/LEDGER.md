@@ -495,3 +495,5 @@ Rules: docs/DEV_WORKFLOW.md section 'Feature ledger'. Done rows stay forever for
 | B458 | JR12: Move the JS game to legacy/ (needs owner yes) (#1645) | unverified | from docs/PLAN_JS_RETIREMENT.md |  |
 | B459 | JR13: Remove JS parity tooling and Capacitor/PWA shell (needs owner yes) (#1646) | unverified | from docs/PLAN_JS_RETIREMENT.md |  |
 | B460 | JR14: Delete legacy/ (needs owner yes, last step) (#1647) | unverified | from docs/PLAN_JS_RETIREMENT.md |  |
+| B462 | Planner: strings.csv append-only gate, lessons, godot tests in CI | unverified | from planner 21 Dec |  |
+| B463 | Make the headless GDScript test step in godot.yml blocking | unverified | from planner 21 Dec |  |
