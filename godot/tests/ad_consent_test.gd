@@ -1,20 +1,13 @@
 extends SceneTree
-
 ## ADS1e (#1509): EU/UK consent text is shown before any ad request, choices persist,
 ## refusal keeps ads off and the game remains playable offline.
-
 const ADS_CONSENT = preload("res://ui/ad_consent.gd")
 const ENGLISH = preload("res://ui/strings.en.translation")
 const BODY_PHRASES := ["Google AdMob", "stored on this device", "offline"]
-
 var failures: Array[String] = []
 var _paths: Array[String] = []
-
-
 func _initialize() -> void:
 	call_deferred("_run")
-
-
 func _run() -> void:
 	TranslationServer.add_translation(ENGLISH)
 	_expect(ADS_CONSENT.is_eu_or_uk("de_DE"), "Germany must use EU consent")
@@ -30,22 +23,16 @@ func _run() -> void:
 		push_error(failure)
 	print("ad_consent_test: %d failure(s)" % failures.size())
 	quit(0 if failures.is_empty() else 1)
-
-
 func _new_path(tag: String) -> String:
 	var path := "user://ad_consent_test_%s_%d.cfg" % [tag, Time.get_ticks_usec()]
 	_paths.append(path)
 	if FileAccess.file_exists(path):
 		DirAccess.remove_absolute(ProjectSettings.globalize_path(path))
 	return path
-
-
 func _cleanup() -> void:
 	for path in _paths:
 		if FileAccess.file_exists(path):
 			DirAccess.remove_absolute(ProjectSettings.globalize_path(path))
-
-
 func _check_eu_uk_text(locale_code: String) -> void:
 	var path := _new_path("text")
 	var consent: Control = ADS_CONSENT.new()
@@ -67,8 +54,6 @@ func _check_eu_uk_text(locale_code: String) -> void:
 	_expect(not consent.can_request_ads(), locale_code + ": ad request allowed before choice")
 	consent.queue_free()
 	await process_frame
-
-
 func _check_choice_and_refusal() -> void:
 	var allow_path := _new_path("allow")
 	var consent: Control = ADS_CONSENT.new()
@@ -95,7 +80,6 @@ func _check_choice_and_refusal() -> void:
 	again.queue_free()
 	consent.queue_free()
 	await process_frame
-
 	var refuse_path := _new_path("refuse")
 	var refused: Control = ADS_CONSENT.new()
 	refused.configure("en_GB", refuse_path)
@@ -118,8 +102,6 @@ func _check_choice_and_refusal() -> void:
 	reloaded.queue_free()
 	refused.queue_free()
 	await process_frame
-
-
 func _check_layout(target: Vector2i) -> void:
 	var viewport := SubViewport.new()
 	viewport.size = target
@@ -138,8 +120,6 @@ func _check_layout(target: Vector2i) -> void:
 				_expect(control.size.x >= 44 and control.size.y >= 44, "%s: %s undersized" % [target, node_name])
 	viewport.queue_free()
 	await process_frame
-
-
 func _expect(condition: bool, message: String) -> void:
 	if not condition:
 		failures.append(message)

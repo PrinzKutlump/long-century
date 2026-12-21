@@ -1,11 +1,8 @@
 extends Control
-
 ## ADS1e (#1509): first-run ad consent (EU/UK wording shared with other regions).
 ## No ad request may be made until the player chooses; the choice is stored locally.
 ## The game itself makes no network calls, and refusing consent leaves the full offline game.
-
 signal consent_chosen(allowed: bool)
-
 const ENGLISH = preload("res://ui/strings.en.translation")
 const SETTINGS_PATH := "user://ads_consent.cfg"
 const TOUCH_SIZE := Vector2(150, 44)
@@ -13,7 +10,6 @@ const EU_UK := [
 	"AT", "BE", "BG", "HR", "CY", "CZ", "DK", "EE", "FI", "FR", "DE", "GR", "HU", "IE", "IT",
 	"LV", "LT", "LU", "MT", "NL", "PL", "PT", "RO", "SK", "SI", "ES", "SE", "GB", "UK",
 ]
-
 var locale := ""
 var settings_path := SETTINGS_PATH
 var has_choice := false
@@ -27,8 +23,6 @@ var _body: Label
 var _accept: Button
 var _refuse: Button
 var _change: Button
-
-
 func _ready() -> void:
 	TranslationServer.add_translation(ENGLISH)
 	if locale.is_empty():
@@ -36,8 +30,6 @@ func _ready() -> void:
 	_build()
 	_load()
 	_refresh()
-
-
 ## The host may pass the store/device locale and a test settings path before adding the node.
 func configure(region: String = "", settings_file: String = "") -> void:
 	if not region.is_empty():
@@ -49,8 +41,6 @@ func configure(region: String = "", settings_file: String = "") -> void:
 	if is_inside_tree():
 		_load()
 		_refresh()
-
-
 static func region_of(locale_code: String) -> String:
 	var code := locale_code.split(".")[0].replace("-", "_").to_upper()
 	var parts := code.split("_")
@@ -60,40 +50,24 @@ static func region_of(locale_code: String) -> String:
 		if part.length() == 2:
 			return part
 	return code.substr(0, 2)
-
-
 static func is_eu_or_uk(locale_code: String) -> bool:
 	return region_of(locale_code) in EU_UK
-
-
 func is_eu_uk() -> bool:
 	return is_eu_or_uk(locale)
-
-
 ## True only after an explicit yes. False before any choice and after a refusal.
 func can_request_ads() -> bool:
 	_load()
 	return has_choice and consent_allowed
-
-
 func consent_needed() -> bool:
 	_load()
 	return not has_choice
-
-
 func open_consent() -> void:
 	_force_open = true
 	_refresh()
-
-
 func accept() -> void:
 	_record(true)
-
-
 func refuse() -> void:
 	_record(false)
-
-
 func _record(allowed: bool) -> void:
 	if not _load():
 		_load()
@@ -106,8 +80,6 @@ func _record(allowed: bool) -> void:
 	_force_open = false
 	_refresh()
 	consent_chosen.emit(allowed)
-
-
 func _build() -> void:
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	var backdrop := ColorRect.new()
@@ -144,8 +116,6 @@ func _build() -> void:
 	_change = _button("ChangeConsentButton", "ADS_CONSENT_CHANGE", open_consent)
 	_change.visible = false
 	body.add_child(_change)
-
-
 func _button(node_name: String, key: String, action: Callable) -> Button:
 	var button := Button.new()
 	button.name = node_name
@@ -154,8 +124,6 @@ func _button(node_name: String, key: String, action: Callable) -> Button:
 	button.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 	button.pressed.connect(action)
 	return button
-
-
 func _load() -> bool:
 	if _loaded:
 		return true
@@ -168,8 +136,6 @@ func _load() -> bool:
 		consent_allowed = false
 	_loaded = true
 	return true
-
-
 func _refresh() -> void:
 	if not is_instance_valid(_panel):
 		return
