@@ -440,21 +440,12 @@ public static partial class Buildings
                 return;
             }
         }
-        JsObject? best = null;
-        foreach (var p in ps)
-            foreach (var (k, _) in (JsObject)Tables.Get("BLD"))
-            {
-                if (tight && Projects.Or(((JsObject)Projects.Row("BLD", k)["cost"]!).Get("machinery"), 0) > 40) continue;
-                if (!Js.Truthy(BldCan(state, c, p, k).Get("ok"))) continue;
-                var y = BldPay(state, c, p, k);
-                if (Js.Num(y.Get("net")) <= 0 || BldMoney(state, (JsObject)y["C"]!) > Js.Num(c.Get("tr")) * .25) continue;
-                var sc = Js.Num(y.Get("score")) * (.8 + .4 * Helpers.Rng(state));
-                if (best == null || sc > Js.Num(best.Get("sc")))
-                    best = new JsObject { ["p"] = p, ["k"] = k, ["sc"] = sc };
-            }
-        if (best != null && Helpers.Rng(state) < .3)
-            aiOrder(new JsObject { ["kind"] = "building", ["province"] = ((JsObject)best["p"]!).Get("id"),
-                ["building"] = best.Get("k") });
+        var candidates = AiEvaluateBuild.Shortlist(state, c, ps, tight);
+        if (candidates.Count == 0 || Helpers.Rng(state) >= .3) return;
+        var choice = AiEvaluateBuild.Pick(state, c, candidates);
+        if (choice != null)
+            aiOrder(new JsObject { ["kind"] = "building", ["province"] = choice.Province.Get("id"),
+                ["building"] = choice.Kind });
     }
 
     /// <summary>fleetBuildingStats(c): ships and far colonies for the naval building payoff.</summary>
