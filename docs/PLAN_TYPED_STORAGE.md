@@ -26,7 +26,7 @@ Owner chose option A on the speed card: move the hottest simulation data out of 
 | TS6 | B492 | MilitaryPhase reads typed pops (after SPD5 #1628 merged or closed) | TS5, #1628 | MilitaryMonth.cs, MilitaryMonthlySupply.cs |
 | TS7 | B493 | Money, Investment, FreightMatch on typed data (replaces SPD7, SPD8, SPD9) | TS5 | Money.cs, Investment.cs, FreightMatch.cs |
 | TS8 | B494 | Save, export and Godot read check: saves from main and branch byte-identical at month 400 | TS6, TS7 | sim/LongCentury.Tests/SaveTests.cs |
-| TS9 | B495 | Final gate: phase timing before and after, 2.0x check, close-out notes | TS8 | docs/audit/PHASE_TIMING.md |
+| TS9 | B495 | Final gate: phase timing before and after, 2.0x stop gate (stop early if met), close-out notes | TS8 | docs/audit/PHASE_TIMING.md |
 
 ## Existing SPD tickets
 - SPD0 #1623 (harness): done, on main (PR 1710).
@@ -44,7 +44,7 @@ Owner chose option A on the speed card: move the hottest simulation data out of 
 - TS6 and SPD5 both touch military files, so TS6 waits for SPD5.
 
 ## Open points for the owner (not decided here)
-- The gate is still two numbers: #1402 says 1.0x, #1415 says 2.0x (decided 14 Dec). TS9 reports both. The owner should say which one stops the chain.
+- **Stop gate is 2.0x JS** (owner decision 14 Dec, PR 1408). The 1.0x text on #1402 is outdated. TS9 reports the 2.0x gate as the stop gate, and the chain stops early if TS9 shows it met. 1.0x is information only.
 - Each step has a floor, so a step that does not pay off is closed, not forced.
 
 ## Risks
