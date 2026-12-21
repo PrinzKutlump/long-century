@@ -442,7 +442,7 @@ Rules: docs/DEV_WORKFLOW.md section 'Feature ledger'. Done rows stay forever for
 | B404 | Build plan v1 CRASH1b: Crash report sent only with consent | unverified | from build-plan-v1, 19 Dec 2026 |  |
 | B405 | Build plan v1 AUD1a: Music licence line per track | unverified | from build-plan-v1, 19 Dec 2026 |  |
 | B406 | Build plan v1 AUD1b: Audio playback test | unverified | from build-plan-v1, 19 Dec 2026 |  |
-| B407 | Build plan v1 ECO2: Price band 0.6 to 1.8 with guardrail 0.25 to 1.75 | unverified | from build-plan-v1, 19 Dec 2026 |  |
+| B407 | Build plan v1 ECO2: Price band 0.6 to 1.8 with guardrail 0.25 to 1.75 | unverified | Owner decided 21 Dec 2026: soft band 0.6 to 1.8, hard band 0.25 to 2.0 (replaces cap 5.0). Ticket #1518 ready. |  |
 | B408 | Build plan v1 PERF3: Full 1836-1936 run on the A56 | unverified | from build-plan-v1, 19 Dec 2026 |  |
 | B409 | Build plan v1 REL1: Signed AAB build | unverified | from build-plan-v1, 19 Dec 2026 |  |
 | B410 | Build plan v1 REL2a: Play listing text | unverified | from build-plan-v1, 19 Dec 2026 |  |
@@ -499,3 +499,6 @@ Rules: docs/DEV_WORKFLOW.md section 'Feature ledger'. Done rows stay forever for
 | B462 | Planner: strings.csv append-only gate, lessons, godot tests in CI | unverified | from planner 21 Dec |  |
 | B463 | Make the headless GDScript test step in godot.yml blocking | unverified | from planner 21 Dec |  |
 | B464 | ECO2 price band: soft 0.6-1.8, hard 0.25-2.0 (owner decision, #1518) | unverified | from planner 21 Dec, PR 1670 |  |
+| B467 | Auto-merge for green worker PRs, CI retries and parallel cap | unverified | from owner approved 21 Dec via planner thread |  |
+| B468 | Parity seed matrix: extra seeds for JS=C# parity (ticket) | unverified | from owner approved 21 Dec via planner thread |  |
+| B469 | Parity player matrix: extra players for JS=C# parity (ticket) | unverified | from owner approved 21 Dec via planner thread |  |

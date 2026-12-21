@@ -26,6 +26,7 @@ const CAMPAIGN_PAGE_LABELS := {
 var _campaign_view: Dictionary
 var _campaign_page: Control
 var _event_card: Control
+var _elapsed := 0.0
 
 signal campaign_choice_requested(option_id: String)
 
@@ -43,6 +44,26 @@ func _ready() -> void:
 	_layout()
 	if map_scene:
 		$Map/Viewport.add_child(map_scene.instantiate())
+
+
+func _process(delta: float) -> void:
+	var host := get_node_or_null("/root/CampaignHost")
+	if host == null:
+		return
+	_elapsed += delta
+	clock_step_now(_elapsed)
+
+
+func clock_step_now(seconds: float) -> Dictionary:
+	var host := get_node_or_null("/root/CampaignHost")
+	if host == null:
+		return {"advanced": false, "card": false, "view": {}}
+	var result: Dictionary = host.call("ClockStep", seconds)
+	if bool(result.get("advanced", false)) or bool(result.get("card", false)):
+		_elapsed = 0.0
+		var view: Dictionary = result.get("view", {})
+		set_campaign_view(view)
+	return result
 
 
 func set_campaign_view(view: Dictionary) -> void:
