@@ -157,7 +157,23 @@ public static partial class Diplomacy
         }
     }
 
-    private static double EstimatedInfamy(State state, JsObject country, JsObject claim)
+    public static List<JsObject> ClaimsForScreen(State state, JsObject country)
+    {
+        var claims = Claims(state, country);
+        var screen = new List<JsObject>(claims.Count);
+        for (var index = 0; index < claims.Count; index++)
+        {
+            var claim = claims[index];
+            var copy = new JsObject();
+            foreach (var (key, value) in claim) copy[key] = value;
+            copy["index"] = (double)index;
+            copy["infamy"] = EstimatedInfamy(state, country, claim);
+            screen.Add(copy);
+        }
+        return screen;
+    }
+
+    internal static double EstimatedInfamy(State state, JsObject country, JsObject claim)
     {
         var target = Helpers.C(state, Js.Str(claim.Get("t")));
         var kind = Js.Str(claim.Get("k"));

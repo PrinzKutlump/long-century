@@ -43,6 +43,10 @@ public static partial class Commands
             "researchQueue" => Research.Order(state, country, command, start: false),
             "rail" or "factory" or "building" or "queue" => Build(state, country, command),
             "reform" => Politics.ModernisationOrder(state, country, command.Get("reform") as string),
+            "declareWar" => DeclareWarOrder(state, country, command),
+            "mobilise" => MobiliseOrder(state, country),
+            "demobilise" => DemobiliseOrder(country),
+            "law" => LawOrder(state, country, command),
             "programme" => Programmes.Order(state, country, command),
             "recruit" => Military.Recruit(state, country, Js.Str(command.Get("unit")), Js.Str(command.Get("province"))),
 #if DEBUG
