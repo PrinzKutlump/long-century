@@ -1,0 +1,34 @@
+name: sim
+
+# C#-only tier (JR6, B452): the simulation tests and native hash pins.
+# No npm, no Vite, no dist/ bundle.
+on:
+  pull_request:
+    paths: ['sim/**', '.github/workflows/sim.yml', 'tools/test_workflow_yaml.py']
+  push:
+    branches: [main]
+    paths: ['sim/**', '.github/workflows/sim.yml', 'tools/test_workflow_yaml.py']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  csharp:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: '9.0.x'
+      - name: C# tests and native hash pins
+        env:
+          PIN_ARTIFACT_DIR: ${{ github.workspace }}/pin-artifacts
+        run: dotnet test sim/LongCentury.Tests/LongCentury.Tests.csproj --configuration Release
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: native-pin-core-text
+          path: pin-artifacts/
+          if-no-files-found: ignore

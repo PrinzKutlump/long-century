@@ -553,3 +553,54 @@ Rules: docs/DEV_WORKFLOW.md section 'Feature ledger'. Done rows stay forever for
 | B523 | Colour-blind palette applied to map owner colours (UI5c, follow-on to B388 and B389) | unverified | from planner, 21 Dec 2026, coordinator note (B128) |  |
 | B524 | Difficulty and palette choices survive a settings round trip (UI5d) | unverified | from planner, 21 Dec 2026, coordinator note |  |
 | B525 | OpenCode pre-push checklist: Local line, ledger check, id comparison rule (#1886) | unverified | from planner, 21 Dec 2026, coordinator note |  |
+| B526 | Planner record: fill the ready pool with 28 small test and tool tickets (22 Dec 2026) | unverified | from planner, coordinator pool request 22 Dec 2026 |  |
+| B527 | Ticket #1930 TEST-BuildingsGreatWorks: pin tests for one file (pool filler, 22 Dec 2026) | unverified | from planner, coordinator pool request 22 Dec 2026 |  |
+| B528 | Ticket #1931 TEST-EventsFormation: pin tests for one file (pool filler, 22 Dec 2026) | unverified | from planner, coordinator pool request 22 Dec 2026 |  |
+| B529 | Ticket #1932 TEST-EventsHandlers: pin tests for one file (pool filler, 22 Dec 2026) | unverified | from planner, coordinator pool request 22 Dec 2026 |  |
+| B530 | Ticket #1933 TEST-EventsWar: pin tests for one file (pool filler, 22 Dec 2026) | unverified | from planner, coordinator pool request 22 Dec 2026 |  |
+| B531 | Ticket #1934 TEST-LandRevenue: pin tests for one file (pool filler, 22 Dec 2026) | unverified | from planner, coordinator pool request 22 Dec 2026 |  |
+| B532 | Ticket #1935 TEST-ModernMonth: pin tests for one file (pool filler, 22 Dec 2026) | unverified | from planner, coordinator pool request 22 Dec 2026 |  |
+| B533 | Ticket #1936 TEST-PopStore: pin tests for one file (pool filler, 22 Dec 2026) | unverified | from planner, coordinator pool request 22 Dec 2026 |  |
+| B534 | Ticket #1937 TEST-ProgrammeMonth: pin tests for one file (pool filler, 22 Dec 2026) | unverified | from planner, coordinator pool request 22 Dec 2026 |  |
+| B535 | Ticket #1938 TEST-Regional: pin tests for one file (pool filler, 22 Dec 2026) | unverified | from planner, coordinator pool request 22 Dec 2026 |  |
+| B536 | Ticket #1939 TEST-Research: pin tests for one file (pool filler, 22 Dec 2026) | unverified | from planner, coordinator pool request 22 Dec 2026 |  |
+| B537 | Ticket #1940 TEST-State: pin tests for one file (pool filler, 22 Dec 2026) | unverified | from planner, coordinator pool request 22 Dec 2026 |  |
+| B538 | Ticket #1941 TEST-Steps: pin tests for one file (pool filler, 22 Dec 2026) | unverified | from planner, coordinator pool request 22 Dec 2026 |  |
+| B539 | Ticket #1942 TEST-TechPrereqs: pin tests for one file (pool filler, 22 Dec 2026) | unverified | from planner, coordinator pool request 22 Dec 2026 |  |
+| B540 | Ticket #1943 TEST-Theatre: pin tests for one file (pool filler, 22 Dec 2026) | unverified | from planner, coordinator pool request 22 Dec 2026 |  |
+| B541 | Ticket #1944 TEST-Economy: pin tests for one file (pool filler, 22 Dec 2026) | unverified | from planner, coordinator pool request 22 Dec 2026 |  |
+| B542 | Ticket #1945 TEST-GameClock: pin tests for one file (pool filler, 22 Dec 2026) | unverified | from planner, coordinator pool request 22 Dec 2026 |  |
+| B543 | Ticket #1946 TEST-Data: pin tests for one file (pool filler, 22 Dec 2026) | unverified | from planner, coordinator pool request 22 Dec 2026 |  |
+| B544 | Ticket #1947 TEST-Campaign: pin tests for one file (pool filler, 22 Dec 2026) | unverified | from planner, coordinator pool request 22 Dec 2026 |  |
+| B545 | Ticket #1948 TEST-War: pin tests for one file (pool filler, 22 Dec 2026) | unverified | from planner, coordinator pool request 22 Dec 2026 |  |
+| B546 | Ticket #1949 TEST-HistoryAiDecisions: pin tests for one file (pool filler, 22 Dec 2026) | unverified | from planner, coordinator pool request 22 Dec 2026 |  |
+| B547 | Ticket #1950 TEST-TOOL-ledger: pin tests for one file (pool filler, 22 Dec 2026) | unverified | from planner, coordinator pool request 22 Dec 2026 |  |
+| B548 | Ticket #1951 TEST-TOOL-check_licences: pin tests for one file (pool filler, 22 Dec 2026) | unverified | from planner, coordinator pool request 22 Dec 2026 |  |
+| B549 | Ticket #1952 TEST-TOOL-check_export_schema: pin tests for one file (pool filler, 22 Dec 2026) | unverified | from planner, coordinator pool request 22 Dec 2026 |  |
+| B550 | Ticket #1953 TEST-TOOL-check_tokens: pin tests for one file (pool filler, 22 Dec 2026) | unverified | from planner, coordinator pool request 22 Dec 2026 |  |
+| B551 | Ticket #1954 TEST-TOOL-layout_check: pin tests for one file (pool filler, 22 Dec 2026) | unverified | from planner, coordinator pool request 22 Dec 2026 |  |
+| B552 | Ticket #1955 TEST-TOOL-check_land_classes: pin tests for one file (pool filler, 22 Dec 2026) | unverified | from planner, coordinator pool request 22 Dec 2026 |  |
+| B553 | Ticket #1956 TEST-TOOL-check_port_harbours: pin tests for one file (pool filler, 22 Dec 2026) | unverified | from planner, coordinator pool request 22 Dec 2026 |  |
+| B554 | Ticket #1957 TEST-TOOL-accept: pin tests for one file (pool filler, 22 Dec 2026) | unverified | from planner, coordinator pool request 22 Dec 2026 |  |
+| B555 | Coordination: a claimed ticket whose PR already merged is not released as stale by the hourly stale job | unverified | from planner, 22 Dec 2026 (PR 1928, follow-up to #1757) |  |
+| B556 | Ticket #1977 TEST-TechPrereqs: pin tests for one file (pool filler, 22 Dec 2026) | unverified | from planner, coordinator pool request 22 Dec 2026 |  |
+| B557 | Ticket #1978 TEST-HistoryFinancialDecisions: pin tests for one file (pool filler, 22 Dec 2026) | unverified | from planner, coordinator pool request 22 Dec 2026 |  |
+| B558 | Ticket #1979 TEST-TheatreMonth: pin tests for one file (pool filler, 22 Dec 2026) | unverified | from planner, coordinator pool request 22 Dec 2026 |  |
+| B559 | Ticket #1980 TEST-War: pin tests for one file (pool filler, 22 Dec 2026) | unverified | from planner, coordinator pool request 22 Dec 2026 |  |
+| B560 | Ticket #1981 TEST-EventsFormation: pin tests for one file (pool filler, 22 Dec 2026) | unverified | from planner, coordinator pool request 22 Dec 2026 |  |
+| B561 | Ticket #1982 TEST-Steps: pin tests for one file (pool filler, 22 Dec 2026) | unverified | from planner, coordinator pool request 22 Dec 2026 |  |
+| B562 | Ticket #1983 TEST-Theatre: pin tests for one file (pool filler, 22 Dec 2026) | unverified | from planner, coordinator pool request 22 Dec 2026 |  |
+| B563 | Ticket #1984 TEST-Diplomacy: pin tests for one file (pool filler, 22 Dec 2026) | unverified | from planner, coordinator pool request 22 Dec 2026 |  |
+| B564 | Ticket #1985 TEST-EventsDomesticCards: pin tests for one file (pool filler, 22 Dec 2026) | unverified | from planner, coordinator pool request 22 Dec 2026 |  |
+| B565 | Ticket #1986 TEST-EventsWar: pin tests for one file (pool filler, 22 Dec 2026) | unverified | from planner, coordinator pool request 22 Dec 2026 |  |
+| B566 | Ticket #1987 TEST-HistoryLateDecisions: pin tests for one file (pool filler, 22 Dec 2026) | unverified | from planner, coordinator pool request 22 Dec 2026 |  |
+| B567 | Ticket #1988 TEST-HistoryFinalDecisions: pin tests for one file (pool filler, 22 Dec 2026) | unverified | from planner, coordinator pool request 22 Dec 2026 |  |
+| B568 | Ticket #1989 TEST-Research: pin tests for one file (pool filler, 22 Dec 2026) | unverified | from planner, coordinator pool request 22 Dec 2026 |  |
+| B569 | Ticket #1990 TEST-TheatreTransfers: pin tests for one file (pool filler, 22 Dec 2026) | unverified | from planner, coordinator pool request 22 Dec 2026 |  |
+| B570 | Ticket #1991 TEST-check_docs_commands: pin tests for one tool (pool filler, 22 Dec 2026) | unverified | from planner, coordinator pool request 22 Dec 2026 |  |
+| B571 | Ticket #1992 TEST-check_hpd1_hpd2: pin tests for one tool (pool filler, 22 Dec 2026) | unverified | from planner, coordinator pool request 22 Dec 2026 |  |
+| B572 | Ticket #1993 TEST-check_android_alignment: pin tests for one tool (pool filler, 22 Dec 2026) | unverified | from planner, coordinator pool request 22 Dec 2026 |  |
+| B573 | Ticket #1994 TEST-check_land_coverage: pin tests for one tool (pool filler, 22 Dec 2026) | unverified | from planner, coordinator pool request 22 Dec 2026 |  |
+| B574 | Ticket #1995 TEST-generate_hpd_data: pin tests for one tool (pool filler, 22 Dec 2026) | unverified | from planner, coordinator pool request 22 Dec 2026 |  |
+| B575 | Ticket #1996 TEST-derive_cow: pin tests for one tool (pool filler, 22 Dec 2026) | unverified | from planner, coordinator pool request 22 Dec 2026 |  |
+| B576 | Ticket #1997 TEST-check_century: pin tests for one tool (pool filler, 22 Dec 2026) | unverified | from planner, coordinator pool request 22 Dec 2026 |  |

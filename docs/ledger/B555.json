@@ -1,0 +1,6 @@
+{
+ "id": "B555",
+ "ask": "Coordination: a claimed ticket whose PR already merged is not released as stale by the hourly stale job",
+ "status": "unverified",
+ "note": "from planner, 22 Dec 2026 (PR 1928, follow-up to #1757)"
+}
