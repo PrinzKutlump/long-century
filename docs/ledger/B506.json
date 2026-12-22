@@ -1,6 +1,8 @@
 {
  "id": "B506",
  "ask": "Tidy-up T4: measure the C# compiler warnings in sim and tests and write them to a list (no code change)",
- "status": "unverified",
- "note": "from planner 21 Dec 2026, owner request #1757 (B484 plan)"
+ "status": "done",
+ "note": "ticket #1771 closed completed (merged) | from planner 21 Dec 2026, owner request #1757 (B484 plan)",
+ "done": "2026-12-22",
+ "nosrc": true
 }

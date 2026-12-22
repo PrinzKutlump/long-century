@@ -7,7 +7,7 @@ const TARGETS := {"war": "mil", "navy": "mil"}
 const COACH_TOPICS := ["over", "news", "nat", "eco", "mil", "dip"]
 const PREFERENCES := "user://guide.cfg"
 const TUTORIAL_TOTAL_STEPS := 4
-const TUTORIAL_PAGES := ["nat", "eco", "mil"]
+const TUTORIAL_PAGES := ["nat", "eco", "mil", "pol"]
 
 var _preferences := ConfigFile.new()
 var _preferences_loaded := false
