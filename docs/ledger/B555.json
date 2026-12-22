@@ -1,0 +1,6 @@
+{
+ "id": "B555",
+ "ask": "Coord: do not release a claim whose PR merged (ticket #1963 row, audit gap fix)",
+ "status": "unverified",
+ "note": "from planner, audit gap fix 22 Dec 2026"
+}
