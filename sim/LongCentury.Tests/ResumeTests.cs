@@ -26,13 +26,15 @@ public sealed class ResumeTests(ITestOutputHelper output)
                 results.Add(new ResumeCheck(i, month, false, "loaded state differs before advancing"));
                 continue;
             }
+            var ownerBefore = JsObject.ProvinceOwnerVersion;
             Step(uninterrupted);
             Step(resumed);
             var expected = uninterrupted.CoreText();
             var actual = resumed.CoreText();
             results.Add(expected == actual
                 ? new ResumeCheck(i, month, true, "ok")
-                : new ResumeCheck(i, month, false, DescribeDiff(expected, actual)));
+                : new ResumeCheck(i, month, false, DescribeDiff(expected, actual)
+                    + $"; owner counter {ownerBefore} before the step, {JsObject.ProvinceOwnerVersion} after"));
         }
         return results;
     }
@@ -54,7 +56,15 @@ public sealed class ResumeTests(ITestOutputHelper output)
         var start = Math.Max(0, at - 30);
         var expectedPart = expected.Substring(start, Math.Min(80, expected.Length - start));
         var actualPart = actual.Substring(start, Math.Min(80, actual.Length - start));
-        return $"first difference at char {at}: expected [{expectedPart}] actual [{actualPart}]";
+        return $"nearest key \"{NearestKeyBefore(expected, at)}\" first difference at char {at}: expected [{expectedPart}] actual [{actualPart}]";
+    }
+
+    /// <summary>The last "key": written before position <paramref name="at"/> in the core text (the field the difference sits in).</summary>
+    private static string NearestKeyBefore(string json, int at)
+    {
+        var prefix = json.Substring(0, Math.Min(json.Length, at + 1));
+        var matches = System.Text.RegularExpressions.Regex.Matches(prefix, "\"([^\"]+)\":");
+        return matches.Count == 0 ? "(root)" : matches[matches.Count - 1].Groups[1].Value;
     }
 
     [Fact]
