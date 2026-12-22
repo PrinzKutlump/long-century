@@ -34,7 +34,7 @@ No image files. Edges, gradients and the light line are Theme style boxes drawn 
 
 ## 2. Map look (ERA)
 
-Plain words: the province colours and borders stay the same in every era, so each nation is easy to find. Only the army and fleet pieces, and the city marks, change style with the era.
+Plain words: the province colours and borders stay the same in every era, so each nation is easy to find. Only the army and fleet pieces, and the map frame, change style with the era.
 
 ### Eras (boundaries from `ART_STYLE_GUIDE.md`; owner to confirm, see open questions)
 | Era | Years | Army piece | Fleet piece |
@@ -47,11 +47,13 @@ Plain words: the province colours and borders stay the same in every era, so eac
 ### Fixed across eras
 - Ground colour per nation (from the 1871 colours), sea colour, province borders.
 - Owner colour is the same in every era, so reading owners never changes.
-- No frame and no texture on the map itself.
+- No texture on the map ground itself.
 - The look changes only the picture. Province ids and the simulation are untouched.
 
 ### Switch
 The era changes on 1 January of the boundary year, using the campaign's current month. The change is instant; no animation.
+
+Open for the owner: how the map frame looks in each era. Its drawing is not specified yet.
 
 ## 3. Tickets
 
