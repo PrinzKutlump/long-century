@@ -21,12 +21,20 @@ const CAMPAIGN_PAGE_LABELS := {
 	"news": "GN_CHRONICLE",
 	"ledger": "GN_LEDGER",
 }
+const MONTH_KEYS := [
+	"PLAY3_MONTH_1", "PLAY3_MONTH_2", "PLAY3_MONTH_3", "PLAY3_MONTH_4",
+	"PLAY3_MONTH_5", "PLAY3_MONTH_6", "PLAY3_MONTH_7", "PLAY3_MONTH_8",
+	"PLAY3_MONTH_9", "PLAY3_MONTH_10", "PLAY3_MONTH_11", "PLAY3_MONTH_12",
+]
 
 @export var map_scene: PackedScene
 @onready var sheet_host: VBoxContainer = $Sheet/Body/Scroll/SheetHost
 var _campaign_view: Dictionary
 var _campaign_page: Control
 var _event_card: Control
+var _decision_button: Button
+var _decision_set_aside := false
+var _choice_error: Label
 var _elapsed := 0.0
 var _speed_bar: HBoxContainer
 var _pause_button: Button
@@ -43,6 +51,7 @@ func _ready() -> void:
 	$TopStrip/Gauges/TreasuryLabel.text = tr("UI_TREASURY")
 	set_gauges(tr("UI_UNAVAILABLE"), tr("UI_UNAVAILABLE"))
 	_build_speed_bar()
+	_build_decision_button()
 	$Rail/Menu.pressed.connect(_toggle_campaign_menu)
 	$Sheet/Body/Close.pressed.connect(func(): set_sheet_open(false))
 	resized.connect(_layout)
@@ -69,8 +78,6 @@ func clock_step_now(seconds: float) -> Dictionary:
 		_elapsed = 0.0
 		var view: Dictionary = result.get("view", {})
 		set_campaign_view(view)
-		if bool(result.get("card", false)):
-			_show_campaign_decision()
 	return result
 
 
@@ -136,12 +143,23 @@ func sync_clock_buttons() -> void:
 
 
 func set_campaign_view(view: Dictionary) -> void:
+	var previous_month: Variant = _campaign_view.get("month")
+	var previous_treasury: Variant = _campaign_view.get("treasury")
 	_campaign_view = view
 	_set_flag()
+	_set_gauges(previous_month, previous_treasury)
 	if is_instance_valid(_campaign_page) and _campaign_page.has_method("set_campaign_view"):
 		_campaign_page.set_campaign_view(view)
-	if is_instance_valid(_event_card) and _event_card.visible:
-		_show_campaign_decision()
+	if _has_pending_decision():
+		if (is_instance_valid(_event_card) and _event_card.visible) or not _decision_set_aside:
+			_show_campaign_decision()
+		else:
+			_set_decision_button(true)
+	else:
+		_decision_set_aside = false
+		_set_decision_button(false)
+		if is_instance_valid(_event_card):
+			_event_card.hide()
 
 
 ## The player's flag for the top bar, with the formed fallback of flagOf (src/flags.js:30).
@@ -200,12 +218,118 @@ func _clear_campaign_page() -> void:
 
 
 func _show_campaign_decision() -> void:
+	_hide_choice_error()
+	_set_decision_button(false)
 	if not is_instance_valid(_event_card):
 		_event_card = preload("res://ui/event_card.gd").new()
 		add_child(_event_card)
-		_event_card.choice_confirmed.connect(func(option_id: String): campaign_choice_requested.emit(option_id))
+		_event_card.choice_confirmed.connect(_on_choice_confirmed)
+		_event_card.set_aside.connect(_on_decision_set_aside)
 	var decision: Variant = _campaign_view.get("decision")
 	_event_card.show_decision(decision if decision is Dictionary else {})
+
+
+func _on_choice_confirmed(option_id: String) -> void:
+	campaign_choice_requested.emit(option_id)
+	var host := get_node_or_null("/root/CampaignHost")
+	if host == null:
+		return
+	var result: Dictionary = host.call("ChooseCard", option_id)
+	if not bool(result.get("ok", false)):
+		_show_choice_error()
+		return
+	_hide_choice_error()
+	if is_instance_valid(_event_card):
+		_event_card.hide()
+	_decision_set_aside = false
+	_set_decision_button(false)
+	var view: Dictionary = result.get("view", {})
+	if not view.is_empty():
+		set_campaign_view(view)
+
+
+func _on_decision_set_aside() -> void:
+	if _has_pending_decision():
+		_decision_set_aside = true
+		_set_decision_button(true)
+
+
+func _open_waiting_decision() -> void:
+	_decision_set_aside = false
+	_set_decision_button(false)
+	if _has_pending_decision():
+		_show_campaign_decision()
+
+
+func _has_pending_decision() -> bool:
+	var decision: Variant = _campaign_view.get("decision")
+	return decision is Dictionary and not (decision as Dictionary).is_empty()
+
+
+func _build_decision_button() -> void:
+	_decision_button = Button.new()
+	_decision_button.name = "DecisionWaiting"
+	_decision_button.text = tr("PLAY3_DECISION_WAITING")
+	_decision_button.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	_decision_button.custom_minimum_size = Vector2(48, 44)
+	_decision_button.visible = false
+	_decision_button.pressed.connect(_open_waiting_decision)
+	$Rail.add_child(_decision_button)
+
+
+func _set_decision_button(is_shown: bool) -> void:
+	if is_instance_valid(_decision_button):
+		_decision_button.visible = is_shown
+
+
+func _show_choice_error() -> void:
+	if not is_instance_valid(_choice_error):
+		_choice_error = Label.new()
+		_choice_error.name = "ChoiceUnavailable"
+		_choice_error.text = tr("PLAY3_CHOICE_UNAVAILABLE")
+		_choice_error.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		_choice_error.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		_choice_error.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		_choice_error.anchor_right = 1.0
+		_choice_error.offset_left = 8
+		_choice_error.offset_right = -8
+		_choice_error.offset_top = 48
+		_choice_error.offset_bottom = 80
+		add_child(_choice_error)
+	_choice_error.visible = true
+
+
+func _hide_choice_error() -> void:
+	if is_instance_valid(_choice_error):
+		_choice_error.visible = false
+
+
+func _set_gauges(previous_month: Variant, previous_treasury: Variant) -> void:
+	var month := int(_campaign_view.get("month", 0))
+	var treasury := float(_campaign_view.get("treasury", 0.0))
+	var date_text := "%s %d" % [tr(MONTH_KEYS[posmod(month, 12)]), 1836 + floori(month / 12.0)]
+	var treasury_text := _pounds_text(treasury)
+	if previous_month != null and previous_treasury != null and int(previous_month) == month - 1:
+		var change := roundi(treasury) - roundi(float(previous_treasury))
+		var sign_text := "+" if change >= 0 else "-"
+		treasury_text += " (%s%s)" % [sign_text, _group_digits(str(absi(change)))]
+	set_gauges(date_text, treasury_text)
+
+
+func _pounds_text(amount: float) -> String:
+	var pounds := roundi(amount)
+	var sign_text := "-" if pounds < 0 else ""
+	return sign_text + str(tr("GN_FIGURE_MONEY")) % _group_digits(str(absi(pounds)))
+
+
+func _group_digits(digits: String) -> String:
+	var grouped := ""
+	var count := digits.length()
+	for index in count:
+		if index > 0 and (count - index) % 3 == 0:
+			grouped += ","
+		grouped += digits[index]
+	return grouped
 
 
 func set_gauges(date_text: String, treasury_text: String) -> void:
