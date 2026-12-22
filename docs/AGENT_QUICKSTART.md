@@ -18,8 +18,8 @@ Standing briefs for Godot port tickets: [docs/CLAUDE_PROMPT.md](CLAUDE_PROMPT.md
 - Session end: one comment on the ticket with what is done, what is left, last commit, tests run.
 
 ## Tests
-- Run only the test files for the code you touched: `node test_<name>.js`, or the Godot/C# test for that module.
-- Never run `node run_tests.js` locally. GitHub runs the full suite.
+- Run only the test files for the code you touched: `dotnet test sim/LongCentury.Tests --filter "FullyQualifiedName~<Class>"`, or the Godot/python3 test for that module.
+- Never run the full suite locally. GitHub runs the full suite.
 - If a test failed, re-run only the failing file after each fix.
 - If nothing changed since a green run, do not run it again.
 - CI logs: read the pass/fail summary, then only the last 20 lines of the failing step.
