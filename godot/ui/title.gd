@@ -4,6 +4,7 @@ extends Control
 
 const SHELL_SCENE := "res://ui/shell.tscn"
 const SETTINGS_SCENE = preload("res://ui/settings.tscn")
+const NATION_PICKER = preload("res://ui/nation_picker.gd")
 const ENGLISH = preload("res://ui/strings.en.translation")
 const PAGE_WIDTH := 560.0
 const TOUCH_SIZE := Vector2(140, 44)
@@ -13,6 +14,7 @@ const TIP_KEYS := [
 ]
 
 var _settings: Node
+var _picker: Control
 var _exec_command: Callable
 
 
@@ -85,8 +87,29 @@ func _button(node_name: String, key: String, action: Callable) -> Button:
 
 
 func _start_game() -> void:
+	if is_instance_valid(_picker):
+		return
+	var host := get_node_or_null("/root/CampaignHost")
+	if host == null:
+		return
+	_picker = NATION_PICKER.new()
+	_picker.name = "NationPicker"
+	add_child(_picker)
+	_picker.nation_chosen.connect(_on_nation_chosen)
+	_picker.cancelled.connect(_close_picker)
+	_picker.show_nations(host.call("ListNations"))
+
+
+func _on_nation_chosen(tag: String) -> void:
+	get_node("/root/CampaignHost").call("StartNewGame", 7, tag)
 	if ResourceLoader.exists(SHELL_SCENE):
 		get_tree().change_scene_to_file(SHELL_SCENE)
+
+
+func _close_picker() -> void:
+	if is_instance_valid(_picker):
+		_picker.queue_free()
+	_picker = null
 
 
 func _open_settings() -> void:
