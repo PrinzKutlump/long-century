@@ -1,6 +1,8 @@
 {
  "id": "B487",
  "ask": "Typed storage chain step TS1 for the C# month (plan docs/PLAN_TYPED_STORAGE.md)",
- "status": "unverified",
- "note": "from planner thread 21 Dec 2026"
+ "status": "done",
+ "note": "ticket #1777 closed completed (merged) | from planner thread 21 Dec 2026",
+ "done": "2026-12-22",
+ "nosrc": true
 }

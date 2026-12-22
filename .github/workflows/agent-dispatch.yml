@@ -2,8 +2,6 @@ name: Dispatch ready ticket
 on:
   issues:
     types: [labeled, opened]
-  issue_comment:
-    types: [created]
   workflow_dispatch:
     inputs:
       issue_number:
@@ -23,8 +21,7 @@ jobs:
     if: >-
       github.ref == 'refs/heads/main' &&
       (github.event_name == 'workflow_dispatch' || github.event.action == 'opened' ||
-      (github.event_name == 'issues' && contains(fromJSON('["ready","for:jules"]'), github.event.label.name)) ||
-      (github.event_name == 'issue_comment' && startsWith(github.event.comment.body, '/resume')))
+      (github.event_name == 'issues' && contains(fromJSON('["ready","for:jules"]'), github.event.label.name)))
     runs-on: ubuntu-latest
     timeout-minutes: 5
     env:
@@ -43,7 +40,7 @@ jobs:
           with open(os.environ["GITHUB_EVENT_PATH"]) as source:
               event = json.load(source)
           number = int(event.get("issue", {}).get("number") or event["inputs"]["issue_number"])
-          resume = "comment" in event and event["comment"]["body"].lstrip().startswith("/resume")
+          resume = False  # B577: comments no longer start this workflow; /resume was already off (B431)
           if resume and event["comment"]["author_association"] not in ("OWNER", "MEMBER", "COLLABORATOR"):
               print("Only the owner or a collaborator can resume a ticket.")
               raise SystemExit(0)

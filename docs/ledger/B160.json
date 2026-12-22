@@ -1,7 +1,9 @@
 {
  "id": "B160",
  "ask": "GD21b: Port the military sheet and war theatre controls to Godot (split from GD21 #754)",
- "status": "unverified",
- "note": "from planner, split of #754, 11 Dec 2026",
- "waits": "duplicate of B224 (#1175); superseded"
+ "status": "done",
+ "note": "ticket #1210 closed completed (merged) | from planner, split of #754, 11 Dec 2026",
+ "waits": "duplicate of B224 (#1175); superseded",
+ "done": "2026-12-22",
+ "nosrc": true
 }
