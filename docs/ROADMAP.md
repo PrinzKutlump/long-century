@@ -44,7 +44,7 @@ This comes before every other row in this file. The simulation is ported, but on
 
 A ticket here is done only when a player can reach the feature in the running game, with a screenshot in the PR for screens.
 
-**On hold until the finish line is passed:** new systems (religion, bonds, bills, tariff and tax reworks, technology spread, interest groups, AI evaluator wiring, newspaper page, year-end review, progression), speed work (SPD5, TS3 to TS9, #1402) and deleting the old JavaScript game (JR4, JR5, JR7, JR9, JR12 to JR14, TIDY-C6). These tickets carry the label `hold:playable-first` together with `paused:port-first`, which stops claims. To end the hold, remove both labels from every ticket that has the first one. Tariffs still change by bill only (#2017), so the tariff rate cannot be changed by the player until then.
+**On hold until the finish line is passed:** new systems (religion, bonds, bills, tariff and tax reworks, technology spread, interest groups, AI evaluator wiring, newspaper page, year-end review, progression), speed work (SPD5, TS3 to TS9, #1402) and deleting the old JavaScript game (JR4, JR5, JR7, JR9, JR12 to JR14, TIDY-C6). These tickets carry the label `hold:playable-first` together with `paused:port-first`, which stops claims. To end the hold, remove both labels from every ticket that has the first one. Owner (22 Dec 2026): the first playable version has one simple tariff slider, capped by the trade policy; it is replaced by the five-group bill path (#2017) later.
 
 ## 1. Where the game stands
 
