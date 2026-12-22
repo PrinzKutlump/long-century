@@ -264,3 +264,17 @@ TIP_09,The Paris Commune governed the city for about two months in 1871 before i
 TIP_10,Alexander Graham Bell's telephone patent was granted on 7 March 1876.
 TIP_11,The Congress of Berlin in 1878 redrew the map of the Balkans.
 TIP_12,The Titanic sank on 15 April 1912 after striking an iceberg on her maiden voyage.
+PLAY3_MONTH_1,January
+PLAY3_MONTH_2,February
+PLAY3_MONTH_3,March
+PLAY3_MONTH_4,April
+PLAY3_MONTH_5,May
+PLAY3_MONTH_6,June
+PLAY3_MONTH_7,July
+PLAY3_MONTH_8,August
+PLAY3_MONTH_9,September
+PLAY3_MONTH_10,October
+PLAY3_MONTH_11,November
+PLAY3_MONTH_12,December
+PLAY3_CHOICE_UNAVAILABLE,That choice is no longer available.
+PLAY3_DECISION_WAITING,Decision waiting
