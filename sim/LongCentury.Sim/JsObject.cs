@@ -2,6 +2,7 @@
 using System.Collections;
 using System.Collections.Generic;
 using System.Runtime.InteropServices;
+using System.Threading;
 
 namespace LongCentury.Sim;
 
@@ -36,7 +37,7 @@ public sealed class JsObject : IEnumerable<KeyValuePair<string, object?>>
         get => _values.TryGetValue(key, out var value) ? value : null;
         set
         {
-            if (IsProvince && key == "o") ProvinceOwnerVersion++;
+            if (IsProvince && key == "o") Interlocked.Increment(ref ProvinceOwnerVersion);
             ref var slot = ref CollectionsMarshal.GetValueRefOrAddDefault(_values, key, out var exists);
             if (!exists)
             {
@@ -53,7 +54,7 @@ public sealed class JsObject : IEnumerable<KeyValuePair<string, object?>>
     public bool Remove(string key)
     {
         if (!_values.Remove(key)) return false;
-        if (IsProvince && key == "o") ProvinceOwnerVersion++;
+        if (IsProvince && key == "o") Interlocked.Increment(ref ProvinceOwnerVersion);
         if (IsArrayIndex(key, out var index)) _indexKeys.Remove(index);
         else
         {
