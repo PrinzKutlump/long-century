@@ -41,6 +41,23 @@ var width_cache := {}  # font size -> label widths, so zooming does not re-measu
 var detail := 1.0  # zoom relative to the fit-to-screen zoom; province names appear from 3x
 
 
+# A ring that Geometry2D cannot triangulate gets a tiny outward offset so it closes again (PLAY5a).
+static func triangles_for(outline: PackedVector2Array) -> PackedVector2Array:
+	var corners := PackedVector2Array()
+	var triangle_indices := Geometry2D.triangulate_polygon(outline)
+	if not triangle_indices.is_empty():
+		for corner in triangle_indices:
+			corners.append(outline[corner])
+		return corners
+	for piece in Geometry2D.offset_polygon(outline, 0.02):
+		if Geometry2D.is_polygon_clockwise(piece):
+			continue
+		var repaired := Geometry2D.triangulate_polygon(piece)
+		for corner in repaired:
+			corners.append(piece[corner])
+	return corners
+
+
 func load_data(data: Dictionary) -> void:
 	palette = []
 	for hex in data.palette:
@@ -54,9 +71,7 @@ func load_data(data: Dictionary) -> void:
 				outline.append(Vector2(ring[index], ring[index + 1]))
 			if outline.size() < 3:
 				continue
-			var triangles := Geometry2D.triangulate_polygon(outline)
-			for corner in triangles:
-				corners.append(outline[corner])
+			corners.append_array(triangles_for(outline))
 		fill_owner.append(int(fill.o))
 		fill_points.append(corners)
 		for corner in corners:
