@@ -1,6 +1,8 @@
 {
  "id": "B486",
  "ask": "Plan typed storage migration of hot sim data (owner option A, speed card 21 Dec)",
- "status": "unverified",
- "note": "from planner thread 21 Dec 2026"
+ "status": "done",
+ "note": "ticket #1776 closed completed (merged) | from planner thread 21 Dec 2026",
+ "done": "2026-12-22",
+ "nosrc": true
 }

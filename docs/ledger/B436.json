@@ -1,6 +1,8 @@
 {
  "id": "B436",
  "ask": "SPD0 per-phase timing harness (#1623): C# month speed toward 1.0x of JS (split of #1402, B303)",
- "status": "unverified",
- "note": "from planner, 21 Dec 2026"
+ "status": "done",
+ "note": "ticket #1623 closed completed (merged) | from planner, 21 Dec 2026",
+ "done": "2026-12-22",
+ "nosrc": true
 }

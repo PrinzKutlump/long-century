@@ -1,6 +1,8 @@
 {
  "id": "B277",
  "ask": "GD41: prove the 21 society.js and state.js names have C# counterparts (read-only)",
- "status": "unverified",
- "note": "from planner, port sweep 13 Dec 2026, ticket #1346"
+ "status": "done",
+ "note": "ticket #1351 closed completed (merged) | from planner, port sweep 13 Dec 2026, ticket #1346",
+ "done": "2026-12-22",
+ "nosrc": true
 }

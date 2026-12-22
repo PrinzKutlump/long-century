@@ -1,6 +1,8 @@
 {
  "id": "B477",
  "ask": "Test coverage for sim helper modules (Canon, JsMath, JsObject, Js, Techs, Projects, Bonuses, World, Helpers, JsCollections): new test files only, no game code change",
- "status": "unverified",
- "note": "from planner 21 Dec 2026, OpenCode pool (owner: hardening first)"
+ "status": "done",
+ "note": "ticket #1727 closed completed (merged) | from planner 21 Dec 2026, OpenCode pool (owner: hardening first)",
+ "done": "2026-12-22",
+ "nosrc": true
 }
