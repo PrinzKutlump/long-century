@@ -1,6 +1,8 @@
 {
  "id": "B431",
  "ask": "Owner confirmed Codex is removed: remove the @codex dispatch and resume steps from agent-dispatch.yml, then delete labels agent:codex and for:codex if unused",
- "status": "unverified",
- "note": "from owner message 20 Dec 2026 'codex removed'; PR on t/codex-removal-workflow"
+ "status": "done",
+ "note": "ticket #1556 closed completed (merged) | from owner message 20 Dec 2026 'codex removed'; PR on t/codex-removal-workflow",
+ "done": "2026-12-22",
+ "nosrc": true
 }

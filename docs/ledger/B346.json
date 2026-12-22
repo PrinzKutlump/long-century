@@ -1,6 +1,8 @@
 {
  "id": "B346",
  "ask": "Build plan v1 CLK2c: Speed buttons",
- "status": "unverified",
- "note": "from build-plan-v1, 19 Dec 2026"
+ "status": "done",
+ "note": "ticket #1457 closed completed (merged) | from build-plan-v1, 19 Dec 2026",
+ "done": "2026-12-22",
+ "nosrc": true
 }
