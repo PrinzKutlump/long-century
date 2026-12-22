@@ -6,7 +6,7 @@ using System.Linq;
 namespace LongCentury.Sim;
 
 /// <summary>Campaign order dispatch from src/turn.js.</summary>
-public static class Commands
+public static partial class Commands
 {
     public static JsObject IssueCampaignCommand(State state, string? actor = null)
     {
@@ -52,6 +52,7 @@ public static class Commands
             "theatre" => TheatreOrder(state, country, command),
             "works" => WorksOrder(state, country, command),
             "agenda" => AgendaOrder(state, country, command),
+            "budget" => BudgetOrder(country, command),
             _ => Refuse("Unknown campaign order."),
         };
 
