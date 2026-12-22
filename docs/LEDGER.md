@@ -582,6 +582,7 @@ Rules: docs/DEV_WORKFLOW.md section 'Feature ledger'. Done rows stay forever for
 | B552 | Ticket #1955 TEST-TOOL-check_land_classes: pin tests for one file (pool filler, 22 Dec 2026) | unverified | from planner, coordinator pool request 22 Dec 2026 |  |
 | B553 | Ticket #1956 TEST-TOOL-check_port_harbours: pin tests for one file (pool filler, 22 Dec 2026) | unverified | from planner, coordinator pool request 22 Dec 2026 |  |
 | B554 | Ticket #1957 TEST-TOOL-accept: pin tests for one file (pool filler, 22 Dec 2026) | unverified | from planner, coordinator pool request 22 Dec 2026 |  |
+| B555 | Coordination: a claimed ticket whose PR already merged is not released as stale by the hourly stale job | unverified | from planner, 22 Dec 2026 (PR 1928, follow-up to #1757) |  |
 | B556 | Ticket #1977 TEST-TechPrereqs: pin tests for one file (pool filler, 22 Dec 2026) | unverified | from planner, coordinator pool request 22 Dec 2026 |  |
 | B557 | Ticket #1978 TEST-HistoryFinancialDecisions: pin tests for one file (pool filler, 22 Dec 2026) | unverified | from planner, coordinator pool request 22 Dec 2026 |  |
 | B558 | Ticket #1979 TEST-TheatreMonth: pin tests for one file (pool filler, 22 Dec 2026) | unverified | from planner, coordinator pool request 22 Dec 2026 |  |
@@ -603,4 +604,3 @@ Rules: docs/DEV_WORKFLOW.md section 'Feature ledger'. Done rows stay forever for
 | B574 | Ticket #1995 TEST-generate_hpd_data: pin tests for one tool (pool filler, 22 Dec 2026) | unverified | from planner, coordinator pool request 22 Dec 2026 |  |
 | B575 | Ticket #1996 TEST-derive_cow: pin tests for one tool (pool filler, 22 Dec 2026) | unverified | from planner, coordinator pool request 22 Dec 2026 |  |
 | B576 | Ticket #1997 TEST-check_century: pin tests for one tool (pool filler, 22 Dec 2026) | unverified | from planner, coordinator pool request 22 Dec 2026 |  |
-| B555 | Coordination: a claimed ticket whose PR already merged is not released as stale by the hourly stale job | unverified | from planner, 22 Dec 2026 (PR 1928, follow-up to #1757) |  |
