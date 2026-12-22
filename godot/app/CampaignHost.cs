@@ -161,6 +161,8 @@ public partial class CampaignHost : Node
         if (_clock.MonthsDue(elapsedSeconds) == 0)
             return ClockResult(false, false);
         var advanced = Turn.AdvanceCampaign(_state, _state.T, headless: false) is not null;
+        if (advanced && _state.T > 0 && _state.T % 12 == 0)
+            Autosave();
         var card = Js.Truthy(_state.G.Get("card"));
         if (card)
         {
