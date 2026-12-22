@@ -25,6 +25,7 @@ from coord_checks import (ID_RE, LEDGER_RE, OVERLAP_OK_RE, OWNER_ASK_GRANDFATHER
                           selftest, ticket_files, ticket_path_problems, claim_winner, plan_line,
                           ledger_clashes, ledger_rows_added, index_tickets, need_tokens, resolve_needs, with_needs, release_plan,
                           merged_pr_number)
+from coord_close import closing_tickets, filing_problems  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 REPO = os.environ.get("GITHUB_REPOSITORY", "PrinzKutlump/long-century")
@@ -207,6 +208,32 @@ def gather():
     tickets = [i for i in issues if "ticket" in labels(i)]
     asks = [i for i in issues if "owner-ask" in labels(i)]
     return issues, prs, tickets, asks
+
+
+def cmd_close_merged():
+    """Close each open ticket that a merged pull request names in a Closes line (22 Dec 2026). GitHub often skips the
+    Closes keyword when the workflow token does the merge, so this sweep does it. A ticket already holding a comment
+    for that PR is skipped, so a reopened ticket is not closed again. Run by release-ready.yml on each merge and every 15 min."""
+    issues, _prs, _tickets, _asks = gather()
+    open_tickets = {i["number"] for i in issues if "ticket" in labels(i)}
+    pulls = gh(f"repos/{REPO}/pulls?state=closed&sort=updated&direction=desc&per_page=100") or []
+    closed = 0
+    for p in pulls:
+        for n in closing_tickets(p, open_tickets):
+            if any(f"PR #{p['number']}" in (c.get("body") or "") for c in paged(f"issues/{n}/comments")):
+                continue
+            gh(f"repos/{REPO}/issues/{n}/comments", "--input", "-", data={"body":
+               f"Closed by merged PR #{p['number']} ({p['merged_at']}). _Closed by the merge sweep (tools/coord.py close-merged)._"})
+            r = gh_retry.run(["gh", "api", "-X", "PATCH", f"repos/{REPO}/issues/{n}", "-f", "state=closed",
+                              "-f", "state_reason=completed"], capture_output=True)
+            if r.returncode:
+                print(f"could not close #{n}: {r.stderr.strip()[:200]}")
+                continue
+            open_tickets.discard(n)
+            print(f"closed #{n} (merged PR #{p['number']})")
+            closed += 1
+    print(f"{closed} ticket(s) closed by merged pull requests")
+    return 0
 
 
 def cmd_release_ready():
@@ -591,6 +618,23 @@ def on_main(path):
     return os.path.exists(os.path.join(ROOT, path))
 
 
+def related_tickets(issue):
+    """Tickets (open or closed) whose body names a test file that this ticket also names (22 Dec 2026).
+    One search call per test file. A failed search is reported and treated as no match."""
+    import urllib.parse
+    found = {}
+    for f in sorted(f for f in ticket_files(issue) if "test" in f.lower() and f not in APPEND_ONLY):
+        q = urllib.parse.quote(f'repo:{REPO} is:issue label:ticket in:body "{f}"')
+        try:
+            items = (gh(f"search/issues?q={q}&per_page=30") or {}).get("items", [])
+        except SystemExit as e:
+            print(f"filing check: search for {f} failed: {e}")
+            continue
+        for i in items:
+            found[i["number"]] = i
+    return list(found.values())
+
+
 def cmd_gate(issue_no, action):
     """B472, run on issue label and edit events. A ready ticket that would get stuck loses `ready` with the reasons.
     A blocked ticket whose body was edited (a planner respec) is unblocked, so no stale `blocked` label stays."""
@@ -598,6 +642,15 @@ def cmd_gate(issue_no, action):
     ls = labels(issue)
     if "ticket" not in ls or "pull_request" in issue:
         return 0
+    if action == "opened":
+        # 22 Dec 2026: a newly filed ticket that is empty, or repeats another ticket's test file, is not made Ready.
+        problems = filing_problems(issue, related_tickets(issue))
+        if problems:
+            gh_retry.run(["gh", "api", "-X", "DELETE", f"repos/{REPO}/issues/{issue_no}/labels/ready"], capture_output=True)
+            body = "Filing check: not Ready until these are fixed or the ticket is closed as a repeat:\n" + "\n".join(f"- {p}" for p in problems)
+            gh(f"repos/{REPO}/issues/{issue_no}/comments", "--input", "-", data={"body": body})
+            print(body)
+            return 0
     if "ready" in ls and not ls & set(PAUSED):
         problems = ticket_path_problems(issue, on_main, open_issue_numbers(dependency_numbers(issue)))
         if problems:
@@ -754,6 +807,8 @@ def main(a):
         return cmd_stale("--notify" in a, "--release" in a)
     if a[0] == "release-ready":
         return cmd_release_ready()
+    if a[0] == "close-merged":
+        return cmd_close_merged()
     if a[0] == "speed":
         import coord_speed
         rest = a[a.index("--sample") + 1:] if "--sample" in a else []
