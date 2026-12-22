@@ -553,7 +553,6 @@ Rules: docs/DEV_WORKFLOW.md section 'Feature ledger'. Done rows stay forever for
 | B523 | Colour-blind palette applied to map owner colours (UI5c, follow-on to B388 and B389) | unverified | from planner, 21 Dec 2026, coordinator note (B128) |  |
 | B524 | Difficulty and palette choices survive a settings round trip (UI5d) | unverified | from planner, 21 Dec 2026, coordinator note |  |
 | B525 | OpenCode pre-push checklist: Local line, ledger check, id comparison rule (#1886) | unverified | from planner, 21 Dec 2026, coordinator note |  |
-| B555 | Coordination: a claimed ticket whose PR already merged is not released as stale by the hourly stale job | unverified | from planner, 22 Dec 2026 (PR 1928, follow-up to #1757) |  |
 | B526 | Planner record: fill the ready pool with 28 small test and tool tickets (22 Dec 2026) | unverified | from planner, coordinator pool request 22 Dec 2026 |  |
 | B527 | Ticket #1930 TEST-BuildingsGreatWorks: pin tests for one file (pool filler, 22 Dec 2026) | unverified | from planner, coordinator pool request 22 Dec 2026 |  |
 | B528 | Ticket #1931 TEST-EventsFormation: pin tests for one file (pool filler, 22 Dec 2026) | unverified | from planner, coordinator pool request 22 Dec 2026 |  |
@@ -583,3 +582,4 @@ Rules: docs/DEV_WORKFLOW.md section 'Feature ledger'. Done rows stay forever for
 | B552 | Ticket #1955 TEST-TOOL-check_land_classes: pin tests for one file (pool filler, 22 Dec 2026) | unverified | from planner, coordinator pool request 22 Dec 2026 |  |
 | B553 | Ticket #1956 TEST-TOOL-check_port_harbours: pin tests for one file (pool filler, 22 Dec 2026) | unverified | from planner, coordinator pool request 22 Dec 2026 |  |
 | B554 | Ticket #1957 TEST-TOOL-accept: pin tests for one file (pool filler, 22 Dec 2026) | unverified | from planner, coordinator pool request 22 Dec 2026 |  |
+| B555 | Coordination: a claimed ticket whose PR already merged is not released as stale by the hourly stale job | unverified | from planner, 22 Dec 2026 (PR 1928, follow-up to #1757) |  |
