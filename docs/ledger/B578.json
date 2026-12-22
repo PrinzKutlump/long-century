@@ -1,6 +1,8 @@
 {
  "id": "B578",
  "ask": "Harden province-owner counter (Interlocked) and publish Techs table only when complete; resume failure message names field and counter (#2052 follow-up)",
- "status": "unverified",
- "note": "from coordinator, 22 Dec, #2052"
+ "status": "done",
+ "note": "done 22 Dec 2026: issue #2055 closed by merged PR #2056 (test or tooling work on main). from coordinator, 22 Dec, #2052",
+ "done": "2026-12-22",
+ "nosrc": true
 }

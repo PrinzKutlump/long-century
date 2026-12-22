@@ -1,6 +1,8 @@
 {
  "id": "B575",
  "ask": "Ticket #1996 TEST-derive_cow: pin tests for one tool (pool filler, 22 Dec 2026)",
- "status": "unverified",
- "note": "from planner, coordinator pool request 22 Dec 2026"
+ "status": "done",
+ "note": "done 22 Dec 2026: issue #1996 closed by merged PR #2033 (test or tooling work on main). from planner, coordinator pool request 22 Dec 2026",
+ "done": "2026-12-22",
+ "nosrc": true
 }

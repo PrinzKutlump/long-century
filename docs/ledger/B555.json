@@ -1,6 +1,8 @@
 {
  "id": "B555",
  "ask": "Coordination: a claimed ticket whose PR already merged is not released as stale by the hourly stale job",
- "status": "unverified",
- "note": "from planner, 22 Dec 2026 (PR 1928, follow-up to #1757)"
+ "status": "done",
+ "note": "done 22 Dec 2026: issue #2002 closed by merged PR #1999 (test or tooling work on main). from planner, 22 Dec 2026 (PR 1928, follow-up to #1757)",
+ "done": "2026-12-22",
+ "nosrc": true
 }

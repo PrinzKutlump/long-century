@@ -1,6 +1,8 @@
 {
  "id": "B542",
  "ask": "Ticket #1945 TEST-GameClock: pin tests for one file (pool filler, 22 Dec 2026)",
- "status": "unverified",
- "note": "from planner, coordinator pool request 22 Dec 2026"
+ "status": "done",
+ "note": "done 22 Dec 2026: issue #1945 closed by merged PR #1975 (test or tooling work on main). from planner, coordinator pool request 22 Dec 2026",
+ "done": "2026-12-22",
+ "nosrc": true
 }
