@@ -1,6 +1,8 @@
 {
  "id": "B414",
  "ask": "ProvsOf owner index: speed only, seed-7 hash unchanged (ticket from #1411 / #1415)",
- "status": "unverified",
- "note": "from thread speed 20 Dec 2026"
+ "status": "done",
+ "note": "built and checked in earlier sessions (see ticket) | from thread speed 20 Dec 2026",
+ "done": "2026-12-22",
+ "nosrc": true
 }

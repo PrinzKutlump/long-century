@@ -1,6 +1,8 @@
 {
  "id": "B420",
  "ask": "Build plan v1 H3d9: nation tags in domestic cards, military, programmes and projects files to data",
- "status": "unverified",
- "note": "from planner thread, 20 Dec 2026"
+ "status": "done",
+ "note": "ticket #1536 closed completed (merged) | from planner thread, 20 Dec 2026",
+ "done": "2026-12-22",
+ "nosrc": true
 }

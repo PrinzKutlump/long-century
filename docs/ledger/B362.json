@@ -1,6 +1,8 @@
 {
  "id": "B362",
  "ask": "Build plan v1 POL3b: Vote calculation by majority",
- "status": "unverified",
- "note": "from build-plan-v1, 19 Dec 2026"
+ "status": "done",
+ "note": "ticket #1473 closed completed (merged) | from build-plan-v1, 19 Dec 2026",
+ "done": "2026-12-22",
+ "nosrc": true
 }
