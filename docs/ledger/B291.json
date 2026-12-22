@@ -1,6 +1,8 @@
 {
  "id": "B291",
  "ask": "Release apk job paused: no debug APK per push while android.yml is hand-run only (owner, 14 Dec 2026)",
- "status": "unverified",
- "note": "from owner via coordinator, 14 Dec 2026"
+ "status": "done",
+ "note": "ticket #1383 closed completed | from owner via coordinator, 14 Dec 2026",
+ "done": "2026-12-22",
+ "nosrc": true
 }

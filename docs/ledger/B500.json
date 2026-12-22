@@ -1,6 +1,8 @@
 {
  "id": "B500",
  "ask": "Tidy-up C5 (owner decision): approve the cleanup list for the 131 paused:js tickets (1 close, 61 merge, 23 keep, 46 unclear)",
- "status": "unverified",
- "note": "from planner 21 Dec 2026, owner request #1757 (B484 plan)"
+ "status": "done",
+ "note": "ticket #1765 closed completed (merged) | from planner 21 Dec 2026, owner request #1757 (B484 plan)",
+ "done": "2026-12-22",
+ "nosrc": true
 }

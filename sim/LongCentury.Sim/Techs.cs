@@ -1,6 +1,7 @@
 #nullable enable
 using System.Collections.Generic;
 using System.Runtime.CompilerServices;
+using System.Threading;
 
 namespace LongCentury.Sim;
 
@@ -19,10 +20,13 @@ public static class Techs
     /// <summary>TF in src/defs.js: the TECHS table by id (later entries win, as in the JS forEach).</summary>
     private static Dictionary<string, JsObject> Tf()
     {
-        if (_tf != null) return _tf;
-        _tf = new Dictionary<string, JsObject>(System.StringComparer.Ordinal);
-        foreach (var t in Tables.List("TECHS")) _tf[Js.Str(((JsObject)t!).Get("id"))] = (JsObject)t!;
-        return _tf;
+        // Build in a local and publish only when complete, so another thread never reads a half-filled table.
+        var cached = Volatile.Read(ref _tf);
+        if (cached != null) return cached;
+        var table = new Dictionary<string, JsObject>(System.StringComparer.Ordinal);
+        foreach (var t in Tables.List("TECHS")) table[Js.Str(((JsObject)t!).Get("id"))] = (JsObject)t!;
+        Volatile.Write(ref _tf, table);
+        return table;
     }
 
     /// <summary>techFx(c,k): sum over the open technologies of t.fx[k] (missing or falsy entries add nothing).</summary>

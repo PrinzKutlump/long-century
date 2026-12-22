@@ -1,6 +1,8 @@
 {
  "id": "B189",
  "ask": "GD29b: Godot parity audit of done ledger rows, B100 and later; part 2 of #762",
- "status": "unverified",
- "note": "from planner, split of #762, 11 Dec 2026"
+ "status": "done",
+ "note": "ticket #1075 closed completed (merged) | from planner, split of #762, 11 Dec 2026",
+ "done": "2026-12-22",
+ "nosrc": true
 }

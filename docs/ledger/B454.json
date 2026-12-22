@@ -1,6 +1,8 @@
 {
  "id": "B454",
  "ask": "JR8: Dead data and dead art audit (#1641)",
- "status": "unverified",
- "note": "from docs/PLAN_JS_RETIREMENT.md"
+ "status": "done",
+ "note": "ticket #1641 closed completed (merged) | from docs/PLAN_JS_RETIREMENT.md",
+ "done": "2026-12-22",
+ "nosrc": true
 }

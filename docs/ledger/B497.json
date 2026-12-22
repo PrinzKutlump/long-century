@@ -1,6 +1,8 @@
 {
  "id": "B497",
  "ask": "Add a Plan line rule: every open ticket carries 'Plan: <system> > <feature> · phase <n>'; coord.py audit flags tickets without it (owner approved by card, 21 Dec 2026)",
- "status": "unverified",
- "note": "from project thread, 21 Dec 2026"
+ "status": "done",
+ "note": "ticket #1758 closed completed (merged) | from project thread, 21 Dec 2026",
+ "done": "2026-12-22",
+ "nosrc": true
 }

@@ -1,6 +1,8 @@
 {
  "id": "B462",
  "ask": "Planner: strings.csv append-only gate, lessons, godot tests in CI",
- "status": "unverified",
- "note": "from planner 21 Dec"
+ "status": "done",
+ "note": "ticket #1659 closed completed (merged) | from planner 21 Dec",
+ "done": "2026-12-22",
+ "nosrc": true
 }
