@@ -1,17 +1,67 @@
-[gd_resource type="Theme" load_steps=5 format=3]
+[gd_resource type="Theme" load_steps=12 format=3]
 
-[sub_resource type="StyleBoxFlat" id="Paper"]
-bg_color = Color(0.957, 0.925, 0.847, 1)
+[sub_resource type="StyleBoxFlat" id="TopBar"]
+bg_color = Color(0.95686275, 0.9254902, 0.84705883, 0.84)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.60784316, 0.47058824, 0.1254902, 0.55)
 
-[sub_resource type="StyleBoxFlat" id="Brass"]
-bg_color = Color(0.91, 0.812, 0.478, 1)
+[sub_resource type="StyleBoxFlat" id="Panel"]
+bg_color = Color(0.95686275, 0.9254902, 0.84705883, 0.86)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.60784316, 0.47058824, 0.1254902, 0.7)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+shadow_color = Color(0.95686275, 0.9254902, 0.84705883, 0.25)
+shadow_size = 3
+
+[sub_resource type="StyleBoxFlat" id="TopBarLight"]
+draw_center = false
+border_width_top = 1
+border_color = Color(1, 1, 1, 0.7)
+
+[sub_resource type="StyleBoxFlat" id="PanelLight"]
+draw_center = false
+border_width_top = 1
+border_color = Color(1, 1, 1, 0.75)
+
+[sub_resource type="Image" id="ButtonGradientImage"]
+data = {
+"data": PackedByteArray(155, 120, 32, 255, 155, 120, 32, 255, 155, 120, 32, 255, 155, 120, 32, 255, 249, 243, 227, 255, 155, 120, 32, 255, 155, 120, 32, 255, 233, 220, 185, 255, 155, 120, 32, 255, 155, 120, 32, 255, 155, 120, 32, 255, 155, 120, 32, 255),
+"format": "RGBA8",
+"height": 4,
+"mipmaps": false,
+"width": 3
+}
+
+[sub_resource type="ImageTexture" id="ButtonGradientTexture"]
+image = SubResource("ButtonGradientImage")
+
+[sub_resource type="StyleBoxTexture" id="ButtonNormal"]
+texture = SubResource("ButtonGradientTexture")
+texture_margin_left = 1.0
+texture_margin_top = 1.0
+texture_margin_right = 1.0
+texture_margin_bottom = 1.0
+
+[sub_resource type="StyleBoxFlat" id="PrimaryButton"]
+bg_color = Color(0.83137256, 0.68627453, 0.21568628, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.60784316, 0.47058824, 0.1254902, 1)
 corner_radius_top_left = 4
 corner_radius_top_right = 4
-corner_radius_bottom_left = 4
 corner_radius_bottom_right = 4
-
-[sub_resource type="StyleBoxFlat" id="Gold"]
-bg_color = Color(0.831, 0.686, 0.216, 1)
+corner_radius_bottom_left = 4
 
 [sub_resource type="StyleBoxFlat" id="Focus"]
 draw_center = false
@@ -19,16 +69,50 @@ border_width_left = 2
 border_width_top = 2
 border_width_right = 2
 border_width_bottom = 2
-border_color = Color(0.612, 0.471, 0.125, 1)
+border_color = Color(0.60784316, 0.47058824, 0.1254902, 1)
+
+[sub_resource type="StyleBoxLine" id="Divider"]
+color = Color(0.60784316, 0.47058824, 0.1254902, 0.3)
+thickness = 1
+
+[sub_resource type="StyleBoxFlat" id="LowDetail"]
+bg_color = Color(0.95686275, 0.9254902, 0.84705883, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.60784316, 0.47058824, 0.1254902, 1)
 
 [resource]
 default_font_size = 16
-Label/colors/font_color = Color(0.173, 0.133, 0.118, 1)
-Button/colors/font_color = Color(0.173, 0.133, 0.118, 1)
-Button/colors/font_hover_color = Color(0.173, 0.133, 0.118, 1)
-Button/colors/font_pressed_color = Color(0.173, 0.133, 0.118, 1)
-Button/styles/normal = SubResource("Brass")
-Button/styles/hover = SubResource("Gold")
-Button/styles/pressed = SubResource("Gold")
+Label/colors/font_color = Color(0.17254902, 0.13333334, 0.11764706, 1)
+Button/colors/font_color = Color(0.17254902, 0.13333334, 0.11764706, 1)
+Button/colors/font_hover_color = Color(0.17254902, 0.13333334, 0.11764706, 1)
+Button/colors/font_pressed_color = Color(0.17254902, 0.13333334, 0.11764706, 1)
+Button/colors/font_focus_color = Color(0.17254902, 0.13333334, 0.11764706, 1)
+Button/styles/normal = SubResource("ButtonNormal")
+Button/styles/hover = SubResource("ButtonNormal")
+Button/styles/pressed = SubResource("ButtonNormal")
 Button/styles/focus = SubResource("Focus")
-PanelContainer/styles/panel = SubResource("Paper")
+PrimaryButton/base_type = &"Button"
+PrimaryButton/colors/font_color = Color(0.17254902, 0.13333334, 0.11764706, 1)
+PrimaryButton/colors/font_hover_color = Color(0.17254902, 0.13333334, 0.11764706, 1)
+PrimaryButton/colors/font_pressed_color = Color(0.17254902, 0.13333334, 0.11764706, 1)
+PrimaryButton/colors/font_focus_color = Color(0.17254902, 0.13333334, 0.11764706, 1)
+PrimaryButton/styles/normal = SubResource("PrimaryButton")
+PrimaryButton/styles/hover = SubResource("PrimaryButton")
+PrimaryButton/styles/pressed = SubResource("PrimaryButton")
+PrimaryButton/styles/focus = SubResource("Focus")
+PanelContainer/styles/panel = SubResource("Panel")
+HSeparator/styles/separator = SubResource("Divider")
+GlassTopBar/base_type = &"PanelContainer"
+GlassTopBar/styles/panel = SubResource("TopBar")
+GlassTopBar/styles/top_light = SubResource("TopBarLight")
+GlassRail/base_type = &"PanelContainer"
+GlassRail/styles/panel = SubResource("TopBar")
+GlassRail/styles/top_light = SubResource("TopBarLight")
+GlassPanel/base_type = &"PanelContainer"
+GlassPanel/styles/panel = SubResource("Panel")
+GlassPanel/styles/top_light = SubResource("PanelLight")
+GlassLowDetail/base_type = &"PanelContainer"
+GlassLowDetail/styles/panel = SubResource("LowDetail")
