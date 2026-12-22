@@ -1,11 +1,11 @@
 // GD8 (#741): the C# side of the lockstep parity diff (tools/parity.py). Writes the same files as tools/state_dump.mjs:
 // DIR/month-NNNN.json (canonical core text, docs/PARITY.md) and DIR/hashes.txt in sha256sum format.
-// Usage: dotnet run --project sim/LongCentury.Dump -- --from <month-0000.json> --months N --out DIR [--full]
+// Usage: dotnet run --project sim/LongCentury.Dump -- (--from <month-0000.json> | --seed N) --months N --out DIR [--full]
 //        dotnet run --project sim/LongCentury.Dump -- --step-from JSDIR --out DIR      (GD9a #773)
+// --seed starts from C# State.NewGame(seed) (player SWI) instead of a JS month-0 dump (JR3 #1636).
 // --full writes the full state (State.FullText) instead of the core text. --step-from reads JSDIR/step.json and
 // step-before.json from `state_dump.mjs --step`, runs the C# port of that one function (Steps.Ported) and writes
 // DIR/step-after.json; exit code 3 if the function is not ported yet.
-// The C# world starts from the JS month-0 dump: newGame is not ported yet (it is spread over the modules of GD9-GD17).
 // Each month runs Turn.Month, which ports nothing yet, so today the dumps after month 0 differ from the JS ones.
 using System;
 using System.Collections.Generic;
@@ -14,6 +14,7 @@ using System.IO;
 using LongCentury.Sim;
 
 string? from = null, outDir = null, stepFrom = null;
+int? seed = null;
 var months = 0;
 var full = false;
 for (var i = 0; i < args.Length; i++)
@@ -21,6 +22,7 @@ for (var i = 0; i < args.Length; i++)
     switch (args[i])
     {
         case "--from": from = args[++i]; break;
+        case "--seed": seed = int.Parse(args[++i], CultureInfo.InvariantCulture); break;
         case "--out": outDir = args[++i]; break;
         case "--full": full = true; break;
         case "--step-from": stepFrom = args[++i]; break;
@@ -53,14 +55,19 @@ if (stepFrom != null && outDir != null)
     Console.WriteLine($"cs step {name} at month {step["month"]}: step-after.json in {outDir}");
     return 0;
 }
-if (from == null || outDir == null || months < 0)
+if ((from == null && seed == null) || outDir == null || months < 0)
 {
-    Console.Error.WriteLine("Usage: --from <month-0000.json> --months N --out DIR");
+    Console.Error.WriteLine("Usage: (--from <month-0000.json> | --seed N) --months N --out DIR");
+    return 2;
+}
+if (from != null && seed != null)
+{
+    Console.Error.WriteLine("Use either --from or --seed, not both.");
     return 2;
 }
 
 Directory.CreateDirectory(outDir);
-var state = State.FromCore(File.ReadAllText(from));
+var state = from != null ? State.FromCore(File.ReadAllText(from)) : State.NewGame(seed!.Value);
 var lines = new List<string>();
 void Dump(int month)
 {

@@ -1,24 +1,38 @@
 # The Long Century: agent guide
 
-Read [docs/AGENT_QUICKSTART.md](docs/AGENT_QUICKSTART.md) first. Standing Godot brief: [docs/CLAUDE_PROMPT.md](docs/CLAUDE_PROMPT.md). Codex is retired as a worker (ledger B428, 20 Dec 2026).
+Read [docs/AGENT_QUICKSTART.md](docs/AGENT_QUICKSTART.md) first. Standing briefs: [docs/CLAUDE_PROMPT.md](docs/CLAUDE_PROMPT.md) (Claude) and
+[docs/OPENCODE_PORT_PROMPT.md](docs/OPENCODE_PORT_PROMPT.md) (OpenCode).
 
 ## Direction and roles
-- **Godot port (B122, B123, #730):** Android game first, built in Godot (`sim/` C# simulation, `godot/` GDScript scenes/map). No old-save compatibility. Plan & port rules: [docs/GODOT_PLAN.md](docs/GODOT_PLAN.md) (wins on engine matters).
-- **JS freeze:** No feature/balance changes to `src/`, `ui*.js`, `century.js`, or the JS build; only read-only export/dump tools and crash fixes for them. Open JS tickets carry `paused:js`.
-- **Roles (B21):** Any agent may implement on a `t/` branch via PR (never push to `main`). Claude also plans, writes tickets, audits PRs (`docs/DEV_WORKFLOW.md` §3b), and maintains docs/stress tier. Plans: `docs/PLAN_1_0.md`, `docs/PLAN_1_1.md`, `docs/ROADMAP.md`, `docs/DESIGN.md`, `docs/MASTER_PLAN.md`, `docs/STATUS.md`.
+- **Game:** Android first, built in Godot. `sim/` is the C# simulation and `godot/` holds the GDScript screens and map.
+  Engine and architecture rules: [docs/GODOT_PLAN.md](docs/GODOT_PLAN.md) (wins on engine matters).
+- **Retired engine:** the old JavaScript game is retired and is not a work source or reference for new code. Do not edit
+  or depend on its files or tools.
+- **Roles (B21):** any agent may implement on a `t/` branch via PR (never push to `main`). Claude also plans, writes
+  tickets, audits PRs ([docs/DEV_WORKFLOW.md](docs/DEV_WORKFLOW.md) §3b) and maintains docs/stress work. Plans:
+  `docs/PLAN_1_0.md`, `docs/PLAN_1_1.md`, `docs/ROADMAP.md`, `docs/DESIGN.md`, `docs/MASTER_PLAN.md`, `docs/STATUS.md`.
 
-## Session & ticket flow
-- **Session start:** Read board (issue #1), run `python3 tools/ledger.py --open`, record new owner asks (`--add` or `docs/inbox/`), then resume or claim a Ready ticket (`/claim <agent> t/<id>-<slug>` on the ticket issue). Details: [docs/COORDINATION.md](docs/COORDINATION.md).
-- **Ticket Plan line:** every open ticket carries `Plan: <system> > <feature> · phase <n>` (owner 21 Dec 2026); `coord.py audit` flags tickets without it. Rule: [docs/COORDINATION.md](docs/COORDINATION.md) section 3b.
-- **Branches & PRs:** One ticket, one branch `t/<id>-<slug>`, one worktree. PR needs `Closes #<ticket>`, `Ledger: <id>`, `Agent: <name>`, hash change/reason, and `.github/pull_request_template.md`. Comment done/left on the ticket at session end.
-- **Tests & CI:** Run only tests for touched files (`node test_<name>.js` or `dotnet test`), never `node run_tests.js` locally. Tiers: `quick`, `full`, `browser` (`ui`), `release`. Read only pass/fail summary or last 20 lines on failure.
-- **Port rules (`GODOT_PLAN.md` §7):** Port first, one module per ticket, lockstep parity diff in every port PR.
-- **Reference:** JS file map, tools, builds, and budgets live in [docs/AGENT_OPS.md](docs/AGENT_OPS.md).
+## Session and ticket flow
+- **Session start:** read the board (issue #1), run `python3 tools/ledger.py --open`, record new owner asks (`--add` or
+  `docs/inbox/`), then resume your ticket or claim a Ready ticket (`/claim <agent> t/<id>-<slug>` on its issue). Details:
+  [docs/COORDINATION.md](docs/COORDINATION.md).
+- **Branches and PRs:** one ticket, one branch `t/<id>-<slug>`, one worktree. A PR needs `Closes #<ticket>`,
+  `Ledger: <id>`, `Agent: <name>`, the seed-7 state hash before and after where game state applies, and the template.
+  Comment done and left on the ticket at session end.
+- **Tests and CI:** run only tests for touched files: `dotnet test sim/LongCentury.Tests --filter
+  "FullyQualifiedName~<Name>Tests"` for C# and `godot --headless --path godot --script res://tests/<name>_test.gd` for
+  Godot. Never run the whole suite locally. Tiers: `quick`, `full`, `ui`, `release`. Read only the pass/fail summary or
+  the last 20 lines on failure.
+- **State pins:** `tools/state_core_hash_cs.txt` must stay in step with the C# state hash; state the seed-7 hash before
+  and after in the PR when the ticket says state may change.
 
-## Source & token rules
-- Never `cat`, grep-dump, or read whole `src/*.js` files. Use `python3 tools/fn.py <name> [file]` or `grep -n` + short line ranges. Keep new lines under 300 chars and files under 600 lines.
-- Target under 40 tool calls per ticket; split oversized tickets first. Briefs ~300 words; read plans by section; at most one screenshot per UI review; start a fresh small agent rather than resuming a large one.
-- Report format (100–150 words): commit, observed result with numbers, tests run, first remaining risk.
+## Source and token rules
+- Read only the files the ticket names and the sections you need. Use `grep -n` or `python3 tools/fn.py <name>` when
+  helpful, then read a short line range; never dump a whole file. Keep new lines under 300 characters and files under
+  600 lines.
+- Target under 40 tool calls per ticket; split oversized tickets first. Briefs about 300 words; read plans by section;
+  at most one screenshot per UI review; start a fresh small agent rather than resuming a large one.
+- Report format (100-150 words): commit, observed result with numbers, tests run, first remaining risk.
 
 ## Shared rules for every agent (B102, #627)
 Claude, OpenCode, and Gemini (`GEMINI.md`) follow these rules:
