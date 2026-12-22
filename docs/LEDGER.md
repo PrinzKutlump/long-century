@@ -553,3 +553,4 @@ Rules: docs/DEV_WORKFLOW.md section 'Feature ledger'. Done rows stay forever for
 | B523 | Colour-blind palette applied to map owner colours (UI5c, follow-on to B388 and B389) | unverified | from planner, 21 Dec 2026, coordinator note (B128) |  |
 | B524 | Difficulty and palette choices survive a settings round trip (UI5d) | unverified | from planner, 21 Dec 2026, coordinator note |  |
 | B525 | OpenCode pre-push checklist: Local line, ledger check, id comparison rule (#1886) | unverified | from planner, 21 Dec 2026, coordinator note |  |
+| B555 | Coordination: a claimed ticket whose PR already merged is not released as stale by the hourly stale job | unverified | from planner, 22 Dec 2026 (PR 1928, follow-up to #1757) |  |
