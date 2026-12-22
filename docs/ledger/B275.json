@@ -1,6 +1,8 @@
 {
  "id": "B275",
  "ask": "GD39: prove the 38 theatre.js names have C# counterparts (read-only, docs/audit/THEATRE_PROOF.md)",
- "status": "unverified",
- "note": "from planner, port sweep 13 Dec 2026, ticket #1344"
+ "status": "done",
+ "note": "ticket #1351 closed completed (merged) | from planner, port sweep 13 Dec 2026, ticket #1344",
+ "done": "2026-12-22",
+ "nosrc": true
 }

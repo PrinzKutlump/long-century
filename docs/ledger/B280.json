@@ -1,6 +1,8 @@
 {
  "id": "B280",
  "ask": "GD44: prove the 15 names in the small JS files have C# counterparts (read-only)",
- "status": "unverified",
- "note": "from planner, port sweep 13 Dec 2026, ticket #1349"
+ "status": "done",
+ "note": "ticket #1351 closed completed (merged) | from planner, port sweep 13 Dec 2026, ticket #1349",
+ "done": "2026-12-22",
+ "nosrc": true
 }

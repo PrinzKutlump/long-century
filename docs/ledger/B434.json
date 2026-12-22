@@ -1,6 +1,8 @@
 {
  "id": "B434",
  "ask": "Draft specs for the 15 needs-spec gameplay tickets (DEM1, DEM3, DEM4, POL4, POL5, AI3, FIN3); docs/specs/",
- "status": "unverified",
- "note": "from coordinator note 21 Dec 2026"
+ "status": "done",
+ "note": "ticket #1616 closed completed (merged) | from coordinator note 21 Dec 2026",
+ "done": "2026-12-22",
+ "nosrc": true
 }

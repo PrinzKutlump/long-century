@@ -1,6 +1,8 @@
 {
  "id": "B476",
  "ask": "Owner (21 Dec 2026, decision card): keep the four planned changes (turn order H1b, AI building evaluator AI2a, bond interest FIN2b, tech prerequisites RES2c) and re-pin seed 7 to the C# month-1200 hash; JS parity holds only up to month 522",
- "status": "unverified",
- "note": "planner thread 21 Dec 2026, gate H5 #1438; evidence on #1438"
+ "status": "done",
+ "note": "ticket #1709 closed completed (merged) | planner thread 21 Dec 2026, gate H5 #1438; evidence on #1438",
+ "done": "2026-12-22",
+ "nosrc": true
 }

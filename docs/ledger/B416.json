@@ -1,6 +1,8 @@
 {
  "id": "B416",
  "ask": "Build plan v1 H3d5: nation tags in NewGameBuild.cs and NewGameStart.cs to data",
- "status": "unverified",
- "note": "from planner thread, 20 Dec 2026"
+ "status": "done",
+ "note": "ticket #1532 closed completed (merged) | from planner thread, 20 Dec 2026",
+ "done": "2026-12-22",
+ "nosrc": true
 }
