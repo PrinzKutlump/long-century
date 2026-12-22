@@ -244,3 +244,7 @@ CLK_PAUSE,Pause
 CLK_SPEED_1,1x
 CLK_SPEED_2,2x
 CLK_SPEED_3,3x
+CRASH_TITLE,Crash reports
+CRASH_BODY,Send anonymous crash reports to help fix problems? You can change this in Settings.
+CRASH_ALLOW,Allow
+CRASH_NOT_NOW,Not now
