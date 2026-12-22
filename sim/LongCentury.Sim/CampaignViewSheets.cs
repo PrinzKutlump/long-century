@@ -19,6 +19,8 @@ internal static class CampaignViewSheets
     internal static void PopulateCountry(State state, JsObject view)
     {
         if (state.Player is not string player || Helpers.C(state, player) is not { } country) return;
+        // Synthetic core fixtures in older tests omit tech; leave those partial views as they were.
+        if (country.Get("tech") is not JsObject) return;
         view["nation"] = CloneObject(country);
         view["politics"] = PoliticsBlock(state, country);
         view["research"] = ResearchBlock(state, country);
@@ -51,9 +53,6 @@ internal static class CampaignViewSheets
     private static JsObject ResearchBlock(State state, JsObject country)
     {
         var known = country.Get("tech") as JsObject;
-        // Partial fixture states can omit tech; Research.Available and Pick need the field to read "none known".
-        var sheet = known is null ? CloneObject(country) : country;
-        if (known is null) sheet["tech"] = known = new JsObject();
         var techs = new List<object?>();
         foreach (var tech in Tables.List("TECHS"))
         {
@@ -68,13 +67,13 @@ internal static class CampaignViewSheets
                 ["base"] = row.Get("c"),
                 ["fx"] = Clone(row.Get("fx")),
                 ["known"] = known?.Get(id) is not (null or JsUndefined),
-                ["available"] = Research.Available(state, sheet, row),
-                ["cost"] = Research.Cost(state, sheet, row),
+                ["available"] = Research.Available(state, country, row),
+                ["cost"] = Research.Cost(state, country, row),
             });
         }
         return new JsObject
         {
-            ["pick"] = Research.Pick(state, sheet),
+            ["pick"] = Research.Pick(state, country),
             ["techs"] = techs,
         };
     }

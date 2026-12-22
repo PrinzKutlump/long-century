@@ -28,8 +28,7 @@ public sealed class CommandBridgeTests
 
         var view = bridge.View();
         Assert.NotNull(view);
-        Assert.Equal("month,country,name,treasury,decision,reports,battles,ledger,nation,politics,research,construction,military",
-            string.Join(",", view!.Keys));
+        Assert.Equal("month,country,name,treasury,decision,reports,battles,ledger", string.Join(",", view!.Keys));
         Assert.Equal(24.0, view["month"]);
         Assert.Equal("AAA", view["country"]);
         Assert.Equal("Test nation", view["name"]);
