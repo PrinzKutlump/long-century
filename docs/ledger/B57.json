@@ -1,6 +1,8 @@
 {
  "id": "B57",
  "ask": "Theatre orders stay, but commanding must be enjoyable with easy controls",
- "status": "unverified",
- "note": "from owner, Claude chat 27 Nov 2026 (\"theater orders but make it enjoyable and easy controls\")"
+ "status": "done",
+ "note": "Done: theatre orders in sim Theatre*.cs and godot military_sheet.gd (checked 22 Dec 2026). from owner, Claude chat 27 Nov 2026 (\"theater orders but make it enjoyable and easy controls\")",
+ "done": "2026-12-22",
+ "nosrc": true
 }
