@@ -27,6 +27,25 @@ Legend: ✔ built · ◐ partly built · ○ planned, not started · ? needs des
 
 The port tickets GD0–GD31 are listed in GODOT_PLAN §8; the post-parity tickets GD101–GD112 in GODOT_TICKET_MAP §2. How the wave and stage lists in §2 map to this: §2 is the JS order of work and is kept as a **JS reference** record. Its tickets reach Godot through [GODOT_TICKET_MAP.md](GODOT_TICKET_MAP.md); for example Stage A (stable base) becomes GD1, GD2, GD17 and GD25, Stage B (daily clock, living map, modern UI) becomes GD3–GD5, GD18–GD24, GD28 and GD101, and Stages D–I become GD103–GD112.
 
+### 0.1 Playable first (owner, 22 Dec 2026, B591, #2071)
+
+This comes before every other row in this file. The simulation is ported, but on 22 Dec 2026 the Godot game could not be played: the screens were not connected, the first event card stopped the clock and there was no save.
+
+| Step | What the player gets | Tickets | Ledger |
+|---|---|---|---|
+| 1 | Choose a nation on New game | #2072, #2073 | B584 |
+| 2 | Every finished screen opens, with live data | #2074, #2075, #2077 | B585 |
+| 3 | Event choices work; date and money are live | #2076 | B586 |
+| 4 | Taxes, spending, war, mobilising and reforms | #2078 to #2082 | B587 |
+| 5 | Live map: owner colours, armies, buildings, tap a province, no blank provinces | #2083 to #2085 | B588 |
+| 6 | Save, load, autosave, Continue | #2086, #2087 | B589 |
+| 7 | Sound effects (music stays after 1.0) | #2088 | B590 |
+| Finish line | The owner plays the Ottomans from 1836 to 1846 on the phone without help | #2089 | B591 |
+
+A ticket here is done only when a player can reach the feature in the running game, with a screenshot in the PR for screens.
+
+**On hold until the finish line is passed:** new systems (religion, bonds, bills, tariff and tax reworks, technology spread, interest groups, AI evaluator wiring, newspaper page, year-end review, progression), speed work (SPD5, TS3 to TS9, #1402) and deleting the old JavaScript game (JR4, JR5, JR7, JR9, JR12 to JR14, TIDY-C6). These tickets carry the label `hold:playable-first` together with `paused:port-first`, which stops claims. To end the hold, remove both labels from every ticket that has the first one. Tariffs still change by bill only (#2017), so the tariff rate cannot be changed by the player until then.
+
 ## 1. Where the game stands
 
 Built and working in the **JS reference** on `main` (frozen 5 Dec 2026; this is what Godot must match): 62 playable nations (77 with dormant ones) from January 1836 to 1936, one month per turn, on a 184-province map; same rules for every nation; economy with production, markets, trade, railways, debt and default; society, research, modernisation programmes (Tanzimat); politics and reforms; theatre war with infantry, cavalry and artillery, mobilisation, generals, supply; naval interception and blockade; 104 events and 79 dispatches; Build mode and the Works board; autosave and save slots in IndexedDB; flags for every nation; the £100 million cheat; era sound cues; a web build (JS reference only); the coordination system (board, claims, ledger checks).
