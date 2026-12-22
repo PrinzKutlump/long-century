@@ -218,6 +218,7 @@ def main():
                        ("tag", "name", "owner", "owner_tag", "sim", "terrain", "centre")}
                       for record in records],
         "palette": palette,
+        "owner_tags": ["", *countries.keys(), ""],
     }, separators=(",", ":")))
     terrain = {record["tag"]: {"terrain": record["terrain"], "neighbour": record["neighbour"],
                                "sim": record["sim"], "owner": record["owner_tag"]}
