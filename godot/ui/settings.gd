@@ -12,9 +12,11 @@ const BASE_FONT_SIZE := 16
 const TEXT_SCALES: Array[float] = [0.9, 1.0, 1.12, 1.25, 1.5]
 const TEXT_KEYS := ["UI_SMALL", "UI_MEDIUM", "UI_LARGE", "UI_TEXT_125", "UI_TEXT_150"]
 const CREDIT_TEXT := "Historical boundaries: Cliopatria, Seshat Global History Databank, CC BY 4.0 (doi:10.1038/s41597-025-04516-9)."
+const CRASH_REPORT = preload("res://crash_report.gd")
 
 var _sound_on := true
 var _text_scale := 1.0
+var crash_settings_path := CRASH_REPORT.SETTINGS_PATH
 var exec_command: Callable
 var _test_build := OS.is_debug_build()
 var _cheat_uses := 0
@@ -67,6 +69,7 @@ func _build() -> void:
 	rows.add_child(_sound_row())
 	rows.add_child(_text_row())
 	rows.add_child(_palette_row())
+	rows.add_child(_crash_row())
 	rows.add_child(_credit_row())
 	if OS.is_debug_build() and _test_build and exec_command.is_valid():
 		rows.add_child(_cheat_row())
@@ -139,6 +142,37 @@ func _palette_row() -> VBoxContainer:
 		button.pressed.connect(_set_palette.bind(choice[0]))
 		row.add_child(button)
 	return column
+
+
+func _crash_row() -> HBoxContainer:
+	var row := HBoxContainer.new()
+	var label := Label.new()
+	label.text = tr("CRASH_SETTINGS")
+	label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	row.add_child(label)
+	var toggle := CheckButton.new()
+	toggle.name = "CrashReportsToggle"
+	toggle.button_pressed = _crash_allowed()
+	toggle.custom_minimum_size = Vector2(44, 44)
+	toggle.toggled.connect(_set_crash_allowed)
+	row.add_child(toggle)
+	return row
+
+
+func _crash_allowed() -> bool:
+	var config := ConfigFile.new()
+	if config.load(crash_settings_path) != OK:
+		return false
+	return bool(config.get_value("crash", "allowed", false))
+
+
+func _set_crash_allowed(enabled: bool) -> void:
+	var config := ConfigFile.new()
+	config.load(crash_settings_path)
+	config.set_value("crash", "allowed", enabled)
+	config.set_value("crash", "has_choice", true)
+	config.save(crash_settings_path)
 
 
 func _set_palette(palette_name: String) -> void:
