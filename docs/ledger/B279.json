@@ -1,6 +1,8 @@
 {
  "id": "B279",
  "ask": "GD43: prove the 15 build.js, modern.js and politics.js names have C# counterparts (read-only)",
- "status": "unverified",
- "note": "from planner, port sweep 13 Dec 2026, ticket #1348"
+ "status": "done",
+ "note": "ticket #1351 closed completed (merged) | from planner, port sweep 13 Dec 2026, ticket #1348",
+ "done": "2026-12-22",
+ "nosrc": true
 }

@@ -1,6 +1,8 @@
 {
  "id": "B290",
  "ask": "Month speed rule (owner card 14 Dec 2026 06:58 UTC, 'Merge slices, finish port at 2x'): C# campaign month within 2.0x of the JS month on the same box, both numbers reported; the rest to 1.0x is a post-port hardening ticket. Replaces the 1.0x rule. Splits #1369-#1371 (parent #1274)",
- "status": "unverified",
- "note": "from owner via coordinator, 14 Dec 2026; 1.0x rule replaced by 2.0x the same day"
+ "status": "done",
+ "note": "ticket #1374 closed completed (2.0x rule) | from owner via coordinator, 14 Dec 2026; 1.0x rule replaced by 2.0x the same day",
+ "done": "2026-12-22",
+ "nosrc": true
 }

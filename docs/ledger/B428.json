@@ -1,6 +1,8 @@
 {
  "id": "B428",
  "ask": "Retire Codex as an active worker: docs and labels say Codex builds code; remove it from roles, prompts and rules (owner, 20 Dec 2026: Codex will not do anything now)",
- "status": "unverified",
- "note": "from owner via coordinator, 20 Dec 2026"
+ "status": "done",
+ "note": "ticket #1553 closed completed (merged) | from owner via coordinator, 20 Dec 2026",
+ "done": "2026-12-22",
+ "nosrc": true
 }
