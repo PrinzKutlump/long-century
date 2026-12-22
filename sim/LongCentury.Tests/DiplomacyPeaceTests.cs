@@ -1,0 +1,258 @@
+#nullable enable
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using LongCentury.Sim;
+using Xunit;
+
+namespace LongCentury.Tests;
+
+public sealed class DiplomacyPeaceTests
+{
+    [Fact]
+    public void PeaceTermsListsGoalFirstThenStandardTerms()
+    {
+        var (state, war, _, _) = MakeWar();
+        var side1 = Diplomacy.PeaceTerms(state, war, 1);
+        Assert.Equal("goal", Js.Str(side1[0].Get("key")));
+        Assert.Equal(20.0, Js.Num(side1[0].Get("cost")));
+        Assert.Equal("The war goal: humiliate", Js.Str(side1[0].Get("n")));
+        Assert.Equal("reps", Js.Str(side1[^2].Get("key")));
+        Assert.Equal(18.0, Js.Num(side1[^2].Get("cost")));
+        Assert.Equal("Reparations: a quarter of their income for 5 years", Js.Str(side1[^2].Get("n")));
+        Assert.Equal("hum", Js.Str(side1[^1].Get("key")));
+        Assert.Equal(12.0, Js.Num(side1[^1].Get("cost")));
+        Assert.Equal("Humiliate them: prestige changes hands", Js.Str(side1[^1].Get("n")));
+        var side2 = Diplomacy.PeaceTerms(state, war, 2);
+        Assert.DoesNotContain(side2, term => Js.Str(term.Get("key")) == "goal");
+        Assert.Equal("reps", Js.Str(side2[^2].Get("key")));
+        Assert.Equal("hum", Js.Str(side2[^1].Get("key")));
+    }
+
+    [Fact]
+    public void PeaceTermsListsOccupiedProvinceAndExcludesGoalProvince()
+    {
+        var (state, war, att, def) = MakeWar("conquer");
+        var province = state.PList.First(p => Js.StrictEquals(p.Get("o"), def));
+        province["ctl"] = att;
+        var goal = (JsObject)war["goal"]!;
+        goal["prov"] = province.Get("id");
+        var side1 = Diplomacy.PeaceTerms(state, war, 1);
+        Assert.Equal("goal", Js.Str(side1[0].Get("key")));
+        Assert.Equal("The war goal: take a province: " + province.Get("n"), Js.Str(side1[0].Get("n")));
+        Assert.DoesNotContain(side1, term => Js.Str(term.Get("key")) == "prov" + Js.Str(province.Get("id")));
+        goal["prov"] = null;
+        var terms = Diplomacy.PeaceTerms(state, war, 1);
+        Assert.Equal("prov" + Js.Str(province.Get("id")), Js.Str(terms[1].Get("key")));
+        Assert.Equal("prov", Js.Str(terms[1].Get("k")));
+        Assert.Equal(province.Get("id"), terms[1].Get("id"));
+        Assert.Equal("Take " + province.Get("n"), Js.Str(terms[1].Get("n")));
+        var occupied = state.PList.Count(p => Js.Truthy(p.Get("o")) && Js.StrictEquals(p.Get("o"), def) &&
+            Js.StrictEquals(p.Get("ctl"), att));
+        Assert.Equal(1, occupied);
+    }
+
+    [Fact]
+    public void JudgePeaceDealExplainsEmptyCostlyOverLimitAndAccepted()
+    {
+        var (state, war, _, def) = MakeWar("humble", 10);
+        state.G["t"] = 0.0;
+        war["start"] = 0.0;
+        var opponent = Country(state, def);
+        opponent["we"] = 0.0;
+        var empty = Diplomacy.JudgePeaceDeal(state, war, 1, Array.Empty<string>());
+        Assert.False(Js.Truthy(empty.Get("ok")));
+        Assert.Equal("Choose at least one term.", Js.Str(empty.Get("why")));
+        Assert.Equal(0.0, Js.Num(empty.Get("cost")));
+        Assert.Equal(10.0, Js.Num(empty.Get("sc")));
+        Assert.Equal(7.0, Js.Num(empty.Get("lim")));
+        Assert.Equal(0.0, Js.Num(empty.Get("n")));
+        var costly = Diplomacy.JudgePeaceDeal(state, war, 1, new[] { "hum" });
+        Assert.False(Js.Truthy(costly.Get("ok")));
+        Assert.Equal("We have 10 war score; these terms cost 12.", Js.Str(costly.Get("why")));
+        war["ws"] = 20.0;
+        var over = Diplomacy.JudgePeaceDeal(state, war, 1, new[] { "reps" });
+        Assert.False(Js.Truthy(over.Get("ok")));
+        Assert.Equal($"{opponent.Get("n")} will not accept more than about 14 in terms.", Js.Str(over.Get("why")));
+        war["ws"] = 100.0;
+        var accepted = Diplomacy.JudgePeaceDeal(state, war, 1, new[] { "hum" });
+        Assert.True(Js.Truthy(accepted.Get("ok")));
+        Assert.Equal($"{opponent.Get("n")} would accept.", Js.Str(accepted.Get("why")));
+        Assert.Equal(12.0, Js.Num(accepted.Get("cost")));
+        Assert.Equal(100.0, Js.Num(accepted.Get("sc")));
+        Assert.Equal(70.0, Js.Num(accepted.Get("lim")));
+        Assert.Equal(1.0, Js.Num(accepted.Get("n")));
+    }
+
+    [Fact]
+    public void ApplyPeaceDealAppliesReparationsHumiliationAndSphere()
+    {
+        var (state, war, att, def) = MakeWar("humble", 12);
+        state.G["t"] = 10.0;
+        state.G["dealsN"] = 0.0;
+        var attacker = Country(state, att);
+        var defender = Country(state, def);
+        attacker["pres"] = 10.0;
+        defender["pres"] = 5.0;
+        var thirdTag = state.Nations.Keys.First(tag => tag != att && tag != def &&
+            Js.Truthy(Country(state, tag).Get("alive")));
+        var third = Country(state, thirdTag);
+        third["sphere"] = def;
+        third["overlord"] = def;
+        var results = Diplomacy.ApplyPeaceDeal(state, war, 1, new[] { "hum", "reps", "sphere" });
+        Assert.Equal(new[] { "reparations", "humiliation", "sphere ended" }, results);
+        Assert.Equal(18.0, Js.Num(attacker["pres"]));
+        Assert.Equal(0.0, Js.Num(defender["pres"]));
+        Assert.Equal(1.0, Js.Num(state.G["dealsN"]));
+        var owes = (List<object?>)defender["owes"]!;
+        Assert.Single(owes);
+        var agreement = (JsObject)owes[0]!;
+        Assert.Equal(att, Js.Str(agreement.Get("to")));
+        Assert.Equal(Canon.Write(Tables.Get("REPS_SHARE")), Canon.Write(agreement.Get("share")));
+        Assert.Equal(70.0, Js.Num(agreement.Get("until")));
+        Assert.Null(third.Get("sphere"));
+        Assert.Null(third.Get("overlord"));
+        Assert.DoesNotContain(war, (List<object?>)state.G["wars"]!);
+    }
+
+    [Fact]
+    public void ApplyPeaceDealTakesOccupiedProvinceAndRenamesResult()
+    {
+        var (state, war, att, def) = MakeWar("humble", 12);
+        var province = state.PList.First(p => Js.StrictEquals(p.Get("o"), def));
+        province["ctl"] = att;
+        var name = Js.Str(province.Get("n"));
+        var key = "prov" + Js.Str(province.Get("id"));
+        var results = Diplomacy.ApplyPeaceDeal(state, war, 1, new[] { key });
+        Assert.Equal(new[] { name + " taken" }, results);
+        Assert.Equal(att, Js.Str(province.Get("o")));
+        Assert.DoesNotContain(war, (List<object?>)state.G["wars"]!);
+    }
+
+    [Fact]
+    public void OfferPeaceEnforceRefusesBelowNeedThenEndsWar()
+    {
+        var (state, war, att, def) = MakeWar("humble", 19);
+        var refused = Diplomacy.OfferPeace(state, war, "enforce");
+        Assert.False(Js.Truthy(refused.Get("ok")));
+        Assert.Equal("They refuse: we need war score 20, we have 19.", Js.Str(refused.Get("txt")));
+        Assert.Contains(war, (List<object?>)state.G["wars"]!);
+        war["ws"] = 20.0;
+        var accepted = Diplomacy.OfferPeace(state, war, "enforce");
+        Assert.True(Js.Truthy(accepted.Get("ok")));
+        Assert.Equal("They accept our terms.", Js.Str(accepted.Get("txt")));
+        Assert.DoesNotContain(war, (List<object?>)state.G["wars"]!);
+        var history = (JsObject)Country(state, att)["lastWar"]!;
+        Assert.Equal("won", Js.Str(((JsObject)history[def]!).Get("res")));
+    }
+
+    [Fact]
+    public void OfferPeaceWhiteDealConcedeAndUnknownKinds()
+    {
+        var (state, war, _, _) = MakeWar("humble", -15);
+        var refused = Diplomacy.OfferPeace(state, war, "white");
+        Assert.False(Js.Truthy(refused.Get("ok")));
+        Assert.Equal("They think they are winning.", Js.Str(refused.Get("txt")));
+        war["start"] = -25.0;
+        var white = Diplomacy.OfferPeace(state, war, "white");
+        Assert.True(Js.Truthy(white.Get("ok")));
+        Assert.Equal("Peace is made on the old borders.", Js.Str(white.Get("txt")));
+        Assert.DoesNotContain(war, (List<object?>)state.G["wars"]!);
+
+        var (s2, w2, _, _) = MakeWar("humble", 0);
+        var empty = Diplomacy.OfferPeace(s2, w2, "deal", Array.Empty<string>());
+        Assert.False(Js.Truthy(empty.Get("ok")));
+        Assert.Equal("Choose at least one term.", Js.Str(empty.Get("txt")));
+        w2["ws"] = 100.0;
+        var deal = Diplomacy.OfferPeace(s2, w2, "deal", new[] { "hum" });
+        Assert.True(Js.Truthy(deal.Get("ok")));
+        Assert.Equal("Peace is signed: humiliation.", Js.Str(deal.Get("txt")));
+        Assert.DoesNotContain(w2, (List<object?>)s2.G["wars"]!);
+
+        var (s3, w3, _, _) = MakeWar("humble", 0);
+        var concede = Diplomacy.OfferPeace(s3, w3, "concede");
+        Assert.True(Js.Truthy(concede.Get("ok")));
+        Assert.Equal("We concede.", Js.Str(concede.Get("txt")));
+        Assert.DoesNotContain(w3, (List<object?>)s3.G["wars"]!);
+
+        var (s4, w4, _, _) = MakeWar("humble", 0);
+        var unknown = Diplomacy.OfferPeace(s4, w4, "bogus");
+        Assert.False(Js.Truthy(unknown.Get("ok")));
+        Assert.Equal("?", Js.Str(unknown.Get("txt")));
+        Assert.Contains(w4, (List<object?>)s4.G["wars"]!);
+    }
+
+    [Fact]
+    public void PeaceMonthCountsStalemateOncePerMonthAndEndsAtSix()
+    {
+        var (state, war, att, def) = MakeWar("humble", 0);
+        Country(state, att)["we"] = 70.0;
+        Country(state, def)["we"] = 70.0;
+        state.G["t"] = 18.0;
+        war["start"] = 0.0;
+        Diplomacy.PeaceMonth(state);
+        Assert.Equal(1.0, Js.Num(war.Get("stalemate")));
+        Assert.Equal(18.0, Js.Num(war.Get("lastStalemateMonth")));
+        Assert.Contains(war, (List<object?>)state.G["wars"]!);
+        Diplomacy.PeaceMonth(state);
+        Assert.Equal(1.0, Js.Num(war.Get("stalemate")));
+        for (var month = 19; month <= 23; month++)
+        {
+            state.G["t"] = (double)month;
+            Diplomacy.PeaceMonth(state);
+        }
+        Assert.DoesNotContain(war, (List<object?>)state.G["wars"]!);
+    }
+
+    [Fact]
+    public void PeaceMonthAddsOccupationScoreAndAiTakesGoal()
+    {
+        var (state, war, att, def) = MakeWar("conquer", 99.5);
+        var province = state.PList.First(p => Js.StrictEquals(p.Get("o"), def));
+        ((JsObject)war["goal"]!)["prov"] = province.Get("id");
+        province["ctl"] = att;
+        state.G["t"] = 0.0;
+        war["start"] = 0.0;
+        Diplomacy.PeaceMonth(state);
+        Assert.Equal(100.0, Js.Num(war.Get("ws")));
+        Assert.Contains(war, (List<object?>)state.G["wars"]!);
+
+        var (aiState, aiWar, aiAtt, aiDef) = MakeWar("humble", 20, ai: true);
+        ((JsObject)aiWar["goal"]!)["hist"] = true;
+        aiState.G["t"] = 0.0;
+        aiWar["start"] = 0.0;
+        Diplomacy.PeaceMonth(aiState);
+        Assert.DoesNotContain(aiWar, (List<object?>)aiState.G["wars"]!);
+        Assert.Equal(1.0, Js.Num(aiState.G["dealsN"]));
+        Assert.Equal(0.0, Js.Num(aiState.G["t"]));
+        var history = (JsObject)Country(aiState, aiAtt)["lastWar"]!;
+        Assert.Equal("won", Js.Str(((JsObject)history[aiDef]!).Get("res")));
+    }
+
+    private static JsObject Country(State state, string tag) => (JsObject)state.Nations[tag]!;
+
+    private static string FirstAlive(State state, string except) => state.Nations.Keys.First(tag =>
+        tag != except && Js.Truthy(Country(state, tag).Get("alive")));
+
+    private static (State State, JsObject War, string Att, string Def) MakeWar(
+        string goalKey = "humble", double ws = 0, bool ai = false)
+    {
+        var state = ai ? State.NewGame(7, null) : State.NewGame(7);
+        var att = state.Player ?? FirstAlive(state, "");
+        var def = FirstAlive(state, att);
+        foreach (var (_, value) in state.Nations) ((JsObject)value!)["sphere"] = null;
+        var war = new JsObject
+        {
+            ["id"] = "w900",
+            ["att"] = new List<object?> { att },
+            ["def"] = new List<object?> { def },
+            ["goal"] = new JsObject { ["k"] = goalKey, ["tag"] = def, ["hist"] = false },
+            ["ws"] = ws,
+            ["start"] = (double)state.T,
+        };
+        ((List<object?>)state.G["wars"]!).Add(war);
+        ((List<object?>)Country(state, att)["war"]!).Add("w900");
+        ((List<object?>)Country(state, def)["war"]!).Add("w900");
+        return (state, war, att, def);
+    }
+}
