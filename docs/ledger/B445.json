@@ -1,6 +1,8 @@
 {
  "id": "B445",
  "ask": "SPD9 TheatreMonth and Money.MoneyMonth (#1632): C# month speed toward 1.0x of JS (split of #1402, B303)",
- "status": "unverified",
- "note": "from planner, 21 Dec 2026"
+ "status": "done",
+ "note": "ticket #1632 closed completed (merged) | from planner, 21 Dec 2026",
+ "done": "2026-12-22",
+ "nosrc": true
 }

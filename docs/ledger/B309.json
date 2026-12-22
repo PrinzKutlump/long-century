@@ -1,6 +1,8 @@
 {
  "id": "B309",
  "ask": "Owner decisions Q1-Q11 on game-dev plan (issue #1417, 19 Dec 2026): evaluator decides builds and budget; 415 provinces before 1.0; religion in 1.0; laws by bills and votes; bonds and creditor control; tech prerequisites; auto-advance stops at events; event card stop; ads outside the map only; hard AI horizon; only 1836 start",
- "status": "unverified",
- "note": "from owner #1417, 19 Dec 2026"
+ "status": "done",
+ "note": "ticket #1525 closed completed (merged) | from owner #1417, 19 Dec 2026",
+ "done": "2026-12-22",
+ "nosrc": true
 }
