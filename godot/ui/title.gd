@@ -7,6 +7,10 @@ const SETTINGS_SCENE = preload("res://ui/settings.tscn")
 const ENGLISH = preload("res://ui/strings.en.translation")
 const PAGE_WIDTH := 560.0
 const TOUCH_SIZE := Vector2(140, 44)
+const TIP_KEYS := [
+	"TIP_01", "TIP_02", "TIP_03", "TIP_04", "TIP_05", "TIP_06",
+	"TIP_07", "TIP_08", "TIP_09", "TIP_10", "TIP_11", "TIP_12",
+]
 
 var _settings: Node
 var _exec_command: Callable
@@ -34,13 +38,17 @@ func _ready() -> void:
 	var center := CenterContainer.new()
 	margin.add_child(center)
 	var page := VBoxContainer.new()
-	page.custom_minimum_size = Vector2(PAGE_WIDTH, 0)
-	page.add_theme_constant_override("separation", 10)
+	var page_width := minf(PAGE_WIDTH, maxf(1.0, get_viewport_rect().size.x - 32.0))
+	page.custom_minimum_size = Vector2(page_width, 0)
+	page.add_theme_constant_override("separation", 6)
 	center.add_child(page)
 	page.add_child(_label("Kicker", "UI_TITLE_KICKER", true))
-	page.add_child(_label("Heading", "UI_TITLE", false, 44))
+	page.add_child(_label("Heading", "UI_TITLE", true, 44))
 	page.add_child(_label("Subtitle", "UI_TITLE_SUBTITLE"))
 	page.add_child(_label("Intro", "UI_TITLE_INTRO", true))
+	var tip := _label("Tip", _pick_tip_key(), true)
+	tip.add_theme_font_size_override("font_size", 12)
+	page.add_child(tip)
 	var buttons := HBoxContainer.new()
 	buttons.alignment = BoxContainer.ALIGNMENT_CENTER
 	buttons.add_theme_constant_override("separation", 12)
@@ -59,6 +67,12 @@ func _label(node_name: String, key: String, wrap := false, font_size := 0) -> La
 	if font_size > 0:
 		label.add_theme_font_size_override("font_size", font_size)
 	return label
+
+
+func _pick_tip_key() -> String:
+	var rng := RandomNumberGenerator.new()
+	rng.seed = Time.get_ticks_usec()
+	return TIP_KEYS[rng.randi_range(0, TIP_KEYS.size() - 1)]
 
 
 func _button(node_name: String, key: String, action: Callable) -> Button:
