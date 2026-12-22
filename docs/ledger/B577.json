@@ -1,6 +1,8 @@
 {
  "id": "B577",
  "ask": "Ticket #2053 CI1: stop comment storms from queuing coord and dispatch runs (22 Dec 2026)",
- "status": "unverified",
- "note": "from owner coordinator, queue report 22 Dec 2026"
+ "status": "done",
+ "note": "done 22 Dec 2026: issue #2053 closed by merged PR #2054 (test or tooling work on main). from owner coordinator, queue report 22 Dec 2026",
+ "done": "2026-12-22",
+ "nosrc": true
 }

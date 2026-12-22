@@ -1,6 +1,8 @@
 {
  "id": "B539",
  "ask": "Ticket #1942 TEST-TechPrereqs: pin tests for one file (pool filler, 22 Dec 2026)",
- "status": "unverified",
- "note": "from planner, coordinator pool request 22 Dec 2026"
+ "status": "done",
+ "note": "done 22 Dec 2026: issue #1942 closed by merged PR #1971 (test or tooling work on main). from planner, coordinator pool request 22 Dec 2026",
+ "done": "2026-12-22",
+ "nosrc": true
 }
