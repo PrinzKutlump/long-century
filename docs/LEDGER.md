@@ -606,3 +606,5 @@ Rules: docs/DEV_WORKFLOW.md section 'Feature ledger'. Done rows stay forever for
 | B576 | Ticket #1997 TEST-check_century: pin tests for one tool (pool filler, 22 Dec 2026) | unverified | from planner, coordinator pool request 22 Dec 2026 |  |
 | B577 | Ticket #2053 CI1: stop comment storms from queuing coord and dispatch runs (22 Dec 2026) | unverified | from owner coordinator, queue report 22 Dec 2026 |  |
 | B578 | Harden province-owner counter (Interlocked) and publish Techs table only when complete; resume failure message names field and counter (#2052 follow-up) | unverified | from coordinator, 22 Dec, #2052 |  |
+| B579 | Ticket #2062 TEST-War: add lookup and hostility cases from closed #2030 (22 Dec 2026) | unverified | from coordinator, dup-closing pass 22 Dec |  |
+| B580 | Ticket #2063 TEST-EventsFormation: add Famine and Unify cases from closed #2038 (22 Dec 2026) | unverified | from coordinator, dup-closing pass 22 Dec |  |
