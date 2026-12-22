@@ -16,6 +16,13 @@ const OVERVIEW_DETAIL := 3.0  # below this zoom (x fit) the coloured overview st
 var picker := Picker.new()
 var province_index: Array
 var static_map_bytes := 0
+var _owner_by_tag := {}
+var _unowned := 0
+var _shapes_by_sim := {}
+var _owners_ready := false
+var _batch_owners := false
+var _batch_fill := PackedInt32Array()
+var _overview_dirty := false
 
 var map_rect := ColorRect.new()
 var land := LAND.new()
@@ -54,6 +61,7 @@ func _ready() -> void:
 	var image := texture.get_image()
 	picker.decode(image)
 	province_index = metadata.provinces
+	_index_shapes(metadata)
 	var vector = JSON.parse_string(FileAccess.get_file_as_string(MAP_DIR + "vector.json"))
 	if not vector is Dictionary:
 		push_error("Bake the vector map with godot/map/bake_shapes.py before importing the project.")
@@ -67,6 +75,7 @@ func _ready() -> void:
 	_build_overview(metadata.palette)
 	map_rect.add_child(land)
 	land.load_data(vector)
+	_apply_owners(_pending_campaign_view)
 	buildings.setup(province_index)
 	map_rect.add_child(buildings)
 	buildings.set_campaign_view(_pending_campaign_view)
@@ -103,11 +112,69 @@ func _ready() -> void:
 
 
 func set_campaign_view(view: Dictionary) -> void:
+	_apply_owners(view)
 	if units.is_inside_tree():
 		buildings.set_campaign_view(view)
 		units.set_campaign_view(view)
 	else:
 		_pending_campaign_view = view
+
+
+func _index_shapes(metadata: Dictionary) -> void:
+	var raw_tags: Variant = metadata.get("owner_tags", [])
+	var tags: Array = raw_tags if raw_tags is Array else []
+	_owner_by_tag = {}
+	for index in tags.size():
+		_owner_by_tag[str(tags[index])] = index
+	var palette: Array = metadata.get("palette", [])
+	_unowned = maxi(0, tags.size() - 1 if not tags.is_empty() else palette.size() - 1)
+	_shapes_by_sim = {}
+	for index in province_index.size():
+		var sim := str(province_index[index].sim)
+		if sim == "":
+			continue
+		if not _shapes_by_sim.has(sim):
+			_shapes_by_sim[sim] = []
+		_shapes_by_sim[sim].append(index)
+	_owners_ready = true
+
+
+func _apply_owners(view: Dictionary) -> void:
+	if not _owners_ready:
+		return
+	var entries: Variant = view.get("provinces")
+	if not entries is Array or entries.is_empty():
+		return
+	_batch_owners = true
+	_batch_fill = land.fill_owner
+	_overview_dirty = false
+	var changed := false
+	for entry in entries:
+		if not entry is Dictionary:
+			continue
+		var id := str(entry.get("id", ""))
+		if not _shapes_by_sim.has(id):
+			continue
+		var owner := _unowned
+		var tag: Variant = entry.get("owner")
+		if tag is String and _owner_by_tag.has(tag):
+			owner = int(_owner_by_tag[tag])
+		for index in _shapes_by_sim[id]:
+			if int(province_index[index].owner) != owner:
+				change_owner(index + 1, owner)
+				changed = true
+	_batch_owners = false
+	if changed:
+		_flush_owners()
+
+
+func _flush_owners() -> void:
+	var owners: PackedInt32Array = _batch_fill
+	if tint_ready:
+		_apply_tint(owners)
+	_flush_overview()
+	land.fill_owner = owners
+	land._rebuild_mesh()
 
 
 # Builds the coloured overview: the half-width ID picture plus two small tables the shader reads.
@@ -144,6 +211,10 @@ func change_owner(province: int, owner: int) -> void:
 	if province < 1 or province > province_index.size():
 		return
 	province_index[province - 1].owner = owner
+	if _batch_owners:
+		_write_owner_pixel(province, owner)
+		_batch_fill[province - 1] = owner
+		return
 	_paint(province, owner)
 	_retint()
 
@@ -151,19 +222,44 @@ func change_owner(province: int, owner: int) -> void:
 # Paints one province in the vector land and the overview. Tinted shapes go through here only:
 # they are not sim provinces, so province_index keeps their own (unowned) record.
 func _paint(province: int, owner: int) -> void:
-	if overview_ready:
-		overview_owner_image.set_pixel(province, 0, Color(float(owner) / 255.0, 0, 0))
-		overview_owner_texture.update(overview_owner_image)
+	_write_owner_pixel(province, owner)
+	_flush_overview()
 	land.change_owner(province, owner)
+
+
+func _write_owner_pixel(province: int, owner: int) -> void:
+	if not overview_ready:
+		return
+	overview_owner_image.set_pixel(province, 0, Color(float(owner) / 255.0, 0, 0))
+	_overview_dirty = true
+
+
+func _flush_overview() -> void:
+	if overview_ready and _overview_dirty:
+		overview_owner_texture.update(overview_owner_image)
+		_overview_dirty = false
+
+
+# Writes the neighbour owner slots of inhospitable shapes into owners; returns true when any exist.
+func _apply_tint(owners: PackedInt32Array) -> bool:
+	var changes: Dictionary = tint.owners_for(owners)
+	for index in changes:
+		var owner := int(changes[index])
+		owners[index] = owner
+		_write_owner_pixel(index + 1, owner)
+	return not changes.is_empty()
 
 
 # Recomputes the colonization tint from the current owners and paints the inhospitable shapes.
 func _retint() -> void:
 	if not tint_ready:
 		return
-	var changes := tint.owners_for(land.fill_owner)
-	for index in changes:
-		_paint(index + 1, changes[index])
+	var owners: PackedInt32Array = land.fill_owner
+	if not _apply_tint(owners):
+		return
+	_flush_overview()
+	land.fill_owner = owners
+	land._rebuild_mesh()
 
 
 func _show_zoom() -> void:
