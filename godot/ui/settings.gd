@@ -6,6 +6,7 @@ extends Control
 
 signal closed
 
+const Palettes = preload("res://map/palettes.gd")
 const TOUCH_SIZE := Vector2(64, 44)
 const BASE_FONT_SIZE := 16
 const TEXT_SCALES: Array[float] = [0.9, 1.0, 1.12, 1.25, 1.5]
@@ -65,6 +66,7 @@ func _build() -> void:
 	scroll.add_child(rows)
 	rows.add_child(_sound_row())
 	rows.add_child(_text_row())
+	rows.add_child(_palette_row())
 	rows.add_child(_credit_row())
 	if OS.is_debug_build() and _test_build and exec_command.is_valid():
 		rows.add_child(_cheat_row())
@@ -106,6 +108,41 @@ func _text_row() -> VBoxContainer:
 		button.pressed.connect(_set_text_scale.bind(TEXT_SCALES[index]))
 		row.add_child(button)
 	return column
+
+
+func _palette_row() -> VBoxContainer:
+	var column := VBoxContainer.new()
+	column.name = "Palette"
+	var label := Label.new()
+	label.name = "PaletteHeading"
+	label.text = tr("UI_PALETTE_HEAD")
+	column.add_child(label)
+	var row := HBoxContainer.new()
+	row.name = "PaletteButtons"
+	row.add_theme_constant_override("separation", 6)
+	column.add_child(row)
+	var group := ButtonGroup.new()
+	var choices := [
+		["normal", "UI_PALETTE_NORMAL"],
+		["red_green", "UI_PALETTE_RED_GREEN"],
+		["blue_yellow", "UI_PALETTE_BLUE_YELLOW"],
+	]
+	for index in choices.size():
+		var choice: Array = choices[index]
+		var button := Button.new()
+		button.name = "Palette%d" % index
+		button.text = tr(choice[1])
+		button.toggle_mode = true
+		button.button_group = group
+		button.custom_minimum_size = TOUCH_SIZE
+		button.button_pressed = choice[0] == Palettes.current
+		button.pressed.connect(_set_palette.bind(choice[0]))
+		row.add_child(button)
+	return column
+
+
+func _set_palette(palette_name: String) -> void:
+	Palettes.set_current(palette_name)
 
 
 ## The host supplies the ExecCommand route and says whether this is a test build.
