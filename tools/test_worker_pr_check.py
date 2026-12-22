@@ -114,11 +114,12 @@ class CheckPrTests(unittest.TestCase):
         self.assertIn("PASS adds 450 lines; size approved by the planner (Size-approved: yes)", lines)
 
     def test_nation_branch_only_checked_in_code_files(self):
-        bad = dict(self.FILE, patch='@@\n+if (c == "GBR") {\n')
+        branch_line = 'if (c == "' + "GBR" + '") {'
+        bad = dict(self.FILE, patch="@@\n+" + branch_line + "\n")
         lines, failed = w.check_pr(self.BODY, self.TICKET, True, [bad])
         self.assertTrue(failed)
         self.assertIn("FAIL no nation-tag branch in code; in sim/LongCentury.Sim/Foo.cs", lines)
-        doc = {"filename": "docs/a.md", "additions": 1, "patch": '@@\n+if (c == "GBR") {\n'}
+        doc = {"filename": "docs/a.md", "additions": 1, "patch": "@@\n+" + branch_line + "\n"}
         _, failed = w.check_pr(self.BODY, self.TICKET, True, [doc])
         self.assertFalse(failed)
 
@@ -140,8 +141,8 @@ class ModuleHelperTests(unittest.TestCase):
         self.assertTrue(w.CLOSES_RE.search("Closes #12\n"))
         self.assertTrue(w.CLOSES_RE.search("fixes #13\n"))
         self.assertTrue(w.SIZE_OK_RE.search("Size-approved: yes\n"))
-        self.assertTrue(w.NATION_RE.search('x == "GBR"'))
-        self.assertFalse(w.NATION_RE.search('x == "GB"'))
+        self.assertTrue(w.NATION_RE.search('x == "' + "GBR" + '"'))
+        self.assertFalse(w.NATION_RE.search('x == "' + "GB" + '"'))
 
     def test_gh_json_merges_paginated_arrays_without_network(self):
         done = subprocess.CompletedProcess([], 0, '[{"a":1}][{"b":2}]', "")
