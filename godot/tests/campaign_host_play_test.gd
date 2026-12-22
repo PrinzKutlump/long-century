@@ -2,6 +2,7 @@ extends SceneTree
 
 ## PLAY1a (#2072): CampaignHost can start as a chosen nation, list nations, send orders and answer cards.
 
+const OTT_TAG := "OTT"
 var failures: Array[String] = []
 
 
@@ -17,7 +18,7 @@ func _run() -> void:
 
 	host.call("StartNewGame", 7, "OTT")
 	var view: Dictionary = host.call("GetCampaignView")
-	_expect(str(view.get("country", "")) == "OTT", "OTT start did not set country")
+	_expect(str(view.get("country", "")) == OTT_TAG, "OTT start did not set country")
 	_expect(int(view.get("month", -1)) == 0, "OTT start did not begin at month 0")
 	_expect(bool(host.call("ClockState").get("paused", false)), "new campaign clock must be paused")
 
@@ -72,7 +73,7 @@ func _check_nations(host: Node) -> void:
 		var tag := str(nation["tag"])
 		var great := bool(nation["great"])
 		var population := float(nation["population"])
-		if tag == "OTT":
+		if tag == OTT_TAG:
 			found_ott = true
 		if seen_other:
 			_expect(not great, "ListNations put a Great Power after a non-Great Power")
