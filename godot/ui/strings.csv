@@ -248,3 +248,7 @@ CRASH_TITLE,Crash reports
 CRASH_BODY,Send anonymous crash reports to help fix problems? You can change this in Settings.
 CRASH_ALLOW,Allow
 CRASH_NOT_NOW,Not now
+UI_PALETTE_HEAD,Colour palette
+UI_PALETTE_NORMAL,Standard
+UI_PALETTE_RED_GREEN,Red-green friendly
+UI_PALETTE_BLUE_YELLOW,Blue-yellow friendly
