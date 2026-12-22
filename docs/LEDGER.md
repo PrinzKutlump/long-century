@@ -607,3 +607,4 @@ Rules: docs/DEV_WORKFLOW.md section 'Feature ledger'. Done rows stay forever for
 | B577 | Ticket #2053 CI1: stop comment storms from queuing coord and dispatch runs (22 Dec 2026) | unverified | from owner coordinator, queue report 22 Dec 2026 |  |
 | B578 | Harden province-owner counter (Interlocked) and publish Techs table only when complete; resume failure message names field and counter (#2052 follow-up) | unverified | from coordinator, 22 Dec, #2052 |  |
 | B579 | Ledger clean-up: mark built rows done with evidence, close merged and post-1.0 rows (ticket #2057) | done | done 22 Dec 2026: ticket #2057, ledger-only clean-up PR | 2026-12-22 |
+| B581 | Ticket #2065 CLS1: close tickets when their PR merges (Closes sweep) and stop empty or repeat filings (22 Dec 2026) | unverified | from coordinator, stuck-open tickets note 22 Dec 2026 |  |

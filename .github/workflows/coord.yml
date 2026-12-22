@@ -41,7 +41,7 @@ jobs:
   gate:
     # B472: a ready ticket that would get stuck loses `ready`; an edited blocked ticket is unblocked.
     name: ticket gate
-    if: github.event_name == 'issues' && (github.event.action == 'labeled' || github.event.action == 'edited')
+    if: github.event_name == 'issues' && (github.event.action == 'labeled' || github.event.action == 'edited' || github.event.action == 'opened')
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
