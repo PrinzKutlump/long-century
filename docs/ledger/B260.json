@@ -1,7 +1,9 @@
 {
-  "id": "B260",
-  "ask": "Hardening before development: phase-by-phase hardening plan (docs/HARDENING_PLAN.md) and read-only port audit inventory (docs/audit/PORT_AUDIT_INVENTORY.md); owner request #1281, ticket #1286",
-  "status": "unverified",
-  "note": "from owner 13 Dec 2026, owner request #1281",
-  "waits": "Starts only after the Godot port completes (owner, 13 Dec). Planning ticket #1286 is closed."
+ "id": "B260",
+ "ask": "Hardening before development: phase-by-phase hardening plan (docs/HARDENING_PLAN.md) and read-only port audit inventory (docs/audit/PORT_AUDIT_INVENTORY.md); owner request #1281, ticket #1286",
+ "status": "done",
+ "note": "ticket #1286 closed completed (merged) | from owner 13 Dec 2026, owner request #1281",
+ "waits": "Starts only after the Godot port completes (owner, 13 Dec). Planning ticket #1286 is closed.",
+ "done": "2026-12-22",
+ "nosrc": true
 }

@@ -1,6 +1,8 @@
 {
  "id": "B505",
  "ask": "Tidy-up T3: replace Math.Exp at sim/LongCentury.Sim/EconIncome.cs:179 with a helper that matches V8 (planner specs the helper first)",
- "status": "unverified",
- "note": "from planner 21 Dec 2026, owner request #1757 (B484 plan)"
+ "status": "done",
+ "note": "ticket #1770 closed completed (merged) | from planner 21 Dec 2026, owner request #1757 (B484 plan)",
+ "done": "2026-12-22",
+ "nosrc": true
 }

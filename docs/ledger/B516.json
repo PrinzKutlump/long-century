@@ -1,6 +1,8 @@
 {
  "id": "B516",
  "ask": "Next ticket and release read Needs by label; one claim gate; release-ready for blocked:dependency tickets",
- "status": "unverified",
- "note": "from coordinator relay, 21 Dec 2026"
+ "status": "done",
+ "note": "ticket #1831 closed completed (merged) | from coordinator relay, 21 Dec 2026",
+ "done": "2026-12-22",
+ "nosrc": true
 }
