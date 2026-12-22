@@ -25,12 +25,16 @@ func _run() -> void:
 	var paused_step: Dictionary = host.call("ClockStep", 100.0)
 	_expect(not bool(paused_step.get("advanced", true)), "paused ClockStep must not advance")
 	_expect(not bool(paused_step.get("card", true)), "paused ClockStep must not report a card")
-	_expect(_month_from_step(paused_step) == month, "paused ClockStep must leave month unchanged")
+	_expect(_month_from_step(paused_step, month) == month, "paused ClockStep must leave month unchanged")
+	var paused_view: Dictionary = paused_step.get("view", {})
+	_expect(paused_view.is_empty(), "paused ClockStep must return an empty view")
 
 	host.call("ClockResume")
 	var short_step: Dictionary = host.call("ClockStep", 3.9)
 	_expect(not bool(short_step.get("advanced", true)), "3.9 seconds at speed 1 must not advance")
-	_expect(_month_from_step(short_step) == month, "short ClockStep must leave month unchanged")
+	_expect(_month_from_step(short_step, month) == month, "short ClockStep must leave month unchanged")
+	var short_view: Dictionary = short_step.get("view", {})
+	_expect(short_view.is_empty(), "short ClockStep must return an empty view")
 	var due_step: Dictionary = host.call("ClockStep", 4.0)
 	_expect(bool(due_step.get("advanced", false)), "4.0 seconds at speed 1 must advance")
 	_expect(_month_from_step(due_step) == month + 1, "4.0 seconds should advance exactly one month")
@@ -95,8 +99,10 @@ func _month(host: Node) -> int:
 	return int(host.call("GetCampaignView").get("month", -1))
 
 
-func _month_from_step(step: Dictionary) -> int:
+func _month_from_step(step: Dictionary, unchanged: int = -1) -> int:
 	var view: Dictionary = step.get("view", {})
+	if view.is_empty():
+		return unchanged
 	return int(view.get("month", -1))
 
 

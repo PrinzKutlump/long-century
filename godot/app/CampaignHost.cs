@@ -2,6 +2,7 @@
 using Godot;
 using Godot.Collections;
 using LongCentury.Sim;
+using System.Collections.Generic;
 
 /// <summary>Owns one campaign across title and game scene changes.</summary>
 public partial class CampaignHost : Node
@@ -9,6 +10,7 @@ public partial class CampaignHost : Node
     private State _state = null!;
     private CommandBridge _campaign = null!;
     private readonly GameClock _clock = new();
+    private bool _resumeAfterCard;
 
     public override void _Ready()
     {
@@ -25,6 +27,112 @@ public partial class CampaignHost : Node
     {
         _state = State.NewGame(seed);
         _campaign = new CommandBridge(_state);
+        _clock.Pause();
+        _resumeAfterCard = false;
+    }
+
+    /// <summary>PLAY1a: starts a fresh campaign as a chosen nation, or warns and keeps the running one.</summary>
+    public void StartNewGame(int seed, string player)
+    {
+        if (!IsKnownNation(player))
+        {
+            GD.PushWarning("Unknown or empty nation tag: " + (player ?? ""));
+            return;
+        }
+        _state = State.NewGame(seed, player);
+        _campaign = new CommandBridge(_state);
+        _clock.Pause();
+        _resumeAfterCard = false;
+    }
+
+    /// <summary>PLAY1a: living nations, Great Powers first, then population largest first, ties by tag.</summary>
+    public Godot.Collections.Array ListNations()
+    {
+        var rows = new List<(string Tag, string Name, bool Civ, bool Great, int Provinces, double Population)>();
+        foreach (var (tag, row) in _state.Nations)
+        {
+            if (row is not JsObject country || !Js.Truthy(country.Get("alive"))) continue;
+            rows.Add((tag, Js.Str(country.Get("n")), Js.Truthy(country.Get("civ")),
+                Diplomacy.IsGreatPower(_state, tag), Helpers.ProvsOf(_state, tag).Count, Helpers.PopOf(_state, tag)));
+        }
+        rows.Sort((a, b) =>
+        {
+            var great = b.Great.CompareTo(a.Great);
+            if (great != 0) return great;
+            var population = b.Population.CompareTo(a.Population);
+            return population != 0 ? population : string.CompareOrdinal(a.Tag, b.Tag);
+        });
+        var result = new Godot.Collections.Array();
+        foreach (var row in rows)
+            result.Add(new Dictionary
+            {
+                ["tag"] = row.Tag, ["name"] = row.Name, ["civ"] = row.Civ, ["great"] = row.Great,
+                ["provinces"] = row.Provinces, ["population"] = row.Population,
+            });
+        return result;
+    }
+
+    /// <summary>PLAY1a: stamps and applies a screen order, adding the fresh campaign view on success.</summary>
+    public Dictionary ApplyOrder(Dictionary order)
+    {
+        if (order.TryGetValue("kind", out var kind) && kind.AsString() == "cheat")
+            return new Dictionary { ["ok"] = false };
+        var command = _campaign.Issue();
+        foreach (var (key, value) in order)
+        {
+            var name = key.AsString();
+            if (name is "month" or "serial") continue;
+            command[name] = ToJs(value);
+        }
+        var result = _campaign.Apply(command);
+        var output = AsDictionary(result);
+        if (Js.Truthy(result.Get("ok"))) output["view"] = GetCampaignView();
+        return output;
+    }
+
+    /// <summary>PLAY1a: answers the open card and resumes the clock only if it was running when the card arrived.</summary>
+    public Dictionary ChooseCard(string optionId)
+    {
+        if (Events.CardChoose(_state, optionId) is null)
+            return new Dictionary { ["ok"] = false };
+        if (_resumeAfterCard) _clock.Resume();
+        _resumeAfterCard = false;
+        return new Dictionary { ["ok"] = true, ["view"] = GetCampaignView() };
+    }
+
+    private static bool IsKnownNation(string player)
+    {
+        if (string.IsNullOrEmpty(player)) return false;
+        var world = (JsObject)Tables.Get("WORLD");
+        foreach (var item in (List<object?>)world["nats"]!)
+            if (item is JsObject row && Js.StrictEquals(row.Get("tag"), player)) return true;
+        return false;
+    }
+
+    private static object? ToJs(Variant value) => value.VariantType switch
+    {
+        Variant.Type.Nil => null,
+        Variant.Type.Bool => value.AsBool(),
+        Variant.Type.Int => (double)value.AsInt64(),
+        Variant.Type.Float => value.AsDouble(),
+        Variant.Type.String or Variant.Type.StringName => value.AsString(),
+        Variant.Type.Dictionary => ToJsObject(value.AsGodotDictionary()),
+        Variant.Type.Array => ToJsList(value.AsGodotArray()),
+        _ => throw new System.InvalidOperationException("Unsupported order value: " + value.VariantType),
+    };
+
+    private static JsObject ToJsObject(Dictionary data)
+    {
+        var result = new JsObject();
+        foreach (var (key, value) in data) result[key.AsString()] = ToJs(value);
+        return result;
+    }
+
+    private static List<object?> ToJsList(Godot.Collections.Array data)
+    {
+        var result = new List<object?>();
+        foreach (var item in data) result.Add(ToJs(item));
+        return result;
     }
 
     /// <summary>Canonical month-0 core hash, checked against the JS dump by the headless test.</summary>
@@ -46,6 +154,7 @@ public partial class CampaignHost : Node
     {
         if (Js.Truthy(_state.G.Get("card")))
         {
+            if (!_clock.Paused) _resumeAfterCard = true;
             _clock.Pause();
             return ClockResult(false, true);
         }
@@ -53,7 +162,11 @@ public partial class CampaignHost : Node
             return ClockResult(false, false);
         var advanced = Turn.AdvanceCampaign(_state, _state.T, headless: false) is not null;
         var card = Js.Truthy(_state.G.Get("card"));
-        if (card) _clock.Pause();
+        if (card)
+        {
+            _resumeAfterCard = !_clock.Paused;
+            _clock.Pause();
+        }
         return ClockResult(advanced, card);
     }
 
@@ -61,7 +174,7 @@ public partial class CampaignHost : Node
     {
         ["advanced"] = advanced,
         ["card"] = card,
-        ["view"] = GetCampaignView(),
+        ["view"] = advanced || card ? GetCampaignView() : new Dictionary(),
     };
 
     private void AttachScreen(Node screen)
