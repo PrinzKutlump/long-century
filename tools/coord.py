@@ -23,7 +23,8 @@ from coord_checks import (ID_RE, LEDGER_RE, OVERLAP_OK_RE, OWNER_ASK_GRANDFATHER
                           APPEND_ONLY, lint_ticket, ask_has_home, claim_overlaps, claim_refusal, code_pr_problems, command_text,
                           dependency_numbers, file_overlaps, labels, plan_id, plan_id_in, prio, ready_pool,
                           selftest, ticket_files, ticket_path_problems, claim_winner, plan_line,
-                          ledger_clashes, ledger_rows_added, index_tickets, need_tokens, resolve_needs, with_needs, release_plan)
+                          ledger_clashes, ledger_rows_added, index_tickets, need_tokens, resolve_needs, with_needs, release_plan,
+                          merged_pr_number)
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 REPO = os.environ.get("GITHUB_REPOSITORY", "PrinzKutlump/long-century")
@@ -133,6 +134,12 @@ def branch_age(branch):
     return age_days(json.loads(r.stdout)["commit"]["commit"]["committer"]["date"])
 
 
+def branch_pulls(branch):
+    """Closed pull requests whose head is `branch` (merged or not)."""
+    owner = REPO.split("/")[0]
+    return gh(f"repos/{REPO}/pulls?state=closed&head={owner}:{branch}&per_page=100") or []
+
+
 def stale_claims(tickets):
     """Claimed tickets with no sign of life for STALE_HOURS: (ticket, agent, branch, hours, notified)."""
     out = []
@@ -150,6 +157,9 @@ def stale_claims(tickets):
         if push is not None:
             ages.append(push)
         hours = min(ages) * 24
+        merged = merged_pr_number(branch_pulls(c[1]))
+        if merged:  # 22 Dec 2026: the claim's work already merged; the ticket is done, not stale
+            continue
         if hours > STALE_HOURS:
             notified = bool(comments) and (comments[-1]["body"] or "").startswith(STALE_NOTE)
             out.append((t, c[0], c[1], hours, notified))
