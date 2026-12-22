@@ -1,6 +1,8 @@
 {
  "id": "B302",
  "ask": "GD48: wire the 78 flag SVGs into the Godot nation sheet and top bar, including formed nations (follow-up to GD44/B280)",
- "status": "unverified",
- "note": "from owner (chat), 14 Dec 2026, ticket #1382"
+ "status": "done",
+ "note": "ticket #1382 closed completed (merged) | from owner (chat), 14 Dec 2026, ticket #1382",
+ "done": "2026-12-22",
+ "nosrc": true
 }

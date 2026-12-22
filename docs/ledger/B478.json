@@ -1,6 +1,8 @@
 {
  "id": "B478",
  "ask": "Resume and conservation coverage across more seeds and players (hardening H4 follow-up): tests only",
- "status": "unverified",
- "note": "from planner 21 Dec 2026, OpenCode pool"
+ "status": "done",
+ "note": "ticket #1723 closed completed (merged) | from planner 21 Dec 2026, OpenCode pool",
+ "done": "2026-12-22",
+ "nosrc": true
 }

@@ -1,6 +1,8 @@
 {
  "id": "B299",
  "ask": "H1.1 tests: map the 52 JS test_*.js files to their C# and Godot counterparts and list gaps; read-only report docs/audit/TEST_MAP_AUDIT.md",
- "status": "unverified",
- "note": "from planner, 14 Dec 2026, owner via coordinator"
+ "status": "done",
+ "note": "ticket #1397 closed completed (merged) | from planner, 14 Dec 2026, owner via coordinator",
+ "done": "2026-12-22",
+ "nosrc": true
 }

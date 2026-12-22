@@ -1,6 +1,8 @@
 {
  "id": "B300",
  "ask": "H1.4: list duplicated helpers and C# methods without a production caller or test, and files over 600 lines in sim/ and godot/, not already in docs/audit/PORT_GAP_SWEEP.md; read-only report docs/audit/DEAD_DUP_AUDIT.md",
- "status": "unverified",
- "note": "from planner, 14 Dec 2026, owner via coordinator"
+ "status": "done",
+ "note": "ticket #1397 closed completed (merged) | from planner, 14 Dec 2026, owner via coordinator",
+ "done": "2026-12-22",
+ "nosrc": true
 }

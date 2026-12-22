@@ -1,6 +1,8 @@
 {
  "id": "B512",
  "ask": "Refresh docs/REPOMAP.md with tools/repomap.py (ticket #1792)",
- "status": "unverified",
- "note": "from project thread, 21 Dec 2026 (coordinator note, step 5)"
+ "status": "done",
+ "note": "ticket #1792 closed completed (merged) | from project thread, 21 Dec 2026 (coordinator note, step 5)",
+ "done": "2026-12-22",
+ "nosrc": true
 }

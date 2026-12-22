@@ -1,6 +1,8 @@
 {
  "id": "B354",
  "ask": "Build plan v1 DEM1b: Pop groups in Society.cs",
- "status": "unverified",
- "note": "from build-plan-v1, 19 Dec 2026"
+ "status": "done",
+ "note": "ticket #1465 closed completed (merged) | from build-plan-v1, 19 Dec 2026",
+ "done": "2026-12-22",
+ "nosrc": true
 }

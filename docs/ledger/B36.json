@@ -1,6 +1,6 @@
 {
  "id": "B36",
  "ask": "Date controller: pause, play and speed controls for the daily clock, the current date always visible",
- "status": "unverified",
- "note": "from owner, Claude chat 27 Nov 2026 (\"Add date controller\")"
+ "status": "closed",
+ "note": "Closed 22 Dec 2026: daily clock is post-1.0 (owner 13 Dec 2026). Earlier: from owner, Claude chat 27 Nov 2026 (\"Add date controller\")"
 }

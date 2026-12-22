@@ -1,6 +1,8 @@
 {
  "id": "B467",
  "ask": "Auto-merge for green worker PRs, CI retries and parallel cap",
- "status": "unverified",
- "note": "from owner approved 21 Dec via planner thread"
+ "status": "done",
+ "note": "ticket #1675 closed completed (merged) | from owner approved 21 Dec via planner thread",
+ "done": "2026-12-22",
+ "nosrc": true
 }

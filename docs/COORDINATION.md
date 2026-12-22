@@ -135,3 +135,44 @@ Tickets used to get stuck for four reasons: a `Files:` line named a file that is
 - The **ticket gate** (`coord.py gate`, on label and edit events) removes `ready` from a ticket that would get stuck and says why. A `Files:` path that does not exist on main needs `(new)` on that line. An edited `blocked` ticket is unblocked, so a planner respec clears the label.
 - `coord.py audit` lists every ready ticket with those problems as `GAP ready #n`.
 - **Claim race:** when two `/claim` comments arrive together, the first one since the last `/release` wins; the other says so and does not keep the `agent:` label.
+
+## 9. Workflow tiers (CI1, #507)
+
+Every workflow in `.github/workflows/` maps to one of the four CI tiers: **quick** (fast PR gate),
+**full** (full PR, nightly and weekly heavy checks), **browser** (UI checks on the `ui` label or UI/map paths)
+and **release** (push to main, publishing, and merge/release automation). The 2 Dec review counted 16 workflow
+files; there are 29 on main today. No workflow is deleted without a named replacement in the same PR.
+
+| Workflow | Tier | Trigger | Checks and purpose |
+|---|---|---|---|
+| `agent-dispatch.yml` | quick | issues, issue comments, dispatch | Dispatches the next ready ticket; runs no tests. |
+| `android-soak.yml` | full | after `night`, path PR | Android landscape soak on the nightly APK. |
+| `android.yml` | release | manual | Paused JS Android build, smoke test and APK publish. |
+| `arm-parity.yml` | full | weekly, path PR, dispatch | arm64 vs x64 parity campaigns and map parity. |
+| `auto-merge.yml` | release | PR events | Enables GitHub squash auto-merge for eligible worker PRs. |
+| `blender.yml` | full | weekly, path PR, dispatch | Blender asset sample render and proposal. |
+| `branch-cleanup.yml` | release | manual | Deletes branches whose PRs merged or are contained. |
+| `browser.yml` | browser | PR to main | Playwright UI checks, pan/tap probes and screenshots. |
+| `coord.yml` | quick | issues, comments, PR events, daily/hourly, dispatch | Claim commands, ticket gate, PR check, stale release, board and audit. |
+| `cross-browser.yml` | browser | weekly, path PR, dispatch | WebKit and Firefox smoke of the web page. |
+| `full.yml` | full | PR to main, weekly, dispatch | Engine tests in four shards, seed-7 century and save/resume. |
+| `gemini-review.yml` | quick | PR labelled ready for review | Advisory Gemini review comment; skips without a key. |
+| `geodata.yml` | release | manual | Fetches open geodata, clips it and publishes a prerelease. |
+| `godot-map.yml` | browser | map path PR, dispatch | Province selection, map memory and pan/pinch benchmark. |
+| `godot.yml` | quick | Godot/sim path PR and push main, dispatch | C# tests, Godot headless tests, layout, APK export and signature check. |
+| `night.yml` | full | weekly, path PR, dispatch | Nightly build, Pages, Android APK, stress, probe, benchmark and report. |
+| `offline.yml` | full | weekly, path PR, dispatch | Offline campaign year in a browser. |
+| `owner-approved-merge.yml` | release | after quick/full/coord, hourly, dispatch | Verifies approval and pins, then merges eligible PRs. |
+| `parity-nightly.yml` | full | daily, dispatch | Seed-7 120-month parity report; never fails the build. |
+| `quick.yml` | quick | PR to main | Build, assets, ledger, syntax, quick engine tests and C# parity. |
+| `readability.yml` | browser | PR with `ui` label | UI readability and accessibility audit. |
+| `release-ready.yml` | release | PR closed, every 15 minutes, dispatch | Lifts dependency blocks after the parent merges. |
+| `release.yml` | release | push main, dispatch | GitHub Release, Pages deploy and attached debug APK. |
+| `seeds.yml` | full | PR to main, push main path, dispatch | Candidate centuries against the main base with an outcome report. |
+| `sim.yml` | quick | sim path PR and push main, dispatch | C# tests and native hash pins; overlaps the `quick.yml` C# step. |
+| `stress.yml` | full | stress branches, weekly, dispatch | Stress centuries, save/resume, command fuzz and UI sweep. |
+| `ui-gallery.yml` | browser | PR with `ui` label | UI screenshot comparison; overlaps the `browser.yml` screenshot step. |
+| `weak-machine.yml` | full | weekly, path PR, dispatch | Weak-machine build and frame timing benchmark. |
+| `worker-pr-check.yml` | quick | PR events | Extra Files, size and body checks for worker PRs. |
+
+Fold candidates (kept separate until a replacement names them): `sim.yml` repeats the C# test step in `quick.yml` (it adds the native hash pins), and `ui-gallery.yml` repeats the screenshot step in `browser.yml` (it adds the comparison against the base).
