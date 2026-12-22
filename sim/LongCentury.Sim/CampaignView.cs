@@ -22,6 +22,7 @@ public sealed record CampaignView(int Month, string Country, string Name, double
             ["treasury"] = summary.Treasury,
         };
         CampaignNewsView.Populate(state, view);
+        CampaignViewSheets.PopulateCountry(state, view);
         var country = Helpers.C(state, summary.Country)!;
         // flagOf (src/flags.js:30) shows the formed nation's flag; the top bar needs that tag.
         var formed = country.Get("formed");
