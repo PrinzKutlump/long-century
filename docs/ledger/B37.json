@@ -1,6 +1,6 @@
 {
  "id": "B37",
  "ask": "Progress indicator (owner's words: \"Add progress indicator\"); planned as a loading progress bar on the loading screen plus progress bars for construction, research, programmes and wars; meaning to confirm with the owner",
- "status": "unverified",
- "note": "from owner, Claude chat 27 Nov 2026"
+ "status": "closed",
+ "note": "Closed 22 Dec 2026: loading progress bar is post-1.0 with the daily clock. Earlier: from owner, Claude chat 27 Nov 2026"
 }

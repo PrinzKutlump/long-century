@@ -1,6 +1,8 @@
 {
  "id": "B464",
  "ask": "ECO2 price band: soft 0.6-1.8, hard 0.25-2.0 (owner decision, #1518)",
- "status": "unverified",
- "note": "from planner 21 Dec, PR 1670"
+ "status": "done",
+ "note": "ticket #1679 closed completed (merged) | from planner 21 Dec, PR 1670",
+ "done": "2026-12-22",
+ "nosrc": true
 }

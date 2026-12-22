@@ -1,6 +1,8 @@
 {
  "id": "B306",
  "ask": "Measure port speed: C# vs JS 1936 campaign month on one box, seed 7 (ticket #1407; owner rule month within 2.0x of JS)",
- "status": "unverified",
- "note": "from ticket #1407, 14 Dec 2026"
+ "status": "done",
+ "note": "ticket #1415 closed completed (merged) | from ticket #1407, 14 Dec 2026",
+ "done": "2026-12-22",
+ "nosrc": true
 }

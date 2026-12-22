@@ -1,6 +1,8 @@
 {
  "id": "B439",
  "ask": "SPD3 Society GrowProvince and Jobs (#1626): C# month speed toward 1.0x of JS (split of #1402, B303)",
- "status": "unverified",
- "note": "from planner, 21 Dec 2026"
+ "status": "done",
+ "note": "ticket #1626 closed completed (merged) | from planner, 21 Dec 2026",
+ "done": "2026-12-22",
+ "nosrc": true
 }

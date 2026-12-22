@@ -1,6 +1,8 @@
 {
  "id": "B413",
  "ask": "Port speed script fix: export LC_BUILD, record C# ms/month and ratio (PR for #1415, B306)",
- "status": "unverified",
- "note": "from owner 20 Dec 2026 'yes pl fix it'; coordinator relay"
+ "status": "done",
+ "note": "ticket #1527 closed completed (merged) | from owner 20 Dec 2026 'yes pl fix it'; coordinator relay",
+ "done": "2026-12-22",
+ "nosrc": true
 }
