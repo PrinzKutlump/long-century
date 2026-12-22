@@ -1,6 +1,8 @@
 {
  "id": "B334",
  "ask": "Build plan v1 AI2b: Budget options passed to the evaluator",
- "status": "unverified",
- "note": "from build-plan-v1, 19 Dec 2026"
+ "status": "done",
+ "note": "ticket #1445 closed completed (merged) | from build-plan-v1, 19 Dec 2026",
+ "done": "2026-12-22",
+ "nosrc": true
 }
