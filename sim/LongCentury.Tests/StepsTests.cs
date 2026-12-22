@@ -35,9 +35,9 @@ public sealed class StepsTests
             "genMonth", "polMonth", "unify", "movements", "uprisings", "rebelWin", "transferProv", "election",
             "setRuling", "socMonth", "researchMonth", "acceptCultures", "emigrate",
         };
-        Assert.Equal(43, Steps.Ported.Count);
-        Assert.Equal(expected.OrderBy(name => name, StringComparer.Ordinal),
-            Steps.Ported.Keys.OrderBy(name => name, StringComparer.Ordinal));
+        // Steps.Ported is shared static state: other tests (e.g. Turn.Register in StepTests) add keys,
+        // so pin that every expected name is present rather than an exact count.
+        foreach (var name in expected) Assert.True(Steps.Ported.ContainsKey(name), $"missing step {name}");
         Assert.Same(StringComparer.Ordinal, Steps.Ported.Comparer);
         Assert.All(Steps.Ported.Values, handler => Assert.NotNull(handler));
     }
