@@ -1,6 +1,8 @@
 {
  "id": "B276",
  "ask": "GD40: prove the 26 mil.js names have C# counterparts (read-only, docs/audit/MIL_PROOF.md)",
- "status": "unverified",
- "note": "from planner, port sweep 13 Dec 2026, ticket #1345"
+ "status": "done",
+ "note": "ticket #1351 closed completed (merged) | from planner, port sweep 13 Dec 2026, ticket #1345",
+ "done": "2026-12-22",
+ "nosrc": true
 }
