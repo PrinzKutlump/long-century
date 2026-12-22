@@ -1,6 +1,8 @@
 {
  "id": "B286",
  "ask": "Owner decisions of 13 Dec 2026 (cards): label groups, design docs for #40 #41 #376 #378 #816 #917, presentation scope proposal, events after hardening, Workflows note on #1232 and chain 2",
- "status": "unverified",
- "note": "from owner via coordinator, 13 Dec 2026"
+ "status": "done",
+ "note": "Done: owner decisions record of 13 Dec 2026, #1367. from owner via coordinator, 13 Dec 2026",
+ "done": "2026-12-22",
+ "nosrc": true
 }

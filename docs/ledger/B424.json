@@ -1,6 +1,8 @@
 {
  "id": "B424",
  "ask": "Map check: ~20 port anchors snapped to coast; harbour check report",
- "status": "unverified",
- "note": "from map-review-415 NOTE item 5, 20 Dec 2026"
+ "status": "done",
+ "note": "Done: harbour check tools/check_port_harbours.py, #1544. from map-review-415 NOTE item 5, 20 Dec 2026",
+ "done": "2026-12-22",
+ "nosrc": true
 }

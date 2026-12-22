@@ -1,6 +1,8 @@
 {
  "id": "B425",
  "ask": "Map gate: every land pixel belongs to a province (coverage check)",
- "status": "unverified",
- "note": "from owner-approved plan 20 Dec 2026 (coordinator relay)"
+ "status": "done",
+ "note": "Done: coverage check tools/check_land_coverage.py, #1545. from owner-approved plan 20 Dec 2026 (coordinator relay)",
+ "done": "2026-12-22",
+ "nosrc": true
 }

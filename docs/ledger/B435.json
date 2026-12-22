@@ -1,6 +1,8 @@
 {
  "id": "B435",
  "ask": "Owner 21 Dec 2026 (message cmsg_012vbUwKjQ4odk1pLpskjFbRKCwEC7s56v19Ay4A1MaeCs): 'Hardening and speed should be priority.' Phase 1 hardening and C# speed tickets are p1; feature tickets lowered to p2.",
- "status": "unverified",
- "note": "from owner via coordinator, 21 Dec 2026"
+ "status": "done",
+ "note": "Done: owner decision record of 21 Dec 2026, #1651. from owner via coordinator, 21 Dec 2026",
+ "done": "2026-12-22",
+ "nosrc": true
 }

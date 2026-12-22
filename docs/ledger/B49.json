@@ -1,6 +1,8 @@
 {
  "id": "B49",
  "ask": "Historical great projects added for each region and nation",
- "status": "unverified",
- "note": "from owner, Claude chat 27 Nov 2026; follow-up #494"
+ "status": "done",
+ "note": "Done: great projects in sim Projects.cs and BuildingsGreatWorks.cs; godot works_board.gd (checked 22 Dec 2026). from owner, Claude chat 27 Nov 2026; follow-up #494",
+ "done": "2026-12-22",
+ "nosrc": true
 }

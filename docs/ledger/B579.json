@@ -1,0 +1,8 @@
+{
+ "id": "B579",
+ "ask": "Ledger clean-up: mark built rows done with evidence, close merged and post-1.0 rows (ticket #2057)",
+ "status": "done",
+ "note": "done 22 Dec 2026: ticket #2057, ledger-only clean-up PR",
+ "done": "2026-12-22",
+ "nosrc": true
+}

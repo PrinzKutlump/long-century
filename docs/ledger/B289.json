@@ -1,7 +1,8 @@
 {
  "id": "B289",
  "ask": "GD17c-c: campaign month speed, MilitaryPhase and modMonth (split of #1274)",
- "status": "partial",
- "note": "Partial 14 Dec 2026: early pure modRoll skips modPlan; isolated 1936 modMonth 27-46 -> 0.06-0.13 ms. Seed-7 parity months 0-365 matches JS. Whole-month JS ratio not proven; parent #1274.",
- "nosrc": true
+ "status": "done",
+ "note": "Done: campaign month speed for MilitaryPhase and modMonth, closed #1371. Partial 14 Dec 2026: early pure modRoll skips modPlan; isolated 1936 modMonth 27-46 -> 0.06-0.13 ms. Seed-7 parity months 0-365 matches JS. Whole-month JS ratio not proven; parent #1274.",
+ "nosrc": true,
+ "done": "2026-12-22"
 }

@@ -1,8 +1,9 @@
 {
  "id": "B262",
  "ask": "Player diplomacy orders routed in C#: peace, alliance, guarantee, influence, improve, release and war-end deal builder; audit gap 2.1, owner yes 13 Dec",
- "status": "partial",
- "note": "C# diplomacy orders merged (DP0-DP3b, tickets #1294-#1296, #1321). Godot stances still disabled: tracked by B270 (ticket #1329). War-end deal UI tracked there too.",
+ "status": "done",
+ "note": "Done: sim/LongCentury.Sim/DiplomacyOrders.cs and godot/ui/diplomacy_sheet.gd (incl. influence), closed #1335. C# diplomacy orders merged (DP0-DP3b, tickets #1294-#1296, #1321). Godot stances still disabled: tracked by B270 (ticket #1329). War-end deal UI tracked there too.",
  "waits": "Godot diplomacy stances (B270, ticket #1329).",
- "nosrc": true
+ "nosrc": true,
+ "done": "2026-12-22"
 }

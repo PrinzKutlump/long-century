@@ -1,6 +1,6 @@
 {
  "id": "B56",
  "ask": "2.5D map: a rich 2D map with depth (shaded terrain, shadows, slight tilt), with units visible on the map that feel good and raise engagement",
- "status": "unverified",
- "note": "from owner, Claude chat 27 Nov 2026 (\"2.5d but having units on map feel good and get more engagement\") Post-1.0 (plan v5, owner decision 19 Dec 2026): Settled: owner 13 Dec, map tilt post-1.0."
+ "status": "closed",
+ "note": "Post-1.0 by owner decision (13 Dec 2026): 2.5D look is post-1.0. from owner, Claude chat 27 Nov 2026 (\"2.5d but having units on map feel good and get more engagement\") Post-1.0 (plan v5, owner decision 19 Dec 2026): Settled: owner 13 Dec, map tilt post-1.0."
 }

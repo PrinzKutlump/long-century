@@ -1,6 +1,8 @@
 {
  "id": "B482",
  "ask": "Re-plan the SPD speed chain (#1402): file-disjoint tickets, C# hash pin gates, 5% floor, phase targets; prompt doc docs/OPENCODE_SPEED_PROMPT.md. No game code change.",
- "status": "unverified",
- "note": "from planner thread 21 Dec 2026, coordinator note"
+ "status": "done",
+ "note": "Done: speed chain plan, #1750. from planner thread 21 Dec 2026, coordinator note",
+ "done": "2026-12-22",
+ "nosrc": true
 }
