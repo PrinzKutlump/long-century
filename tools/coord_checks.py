@@ -33,6 +33,15 @@ def labels(issue):
     return {x["name"] for x in issue.get("labels", [])}
 
 
+def merged_pr_number(pulls):
+    """Number of the first merged pull request in `pulls` (closed PRs for one branch), or None.
+    A claim whose branch already merged is done, so the stale release must not return its ticket to Ready (22 Dec 2026)."""
+    for p in pulls or []:
+        if p.get("merged_at"):
+            return p.get("number")
+    return None
+
+
 def prio(issue):
     ls = labels(issue)
     for p in ("p1", "p2", "p3"):
