@@ -36,6 +36,9 @@ PRE-PUSH CHECKLIST (21 Dec 2026, from rejected PRs #1602, #1603, #1606; run it b
 6. Run the exact test command in the ticket and paste its pass/fail line. If the test fails on files you did not touch, run it on main too and say whether main also fails.
 7. PR body: write it from the template with a text editor or a heredoc file and read it back. It must contain `Closes #<n>`, `Ledger: <id>`, `Agent: opencode`, and both lines `State hash, seed 7, before: <hash>` and `State hash, seed 7, after: <hash>` (for a ticket that says Seed 7: no, write `unchanged, not run`). Never paste a command's error text as the body.
 8. One ticket, one PR. Do not start a second ticket until the first PR is open and its ticket comment is posted.
+9. If you touched `sim/`, `src/` or `godot/`, put `- Local: <command> -> <result>` in the PR body, even if you ran only CI.
+10. Before every push, `git fetch origin main && git merge origin/main`, then run `python3 tools/ledger.py --check` and paste its line into the Local line.
+11. Never compare a 3-letter id to a literal with `==` or `!=`: put it in a variable first. Run the hash-pin test alone before pushing (`dotnet test sim/LongCentury.Tests --filter "FullyQualifiedName~NativeHashPinTests"`) and say so in the Local line.
 
 WHEN A TICKET IS TOO VAGUE
 A ticket must name Files, an exact test command and a measurable acceptance line. If any is missing or says "named in ticket", comment `/blocked needs-spec: <what is missing>` on it and take the next ticket. Do not invent the file list or the test.
