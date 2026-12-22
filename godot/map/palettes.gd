@@ -3,6 +3,7 @@ extends RefCounted
 # Each palette has eight owner slots; no nodes, selection setting or shader wiring here.
 
 const NAMES := ["normal", "red_green", "blue_yellow"]
+static var current := "normal"
 const NORMAL := [
 	Color("#1f77b4"), Color("#d62728"), Color("#2ca02c"), Color("#ff7f0e"),
 	Color("#9467bd"), Color("#8c564b"), Color("#e377c2"), Color("#17becf"),
@@ -20,6 +21,14 @@ const BLUE_YELLOW := [
 ## Returns a copy of the three palette names in display order.
 static func names() -> Array:
 	return NAMES.duplicate()
+
+
+## Selects a palette by name; unknown names return false and leave current unchanged.
+static func set_current(palette_name: String) -> bool:
+	if not NAMES.has(palette_name):
+		return false
+	current = palette_name
+	return true
 
 
 ## Returns the eight owner colours for name; an unknown name uses the normal palette.
