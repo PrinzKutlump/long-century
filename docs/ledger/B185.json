@@ -1,7 +1,9 @@
 {
-  "id": "B185",
-  "ask": "GD24c: settings cheat (100 million per press) in test builds; part 3 of #757",
-  "status": "unverified",
-  "note": "from planner, split of #757, 11 Dec 2026",
-  "waits": "The C# cheat command is on main (sim/LongCentury.Sim/Commands.cs, test builds only). The live Settings hook is #1280 (B258), claimed."
+ "id": "B185",
+ "ask": "GD24c: settings cheat (100 million per press) in test builds; part 3 of #757",
+ "status": "done",
+ "note": "ticket #1071 closed completed (merged) | from planner, split of #757, 11 Dec 2026",
+ "waits": "The C# cheat command is on main (sim/LongCentury.Sim/Commands.cs, test builds only). The live Settings hook is #1280 (B258), claimed.",
+ "done": "2026-12-22",
+ "nosrc": true
 }

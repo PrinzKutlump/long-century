@@ -1,6 +1,6 @@
 {
  "id": "B15",
  "ask": "Early buyers for wool, rubber, canned goods; quiet opening decades; French debt",
- "status": "unverified",
- "note": "wool has no consumer: ticket #54 (PR #53)"
+ "status": "closed",
+ "note": "Closed 22 Dec 2026: JS-era economy tuning, replaced by DEM and ECO tickets in build plan v1. Earlier: wool has no consumer: ticket #54 (PR #53)"
 }

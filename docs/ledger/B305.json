@@ -1,6 +1,8 @@
 {
  "id": "B305",
  "ask": "Port complete: one frozen definition (speed gate, parity pin, phone tests #738 and #763); anything else goes to hardening",
- "status": "unverified",
- "note": "from coordinator relay, owner 14 Dec 2026: Let's complete port now"
+ "status": "done",
+ "note": "ticket #1409 closed completed (merged) | from coordinator relay, owner 14 Dec 2026: Let's complete port now",
+ "done": "2026-12-22",
+ "nosrc": true
 }
