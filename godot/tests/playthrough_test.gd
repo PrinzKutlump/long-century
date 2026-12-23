@@ -295,7 +295,7 @@ func _press(node: Node, path: String) -> bool:
 
 
 func _press_text(node: Node, text: String) -> bool:
-	var button := _find_button(node, func(b: Button) -> bool: return b.text == text and b.is_visible_in_tree())
+	var button := _find_button(node, func(b: Button) -> bool: return (b.text == text or b.text.begins_with(text + " (")) and b.is_visible_in_tree())
 	if button == null or button.disabled:
 		_fail("no enabled button reads '%s'" % text)
 		return false

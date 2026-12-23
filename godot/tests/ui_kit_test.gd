@@ -45,7 +45,7 @@ func _check(size: Vector2i) -> void:
 	var sheet := _shell.get_node("Sheet") as Control
 	var screen := Rect2(Vector2.ZERO, Vector2(size))
 	for path in ["Rail/Nation", "Rail/Economy", "Rail/Army", "Rail/World", "Rail/Reform", "TopStrip",
-			"TopRight/Menu", "TopRight/Dispatches"]:
+			"TopRight/Menu"]:
 		var control := _shell.get_node(path) as Control
 		_expect(screen.encloses(control.get_global_rect()), "%s is on screen %s" % [path, control.get_global_rect()])
 		_expect(control.size.x >= 48 and control.size.y >= 48, path + " is at least 48")
@@ -113,6 +113,19 @@ func _check(size: Vector2i) -> void:
 	await _tap(_shell.get_node("Rail/Economy"))
 	_expect(not sheet.visible, "the lit rail button closes the panel")
 
+	# A new letter shows its count on the Menu button until the dispatches are opened.
+	_shell.call("_count_unread", true)
+	var view: Dictionary = _host.call("GetCampaignView")
+	view["reports"] = (view.get("reports", []) as Array) + [{"month": 9999, "text": "A letter."}]
+	_shell.set_campaign_view(view)
+	await _frames(3)
+	var badge := _shell.get_node("TopRight/Menu/Unread") as Label
+	_expect(badge.visible and badge.text == "1", "the Menu button counts a new letter")
+	await _tap(_shell.get_node("TopRight/Menu"))
+	await _tap(_menu_entry(sheet, "(1)"))
+	_expect(not badge.visible, "opening the dispatches clears the count")
+	await _tap(sheet.get_node("Body/Header/Close"))
+
 	_shell.call("_open_sample")
 	await _frames(6)
 	var sample: Control = _shell.get("_sample")
@@ -124,6 +137,13 @@ func _check(size: Vector2i) -> void:
 	await _tap(sample.find_child("SampleClose", true, false))
 	_expect(not sample.visible, "the sample page closes")
 	_shell.free()
+
+
+func _menu_entry(sheet: Control, part: String) -> Button:
+	for button: Button in sheet.get_node("Body/Scroll/SheetHost").find_children("*", "Button", true, false):
+		if button.text.contains(part):
+			return button
+	return null
 
 
 func _education() -> int:

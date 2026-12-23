@@ -45,6 +45,9 @@ var _pending_cues: Dictionary = {}
 var _hud: HBoxContainer
 var _group := ""  # the lit rail item
 var _sample: Control
+var _read := {}  # dispatches already seen, by month and text
+var _unread := 0
+var _badge: Label
 
 signal campaign_choice_requested(option_id: String)
 
@@ -77,12 +80,39 @@ func _build_chrome() -> void:
 	_hud = $TopStrip/Gauges
 	_hud.set_script(HUD)
 	_hud.build()
-	$TopStrip/Open.pressed.connect(_open_by_finger.bind(open_campaign_page.bind("nat")))
+	$TopStrip/Open.pressed.connect(_on_chip_pressed)
 	$Rail.build()
-	ICON.on($TopRight/Dispatches, "dispatches")
 	ICON.on($TopRight/Menu, "settings")
-	$TopRight/Dispatches.pressed.connect(_open_by_finger.bind(open_campaign_page.bind("dispatches")))
+	_badge = PARTS.label("", "Small", "Unread")
+	_badge.add_theme_color_override("font_color", T.ACC_INK)
+	_badge.add_theme_stylebox_override("normal", NIGHT_THEME.box(T.BAD, 9, 2))
+	_badge.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_badge.custom_minimum_size = Vector2(18, 18)
+	_badge.position = Vector2(T.TOUCH - 16.0, -4.0)
+	_badge.visible = false
+	$TopRight/Menu.add_child(_badge)
 	$TopRight/Menu.pressed.connect(_open_by_finger.bind(_toggle_campaign_menu))
+
+## Letters that arrived since the dispatches were last opened. Those in the first view count as read.
+func _count_unread(mark_read: bool) -> void:
+	_unread = 0
+	for report: Dictionary in _campaign_view.get("reports", []):
+		var key := "%s %s" % [report.get("month"), report.get("text")]
+		if mark_read:
+			_read[key] = true
+		elif not _read.has(key):
+			_unread += 1
+	_badge.text = str(mini(_unread, 99))
+	_badge.visible = _unread > 0
+
+## The flag centres the map on the capital; the rest of the chip opens the nation.
+func _on_chip_pressed() -> void:
+	var flag := $TopStrip/Gauges/Flag as Control
+	var on_flag: bool = $TopStrip/Open.get_global_mouse_position().x <= flag.get_global_rect().end.x + T.GAP
+	if on_flag and is_instance_valid(_map) and _map.has_method("focus_capital"):
+		_map.call("focus_capital")
+		return
+	_open_by_finger(open_campaign_page.bind("nat"))
 
 ## A rail item opens its first page; pressing the lit one closes the panel.
 func _on_rail_picked(group: String) -> void:
@@ -184,6 +214,7 @@ func set_campaign_view(view: Dictionary) -> void:
 	var previous_treasury: Variant = _campaign_view.get("treasury")
 	var previous_view := _campaign_view
 	_campaign_view = view
+	_count_unread(previous_view.is_empty())
 	for cue_name: String in SHELL_CUES.war_cues(previous_view, view):
 		request_cue(cue_name)
 	_set_flag()
@@ -229,7 +260,10 @@ func _toggle_campaign_menu() -> void:
 	sheet_host.add_child(menu)
 	$Sheet.reset(tr("UI_MENU"))
 	for page: String in PAGE_TABLE.MENU:
-		var button := PARTS.button(tr(PAGE_TABLE.PAGES[page]["label"]))
+		var caption := tr(PAGE_TABLE.PAGES[page]["label"])
+		if page == "dispatches" and _unread > 0:
+			caption = "%s (%d)" % [caption, _unread]
+		var button := PARTS.button(caption)
 		button.pressed.connect(open_campaign_page.bind(page))
 		menu.add_child(button)
 	menu.add_child(_menu.menu_button("UI_SAVE", _menu.open_save_menu))
@@ -257,6 +291,8 @@ func open_campaign_page(page: String) -> void:
 	_wire_campaign_page(_campaign_page, str(entry["wire"]))
 	_give_campaign_view(_campaign_page)
 	$Sheet.pin(_campaign_page)
+	if page == "dispatches":
+		_count_unread(true)
 	if page == "guide":
 		_campaign_page.show_coach("over", int(_campaign_view.get("month", 0)))
 	elif page == "dispatches":
