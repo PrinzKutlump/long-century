@@ -12,6 +12,10 @@ func _initialize() -> void:
 
 
 func _run() -> void:
+	# A script error stops this coroutine before quit(), which would hang the CI job until it times out.
+	create_timer(60.0).timeout.connect(func() -> void:
+		printerr("focus_ring_test: did not finish")
+		quit(1))
 	root.size = Vector2i(915, 412)
 	root.content_scale_size = Vector2i(915, 412)
 	var title: Control = load("res://ui/title.tscn").instantiate()
@@ -25,7 +29,11 @@ func _run() -> void:
 		if child != root.get_node_or_null("CampaignHost") and child.name == "Settings":
 			child.queue_free()
 
-	var host := root.get_node("CampaignHost")
+	var host := root.get_node_or_null("CampaignHost")
+	if host == null or not host.has_method("StartNewGame"):
+		failures.append("campaign host was not started")
+		_finish()
+		return
 	host.call("StartNewGame", 7, "OTT")
 	var shell: Control = load("res://ui/shell.tscn").instantiate()
 	root.add_child(shell)
@@ -37,6 +45,10 @@ func _run() -> void:
 		await _frames(4)
 		_check("page " + page)
 	_expect(checked > 20, "only %d buttons were checked" % checked)
+	_finish()
+
+
+func _finish() -> void:
 	for failure in failures:
 		printerr("focus_ring_test: " + failure)
 	print("focus_ring_test: %d failure(s), %d buttons checked" % [failures.size(), checked])
