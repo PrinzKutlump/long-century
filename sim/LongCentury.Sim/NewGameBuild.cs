@@ -214,7 +214,7 @@ public static class NewGameBuild
     {
         var g = new JsObject
         {
-            ["v"] = 1.0, ["t"] = 0.0, ["seed"] = (double)seed, ["player"] = player,
+            ["v"] = 1.0, ["t"] = 0.0, ["seed"] = (double)seed, ["player"] = null,
             ["c"] = new JsObject(), ["prov"] = new JsObject(), ["plist"] = new List<object?>(),
             ["armies"] = new List<object?>(), ["wars"] = new List<object?>(),
             ["price"] = new JsObject(), ["pricePrev"] = new JsObject(),
@@ -236,7 +236,6 @@ public static class NewGameBuild
         foreach (var (_, value) in state.Nations) Military.StartLeaders(state, (JsObject)value!);
         NewGameStart.StartingAlliances(state);
         NewGameStart.MexicoTexasWar(state);
-        if (!string.IsNullOrEmpty(player) && Helpers.C(state, player) is { } seat) seat["ai"] = false;
         Calibration.Calibrate(state);
         Economy.SeedCash(state);
         for (var i = 0; i < 4; i++) EconCore.Month(state, warm: true);
@@ -248,6 +247,13 @@ public static class NewGameBuild
         }
         for (var i = 0; i < 2; i++) EconCore.Month(state, warm: true);
         Finish(state);
+        // The JS game sets up the world with no player (newGame(null, seed)); the player then picks a nation
+        // (ui.js pick: G.player, then every ai flag). Choosing last gives every nation the same warm-up.
+        if (!string.IsNullOrEmpty(player) && Helpers.C(state, player) is { } seat)
+        {
+            g["player"] = player;
+            seat["ai"] = false;
+        }
         return state;
     }
 
