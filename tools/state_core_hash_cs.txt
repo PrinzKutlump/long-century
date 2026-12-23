@@ -1,1 +1,1 @@
-0d32ec48cfe3719d80099c296cfecfd50c7897cb02923ca2c091b2322c4cd4d0  C# seed 7, player SWI, month 1200 (re-pin, B476, 21 Dec 2026)
+5902ee56da0bfb85f0a9cecd9aedaeedd4f7e8ed2a2e9b2129e7237336c31f04  C# seed 7, player SWI, month 1200 (re-pin, B600, 23 Dec 2026: start money)
