@@ -161,12 +161,9 @@ func _check_stance_orders() -> void:
 	picker.select(1)
 	_find_button(diplomacy, "Improve relations").pressed.emit()
 	_expect(sent.back().get("target") == picker.get_item_text(1), "stance target follows the picker")
-	var war := _find_button(diplomacy, "Declare war", false)
-	_expect(war != null and war.disabled, "declare war stays disabled")
-	_expect(war.tooltip_text == "Declare war has no campaign command in this build.",
-		"declare war reason names the gap")
-	_expect(not _has_line(diplomacy, "Not available yet: these orders have no campaign command in this build."),
-		"the old unavailable text is gone")
+	var war := _find_button(diplomacy, tr("DIP_WAR_BUTTON"), false)
+	_expect(war != null and war.disabled, "declare war stays disabled without a claim")
+	_expect(_has_line(diplomacy, tr("DIP_WAR_NO_CAUSE")), "declare war reason is visible text")
 	diplomacy.free()
 
 
