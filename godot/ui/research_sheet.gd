@@ -178,6 +178,7 @@ func _add_order(parent: Control, caption: String, order: Dictionary, reason := "
 	button.text = caption
 	button.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	button.custom_minimum_size = Vector2(44, 44)
+	button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	var disabled_reason := reason if exec_command.is_valid() else tr("RESEARCH_ORDERS_UNAVAILABLE")
 	button.disabled = not disabled_reason.is_empty()
 	button.tooltip_text = disabled_reason if button.disabled else hint

@@ -24,6 +24,13 @@ var _recent: Array = []
 
 func _ready() -> void:
 	horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	# Inside another list (the sheet) a second scroller gets no height, so let the outer one scroll.
+	var outer := get_parent()
+	while outer != null:
+		if outer is ScrollContainer:
+			vertical_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+			break
+		outer = outer.get_parent()
 	_rows.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	add_child(_rows)
 	_render()

@@ -3,6 +3,7 @@ extends VBoxContainer
 ## supply the ExecCommand adapter for every budget order.
 ## GD28-live-3 (#1202): ranking from the live ledger, credit details and the repay order.
 
+const SCROLL_SLIDER = preload("res://ui/scroll_slider.gd")
 const ENGLISH = preload("res://ui/nation_sheet.en.translation")
 const FLAG = preload("res://ui/nation_flag.gd")
 const MIN_TOUCH := Vector2(44, 44)
@@ -196,7 +197,7 @@ func _rate_row(item: String, node_name: String, key: String, percent: int, maxim
 	_body.add_child(line)
 	var minus := _step_button(node_name + "Minus", "−", item, shown, -1, routed, maximum)
 	line.add_child(minus)
-	var slider := HSlider.new()
+	var slider: HSlider = SCROLL_SLIDER.new()
 	slider.name = node_name + "Slider"
 	slider.min_value = 0
 	slider.max_value = maximum
