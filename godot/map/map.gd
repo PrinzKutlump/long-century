@@ -313,6 +313,13 @@ func province_at_screen(point: Vector2) -> int:
 	return picker.province_at(Vector2i(pixel))
 
 
+## PLAY5c: the sim province (e.g. "PAR") under a map shape id, or "" for sea and unknown ids.
+func sim_province_at(id: int) -> String:
+	if id <= 0 or id > province_index.size():
+		return ""
+	return str(province_index[id - 1].sim)
+
+
 func _select(point: Vector2) -> void:
 	var id := province_at_screen(point)
 	land.set_selected(id)

@@ -65,7 +65,7 @@ public sealed class CommandsBudgetTests
         var cases = new (string Item, object? Value)[]
         {
             ("tax0", -1.0), ("tax1", 101.0), ("tax2", 12.5), ("edu", "25"),
-            ("adm", null), ("tariff", 25.0), ("nope", 25.0), ("soc", 50),
+            ("adm", null), ("tariff", 2.5), ("nope", 25.0), ("soc", 50),
         };
 
         foreach (var (item, value) in cases)
@@ -118,5 +118,22 @@ public sealed class CommandsBudgetTests
     {
         var country = Helpers.C(state, state.Player!)!;
         return Js.Num(((JsObject)country["stat"]!)["taxes"]);
+    }
+
+    [Fact]
+    public void TariffSetsTheRateAndStopsAtSixtyPercent()
+    {
+        var state = Campaign();
+        var country = Helpers.C(state, "AAA")!;
+
+        Assert.Equal(true, Run(state, "tariff", 25.0)["ok"]);
+        Assert.Equal(0.25, Js.Num(country["tariff"]));
+        Assert.Equal(true, Run(state, "tariff", 60.0)["ok"]);
+        Assert.Equal(0.6, Js.Num(country["tariff"]));
+
+        var refused = Run(state, "tariff", 61.0);
+        Assert.Equal(false, refused["ok"]);
+        Assert.Equal(0.6, Js.Num(country["tariff"]));
+        Assert.Equal(0.1, Read(country, "tax0"));
     }
 }

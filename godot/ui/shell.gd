@@ -10,6 +10,7 @@ const ANDROID_LIFECYCLE = preload("res://app/android_lifecycle.gd")
 const NO_MARGINS := {"left": 0, "top": 0, "right": 0, "bottom": 0}
 const SPEED_VALUES := [1, 2, 3]
 const PAGE_TABLE = preload("res://ui/shell_pages.gd")
+const PROVINCE_SHEET = preload("res://ui/province_sheet.gd")
 const NOTICE_SECONDS := 4.0
 const MONTH_KEYS := [
 	"PLAY3_MONTH_1", "PLAY3_MONTH_2", "PLAY3_MONTH_3", "PLAY3_MONTH_4",
@@ -30,6 +31,9 @@ var _elapsed := 0.0
 var _speed_bar: HBoxContainer
 var _pause_button: Button
 var _speed_buttons: Dictionary = {}
+var _map: Node
+var _province_page: Control
+var _province_id := ""
 
 signal campaign_choice_requested(option_id: String)
 
@@ -48,7 +52,9 @@ func _ready() -> void:
 	resized.connect(_layout)
 	_layout()
 	if map_scene:
-		$Map/Viewport.add_child(map_scene.instantiate())
+		_map = map_scene.instantiate()
+		$Map/Viewport.add_child(_map)
+		_map.province_selected.connect(_on_province_selected)
 
 
 func _process(delta: float) -> void:
@@ -141,6 +147,9 @@ func set_campaign_view(view: Dictionary) -> void:
 	_set_gauges(previous_month, previous_treasury)
 	if is_instance_valid(_campaign_page):
 		_give_campaign_view(_campaign_page)
+	if is_instance_valid(_map) and _map.has_method("set_campaign_view"):
+		_map.call("set_campaign_view", view)
+	_refresh_province()
 	if _has_pending_decision():
 		if (is_instance_valid(_event_card) and _event_card.visible) or not _decision_set_aside:
 			_show_campaign_decision()
@@ -271,6 +280,60 @@ func _clear_campaign_page() -> void:
 		sheet_host.remove_child(_campaign_page)
 		_campaign_page.queue_free()
 	_campaign_page = null
+	_clear_province()
+
+
+## PLAY5c: a tap on a land shape opens its province; sea or an unknown shape closes an open province.
+func _on_province_selected(id: int) -> void:
+	var province := ""
+	if is_instance_valid(_map) and _map.has_method("sim_province_at"):
+		province = str(_map.call("sim_province_at", id))
+	if province.is_empty():
+		if is_instance_valid(_province_page):
+			_clear_province()
+			set_sheet_open(false)
+		return
+	_show_province(province)
+
+
+func _show_province(province: String) -> void:
+	_clear_campaign_page()
+	_province_id = province
+	_province_page = PROVINCE_SHEET.new()
+	_province_page.name = "Province"
+	sheet_host.add_child(_province_page)
+	_province_page.build_requested.connect(_open_build_for)
+	if not _province_page.call("show_province", _campaign_view, _province_id):
+		_clear_province()
+		set_sheet_open(false)
+		return
+	set_sheet_open(true)
+
+
+## PLAY5c: a month passed while a province is open; refresh it in place, or close it if it is gone.
+func _refresh_province() -> void:
+	if not is_instance_valid(_province_page):
+		return
+	if not _province_page.call("show_province", _campaign_view, _province_id):
+		_clear_province()
+		set_sheet_open(false)
+
+
+func _clear_province() -> void:
+	if is_instance_valid(_province_page):
+		sheet_host.remove_child(_province_page)
+		_province_page.queue_free()
+	_province_page = null
+	_province_id = ""
+
+
+## PLAY5c: Build here opens the build page with this province selected.
+func _open_build_for(province: String) -> void:
+	if province.is_empty():
+		return
+	open_campaign_page("build")
+	if is_instance_valid(_campaign_page):
+		_campaign_page.call("toggle_province", province)
 
 
 func _show_campaign_decision() -> void:

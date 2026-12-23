@@ -316,6 +316,7 @@ DIP_WAR_CLAIM_ROW,"%s · infamy +%.1f"
 DIP_WAR_TAKE,We would take: %s
 DIP_WAR_INFAMY,"Infamy +%.1f, new total %.1f of 25"
 DIP_WAR_COALITION,Our neighbours and the Great Powers will form a coalition against us.
+UI_PROV_BUILD,Build here
 UI_POLITICS_PASS,Pass
 UI_ORDERS_UNAVAILABLE,Campaign orders are unavailable.
 UI_ORDER_REFUSED,Order refused.

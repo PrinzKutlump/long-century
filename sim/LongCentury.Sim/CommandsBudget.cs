@@ -15,7 +15,19 @@ public static partial class Commands
         ["adm"] = "Administration",
         ["soc"] = "Social spending",
         ["mil"] = "Military",
+        ["tariff"] = "Tariffs",
     };
+
+    /// <summary>Tariffs stop at 60%, and at the trade policy's own maximum (Politics.SetRuling clamps to it too).</summary>
+    private const double TariffCeiling = 0.6;
+
+    private static double TariffCap(JsObject country)
+    {
+        var policy = Tables.Get("TRADE") is JsObject table && table.Get(Js.Str(country.Get("trade"))) is JsObject row
+            ? Js.Num(row.Get("max"))
+            : TariffCeiling;
+        return Math.Min(TariffCeiling, policy);
+    }
 
     /// <summary>PLAY4a (#2078): set one tax rate or spending line to a whole percent, 0 to 100.</summary>
     private static JsObject BudgetOrder(JsObject country, JsObject command)
@@ -26,6 +38,13 @@ public static partial class Commands
             return Refuse("Choose a rate from 0 to 100 percent.");
 
         var rate = value / 100.0;
+        if (item == "tariff")
+        {
+            if (rate > TariffCap(country) + 1e-9)
+                return Refuse($"Tariffs can be set from 0 to {Js.Str(Math.Floor(TariffCap(country) * 100))}% under this trade policy.");
+            country["tariff"] = rate;
+            return new() { ["ok"] = true, ["txt"] = $"{label} set to {Js.Str(value)}%." };
+        }
         if (item.StartsWith("tax", StringComparison.Ordinal))
         {
             if (country.Get("tax") is not List<object?> tax)
