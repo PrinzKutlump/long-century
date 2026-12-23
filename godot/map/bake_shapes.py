@@ -11,6 +11,7 @@ Outputs:
   ocean 0. Read with integer texelFetch-style decoding only.
 - vector.json: smooth fills (outer rings), classified borders (0 province line, 1 nation
   border, 2 coast) and labels, as bake.py wrote them for the 184 frame.
+- land_mask.png (+ .import): all land (Natural Earth), the neutral ground under the shapes.
 - province_index.json: per shape tag, owner slot, centre pixel, sim id and terrain.
 - terrain.json: terrain class per shape for the colonization tint (GIS2c, GD33).
 
@@ -27,6 +28,8 @@ from pathlib import Path
 import numpy as np
 from PIL import Image, ImageDraw
 
+from bake_gaps import OldMap, fill_gaps, label_points
+
 ROOT = Path(__file__).resolve().parents[2]
 HERE = Path(__file__).resolve().parent
 OUT = HERE / "generated"
@@ -35,8 +38,19 @@ MAP_TO_SIM = ROOT / "data/geo/map_to_sim.csv"
 WORLD = ROOT / "data/world/world.json"
 RADIUS = 6371.0088
 WIDTH = 4096
+PART_MIN = 2500  # pixels; a separate part this large gets the nation name too
+NAME_REACH = 110  # pixels around a capital that a nation name may sit in
 LAT_LIMIT = 85.0  # Miller frame top and bottom, degrees
-UNOWNED_COLOUR = "#7d7a6e"
+UNOWNED_COLOUR = "#ddd5bf"
+# Parchment look copied from the old game (owner, 23 Dec 2026): sea and the 1836 hand tint,
+# which greys each nation colour (saturation 0.4) and mixes it half way into paper.
+SEA_COLOUR = "#bccbc4"
+PAPER = (0xEF, 0xE2, 0xC2)
+TINT_SATURATION = 0.4
+TINT_MIX = 0.5
+# All land (Natural Earth, public domain). Drawn as neutral ground under the province shapes,
+# so land with no shape does not read as sea. Drawing only: no IDs, no sim data.
+LAND = ROOT / "data/geo/boundaries/ne_10m_admin1_simplified.geojson"
 REACH = (2, 3, 4, 6)  # pixels to look past a border before calling it coast
 IMPORT = """[remap]
 
@@ -53,6 +67,14 @@ process/fix_alpha_border=false
 process/premult_alpha=false
 process/size_limit=0
 """
+
+
+def parchment(colour):
+    """The old game's 1836 map tint of a nation colour."""
+    parts = [int(colour[i:i + 2], 16) for i in (1, 3, 5)]
+    grey = 0.3 * parts[0] + 0.59 * parts[1] + 0.11 * parts[2]
+    faded = [max(0, min(255, round(grey + (v - grey) * TINT_SATURATION))) for v in parts]
+    return "#" + "".join("%02x" % round(v + (p - v) * TINT_MIX) for v, p in zip(faded, PAPER))
 
 
 def miller_y(lat_deg):
@@ -80,6 +102,17 @@ def ring_area(points):
     for (x1, y1), (x2, y2) in zip(points, points[1:] + points[:1]):
         total += x1 * y2 - x2 * y1
     return abs(total) / 2
+
+
+def land_mask(polygons):
+    """All land as a half-size greyscale picture, drawn four times larger so edges come out smooth."""
+    stamp = Image.new("L", (WIDTH * 2, HEIGHT * 2), 0)
+    draw = ImageDraw.Draw(stamp)
+    for ring in polygons:
+        points = [to_px(RADIUS * math.radians(lon), miller_y(max(-LAT_LIMIT, min(LAT_LIMIT, lat)))) for lon, lat in ring]
+        # The outline closes the slivers between neighbouring regions, which were simplified one by one.
+        draw.polygon([(x * 2, y * 2) for x, y in points], fill=255, outline=255, width=2)
+    return stamp.resize((WIDTH // 2, HEIGHT // 2), Image.LANCZOS)
 
 
 def main():
@@ -132,6 +165,28 @@ def main():
             "centre": [0, 0],
         })
 
+    def project(lon, lat):
+        return to_px(RADIUS * math.radians(lon), miller_y(max(-LAT_LIMIT, min(LAT_LIMIT, lat))))
+
+    land = [polygon[0] for feature in json.loads(LAND.read_text(encoding="utf-8"))["features"]
+            if feature["properties"].get("adm0_a3") != "ATA" for polygon in polygons_of(feature["geometry"])]
+    first = np.asarray(image, dtype=np.uint8)
+    first_ids = first[:, :, 0].astype(np.int32) + 256 * first[:, :, 1].astype(np.int32)
+    by_sim = {}
+    for index, record in enumerate(records, 1):
+        ys, xs = np.nonzero(first_ids == index)
+        if len(xs):
+            record["centre"] = [int(xs.mean()), int(ys.mean())]
+        best = by_sim.get(record["sim"])
+        if best is None or record["tag"] == record["sim"] or (
+                records[best - 1]["tag"] != record["sim"] and record["area"] > records[best - 1]["area"]):
+            by_sim[record["sim"]] = index
+    old_map = OldMap(world["provs"], records)
+    gaps = fill_gaps(image, land, lambda i: records[i - 1]["owner"] != unowned, project, old_map, by_sim)
+    for gap in gaps:
+        points = list(zip(gap["r"][0::2], gap["r"][1::2]))
+        segments.extend((gap["i"], a, b) for a, b in zip(points, points[1:] + points[:1]))
+
     # Pixel id picture as integers: id = R + 256 * G. Used for centres and border sides.
     pixels = np.asarray(image, dtype=np.uint8)
     ids = pixels[:, :, 0].astype(np.int32) + 256 * pixels[:, :, 1].astype(np.int32)
@@ -146,6 +201,11 @@ def main():
         cx, cy = xs.mean(), ys.mean()
         nearest = int(np.argmin((xs - cx) ** 2 + (ys - cy) ** 2))
         record["centre"] = [int(xs[nearest]), int(ys[nearest])]
+
+    dry = Image.new("1", (WIDTH, HEIGHT), 0)
+    for ring in land:
+        ImageDraw.Draw(dry).polygon([project(lon, lat) for lon, lat in ring], fill=1)
+    dry = np.array(dry)
 
     def province_beside(x, y):
         x, y = round(x), round(y)
@@ -165,6 +225,9 @@ def main():
         length = max(((ex - sx) ** 2 + (ey - sy) ** 2) ** 0.5, 1e-6)
         nx, ny = -(ey - sy) / length * 2, (ex - sx) / length * 2
         mx, my = (sx + ex) / 2, (sy + ey) / 2
+        # The same shape on both sides is a seam between a shape and its filled gap: no line.
+        if province_beside(mx + nx, my + ny) == index and province_beside(mx - nx, my - ny) == index:
+            continue
         other = 0
         for reach in REACH:
             for sign in (1, -1):
@@ -174,8 +237,12 @@ def main():
                     break
             if other:
                 break
-        if other == 0:
+        shore = any(0 <= x < WIDTH and 0 <= y < HEIGHT and not dry[int(y), int(x)]
+                    for x, y in ((mx + 2 * nx, my + 2 * ny), (mx - 2 * nx, my - 2 * ny)))
+        if other == 0 and shore:
             kind = "2"
+        elif other == 0:
+            kind = "1"  # the edge of owned land against unowned land, not a coast
         elif records[other - 1]["owner"] != records[index - 1]["owner"]:
             kind = "1"
         else:
@@ -184,7 +251,9 @@ def main():
 
     # Labels: every shape name at its centre; each nation name on its capital's shape when
     # the nation still holds it, else on its largest shape.
-    labels = [{"t": record["name"], "x": record["centre"][0], "y": record["centre"][1], "k": 0}
+    owner_table = np.array([0] + [record["owner"] for record in records], np.uint8)
+    owners_by_pixel = owner_table[ids]
+    labels = [{"t": record["name"], "x": record["centre"][0], "y": record["centre"][1], "k": 0, "a": record["area"]}
               for record in records]
     for nation in world["nats"]:
         owner_index = owner_ids[nation["tag"]]
@@ -193,14 +262,21 @@ def main():
             continue
         capital = next((record for record in own if record["sim"] == nation.get("cap")), None)
         anchor = capital or max(own, key=lambda record: record["area"])
-        labels.append({"t": nation["n"], "x": anchor["centre"][0], "y": anchor["centre"][1], "k": 1})
+        owner = owner_ids[nation["tag"]]
+        mine = owners_by_pixel == owner
+        area = sum(record["area"] for record in own)
+        for x, y in label_points(mine, anchor["centre"], NAME_REACH, PART_MIN):
+            labels.append({"t": nation["n"], "x": x, "y": y, "k": 1, "g": nation["tag"], "a": area})
 
-    palette = ["#18303a", *countries.values(), UNOWNED_COLOUR]
+    palette = [SEA_COLOUR, *countries.values(), UNOWNED_COLOUR]
+    tinted = [SEA_COLOUR, *map(parchment, countries.values()), UNOWNED_COLOUR]
     OUT.mkdir(exist_ok=True)
     (OUT / "vector.json").write_text(json.dumps({
-        "palette": palette, "fills": fills, "edges": edges, "labels": labels,
+        "palette": tinted, "fills": fills, "edges": edges, "labels": labels, "gaps": gaps,
     }, separators=(",", ":")))
     image.save(OUT / "province_ids.png")
+    land_mask(land).save(OUT / "land_mask.png")
+    (OUT / "land_mask.png.import").write_text(IMPORT)
     # IDs must stay byte-exact: no VRAM compression, no mipmaps, no sRGB fix-ups.
     (OUT / "province_ids.png.import").write_text(IMPORT)
     # Overview ID picture (dynamic map, owner 7 Dec 2026 after the coordinator's note): the same

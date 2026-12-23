@@ -8,17 +8,16 @@ extends Node2D
 
 const LIGHTEN := 0.32
 const TILE := 512.0  # map pixels per tile side
-# Label sizes in screen pixels (GD4). Names are map data, so they are not string-table text.
-const NATION_PX := 15.0
-const PROVINCE_PX := 11.0
+const NAMES = preload("res://map/names.gd")
 const PROVINCE_LABEL_DETAIL := 3.0
-const INK := Color(0.10, 0.09, 0.07, 0.95)
-const HALO := Color(1.0, 1.0, 1.0, 0.85)
+const PROVINCE_NAME_DETAIL := 9.0  # as in the old game, province names wait for a closer view
+const INK := Color("#1d150a")
+const HALO := Color(0.98, 0.96, 0.92, 0.92)
 # Kind from bake_shapes.py: "0" province line, "1" nation border, "2" coast. Drawn in this order.
 const EDGE_STYLE := {
-	"0": [Color(0.10, 0.09, 0.07, 0.35), 1.0],
-	"1": [Color(0.10, 0.09, 0.07, 0.9), 2.0],
-	"2": [Color(0.10, 0.09, 0.07, 0.8), 1.5],
+	"0": [Color(0.24, 0.20, 0.14, 0.45), 1.0],
+	"1": [Color(0.24, 0.20, 0.14, 0.75), 1.5],
+	"2": [Color(0.45, 0.52, 0.48, 0.9), 1.5],
 }
 
 var fill_owner := PackedInt32Array()
@@ -37,7 +36,11 @@ var relief_size := Vector2.ZERO
 var overview_active := false  # true below 3x zoom: the coloured overview (map.gd) stands in for the fills
 var labels_on := true  # off while zooming; names come back once the zoom settles
 var label_generation := 0
-var width_cache := {}  # font size -> label widths, so zooming does not re-measure text
+var _names: Array = []
+var _names_key := ""
+var keep_clear := Callable()  # screen boxes of the army counters, which names give way to
+var player := ""
+var on_own_land := Callable()  # asked whether a nation name at a map point is on that nation's land
 var detail := 1.0  # zoom relative to the fit-to-screen zoom; province names appear from 3x
 
 
@@ -115,11 +118,18 @@ func set_selected(province: int) -> void:
 		_rebuild_mesh()
 
 
+func set_player(tag: String) -> void:
+	player = tag
+	_names_key = ""  # the armies moved too
+	queue_redraw()
+
+
 # A province changed owner at play time: its colour follows on the next rebuild.
 func change_owner(province: int, owner: int) -> void:
 	if province < 1 or province > fill_owner.size():
 		return
 	fill_owner[province - 1] = owner
+	_names_key = ""
 	_rebuild_mesh()
 
 
@@ -251,45 +261,43 @@ func _draw() -> void:
 		for tile in on_screen:
 			var points: PackedVector2Array = buckets[tile]
 			if points.size() >= 2:
-				draw_multiline(points, style[0], style[1] * line_scale)
+				# While fingers move the lines are one pixel: full-width lines are rebuilt each frame
+				# and cost half of it. Full width returns with the names when the pinch ends.
+				draw_multiline(points, style[0], style[1] * line_scale if labels_on else -1.0)
 	_draw_labels()
 
 
-# Nation names first, then province names when zoomed in. A label that would touch one
-# already drawn is skipped, so the map never shows overlapping text.
+# The names now on the map, in screen pixels from the map origin; the army badges keep clear of them.
+func placed_names() -> Array:
+	var zoom := 1.0 / line_scale
+	var kind := 0 if detail >= PROVINCE_NAME_DETAIL else 1
+	var key := "%d %.4f %d" % [kind, zoom, labels.size()]
+	if key != _names_key:
+		_names_key = key
+		var avoid: Array[Rect2] = []
+		if keep_clear.is_valid():
+			avoid.assign(keep_clear.call())
+		_names = NAMES.place(labels, kind, zoom, on_own_land, avoid, player)
+	return _names
+
+
 func _draw_labels() -> void:
 	if not labels_on:
 		return
-	var font := ThemeDB.fallback_font
-	var zoom := 1.0 / line_scale
-	var placed: Array[Rect2] = []
-	for kind in [1, 0]:
-		if kind == 0 and detail < PROVINCE_LABEL_DETAIL:
+	# Drawn in screen (canvas) space at their real pixel size, so they stay crisp (owner, 23 Dec 2026).
+	var to_canvas := get_global_transform()
+	draw_set_transform_matrix(to_canvas.affine_inverse())
+	var screen := get_viewport_rect()
+	for name: Dictionary in placed_names():
+		var rect: Rect2 = name.rect
+		rect.position += to_canvas.origin
+		if not screen.intersects(rect):
 			continue
-		var font_size := roundi((NATION_PX if kind == 1 else PROVINCE_PX) / zoom)
-		if not width_cache.has(font_size):
-			var widths := []
-			for label in labels:
-				widths.append(font.get_string_size(label.t, HORIZONTAL_ALIGNMENT_LEFT, -1, font_size).x)
-			width_cache[font_size] = widths
-		var widths: Array = width_cache[font_size]
-		for index in labels.size():
-			var label = labels[index]
-			if int(label.k) != kind:
-				continue
-			var text: String = label.t
-			var width: float = widths[index]
-			var at := Vector2(float(label.x), float(label.y))
-			var box := Rect2(Vector2(at.x - width * 0.5, at.y - font_size), Vector2(width, font_size * 1.2))
-			var screen_box := Rect2(box.position * zoom, box.size * zoom)
-			var clash := false
-			for other in placed:
-				if other.intersects(screen_box):
-					clash = true
-					break
-			if clash:
-				continue
-			placed.append(screen_box)
-			var baseline := Vector2(at.x - width * 0.5, at.y + font_size * 0.35)
-			draw_string_outline(font, baseline, text, HORIZONTAL_ALIGNMENT_LEFT, -1, font_size, 3, HALO)
-			draw_string(font, baseline, text, HORIZONTAL_ALIGNMENT_LEFT, -1, font_size, INK)
+		var font: Font = NAMES.nation_font() if name.nation else NAMES.PROVINCE_FONT
+		var size: int = name.size
+		var lines: PackedStringArray = name.lines
+		for row in lines.size():
+			var width := font.get_string_size(lines[row], HORIZONTAL_ALIGNMENT_LEFT, -1, size).x
+			var baseline := Vector2(rect.get_center().x - width * 0.5, rect.position.y + (row + 0.8) * size * NAMES.LINE_HEIGHT)
+			draw_string_outline(font, baseline, lines[row], HORIZONTAL_ALIGNMENT_LEFT, -1, size, 3, HALO)
+			draw_string(font, baseline, lines[row], HORIZONTAL_ALIGNMENT_LEFT, -1, size, INK)

@@ -138,7 +138,47 @@ public partial class CampaignHost : Node
     /// <summary>Canonical month-0 core hash, checked against the JS dump by the headless test.</summary>
     public string GetCoreHash() => Canon.Sha256(_state.CoreText());
 
-    public Dictionary GetCampaignView() => AsDictionary(_campaign.View());
+    /// <summary>The old game's rule for which armies are on the map: ours, our friends', and any in or
+    /// beside a province we or a friend control. Display only.</summary>
+    private void AddSight(Dictionary view)
+    {
+        var me = _state.Player;
+        if (me is null || _state.Nations[me] is not JsObject mine) return;
+        var friends = new Array<string> { me };
+        foreach (var tag in (List<object?>)mine["ally"]!) friends.Add((string)tag!);
+        foreach (var war in (List<object?>)mine["war"]!)
+        {
+            var side = War.WarSide(_state, war, me);
+            foreach (var tag in _state.Nations.Keys)
+                if (War.WarSide(_state, war, tag) == side && !friends.Contains(tag)) friends.Add(tag);
+        }
+        var seen = new Dictionary();
+        foreach (var province in _state.PList)
+        {
+            if (province.Get("ctl") is not string holder || !friends.Contains(holder)) continue;
+            var id = Js.Str(province.Get("id"));
+            seen[id] = true;
+            if (World.Map.Adj.TryGetValue(id, out var beside))
+                foreach (var next in beside) seen[next] = true;
+        }
+        view["friends"] = friends;
+        view["seen"] = seen;
+    }
+
+    public Dictionary GetCampaignView()
+    {
+        // Owner (23 Dec 2026): screens show nation names, not tags. The names ride in the view.
+        var view = AsDictionary(_campaign.View());
+        var names = new Dictionary();
+        foreach (var row in ListNations())
+        {
+            var nation = (Dictionary)row;
+            names[nation["tag"]] = nation["name"];
+        }
+        view["nationNames"] = names;
+        AddSight(view);
+        return view;
+    }
 
     /// <summary>CLK2b: current speed and paused flag of the UI clock.</summary>
     public Dictionary ClockState() => new() { ["speed"] = _clock.Speed, ["paused"] = _clock.Paused };

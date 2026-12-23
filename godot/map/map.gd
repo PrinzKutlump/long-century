@@ -4,6 +4,7 @@ signal province_selected(id: int)
 
 const Picker = preload("res://map/picker.gd")
 const LAND = preload("res://map/land.gd")
+const BACKDROP = preload("res://map/backdrop.gd")
 const TINT_LAYER = preload("res://map/tint_layer.gd")
 const BUILDINGS = preload("res://map/buildings.gd")
 const UNITS = preload("res://map/units.gd")
@@ -28,6 +29,7 @@ var map_rect := ColorRect.new()
 var land := LAND.new()
 var buildings := BUILDINGS.new()
 var units := UNITS.new()
+var backdrop := BACKDROP.new()
 var _pending_campaign_view: Dictionary
 # Overview (below 3x zoom): ID picture coloured on screen from the owner table (overview.gdshader).
 var overview := ColorRect.new()
@@ -45,6 +47,7 @@ var zoom := 1.0
 var fit_scale := 1.0
 var last_screen := Vector2.ZERO
 # Test-build readout for the A56 phone test (GD5): selected province and frame rate.
+const SHOW_READOUT := false
 var readout := Label.new()
 var selected_tag := ""
 var worst_frame_ms := 0.0
@@ -70,9 +73,18 @@ func _ready() -> void:
 	map_rect.color = Color.html(vector.palette[0])
 	map_rect.size = Vector2(picker.size)
 	map_rect.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	# The sea is the clear colour, so it also fills the screen beside the map; drawing it again costs a frame.
+	RenderingServer.set_default_clear_color(map_rect.color)
+	map_rect.self_modulate.a = 0.0
 	add_child(map_rect)
-	# The overview goes in first, so the vector land and its lines draw over it.
-	_build_overview(metadata.palette)
+	# Neutral ground for land with no province goes under everything else.
+	map_rect.add_child(backdrop)
+	var mask := load(MAP_DIR + "land_mask.png") as Texture2D
+	if mask != null:
+		backdrop.load_land(mask, Vector2(picker.size), Color.html(vector.palette[-1]))
+	backdrop.load_gaps(vector.get("gaps", []), vector.fills, vector.palette)
+	# The overview goes in next, so the vector land and its lines draw over it.
+	_build_overview(vector.palette)
 	map_rect.add_child(land)
 	land.load_data(vector)
 	_apply_owners(_pending_campaign_view)
@@ -80,8 +92,17 @@ func _ready() -> void:
 	map_rect.add_child(buildings)
 	buildings.set_campaign_view(_pending_campaign_view)
 	units.setup(picker, province_index, metadata.palette)
+	land.keep_clear = func() -> Array: return units.spots().map(func(spot): return spot.rect)
+	var slots := {}
+	for record: Dictionary in province_index:
+		slots[record.owner_tag] = int(record.owner)
+	land.on_own_land = func(label: Dictionary, point: Vector2) -> bool:
+		var id: int = picker.province_at(Vector2i(point))
+		return id > 0 and int(province_index[id - 1].owner) == slots.get(str(label.get("g", "")), -1)
+	buildings.land = land
 	map_rect.add_child(units)
 	units.set_campaign_view(_pending_campaign_view)
+	land.set_player(str(_pending_campaign_view.get("country", "")))
 	_pending_campaign_view = {}
 	# Colonization tint (GD33): inhospitable land takes its neighbour's owner colour.
 	var tint_table = JSON.parse_string(FileAccess.get_file_as_string(MAP_DIR + "tint.json"))
@@ -92,17 +113,17 @@ func _ready() -> void:
 		_retint()
 	else:
 		push_warning("Run godot/map/bake_tint.py after bake_shapes.py to tint inhospitable land.")
-	# The relief overlay is optional; it is re-baked for this frame (see README).
-	if ResourceLoader.exists(MAP_DIR + "relief.png"):
-		land.set_relief(load(MAP_DIR + "relief.png") as Texture2D, Vector2(picker.size))
 	static_map_bytes = picker.ids.size() + picker.size.x * picker.size.y * 4 + 65536 + 1024
+	static_map_bytes += backdrop.vertex_count * 8 + picker.size.x * picker.size.y / 4  # half-size land mask
 	if land.relief != null:
 		static_map_bytes += land.relief.get_width() * land.relief.get_height() * 4
 	if overview_ready:
 		static_map_bytes += 2048 * 1334 * 3  # overview ID picture, RGB at half width
 	get_viewport().size_changed.connect(_on_resize)
 	_fit()
-	if OS.is_debug_build():
+	# Owner (23 Dec 2026): the fps / worst-ms readout is hidden by default, even in test builds.
+	# It appears only when SHOW_READOUT is set; a Settings switch for it is a later ticket.
+	if OS.is_debug_build() and SHOW_READOUT:
 		var layer := CanvasLayer.new()
 		readout.position = Vector2(12, 8)
 		readout.add_theme_font_size_override("font_size", 18)
@@ -116,6 +137,7 @@ func set_campaign_view(view: Dictionary) -> void:
 	if units.is_inside_tree():
 		buildings.set_campaign_view(view)
 		units.set_campaign_view(view)
+		land.set_player(str(view.get("country", "")))
 	else:
 		_pending_campaign_view = view
 
@@ -174,6 +196,7 @@ func _flush_owners() -> void:
 		_apply_tint(owners)
 	_flush_overview()
 	land.fill_owner = owners
+	backdrop.sync_owners(owners)
 	land._rebuild_mesh()
 
 
@@ -199,6 +222,8 @@ func _build_overview(palette: Array) -> void:
 	overview_material.set_shader_parameter("province_count", float(count))
 	overview_material.set_shader_parameter("owner_count", float(palette.size()))
 	overview_material.set_shader_parameter("selected", 0.0)
+	overview_material.set_shader_parameter("land_mask", load(MAP_DIR + "land_mask.png") as Texture2D)
+	overview_material.set_shader_parameter("land_colour", Color.html(palette[-1]))
 	overview.material = overview_material
 	overview.size = Vector2(picker.size)
 	overview.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -225,6 +250,7 @@ func _paint(province: int, owner: int) -> void:
 	_write_owner_pixel(province, owner)
 	_flush_overview()
 	land.change_owner(province, owner)
+	backdrop.change_owner(province, owner)
 
 
 func _write_owner_pixel(province: int, owner: int) -> void:
@@ -259,14 +285,18 @@ func _retint() -> void:
 		return
 	_flush_overview()
 	land.fill_owner = owners
+	backdrop.sync_owners(owners)
 	land._rebuild_mesh()
 
 
 func _show_zoom() -> void:
 	map_rect.scale = Vector2.ONE * zoom
 	land.set_zoom(zoom, fit_scale)
+	units.set_zoom(zoom)
+	buildings.set_zoom(zoom, fit_scale)
 	if overview_ready:
 		overview.visible = zoom < fit_scale * OVERVIEW_DETAIL
+		backdrop.visible = not overview.visible  # the overview shader paints the empty land itself
 		land.set_overview_active(overview.visible)
 
 

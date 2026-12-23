@@ -22,5 +22,15 @@ Place names come from the baked `vector.json`: province names appear from 3x zoo
 Borders are classified from the ID picture: a segment with ocean on one side is a coast, a segment between two nations is a nation border, and the rest are province lines.
 
 The debug APK bakes the map in CI (`godot.yml`) and opens it 0.8 s after the title.
-Test builds show the frame rate and the tapped province's tag in the top-left corner,
-for the Galaxy A56 phone test (GD5). Release builds hide that readout.
+The frame-rate readout is off (`SHOW_READOUT` in `map.gd`).
+
+The map copies the old game's parchment look: `bake_shapes.py` tints the fill colours and writes all land
+outlines (`vector.json` "land", drawn by `backdrop.gd`) so land with no province is not sea. Nation names
+use Cinzel, province names Libre Caslon (placed by `names.gd`: one kind at a time, no overlaps), and armies are numbered badges. `bake_gaps.py` gives European land that no shape covers to the neighbouring shape. The relief overlay is not drawn.
+
+## Land the shapes miss, names and thin lines (23 Dec 2026)
+
+- `bake_gaps.py` colours owned land that no shape covers: in Europe by the neighbouring shape, elsewhere by
+  where the old game's outlines (world.json) put it. Those edges are approximate. Unowned land stays pale.
+- A nation name is only drawn on that nation's own land (`tests/map_names_test.gd`).
+- While fingers move, border lines are one pixel wide; full width returns when the gesture ends.
