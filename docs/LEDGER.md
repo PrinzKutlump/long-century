@@ -623,3 +623,4 @@ Rules: docs/DEV_WORKFLOW.md section 'Feature ledger'. Done rows stay forever for
 | B595 | Phone screenshots (23 Dec 2026): missing land drawn as sea, oversized pieces, blurry names, codes instead of nation names, debug overlay; then copy the old map look into the Godot map | unverified | from owner, project thread; issue #2121 |  |
 | B596 | Touch: finger swipe scrolls every list, tap selects, whole navigation works by touch (owner 23 Dec, issue #2118) | unverified | from owner Tipu, 23 Dec 2026 (issue #2118) |  |
 | B601 | Game stutters. Map zoom is stutter and laggy. | unverified | from owner, project thread 23 Dec 2026 |  |
+| B613 | Night atlas map: bring the Godot map to the chosen look and fix its faults (owner card 23 Dec 2026) | unverified | from owner decision card, project thread 23 Dec 2026 |  |

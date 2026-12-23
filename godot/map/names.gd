@@ -9,8 +9,10 @@ const PROVINCE_FONT := preload("res://art/fonts/libre-caslon-text-400.woff2")
 const NATION_SPACING := 2
 const PROVINCE_PX := 12
 const PAD := 4.0
-const NATION_MIN := 36.0  # screen px across; smaller nations are named once the player zooms in
+const PROVINCE_PAD := 10.0  # province names need more air, or a crowded region turns into a wall of text
+const NATION_MIN := 44.0  # screen px across; smaller nations are named once the player zooms in
 const REPEAT_GAP := 140.0  # screen px between two copies of one nation name
+const WORLD_WIDTH := 1400.0  # screen px of map; while it is narrower than this each nation is named once
 const LINE_HEIGHT := 1.2
 
 static var _nation_font: FontVariation
@@ -74,12 +76,16 @@ static func place(labels: Array, kind: int, zoom: float, on_land := Callable(), 
 	for label: Dictionary in wanted:
 		var text := str(label.t).to_upper() if nation else str(label.t)
 		var across := sqrt(float(label.get("a", 0.0))) * zoom
-		var size := roundi(clampf(across / 9.0, 11.0, 16.0)) if nation else PROVINCE_PX
+		var size := roundi(clampf(across / 9.0, 12.0, 18.0)) if nation else PROVINCE_PX
 		var tag := str(label.get("g", ""))
 		if nation and across < NATION_MIN and tag != first:
 			continue
+		# A province too small for its own name stays unnamed until the player zooms further.
+		if not nation and across < _width(font, text, size) * 0.6:
+			continue
 		var here := Vector2(float(label.x), float(label.y)) * zoom
-		if nation and result.any(func(other): return other.tag == tag and other.rect.get_center().distance_to(here) < REPEAT_GAP):
+		var gap := INF if zoom * 4096.0 < WORLD_WIDTH else REPEAT_GAP
+		if nation and result.any(func(other): return other.tag == tag and other.rect.get_center().distance_to(here) < gap):
 			continue
 		var cap := maxf(48.0, across * 1.4)
 		var layouts := _layouts(font, text, size)
@@ -92,13 +98,14 @@ static func place(labels: Array, kind: int, zoom: float, on_land := Callable(), 
 			if width > cap and number < layouts.size() - 1:
 				continue
 			var height := lines.size() * size * LINE_HEIGHT
-			for shift in [0.0, -height * 0.9, height * 0.9, -height * 1.8, height * 1.8]:
-				var centre := Vector2(float(label.x), float(label.y)) * zoom + Vector2(0.0, shift)
+			for shift: Vector2 in [Vector2.ZERO, Vector2(0, -0.9), Vector2(0, 0.9), Vector2(0, -1.8), Vector2(0, 1.8),
+					Vector2(-2.5, 0), Vector2(2.5, 0)]:
+				var centre := Vector2(float(label.x), float(label.y)) * zoom + shift * height
 				# A nation name may only sit on its own land.
 				if nation and on_land.is_valid() and not on_land.call(label, centre / zoom):
 					continue
 				var rect := Rect2(centre - Vector2(width, height) * 0.5, Vector2(width, height))
-				if _touches(taken, rect.grow(PAD)):
+				if _touches(taken, rect.grow(PAD if nation else PROVINCE_PAD)):
 					continue
 				taken.append(rect)
 				result.append({"lines": lines, "rect": rect, "size": size, "nation": nation,

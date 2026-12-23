@@ -1,32 +1,30 @@
 extends Node2D
 
-# Vector land for the map (GD4). Province fills are triangle meshes, so coasts and
-# borders have no pixel steps at any zoom. The ID picture still answers taps.
-# Lines are set in map pixels per screen pixel, so they keep the same width on screen.
-# GIS2f: the map is cut into square tiles and only tiles near the screen are drawn, so
-# the 415 shapes cost no more per frame than the part of the map the player can see.
+# Vector land for the map (GD4, B613). One clean tiling from bake_partition.py: every shape, the empty
+# land and the lakes, with each border stored once. The meshes are built once; colours and borders follow
+# a small owner table on the graphics chip (fill.gdshader, line.gdshader), so owner changes, selection and
+# zoom rebuild nothing. The map is cut into square tiles and only tiles near the screen are drawn.
 
 signal settled  # the zoom has stopped changing
 
-const LIGHTEN := 0.32
 const TILE := 512.0  # map pixels per tile side
 const NAMES = preload("res://map/names.gd")
-const PROVINCE_LABEL_DETAIL := 3.0
-const PROVINCE_NAME_DETAIL := 9.0  # as in the old game, province names wait for a closer view
-const INK := Color("#1d150a")
-const HALO := Color(0.98, 0.96, 0.92, 0.92)
-# Kind from bake_shapes.py: "0" province line, "1" nation border, "2" coast. Drawn in this order.
-const EDGE_STYLE := {
-	"0": [Color(0.24, 0.20, 0.14, 0.45), 1.0],
-	"1": [Color(0.24, 0.20, 0.14, 0.75), 1.5],
-	"2": [Color(0.45, 0.52, 0.48, 0.9), 1.5],
-}
+const LOOK = preload("res://map/look.gd")
+const FILL_SHADER = preload("res://map/fill.gdshader")
+const LINE_SHADER = preload("res://map/line.gdshader")
+const PROVINCE_NAME_DETAIL := 11.0  # as in the old game, province names wait for a closer view
+# Line layers, as line.gdshader numbers them.
+const GLOW := 0
+const PROVINCE := 1
+const NATION := 2
+const PLAYER := 3
+const NAME_MARGIN := 240.0  # screen px of names drawn beyond each edge, ready for a pan
 
-var fill_owner := PackedInt32Array()
+var fill_owner := PackedInt32Array()  # per province: owner index; write it, then call apply_owners()
 var fill_points: Array = []   # per province: PackedVector2Array of triangle corners
-var fill_tile_members: Array = []  # per tile: PackedInt32Array of province indices
-var tile_meshes: Array = []   # per tile: ArrayMesh, or null when the tile has no land
-var edge_tiles := {}          # kind -> per tile: PackedVector2Array of segment end pairs
+var fill_meshes: Array = []   # per tile: ArrayMesh, or null
+var line_meshes: Array = []   # per tile: ArrayMesh, or null
+var glow_meshes: Array = []   # per tile: coasts only
 var tile_cols := 0
 var tile_rows := 0
 var palette: Array[Color] = []
@@ -35,7 +33,6 @@ var line_scale := 1.0
 var labels: Array = []
 var relief: Texture2D
 var relief_size := Vector2.ZERO
-var overview_active := false  # true below 3x zoom: the coloured overview (map.gd) stands in for the fills
 var labels_on := true  # off while zooming; names come back once the zoom settles
 var label_generation := 0
 var _names: Array = []
@@ -44,7 +41,15 @@ var _avoid_hash := 0  # the counters the cached names made room for
 var keep_clear := Callable()  # screen boxes of the army counters, which names give way to
 var player := ""
 var on_own_land := Callable()  # asked whether a nation name at a map point is on that nation's land
-var detail := 1.0  # zoom relative to the fit-to-screen zoom; province names appear from 3x
+var detail := 1.0  # zoom relative to the fit-to-screen zoom
+var _owner_image: Image
+var _owner_texture: ImageTexture
+var _layers: Array[Node2D] = []
+var _materials := {}  # layer -> ShaderMaterial
+var _fill_material := ShaderMaterial.new()
+var _names_layer := Node2D.new()
+var _drawn_tiles: Array = []  # what the layers last drew, so a short pan redraws nothing
+var _drawn_at := Vector2.ZERO
 
 
 # A ring that Geometry2D cannot triangulate gets a tiny outward offset so it closes again (PLAY5a).
@@ -55,73 +60,221 @@ static func triangles_for(outline: PackedVector2Array) -> PackedVector2Array:
 		for corner in triangle_indices:
 			corners.append(outline[corner])
 		return corners
-	for piece in Geometry2D.offset_polygon(outline, 0.02):
-		if Geometry2D.is_polygon_clockwise(piece):
-			continue
-		var repaired := Geometry2D.triangulate_polygon(piece)
-		for corner in repaired:
-			corners.append(piece[corner])
+	for grow in [0.02, -0.02, 0.1, -0.1]:
+		for piece in Geometry2D.offset_polygon(outline, grow):
+			if Geometry2D.is_polygon_clockwise(piece):
+				continue
+			var repaired := Geometry2D.triangulate_polygon(piece)
+			for corner in repaired:
+				corners.append(piece[corner])
+		if not corners.is_empty():
+			break
 	return corners
 
 
-func load_data(data: Dictionary) -> void:
+static func _outline(ring: Array) -> PackedVector2Array:
+	var outline := PackedVector2Array()
+	for index in range(0, ring.size(), 2):
+		outline.append(Vector2(ring[index], ring[index + 1]))
+	return outline
+
+
+# The data's palette is sea, the nations in tag order, then unowned; `tags` names the same slots.
+func load_data(data: Dictionary, tags: Array = []) -> void:
 	palette = []
-	for hex in data.palette:
-		palette.append(Color.html(hex))
+	for index in data.palette.size():
+		var tag := str(tags[index]) if index < tags.size() else ""
+		var colour := Color.html(data.palette[index])
+		if index == 0:
+			colour = LOOK.SEA
+		elif index == data.palette.size() - 1:
+			colour = LOOK.EMPTY
+		else:
+			colour = LOOK.nation(tag, colour)
+		palette.append(colour)
+	var count: int = data.fills.size()
+	var empty_id := count + 1
+	# Outlines in drawing order: an outline inside another is smaller, so large ones go first.
+	var drawn: Array = []  # [area, id, triangle corners]
 	var extent := Vector2.ZERO
-	for fill in data.fills:
-		var corners := PackedVector2Array()
+	fill_owner.clear()
+	fill_points.clear()
+	for index in count:
+		var fill: Dictionary = data.fills[index]
+		var all := PackedVector2Array()
 		for ring in fill.rings:
-			var outline := PackedVector2Array()
-			for index in range(0, ring.size(), 2):
-				outline.append(Vector2(ring[index], ring[index + 1]))
-			if outline.size() < 3:
-				continue
-			corners.append_array(triangles_for(outline))
+			var outline := _outline(ring)
+			var corners := triangles_for(outline)
+			all.append_array(corners)
+			drawn.append([_area(outline), index + 1, corners])
 		fill_owner.append(int(fill.o))
-		fill_points.append(corners)
-		for corner in corners:
+		fill_points.append(all)
+	for group in [["empty", empty_id], ["water", 0]]:
+		for ring in data.get(group[0], []):
+			var outline := _outline(ring)
+			drawn.append([_area(outline), group[1], triangles_for(outline)])
+	drawn.sort_custom(func(a, b): return a[0] > b[0])
+	for piece in drawn:
+		for corner in piece[2]:
 			extent = extent.max(corner)
 	tile_cols = int(ceil(extent.x / TILE)) + 1
 	tile_rows = int(ceil(extent.y / TILE)) + 1
-	# Plain arrays here: appending to a packed array held inside another array would be lost.
-	fill_tile_members = []
+	_build_fills(drawn)
+	_build_lines(data.get("edges", []), empty_id)
+	_owner_image = Image.create(empty_id + 1, 1, false, Image.FORMAT_R8)
+	_owner_image.set_pixel(empty_id, 0, Color(float(palette.size() - 1) / 255.0, 0, 0))
+	_owner_texture = ImageTexture.create_from_image(_owner_image)
+	var palette_image := Image.create(palette.size(), 1, false, Image.FORMAT_RGBA8)
+	for index in palette.size():
+		palette_image.set_pixel(index, 0, palette[index])
+	_build_layers(ImageTexture.create_from_image(palette_image))
+	labels = data.get("labels", [])
+	apply_owners()
+
+
+static func _area(outline: PackedVector2Array) -> float:
+	var total := 0.0
+	for index in outline.size():
+		total += outline[index - 1].cross(outline[index])
+	return absf(total) * 0.5
+
+
+func _build_fills(drawn: Array) -> void:
+	var vertices: Array = []
+	var ids: Array = []
 	for _tile in tile_cols * tile_rows:
-		fill_tile_members.append([])
-	for index in fill_points.size():
-		var corners: PackedVector2Array = fill_points[index]
-		if corners.is_empty():
+		vertices.append([])
+		ids.append([])
+	for piece in drawn:
+		var corners: PackedVector2Array = piece[2]
+		for at in range(0, corners.size(), 3):
+			var tile := _tile_of((corners[at] + corners[at + 1] + corners[at + 2]) / 3.0)
+			for step in 3:
+				vertices[tile].append(corners[at + step])
+				ids[tile].append(Vector2(piece[1], 0))
+	fill_meshes = []
+	for tile in tile_cols * tile_rows:
+		if vertices[tile].is_empty():
+			fill_meshes.append(null)
 			continue
-		for tile in _tiles_in(_bounds(corners)):
-			fill_tile_members[tile].append(index)
-	# A border segment goes to the tile of its midpoint; the drawing reaches one tile further,
-	# so a segment that crosses into the screen is never missed and is never drawn twice.
-	for kind in EDGE_STYLE:
-		var flat: Array = data.edges[kind]
-		var buckets: Array = []
-		for _tile in tile_cols * tile_rows:
-			buckets.append([])
-		for index in range(0, flat.size(), 4):
+		var arrays := []
+		arrays.resize(Mesh.ARRAY_MAX)
+		arrays[Mesh.ARRAY_VERTEX] = PackedVector2Array(vertices[tile])
+		arrays[Mesh.ARRAY_TEX_UV] = PackedVector2Array(ids[tile])
+		var mesh := ArrayMesh.new()
+		mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arrays)
+		fill_meshes.append(mesh)
+
+
+func _build_lines(edges: Array, _empty_id: int) -> void:
+	var all: Array = []
+	var coasts: Array = []
+	for _tile in tile_cols * tile_rows:
+		all.append([[], [], []])  # vertices, uvs, colours
+		coasts.append([[], [], []])
+	for edge in edges:
+		var a := int(edge[0])
+		var b := int(edge[1])
+		var flat: Array = edge[2]
+		var coast := a == 0 or b == 0
+		var packed := float(a * 1024 + b)
+		for index in range(0, flat.size() - 2, 2):
 			var start := Vector2(flat[index], flat[index + 1])
 			var end := Vector2(flat[index + 2], flat[index + 3])
-			var bucket: Array = buckets[_tile_of((start + end) * 0.5)]
-			bucket.append(start)
-			bucket.append(end)
-		var packed_buckets: Array = []
-		for bucket in buckets:
-			packed_buckets.append(PackedVector2Array(bucket))
-		edge_tiles[kind] = packed_buckets
-	labels = data.get("labels", [])
-	_rebuild_mesh()
+			if start == end:
+				continue
+			var along := (end - start).normalized()
+			var direction := Color(along.x * 0.5 + 0.5, along.y * 0.5 + 0.5, 0.0, 1.0)
+			var tile := _tile_of((start + end) * 0.5)
+			for target in ([all[tile], coasts[tile]] if coast else [all[tile]]):
+				for corner in 4:
+					target[0].append(end if corner == 1 or corner == 3 else start)
+					target[1].append(Vector2(packed, corner))
+					target[2].append(direction)
+	line_meshes = _meshes(all)
+	glow_meshes = _meshes(coasts)
+
+
+func _meshes(tiles: Array) -> Array:
+	var meshes := []
+	for tile in tiles:
+		if tile[0].is_empty():
+			meshes.append(null)
+			continue
+		var arrays := []
+		arrays.resize(Mesh.ARRAY_MAX)
+		arrays[Mesh.ARRAY_VERTEX] = PackedVector2Array(tile[0])
+		arrays[Mesh.ARRAY_TEX_UV] = PackedVector2Array(tile[1])
+		arrays[Mesh.ARRAY_COLOR] = PackedColorArray(tile[2])
+		var index := PackedInt32Array()
+		for quad in range(0, tile[0].size(), 4):
+			for corner in [0, 1, 3, 0, 3, 2]:
+				index.append(quad + corner)
+		arrays[Mesh.ARRAY_INDEX] = index
+		var mesh := ArrayMesh.new()
+		mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arrays)
+		# Corners are moved sideways in the shader, so give the culling a margin.
+		mesh.custom_aabb = mesh.get_aabb().grow(64.0)
+		meshes.append(mesh)
+	return meshes
+
+
+func _layer(material: ShaderMaterial, draw: Callable) -> Node2D:
+	var node := Node2D.new()
+	node.material = material
+	node.draw.connect(draw.bind(node))
+	add_child(node)
+	_layers.append(node)
+	return node
+
+
+func _line_material(layer: int, colour: Color, width: float) -> ShaderMaterial:
+	var material := ShaderMaterial.new()
+	material.shader = LINE_SHADER
+	material.set_shader_parameter("layer", layer)
+	material.set_shader_parameter("colour", colour)
+	material.set_shader_parameter("width", width)
+	material.set_shader_parameter("coast_colour", LOOK.COAST_LINE)
+	material.set_shader_parameter("coast_width", LOOK.COAST_WIDTH)
+	material.set_shader_parameter("owner_map", _owner_texture)
+	_materials[layer] = material
+	return material
+
+
+# Bottom to top: shallows, land, relief, province lines, borders and coasts, player outline, names.
+func _build_layers(palette_texture: ImageTexture) -> void:
+	for node in _layers:
+		node.queue_free()
+	_layers.clear()
+	_layer(_line_material(GLOW, LOOK.SEA_GLOW, LOOK.GLOW_WIDTH), _draw_meshes.bind(true))
+	_fill_material.shader = FILL_SHADER
+	_fill_material.set_shader_parameter("owner_map", _owner_texture)
+	_fill_material.set_shader_parameter("palette_map", palette_texture)
+	_fill_material.set_shader_parameter("lighten", LOOK.SELECTED_LIGHTEN)
+	_fill_material.set_shader_parameter("selected", selected)
+	_layer(_fill_material, _draw_fills)
+	_layer(null, _draw_relief)
+	_layer(_line_material(PROVINCE, LOOK.PROVINCE_LINE, LOOK.PROVINCE_WIDTH), _draw_meshes.bind(false))
+	_layer(_line_material(NATION, LOOK.NATION_LINE, LOOK.NATION_WIDTH), _draw_meshes.bind(false))
+	_layer(_line_material(PLAYER, LOOK.PLAYER_LINE, LOOK.PLAYER_WIDTH), _draw_meshes.bind(false))
+	_names_layer = _layer(null, _draw_labels)
+	_layers[PROVINCE + 2].visible = detail >= LOOK.PROVINCE_LINES_FROM
+
+
+func _redraw() -> void:
+	for node in _layers:
+		node.queue_redraw()
 
 
 func set_selected(province: int) -> void:
-	if province != selected:
-		selected = province
-		_rebuild_mesh()
+	selected = province
+	_fill_material.set_shader_parameter("selected", province)
 
 
-func set_player(tag: String) -> void:
+# `slot` is the player's owner index, which gets the gold outline.
+func set_player(tag: String, slot := -1) -> void:
+	if _materials.has(PLAYER):
+		_materials[PLAYER].set_shader_parameter("player", slot)
 	# Placing names is costly up close, so keep them unless the player or a counter has moved.
 	var spots: int = hash(keep_clear.call()) if keep_clear.is_valid() else 0
 	if tag == player and spots == _avoid_hash:
@@ -129,34 +282,52 @@ func set_player(tag: String) -> void:
 	player = tag
 	_avoid_hash = spots
 	_names_key = ""
-	queue_redraw()
+	_names_layer.queue_redraw()
 
 
-# A province changed owner at play time: its colour follows on the next rebuild.
+# A province changed owner at play time: its colour and borders follow at once.
 func change_owner(province: int, owner: int) -> void:
 	if province < 1 or province > fill_owner.size():
 		return
 	fill_owner[province - 1] = owner
+	apply_owners()
+
+
+# Sends fill_owner to the owner table after it was written.
+func apply_owners() -> void:
+	if _owner_image == null:
+		return
+	for index in fill_owner.size():
+		_owner_image.set_pixel(index + 1, 0, Color(float(fill_owner[index]) / 255.0, 0, 0))
+	_owner_texture.update(_owner_image)
 	_names_key = ""
-	_rebuild_mesh()
+	_names_layer.queue_redraw()
 
 
 # Relief is a land-only overlay; it fades in as the player zooms past the fit view (GD4).
 func set_relief(texture: Texture2D, map_size: Vector2) -> void:
 	relief = texture
 	relief_size = map_size
-	queue_redraw()
-
-
-func set_overview_active(on: bool) -> void:
-	overview_active = on
-	queue_redraw()
+	_redraw()
 
 
 # Called when the zoom changes: lines and labels keep their size on screen.
 func set_zoom(zoom: float, fit: float = 1.0) -> void:
 	line_scale = 1.0 / maxf(zoom, 0.0001)
 	detail = zoom / maxf(fit, 0.0001)
+	var real := maxf(get_viewport().get_screen_transform().get_scale().x, 0.01) if is_inside_tree() else 1.0
+	var thin := clampf(detail / LOOK.FULL_WIDTH_FROM, LOOK.THINNEST, 1.0)
+	var widths := {GLOW: LOOK.GLOW_WIDTH, PROVINCE: LOOK.PROVINCE_WIDTH, NATION: LOOK.NATION_WIDTH,
+		PLAYER: LOOK.PLAYER_WIDTH}
+	for layer: int in _materials:
+		var material: ShaderMaterial = _materials[layer]
+		material.set_shader_parameter("width", widths[layer] * thin)
+		material.set_shader_parameter("coast_width", LOOK.COAST_WIDTH * thin)
+		material.set_shader_parameter("unit", line_scale)
+		material.set_shader_parameter("pixel", 1.0 / real)
+	if not _layers.is_empty():
+		_layers[PROVINCE + 2].visible = detail >= LOOK.PROVINCE_LINES_FROM
+		_layers[0].visible = detail >= LOOK.GLOW_FROM  # the shallows cannot be seen on the world view
 	# Text is the costly part of a redraw, so hide it during a pinch and show it 0.15 s after.
 	labels_on = false
 	label_generation += 1
@@ -165,8 +336,16 @@ func set_zoom(zoom: float, fit: float = 1.0) -> void:
 		if generation == label_generation:
 			labels_on = true
 			settled.emit()
-			queue_redraw())
-	queue_redraw()
+			_names_layer.queue_redraw())
+	_redraw()
+
+
+# The map moved: redraw only when other tiles or names may have come on screen.
+func moved() -> void:
+	var at := get_global_transform_with_canvas().origin
+	if at.distance_to(_drawn_at) < NAME_MARGIN * 0.8 and _tiles_on_screen() == _drawn_tiles:
+		return
+	_redraw()
 
 
 func _tile_of(point: Vector2) -> int:
@@ -175,39 +354,14 @@ func _tile_of(point: Vector2) -> int:
 	return row * tile_cols + col
 
 
-func _tiles_in(box: Rect2) -> Array:
-	var first_col := clampi(int(box.position.x / TILE), 0, tile_cols - 1)
-	var last_col := clampi(int(box.end.x / TILE), 0, tile_cols - 1)
-	var first_row := clampi(int(box.position.y / TILE), 0, tile_rows - 1)
-	var last_row := clampi(int(box.end.y / TILE), 0, tile_rows - 1)
-	var tiles := []
-	for row in range(first_row, last_row + 1):
-		for col in range(first_col, last_col + 1):
-			tiles.append(row * tile_cols + col)
-	return tiles
-
-
-func _bounds(points: PackedVector2Array) -> Rect2:
-	var low := points[0]
-	var high := points[0]
-	for point in points:
-		low = low.min(point)
-		high = high.max(point)
-	return Rect2(low, high - low)
-
-
-# Tiles under the screen, with one tile of margin for borders that start just off screen.
+# Tiles under the screen, with one tile of margin for pieces that start just off screen.
 func _tiles_on_screen() -> Array:
 	if tile_cols == 0:
 		return []
-	var inverse := get_global_transform().affine_inverse()
+	var inverse := get_global_transform_with_canvas().affine_inverse()
 	var view := get_viewport_rect()
-	var low := Vector2(INF, INF)
-	var high := Vector2(-INF, -INF)
-	for corner in [view.position, Vector2(view.end.x, view.position.y), view.end, Vector2(view.position.x, view.end.y)]:
-		var point: Vector2 = inverse * corner
-		low = low.min(point)
-		high = high.max(point)
+	var low: Vector2 = inverse * view.position
+	var high: Vector2 = inverse * view.end
 	var first_col := clampi(int(floor(low.x / TILE)) - 1, 0, tile_cols - 1)
 	var last_col := clampi(int(floor(high.x / TILE)) + 1, 0, tile_cols - 1)
 	var first_row := clampi(int(floor(low.y / TILE)) - 1, 0, tile_rows - 1)
@@ -219,61 +373,25 @@ func _tiles_on_screen() -> Array:
 	return tiles
 
 
-func _rebuild_mesh() -> void:
-	tile_meshes = []
-	for tile in tile_cols * tile_rows:
-		var vertices := PackedVector2Array()
-		var colours := PackedColorArray()
-		for index in fill_tile_members[tile]:
-			var colour := palette[fill_owner[index]] if fill_owner[index] < palette.size() else Color.MAGENTA
-			if index + 1 == selected:
-				colour = colour.lerp(Color.WHITE, LIGHTEN)
-			for corner in fill_points[index]:
-				vertices.append(corner)
-				colours.append(colour)
-		if vertices.is_empty():
-			tile_meshes.append(null)
-			continue
-		var arrays := []
-		arrays.resize(Mesh.ARRAY_MAX)
-		arrays[Mesh.ARRAY_VERTEX] = vertices
-		arrays[Mesh.ARRAY_COLOR] = colours
-		var mesh := ArrayMesh.new()
-		mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arrays)
-		tile_meshes.append(mesh)
-	queue_redraw()
+func _draw_fills(node: Node2D) -> void:
+	_drawn_tiles = _tiles_on_screen()
+	for tile in _drawn_tiles:
+		if fill_meshes[tile] != null:
+			node.draw_mesh(fill_meshes[tile], null)
 
 
-func _draw() -> void:
-	if tile_cols == 0:
-		return
-	var on_screen := _tiles_on_screen()
-	# Below 3x zoom the coloured overview (map.gd) stands in for the land fills and nation lines.
-	var overview := detail < PROVINCE_LABEL_DETAIL and overview_active
-	if not overview:
-		for tile in on_screen:
-			if tile_meshes[tile] != null:
-				draw_mesh(tile_meshes[tile], null)
+func _draw_meshes(node: Node2D, coasts_only: bool) -> void:
+	var meshes := glow_meshes if coasts_only else line_meshes
+	for tile in _tiles_on_screen():
+		if meshes[tile] != null:
+			node.draw_mesh(meshes[tile], null)
+
+
+func _draw_relief(node: Node2D) -> void:
 	if relief != null:
 		var fade := clampf((detail - 1.0) / 2.0, 0.0, 1.0)
 		if fade > 0.0:
-			draw_texture_rect(relief, Rect2(Vector2.ZERO, relief_size), false, Color(1, 1, 1, fade))
-	# Below 3x zoom the picture already has the borders and coasts; above it the vector lines draw them.
-	for kind in EDGE_STYLE:
-		# Fine province lines wait until the player zooms in (3x, like the province names).
-		if kind == "0" and detail < PROVINCE_LABEL_DETAIL:
-			continue
-		if overview and kind != "0":
-			continue
-		var style: Array = EDGE_STYLE[kind]
-		var buckets: Array = edge_tiles.get(kind, [])
-		for tile in on_screen:
-			var points: PackedVector2Array = buckets[tile]
-			if points.size() >= 2:
-				# While fingers move the lines are one pixel: full-width lines are rebuilt each frame
-				# and cost half of it. Full width returns with the names when the pinch ends.
-				draw_multiline(points, style[0], style[1] * line_scale if labels_on else -1.0)
-	_draw_labels()
+			node.draw_texture_rect(relief, Rect2(Vector2.ZERO, relief_size), false, Color(1, 1, 1, fade))
 
 
 # The names now on the map, in screen pixels from the map origin; the army badges keep clear of them.
@@ -290,13 +408,14 @@ func placed_names() -> Array:
 	return _names
 
 
-func _draw_labels() -> void:
+func _draw_labels(node: Node2D) -> void:
 	if not labels_on:
 		return
 	# Drawn in screen (canvas) space at their real pixel size, so they stay crisp (owner, 23 Dec 2026).
-	var to_canvas := get_global_transform()
-	draw_set_transform_matrix(to_canvas.affine_inverse())
-	var screen := get_viewport_rect()
+	var to_canvas := node.get_global_transform_with_canvas()
+	node.draw_set_transform_matrix(to_canvas.affine_inverse())
+	_drawn_at = to_canvas.origin
+	var screen := get_viewport_rect().grow(NAME_MARGIN)
 	for name: Dictionary in placed_names():
 		var rect: Rect2 = name.rect
 		rect.position += to_canvas.origin
@@ -308,5 +427,7 @@ func _draw_labels() -> void:
 		for row in lines.size():
 			var width := font.get_string_size(lines[row], HORIZONTAL_ALIGNMENT_LEFT, -1, size).x
 			var baseline := Vector2(rect.get_center().x - width * 0.5, rect.position.y + (row + 0.8) * size * NAMES.LINE_HEIGHT)
-			draw_string_outline(font, baseline, lines[row], HORIZONTAL_ALIGNMENT_LEFT, -1, size, 3, HALO)
-			draw_string(font, baseline, lines[row], HORIZONTAL_ALIGNMENT_LEFT, -1, size, INK)
+			node.draw_string_outline(font, baseline, lines[row], HORIZONTAL_ALIGNMENT_LEFT, -1, size, LOOK.NAME_HALO_SIZE,
+				LOOK.NAME_HALO)
+			node.draw_string(font, baseline, lines[row], HORIZONTAL_ALIGNMENT_LEFT, -1, size,
+				LOOK.NAME if name.nation else LOOK.PROVINCE_NAME)

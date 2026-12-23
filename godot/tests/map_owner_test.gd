@@ -103,9 +103,8 @@ func _check_owners(map: CountingMap, metadata: Dictionary) -> void:
 		var want := target_index if chosen == str(map.province_index[index].get("sim", "")) else before[index]
 		_expect(int(map.province_index[index].owner) == want, "wrong owner at shape %d" % index)
 	for index in shape_indices:
-		if map.overview_ready:
-			var pixel := roundi(map.overview_owner_image.get_pixel(index + 1, 0).r * 255.0)
-			_expect(pixel == target_index, "overview owner pixel at shape %d is %d" % [index, pixel])
+		var pixel := roundi(map.land._owner_image.get_pixel(index + 1, 0).r * 255.0)
+		_expect(pixel == target_index, "drawn owner pixel at shape %d is %d" % [index, pixel])
 		if map.land.fill_owner.size() > index:
 			_expect(int(map.land.fill_owner[index]) == target_index, "land owner at shape %d not repainted" % index)
 
@@ -123,9 +122,8 @@ func _check_owners(map: CountingMap, metadata: Dictionary) -> void:
 		"unknown tag called change_owner %d times, expected %d" % [map.owner_calls, unknown_calls])
 	for index in shape_indices:
 		_expect(int(map.province_index[index].owner) == unowned, "unknown tag not unowned at shape %d" % index)
-		if map.overview_ready:
-			var pixel := roundi(map.overview_owner_image.get_pixel(index + 1, 0).r * 255.0)
-			_expect(pixel == unowned, "unknown tag overview pixel at shape %d is %d" % [index, pixel])
+		var pixel := roundi(map.land._owner_image.get_pixel(index + 1, 0).r * 255.0)
+		_expect(pixel == unowned, "unknown tag drawn pixel at shape %d is %d" % [index, pixel])
 
 	map.owner_calls = 0
 	map.set_campaign_view({"month": 3})

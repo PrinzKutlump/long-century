@@ -1,13 +1,11 @@
 extends Node2D
 
 const SPACING := 30
-const BADGE_FONT := preload("res://art/fonts/libre-caslon-text-700.woff2")
-const BADGE_SIZE := Vector2(24, 18)  # screen pixels
+const LOOK = preload("res://map/look.gd")
+const BADGE_SIZE := LOOK.COUNTER_SIZE  # screen pixels
 const BADGE_TEXT := 12
-const CREAM := Color("#f6e9b8")
 const SEA_CLEARANCE := Vector2i(13, 10)
 const ANCHOR_STEP := 15
-const OUTLINE := Color("#231d17")
 const REBEL_COLOUR := Color("#965744")
 const NEUTRAL_COLOUR := Color("#b5a780")
 
@@ -21,6 +19,8 @@ const LABEL_CLEARANCE := 14.0  # screen pixels below the province name
 # Where a badge may move to, in screen pixels, when a nation name or another badge is in the way.
 const NUDGES: Array[Vector2] = [Vector2.ZERO, Vector2(0, 14), Vector2(-28, 0), Vector2(28, 0), Vector2(0, -32)]
 var _zoom := 1.0
+var _fit := 1.0
+var _font: FontVariation
 var _player := ""
 
 
@@ -32,13 +32,14 @@ func setup(picker: RefCounted, provinces: Array, palette: Array) -> void:
 		if not _centres.has(location) or province.tag == location:
 			_centres[location] = Vector2i(int(province.centre[0]), int(province.centre[1]))
 		if province.owner_tag != "":
-			_colours[province.owner_tag] = Color.html(palette[int(province.owner)])
+			_colours[province.owner_tag] = LOOK.counter(province.owner_tag, Color.html(palette[int(province.owner)]))
 
 
-func set_zoom(zoom: float) -> void:
-	if is_equal_approx(zoom, _zoom):
+func set_zoom(zoom: float, fit: float = 1.0) -> void:
+	if is_equal_approx(zoom, _zoom) and is_equal_approx(fit, _fit):
 		return
 	_zoom = maxf(zoom, 0.0001)
+	_fit = maxf(fit, 0.0001)
 	queue_redraw()
 
 
@@ -142,16 +143,38 @@ func badges() -> Array:
 	return result
 
 
+# What is shown at this zoom: from far off only the player's, and one nation's neighbouring armies as one.
+func shown() -> Array:
+	var detail := _zoom / _fit
+	var result := []
+	for badge: Dictionary in badges():
+		if detail < LOOK.OWN_ONLY_BELOW and badge.owner != _player:
+			continue
+		var home := {}
+		if detail < LOOK.MERGE_UNTIL:
+			for other: Dictionary in result:
+				if other.owner == badge.owner and other.naval == badge.naval \
+						and Vector2(other.anchor - badge.anchor).length() * _zoom < LOOK.COUNTER_MERGE:
+					home = other
+					break
+		if home.is_empty():
+			result.append(badge.duplicate())
+		else:
+			home.count += badge.count
+	return result
+
+
 # Where each counter goes at this zoom: the player's first, then the biggest. The names keep clear.
 func spots() -> Array:
 	var placed: Array[Rect2] = []
 	var result := []
 	var below := Vector2(0.0, minf(LABEL_CLEARANCE, 8.0 * _zoom))
-	for badge: Dictionary in badges():
-		# A badge that would cover a bigger one is left out until the player zooms in.
+	for badge: Dictionary in shown():
+		# A badge that would crowd a bigger one is left out until the player zooms in.
 		for candidate in NUDGES:
 			var rect := Rect2(Vector2(badge.anchor) * _zoom + below + candidate - BADGE_SIZE * 0.5, BADGE_SIZE)
-			if not placed.any(func(other: Rect2) -> bool: return other.intersects(rect)):
+			var roomy := rect.grow(LOOK.COUNTER_GAP * 0.5)
+			if not placed.any(func(other: Rect2) -> bool: return other.intersects(roomy)):
 				placed.append(rect)
 				result.append({"badge": badge, "rect": rect, "offset": below + candidate})
 				break
@@ -159,29 +182,36 @@ func spots() -> Array:
 
 
 func _draw() -> void:
+	if _font == null:
+		_font = FontVariation.new()
+		_font.base_font = ThemeDB.fallback_font
+		_font.variation_embolden = 0.8
 	var box := StyleBoxFlat.new()
-	box.set_corner_radius_all(4)
-	box.set_border_width_all(2)
+	box.set_corner_radius_all(LOOK.COUNTER_RADIUS)
+	box.set_border_width_all(1)
+	box.border_color = LOOK.COUNTER_EDGE
+	box.shadow_color = LOOK.SHADOW
+	box.shadow_size = 3
+	box.shadow_offset = Vector2(0, 2)
 	for spot: Dictionary in spots():
 		var badge: Dictionary = spot.badge
 		# Draw in screen pixels: the parent's zoom is cancelled here.
 		draw_set_transform(Vector2(badge.anchor) + Vector2(spot.offset) / _zoom, 0.0, Vector2.ONE / _zoom)
-		var paint: Color = badge.colour
-		var edge := CREAM if badge.owner == _player else OUTLINE
 		var text := str(badge.count)
-		var width := BADGE_FONT.get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, BADGE_TEXT).x
-		var baseline := Vector2(-width * 0.5, 4.0)
+		var width := _font.get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, BADGE_TEXT).x
+		var across := maxf(BADGE_SIZE.x, width + 26.0)
+		box.bg_color = badge.colour
+		# A fleet is the same counter with a rounded hull and an anchor.
+		box.corner_radius_bottom_left = 10 if badge.naval else LOOK.COUNTER_RADIUS
+		box.corner_radius_bottom_right = box.corner_radius_bottom_left
+		draw_style_box(box, Rect2(-across * 0.5, -BADGE_SIZE.y * 0.5, across, BADGE_SIZE.y))
+		var left := -(width + 16.0) * 0.5
+		var icon := Vector2(left + 6.0, 0.0)
 		if badge.naval:
-			var hull := PackedVector2Array([Vector2(-14, 2), Vector2(14, 2), Vector2(9, 9), Vector2(-9, 9)])
-			draw_colored_polygon(hull, paint)
-			draw_polyline(hull + PackedVector2Array([hull[0]]), OUTLINE, 1.5)
-			baseline.y = 0.0
-			draw_string_outline(BADGE_FONT, baseline, text, HORIZONTAL_ALIGNMENT_LEFT, -1, BADGE_TEXT, 4, CREAM)
-			draw_string(BADGE_FONT, baseline, text, HORIZONTAL_ALIGNMENT_LEFT, -1, BADGE_TEXT, OUTLINE)
+			draw_line(icon + Vector2(0, -5), icon + Vector2(0, 5), LOOK.COUNTER_TEXT, 1.5, true)
+			draw_line(icon + Vector2(-3, -2), icon + Vector2(3, -2), LOOK.COUNTER_TEXT, 1.5, true)
+			draw_arc(icon, 5.0, 0.3, PI - 0.3, 10, LOOK.COUNTER_TEXT, 1.5, true)
 		else:
-			var width_px := maxf(BADGE_SIZE.x, width + 10.0)
-			box.bg_color = paint
-			box.border_color = edge
-			draw_style_box(box, Rect2(-width_px * 0.5, -BADGE_SIZE.y * 0.5, width_px, BADGE_SIZE.y))
-			draw_string_outline(BADGE_FONT, baseline, text, HORIZONTAL_ALIGNMENT_LEFT, -1, BADGE_TEXT, 3, OUTLINE)
-			draw_string(BADGE_FONT, baseline, text, HORIZONTAL_ALIGNMENT_LEFT, -1, BADGE_TEXT, Color.WHITE)
+			draw_circle(icon + Vector2(0, -3), 2.5, LOOK.COUNTER_TEXT, true, -1.0, true)
+			draw_arc(icon + Vector2(0, 5), 4.5, PI, TAU, 10, LOOK.COUNTER_TEXT, 1.8, true)
+		draw_string(_font, Vector2(left + 16.0, 4.5), text, HORIZONTAL_ALIGNMENT_LEFT, -1, BADGE_TEXT, LOOK.COUNTER_TEXT)
