@@ -28,7 +28,8 @@ public sealed class CommandBridgeTests
 
         var view = bridge.View();
         Assert.NotNull(view);
-        Assert.Equal("month,country,name,treasury,decision,reports,battles,ledger", string.Join(",", view!.Keys));
+        // The fixture has no tech block, so the sheet blocks are skipped; units, provinces and world are always present.
+        Assert.Equal("month,country,name,treasury,decision,reports,battles,ledger,units,provinces,world", string.Join(",", view!.Keys));
         Assert.Equal(24.0, view["month"]);
         Assert.Equal("AAA", view["country"]);
         Assert.Equal("Test nation", view["name"]);

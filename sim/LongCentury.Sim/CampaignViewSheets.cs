@@ -163,7 +163,7 @@ internal static class CampaignViewSheets
         };
     }
 
-    private static object? Clone(object? value) => value switch
+    internal static object? Clone(object? value) => value switch
     {
         JsObject obj => CloneObject(obj),
         List<object?> list => CloneList(list),
