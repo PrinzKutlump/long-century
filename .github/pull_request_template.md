@@ -14,6 +14,12 @@ Agent: <claude | codex | kimi | opencode | aistudio | owner>
 - Save file size, before / after: <before> / <after>
 - Map height and controls share (UI tickets only): <values>
 
+## Screenshots (required when the PR changes godot/ui, godot/map or godot/app)
+<!-- Phone size, before and after, with the old JS screen beside them (the word JS). Name the touch test file. -->
+
+Touch test: <godot/tests file that sends real InputEventScreenTouch / InputEventScreenDrag events>
+Not checked: <what was not run or seen on a phone>
+
 ## Tests
 <!-- Name the files you ran locally and the result line. Full suite runs on GitHub, not here. -->
 - Local: <command and result>
