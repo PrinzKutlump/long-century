@@ -9,14 +9,19 @@ var _panel: PanelContainer
 var _confirm: Button
 var _selection := ""
 var _choices := ButtonGroup.new()
+var _shown := {}
 
 
 func show_decision(decision: Dictionary) -> void:
 	_ensure_panel()
+	# The same decision again keeps the buttons and the player's selection as they are.
+	if visible and not decision.is_empty() and decision == _shown:
+		return
 	_reset()
 	visible = not decision.is_empty()
 	if not visible:
 		return
+	_shown = decision.duplicate(true)
 	add_paragraph(_body, decision.get("title", ""), "Heading", true)
 	var month: Variant = decision.get("month", decision.get("t"))
 	if month != null:
@@ -78,12 +83,15 @@ func _reset() -> void:
 		child.queue_free()
 	_selection = ""
 	_confirm = null
+	_shown = {}
 
 
 func _select(id: String) -> void:
 	_selection = id
 	_confirm.disabled = false
 	_confirm.text = tr("EVENT_SEAL_DECREE")
+	# The seal button sits below the fold on a phone; bring it into view.
+	(_body.get_parent() as ScrollContainer).ensure_control_visible.call_deferred(_confirm)
 
 
 func _confirm_selection() -> void:
