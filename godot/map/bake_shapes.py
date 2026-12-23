@@ -28,7 +28,7 @@ from pathlib import Path
 import numpy as np
 from PIL import Image, ImageDraw
 
-from bake_gaps import fill_gaps
+from bake_gaps import OldMap, fill_gaps, label_point
 
 ROOT = Path(__file__).resolve().parents[2]
 HERE = Path(__file__).resolve().parent
@@ -38,6 +38,7 @@ MAP_TO_SIM = ROOT / "data/geo/map_to_sim.csv"
 WORLD = ROOT / "data/world/world.json"
 RADIUS = 6371.0088
 WIDTH = 4096
+NAME_REACH = 220  # pixels around a capital that a nation name may sit in
 LAT_LIMIT = 85.0  # Miller frame top and bottom, degrees
 UNOWNED_COLOUR = "#ddd5bf"
 # Parchment look copied from the old game (owner, 23 Dec 2026): sea and the 1836 hand tint,
@@ -103,14 +104,14 @@ def ring_area(points):
 
 
 def land_mask(polygons):
-    """All land as a greyscale picture, drawn at twice the size so edges come out smooth."""
+    """All land as a half-size greyscale picture, drawn four times larger so edges come out smooth."""
     stamp = Image.new("L", (WIDTH * 2, HEIGHT * 2), 0)
     draw = ImageDraw.Draw(stamp)
     for ring in polygons:
         points = [to_px(RADIUS * math.radians(lon), miller_y(max(-LAT_LIMIT, min(LAT_LIMIT, lat)))) for lon, lat in ring]
         # The outline closes the slivers between neighbouring regions, which were simplified one by one.
         draw.polygon([(x * 2, y * 2) for x, y in points], fill=255, outline=255, width=2)
-    return stamp.resize((WIDTH, HEIGHT), Image.LANCZOS)
+    return stamp.resize((WIDTH // 2, HEIGHT // 2), Image.LANCZOS)
 
 
 def main():
@@ -168,7 +169,19 @@ def main():
 
     land = [polygon[0] for feature in json.loads(LAND.read_text(encoding="utf-8"))["features"]
             if feature["properties"].get("adm0_a3") != "ATA" for polygon in polygons_of(feature["geometry"])]
-    gaps = fill_gaps(image, land, lambda i: records[i - 1]["owner"] != unowned, project)
+    first = np.asarray(image, dtype=np.uint8)
+    first_ids = first[:, :, 0].astype(np.int32) + 256 * first[:, :, 1].astype(np.int32)
+    by_sim = {}
+    for index, record in enumerate(records, 1):
+        ys, xs = np.nonzero(first_ids == index)
+        if len(xs):
+            record["centre"] = [int(xs.mean()), int(ys.mean())]
+        best = by_sim.get(record["sim"])
+        if best is None or record["tag"] == record["sim"] or (
+                records[best - 1]["tag"] != record["sim"] and record["area"] > records[best - 1]["area"]):
+            by_sim[record["sim"]] = index
+    old_map = OldMap(world["provs"], records)
+    gaps = fill_gaps(image, land, lambda i: records[i - 1]["owner"] != unowned, project, old_map, by_sim)
     for gap in gaps:
         points = list(zip(gap["r"][0::2], gap["r"][1::2]))
         segments.extend((gap["i"], a, b) for a, b in zip(points, points[1:] + points[:1]))
@@ -206,6 +219,9 @@ def main():
         length = max(((ex - sx) ** 2 + (ey - sy) ** 2) ** 0.5, 1e-6)
         nx, ny = -(ey - sy) / length * 2, (ex - sx) / length * 2
         mx, my = (sx + ex) / 2, (sy + ey) / 2
+        # The same shape on both sides is a seam between a shape and its filled gap: no line.
+        if province_beside(mx + nx, my + ny) == index and province_beside(mx - nx, my - ny) == index:
+            continue
         other = 0
         for reach in REACH:
             for sign in (1, -1):
@@ -225,6 +241,8 @@ def main():
 
     # Labels: every shape name at its centre; each nation name on its capital's shape when
     # the nation still holds it, else on its largest shape.
+    owner_table = np.array([0] + [record["owner"] for record in records], np.uint8)
+    owners_by_pixel = owner_table[ids]
     labels = [{"t": record["name"], "x": record["centre"][0], "y": record["centre"][1], "k": 0, "a": record["area"]}
               for record in records]
     for nation in world["nats"]:
@@ -234,7 +252,14 @@ def main():
             continue
         capital = next((record for record in own if record["sim"] == nation.get("cap")), None)
         anchor = capital or max(own, key=lambda record: record["area"])
-        labels.append({"t": nation["n"], "x": anchor["centre"][0], "y": anchor["centre"][1], "k": 1,
+        owner = owner_ids[nation["tag"]]
+        mine = owners_by_pixel == owner
+        # Keep to the home country around the capital, not the far end of an empire.
+        hx, hy = anchor["centre"]
+        near = np.zeros_like(mine)
+        near[max(0, hy - NAME_REACH):hy + NAME_REACH, max(0, hx - NAME_REACH):hx + NAME_REACH] = True
+        x, y = label_point(mine & near, anchor["centre"]) or anchor["centre"]
+        labels.append({"t": nation["n"], "x": x, "y": y, "k": 1, "g": nation["tag"],
                        "a": sum(record["area"] for record in own)})
 
     palette = [SEA_COLOUR, *countries.values(), UNOWNED_COLOUR]

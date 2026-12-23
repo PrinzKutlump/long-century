@@ -46,7 +46,7 @@ static func _layouts(font: Font, text: String, size: int) -> Array:
 
 
 # Returns [{lines, rect, size, nation}] for the labels of one kind (1 nations, 0 provinces).
-static func place(labels: Array, kind: int, zoom: float) -> Array:
+static func place(labels: Array, kind: int, zoom: float, on_land := Callable()) -> Array:
 	var nation := kind == 1
 	var font: Font = nation_font() if nation else PROVINCE_FONT
 	var wanted := labels.filter(func(label): return int(label.k) == kind)
@@ -70,11 +70,15 @@ static func place(labels: Array, kind: int, zoom: float) -> Array:
 			var height := lines.size() * size * LINE_HEIGHT
 			for shift in [0.0, -height * 0.9, height * 0.9]:
 				var centre := Vector2(float(label.x), float(label.y)) * zoom + Vector2(0.0, shift)
+				# A nation name may only sit on its own land.
+				if nation and on_land.is_valid() and not on_land.call(label, centre / zoom):
+					continue
 				var rect := Rect2(centre - Vector2(width, height) * 0.5, Vector2(width, height))
 				if taken.any(func(other: Rect2) -> bool: return other.intersects(rect.grow(PAD))):
 					continue
 				taken.append(rect)
-				result.append({"lines": lines, "rect": rect, "size": size, "nation": nation})
+				result.append({"lines": lines, "rect": rect, "size": size, "nation": nation,
+					"tag": str(label.get("g", ""))})
 				found = true
 				break
 			if found:

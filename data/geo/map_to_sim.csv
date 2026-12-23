@@ -87,7 +87,7 @@ CRK,Carpathian Ruthenia & Bihar,colonizable,,HUN,largest overlap,True
 CRM,Crimea & Taurida,colonizable,,ODE,largest overlap,True
 CRN,Carniola & the Littoral,colonizable,,VIE,largest overlap,True
 CRO,Croatia & Slavonia,colonizable,,CRO,same id,True
-CRS,Corsica,colonizable,,TUN,largest overlap,True
+CRS,Corsica,colonizable,,MRS,historical owner,False
 CRT,Crete,colonizable,,ATH,nearest old shape,True
 CUZ,Southern Peru (Cuzco),colonizable,,LPZ,largest overlap,True
 CYP,Cyprus,colonizable,,ANK,largest overlap,True
@@ -345,7 +345,7 @@ SOF,Danube Bulgaria,colonizable,,SOF,same id,True
 SOK,Sokoto Caliphate,colonizable,,SOK,same id,False
 SPB,St Petersburg & Ingria,colonizable,,SPB,same id,True
 SRB,Central Serbia,colonizable,,SRB,same id,True
-SRD,Sardinia,colonizable,,TUN,largest overlap,True
+SRD,Sardinia,colonizable,,PIE,historical owner,False
 STL,Missouri & Iowa,colonizable,,STL,same id,True
 STO,Svealand & Stockholm,colonizable,,STO,same id,True
 STU,Württemberg,colonizable,,STU,same id,False

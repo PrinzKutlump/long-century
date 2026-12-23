@@ -93,6 +93,12 @@ func _ready() -> void:
 	buildings.set_campaign_view(_pending_campaign_view)
 	units.setup(picker, province_index, metadata.palette)
 	units.land = land
+	var slots := {}
+	for record: Dictionary in province_index:
+		slots[record.owner_tag] = int(record.owner)
+	land.on_own_land = func(label: Dictionary, point: Vector2) -> bool:
+		var id: int = picker.province_at(Vector2i(point))
+		return id > 0 and int(province_index[id - 1].owner) == slots.get(str(label.get("g", "")), -1)
 	buildings.land = land
 	map_rect.add_child(units)
 	units.set_campaign_view(_pending_campaign_view)
@@ -107,7 +113,7 @@ func _ready() -> void:
 	else:
 		push_warning("Run godot/map/bake_tint.py after bake_shapes.py to tint inhospitable land.")
 	static_map_bytes = picker.ids.size() + picker.size.x * picker.size.y * 4 + 65536 + 1024
-	static_map_bytes += backdrop.vertex_count * 8 + picker.size.x * picker.size.y
+	static_map_bytes += backdrop.vertex_count * 8 + picker.size.x * picker.size.y / 4  # half-size land mask
 	if land.relief != null:
 		static_map_bytes += land.relief.get_width() * land.relief.get_height() * 4
 	if overview_ready:
@@ -214,6 +220,8 @@ func _build_overview(palette: Array) -> void:
 	overview_material.set_shader_parameter("province_count", float(count))
 	overview_material.set_shader_parameter("owner_count", float(palette.size()))
 	overview_material.set_shader_parameter("selected", 0.0)
+	overview_material.set_shader_parameter("land_mask", load(MAP_DIR + "land_mask.png") as Texture2D)
+	overview_material.set_shader_parameter("land_colour", Color.html(palette[-1]))
 	overview.material = overview_material
 	overview.size = Vector2(picker.size)
 	overview.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -286,6 +294,7 @@ func _show_zoom() -> void:
 	buildings.set_zoom(zoom, fit_scale)
 	if overview_ready:
 		overview.visible = zoom < fit_scale * OVERVIEW_DETAIL
+		backdrop.visible = not overview.visible  # the overview shader paints the empty land itself
 		land.set_overview_active(overview.visible)
 
 
