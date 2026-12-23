@@ -1,7 +1,6 @@
 extends Node2D
 
 const SPACING := 30
-const LAND = preload("res://map/land.gd")
 const BADGE_FONT := preload("res://art/fonts/libre-caslon-text-700.woff2")
 const BADGE_SIZE := Vector2(24, 18)  # screen pixels
 const BADGE_TEXT := 12
@@ -23,7 +22,7 @@ const LABEL_CLEARANCE := 14.0  # screen pixels below the province name
 const NUDGES: Array[Vector2] = [Vector2.ZERO, Vector2(0, 14), Vector2(-28, 0), Vector2(28, 0), Vector2(0, -32)]
 var _zoom := 1.0
 var _player := ""
-var _names: Array = []  # nation name labels from the baked map: {t, x, y}
+var land: Node2D  # asked where the map names are, so badges keep clear of them
 
 
 func setup(picker: RefCounted, provinces: Array, palette: Array) -> void:
@@ -35,24 +34,6 @@ func setup(picker: RefCounted, provinces: Array, palette: Array) -> void:
 			_centres[location] = Vector2i(int(province.centre[0]), int(province.centre[1]))
 		if province.owner_tag != "":
 			_colours[province.owner_tag] = Color.html(palette[int(province.owner)])
-
-
-func set_names(labels: Array) -> void:
-	_names = labels.filter(func(label): return int(label.k) == 1)
-
-
-# Screen rectangles of the nation names, matching where land.gd draws them.
-func _name_boxes() -> Array[Rect2]:
-	var font := FontVariation.new()
-	font.base_font = LAND.NATION_FONT
-	font.spacing_glyph = LAND.NATION_SPACING
-	var boxes: Array[Rect2] = []
-	for label in _names:
-		var size := roundi(LAND.NATION_PX)
-		var width := font.get_string_size(str(label.t).to_upper(), HORIZONTAL_ALIGNMENT_LEFT, -1, size).x
-		var at := Vector2(float(label.x), float(label.y)) * _zoom - Vector2(0, LAND.NATION_LIFT)
-		boxes.append(Rect2(at.x - width * 0.5, at.y - size * 0.6, width, size))
-	return boxes
 
 
 func set_zoom(zoom: float) -> void:
@@ -158,7 +139,9 @@ func badges() -> Array:
 
 
 func _draw() -> void:
-	var placed: Array[Rect2] = _name_boxes()
+	var placed: Array[Rect2] = []
+	for name: Dictionary in (land.placed_names() if land != null else []):
+		placed.append(name.rect)
 	var box := StyleBoxFlat.new()
 	box.set_corner_radius_all(4)
 	box.set_border_width_all(2)

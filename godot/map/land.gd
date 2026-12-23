@@ -8,16 +8,9 @@ extends Node2D
 
 const LIGHTEN := 0.32
 const TILE := 512.0  # map pixels per tile side
-# Label sizes in screen pixels (GD4). Names are map data, so they are not string-table text.
-const NATION_PX := 14.0
-const PROVINCE_PX := 11.0
-# The old game's map type: spaced serif capitals for nations, book serif for provinces.
-const NATION_FONT := preload("res://art/fonts/cinzel-700.woff2")
-const PROVINCE_FONT := preload("res://art/fonts/libre-caslon-text-400.woff2")
-const NATION_SPACING := 2
+const NAMES = preload("res://map/names.gd")
 const PROVINCE_LABEL_DETAIL := 3.0
 const PROVINCE_NAME_DETAIL := 9.0  # as in the old game, province names wait for a closer view
-const NATION_LIFT := 12.0  # screen pixels: a nation name sits above its capital's army badge
 const INK := Color("#1d150a")
 const HALO := Color(0.98, 0.96, 0.92, 0.92)
 # Kind from bake_shapes.py: "0" province line, "1" nation border, "2" coast. Drawn in this order.
@@ -43,7 +36,8 @@ var relief_size := Vector2.ZERO
 var overview_active := false  # true below 3x zoom: the coloured overview (map.gd) stands in for the fills
 var labels_on := true  # off while zooming; names come back once the zoom settles
 var label_generation := 0
-var width_cache := {}  # font size -> label widths, so zooming does not re-measure text
+var _names: Array = []
+var _names_key := ""
 var detail := 1.0  # zoom relative to the fit-to-screen zoom; province names appear from 3x
 
 
@@ -261,49 +255,34 @@ func _draw() -> void:
 	_draw_labels()
 
 
-# Nation names first, then province names when zoomed in. A label that would touch one
-# already drawn is skipped, so the map never shows overlapping text.
+# The names now on the map, in screen pixels from the map origin; the army badges keep clear of them.
+func placed_names() -> Array:
+	var zoom := 1.0 / line_scale
+	var kind := 0 if detail >= PROVINCE_NAME_DETAIL else 1
+	var key := "%d %.4f %d" % [kind, zoom, labels.size()]
+	if key != _names_key:
+		_names_key = key
+		_names = NAMES.place(labels, kind, zoom)
+	return _names
+
+
 func _draw_labels() -> void:
 	if not labels_on:
 		return
-	# Owner (23 Dec 2026): text was sized in map units and then scaled up, so it went soft.
-	# Labels are now drawn in screen (canvas) space at their real pixel size, so they stay crisp.
-	var nation_font := FontVariation.new()
-	nation_font.base_font = NATION_FONT
-	nation_font.spacing_glyph = NATION_SPACING
+	# Drawn in screen (canvas) space at their real pixel size, so they stay crisp (owner, 23 Dec 2026).
 	var to_canvas := get_global_transform()
 	draw_set_transform_matrix(to_canvas.affine_inverse())
-	var placed: Array[Rect2] = []
-	for kind in [1, 0]:
-		if kind == 0 and detail < PROVINCE_NAME_DETAIL:
+	var screen := get_viewport_rect()
+	for name: Dictionary in placed_names():
+		var rect: Rect2 = name.rect
+		rect.position += to_canvas.origin
+		if not screen.intersects(rect):
 			continue
-		var font_size := roundi(NATION_PX if kind == 1 else PROVINCE_PX)
-		var font: Font = nation_font if kind == 1 else PROVINCE_FONT
-		if not width_cache.has(font_size):
-			var widths := []
-			for label in labels:
-				var shown: String = label.t.to_upper() if kind == 1 else label.t
-				widths.append(font.get_string_size(shown, HORIZONTAL_ALIGNMENT_LEFT, -1, font_size).x)
-			width_cache[font_size] = widths
-		var widths: Array = width_cache[font_size]
-		for index in labels.size():
-			var label = labels[index]
-			if int(label.k) != kind:
-				continue
-			var text: String = label.t.to_upper() if kind == 1 else label.t
-			var width: float = widths[index]
-			var at: Vector2 = to_canvas * Vector2(float(label.x), float(label.y))
-			if kind == 1:
-				at.y -= NATION_LIFT
-			var box := Rect2(Vector2(at.x - width * 0.5, at.y - font_size), Vector2(width, font_size * 1.2))
-			var clash := false
-			for other in placed:
-				if other.intersects(box):
-					clash = true
-					break
-			if clash:
-				continue
-			placed.append(box)
-			var baseline := Vector2(at.x - width * 0.5, at.y + font_size * 0.35)
-			draw_string_outline(font, baseline, text, HORIZONTAL_ALIGNMENT_LEFT, -1, font_size, 3, HALO)
-			draw_string(font, baseline, text, HORIZONTAL_ALIGNMENT_LEFT, -1, font_size, INK)
+		var font: Font = NAMES.nation_font() if name.nation else NAMES.PROVINCE_FONT
+		var size: int = name.size
+		var lines: PackedStringArray = name.lines
+		for row in lines.size():
+			var width := font.get_string_size(lines[row], HORIZONTAL_ALIGNMENT_LEFT, -1, size).x
+			var baseline := Vector2(rect.get_center().x - width * 0.5, rect.position.y + (row + 0.8) * size * NAMES.LINE_HEIGHT)
+			draw_string_outline(font, baseline, lines[row], HORIZONTAL_ALIGNMENT_LEFT, -1, size, 3, HALO)
+			draw_string(font, baseline, lines[row], HORIZONTAL_ALIGNMENT_LEFT, -1, size, INK)

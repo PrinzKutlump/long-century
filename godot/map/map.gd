@@ -26,7 +26,6 @@ var _batch_fill := PackedInt32Array()
 var _overview_dirty := false
 
 var map_rect := ColorRect.new()
-var sea := ColorRect.new()  # fills the screen beside the map when it is narrower than the screen
 var land := LAND.new()
 var buildings := BUILDINGS.new()
 var units := UNITS.new()
@@ -74,13 +73,16 @@ func _ready() -> void:
 	map_rect.color = Color.html(vector.palette[0])
 	map_rect.size = Vector2(picker.size)
 	map_rect.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	sea.color = map_rect.color
-	sea.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	add_child(sea)
+	# The sea is the clear colour, so it also fills the screen beside the map; drawing it again costs a frame.
+	RenderingServer.set_default_clear_color(map_rect.color)
+	map_rect.self_modulate.a = 0.0
 	add_child(map_rect)
 	# Neutral ground for land with no province goes under everything else.
 	map_rect.add_child(backdrop)
-	backdrop.load_rings(vector.get("land", []), Color.html(vector.palette[-1]))
+	var mask := load(MAP_DIR + "land_mask.png") as Texture2D
+	if mask != null:
+		backdrop.load_land(mask, Vector2(picker.size), Color.html(vector.palette[-1]))
+	backdrop.load_gaps(vector.get("gaps", []), vector.fills, vector.palette)
 	# The overview goes in next, so the vector land and its lines draw over it.
 	_build_overview(vector.palette)
 	map_rect.add_child(land)
@@ -90,7 +92,8 @@ func _ready() -> void:
 	map_rect.add_child(buildings)
 	buildings.set_campaign_view(_pending_campaign_view)
 	units.setup(picker, province_index, metadata.palette)
-	units.set_names(vector.get("labels", []))
+	units.land = land
+	buildings.land = land
 	map_rect.add_child(units)
 	units.set_campaign_view(_pending_campaign_view)
 	_pending_campaign_view = {}
@@ -104,7 +107,7 @@ func _ready() -> void:
 	else:
 		push_warning("Run godot/map/bake_tint.py after bake_shapes.py to tint inhospitable land.")
 	static_map_bytes = picker.ids.size() + picker.size.x * picker.size.y * 4 + 65536 + 1024
-	static_map_bytes += (backdrop.vertex_count + backdrop.seams.size()) * 8
+	static_map_bytes += backdrop.vertex_count * 8 + picker.size.x * picker.size.y
 	if land.relief != null:
 		static_map_bytes += land.relief.get_width() * land.relief.get_height() * 4
 	if overview_ready:
@@ -185,6 +188,7 @@ func _flush_owners() -> void:
 		_apply_tint(owners)
 	_flush_overview()
 	land.fill_owner = owners
+	backdrop.sync_owners(owners)
 	land._rebuild_mesh()
 
 
@@ -236,6 +240,7 @@ func _paint(province: int, owner: int) -> void:
 	_write_owner_pixel(province, owner)
 	_flush_overview()
 	land.change_owner(province, owner)
+	backdrop.change_owner(province, owner)
 
 
 func _write_owner_pixel(province: int, owner: int) -> void:
@@ -270,6 +275,7 @@ func _retint() -> void:
 		return
 	_flush_overview()
 	land.fill_owner = owners
+	backdrop.sync_owners(owners)
 	land._rebuild_mesh()
 
 
@@ -285,7 +291,6 @@ func _show_zoom() -> void:
 
 func _fit() -> void:
 	var screen := get_viewport_rect().size
-	sea.size = screen
 	fit_scale = minf(screen.x / picker.size.x, screen.y / picker.size.y)
 	zoom = fit_scale
 	_show_zoom()
@@ -298,7 +303,6 @@ func _on_resize() -> void:
 	var screen := get_viewport_rect().size
 	if map_rect.size.x <= 0 or screen.x <= 0:
 		return
-	sea.size = screen
 	var centre := (last_screen * 0.5 - map_rect.position) / zoom
 	fit_scale = minf(screen.x / map_rect.size.x, screen.y / map_rect.size.y)
 	zoom = clampf(zoom, fit_scale, fit_scale * MAX_ZOOM)

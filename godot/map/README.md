@@ -26,4 +26,4 @@ The frame-rate readout is off (`SHOW_READOUT` in `map.gd`).
 
 The map copies the old game's parchment look: `bake_shapes.py` tints the fill colours and writes all land
 outlines (`vector.json` "land", drawn by `backdrop.gd`) so land with no province is not sea. Nation names
-use Cinzel, province names Libre Caslon, and armies are numbered badges. The relief overlay is not drawn.
+use Cinzel, province names Libre Caslon (placed by `names.gd`: one kind at a time, no overlaps), and armies are numbered badges. `bake_gaps.py` gives European land that no shape covers to the neighbouring shape. The relief overlay is not drawn.

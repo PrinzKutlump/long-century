@@ -1,0 +1,82 @@
+extends RefCounted
+
+# Where the map names go, by the old game's rule (owner, 23 Dec 2026): nation names from afar, province
+# names close up, never both; bigger places first; a name that would touch another moves up or down
+# or is left out. Rectangles are in screen pixels from the map origin (map position * zoom).
+
+const NATION_FONT := preload("res://art/fonts/cinzel-700.woff2")
+const PROVINCE_FONT := preload("res://art/fonts/libre-caslon-text-400.woff2")
+const NATION_SPACING := 2
+const PROVINCE_PX := 12
+const PAD := 4.0
+const LINE_HEIGHT := 1.2
+
+static var _nation_font: FontVariation
+
+
+static func nation_font() -> Font:
+	if _nation_font == null:
+		_nation_font = FontVariation.new()
+		_nation_font.base_font = NATION_FONT
+		_nation_font.spacing_glyph = NATION_SPACING
+	return _nation_font
+
+
+static func _width(font: Font, text: String, size: int) -> float:
+	return font.get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, size).x
+
+
+# One line, or two split at the space that leaves the halves most even.
+static func _layouts(font: Font, text: String, size: int) -> Array:
+	var layouts := [PackedStringArray([text])]
+	var best := INF
+	var split := PackedStringArray()
+	for at in range(1, text.length() - 1):
+		if text[at] != " ":
+			continue
+		var first := text.substr(0, at)
+		var second := text.substr(at + 1)
+		var widest := maxf(_width(font, first, size), _width(font, second, size))
+		if widest < best:
+			best = widest
+			split = PackedStringArray([first, second])
+	if not split.is_empty():
+		layouts.append(split)
+	return layouts
+
+
+# Returns [{lines, rect, size, nation}] for the labels of one kind (1 nations, 0 provinces).
+static func place(labels: Array, kind: int, zoom: float) -> Array:
+	var nation := kind == 1
+	var font: Font = nation_font() if nation else PROVINCE_FONT
+	var wanted := labels.filter(func(label): return int(label.k) == kind)
+	wanted.sort_custom(func(a, b): return float(a.get("a", 0.0)) > float(b.get("a", 0.0)))
+	var taken: Array[Rect2] = []
+	var result := []
+	for label: Dictionary in wanted:
+		var text := str(label.t).to_upper() if nation else str(label.t)
+		var across := sqrt(float(label.get("a", 0.0))) * zoom
+		var size := roundi(clampf(across / 9.0, 11.0, 16.0)) if nation else PROVINCE_PX
+		var cap := maxf(48.0, across * 1.4)
+		var layouts := _layouts(font, text, size)
+		var found := false
+		for number in layouts.size():
+			var lines: PackedStringArray = layouts[number]
+			var width := 0.0
+			for line in lines:
+				width = maxf(width, _width(font, line, size))
+			if width > cap and number < layouts.size() - 1:
+				continue
+			var height := lines.size() * size * LINE_HEIGHT
+			for shift in [0.0, -height * 0.9, height * 0.9]:
+				var centre := Vector2(float(label.x), float(label.y)) * zoom + Vector2(0.0, shift)
+				var rect := Rect2(centre - Vector2(width, height) * 0.5, Vector2(width, height))
+				if taken.any(func(other: Rect2) -> bool: return other.intersects(rect.grow(PAD))):
+					continue
+				taken.append(rect)
+				result.append({"lines": lines, "rect": rect, "size": size, "nation": nation})
+				found = true
+				break
+			if found:
+				break
+	return result

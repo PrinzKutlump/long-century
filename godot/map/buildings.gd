@@ -14,6 +14,7 @@ const HOUSE_HALF := 4.0
 const DROP := 30.0
 const SHOW_FROM := 2.5  # zoom relative to fit: the world view stays clean
 var _zoom := 1.0
+var land: Node2D  # asked where the map names are, so no house covers one
 
 
 func setup(provinces: Array) -> void:
@@ -84,10 +85,16 @@ func _rebuild_mesh() -> void:
 	for id: String in houses:
 		var centre: Vector2 = _centres[id] + Vector2(0, minf(DROP / _zoom, 18.0))
 		var colour := HOUSE if houses[id] else IN_PROGRESS
+		var spot := Rect2(centre * _zoom - Vector2.ONE * HOUSE_HALF, Vector2.ONE * HOUSE_HALF * 2.0)
+		if land != null and land.placed_names().any(func(name: Dictionary) -> bool: return name.rect.intersects(spot)):
+			continue
 		for index in [0, 1, 2, 0, 2, 3, 0, 3, 4]:
 			vertices.append(centre + shape[index] * half)
 			colours.append(colour)
 
+	if vertices.is_empty():
+		_mesh = null
+		return
 	var arrays := []
 	arrays.resize(Mesh.ARRAY_MAX)
 	arrays[Mesh.ARRAY_VERTEX] = vertices
