@@ -350,6 +350,7 @@ func _aims(fresh: bool) -> void:
 		var card := _body.get_node_or_null("AimCard%d" % index)
 		if card == null:
 			card = PARTS.card("AimCard%d" % index)
+			card.theme_type_variation = "Well"
 			var box := PARTS.column(4)
 			card.add_child(box)
 			box.add_child(PARTS.label("", "", "Aim%d" % index, true))

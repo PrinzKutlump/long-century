@@ -1,8 +1,9 @@
 extends RefCounted
-## The Night atlas Theme, built from tokens.gd. Type variations: Primary, Tab, Rail (Button);
-## Card, Chip (PanelContainer); Title, Muted, Small, Figure, Good, Bad (Label).
+## The Night atlas Theme, built from tokens.gd. Type variations: Primary, Tab, Rail, Flat (Button);
+## Card, Well, Chip (PanelContainer); Title, Muted, Small, Figure, Good, Bad (Label).
 
 const T = preload("res://ui/kit/tokens.gd")
+const SLAB = preload("res://ui/kit/slab.gd")
 
 
 static func build(font_size: int = T.SIZE_BODY) -> Theme:
@@ -17,13 +18,18 @@ static func build(font_size: int = T.SIZE_BODY) -> Theme:
 	_label(theme, "Figure", T.BOLD_FONT, roundi(T.SIZE_FIGURE * scale), T.INK)
 	_label(theme, "Good", T.BOLD_FONT, roundi(T.SIZE_BODY * scale), T.GOOD)
 	_label(theme, "Bad", T.BOLD_FONT, roundi(T.SIZE_BODY * scale), T.BAD)
-	_button(theme, "Button", T.CARD2, T.INK)
-	_button(theme, "Primary", T.ACC, T.ACC_INK)
+	# Sliders, number tiles and tabs keep their first look until the owner has picked theirs.
+	_button(theme, "Flat", T.CARD2, T.INK)
 	_button(theme, "Tab", Color.TRANSPARENT, T.INK)
-	_button(theme, "Rail", T.PANEL, T.INK, T.LINE)
+	for state in ["pressed", "hover_pressed"]:
+		theme.set_stylebox(state, "Tab", box(T.ACC, T.RADIUS))
+	_slab_button(theme, "Button", T.NAVY_STOPS, T.NAVY_UNDER, T.INK)
+	_slab_button(theme, "Primary", T.GOLD_STOPS, T.GOLD_UNDER, T.ACC_INK)
+	_slab_button(theme, "Rail", T.PANEL_STOPS, T.PANEL_UNDER, T.INK)
+	# The lit rail button is a gold slab standing up, not a pushed-in one.
+	for state in ["pressed", "hover_pressed"]:
+		theme.set_stylebox(state, "Rail", _slab(T.GOLD_STOPS, T.GOLD_UNDER, T.RADIUS_PANEL, T.BUTTON_DEPTH, 0, 6))
 	for type_name in ["Tab", "Rail"]:
-		for state in ["pressed", "hover_pressed"]:
-			theme.set_stylebox(state, type_name, box(T.ACC, T.RADIUS))
 		theme.set_color("font_pressed_color", type_name, T.ACC_INK)
 		theme.set_color("font_hover_pressed_color", type_name, T.ACC_INK)
 	# Four tabs must fit the narrow panel of a 640 wide screen.
@@ -34,9 +40,10 @@ static func build(font_size: int = T.SIZE_BODY) -> Theme:
 		tight.content_margin_right = 2
 		theme.set_stylebox(state, "Tab", tight)
 	theme.set_font_size("font_size", "Rail", roundi(T.SIZE_LABEL * scale))
-	theme.set_stylebox("panel", "PanelContainer", floating(T.PANEL, T.RADIUS_PANEL, T.PAD))
+	theme.set_stylebox("panel", "PanelContainer", _slab(T.PANEL_STOPS, T.PANEL_UNDER, T.RADIUS_PANEL, T.PANEL_DEPTH, 0, T.PAD))
 	_panel(theme, "Card", box(T.CARD, T.RADIUS, T.PAD))
-	_panel(theme, "Chip", floating(T.PANEL, T.RADIUS, 6))
+	_panel(theme, "Well", well())
+	_panel(theme, "Chip", _slab(T.PANEL_STOPS, T.PANEL_UNDER, T.RADIUS_PANEL, T.PANEL_DEPTH, 0, 6))
 	var line := StyleBoxLine.new()
 	line.color = T.LINE
 	theme.set_stylebox("separator", "HSeparator", line)
@@ -47,6 +54,9 @@ static func build(font_size: int = T.SIZE_BODY) -> Theme:
 		grab.content_margin_left = 2
 		grab.content_margin_right = 2
 		theme.set_stylebox(name, "VScrollBar", grab)
+	# Room for a slab button's underside, so it does not cover the next one.
+	theme.set_constant("separation", "VBoxContainer", T.GAP)
+	theme.set_constant("v_separation", "HFlowContainer", T.GAP)
 	_slider(theme)
 	return theme
 
@@ -62,12 +72,40 @@ static func box(fill: Color, radius: int, pad: int = 0, border := Color.TRANSPAR
 	return style
 
 
-static func floating(fill: Color, radius: int, pad: int) -> StyleBoxFlat:
-	var style := box(fill, radius, pad, T.LINE)
-	style.shadow_color = T.SHADOW
-	style.shadow_size = T.SHADOW_SIZE
-	style.shadow_offset = T.SHADOW_OFFSET
+## A sunken card: dark rim above, faint light line below.
+static func well() -> StyleBoxFlat:
+	var style := box(T.WELL, T.RADIUS, T.PAD)
+	style.border_width_bottom = 1
+	style.border_width_top = 2
+	style.border_color = T.WELL_LIGHT
+	style.border_blend = true
 	return style
+
+
+static func _slab(stops: Array, under: Color, radius: int, depth: int, sunk: int, pad: int) -> StyleBox:
+	var style := SLAB.new()
+	style.stops = stops
+	style.under = under
+	style.radius = radius
+	style.depth = depth
+	style.sunk = sunk
+	style.set_content_margin_all(pad)
+	# The caption drops with a pressed face.
+	style.content_margin_top = pad + sunk
+	style.content_margin_bottom = pad - mini(sunk, pad)
+	return style
+
+
+static func _slab_button(theme: Theme, type_name: String, stops: Array, under: Color, ink: Color) -> void:
+	_button(theme, type_name, Color.TRANSPARENT, ink)
+	var radius := T.RADIUS_PANEL if type_name == "Rail" else T.RADIUS
+	for state in ["normal", "hover"]:
+		theme.set_stylebox(state, type_name, _slab(stops, under, radius, T.BUTTON_DEPTH, 0, 6))
+	for state in ["pressed", "hover_pressed"]:
+		theme.set_stylebox(state, type_name, _slab(stops, under, radius, T.BUTTON_DEPTH, T.BUTTON_DEPTH, 6))
+	var off := _slab(stops, under, radius, 0, 0, 6)
+	off.set("alpha", 0.45)
+	theme.set_stylebox("disabled", type_name, off)
 
 
 static func _label(theme: Theme, variation: String, font: String, size: int, color: Color) -> void:

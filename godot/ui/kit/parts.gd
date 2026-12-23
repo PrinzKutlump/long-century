@@ -87,6 +87,7 @@ static func bar(share: float, color: Color = T.ACC, node_name: String = "") -> C
 ## A small effect chip under a choice: gains green with +, losses red with −.
 static func chip(text: String, good: bool) -> PanelContainer:
 	var out := card()
+	out.theme_type_variation = "Well"
 	out.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
 	out.add_child(label(text, "Good" if good else "Bad"))
 	return out
