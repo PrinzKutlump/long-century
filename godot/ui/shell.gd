@@ -117,7 +117,9 @@ func clock_step_now(seconds: float) -> Dictionary:
 		if bool(result.get("advanced", false)) and int(host.call("ClockState").get("speed", 1)) == 1:
 			request_cue("tick")
 		var view: Dictionary = result.get("view", {})
-		set_campaign_view(view)
+		# An open card reports itself every frame; redrawing then would replace a button under the finger.
+		if bool(result.get("advanced", false)) or view != _campaign_view:
+			set_campaign_view(view)
 	return result
 
 func _build_speed_bar() -> void:
