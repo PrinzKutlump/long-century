@@ -3,11 +3,11 @@ extends RefCounted
 ## Every colour, width and size of the map, in one place (B613, look "A. Night atlas", docs/UI_DESIGN.md).
 ## A design choice is a change here; nothing needs a new bake. Widths are pixels of the 915x412 screen.
 
-const SEA := Color("#17242f")
-const SEA_GLOW := Color("#1f3140")  # soft shallows along every coast
+const SEA := Color("#1d4363")
+const SEA_GLOW := Color("#2a5a80")  # soft shallows along every coast
 const EMPTY := Color("#46515a")  # land with no nation
 const TONE := Color("#22303c")  # mixed into nation colours so they sit on the dark sea
-const TONE_MIX := 0.22
+const TONE_MIX := 0.0  # owner, 23 Dec: vivid, the nation colour itself
 # Display colour per nation tag; a nation not listed uses its colour from the world data.
 const NATION_COLOURS := {
 	"OTT": "#c4473a", "RUS": "#4f7d55", "GBR": "#b8566a", "FRA": "#4a6db0", "AUS": "#c9b06a", "PRU": "#6d7f8f",
@@ -20,7 +20,7 @@ const PROVINCE_LINE := Color(0.063, 0.094, 0.122, 0.55)
 const PROVINCE_WIDTH := 0.7
 const NATION_LINE := Color("#10181f")
 const NATION_WIDTH := 1.8
-const COAST_LINE := Color("#6c8798")
+const COAST_LINE := Color("#a9c9dc")
 const COAST_WIDTH := 1.0
 const PLAYER_LINE := Color("#ffd36b")
 const PLAYER_WIDTH := 2.0

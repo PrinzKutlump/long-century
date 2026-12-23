@@ -41,7 +41,7 @@ PART_MIN = 2500  # pixels; a separate part this large gets the nation name too
 NAME_REACH = 110  # pixels around a capital that a nation name may sit in
 LAT_LIMIT = 85.0  # Miller frame top and bottom, degrees
 UNOWNED_COLOUR = "#46515a"
-SEA_COLOUR = "#17242f"
+SEA_COLOUR = "#1d4363"
 # All land (Natural Earth, public domain). Land with no shape is drawn as empty ground, not sea.
 # Drawing only: no IDs, no sim data.
 LAND = ROOT / "data/geo/boundaries/ne_10m_admin1_simplified.geojson"
