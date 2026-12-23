@@ -9,6 +9,8 @@ const PROVINCE_FONT := preload("res://art/fonts/libre-caslon-text-400.woff2")
 const NATION_SPACING := 2
 const PROVINCE_PX := 12
 const PAD := 4.0
+const NATION_MIN := 36.0  # screen px across; smaller nations are named once the player zooms in
+const REPEAT_GAP := 140.0  # screen px between two copies of one nation name
 const LINE_HEIGHT := 1.2
 
 static var _nation_font: FontVariation
@@ -46,17 +48,28 @@ static func _layouts(font: Font, text: String, size: int) -> Array:
 
 
 # Returns [{lines, rect, size, nation}] for the labels of one kind (1 nations, 0 provinces).
-static func place(labels: Array, kind: int, zoom: float, on_land := Callable()) -> Array:
+static func place(labels: Array, kind: int, zoom: float, on_land := Callable(), avoid: Array[Rect2] = [],
+		first := "") -> Array:
 	var nation := kind == 1
 	var font: Font = nation_font() if nation else PROVINCE_FONT
 	var wanted := labels.filter(func(label): return int(label.k) == kind)
-	wanted.sort_custom(func(a, b): return float(a.get("a", 0.0)) > float(b.get("a", 0.0)))
-	var taken: Array[Rect2] = []
+	# The player's own name goes first, then the biggest places.
+	wanted.sort_custom(func(a, b):
+		if first != "" and (str(a.get("g", "")) == first) != (str(b.get("g", "")) == first):
+			return str(a.get("g", "")) == first
+		return float(a.get("a", 0.0)) > float(b.get("a", 0.0)))
+	var taken: Array[Rect2] = avoid.duplicate()
 	var result := []
 	for label: Dictionary in wanted:
 		var text := str(label.t).to_upper() if nation else str(label.t)
 		var across := sqrt(float(label.get("a", 0.0))) * zoom
 		var size := roundi(clampf(across / 9.0, 11.0, 16.0)) if nation else PROVINCE_PX
+		var tag := str(label.get("g", ""))
+		if nation and across < NATION_MIN and tag != first:
+			continue
+		var here := Vector2(float(label.x), float(label.y)) * zoom
+		if nation and result.any(func(other): return other.tag == tag and other.rect.get_center().distance_to(here) < REPEAT_GAP):
+			continue
 		var cap := maxf(48.0, across * 1.4)
 		var layouts := _layouts(font, text, size)
 		var found := false
@@ -68,7 +81,7 @@ static func place(labels: Array, kind: int, zoom: float, on_land := Callable()) 
 			if width > cap and number < layouts.size() - 1:
 				continue
 			var height := lines.size() * size * LINE_HEIGHT
-			for shift in [0.0, -height * 0.9, height * 0.9]:
+			for shift in [0.0, -height * 0.9, height * 0.9, -height * 1.8, height * 1.8]:
 				var centre := Vector2(float(label.x), float(label.y)) * zoom + Vector2(0.0, shift)
 				# A nation name may only sit on its own land.
 				if nation and on_land.is_valid() and not on_land.call(label, centre / zoom):
@@ -78,7 +91,7 @@ static func place(labels: Array, kind: int, zoom: float, on_land := Callable()) 
 					continue
 				taken.append(rect)
 				result.append({"lines": lines, "rect": rect, "size": size, "nation": nation,
-					"tag": str(label.get("g", ""))})
+					"tag": tag})
 				found = true
 				break
 			if found:
