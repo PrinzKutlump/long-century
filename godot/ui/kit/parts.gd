@@ -20,6 +20,17 @@ static func label(text: String, variation: String = "", node_name: String = "", 
 
 
 ## variant: "" secondary, "Primary" main. A disabled button with a reason says it on tap (TouchScroll).
+## A head count given in thousands, in short form: 34.1M, 850k.
+static func people(thousands: float) -> String:
+	if thousands >= 1_000_000:
+		return "%.2fbn" % (thousands / 1_000_000.0)
+	if thousands >= 10_000:
+		return "%.0fM" % (thousands / 1_000.0)
+	if thousands >= 1_000:
+		return "%.1fM" % (thousands / 1_000.0)
+	return "%dk" % floori(thousands + 0.5)
+
+
 static func button(text: String, variant: String = "", node_name: String = "", reason: String = "") -> Button:
 	var out := Button.new()
 	if not node_name.is_empty():

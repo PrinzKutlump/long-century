@@ -48,12 +48,11 @@ const PAD := 10
 # Touch and layout, in points at 915x412
 const TOUCH := 48.0
 const TAP_SLOP := 16
-const CHIP := Rect2(8, 8, 236, 48)
+const CHIP := Rect2(8, 8, 384, 48)
 const RAIL_AT := Vector2(8, 64)
 const RAIL_ITEM := Vector2(66, 60)
 const RAIL_STEP := 68
-const PANEL_MIN_W := 332.0
-const PANEL_MAX_W := 408.0
+const PANEL_W := 340.0
 const PANEL_SHARE := 0.45  # at least 55% of the screen stays map
 const EDGE := 8.0
 const SLIDE_SECONDS := 0.16

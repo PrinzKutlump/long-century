@@ -7,11 +7,11 @@ const ICON = preload("res://ui/kit/icon.gd")
 const HUD = preload("res://ui/kit/hud.gd")
 const SAMPLE = preload("res://ui/kit/sample.gd")
 const UNREAD = preload("res://ui/kit/unread.gd")
+const TIME_BAR = preload("res://ui/kit/time_bar.gd")
 const ENGLISH = preload("res://ui/strings.en.translation")
 const FLAG = preload("res://ui/nation_flag.gd")
 const ANDROID_LIFECYCLE = preload("res://app/android_lifecycle.gd")
 const NO_MARGINS := {"left": 0, "top": 0, "right": 0, "bottom": 0}
-const SPEED_VALUES := [1, 2, 3]
 const PAGE_TABLE = preload("res://ui/shell_pages.gd")
 const PROVINCE_SHEET = preload("res://ui/province_sheet.gd")
 const SHELL_MENU = preload("res://ui/shell_menu.gd")
@@ -35,8 +35,6 @@ var _choice_error: Label
 var _order_notice: Label
 var _elapsed := 0.0
 var _speed_bar: HBoxContainer
-var _pause_button: Button
-var _speed_buttons: Dictionary = {}
 var _map: Node
 var _province_page: Control
 var _province_id := ""
@@ -60,7 +58,11 @@ func _ready() -> void:
 	_audio.name = "AudioManager"
 	add_child(_audio)
 	_audio.call("set_level", AUDIO_MANAGER.LEVEL_MEDIUM)
-	_build_speed_bar()
+	_speed_bar = TIME_BAR.new()
+	_speed_bar.build()
+	add_child(_speed_bar)
+	add_child(_speed_bar.tag)
+	_speed_bar.sync()
 	_build_decision_button()
 	$Rail.picked.connect(_on_rail_picked)
 	$Sheet.close_requested.connect(func(): set_sheet_open(false))
@@ -133,62 +135,9 @@ func clock_step_now(seconds: float) -> Dictionary:
 			set_campaign_view(view)
 	return result
 
-func _build_speed_bar() -> void:
-	_speed_bar = HBoxContainer.new()
-	_speed_bar.name = "SpeedBar"
-	_speed_bar.add_theme_constant_override("separation", 4)
-	add_child(_speed_bar)
-	_pause_button = _clock_button("Pause", tr("CLK_PAUSE"))
-	_pause_button.toggle_mode = true
-	_pause_button.pressed.connect(_toggle_clock_pause)
-	var group := ButtonGroup.new()
-	for speed: int in SPEED_VALUES:
-		var button := _clock_button("Speed%d" % speed, tr("CLK_SPEED_%d" % speed))
-		button.toggle_mode = true
-		button.button_group = group
-		button.pressed.connect(_set_clock_speed.bind(speed))
-		_speed_buttons[speed] = button
-	sync_clock_buttons()
-
-func _clock_button(node_name: String, caption: String) -> Button:
-	var button := Button.new()
-	button.name = node_name
-	button.text = caption
-	button.custom_minimum_size = Vector2(T.TOUCH, T.TOUCH)
-	button.theme_type_variation = "Rail"
-	_speed_bar.add_child(button)
-	return button
-
-func _toggle_clock_pause() -> void:
-	var host := get_node_or_null("/root/CampaignHost")
-	if host == null:
-		return
-	var state: Dictionary = host.call("ClockState")
-	if bool(state.get("paused", true)):
-		host.call("ClockResume")
-	else:
-		host.call("ClockPause")
-	sync_clock_buttons()
-
-func _set_clock_speed(speed: int) -> void:
-	var host := get_node_or_null("/root/CampaignHost")
-	if host == null:
-		return
-	host.call("ClockSetSpeed", speed)
-	sync_clock_buttons()
-
 func sync_clock_buttons() -> void:
-	if not is_instance_valid(_pause_button):
-		return
-	var host := get_node_or_null("/root/CampaignHost")
-	if host == null:
-		return
-	var state: Dictionary = host.call("ClockState")
-	_pause_button.button_pressed = bool(state.get("paused", true))
-	var speed := int(state.get("speed", 1))
-	for key: int in _speed_buttons:
-		var button: Button = _speed_buttons[key]
-		button.button_pressed = key == speed
+	if is_instance_valid(_speed_bar):
+		_speed_bar.sync()
 
 func set_campaign_view(view: Dictionary) -> void:
 	var previous_month: Variant = _campaign_view.get("month")
@@ -525,6 +474,7 @@ func _set_gauges(previous_month: Variant, previous_treasury: Variant) -> void:
 	var has_change := previous_month != null and previous_treasury != null and int(previous_month) == month - 1
 	var change := float(roundi(treasury) - roundi(float(previous_treasury))) if has_change else 0.0
 	_hud.set_values(date_text, PARTS.money(treasury), change, has_change)
+	_hud.set_totals(_campaign_view)
 	var rank := 0
 	var ledger: Array = _campaign_view.get("ledger", [])
 	for index in ledger.size():
@@ -537,6 +487,8 @@ func set_sheet_open(is_open: bool) -> void:
 	$Sheet.visible = is_open
 	if not is_open:
 		_light("")
+	if is_instance_valid(_speed_bar):
+		_speed_bar.hold(is_open)
 	_layout()
 
 ## The map fills the screen; the chip, rail, buttons and panel float over it.
@@ -548,16 +500,16 @@ func _layout() -> void:
 		maxf(0.0, size.y - margins["top"] - margins["bottom"]))
 	$Map.position = Vector2.ZERO
 	$Map.size = size
+	var panel_width := minf(T.PANEL_W, floorf(inner.x * T.PANEL_SHARE - T.EDGE))
 	$TopStrip.position = origin + T.CHIP.position
-	$TopStrip.size = Vector2(minf(T.CHIP.size.x, inner.x * 0.32), T.CHIP.size.y)
+	$TopStrip.size = Vector2(minf(T.CHIP.size.x, inner.x - panel_width - 3.0 * T.EDGE), T.CHIP.size.y)
 	var rail_top := origin.y + T.RAIL_AT.y
 	$Rail.fit(origin.y + inner.y - rail_top - T.EDGE)
 	$Rail.position = Vector2(origin.x + T.RAIL_AT.x, rail_top)
 	$Rail.size = $Rail.get_combined_minimum_size()
 	var open: bool = $Sheet.visible
-	var panel_width := minf(T.PANEL_MAX_W, floorf(inner.x * T.PANEL_SHARE - T.EDGE))
-	$Sheet.size = Vector2(panel_width, inner.y - T.EDGE * 1.5)
-	$Sheet.settle(origin + Vector2(inner.x - panel_width - T.EDGE, T.EDGE / 2.0))
+	$Sheet.size = Vector2(panel_width, inner.y - T.EDGE * 2.0)
+	$Sheet.settle(origin + Vector2(inner.x - panel_width - T.EDGE, T.EDGE))
 	var top_right: Vector2 = $TopRight.get_combined_minimum_size()
 	$TopRight.visible = not open
 	$TopRight.size = top_right
@@ -566,7 +518,12 @@ func _layout() -> void:
 	if is_instance_valid(_speed_bar):
 		var bar_size := _speed_bar.get_combined_minimum_size()
 		_speed_bar.size = bar_size
-		_speed_bar.position = origin + Vector2(left, inner.y - bar_size.y - T.EDGE)
+		var bottom := origin.y + inner.y - T.EDGE
+		var right := origin.x + inner.x - T.EDGE
+		_speed_bar.position = Vector2(right - bar_size.x, bottom - bar_size.y)
+		var tag: Control = _speed_bar.tag
+		tag.size = tag.get_combined_minimum_size().max(Vector2(0.0, T.TOUCH))
+		tag.position = Vector2(right - panel_width - T.EDGE - tag.size.x, bottom - tag.size.y)
 	if is_instance_valid(_decision_button):
 		_decision_button.size = Vector2(minf(300.0, inner.x - panel_width - left - 16.0), T.TOUCH)
 		_decision_button.position = origin + Vector2(left, inner.y - 2.0 * T.TOUCH - 2.0 * T.EDGE)

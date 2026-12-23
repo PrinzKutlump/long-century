@@ -148,7 +148,7 @@ func _summary(nation: Dictionary, stats: Dictionary, fresh: bool) -> void:
 		rank_text = tr("NATION_RANK_OF") % [_ordinal(rank), (_view.get("ledger", []) as Array).size()]
 	var tiles := [
 		["Rank", "NATION_RANK", rank_text], ["Prestige", "NATION_PRESTIGE", str(floori(float(nation.get("pres", 0)) + 0.5))],
-		["People", "NATION_PEOPLE", _people(float(stats.get("pop", 0)))],
+		["People", "NATION_PEOPLE", PARTS.people(float(stats.get("pop", 0)))],
 		["Literacy", "NATION_LITERACY", _percent(float(stats.get("lit", 0)))],
 		["AnnualIncome", "NATION_ANNUAL_INCOME", PARTS.money(float(stats.get("gdp", 0)) * 12.0)],
 		["Status", "NATION_STATUS", tr("NATION_CIVILIZED") if nation.get("civ", false) else tr("NATION_UNRECOGNIZED")],
@@ -377,13 +377,3 @@ func _lookup(category: String, id: String) -> String:
 
 func _percent(value: float) -> String:
 	return "%d%%" % floori(value * 100.0 + 0.5)
-
-
-func _people(value: float) -> String:
-	if value >= 1_000_000:
-		return "%.2fbn" % (value / 1_000_000.0)
-	if value >= 10_000:
-		return "%.0fM" % (value / 1_000.0)
-	if value >= 1_000:
-		return "%.1fM" % (value / 1_000.0)
-	return "%dk" % floori(value + 0.5)

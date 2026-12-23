@@ -82,8 +82,26 @@ func _check_shell(host: Node, target: Vector2i, text_scale: float) -> void:
 	menu.pressed.emit()
 	await create_timer(0.3).timeout
 	var sheet := shell.get_node("Sheet") as Control
-	_expect(sheet.visible and not bar.get_global_rect().intersects(sheet.get_global_rect()),
-		context + ": the open panel covers the speed bar")
+	var tag := shell.get_node("TimePaused") as Control
+	_expect(sheet.visible and not bar.visible and tag.visible, context + ": no Time paused tag with a panel open")
+	_expect(bounds.encloses(tag.get_global_rect()) and not tag.get_global_rect().intersects(sheet.get_global_rect()),
+		context + ": the Time paused tag is covered or off screen")
+	_expect(sheet.size.x <= 340.0, context + ": panel wider than 340")
+	shell.set_sheet_open(false)
+	await process_frame
+	_expect(bar.visible and not tag.visible, context + ": speed bar did not come back")
+	_expect(bool(host.call("ClockState").get("paused", false)), context + ": a stopped clock started on close")
+	host.call("ClockResume")
+	shell.set_sheet_open(true)
+	await process_frame
+	_expect(bool(host.call("ClockState").get("paused", false)), context + ": time ran with a panel open")
+	host.call("ClockResume")  # an answered card resumes the clock behind the panel
+	await process_frame
+	await process_frame
+	_expect(bool(host.call("ClockState").get("paused", false)), context + ": a resume behind the panel stuck")
+	shell.set_sheet_open(false)
+	_expect(not bool(host.call("ClockState").get("paused", true)), context + ": time did not resume on close")
+	host.call("ClockPause")
 	viewport.free()
 
 

@@ -340,6 +340,9 @@ UI_RAIL_ARMY,Army
 UI_RAIL_WORLD,World
 UI_RAIL_REFORM,Reform
 UI_RANK,Rank
+UI_PEOPLE,People
+UI_ARMY,Army
+UI_TIME_PAUSED,Ⅱ  Time paused
 UI_PARTS_SAMPLE,Parts sample (test)
 UI_TAB_MARKETS,Markets
 UI_TAB_LAWS,Laws
