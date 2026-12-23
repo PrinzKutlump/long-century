@@ -47,11 +47,14 @@ internal static class CampaignViewSheets
             ["upperHouse"] = upper,
             ["movements"] = movements,
             ["govElect"] = government?.Get("elect"),
-            // B595: what the old Politics page showed beside each reform (src/ui3.js pgPol).
+            // B597: what the old Politics page showed beside each reform (src/ui3.js pgPol).
             ["support"] = ReformGauges(state, country, Politics.ReformSupport),
             ["pressure"] = ReformGauges(state, country, Politics.ReformPressure),
             ["anger"] = Anger(state, country),
             ["reforms"] = ReformRows(state, country),
+            ["decisions"] = History.DecisionRows(state, country),
+            ["taken"] = History.TakenDecisionNames(state, country),
+            ["parties"] = History.GovernmentChoices(state),
         };
     }
 

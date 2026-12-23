@@ -64,7 +64,7 @@ func _check_panel(theme: Theme) -> void:
 
 
 func _check_buttons(theme: Theme) -> void:
-	# B595: the old game's cream pill and red call-to-action replace the gold bevel.
+	# B597: the old game's cream pill and red call-to-action replace the gold bevel.
 	var normal := theme.get_stylebox("normal", "Button") as StyleBoxFlat
 	_expect(normal != null, "Button normal must be a flat pill")
 	if normal != null:

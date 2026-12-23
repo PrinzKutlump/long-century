@@ -1,0 +1,6 @@
+{
+ "id": "B598",
+ "ask": "Port the Proclaim a republic player decision (src/build.js DEC 'republic') to the C# sim and offer it on the Decisions card",
+ "status": "unverified",
+ "note": "from coordinator ask after the old-look slice, 23 Dec 2026"
+}

@@ -47,6 +47,8 @@ public static partial class Commands
             "mobilise" => MobiliseOrder(state, country),
             "demobilise" => DemobiliseOrder(country),
             "law" => LawOrder(state, country, command),
+            "decision" => History.TakeDecision(state, country, Js.Str(command.Get("id"))),
+            "government" => History.ChooseGovernment(state, country, Js.Str(command.Get("party"))),
             "programme" => Programmes.Order(state, country, command),
             "recruit" => Military.Recruit(state, country, Js.Str(command.Get("unit")), Js.Str(command.Get("province"))),
 #if DEBUG

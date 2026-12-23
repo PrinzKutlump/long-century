@@ -1,6 +1,6 @@
 extends SceneTree
 
-## B595: the old-look frame answers real fingers. Every action here is an InputEventScreenTouch or
+## B597: the old-look frame answers real fingers. Every action here is an InputEventScreenTouch or
 ## InputEventScreenDrag sent through the input pipeline, never a direct signal.
 
 const SHELL = preload("res://ui/shell.tscn")
@@ -61,6 +61,8 @@ func _check(target: Vector2i) -> void:
 		await _tap(first)
 		_expect(scroll.scroll_vertical < before + 60, context + ": the Government pill did not jump back")
 
+	await _decide(context, scroll)
+
 	await _tap(shell.get_node("Rail/Items/Atlas"))
 	_expect(not sheet.visible, context + ": the Atlas icon did not return to the map")
 	await _tap(shell.get_node("TopStrip/Gauges/Menu"))
@@ -84,6 +86,30 @@ func _check(target: Vector2i) -> void:
 		_expect(Rect2(Vector2.ZERO, Vector2(target)).encloses(node.get_global_rect()), context + ": " + node.name + " overflows")
 	shell.queue_free()
 	await _frames(3)
+
+
+## The Decisions card and "Choose the government": a finger takes a decision and picks a party.
+func _decide(context: String, scroll: ScrollContainer) -> void:
+	await _bring(scroll, "Party_CON")
+	await _tap(shell.get("_campaign_page").find_child("Party_CON", true, false))
+	_expect(str(host.call("GetCampaignView")["nation"]["ideo"]) == "CON", context + ": tapping a party did not change the government")
+	await _bring(scroll, "Decision_const")
+	var row: Node = shell.get("_campaign_page").find_child("Decision_const", true, false)
+	await _tap(row.find_child("Take", true, false))
+	var confirm := shell.find_child("DialogConfirm", true, false) as Control
+	_expect(confirm != null, context + ": Enact opened no confirm sheet")
+	if confirm != null:
+		await _tap(confirm)
+	_expect(str(host.call("GetCampaignView")["nation"]["gov"]) == "const", context + ": the decision was not taken")
+
+
+func _bring(scroll: ScrollContainer, node_name: String) -> void:
+	var node := shell.get("_campaign_page").find_child(node_name, true, false) as Control
+	if node == null:
+		failures.append(node_name + " is missing")
+		return
+	scroll.scroll_vertical += int(node.global_position.y - scroll.global_position.y - 90)
+	await _frames(4)
 
 
 func _frames(count: int) -> void:

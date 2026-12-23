@@ -1,5 +1,5 @@
 extends RefCounted
-## B595: the old JS game's parchment look (src/ui.css, src/ui3.css). Colours, fonts and the
+## B597: the old JS game's parchment look (src/ui.css, src/ui3.css). Colours, fonts and the
 ## small widgets the screens share. All sizes are the JS CSS pixels at 915x412.
 
 const BG := Color("#E4D6B8")

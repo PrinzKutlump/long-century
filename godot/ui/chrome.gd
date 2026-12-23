@@ -1,5 +1,5 @@
 extends RefCounted
-## B595: the old game's frame around the map (src/ui.js drawTop and nav, src/ui3.css landscape):
+## B597: the old game's frame around the map (src/ui.js drawTop and nav, src/ui3.css landscape):
 ## top bar, icon rail, map buttons, event toast, page ticker and province search.
 ## The shell owns this object and passes itself in.
 

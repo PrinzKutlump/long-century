@@ -172,7 +172,7 @@ public partial class CampaignHost : Node
         return ClockResult(advanced, card);
     }
 
-    /// <summary>B595: the old game's red End button. Runs one month now; the clock is not changed.</summary>
+    /// <summary>B597: the old game's red End button. Runs one month now; the clock is not changed.</summary>
     public Dictionary EndMonth()
     {
         if (Js.Truthy(_state.G.Get("card"))) return ClockResult(false, true);

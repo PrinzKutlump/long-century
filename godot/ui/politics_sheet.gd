@@ -1,5 +1,5 @@
 extends VBoxContainer
-## B595: the Politics page laid out as the old JS game drew it (src/ui3.js pgPol): headpiece,
+## B597: the Politics page laid out as the old JS game drew it (src/ui3.js pgPol): headpiece,
 ## jump pills, then folding parchment frames. Numbers and reform verdicts come from the live view.
 
 const UI = preload("res://ui/parchment.gd")
@@ -43,6 +43,8 @@ const MODERNISATION := [
 	]],
 ]
 
+const DECISIONS := preload("res://ui/politics_decisions.gd")
+
 var exec_command: Callable
 
 static var _folded := {}
@@ -80,7 +82,7 @@ func set_campaign_view(view: Dictionary) -> void:
 	var names: Array = [["Government", "The government"]]
 	if not civilised:
 		names.append(["Modern", "Modernisation"])
-	names.append_array([["Political", "Political reforms"], ["Social", "Social reforms"], ["Movements", "Movements"]])
+	names.append_array([["Decisions", "Decisions"], ["Political", "Political reforms"], ["Social", "Social reforms"], ["Movements", "Movements"]])
 	_jumpbar = _jump_pills(names)
 	add_child(_jumpbar)
 	_result = UI.label("", 15, UI.RED, UI.ITALIC)
@@ -92,6 +94,8 @@ func set_campaign_view(view: Dictionary) -> void:
 	if not civilised:
 		_modernisation(_frame("Modernisation", "%d%%" % floori(float(nation.get("modern", 0.0)) + 0.5),
 			"Nine reforms in three tracks, paid in research points."), nation)
+	DECISIONS.card(_frame("Decisions", DECISIONS.open_count(politics), "Each decision is a one-time choice, "
+		+ "offered when its conditions are met."), politics, _order, _open_dialog, _row, _line)
 	_reforms(_frame("Political reforms", "", "A reform passes when the upper house supports it (half or more), "
 		+ "or when popular pressure is 1.2 or higher. After one reform the government waits a year before the next."),
 		"p", politics, reforms)
@@ -286,6 +290,7 @@ func _government(body: VBoxContainer, nation: Dictionary, politics: Dictionary) 
 	var last: Variant = nation.get("lastVote")
 	if last is Dictionary:
 		_shares(body, "Last election", last)
+	DECISIONS.government(body, politics, party, elected, _order)
 
 
 func _tile(grid: GridContainer, key: String, value: String, detail: String) -> void:

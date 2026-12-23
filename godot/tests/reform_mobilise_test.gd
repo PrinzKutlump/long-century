@@ -50,7 +50,7 @@ func _check_pass_buttons(fixture: Dictionary) -> void:
 	await process_frame
 
 
-## B595: the sheet draws reform rows from politics.reforms, which the host fills from the sim.
+## B597: the sheet draws reform rows from politics.reforms, which the host fills from the sim.
 func _reform_rows(vote: int, press: int = -1) -> Array:
 	var rows := [{"id": "vote", "kind": "p", "name": "Franchise", "level": vote, "can": true, "why": "",
 		"levels": ["Landed", "Wealth-weighted", "Universal male", "Universal"]}]

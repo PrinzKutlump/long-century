@@ -19332,7 +19332,294 @@
    "FAS": 0.05898404976784906
   },
   "movements": [],
-  "govElect": 1
+  "govElect": 1,
+  "support": {
+   "p": 0.2564930875576037,
+   "s": 0.08561333525345621
+  },
+  "pressure": {
+   "p": 0.09474042935955865,
+   "s": 0
+  },
+  "anger": 1,
+  "reforms": [
+   {
+    "id": "slavery",
+    "kind": "p",
+    "name": "Slavery",
+    "levels": [
+     "Allowed",
+     "Freedom of womb",
+     "Abolished"
+    ],
+    "level": 0,
+    "can": false,
+    "concession": false,
+    "why": "The upper house is 26% in favor; it needs half, or popular pressure."
+   },
+   {
+    "id": "vote",
+    "kind": "p",
+    "name": "Franchise",
+    "levels": [
+     "Landed",
+     "Wealth-weighted",
+     "Universal male",
+     "Universal"
+    ],
+    "level": 2,
+    "can": false,
+    "concession": false,
+    "why": "The upper house is 26% in favor; it needs half, or popular pressure."
+   },
+   {
+    "id": "system",
+    "kind": "p",
+    "name": "Voting system",
+    "levels": [
+     "Open ballot",
+     "Secret ballot"
+    ],
+    "level": 1,
+    "can": false,
+    "concession": false,
+    "why": "At the highest level."
+   },
+   {
+    "id": "meet",
+    "kind": "p",
+    "name": "Public meetings",
+    "levels": [
+     "Forbidden",
+     "Allowed"
+    ],
+    "level": 1,
+    "can": false,
+    "concession": false,
+    "why": "At the highest level."
+   },
+   {
+    "id": "press",
+    "kind": "p",
+    "name": "Press",
+    "levels": [
+     "State press",
+     "Censored",
+     "Free"
+    ],
+    "level": 2,
+    "can": false,
+    "concession": false,
+    "why": "At the highest level."
+   },
+   {
+    "id": "unions",
+    "kind": "p",
+    "name": "Trade unions",
+    "levels": [
+     "Forbidden",
+     "State-controlled",
+     "Free"
+    ],
+    "level": 0,
+    "can": false,
+    "concession": false,
+    "why": "The upper house is 26% in favor; it needs half, or popular pressure."
+   },
+   {
+    "id": "parties",
+    "kind": "p",
+    "name": "Political parties",
+    "levels": [
+     "Underground",
+     "Harassed",
+     "Non-secret ballot",
+     "Free"
+    ],
+    "level": 3,
+    "can": false,
+    "concession": false,
+    "why": "At the highest level."
+   },
+   {
+    "id": "wage",
+    "kind": "s",
+    "name": "Minimum wage",
+    "levels": [
+     "None",
+     "Trinket",
+     "Low",
+     "Acceptable",
+     "Good"
+    ],
+    "level": 0,
+    "can": false,
+    "concession": false,
+    "why": "Not before 1860."
+   },
+   {
+    "id": "hours",
+    "kind": "s",
+    "name": "Working hours",
+    "levels": [
+     "No limit",
+     "Fourteen hours",
+     "Twelve hours",
+     "Ten hours",
+     "Eight hours"
+    ],
+    "level": 0,
+    "can": false,
+    "concession": false,
+    "why": "Not before 1860."
+   },
+   {
+    "id": "safety",
+    "kind": "s",
+    "name": "Safety at work",
+    "levels": [
+     "None",
+     "Trinket",
+     "Low",
+     "Acceptable",
+     "Good"
+    ],
+    "level": 0,
+    "can": false,
+    "concession": false,
+    "why": "Not before 1870."
+   },
+   {
+    "id": "unemp",
+    "kind": "s",
+    "name": "Unemployment relief",
+    "levels": [
+     "None",
+     "Trinket",
+     "Low",
+     "Acceptable",
+     "Good"
+    ],
+    "level": 0,
+    "can": false,
+    "concession": false,
+    "why": "Not before 1880."
+   },
+   {
+    "id": "pension",
+    "kind": "s",
+    "name": "Pensions",
+    "levels": [
+     "None",
+     "Trinket",
+     "Low",
+     "Acceptable",
+     "Good"
+    ],
+    "level": 0,
+    "can": false,
+    "concession": false,
+    "why": "Not before 1880."
+   },
+   {
+    "id": "health",
+    "kind": "s",
+    "name": "Health care",
+    "levels": [
+     "None",
+     "Trinket",
+     "Low",
+     "Acceptable",
+     "Good"
+    ],
+    "level": 0,
+    "can": false,
+    "concession": false,
+    "why": "Not before 1880."
+   },
+   {
+    "id": "school",
+    "kind": "s",
+    "name": "Schools",
+    "levels": [
+     "None",
+     "Trinket",
+     "Low",
+     "Acceptable",
+     "Good"
+    ],
+    "level": 0,
+    "can": false,
+    "concession": false,
+    "why": "Not before 1850."
+   }
+  ],
+  "decisions": [
+   {
+    "id": "const",
+    "name": "Grant a constitution",
+    "text": "Become a constitutional monarchy with a parliament. Liberals rejoice; reactionaries do not.",
+    "state": "cond",
+    "why": "Only absolute monarchies."
+   },
+   {
+    "id": "slavery",
+    "name": "Abolish slavery",
+    "text": "Free every slave. The planters will be furious.",
+    "state": "cond",
+    "why": ""
+   },
+   {
+    "id": "west",
+    "name": "Westernize",
+    "text": "Adopt Western learning, law and arms. We become a recognized nation; the old order resents it.",
+    "state": "cond",
+    "why": "Needs modernisation at 100%, or 80% with 25% literacy."
+   },
+   {
+    "id": "bank",
+    "name": "Establish a central bank",
+    "text": "Tax collection +8%.",
+    "state": "cond",
+    "why": "Needs Central banking."
+   },
+   {
+    "id": "annex",
+    "name": "Annex a state in our sphere",
+    "text": "A state long in our sphere joins us outright. Infamy +5.",
+    "state": "cond",
+    "why": "Needs a friendly state of our own culture in our sphere."
+   },
+   {
+    "id": "italy",
+    "name": "Unify Italy",
+    "text": "Proclaim the Kingdom of Italy, absorbing the Italian states of our sphere.",
+    "state": "cond",
+    "why": "Needs the 1859 war won (or Lombardy ceded), then three of the Italian heartlands, ours or in our sphere."
+   },
+   {
+    "id": "germany",
+    "name": "Unify Germany",
+    "text": "Proclaim the German Empire, absorbing the German states of our sphere.",
+    "state": "cond",
+    "why": "Needs the 1866 war with Austria won (or Austria yielding), then five of the German heartlands, ours or in our sphere."
+   }
+  ],
+  "taken": [],
+  "parties": [
+   {
+    "id": "REA",
+    "name": "Reactionary"
+   },
+   {
+    "id": "CON",
+    "name": "Conservative"
+   },
+   {
+    "id": "LIB",
+    "name": "Liberal"
+   }
+  ]
  },
  "diplomacy": {
   "casusBelli": [],
