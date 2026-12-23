@@ -4,6 +4,7 @@ extends RefCounted
 ## The shell owns this object and passes itself in.
 
 const UI = preload("res://ui/parchment.gd")
+const SURROUND = preload("res://ui/paper_surround.gd")
 const TOP_HEIGHT := 45.0
 const RAIL_X := 4.0
 const RAIL_HEIGHT := 280.0
@@ -50,12 +51,8 @@ func _init(owner_shell: Control) -> void:
 
 
 func _build_background() -> void:
-	var back := ColorRect.new()
+	var back := SURROUND.new(shell.get_node("Map") as Control)
 	back.name = "Background"
-	back.color = UI.BG
-	back.set_anchors_preset(Control.PRESET_FULL_RECT)
-	back.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	back.add_child(UI.paper_rect())
 	shell.add_child(back)
 	shell.move_child(back, 0)
 

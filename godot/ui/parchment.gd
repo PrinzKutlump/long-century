@@ -166,16 +166,6 @@ static func disable(button: Button) -> void:
 	button.add_theme_color_override("font_disabled_color", Color(MUTED, 0.65))
 
 
-static func paper_rect() -> TextureRect:
-	var node := TextureRect.new()
-	node.texture = PAPER
-	node.stretch_mode = TextureRect.STRETCH_TILE
-	node.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-	node.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	node.set_anchors_preset(Control.PRESET_FULL_RECT)
-	return node
-
-
 ## Double border and corner ornaments of a parchment frame; connect to a panel's draw signal.
 static func ornaments(panel: Control) -> void:
 	var inner := Rect2(Vector2(5, 5), panel.size - Vector2(10, 10))
