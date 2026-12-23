@@ -7,19 +7,21 @@ render_mode unshaded;
 // Vertex data: UV = (left id * 1024 + right id, corner 0..3), COLOR.rg = the segment's direction.
 
 const int GLOW = 0;
-const int PROVINCE = 1;
-const int NATION = 2;
-const int PLAYER = 3;
+const int LINES = 1;
 
 uniform sampler2D owner_map : filter_nearest, repeat_disable;
-uniform int layer = 2;
+uniform int layer = 1;
 uniform int player = -1;          // the player's owner index
-uniform float width = 1.0;        // screen pixels
+uniform float width = 1.0;        // screen pixels: nation border, or the glow
 uniform float coast_width = 1.0;
+uniform float province_width = 0.0;  // 0 hides province lines
+uniform float player_width = 1.0;
 uniform float unit = 1.0;         // map units in one screen pixel
 uniform float pixel = 0.4;        // screen pixels in one real pixel
 uniform vec4 colour : source_color = vec4(0.0, 0.0, 0.0, 1.0);
 uniform vec4 coast_colour : source_color = vec4(0.4, 0.5, 0.6, 1.0);
+uniform vec4 province_colour : source_color = vec4(0.0, 0.0, 0.0, 0.5);
+uniform vec4 player_colour : source_color = vec4(1.0, 0.8, 0.4, 1.0);
 
 varying float across;
 varying flat float half_width;
@@ -41,18 +43,22 @@ void vertex() {
 	paint = colour;
 	if (layer == GLOW) {
 		show = coast;
-	} else if (layer == PROVINCE) {
-		show = !coast && own_a == own_b;
-	} else if (layer == NATION) {
-		show = coast || own_a != own_b;
-		if (coast) {
-			paint = coast_colour;
-			wide = coast_width;
-		}
-	} else {
+	} else if ((a != 0 && own_a == player && (b == 0 || own_b != player))
+			|| (b != 0 && own_b == player && (a == 0 || own_a != player))) {
 		// The player's own land against anything else, sea included.
-		show = (a != 0 && own_a == player && (b == 0 || own_b != player))
-			|| (b != 0 && own_b == player && (a == 0 || own_a != player));
+		show = true;
+		paint = player_colour;
+		wide = player_width;
+	} else if (coast) {
+		show = true;
+		paint = coast_colour;
+		wide = coast_width;
+	} else if (own_a != own_b) {
+		show = true;
+	} else {
+		show = province_width > 0.0;
+		paint = province_colour;
+		wide = province_width;
 	}
 	int corner = int(UV.y + 0.5);
 	float side = corner >= 2 ? 1.0 : -1.0;

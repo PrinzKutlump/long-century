@@ -8,6 +8,7 @@ extends Node2D
 signal settled  # the zoom has stopped changing
 
 const TILE := 512.0  # map pixels per tile side
+const REACH := 64.0  # map px a tiled piece may stick out of its tile; larger pieces are always drawn
 const NAMES = preload("res://map/names.gd")
 const LOOK = preload("res://map/look.gd")
 const FILL_SHADER = preload("res://map/fill.gdshader")
@@ -15,9 +16,7 @@ const LINE_SHADER = preload("res://map/line.gdshader")
 const PROVINCE_NAME_DETAIL := 11.0  # as in the old game, province names wait for a closer view
 # Line layers, as line.gdshader numbers them.
 const GLOW := 0
-const PROVINCE := 1
-const NATION := 2
-const PLAYER := 3
+const LINES := 1
 const NAME_MARGIN := 240.0  # screen px of names drawn beyond each edge, ready for a pan
 
 var fill_owner := PackedInt32Array()  # per province: owner index; write it, then call apply_owners()
@@ -142,18 +141,21 @@ static func _area(outline: PackedVector2Array) -> float:
 func _build_fills(drawn: Array) -> void:
 	var vertices: Array = []
 	var ids: Array = []
-	for _tile in tile_cols * tile_rows:
+	for _tile in tile_cols * tile_rows + 1:  # the last one holds the large pieces
 		vertices.append([])
 		ids.append([])
 	for piece in drawn:
 		var corners: PackedVector2Array = piece[2]
 		for at in range(0, corners.size(), 3):
-			var tile := _tile_of((corners[at] + corners[at + 1] + corners[at + 2]) / 3.0)
+			var middle := (corners[at] + corners[at + 1] + corners[at + 2]) / 3.0
+			var large := maxf(maxf(middle.distance_to(corners[at]), middle.distance_to(corners[at + 1])),
+				middle.distance_to(corners[at + 2])) > REACH
+			var tile := tile_cols * tile_rows if large else _tile_of(middle)
 			for step in 3:
 				vertices[tile].append(corners[at + step])
 				ids[tile].append(Vector2(piece[1], 0))
 	fill_meshes = []
-	for tile in tile_cols * tile_rows:
+	for tile in tile_cols * tile_rows + 1:
 		if vertices[tile].is_empty():
 			fill_meshes.append(null)
 			continue
@@ -169,7 +171,7 @@ func _build_fills(drawn: Array) -> void:
 func _build_lines(edges: Array, _empty_id: int) -> void:
 	var all: Array = []
 	var coasts: Array = []
-	for _tile in tile_cols * tile_rows:
+	for _tile in tile_cols * tile_rows + 1:
 		all.append([[], [], []])  # vertices, uvs, colours
 		coasts.append([[], [], []])
 	for edge in edges:
@@ -185,7 +187,7 @@ func _build_lines(edges: Array, _empty_id: int) -> void:
 				continue
 			var along := (end - start).normalized()
 			var direction := Color(along.x * 0.5 + 0.5, along.y * 0.5 + 0.5, 0.0, 1.0)
-			var tile := _tile_of((start + end) * 0.5)
+			var tile := tile_cols * tile_rows if start.distance_to(end) > REACH * 2.0 else _tile_of((start + end) * 0.5)
 			for target in ([all[tile], coasts[tile]] if coast else [all[tile]]):
 				for corner in 4:
 					target[0].append(end if corner == 1 or corner == 3 else start)
@@ -228,25 +230,25 @@ func _layer(material: ShaderMaterial, draw: Callable) -> Node2D:
 	return node
 
 
-func _line_material(layer: int, colour: Color, width: float) -> ShaderMaterial:
+func _line_material(layer: int, colour: Color) -> ShaderMaterial:
 	var material := ShaderMaterial.new()
 	material.shader = LINE_SHADER
 	material.set_shader_parameter("layer", layer)
 	material.set_shader_parameter("colour", colour)
-	material.set_shader_parameter("width", width)
 	material.set_shader_parameter("coast_colour", LOOK.COAST_LINE)
-	material.set_shader_parameter("coast_width", LOOK.COAST_WIDTH)
+	material.set_shader_parameter("province_colour", LOOK.PROVINCE_LINE)
+	material.set_shader_parameter("player_colour", LOOK.PLAYER_LINE)
 	material.set_shader_parameter("owner_map", _owner_texture)
 	_materials[layer] = material
 	return material
 
 
-# Bottom to top: shallows, land, relief, province lines, borders and coasts, player outline, names.
+# Bottom to top: shallows, land, relief, all borders and coasts in one pass, names.
 func _build_layers(palette_texture: ImageTexture) -> void:
 	for node in _layers:
 		node.queue_free()
 	_layers.clear()
-	_layer(_line_material(GLOW, LOOK.SEA_GLOW, LOOK.GLOW_WIDTH), _draw_meshes.bind(true))
+	_layer(_line_material(GLOW, LOOK.SEA_GLOW), _draw_meshes.bind(true))
 	_fill_material.shader = FILL_SHADER
 	_fill_material.set_shader_parameter("owner_map", _owner_texture)
 	_fill_material.set_shader_parameter("palette_map", palette_texture)
@@ -254,11 +256,8 @@ func _build_layers(palette_texture: ImageTexture) -> void:
 	_fill_material.set_shader_parameter("selected", selected)
 	_layer(_fill_material, _draw_fills)
 	_layer(null, _draw_relief)
-	_layer(_line_material(PROVINCE, LOOK.PROVINCE_LINE, LOOK.PROVINCE_WIDTH), _draw_meshes.bind(false))
-	_layer(_line_material(NATION, LOOK.NATION_LINE, LOOK.NATION_WIDTH), _draw_meshes.bind(false))
-	_layer(_line_material(PLAYER, LOOK.PLAYER_LINE, LOOK.PLAYER_WIDTH), _draw_meshes.bind(false))
+	_layer(_line_material(LINES, LOOK.NATION_LINE), _draw_meshes.bind(false))
 	_names_layer = _layer(null, _draw_labels)
-	_layers[PROVINCE + 2].visible = detail >= LOOK.PROVINCE_LINES_FROM
 
 
 func _redraw() -> void:
@@ -273,8 +272,8 @@ func set_selected(province: int) -> void:
 
 # `slot` is the player's owner index, which gets the gold outline.
 func set_player(tag: String, slot := -1) -> void:
-	if _materials.has(PLAYER):
-		_materials[PLAYER].set_shader_parameter("player", slot)
+	if _materials.has(LINES):
+		_materials[LINES].set_shader_parameter("player", slot)
 	# Placing names is costly up close, so keep them unless the player or a counter has moved.
 	var spots: int = hash(keep_clear.call()) if keep_clear.is_valid() else 0
 	if tag == player and spots == _avoid_hash:
@@ -317,16 +316,16 @@ func set_zoom(zoom: float, fit: float = 1.0) -> void:
 	detail = zoom / maxf(fit, 0.0001)
 	var real := maxf(get_viewport().get_screen_transform().get_scale().x, 0.01) if is_inside_tree() else 1.0
 	var thin := clampf(detail / LOOK.FULL_WIDTH_FROM, LOOK.THINNEST, 1.0)
-	var widths := {GLOW: LOOK.GLOW_WIDTH, PROVINCE: LOOK.PROVINCE_WIDTH, NATION: LOOK.NATION_WIDTH,
-		PLAYER: LOOK.PLAYER_WIDTH}
+	var province := LOOK.PROVINCE_WIDTH if detail >= LOOK.PROVINCE_LINES_FROM else 0.0
 	for layer: int in _materials:
 		var material: ShaderMaterial = _materials[layer]
-		material.set_shader_parameter("width", widths[layer] * thin)
+		material.set_shader_parameter("width", (LOOK.GLOW_WIDTH if layer == GLOW else LOOK.NATION_WIDTH) * thin)
 		material.set_shader_parameter("coast_width", LOOK.COAST_WIDTH * thin)
+		material.set_shader_parameter("province_width", province * thin)
+		material.set_shader_parameter("player_width", LOOK.PLAYER_WIDTH * thin)
 		material.set_shader_parameter("unit", line_scale)
 		material.set_shader_parameter("pixel", 1.0 / real)
 	if not _layers.is_empty():
-		_layers[PROVINCE + 2].visible = detail >= LOOK.PROVINCE_LINES_FROM
 		_layers[0].visible = detail >= LOOK.GLOW_FROM  # the shallows cannot be seen on the world view
 	# Text is the costly part of a redraw, so hide it during a pinch and show it 0.15 s after.
 	labels_on = false
@@ -354,7 +353,7 @@ func _tile_of(point: Vector2) -> int:
 	return row * tile_cols + col
 
 
-# Tiles under the screen, with one tile of margin for pieces that start just off screen.
+# Tiles under the screen, with a margin for pieces that start just off screen, and the large pieces.
 func _tiles_on_screen() -> Array:
 	if tile_cols == 0:
 		return []
@@ -362,13 +361,11 @@ func _tiles_on_screen() -> Array:
 	var view := get_viewport_rect()
 	var low: Vector2 = inverse * view.position
 	var high: Vector2 = inverse * view.end
-	var first_col := clampi(int(floor(low.x / TILE)) - 1, 0, tile_cols - 1)
-	var last_col := clampi(int(floor(high.x / TILE)) + 1, 0, tile_cols - 1)
-	var first_row := clampi(int(floor(low.y / TILE)) - 1, 0, tile_rows - 1)
-	var last_row := clampi(int(floor(high.y / TILE)) + 1, 0, tile_rows - 1)
-	var tiles := []
-	for row in range(first_row, last_row + 1):
-		for col in range(first_col, last_col + 1):
+	var first := _tile_of(low - Vector2.ONE * REACH)
+	var last := _tile_of(high + Vector2.ONE * REACH)
+	var tiles := [tile_cols * tile_rows]
+	for row in range(first / tile_cols, last / tile_cols + 1):
+		for col in range(first % tile_cols, last % tile_cols + 1):
 			tiles.append(row * tile_cols + col)
 	return tiles
 
