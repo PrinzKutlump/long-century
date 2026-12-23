@@ -23,6 +23,10 @@ Read [docs/AGENT_QUICKSTART.md](docs/AGENT_QUICKSTART.md) first. Standing briefs
   "FullyQualifiedName~<Name>Tests"` for C# and `godot --headless --path godot --script res://tests/<name>_test.gd` for
   Godot. Never run the whole suite locally. Tiers: `quick`, `full`, `ui`, `release`. Read only the pass/fail summary or
   the last 20 lines on failure.
+- **Screens need phone proof (owner, 23 Dec 2026):** a PR that changes `godot/ui/`, `godot/map/` or `godot/app/` needs a
+  `## Screenshots` section with phone-size before/after images beside the old JS screen, a `godot/tests` test that sends real
+  `InputEventScreenTouch`/`InputEventScreenDrag` events, and a `Not checked:` line. `tools/coord.py pr-check` enforces this
+  (`tools/visual_proof.py`); see [docs/COORDINATION.md](docs/COORDINATION.md) §4.
 - **State pins:** `tools/state_core_hash_cs.txt` must stay in step with the C# state hash; state the seed-7 hash before
   and after in the PR when the ticket says state may change.
 
