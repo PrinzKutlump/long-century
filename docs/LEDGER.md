@@ -618,3 +618,4 @@ Rules: docs/DEV_WORKFLOW.md section 'Feature ledger'. Done rows stay forever for
 | B589 | Playable first (6): save, load, autosave and Continue (owner, 22 Dec 2026) | missing | tickets #2086, #2087; owner chose "Yes, playable first" on 22 Dec 2026 |  |
 | B590 | Playable first (7): sound effects in the game (no music before 1.0) (owner, 22 Dec 2026) | missing | tickets #2088; owner chose "Yes, playable first" on 22 Dec 2026 |  |
 | B591 | Put making the Godot game playable ahead of everything else; finish line: the owner plays the Ottomans 1836-1846 on the phone without help (owner, 22 Dec 2026) | missing | tickets #2071, #2089, #2090; owner chose "Yes, playable first" on 22 Dec 2026 |  |
+| B592 | Tariff slider on the Budget tab (owner, 22 Dec 2026: yes to a simple tariff slider in the first playable version, until tariff laws exist; then bill only, #2017). | unverified | from project coordinator, PR 2108 review |  |

@@ -8,6 +8,7 @@ const FLAG = preload("res://ui/nation_flag.gd")
 const MIN_TOUCH := Vector2(44, 44)
 const CREDIT_MONTHS := 60
 const START_YEAR := 1836
+const TARIFF_MAX := 60  # percent; the sim also stops at the trade policy's own cap
 
 var exec_command: Callable
 var _view: Dictionary = {}
@@ -168,8 +169,8 @@ func _budget_settings(nation: Dictionary) -> void:
 	for index in mini(taxes.size(), 3):
 		var percent := roundi(float(taxes[index]) * 100.0)
 		_rate_row("tax%d" % index, "TaxRate%d" % index, tax_keys[index], percent)
-	# Tariffs stay read-only: the order list has no tariff item yet (#2017 moves them to laws).
-	_row("TariffRate", "NATION_TARIFF_RATE", _percent(float(nation.get("tariff", 0))))
+	# Interim slider (owner, 22 Dec): tariffs change by bill once #2017 lands.
+	_rate_row("tariff", "TariffRate", "NATION_TARIFF_RATE", roundi(float(nation.get("tariff", 0)) * 100.0), TARIFF_MAX)
 	_add_text(_body, "TariffInterim", tr("NATION_TARIFF_INTERIM"))
 	var efficiency: Dictionary = nation.get("eff", {})
 	_row("TaxEfficiency", "NATION_TAX_EFFICIENCY", _percent(float(efficiency.get("tax", 0))))
@@ -183,7 +184,7 @@ func _budget_settings(nation: Dictionary) -> void:
 
 
 ## A rate line: the readable row, then minus, slider and plus. Orders go out on release or a button press.
-func _rate_row(item: String, node_name: String, key: String, percent: int) -> void:
+func _rate_row(item: String, node_name: String, key: String, percent: int, maximum: int = 100) -> void:
 	var routed := exec_command.is_valid()
 	var shown := percent
 	if _dragging == item:
@@ -193,12 +194,12 @@ func _rate_row(item: String, node_name: String, key: String, percent: int) -> vo
 	line.name = node_name + "Controls"
 	line.add_theme_constant_override("separation", 8)
 	_body.add_child(line)
-	var minus := _step_button(node_name + "Minus", "−", item, shown, -1, routed)
+	var minus := _step_button(node_name + "Minus", "−", item, shown, -1, routed, maximum)
 	line.add_child(minus)
 	var slider := HSlider.new()
 	slider.name = node_name + "Slider"
 	slider.min_value = 0
-	slider.max_value = 100
+	slider.max_value = maximum
 	slider.step = 1
 	slider.value = shown
 	slider.editable = routed
@@ -208,17 +209,17 @@ func _rate_row(item: String, node_name: String, key: String, percent: int) -> vo
 	slider.value_changed.connect(_on_slider_moved.bind(item))
 	slider.drag_ended.connect(_on_slider_released.bind(item, slider))
 	line.add_child(slider)
-	var plus := _step_button(node_name + "Plus", "+", item, shown, 1, routed)
+	var plus := _step_button(node_name + "Plus", "+", item, shown, 1, routed, maximum)
 	line.add_child(plus)
 
 
-func _step_button(node_name: String, text: String, item: String, percent: int, step: int, routed: bool) -> Button:
+func _step_button(node_name: String, text: String, item: String, percent: int, step: int, routed: bool, maximum: int) -> Button:
 	var button := Button.new()
 	button.name = node_name
 	button.text = text
 	button.custom_minimum_size = MIN_TOUCH
 	var target := percent + step
-	button.disabled = not routed or target < 0 or target > 100
+	button.disabled = not routed or target < 0 or target > maximum
 	button.pressed.connect(_send_budget.bind(item, target))
 	return button
 
