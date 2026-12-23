@@ -17,6 +17,8 @@ var _title: Label
 var _body: VBoxContainer
 var _selected := "summary"
 var _status := ""
+var _dragging := ""  # the budget item whose slider the player is holding
+var _drag_value := 0.0
 
 
 func _ready() -> void:
@@ -162,17 +164,85 @@ func _budget(nation: Dictionary, stats: Dictionary) -> void:
 func _budget_settings(nation: Dictionary) -> void:
 	_add_text(_body, "Rates", tr("NATION_RATES"))
 	var taxes: Array = nation.get("tax", [])
+	var tax_keys := ["NATION_TAX_POOR", "NATION_TAX_MIDDLE", "NATION_TAX_RICH"]
 	for index in mini(taxes.size(), 3):
-		var keys := ["NATION_TAX_POOR", "NATION_TAX_MIDDLE", "NATION_TAX_RICH"]
-		_row("TaxRate%d" % index, keys[index], _percent(float(taxes[index])))
+		var percent := roundi(float(taxes[index]) * 100.0)
+		_rate_row("tax%d" % index, "TaxRate%d" % index, tax_keys[index], percent)
+	# Tariffs stay read-only: the order list has no tariff item yet (#2017 moves them to laws).
 	_row("TariffRate", "NATION_TARIFF_RATE", _percent(float(nation.get("tariff", 0))))
+	_add_text(_body, "TariffInterim", tr("NATION_TARIFF_INTERIM"))
 	var efficiency: Dictionary = nation.get("eff", {})
 	_row("TaxEfficiency", "NATION_TAX_EFFICIENCY", _percent(float(efficiency.get("tax", 0))))
 	var spending: Dictionary = nation.get("sp", {})
 	for key in ["edu", "adm", "soc", "mil"]:
-		_row("Spending_" + key, "NATION_SPEND_" + key.to_upper(), _percent(float(spending.get(key, 0))))
+		var percent := roundi(float(spending.get(key, 0)) * 100.0)
+		_rate_row(key, "Spending_" + key, "NATION_SPEND_" + key.to_upper(), percent)
 	_row("AdminEfficiency", "NATION_ADMIN_EFFICIENCY", _percent(float(efficiency.get("admin", 0))))
-	_add_text(_body, "BudgetEditsUnavailable", tr("NATION_BUDGET_EDITS_UNAVAILABLE"))
+	if not exec_command.is_valid():
+		_add_text(_body, "BudgetEditsUnavailable", tr("NATION_BUDGET_EDITS_UNAVAILABLE"))
+
+
+## A rate line: the readable row, then minus, slider and plus. Orders go out on release or a button press.
+func _rate_row(item: String, node_name: String, key: String, percent: int) -> void:
+	var routed := exec_command.is_valid()
+	var shown := percent
+	if _dragging == item:
+		shown = roundi(_drag_value)
+	_row(node_name, key, "%d%%" % shown)
+	var line := HBoxContainer.new()
+	line.name = node_name + "Controls"
+	line.add_theme_constant_override("separation", 8)
+	_body.add_child(line)
+	var minus := _step_button(node_name + "Minus", "−", item, shown, -1, routed)
+	line.add_child(minus)
+	var slider := HSlider.new()
+	slider.name = node_name + "Slider"
+	slider.min_value = 0
+	slider.max_value = 100
+	slider.step = 1
+	slider.value = shown
+	slider.editable = routed
+	slider.custom_minimum_size = Vector2(120, MIN_TOUCH.y)
+	slider.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	slider.drag_started.connect(_on_slider_grabbed.bind(item, slider))
+	slider.value_changed.connect(_on_slider_moved.bind(item))
+	slider.drag_ended.connect(_on_slider_released.bind(item, slider))
+	line.add_child(slider)
+	var plus := _step_button(node_name + "Plus", "+", item, shown, 1, routed)
+	line.add_child(plus)
+
+
+func _step_button(node_name: String, text: String, item: String, percent: int, step: int, routed: bool) -> Button:
+	var button := Button.new()
+	button.name = node_name
+	button.text = text
+	button.custom_minimum_size = MIN_TOUCH
+	var target := percent + step
+	button.disabled = not routed or target < 0 or target > 100
+	button.pressed.connect(_send_budget.bind(item, target))
+	return button
+
+
+func _on_slider_grabbed(item: String, slider: HSlider) -> void:
+	_dragging = item
+	_drag_value = slider.value
+
+
+func _on_slider_moved(value: float, item: String) -> void:
+	if _dragging == item:
+		_drag_value = value
+
+
+func _on_slider_released(changed: bool, item: String, slider: HSlider) -> void:
+	_dragging = ""
+	if changed:
+		_send_budget(item, roundi(slider.value))
+	else:
+		_render()
+
+
+func _send_budget(item: String, value: int) -> void:
+	_order({"kind": "budget", "item": item, "value": value})
 
 
 func _budget_actions(nation: Dictionary) -> void:
