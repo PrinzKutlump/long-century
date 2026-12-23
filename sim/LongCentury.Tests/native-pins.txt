@@ -1,9 +1,9 @@
 # Native hash pins (JR1, B447). Core hash = sha256(State.CoreText()).
-# Source: native C# simulation on main after the B476 re-pin (tools/state_core_hash_cs.txt).
+# Source: native C# simulation after the B597 start-money re-pin (tools/state_core_hash_cs.txt).
 # Format: <sha256>  seed <n> player <tag|AI> month <m>
-f93ce2b8967d335a4eb9f6aa8b02d503c8577f674d077f628961084cc03a9c38  seed 7 player SWI month 120
-a478e073c8de1a5c8e235dc8b3288ef00a8a9e7471f6c079cc74f39e34bc793b  seed 7 player SWI month 600
-0d32ec48cfe3719d80099c296cfecfd50c7897cb02923ca2c091b2322c4cd4d0  seed 7 player SWI month 1200
+b11c7adfc0b2e58047f09a71d536b90378f4ce30b13f6d69b4dde7c786696edd  seed 7 player SWI month 120
+a6b06d0657bb478596198021fa2d7670ec99bee64c8c4ee5a5d64258c2fe81a0  seed 7 player SWI month 600
+5902ee56da0bfb85f0a9cecd9aedaeedd4f7e8ed2a2e9b2129e7237336c31f04  seed 7 player SWI month 1200
 379238b9d5c82b24474f3e745e94a67a615f33e70cd40217389d1d9c71ec17a9  seed 11 player AI month 120
 2c0789fc7a8b033eadc98ba6d678f9c40b79703ccb054e33bc80366b2550a246  seed 11 player AI month 600
 02f7dfc0873e428a9f466418b1b409b6738f574cafe306ade5037fb37c9dc4bb  seed 11 player AI month 1200
