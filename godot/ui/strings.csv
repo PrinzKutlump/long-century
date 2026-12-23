@@ -290,3 +290,20 @@ NP_START,Start
 NP_BACK,Back
 NP_START_WHY,Choose a nation first.
 CRASH_SETTINGS,Send crash reports
+GN_NATION,Nation
+GN_MILITARY,Military
+GN_BUILD,Build
+GN_WORKS,Works
+PLAY2C_NO_CAMPAIGN,No campaign is running.
+PLAY2C_ORDER_REFUSED,The order was refused.
+BUILD_RAIL,Railway
+BUILD_FORT,Fort
+BUILD_UNI,University
+BUILD_HOSP,Hospital
+BUILD_BARRACKS,Barracks
+BUILD_BANK,Bank
+BUILD_SCHOOL,School
+BUILD_SILO,Grain silo
+BUILD_POLICE,Police station
+BUILD_COURT,Courthouse
+BUILD_WORSHIP,Place of worship
