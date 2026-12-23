@@ -192,6 +192,13 @@ public static partial class Diplomacy
         });
     }
 
+    /// <summary>B606: the chance the old page showed beside a cause (warEV's p).</summary>
+    internal static double WinChance(State state, JsObject country, JsObject claim)
+    {
+        var ratio = EvaluateWar(state, country, claim).Ratio;
+        return ratio * ratio / (1 + ratio * ratio);
+    }
+
     private static (double Value, double Ratio) EvaluateWar(State state, JsObject country, JsObject claim)
     {
         var tag = Js.Str(country.Get("tag"));

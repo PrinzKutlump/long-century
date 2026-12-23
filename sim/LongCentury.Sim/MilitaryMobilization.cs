@@ -64,6 +64,26 @@ public static partial class Military
         return (targets, units, cost);
     }
 
+    /// <summary>B606: the figures on the old Mobilization card, with the reason it cannot be ordered.</summary>
+    internal static JsObject MobilizationPreview(State state, JsObject country)
+    {
+        var (_, units, cost) = MobilizationPlan(state, country);
+        var status = country.Get("mob") is JsObject mob ? Num(mob.Get("st")) : 0;
+        var now = LandRoom(state, Js.Str(country.Get("tag"))).Values.Sum();
+        var why = "";
+        if (status != 0) why = status == 3 ? "Demobilization is still under way." : "Already mobilized.";
+        else if (Js.Truthy(country.Get("mobT")) && Num(state.G.Get("t")) - Num(country.Get("mobT")) < 3)
+            why = "The army has only just gone home; wait a few months.";
+        else if (units < 1) why = "No province has room to feed more troops.";
+        else if (Num(country.Get("tr")) < cost)
+            why = $"We cannot afford the uniforms and rifles: £{Helpers.Round(cost).ToString("N0", CultureInfo.InvariantCulture)} needed.";
+        return new JsObject
+        {
+            ["now"] = (double)now, ["units"] = units, ["cost"] = cost,
+            ["men"] = units * Num(Tables.Get(NationTags.MenTable)), ["why"] = why,
+        };
+    }
+
     public static JsObject Mobilize(State state, JsObject country)
     {
         var (targets, units, cost) = MobilizationPlan(state, country);

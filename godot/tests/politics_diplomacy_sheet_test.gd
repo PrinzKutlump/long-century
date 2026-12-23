@@ -21,10 +21,8 @@ func _run() -> void:
 	for target in [Vector2i(915, 412), Vector2i(640, 360)]:
 		for text_scale in [1.0, 1.25]:
 			await _check_layout(target, text_scale, fixture)
-	_check_stance_forwarding()
 	_check_modernisation_orders()
-	_check_subject_stance_orders()
-	_check_stance_orders()
+	_check_nation_orders()
 	for failure in failures:
 		push_error(failure)
 	print("Politics and diplomacy sheets: %d failures" % failures.size())
@@ -51,14 +49,15 @@ func _check_layout(target: Vector2i, text_scale: float, fixture: Dictionary) -> 
 		"why": "", "level": int(fixture["nation"]["reforms"]["vote"]),
 		"levels": ["Landed", "Wealth-weighted", "Universal male", "Universal"]}]
 	politics.set_campaign_view(with_rows)
-	diplomacy.set_campaign_view(fixture)
+	var with_menus: Dictionary = fixture.duplicate(true)
+	with_menus["menus"] = _diplomacy_view(true)["menus"]
+	diplomacy.set_campaign_view(with_menus)
 	await process_frame
 	await process_frame
 
 	var context := "%s at %d%% text" % [target, roundi(text_scale * 100)]
 	var sheet: Control = shell.get_node("Sheet")
 	var nation: Dictionary = fixture["nation"]
-	var facts: Dictionary = fixture["diplomacy"]["facts"]
 	var chamber := floori(float(fixture["politics"]["upperHouse"]["CON"]) * 100.0 + 0.5)
 	var franchise: Array = ["Landed", "Wealth-weighted", "Universal male", "Universal"]
 	for page: Control in [politics, diplomacy]:
@@ -69,31 +68,12 @@ func _check_layout(target: Vector2i, text_scale: float, fixture: Dictionary) -> 
 	_expect(_has_line(politics, "Conservative %d%%" % floori(float(nation["lastVote"]["CON"]) * 100.0 + 0.5)),
 		context + ": last election share")
 	_expect(_reform_level(politics, "vote") == franchise[int(nation["reforms"]["vote"])], context + ": franchise")
-	_expect(_has_line(diplomacy, "Infamy: %.1f of 25" % float(nation["infamy"])), context + ": infamy")
+	_expect(_has_line(diplomacy, "Our infamy: %.1f of 25" % float(nation["infamy"])), context + ": infamy")
 	_expect(_has_line(politics, "No movement threatens the state."), context + ": movements")
-	_expect(_has_text(diplomacy, "NED: %d · Their rating: %d" % [int(facts["NED"]["rel"]), int(facts["NED"]["relBack"])]),
-		context + ": two-way ratings")
-	_expect(_has_text(diplomacy, "PRU: %d · Their rating: %d" % [int(facts["PRU"]["rel"]), int(facts["PRU"]["relBack"])]),
-		context + ": negative relations")
-	_expect(_has_line(diplomacy, "Causes for war"), context + ": causes section")
-
+	_expect(diplomacy.find_child("Relation_AAA", true, false) != null, context + ": relations list")
 	politics.set_campaign_view({})
 	_expect(not _has_line(politics, "39 months"), context + ": stale values")
 	viewport.queue_free()
-
-
-func _check_stance_forwarding() -> void:
-	var diplomacy := DIPLOMACY_SHEET.new()
-	var sent: Array[Dictionary] = []
-	var payload := {"stance": "example", "target": "example"}
-	_expect(not diplomacy.submit_stance(payload)["ok"], "missing command handler reports failure")
-	diplomacy.exec_command = func(command: Dictionary) -> Dictionary:
-		sent.append(command.duplicate())
-		return {"ok": false, "why": "Example engine rejection"}
-	var result: Dictionary = diplomacy.submit_stance(payload)
-	_expect(sent == [payload], "stance reaches the command callable exactly once")
-	_expect(result.get("why") == "Example engine rejection", "engine rejection is returned")
-	diplomacy.free()
 
 
 func _check_modernisation_orders() -> void:
@@ -114,60 +94,37 @@ func _check_modernisation_orders() -> void:
 	politics.free()
 
 
-func _check_subject_stance_orders() -> void:
-	var fact := {"rel": 5, "relBack": 4, "ally": false, "weGuar": false, "sphere": null,
-		"overlord": null, "truce": 0, "atWar": false}
-	var nation := {"n": "Switzerland", "overlord": "AAA", "ally": [], "war": [], "truce": {},
-		"sphere": null, "rel": {"AAA": 5.0}, "infamy": 0.0, "reforms": {}}
-	var diplomacy := DIPLOMACY_SHEET.new()
-	var sent: Array[Dictionary] = []
-	diplomacy.exec_command = func(command: Dictionary) -> Dictionary:
-		sent.append(command.duplicate())
-		return {"ok": true, "txt": "A fiscal compact is agreed."}
-	diplomacy.set_campaign_view({"country": "SWI", "month": 1200, "nation": nation,
-		"diplomacy": {"facts": {"AAA": fact}}, "world": {}})
-	_expect(_has_line(diplomacy, "Terms with AAA"), "subject stance row")
-	_find_button(diplomacy, "Fiscal compact").pressed.emit()
-	_expect(sent == [{"kind": "subject", "target": "AAA", "term": "compact"}],
-		"subject stance goes through the command callable")
-	_expect(_has_line(diplomacy, "A fiscal compact is agreed."), "subject answer is shown")
-	diplomacy.exec_command = func(_command: Dictionary) -> Dictionary:
-		return {"ok": false, "why": "There is no active subject relationship."}
-	_find_button(diplomacy, "Independence").pressed.emit()
-	_expect(_has_line(diplomacy, "There is no active subject relationship."), "subject refusal is shown")
-	diplomacy.free()
+func _diplomacy_view(rel_ok: bool) -> Dictionary:
+	var ask := {"ok": rel_ok, "why": "Would accept." if rel_ok else "Would refuse."}
+	var nation := {"n": "Switzerland", "overlord": "AAA", "war": [], "rel": {"AAA": 5.0}, "infamy": 0.0}
+	var other := {"n": "Aland", "gov": "Democracy", "great": false, "pop": 100.0, "provinces": 1, "rank": 2,
+		"pres": 1.0, "industry": 1.0, "military": 1.0, "brigades": 1.0, "ships": 0.0,
+		"asks": {"improve": ask, "ally": ask, "guarantee": ask, "influence": ask}}
+	return {"country": "SWI", "nation": nation, "diplomacy": {"facts": {"AAA": {"rel": 5, "relBack": 4}}},
+		"world": {}, "menus": {"names": {"AAA": "Aland"}, "nations": {"AAA": other, "SWI": other},
+		"powers": [], "claims": [], "wars": []}}
 
 
-func _check_stance_orders() -> void:
-	var fact := {"rel": 5, "relBack": 4, "ally": false, "weGuar": false, "sphere": null,
-		"overlord": null, "truce": 0, "atWar": false}
-	var nation := {"n": "Switzerland", "overlord": null, "ally": [], "war": [], "truce": {},
-		"sphere": null, "rel": {"AAA": 5.0, "BBB": 1.0}, "infamy": 0.0, "reforms": {}}
+func _check_nation_orders() -> void:
 	var diplomacy := DIPLOMACY_SHEET.new()
 	var sent: Array[Dictionary] = []
 	diplomacy.exec_command = func(command: Dictionary) -> Dictionary:
 		sent.append(command.duplicate())
 		return {"ok": true, "txt": "Order accepted."}
-	diplomacy.set_campaign_view({"country": "SWI", "month": 1200, "nation": nation,
-		"diplomacy": {"facts": {"AAA": fact, "BBB": fact}}, "world": {}})
-	var actions := {
-		"Improve relations": "improveDo", "Alliance": "ally",
-		"Guarantee": "guarantee", "Build influence": "influenceDo",
-	}
-	for label: String in actions:
-		_find_button(diplomacy, label).pressed.emit()
+	diplomacy.set_campaign_view(_diplomacy_view(true))
+	diplomacy.open_nation("AAA")
+	for action: String in ["improveDo", "ally", "guarantee"]:
+		(diplomacy.find_child("Act_%s" % action, true, false) as Button).pressed.emit()
 	var expected: Array[Dictionary] = []
-	for action: String in actions.values():
+	for action: String in ["improveDo", "ally", "guarantee"]:
 		expected.append({"kind": "diplomacy", "action": action, "target": "AAA"})
-	_expect(sent == expected, "the four stances send diplomacy commands")
-	_expect(_has_line(diplomacy, "Order accepted."), "stance answer is shown")
-	var picker := diplomacy.find_child("StanceTarget", true, false) as OptionButton
-	picker.select(1)
-	_find_button(diplomacy, "Improve relations").pressed.emit()
-	_expect(sent.back().get("target") == picker.get_item_text(1), "stance target follows the picker")
-	var war := _find_button(diplomacy, tr("DIP_WAR_BUTTON"), false)
-	_expect(war != null and war.disabled, "declare war stays disabled without a claim")
-	_expect(_has_line(diplomacy, tr("DIP_WAR_NO_CAUSE")), "declare war reason is visible text")
+	_expect(sent == expected, "the nation page sends diplomacy commands")
+	_expect(_has_line(diplomacy, "Order accepted."), "the answer is shown")
+	(diplomacy.find_child("Subject_compact", true, false) as Button).pressed.emit()
+	_expect(sent.back() == {"kind": "subject", "target": "AAA", "term": "compact"}, "subject terms are sent")
+	diplomacy.set_campaign_view(_diplomacy_view(false))
+	_expect((diplomacy.find_child("Act_ally", true, false) as Button).disabled, "a refusal greys the button")
+	_expect(_has_line(diplomacy, "Would refuse."), "the reason is visible before the order")
 	diplomacy.free()
 
 

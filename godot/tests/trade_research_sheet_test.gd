@@ -45,12 +45,11 @@ func _check_view(view: Dictionary, target: Vector2i, scale: float) -> void:
 	var trade := TRADE.new()
 	shell.sheet_host.add_child(trade)
 	trade.set_campaign_view(view)
-	_expect(trade.get_child(1).text == "Imports £14k a month", "JS imports total")
-	_expect(trade.get_child(2).text == "Exports £1.3k a month", "JS exports total")
-	_expect(trade.get_child(4).text == "Grain · £4.0k", "JS top import valued at world price")
-	_expect(trade.get_child(5).text == "Timber · £2.8k", "JS second import ranked by value")
-	_expect(trade.get_child(12).text == "Fabric · £13k", "JS top export valued at world price")
-	_expect(trade.get_child(14).text == "Clothes · £1.1k\nTo sphere partner. No tariff.", "JS sphere export threshold")
+	_expect(_has_plain(trade, "Imports: £14k"), "JS imports total")
+	_expect(_has_plain(trade, "Exports: £1.3k"), "JS exports total")
+	_expect(_flow_rows(trade).slice(0, 2) == ["Grain £4.0k", "Timber £2.8k"], "JS imports ranked by value")
+	_expect(_flow_rows(trade).has("Fabric £13k"), "JS top export valued at world price")
+	_expect(_flow_rows(trade).has("Clothes £1.1k To sphere partner. No tariff."), "JS sphere export threshold")
 	await process_frame
 	_check_width(trade, target)
 	trade.free()
@@ -95,11 +94,11 @@ func _check_world_prices(view: Dictionary) -> void:
 	var trade := TRADE.new()
 	root.add_child(trade)
 	trade.set_campaign_view(changed)
-	_expect(trade.get_child(4).text == "Grain · £6.4k", "World price drives the import total")
+	_expect(_flow_rows(trade)[0] == "Grain £6.4k", "World price drives the import total")
 	var pending := view.duplicate(true)
 	pending["nation"].erase("_tIm")
 	trade.set_campaign_view(pending)
-	_expect(trade.get_child(4).text == "Trade figures appear after the next month.",
+	_expect(_has_text_anywhere(trade, "Trade figures appear after the next month."),
 		"Missing trade figures wait for the next month")
 	trade.free()
 
@@ -164,6 +163,28 @@ func _has_label(sheet: Control, expected: String) -> bool:
 		if child is Label and child.text == expected:
 			return true
 	return false
+
+
+## Each trade row as "good value [note]", in screen order.
+func _flow_rows(page: Node) -> Array:
+	var rows: Array = []
+	for row: Node in page.find_children("*", "HBoxContainer", true, false):
+		if not row.has_meta("plain"):
+			continue
+		var texts: Array = row.find_children("*", "Label", true, false).map(func(l: Label) -> String: return l.text)
+		if texts.size() == 3:
+			texts = [texts[0], texts[2], texts[1]]
+		rows.append(" ".join(PackedStringArray(texts)))
+	return rows
+
+
+func _has_plain(page: Node, value: String) -> bool:
+	return page.find_children("*", "Control", true, false).any(
+		func(node: Node) -> bool: return str(node.get_meta("plain", "")) == value)
+
+
+func _has_text_anywhere(page: Node, value: String) -> bool:
+	return page.find_children("*", "Label", true, false).any(func(l: Label) -> bool: return l.text == value)
 
 
 func _preview_cost(tech: String) -> Dictionary:

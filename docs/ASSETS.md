@@ -197,5 +197,5 @@ Result: no license-clean historical boundary set could be downloaded here. Natur
 ## Old-look interface assets (B597, 23 Dec 2026)
 - Fonts: Liberation Serif 2.x (`godot/fonts/`), SIL Open Font License 1.1; licence text in `godot/fonts/LICENSE-LiberationSerif.txt`.
   The old JS game named EB Garamond first but did not ship it, so its pictures used a Times-style serif; Liberation Serif has the same shapes.
-- Icons, corner ornaments, heading ornament and the Politics vignette (`godot/art/ui/*.svg`): our own, copied from the old JS interface (`src/`).
+- Icons, corner ornaments, heading ornament and the Politics, military, diplomacy and economy_trade vignettes (`godot/art/ui/*.svg`): our own, copied from the old JS interface (`src/`).
 - `godot/art/ui/paper.png` and `pill_red.png`: our own, drawn by script to match the old CSS paper grain and red button.

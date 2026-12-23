@@ -56,6 +56,7 @@ public static partial class Commands
 #endif
             "diplomacy" => DiplomacyOrders.Apply(state, country, command),
             "theatre" => TheatreOrder(state, country, command),
+            "thmove" or "navmove" or "navmission" or "rdest" => ForceOrder(state, country, command),
             "works" => WorksOrder(state, country, command),
             "agenda" => AgendaOrder(state, country, command),
             "budget" => BudgetOrder(country, command),

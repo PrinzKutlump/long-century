@@ -92,6 +92,7 @@ func _check_mobilise_controls(fixture: Dictionary) -> void:
 	for name in cases:
 		var view: Dictionary = fixture.duplicate(true)
 		view["military"]["mobilization"] = cases[name]
+		view["menus"] = {"military": {"mobPlan": {"now": 3, "units": 2, "men": 6.0, "why": ""}}}
 		var sheet := MILITARY_SHEET.new()
 		root.add_child(sheet)
 		sent.clear()

@@ -27,6 +27,11 @@ public static class DiplomacyOrders
             "unally" => WithTarget(state, command, target => Diplomacy.EndAlliance(state, country, target)),
             "guarAsk" => WithTarget(state, command, target => Diplomacy.GuaranteeAsk(state, country, target)),
             "guaranteeCan" => WithTarget(state, command, target => Diplomacy.CanGuarantee(state, country, target)),
+            "unguar" => WithTarget(state, command, target =>
+            {
+                Diplomacy.RevokeGuarantee(state, country, target);
+                return new JsObject { ["ok"] = true, ["txt"] = "The guarantee is withdrawn." };
+            }),
             "guarantee" => WithTarget(state, command, target => Diplomacy.Guarantee(state, country, target)),
             "influenceDo" => WithTarget(state, command, target => Diplomacy.Influence(state, country, target)),
             "improveDo" => WithTarget(state, command, target => Diplomacy.Improve(state, country, target)),

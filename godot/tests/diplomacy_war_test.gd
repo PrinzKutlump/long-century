@@ -29,58 +29,56 @@ func _view(infamy: float, causes: Array) -> Dictionary:
 	var nation := {"n": "Switzerland", "overlord": null, "ally": [], "war": [], "truce": {},
 		"sphere": null, "rel": {"AAA": 5.0}, "infamy": infamy, "reforms": {}}
 	return {"country": "SWI", "month": 1200, "nation": nation,
-		"diplomacy": {"facts": {"AAA": fact}, "casusBelli": causes}, "world": {}}
+		"diplomacy": {"facts": {"AAA": fact}}, "world": {}, "menus": {"names": {"AAA": "Aland"},
+		"nations": {}, "powers": [], "claims": causes, "wars": []}}
 
 
 func _claim(infamy: float, index: float) -> Dictionary:
 	return {"t": "AAA", "k": "annex", "prov": null, "why": "Ancestral claim", "infamy": infamy, "index": index}
 
 
-func _check_no_claim() -> void:
+func _sheet(view: Dictionary, sent: Array) -> Node:
 	var diplomacy := DIPLOMACY_SHEET.new()
-	diplomacy.exec_command = func(_command: Dictionary) -> Dictionary:
-		return {"ok": false, "why": "unused"}
-	diplomacy.set_campaign_view(_view(0.0, []))
-	var war := _find_button(diplomacy, tr("DIP_WAR_BUTTON"), false)
-	_expect(war != null and war.disabled, "no claim: button disabled")
-	_expect(_has_line(diplomacy, tr("DIP_WAR_NO_CAUSE")), "no claim: reason is visible text")
+	diplomacy.exec_command = func(command: Dictionary) -> Dictionary:
+		sent.append(command.duplicate())
+		return {"ok": true, "txt": "War is declared."}
+	diplomacy.set_campaign_view(view)
+	return diplomacy
+
+
+func _check_no_claim() -> void:
+	var diplomacy := _sheet(_view(0.0, []), [])
+	_expect(diplomacy.find_child("Declare", true, false) == null, "no claim: no Declare button")
+	_expect(_has_line(diplomacy, "We have no cause for war. Fabricate one: tap a neighbour's province on the map."),
+		"no claim: reason is visible text")
 	diplomacy.free()
 
 
 func _check_confirm_flow() -> void:
-	var diplomacy := DIPLOMACY_SHEET.new()
-	var sent: Array[Dictionary] = []
-	diplomacy.exec_command = func(command: Dictionary) -> Dictionary:
-		sent.append(command.duplicate())
-		return {"ok": true, "txt": "War is declared."}
-	diplomacy.set_campaign_view(_view(3.0, [_claim(2.0, 0.0)]))
-	var war := _find_button(diplomacy, tr("DIP_WAR_BUTTON"), true)
-	_expect(war != null and not war.disabled, "with a claim: button enabled")
-	_expect(_find_button(diplomacy, tr("DIP_WAR_NO_CAUSE"), true) == null, "with a claim: no reason shown")
-	war.pressed.emit()
-	_expect(sent.is_empty(), "pressing the button sends nothing")
-	_find_button(diplomacy, tr("DIP_WAR_CLAIM_ROW") % ["Ancestral claim", 2.0], true).pressed.emit()
-	_expect(sent.is_empty(), "choosing a claim sends nothing")
-	_expect(_has_line(diplomacy, tr("DIP_WAR_INFAMY") % [2.0, 5.0]), "confirm shows infamy and new total")
-	diplomacy.find_child("ConfirmWar", true, false).pressed.emit()
+	var sent: Array = []
+	var diplomacy := _sheet(_view(3.0, [_claim(2.0, 0.0)]), sent)
+	(diplomacy.find_child("Declare", true, false) as Button).pressed.emit()
+	_expect(sent.is_empty(), "pressing Declare sends nothing")
+	_expect(_has_text(diplomacy, tr("DIP_WAR_INFAMY") % [2.0, 5.0]), "confirm shows infamy and new total")
+	(diplomacy.find_child("DialogConfirm", true, false) as Button).pressed.emit()
 	_expect(sent == [{"kind": "declareWar", "target": "AAA", "claim": 0.0}], "confirm sends the order once")
 	_expect(_has_line(diplomacy, "War is declared."), "war result is shown")
 	diplomacy.free()
 
 
 func _check_coalition_threshold() -> void:
-	var diplomacy := DIPLOMACY_SHEET.new()
-	diplomacy.exec_command = func(_command: Dictionary) -> Dictionary:
-		return {"ok": false, "why": "unused"}
-	diplomacy.set_campaign_view(_view(22.9, [_claim(2.2, 0.0)]))
-	_find_button(diplomacy, tr("DIP_WAR_BUTTON"), true).pressed.emit()
-	_find_button(diplomacy, tr("DIP_WAR_CLAIM_ROW") % ["Ancestral claim", 2.2], true).pressed.emit()
-	_expect(_has_line(diplomacy, tr("DIP_WAR_COALITION")), "coalition warning at a total of 25.1")
-	diplomacy.set_campaign_view(_view(22.7, [_claim(2.2, 0.0)]))
-	_find_button(diplomacy, tr("DIP_WAR_BUTTON"), true).pressed.emit()
-	_find_button(diplomacy, tr("DIP_WAR_CLAIM_ROW") % ["Ancestral claim", 2.2], true).pressed.emit()
-	_expect(not _has_line(diplomacy, tr("DIP_WAR_COALITION")), "no coalition warning at a total of 24.9")
-	diplomacy.free()
+	for case: Array in [[22.9, true], [22.7, false]]:
+		var diplomacy := _sheet(_view(case[0], [_claim(2.2, 0.0)]), [])
+		(diplomacy.find_child("Declare", true, false) as Button).pressed.emit()
+		_expect(_has_text(diplomacy, tr("DIP_WAR_COALITION")) == case[1], "coalition warning at %.1f" % case[0])
+		diplomacy.free()
+
+
+func _has_text(page: Node, fragment: String) -> bool:
+	for label: Label in page.find_children("*", "Label", true, false):
+		if fragment in label.text:
+			return true
+	return false
 
 
 func _has_line(page: Control, value: String) -> bool:
@@ -88,13 +86,6 @@ func _has_line(page: Control, value: String) -> bool:
 		if control is Label and (control as Label).text == value:
 			return true
 	return false
-
-
-func _find_button(page: Control, text: String, enabled: bool = true) -> Button:
-	for control: Control in _controls(page):
-		if control is Button and (control as Button).text == text and (control as Button).disabled != enabled:
-			return control as Button
-	return null
 
 
 func _controls(page: Control) -> Array[Control]:

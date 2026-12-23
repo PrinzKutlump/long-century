@@ -1,35 +1,44 @@
-extends VBoxContainer
+extends "res://ui/menu_page.gd"
+## B606: the Trade and World market frames of the old Economy page (src/ui3.js pgEco), with the
+## headpiece. Every flow is valued at the live world price in world.price (GD20c).
 
-# The shell owns scrolling. A CampaignView is replaced after each published turn.
-# GD20c (#1174): every flow is valued at the live world price in world.price, and the
-# headings follow the JS Trade tab even when a month has no figures yet.
+const VIGNETTE = preload("res://art/ui/vignette_economy_trade.svg")
 
-func set_campaign_view(view: Dictionary) -> void:
-	for child in get_children():
-		remove_child(child)
-		child.queue_free()
-	var nation: Dictionary = view.get("nation", {})
+
+func _build() -> void:
+	headpiece(VIGNETTE, tr("TRADE_TITLE"), "Goods bought and sold, and the prices of the world")
+	var nation: Dictionary = _view.get("nation", {})
 	var stats: Dictionary = nation.get("stat", {})
+	var trade: Dictionary = _menus().get("trade", {})
 	var prices: Dictionary = {}
-	var raw_prices: Variant = (view.get("world", {}) as Dictionary).get("price", {})
+	var raw_prices: Variant = (_view.get("world", {}) as Dictionary).get("price", {})
 	if raw_prices is Dictionary:
 		prices = raw_prices
-	_add_text(tr("TRADE_TITLE"))
-	_add_text(tr("TRADE_IMPORTS") % _money(float(stats.get("imp", 0))))
-	_add_text(tr("TRADE_EXPORTS") % _money(float(stats.get("exp", 0))))
-	_add_text(tr("TRADE_BOUGHT"))
+	jumpbar(["Trade", "Market"])
+	var lead := str(trade.get("leader", ""))
+	var followers := int(trade.get("followers", 0))
+	var sphere := "Spheres of the Great Powers trade among themselves without tariffs."
+	if lead != "":
+		sphere = "We are in the sphere of %s: its goods reach us first and pay no tariff." % lead
+	elif followers > 0:
+		sphere = "We lead a sphere of %d states: goods pass between us without tariffs." % followers
+	var body := frame(tr("TRADE_TITLE"), "", "A month's flow, by value. " + sphere)
+	tiles(body, [["Imports", money(float(stats.get("imp", 0))), "a month"],
+		["Exports", money(float(stats.get("exp", 0))), "a month"]])
+	sub_head(body, tr("TRADE_BOUGHT"))
 	var bought: Variant = nation.get("_tIm")
 	if bought is Dictionary:
-		_add_flow(bought, prices, tr("TRADE_FROM_SPHERE"))
+		_flow(body, bought, prices, tr("TRADE_FROM_SPHERE"), UI.RED)
 	else:
-		_add_text(tr("TRADE_PENDING"))
-	_add_text(tr("TRADE_SOLD"))
+		note(body, tr("TRADE_PENDING"))
+	sub_head(body, tr("TRADE_SOLD"))
 	var sold: Variant = nation.get("_tEx")
 	if sold is Dictionary:
-		_add_flow(sold, prices, tr("TRADE_TO_SPHERE"))
+		_flow(body, sold, prices, tr("TRADE_TO_SPHERE"), UI.TURQ)
+	_market(frame("World market", "", "Prices against their 1836 level."), trade.get("market", []))
 
 
-func _add_flow(amounts: Dictionary, prices: Dictionary, sphere_label: String) -> void:
+func _flow(body: VBoxContainer, amounts: Dictionary, prices: Dictionary, sphere_label: String, color: Color) -> void:
 	var rows: Array[Dictionary] = []
 	for good: String in amounts:
 		var price := float(prices.get(good, 0.0))
@@ -37,31 +46,25 @@ func _add_flow(amounts: Dictionary, prices: Dictionary, sphere_label: String) ->
 	rows.sort_custom(func(a: Dictionary, b: Dictionary) -> bool:
 		return a.index < b.index if a.value == b.value else a.value > b.value)
 	if rows.is_empty():
-		_add_text(tr("TRADE_NO_FLOW"))
+		note(body, tr("TRADE_NO_FLOW"))
 		return
-	for row in rows.slice(0, 7):
-		var label := tr("TRADE_ROW") % [tr("GD20B_GOOD_" + row.good.to_upper()), _money(row.value)]
-		if row.sphere > row.value * 0.05:
-			label += "\n" + sphere_label
-		_add_text(label)
+	var most := maxf(1.0, float(rows[0].value))
+	for entry: Dictionary in rows.slice(0, 7):
+		row(body, tr("GD20B_GOOD_" + str(entry.good).to_upper()), {
+			"sub": sphere_label if entry.sphere > entry.value * 0.05 else "",
+			"bar": float(entry.value) / most, "bar_color": color, "value": money(entry.value)})
 
 
-func _add_text(value: String) -> void:
-	var label := Label.new()
-	label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	label.text = value
-	add_child(label)
-
-
-func _money(value: float) -> String:
-	var amount := absf(value)
-	var sign_text := "−" if value < 0 else ""
-	if amount >= 10_000_000:
-		return "£%s%.0fM" % [sign_text, amount / 1_000_000]
-	if amount >= 1_000_000:
-		return "£%s%.1fM" % [sign_text, amount / 1_000_000]
-	if amount >= 10_000:
-		return "£%s%dk" % [sign_text, floori(amount / 1_000 + 0.5)]
-	if amount >= 1_000:
-		return "£%s%.1fk" % [sign_text, amount / 1_000]
-	return "£%s%d" % [sign_text, floori(amount + 0.5)]
+func _market(body: VBoxContainer, market: Array) -> void:
+	for good: Dictionary in market:
+		var price := float(good.get("price", 0.0))
+		var ratio := price / maxf(float(good.get("base", 1.0)), 0.001)
+		var marks := PackedStringArray()
+		if float(good.get("imported", 0.0)) > 0.05:
+			marks.append("import %d%%" % floori(float(good["imported"]) * 100 + 0.5))
+		if good.get("short", false):
+			marks.append("short")
+		var change := floori((ratio - 1.0) * 100 + 0.5)
+		row(body, str(good["n"]), {"sub": " · ".join(marks), "value": "£%.2f" % price,
+			"value_sub": "%s%d%% on 1836" % ["+" if change >= 0 else "", change],
+			"value_color": UI.RED if ratio > 1.15 else (UI.TURQ if ratio < 0.85 else UI.INK)})
