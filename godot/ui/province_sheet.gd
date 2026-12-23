@@ -11,6 +11,10 @@ var _name_label: Label
 var _meta: Label
 var _stats: VBoxContainer
 var _tooltip: PanelContainer
+var _build_button: Button
+
+## PLAY5c: the player pressed Build here; the shell opens the build page for this province.
+signal build_requested(province: String)
 
 
 func _ready() -> void:
@@ -30,6 +34,12 @@ func _ready() -> void:
 	_tooltip = TOOLTIP.new()
 	_tooltip.name = "Tooltip"
 	add_child(_tooltip)
+	_build_button = Button.new()
+	_build_button.name = "BuildHere"
+	_build_button.text = tr("UI_PROV_BUILD")
+	_build_button.custom_minimum_size = MIN_TOUCH
+	_build_button.pressed.connect(func(): build_requested.emit(str(_province.get("id", ""))))
+	add_child(_build_button)
 
 
 func show_province(view: Dictionary, province_id: String) -> bool:
