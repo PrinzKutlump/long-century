@@ -518,15 +518,17 @@ func _layout() -> void:
 	if is_instance_valid(_speed_bar):
 		var bar_size := _speed_bar.get_combined_minimum_size()
 		_speed_bar.size = bar_size
-		var bottom := origin.y + inner.y - T.EDGE
-		var right := origin.x + inner.x - T.EDGE
-		_speed_bar.position = Vector2(right - bar_size.x, bottom - bar_size.y)
+		var top := origin.y + T.EDGE
+		var menu_left: float = $TopRight.position.x
+		_speed_bar.position = Vector2(menu_left - T.EDGE - bar_size.x, top)
 		var tag: Control = _speed_bar.tag
 		tag.size = tag.get_combined_minimum_size().max(Vector2(0.0, T.TOUCH))
-		tag.position = Vector2(right - panel_width - T.EDGE - tag.size.x, bottom - tag.size.y)
+		tag.position = Vector2($Sheet.position.x - T.EDGE - tag.size.x, top)
+		if tag.position.x < $TopStrip.get_rect().end.x + T.EDGE:  # small screen: under the top box
+			tag.position.y = $TopStrip.get_rect().end.y + T.EDGE
 	if is_instance_valid(_decision_button):
 		_decision_button.size = Vector2(minf(300.0, inner.x - panel_width - left - 16.0), T.TOUCH)
-		_decision_button.position = origin + Vector2(left, inner.y - 2.0 * T.TOUCH - 2.0 * T.EDGE)
+		_decision_button.position = origin + Vector2(left, inner.y - T.TOUCH - T.EDGE)
 	if is_instance_valid(_map) and _map.has_method("set_view_insets"):
 		_map.call("set_view_insets", origin.x + left, (panel_width + T.EDGE) if open else 0.0)
 

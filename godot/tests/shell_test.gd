@@ -51,6 +51,9 @@ func _check_shell(host: Node, target: Vector2i, text_scale: float) -> void:
 	var bounds := Rect2(Vector2.ZERO, Vector2(target))
 	_expect(bounds.encloses(bar.get_global_rect()), context + ": speed bar overflows")
 	_expect(map_rect.encloses(bar.get_global_rect()), context + ": speed bar leaves the map")
+	for other: String in ["TopStrip", "TopRight"]:
+		_expect(not bar.get_global_rect().intersects((shell.get_node(other) as Control).get_global_rect()),
+			context + ": speed bar covers " + other)
 	for button: Button in [pause, speeds[1], speeds[2], speeds[3]]:
 		_expect(button.size.x >= 48 and button.size.y >= 48, context + ": undersized speed button")
 
@@ -86,6 +89,8 @@ func _check_shell(host: Node, target: Vector2i, text_scale: float) -> void:
 	_expect(sheet.visible and not bar.visible and tag.visible, context + ": no Time paused tag with a panel open")
 	_expect(bounds.encloses(tag.get_global_rect()) and not tag.get_global_rect().intersects(sheet.get_global_rect()),
 		context + ": the Time paused tag is covered or off screen")
+	_expect(not tag.get_global_rect().intersects((shell.get_node("TopStrip") as Control).get_global_rect()),
+		context + ": the Time paused tag covers the top box")
 	_expect(sheet.size.x <= 340.0, context + ": panel wider than 340")
 	shell.set_sheet_open(false)
 	await process_frame
