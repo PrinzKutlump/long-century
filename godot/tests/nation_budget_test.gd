@@ -22,6 +22,7 @@ func _run() -> void:
 	await _check_orders(view)
 	await _check_refusal(view)
 	await _check_buttons(view)
+	await _check_tariff(view)
 	print("Nation budget: %d failures" % _failures)
 	quit(0 if _failures == 0 else 1)
 
@@ -92,6 +93,21 @@ func _check_buttons(view: Dictionary) -> void:
 	minus.pressed.emit()
 	await process_frame
 	_expect(_orders.size() == 2 and _orders[1].get("value") == 1, "Minus sends value -1")
+	sheet.queue_free()
+
+
+func _check_tariff(view: Dictionary) -> void:
+	_orders.clear()
+	_refuse = false
+	var sheet := await _sheet(view)
+	var slider: HSlider = sheet.find_child("TariffRateSlider", true, false)
+	_expect(slider != null and slider.max_value == 60 and slider.step == 1, "Tariff is a 0-60 slider")
+	_expect(sheet.find_child("TariffRateMinus", true, false) != null, "Tariff has a minus button")
+	slider.value = 25
+	slider.drag_started.emit()
+	slider.drag_ended.emit(true)
+	await process_frame
+	_expect(_orders.size() == 1 and _orders[0].get("item") == "tariff" and _orders[0].get("value") == 25, "Release sends tariff = 25")
 	sheet.queue_free()
 
 
