@@ -18,6 +18,10 @@ func _on_node_added(node: Node) -> void:
 	if not node is Control:
 		return
 	var control := node as Control
+	if control is ScrollContainer:
+		# A real finger always moves a few pixels. With Godot's default deadzone of 0 that counts
+		# as a scroll and cancels the button under it, so the tap does nothing.
+		_set_deadzone.call_deferred(control)
 	if control is BaseButton:
 		control.gui_input.connect(_on_button_input.bind(control))
 	if not _inside_scroll(control):
@@ -30,6 +34,11 @@ func _on_node_added(node: Node) -> void:
 	# A list that opens on press would open under a finger that only meant to scroll.
 	if control is OptionButton or control is MenuButton:
 		(control as BaseButton).action_mode = BaseButton.ACTION_MODE_BUTTON_RELEASE
+
+## Untyped: the list can be freed before this deferred call runs.
+func _set_deadzone(list: Variant) -> void:
+	if is_instance_valid(list):
+		list.scroll_deadzone = maxi(list.scroll_deadzone, int(TAP_SLOP))
 
 func _inside_scroll(node: Node) -> bool:
 	var parent := node.get_parent()
