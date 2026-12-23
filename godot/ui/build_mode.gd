@@ -48,6 +48,7 @@ func _ready() -> void:
 	for label in [_title, _detail]:
 		label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		add_child(label)
+	_add_project_picker()
 	_add_button(_review_button, "Review orders", review_selection)
 	_add_button(_confirm_button, "Confirm orders", confirm_review)
 	_add_button(_undo_button, "Undo all queued", undo_queued)
@@ -55,6 +56,22 @@ func _ready() -> void:
 	_add_button(_works_button, "Open Works", func(): works_requested.emit())
 	_works_button.hide()
 	_refresh()
+
+
+## PLAY2c (#2077): the projects open at month 0 with no tech, plus the railway.
+const PICKER_PROJECTS := ["rail", "fort", "uni", "hosp", "barracks", "bank", "school", "silo", "police", "court", "worship"]
+
+
+## One button per project; the names come from the string table (BUILD_<ID>).
+func _add_project_picker() -> void:
+	var picker := HFlowContainer.new()
+	add_child(picker)
+	for project: String in PICKER_PROJECTS:
+		var button := Button.new()
+		button.text = tr("BUILD_" + project.to_upper())
+		button.custom_minimum_size = Vector2(88, 44)
+		button.pressed.connect(choose_project.bind(project, button.text))
+		picker.add_child(button)
 
 
 func configure(preview: Callable, command: Callable) -> void:

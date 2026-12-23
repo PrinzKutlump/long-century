@@ -9,18 +9,8 @@ const FLAG = preload("res://ui/nation_flag.gd")
 const ANDROID_LIFECYCLE = preload("res://app/android_lifecycle.gd")
 const NO_MARGINS := {"left": 0, "top": 0, "right": 0, "bottom": 0}
 const SPEED_VALUES := [1, 2, 3]
-const CAMPAIGN_PAGES := {
-	"dispatches": preload("res://ui/dispatch.gd"),
-	"guide": preload("res://ui/guide.gd"),
-	"news": preload("res://ui/news.gd"),
-	"ledger": preload("res://ui/ledger_page.gd"),
-}
-const CAMPAIGN_PAGE_LABELS := {
-	"dispatches": "GN_DISPATCHES",
-	"guide": "GN_GUIDE",
-	"news": "GN_CHRONICLE",
-	"ledger": "GN_LEDGER",
-}
+const PAGE_TABLE = preload("res://ui/shell_pages.gd")
+const NOTICE_SECONDS := 4.0
 const MONTH_KEYS := [
 	"PLAY3_MONTH_1", "PLAY3_MONTH_2", "PLAY3_MONTH_3", "PLAY3_MONTH_4",
 	"PLAY3_MONTH_5", "PLAY3_MONTH_6", "PLAY3_MONTH_7", "PLAY3_MONTH_8",
@@ -35,6 +25,7 @@ var _event_card: Control
 var _decision_button: Button
 var _decision_set_aside := false
 var _choice_error: Label
+var _order_notice: Label
 var _elapsed := 0.0
 var _speed_bar: HBoxContainer
 var _pause_button: Button
@@ -148,8 +139,8 @@ func set_campaign_view(view: Dictionary) -> void:
 	_campaign_view = view
 	_set_flag()
 	_set_gauges(previous_month, previous_treasury)
-	if is_instance_valid(_campaign_page) and _campaign_page.has_method("set_campaign_view"):
-		_campaign_page.set_campaign_view(view)
+	if is_instance_valid(_campaign_page):
+		_give_campaign_view(_campaign_page)
 	if _has_pending_decision():
 		if (is_instance_valid(_event_card) and _event_card.visible) or not _decision_set_aside:
 			_show_campaign_decision()
@@ -186,9 +177,9 @@ func _toggle_campaign_menu() -> void:
 	var menu := VBoxContainer.new()
 	_campaign_page = menu
 	sheet_host.add_child(menu)
-	for page: String in CAMPAIGN_PAGES:
+	for page: String in PAGE_TABLE.ORDER:
 		var button := Button.new()
-		button.text = tr(CAMPAIGN_PAGE_LABELS[page])
+		button.text = tr(PAGE_TABLE.PAGES[page]["label"])
 		button.custom_minimum_size.y = 44
 		button.pressed.connect(open_campaign_page.bind(page))
 		menu.add_child(button)
@@ -196,18 +187,83 @@ func _toggle_campaign_menu() -> void:
 
 
 func open_campaign_page(page: String) -> void:
-	if not CAMPAIGN_PAGES.has(page):
+	if not PAGE_TABLE.PAGES.has(page):
 		return
 	_clear_campaign_page()
-	_campaign_page = CAMPAIGN_PAGES[page].new()
+	var entry: Dictionary = PAGE_TABLE.PAGES[page]
+	_campaign_page = entry["script"].new()
 	sheet_host.add_child(_campaign_page)
-	if _campaign_page.has_method("set_campaign_view"):
-		_campaign_page.set_campaign_view(_campaign_view)
+	_wire_campaign_page(_campaign_page, str(entry["wire"]))
+	_give_campaign_view(_campaign_page)
 	if page == "guide":
 		_campaign_page.show_coach("over", int(_campaign_view.get("month", 0)))
 	elif page == "dispatches":
 		_campaign_page.decision_requested.connect(_show_campaign_decision)
+	if _campaign_page.has_signal("page_requested"):
+		_campaign_page.page_requested.connect(open_campaign_page)
+	if _campaign_page.has_signal("works_requested"):
+		_campaign_page.works_requested.connect(open_campaign_page.bind("works"))
 	set_sheet_open(true)
+
+
+## PLAY2c: gives a page the orders it needs; every order goes through the campaign host.
+func _wire_campaign_page(page: Control, wire: String) -> void:
+	var order := Callable(self, "_issue_order")
+	match wire:
+		"prop":
+			page.set("exec_command", order)
+		"one":
+			page.call("configure", order)
+		"two":
+			page.call("configure", Callable(), order)
+
+
+func _give_campaign_view(page: Control) -> void:
+	if page.has_method("show_campaign"):
+		page.call("show_campaign", _campaign_view)
+	elif page.has_method("set_campaign_view"):
+		page.call("set_campaign_view", _campaign_view)
+
+
+## PLAY2c: runs one order and returns the host's result. A success refreshes every open
+## page next frame; a refusal shows its reason on the sheet for a few seconds.
+func _issue_order(order: Dictionary) -> Dictionary:
+	var host := get_node_or_null("/root/CampaignHost")
+	if host == null:
+		_show_order_notice(tr("PLAY2C_NO_CAMPAIGN"))
+		return {"ok": false}
+	var result: Dictionary = host.call("ApplyOrder", order)
+	var view: Dictionary = result.get("view", {})
+	if bool(result.get("ok", false)):
+		if not view.is_empty():
+			set_campaign_view.call_deferred(view)
+	else:
+		var reason := str(result.get("txt", result.get("why", "")))
+		_show_order_notice(reason if reason != "" else tr("PLAY2C_ORDER_REFUSED"))
+	return result
+
+
+func _show_order_notice(text: String) -> void:
+	if not is_instance_valid(_order_notice):
+		_order_notice = Label.new()
+		_order_notice.name = "OrderNotice"
+		_order_notice.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		_order_notice.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		_order_notice.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		_order_notice.anchor_right = 1.0
+		_order_notice.offset_left = 8
+		_order_notice.offset_right = -8
+		_order_notice.offset_top = 84
+		_order_notice.offset_bottom = 116
+		add_child(_order_notice)
+	_order_notice.text = text
+	_order_notice.visible = true
+	get_tree().create_timer(NOTICE_SECONDS).timeout.connect(_hide_order_notice)
+
+
+func _hide_order_notice() -> void:
+	if is_instance_valid(_order_notice):
+		_order_notice.visible = false
 
 
 func _clear_campaign_page() -> void:
