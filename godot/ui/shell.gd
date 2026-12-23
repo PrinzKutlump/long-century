@@ -12,6 +12,8 @@ const SPEED_VALUES := [1, 2, 3]
 const PAGE_TABLE = preload("res://ui/shell_pages.gd")
 const PROVINCE_SHEET = preload("res://ui/province_sheet.gd")
 const SHELL_MENU = preload("res://ui/shell_menu.gd")
+const AUDIO_MANAGER = preload("res://audio/audio_manager.gd")
+const SHELL_CUES = preload("res://ui/shell_cues.gd")
 const NOTICE_SECONDS := 4.0
 const MONTH_KEYS := [
 	"PLAY3_MONTH_1", "PLAY3_MONTH_2", "PLAY3_MONTH_3", "PLAY3_MONTH_4",
@@ -36,11 +38,19 @@ var _map: Node
 var _province_page: Control
 var _province_id := ""
 var _menu: RefCounted
+var _audio: Node
+var _pending_cues: Dictionary = {}
 
 signal campaign_choice_requested(option_id: String)
 
 func _ready() -> void:
 	TranslationServer.add_translation(ENGLISH)
+	get_tree().node_added.connect(_on_tree_node_added)
+	_bind_buttons(self)
+	_audio = AUDIO_MANAGER.new()
+	_audio.name = "AudioManager"
+	add_child(_audio)
+	_audio.call("set_level", AUDIO_MANAGER.LEVEL_MEDIUM)
 	$Rail/Menu.text = tr("UI_MENU")
 	$Sheet/Body/Close.text = tr("UI_CLOSE")
 	$TopStrip/Gauges/DateLabel.text = tr("UI_DATE")
@@ -60,6 +70,7 @@ func _ready() -> void:
 		_map.province_selected.connect(_on_province_selected)
 
 func _process(delta: float) -> void:
+	_flush_cues()
 	var host := get_node_or_null("/root/CampaignHost")
 	if host == null:
 		return
@@ -74,6 +85,8 @@ func clock_step_now(seconds: float) -> Dictionary:
 	var result: Dictionary = host.call("ClockStep", seconds)
 	if bool(result.get("advanced", false)) or bool(result.get("card", false)):
 		_elapsed = 0.0
+		if bool(result.get("advanced", false)) and int(host.call("ClockState").get("speed", 1)) == 1:
+			request_cue("tick")
 		var view: Dictionary = result.get("view", {})
 		set_campaign_view(view)
 	return result
@@ -137,7 +150,10 @@ func sync_clock_buttons() -> void:
 func set_campaign_view(view: Dictionary) -> void:
 	var previous_month: Variant = _campaign_view.get("month")
 	var previous_treasury: Variant = _campaign_view.get("treasury")
+	var previous_view := _campaign_view
 	_campaign_view = view
+	for cue_name: String in SHELL_CUES.war_cues(previous_view, view):
+		request_cue(cue_name)
 	_set_flag()
 	_set_gauges(previous_month, previous_treasury)
 	if is_instance_valid(_campaign_page):
@@ -237,6 +253,7 @@ func _issue_order(order: Dictionary) -> Dictionary:
 	var result: Dictionary = host.call("ApplyOrder", order)
 	var view: Dictionary = result.get("view", {})
 	if bool(result.get("ok", false)):
+		request_cue("seal")
 		if not view.is_empty():
 			set_campaign_view.call_deferred(view)
 	else:
@@ -328,8 +345,11 @@ func _show_campaign_decision() -> void:
 		add_child(_event_card)
 		_event_card.choice_confirmed.connect(_on_choice_confirmed)
 		_event_card.set_aside.connect(_on_decision_set_aside)
+	var was_showing := _event_card.visible
 	var decision: Variant = _campaign_view.get("decision")
 	_event_card.show_decision(decision if decision is Dictionary else {})
+	if not was_showing and _event_card.visible:
+		request_cue("bell")
 
 func _on_choice_confirmed(option_id: String) -> void:
 	campaign_choice_requested.emit(option_id)
@@ -341,6 +361,7 @@ func _on_choice_confirmed(option_id: String) -> void:
 		_show_choice_error()
 		return
 	_hide_choice_error()
+	request_cue("seal")
 	if is_instance_valid(_event_card):
 		_event_card.hide()
 	_decision_set_aside = false
@@ -348,6 +369,32 @@ func _on_choice_confirmed(option_id: String) -> void:
 	var view: Dictionary = result.get("view", {})
 	if not view.is_empty():
 		set_campaign_view(view)
+
+## PLAY7 (#2088): one cue per frame; the most important pending cue plays in _process.
+func request_cue(cue_name: String) -> void:
+	_pending_cues[cue_name] = true
+
+
+func _flush_cues() -> void:
+	if _pending_cues.is_empty():
+		return
+	var cue_name := SHELL_CUES.pick(_pending_cues)
+	_pending_cues.clear()
+	if cue_name != "" and is_instance_valid(_audio):
+		_audio.call("play_cue", cue_name)
+
+
+func _on_tree_node_added(node: Node) -> void:
+	if node is BaseButton and is_ancestor_of(node):
+		(node as BaseButton).pressed.connect(request_cue.bind("tap"))
+
+
+func _bind_buttons(root_node: Node) -> void:
+	for child: Node in root_node.get_children():
+		if child is BaseButton:
+			(child as BaseButton).pressed.connect(request_cue.bind("tap"))
+		_bind_buttons(child)
+
 
 func _on_decision_set_aside() -> void:
 	if _has_pending_decision():
