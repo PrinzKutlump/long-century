@@ -41,8 +41,11 @@ void fragment() {
 		float n2 = id_at(UV - vec2(texel.x, 0.0));
 		float n3 = id_at(UV + vec2(0.0, texel.y));
 		float n4 = id_at(UV - vec2(0.0, texel.y));
-		bool coast = n1 < 0.5 || n2 < 0.5 || n3 < 0.5 || n4 < 0.5;
-		bool border = (n1 >= 0.5 && owner_of(n1) != own) || (n2 >= 0.5 && owner_of(n2) != own)
+		bool bare = n1 < 0.5 || n2 < 0.5 || n3 < 0.5 || n4 < 0.5;
+		// Beside no shape: a coast if that is sea, else a border against unowned land.
+		bool coast = bare && min(min(texture(land_mask, UV + vec2(texel.x, 0.0)).r, texture(land_mask, UV - vec2(texel.x, 0.0)).r),
+			min(texture(land_mask, UV + vec2(0.0, texel.y)).r, texture(land_mask, UV - vec2(0.0, texel.y)).r)) < 0.5;
+		bool border = (bare && !coast) || (n1 >= 0.5 && owner_of(n1) != own) || (n2 >= 0.5 && owner_of(n2) != own)
 			|| (n3 >= 0.5 && owner_of(n3) != own) || (n4 >= 0.5 && owner_of(n4) != own);
 		if (border) {
 			colour.rgb = mix(colour.rgb, border_colour.rgb, border_colour.a);

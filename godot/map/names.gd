@@ -46,12 +46,17 @@ static func _layouts(font: Font, text: String, size: int) -> Array:
 
 
 # Returns [{lines, rect, size, nation}] for the labels of one kind (1 nations, 0 provinces).
-static func place(labels: Array, kind: int, zoom: float, on_land := Callable()) -> Array:
+static func place(labels: Array, kind: int, zoom: float, on_land := Callable(), avoid: Array[Rect2] = [],
+		first := "") -> Array:
 	var nation := kind == 1
 	var font: Font = nation_font() if nation else PROVINCE_FONT
 	var wanted := labels.filter(func(label): return int(label.k) == kind)
-	wanted.sort_custom(func(a, b): return float(a.get("a", 0.0)) > float(b.get("a", 0.0)))
-	var taken: Array[Rect2] = []
+	# The player's own name goes first, then the biggest places.
+	wanted.sort_custom(func(a, b):
+		if first != "" and (str(a.get("g", "")) == first) != (str(b.get("g", "")) == first):
+			return str(a.get("g", "")) == first
+		return float(a.get("a", 0.0)) > float(b.get("a", 0.0)))
+	var taken: Array[Rect2] = avoid.duplicate()
 	var result := []
 	for label: Dictionary in wanted:
 		var text := str(label.t).to_upper() if nation else str(label.t)
@@ -68,7 +73,7 @@ static func place(labels: Array, kind: int, zoom: float, on_land := Callable()) 
 			if width > cap and number < layouts.size() - 1:
 				continue
 			var height := lines.size() * size * LINE_HEIGHT
-			for shift in [0.0, -height * 0.9, height * 0.9]:
+			for shift in [0.0, -height * 0.9, height * 0.9, -height * 1.8, height * 1.8]:
 				var centre := Vector2(float(label.x), float(label.y)) * zoom + Vector2(0.0, shift)
 				# A nation name may only sit on its own land.
 				if nation and on_land.is_valid() and not on_land.call(label, centre / zoom):

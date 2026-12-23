@@ -92,7 +92,7 @@ func _ready() -> void:
 	map_rect.add_child(buildings)
 	buildings.set_campaign_view(_pending_campaign_view)
 	units.setup(picker, province_index, metadata.palette)
-	units.land = land
+	land.keep_clear = func() -> Array: return units.spots().map(func(spot): return spot.rect)
 	var slots := {}
 	for record: Dictionary in province_index:
 		slots[record.owner_tag] = int(record.owner)
@@ -102,6 +102,7 @@ func _ready() -> void:
 	buildings.land = land
 	map_rect.add_child(units)
 	units.set_campaign_view(_pending_campaign_view)
+	land.set_player(str(_pending_campaign_view.get("country", "")))
 	_pending_campaign_view = {}
 	# Colonization tint (GD33): inhospitable land takes its neighbour's owner colour.
 	var tint_table = JSON.parse_string(FileAccess.get_file_as_string(MAP_DIR + "tint.json"))
@@ -136,6 +137,7 @@ func set_campaign_view(view: Dictionary) -> void:
 	if units.is_inside_tree():
 		buildings.set_campaign_view(view)
 		units.set_campaign_view(view)
+		land.set_player(str(view.get("country", "")))
 	else:
 		_pending_campaign_view = view
 

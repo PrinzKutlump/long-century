@@ -201,6 +201,11 @@ def main():
         nearest = int(np.argmin((xs - cx) ** 2 + (ys - cy) ** 2))
         record["centre"] = [int(xs[nearest]), int(ys[nearest])]
 
+    dry = Image.new("1", (WIDTH, HEIGHT), 0)
+    for ring in land:
+        ImageDraw.Draw(dry).polygon([project(lon, lat) for lon, lat in ring], fill=1)
+    dry = np.array(dry)
+
     def province_beside(x, y):
         x, y = round(x), round(y)
         if not (0 <= x < WIDTH and 0 <= y < HEIGHT):
@@ -231,8 +236,12 @@ def main():
                     break
             if other:
                 break
-        if other == 0:
+        shore = any(0 <= x < WIDTH and 0 <= y < HEIGHT and not dry[int(y), int(x)]
+                    for x, y in ((mx + 2 * nx, my + 2 * ny), (mx - 2 * nx, my - 2 * ny)))
+        if other == 0 and shore:
             kind = "2"
+        elif other == 0:
+            kind = "1"  # the edge of owned land against unowned land, not a coast
         elif records[other - 1]["owner"] != records[index - 1]["owner"]:
             kind = "1"
         else:

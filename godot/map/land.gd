@@ -38,6 +38,8 @@ var labels_on := true  # off while zooming; names come back once the zoom settle
 var label_generation := 0
 var _names: Array = []
 var _names_key := ""
+var keep_clear := Callable()  # screen boxes of the army counters, which names give way to
+var player := ""
 var on_own_land := Callable()  # asked whether a nation name at a map point is on that nation's land
 var detail := 1.0  # zoom relative to the fit-to-screen zoom; province names appear from 3x
 
@@ -114,6 +116,12 @@ func set_selected(province: int) -> void:
 	if province != selected:
 		selected = province
 		_rebuild_mesh()
+
+
+func set_player(tag: String) -> void:
+	player = tag
+	_names_key = ""  # the armies moved too
+	queue_redraw()
 
 
 # A province changed owner at play time: its colour follows on the next rebuild.
@@ -266,7 +274,10 @@ func placed_names() -> Array:
 	var key := "%d %.4f %d" % [kind, zoom, labels.size()]
 	if key != _names_key:
 		_names_key = key
-		_names = NAMES.place(labels, kind, zoom, on_own_land)
+		var avoid: Array[Rect2] = []
+		if keep_clear.is_valid():
+			avoid.assign(keep_clear.call())
+		_names = NAMES.place(labels, kind, zoom, on_own_land, avoid, player)
 	return _names
 
 

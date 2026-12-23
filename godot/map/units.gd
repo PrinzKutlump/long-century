@@ -22,7 +22,6 @@ const LABEL_CLEARANCE := 14.0  # screen pixels below the province name
 const NUDGES: Array[Vector2] = [Vector2.ZERO, Vector2(0, 14), Vector2(-28, 0), Vector2(28, 0), Vector2(0, -32)]
 var _zoom := 1.0
 var _player := ""
-var land: Node2D  # asked where the map names are, so badges keep clear of them
 
 
 func setup(picker: RefCounted, provinces: Array, palette: Array) -> void:
@@ -48,8 +47,13 @@ func set_campaign_view(view: Dictionary) -> void:
 	var previous := {}
 	for piece: Dictionary in _pieces:
 		previous[piece.id] = piece
-	var units: Array = view.get("units", [])
 	_player = str(view.get("country", ""))
+	var units: Array = view.get("units", [])
+	# Like the old game, armies far from us and our friends are not on the map.
+	if view.has("seen"):
+		var seen: Dictionary = view.seen
+		var friends: Array = view.friends
+		units = units.filter(func(unit): return friends.has(unit.owner) or seen.has(unit.loc))
 	var kept := {}
 	for unit: Dictionary in units:
 		var old: Dictionary = previous.get(unit.id, {})
@@ -138,27 +142,30 @@ func badges() -> Array:
 	return result
 
 
-func _draw() -> void:
+# Where each counter goes at this zoom: the player's first, then the biggest. The names keep clear.
+func spots() -> Array:
 	var placed: Array[Rect2] = []
-	for name: Dictionary in (land.placed_names() if land != null else []):
-		placed.append(name.rect)
+	var result := []
+	var below := Vector2(0.0, minf(LABEL_CLEARANCE, 8.0 * _zoom))
+	for badge: Dictionary in badges():
+		# A badge that would cover a bigger one is left out until the player zooms in.
+		for candidate in NUDGES:
+			var rect := Rect2(Vector2(badge.anchor) * _zoom + below + candidate - BADGE_SIZE * 0.5, BADGE_SIZE)
+			if not placed.any(func(other: Rect2) -> bool: return other.intersects(rect)):
+				placed.append(rect)
+				result.append({"badge": badge, "rect": rect, "offset": below + candidate})
+				break
+	return result
+
+
+func _draw() -> void:
 	var box := StyleBoxFlat.new()
 	box.set_corner_radius_all(4)
 	box.set_border_width_all(2)
-	for badge: Dictionary in badges():
-		# A badge that would cover a bigger one is left out until the player zooms in.
-		var below := Vector2(0.0, minf(LABEL_CLEARANCE, 8.0 * _zoom))
-		var nudge := Vector2.INF
-		for candidate in NUDGES:
-			var spot := Rect2(Vector2(badge.anchor) * _zoom + below + candidate - BADGE_SIZE * 0.5, BADGE_SIZE)
-			if not placed.any(func(other: Rect2) -> bool: return other.intersects(spot)):
-				nudge = candidate
-				placed.append(spot)
-				break
-		if nudge == Vector2.INF:
-			continue
+	for spot: Dictionary in spots():
+		var badge: Dictionary = spot.badge
 		# Draw in screen pixels: the parent's zoom is cancelled here.
-		draw_set_transform(Vector2(badge.anchor) + (below + nudge) / _zoom, 0.0, Vector2.ONE / _zoom)
+		draw_set_transform(Vector2(badge.anchor) + Vector2(spot.offset) / _zoom, 0.0, Vector2.ONE / _zoom)
 		var paint: Color = badge.colour
 		var edge := CREAM if badge.owner == _player else OUTLINE
 		var text := str(badge.count)
