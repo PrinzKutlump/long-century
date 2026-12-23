@@ -1,0 +1,7 @@
+{
+ "id": "B599",
+ "ask": "Owner (via coordinator, 23 Dec 2026): require visual proof for every screen. Phone build passed all checks yet swiping failed and screens were worse than the old JS game; any screen change needs phone-size before/after beside the old JS screen, a real touch-event test and a Not checked line.",
+ "status": "missing",
+ "note": "ticket #2123",
+ "nosrc": true
+}
