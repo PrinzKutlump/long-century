@@ -1,0 +1,6 @@
+{
+ "id": "B594",
+ "ask": "Phone screenshots (23 Dec 2026): missing land drawn as sea, oversized pieces, blurry names, codes instead of nation names, debug overlay; then copy the old map look into the Godot map",
+ "status": "unverified",
+ "note": "from owner, project thread; issue #2121"
+}

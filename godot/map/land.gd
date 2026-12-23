@@ -9,16 +9,22 @@ extends Node2D
 const LIGHTEN := 0.32
 const TILE := 512.0  # map pixels per tile side
 # Label sizes in screen pixels (GD4). Names are map data, so they are not string-table text.
-const NATION_PX := 15.0
+const NATION_PX := 14.0
 const PROVINCE_PX := 11.0
+# The old game's map type: spaced serif capitals for nations, book serif for provinces.
+const NATION_FONT := preload("res://art/fonts/cinzel-700.woff2")
+const PROVINCE_FONT := preload("res://art/fonts/libre-caslon-text-400.woff2")
+const NATION_SPACING := 2
 const PROVINCE_LABEL_DETAIL := 3.0
-const INK := Color(0.10, 0.09, 0.07, 0.95)
-const HALO := Color(1.0, 1.0, 1.0, 0.85)
+const PROVINCE_NAME_DETAIL := 9.0  # as in the old game, province names wait for a closer view
+const NATION_LIFT := 12.0  # screen pixels: a nation name sits above its capital's army badge
+const INK := Color("#1d150a")
+const HALO := Color(0.98, 0.96, 0.92, 0.92)
 # Kind from bake_shapes.py: "0" province line, "1" nation border, "2" coast. Drawn in this order.
 const EDGE_STYLE := {
-	"0": [Color(0.10, 0.09, 0.07, 0.35), 1.0],
-	"1": [Color(0.10, 0.09, 0.07, 0.9), 2.0],
-	"2": [Color(0.10, 0.09, 0.07, 0.8), 1.5],
+	"0": [Color(0.24, 0.20, 0.14, 0.45), 1.0],
+	"1": [Color(0.24, 0.20, 0.14, 0.75), 1.5],
+	"2": [Color(0.45, 0.52, 0.48, 0.9), 1.5],
 }
 
 var fill_owner := PackedInt32Array()
@@ -262,27 +268,33 @@ func _draw_labels() -> void:
 		return
 	# Owner (23 Dec 2026): text was sized in map units and then scaled up, so it went soft.
 	# Labels are now drawn in screen (canvas) space at their real pixel size, so they stay crisp.
-	var font := ThemeDB.fallback_font
+	var nation_font := FontVariation.new()
+	nation_font.base_font = NATION_FONT
+	nation_font.spacing_glyph = NATION_SPACING
 	var to_canvas := get_global_transform()
 	draw_set_transform_matrix(to_canvas.affine_inverse())
 	var placed: Array[Rect2] = []
 	for kind in [1, 0]:
-		if kind == 0 and detail < PROVINCE_LABEL_DETAIL:
+		if kind == 0 and detail < PROVINCE_NAME_DETAIL:
 			continue
 		var font_size := roundi(NATION_PX if kind == 1 else PROVINCE_PX)
+		var font: Font = nation_font if kind == 1 else PROVINCE_FONT
 		if not width_cache.has(font_size):
 			var widths := []
 			for label in labels:
-				widths.append(font.get_string_size(label.t, HORIZONTAL_ALIGNMENT_LEFT, -1, font_size).x)
+				var shown: String = label.t.to_upper() if kind == 1 else label.t
+				widths.append(font.get_string_size(shown, HORIZONTAL_ALIGNMENT_LEFT, -1, font_size).x)
 			width_cache[font_size] = widths
 		var widths: Array = width_cache[font_size]
 		for index in labels.size():
 			var label = labels[index]
 			if int(label.k) != kind:
 				continue
-			var text: String = label.t
+			var text: String = label.t.to_upper() if kind == 1 else label.t
 			var width: float = widths[index]
 			var at: Vector2 = to_canvas * Vector2(float(label.x), float(label.y))
+			if kind == 1:
+				at.y -= NATION_LIFT
 			var box := Rect2(Vector2(at.x - width * 0.5, at.y - font_size), Vector2(width, font_size * 1.2))
 			var clash := false
 			for other in placed:

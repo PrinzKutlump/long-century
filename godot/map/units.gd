@@ -1,27 +1,29 @@
 extends Node2D
 
 const SPACING := 30
+const LAND = preload("res://map/land.gd")
+const BADGE_FONT := preload("res://art/fonts/libre-caslon-text-700.woff2")
+const BADGE_SIZE := Vector2(24, 18)  # screen pixels
+const BADGE_TEXT := 12
+const CREAM := Color("#f6e9b8")
 const SEA_CLEARANCE := Vector2i(13, 10)
 const ANCHOR_STEP := 15
 const OUTLINE := Color("#231d17")
 const REBEL_COLOUR := Color("#965744")
 const NEUTRAL_COLOUR := Color("#b5a780")
 
-var _hull := PackedVector2Array([Vector2(-12, 0), Vector2(12, 0), Vector2(8, 6), Vector2(-8, 6)])
-var _sail := PackedVector2Array([Vector2(0, -9), Vector2(8, -2), Vector2(0, -2)])
 var _picker: RefCounted
 var _provinces: Array
 var _centres := {}
 var _colours := {}
 var _pieces: Array[Dictionary] = []
-# Owner (23 Dec 2026): pieces keep a steady on-screen size. TARGET_PX is the width of a
-# piece on screen; the map-space scale is that target divided by the zoom, capped to
-# [MIN_SCALE, MAX_SCALE] so a far-zoomed-in map never shows giant pieces.
-const TARGET_PX := 18.0
-const BASE_WIDTH := 20.0
-const MIN_SCALE := 0.05
-const MAX_SCALE := 2.0
+# Owner (23 Dec 2026): one numbered badge per army, a steady size on screen, as in the old game.
+const LABEL_CLEARANCE := 14.0  # screen pixels below the province name
+# Where a badge may move to, in screen pixels, when a nation name or another badge is in the way.
+const NUDGES: Array[Vector2] = [Vector2.ZERO, Vector2(0, 14), Vector2(-28, 0), Vector2(28, 0), Vector2(0, -32)]
 var _zoom := 1.0
+var _player := ""
+var _names: Array = []  # nation name labels from the baked map: {t, x, y}
 
 
 func setup(picker: RefCounted, provinces: Array, palette: Array) -> void:
@@ -35,15 +37,29 @@ func setup(picker: RefCounted, provinces: Array, palette: Array) -> void:
 			_colours[province.owner_tag] = Color.html(palette[int(province.owner)])
 
 
+func set_names(labels: Array) -> void:
+	_names = labels.filter(func(label): return int(label.k) == 1)
+
+
+# Screen rectangles of the nation names, matching where land.gd draws them.
+func _name_boxes() -> Array[Rect2]:
+	var font := FontVariation.new()
+	font.base_font = LAND.NATION_FONT
+	font.spacing_glyph = LAND.NATION_SPACING
+	var boxes: Array[Rect2] = []
+	for label in _names:
+		var size := roundi(LAND.NATION_PX)
+		var width := font.get_string_size(str(label.t).to_upper(), HORIZONTAL_ALIGNMENT_LEFT, -1, size).x
+		var at := Vector2(float(label.x), float(label.y)) * _zoom - Vector2(0, LAND.NATION_LIFT)
+		boxes.append(Rect2(at.x - width * 0.5, at.y - size * 0.6, width, size))
+	return boxes
+
+
 func set_zoom(zoom: float) -> void:
 	if is_equal_approx(zoom, _zoom):
 		return
 	_zoom = maxf(zoom, 0.0001)
 	queue_redraw()
-
-
-func piece_scale() -> float:
-	return clampf(TARGET_PX / (BASE_WIDTH * _zoom), MIN_SCALE, MAX_SCALE)
 
 
 func set_campaign_view(view: Dictionary) -> void:
@@ -52,6 +68,7 @@ func set_campaign_view(view: Dictionary) -> void:
 	for piece: Dictionary in _pieces:
 		previous[piece.id] = piece
 	var units: Array = view.get("units", [])
+	_player = str(view.get("country", ""))
 	var kept := {}
 	for unit: Dictionary in units:
 		var old: Dictionary = previous.get(unit.id, {})
@@ -74,7 +91,8 @@ func set_campaign_view(view: Dictionary) -> void:
 		if not kept.has(unit.id):
 			occupied.append(anchor)
 		var colour: Color = REBEL_COLOUR if unit.rebel else _colours.get(unit.owner, NEUTRAL_COLOUR)
-		_pieces.append({"id": unit.id, "loc": unit.loc, "anchor": anchor, "naval": unit.naval, "colour": colour})
+		_pieces.append({"id": unit.id, "loc": unit.loc, "anchor": anchor, "naval": unit.naval, "colour": colour,
+			"owner": "rebel" if unit.rebel else str(unit.owner), "count": int(unit.get("count", 1))})
 	queue_redraw()
 
 
@@ -122,17 +140,58 @@ func _available(point: Vector2i, occupied: Array[Vector2i]) -> bool:
 	return true
 
 
+# One badge for each owner's army (or fleet) in a place, carrying its total size.
+func badges() -> Array:
+	var groups := {}
+	for piece: Dictionary in _pieces:
+		var key := "%s/%s/%s" % [piece.loc, piece.owner, piece.naval]
+		if not groups.has(key):
+			groups[key] = {"anchor": piece.anchor, "naval": piece.naval, "colour": piece.colour,
+				"owner": piece.owner, "count": 0}
+		groups[key].count += piece.count
+	var result := groups.values()
+	result.sort_custom(func(a: Dictionary, b: Dictionary) -> bool:
+		if (a.owner == _player) != (b.owner == _player):
+			return a.owner == _player
+		return a.count > b.count)
+	return result
+
+
 func _draw() -> void:
-	for piece in _pieces:
-		draw_set_transform(Vector2(piece.anchor), 0.0, Vector2.ONE * piece_scale())
-		var paint: Color = piece.colour
-		if piece.naval:
-			draw_colored_polygon(_hull, OUTLINE)
-			draw_line(Vector2(-8, 2), Vector2(8, 2), paint.lightened(0.32), 3.0)
-			draw_line(Vector2(0, 0), Vector2(0, -8), OUTLINE, 2.0)
-			draw_colored_polygon(_sail, paint.lightened(0.5))
+	var placed: Array[Rect2] = _name_boxes()
+	var box := StyleBoxFlat.new()
+	box.set_corner_radius_all(4)
+	box.set_border_width_all(2)
+	for badge: Dictionary in badges():
+		# A badge that would cover a bigger one is left out until the player zooms in.
+		var below := Vector2(0.0, minf(LABEL_CLEARANCE, 8.0 * _zoom))
+		var nudge := Vector2.INF
+		for candidate in NUDGES:
+			var spot := Rect2(Vector2(badge.anchor) * _zoom + below + candidate - BADGE_SIZE * 0.5, BADGE_SIZE)
+			if not placed.any(func(other: Rect2) -> bool: return other.intersects(spot)):
+				nudge = candidate
+				placed.append(spot)
+				break
+		if nudge == Vector2.INF:
+			continue
+		# Draw in screen pixels: the parent's zoom is cancelled here.
+		draw_set_transform(Vector2(badge.anchor) + (below + nudge) / _zoom, 0.0, Vector2.ONE / _zoom)
+		var paint: Color = badge.colour
+		var edge := CREAM if badge.owner == _player else OUTLINE
+		var text := str(badge.count)
+		var width := BADGE_FONT.get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, BADGE_TEXT).x
+		var baseline := Vector2(-width * 0.5, 4.0)
+		if badge.naval:
+			var hull := PackedVector2Array([Vector2(-14, 2), Vector2(14, 2), Vector2(9, 9), Vector2(-9, 9)])
+			draw_colored_polygon(hull, paint)
+			draw_polyline(hull + PackedVector2Array([hull[0]]), OUTLINE, 1.5)
+			baseline.y = 0.0
+			draw_string_outline(BADGE_FONT, baseline, text, HORIZONTAL_ALIGNMENT_LEFT, -1, BADGE_TEXT, 4, CREAM)
+			draw_string(BADGE_FONT, baseline, text, HORIZONTAL_ALIGNMENT_LEFT, -1, BADGE_TEXT, OUTLINE)
 		else:
-			draw_rect(Rect2(-10, 3, 20, 6), OUTLINE)
-			draw_rect(Rect2(-7, -5, 14, 10), paint.darkened(0.16))
-			draw_rect(Rect2(-7, -6, 14, 3), paint.lightened(0.32))
-			draw_circle(Vector2(0, -7), 4, paint.lightened(0.38))
+			var width_px := maxf(BADGE_SIZE.x, width + 10.0)
+			box.bg_color = paint
+			box.border_color = edge
+			draw_style_box(box, Rect2(-width_px * 0.5, -BADGE_SIZE.y * 0.5, width_px, BADGE_SIZE.y))
+			draw_string_outline(BADGE_FONT, baseline, text, HORIZONTAL_ALIGNMENT_LEFT, -1, BADGE_TEXT, 3, OUTLINE)
+			draw_string(BADGE_FONT, baseline, text, HORIZONTAL_ALIGNMENT_LEFT, -1, BADGE_TEXT, Color.WHITE)

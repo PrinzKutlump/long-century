@@ -4,6 +4,7 @@ signal province_selected(id: int)
 
 const Picker = preload("res://map/picker.gd")
 const LAND = preload("res://map/land.gd")
+const BACKDROP = preload("res://map/backdrop.gd")
 const TINT_LAYER = preload("res://map/tint_layer.gd")
 const BUILDINGS = preload("res://map/buildings.gd")
 const UNITS = preload("res://map/units.gd")
@@ -25,9 +26,11 @@ var _batch_fill := PackedInt32Array()
 var _overview_dirty := false
 
 var map_rect := ColorRect.new()
+var sea := ColorRect.new()  # fills the screen beside the map when it is narrower than the screen
 var land := LAND.new()
 var buildings := BUILDINGS.new()
 var units := UNITS.new()
+var backdrop := BACKDROP.new()
 var _pending_campaign_view: Dictionary
 # Overview (below 3x zoom): ID picture coloured on screen from the owner table (overview.gdshader).
 var overview := ColorRect.new()
@@ -71,9 +74,15 @@ func _ready() -> void:
 	map_rect.color = Color.html(vector.palette[0])
 	map_rect.size = Vector2(picker.size)
 	map_rect.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	sea.color = map_rect.color
+	sea.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(sea)
 	add_child(map_rect)
-	# The overview goes in first, so the vector land and its lines draw over it.
-	_build_overview(metadata.palette)
+	# Neutral ground for land with no province goes under everything else.
+	map_rect.add_child(backdrop)
+	backdrop.load_rings(vector.get("land", []), Color.html(vector.palette[-1]))
+	# The overview goes in next, so the vector land and its lines draw over it.
+	_build_overview(vector.palette)
 	map_rect.add_child(land)
 	land.load_data(vector)
 	_apply_owners(_pending_campaign_view)
@@ -81,6 +90,7 @@ func _ready() -> void:
 	map_rect.add_child(buildings)
 	buildings.set_campaign_view(_pending_campaign_view)
 	units.setup(picker, province_index, metadata.palette)
+	units.set_names(vector.get("labels", []))
 	map_rect.add_child(units)
 	units.set_campaign_view(_pending_campaign_view)
 	_pending_campaign_view = {}
@@ -93,10 +103,8 @@ func _ready() -> void:
 		_retint()
 	else:
 		push_warning("Run godot/map/bake_tint.py after bake_shapes.py to tint inhospitable land.")
-	# The relief overlay is optional; it is re-baked for this frame (see README).
-	if ResourceLoader.exists(MAP_DIR + "relief.png"):
-		land.set_relief(load(MAP_DIR + "relief.png") as Texture2D, Vector2(picker.size))
 	static_map_bytes = picker.ids.size() + picker.size.x * picker.size.y * 4 + 65536 + 1024
+	static_map_bytes += (backdrop.vertex_count + backdrop.seams.size()) * 8
 	if land.relief != null:
 		static_map_bytes += land.relief.get_width() * land.relief.get_height() * 4
 	if overview_ready:
@@ -269,6 +277,7 @@ func _show_zoom() -> void:
 	map_rect.scale = Vector2.ONE * zoom
 	land.set_zoom(zoom, fit_scale)
 	units.set_zoom(zoom)
+	buildings.set_zoom(zoom, fit_scale)
 	if overview_ready:
 		overview.visible = zoom < fit_scale * OVERVIEW_DETAIL
 		land.set_overview_active(overview.visible)
@@ -276,6 +285,7 @@ func _show_zoom() -> void:
 
 func _fit() -> void:
 	var screen := get_viewport_rect().size
+	sea.size = screen
 	fit_scale = minf(screen.x / picker.size.x, screen.y / picker.size.y)
 	zoom = fit_scale
 	_show_zoom()
@@ -288,6 +298,7 @@ func _on_resize() -> void:
 	var screen := get_viewport_rect().size
 	if map_rect.size.x <= 0 or screen.x <= 0:
 		return
+	sea.size = screen
 	var centre := (last_screen * 0.5 - map_rect.position) / zoom
 	fit_scale = minf(screen.x / map_rect.size.x, screen.y / map_rect.size.y)
 	zoom = clampf(zoom, fit_scale, fit_scale * MAX_ZOOM)

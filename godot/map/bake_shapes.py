@@ -36,7 +36,18 @@ WORLD = ROOT / "data/world/world.json"
 RADIUS = 6371.0088
 WIDTH = 4096
 LAT_LIMIT = 85.0  # Miller frame top and bottom, degrees
-UNOWNED_COLOUR = "#7d7a6e"
+UNOWNED_COLOUR = "#ddd5bf"
+# Parchment look copied from the old game (owner, 23 Dec 2026): sea and the 1836 hand tint,
+# which greys each nation colour (saturation 0.4) and mixes it half way into paper.
+SEA_COLOUR = "#bccbc4"
+PAPER = (0xEF, 0xE2, 0xC2)
+TINT_SATURATION = 0.4
+TINT_MIX = 0.5
+# All land (Natural Earth, public domain). Drawn as neutral ground under the province shapes,
+# so land with no shape does not read as sea. Drawing only: no IDs, no sim data.
+LAND = ROOT / "data/geo/boundaries/ne_10m_admin1_simplified.geojson"
+LAND_TOLERANCE = 0.6  # pixels
+LAND_MIN_AREA = 1.5  # square pixels; smaller islets are dropped
 REACH = (2, 3, 4, 6)  # pixels to look past a border before calling it coast
 IMPORT = """[remap]
 
@@ -53,6 +64,14 @@ process/fix_alpha_border=false
 process/premult_alpha=false
 process/size_limit=0
 """
+
+
+def parchment(colour):
+    """The old game's 1836 map tint of a nation colour."""
+    parts = [int(colour[i:i + 2], 16) for i in (1, 3, 5)]
+    grey = 0.3 * parts[0] + 0.59 * parts[1] + 0.11 * parts[2]
+    faded = [max(0, min(255, round(grey + (v - grey) * TINT_SATURATION))) for v in parts]
+    return "#" + "".join("%02x" % round(v + (p - v) * TINT_MIX) for v, p in zip(faded, PAPER))
 
 
 def miller_y(lat_deg):
@@ -80,6 +99,53 @@ def ring_area(points):
     for (x1, y1), (x2, y2) in zip(points, points[1:] + points[:1]):
         total += x1 * y2 - x2 * y1
     return abs(total) / 2
+
+
+def simplify(points, tolerance):
+    """Douglas-Peucker on a list of (x, y)."""
+    if len(points) < 3:
+        return points
+    keep = [False] * len(points)
+    keep[0] = keep[-1] = True
+    stack = [(0, len(points) - 1)]
+    while stack:
+        first, last = stack.pop()
+        (ax, ay), (bx, by) = points[first], points[last]
+        length = math.hypot(bx - ax, by - ay)
+        worst, at = 0.0, first
+        for index in range(first + 1, last):
+            x, y = points[index]
+            if length:
+                gap = abs((bx - ax) * (ay - y) - (ax - x) * (by - ay)) / length
+            else:
+                gap = math.hypot(x - ax, y - ay)
+            if gap > worst:
+                worst, at = gap, index
+        if worst > tolerance:
+            keep[at] = True
+            stack += [(first, at), (at, last)]
+    return [point for point, kept in zip(points, keep) if kept]
+
+
+def land_rings():
+    """Outer rings of all land in map pixels, as flat [x, y, x, y, ...] lists."""
+    rings = []
+    for feature in json.loads(LAND.read_text(encoding="utf-8"))["features"]:
+        if feature["properties"].get("adm0_a3") == "ATA":
+            continue
+        for polygon in polygons_of(feature["geometry"]):
+            points = []
+            for lon, lat in polygon[0]:
+                lat = max(-LAT_LIMIT, min(LAT_LIMIT, lat))
+                points.append(to_px(RADIUS * math.radians(lon), miller_y(lat)))
+            if points[0] == points[-1]:
+                points = points[:-1]
+            if len(points) < 3 or ring_area(points) < LAND_MIN_AREA:
+                continue
+            points = simplify(points + points[:1], LAND_TOLERANCE)[:-1]
+            if len(points) >= 3:
+                rings.append([round(value, 1) for point in points for value in point])
+    return rings
 
 
 def main():
@@ -195,10 +261,11 @@ def main():
         anchor = capital or max(own, key=lambda record: record["area"])
         labels.append({"t": nation["n"], "x": anchor["centre"][0], "y": anchor["centre"][1], "k": 1})
 
-    palette = ["#18303a", *countries.values(), UNOWNED_COLOUR]
+    palette = [SEA_COLOUR, *countries.values(), UNOWNED_COLOUR]
+    tinted = [SEA_COLOUR, *map(parchment, countries.values()), UNOWNED_COLOUR]
     OUT.mkdir(exist_ok=True)
     (OUT / "vector.json").write_text(json.dumps({
-        "palette": palette, "fills": fills, "edges": edges, "labels": labels,
+        "palette": tinted, "fills": fills, "edges": edges, "labels": labels, "land": land_rings(),
     }, separators=(",", ":")))
     image.save(OUT / "province_ids.png")
     # IDs must stay byte-exact: no VRAM compression, no mipmaps, no sRGB fix-ups.
