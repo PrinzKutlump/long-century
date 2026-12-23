@@ -8,7 +8,6 @@ UI_TITLE,The Long Century
 UI_TITLE_KICKER,A chronicle of the long nineteenth century
 UI_TITLE_SUBTITLE,A hundred years of change
 UI_TITLE_INTRO,"January 1836. The railways are only beginning, the great empires are old, and the factory is a new thing. Within a century the world will be unrecognizable. Lead one of sixty-two nations through industry, reform and war, and try to leave yours stronger than you found it."
-UI_NEW_GAME,New game
 UI_SETTINGS,Settings
 UI_SOUND,Sound
 UI_TEXT_SIZE,Text size
@@ -278,17 +277,7 @@ PLAY3_MONTH_11,November
 PLAY3_MONTH_12,December
 PLAY3_CHOICE_UNAVAILABLE,That choice is no longer available.
 PLAY3_DECISION_WAITING,Decision waiting
-NP_TITLE,Choose a nation
-NP_SUGGESTED,Suggested first game
 NP_FILTER_ALL,All
-NP_FILTER_GREAT,Great Powers
-NP_FILTER_OTHERS,Others
-NP_ROW,%s · %s · %d provinces
-NP_PEOPLE_M,%s million people
-NP_PEOPLE_K,%s thousand people
-NP_START,Start
-NP_BACK,Back
-NP_START_WHY,Choose a nation first.
 CRASH_SETTINGS,Send crash reports
 GN_NATION,Nation
 GN_MILITARY,Military
@@ -336,3 +325,68 @@ UI_SAVE_CONFIRM_LOAD,Press Load again to load this save.
 UI_SAVE_CONFIRM_DELETE,Press Del again to delete this save.
 UI_END_MONTH,End month
 UI_YOU_LEAD,You lead %s. %s.
+UI_TITLE_HINT,"Each month, read the dispatches, set your policy, and press End month."
+NP_CHOOSE,Choose your nation
+NP_DATES,January 1836 to 1936
+NP_EASY,Easy
+NP_MEDIUM,Medium
+NP_HARD,Hard
+NP_GREAT,The Great Powers
+NP_SECONDARY,Secondary powers
+NP_REST,The rest of the world
+NP_PEOPLE,People
+NP_RANK,Rank
+NP_LANDS,Lands
+NP_PROVINCE,%d province
+NP_PROVINCES,%d provinces
+NP_UNRECOGNIZED,"%s, unrecognized"
+NP_SITU_UNCIV,"Not yet recognized as civilized: modernize fast, or the Powers will carve it up."
+NP_SITU_SMALL,A small state among larger neighbours: guard it with treaties and clever diplomacy.
+NP_SITU_MIDDLE,A middling state with room to grow: build industry and choose your friends with care.
+NP_SITU_GBR,"The workshop of the world, with the strongest fleet afloat. Keep the empire fed and the new towns quiet."
+NP_SITU_FRA,"A liberal kingdom with a big army, a restless Paris and old quarrels with Britain."
+NP_SITU_RUS,"A vast empire with the largest army and hardly any industry: serfs, snow and distance."
+NP_SITU_AUS,"The old heart of Europe, a patchwork of peoples held together by the throne."
+NP_SITU_PRU,"A drilled and ambitious kingdom at the head of a customs union, and the likely maker of a united Germany."
+NP_SITU_USA,"A young republic with endless land and fast growth, and a quarrel over slavery that will not go away."
+NP_SITU_CHI,"The largest nation on earth: rich in people, poor in guns, and the foreign merchants are coming."
+NP_SITU_OTT,"A great empire in slow decline, pressed by Russia and by its own provinces. Reform or fall."
+NP_SITU_NED,A rich trading kingdom with an eastern empire and a small army.
+NP_SITU_SPA,"An old empire in civil war and debt, with colonies still across the sea."
+NP_SITU_BEL,"A new, small, industrial kingdom: coal, iron, and a guarantee from the Powers."
+NP_SITU_EGY,"Muhammad Ali's strong, modernizing state, ready to quarrel with the Sultan."
+NP_SITU_SWE,"A quiet northern kingdom with a long coast, a thin purse and a wish to be left alone."
+NP_SITU_POR,A faded seafaring kingdom with colonies in Africa and Asia and a weak home economy.
+NP_SITU_PUN,"The Sikh kingdom: a fine army, a rich land, and the British closing in."
+NP_SITU_SAR,The Italian kingdom with the best army and a free spirit: the seed of unification.
+NP_SITU_BRA,"A vast young empire of coffee and slaves, ruled in a boy emperor's name."
+NP_SITU_JAP,A closed island country under the shogun. Foreign ships will soon arrive.
+NP_SITU_DEN,A small kingdom with an old empire and a quarrel with the Germans in the south.
+NP_SITU_SIC,"A large, poor southern kingdom with a harsh government, ripe for revolution."
+NP_SITU_PAP,"The Pope's own state, held up by foreign bayonets."
+NP_SITU_MEX,"A republic in turmoil, with Texas restless and the northern frontier undefended."
+NP_SITU_GRE,A tiny new kingdom that dreams of gathering all the Greeks.
+NP_SITU_SWI,"A neutral league of cantons: no empire, but good defences and a free press."
+NP_SITU_TEX,"A frontier republic of settlers, newly independent and very small."
+NP_SITU_TRN,"Farmers on the high veld, outnumbered and free."
+NP_SITU_ETH,"A mountain empire of ancient faith, split among regional lords."
+NP_SITU_PER,"An old empire between Russia and Britain, weak at the centre."
+NP_SITU_KOR,"The hermit kingdom, closed to all but China."
+NP_SITU_DAI,A strong southern empire with a proud army and a closed door.
+NP_SITU_SIA,"A balanced, clever kingdom between the British and the French."
+NP_SITU_TUS,"A mild, cultured grand duchy among the Italian states."
+NP_SITU_SER,"A principality on the Ottoman border, half free and half bound."
+NP_SITU_BAV,"A German kingdom in the customs union, which Prussia and Austria both want to lead."
+NP_SITU_WUR,"A German kingdom in the customs union, which Prussia and Austria both want to lead."
+NP_SITU_SAX,"A German kingdom in the customs union, which Prussia and Austria both want to lead."
+NP_SITU_HAN,"A German kingdom in the customs union, which Prussia and Austria both want to lead."
+NP_SITU_CHL,"A young republic, short of money and quarrelling over its borders."
+NP_SITU_ARG,"A young republic, short of money and quarrelling over its borders."
+NP_SITU_PEU,"A young republic, short of money and quarrelling over its borders."
+NP_SITU_CLM,"A young republic, short of money and quarrelling over its borders."
+NP_SITU_UCA,"A young republic, short of money and quarrelling over its borders."
+NP_SITU_VNZ,"A young republic, short of money and quarrelling over its borders."
+NP_SITU_ECU,"A young republic, short of money and quarrelling over its borders."
+NP_SITU_PRG,"A young republic, short of money and quarrelling over its borders."
+NP_SITU_URU,"A young republic, short of money and quarrelling over its borders."
+NP_SITU_BOL,"A young republic, short of money and quarrelling over its borders."

@@ -199,3 +199,4 @@ Result: no license-clean historical boundary set could be downloaded here. Natur
   The old JS game named EB Garamond first but did not ship it, so its pictures used a Times-style serif; Liberation Serif has the same shapes.
 - Icons, corner ornaments, heading ornament and the Politics vignette (`godot/art/ui/*.svg`): our own, copied from the old JS interface (`src/`).
 - `godot/art/ui/paper.png` and `pill_red.png`: our own, drawn by script to match the old CSS paper grain and red button.
+- `godot/art/ui/skyline.png` and `frame.png` (B608): our own, the old JS title page's skyline and frame SVGs (`src/`) rendered to PNG.

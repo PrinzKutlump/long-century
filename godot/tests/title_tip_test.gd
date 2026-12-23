@@ -67,10 +67,10 @@ func _check_screen(target: Vector2i) -> void:
 			var text := str(tip.text)
 			_expect(TIPS.values().has(text), "%s: unexpected tip %s" % [target, text])
 			_expect(tip.autowrap_mode != TextServer.AUTOWRAP_OFF, "%s: Tip does not wrap" % target)
-			var bounds := Rect2(Vector2.ZERO, Vector2(target))
 			var page := tip.get_parent() as Control
-			_expect(bounds.encloses(tip.get_global_rect()),
-				"%s: Tip overflows %s in %s page %s" % [target, tip.get_global_rect(), bounds, page.size if page else Vector2.ZERO])
+			var rect := tip.get_global_rect()
+			# The page scrolls, so only the width has to fit the screen.
+			_expect(rect.position.x >= 0.0 and rect.end.x <= target.x, "%s: Tip overflows %s" % [target, rect])
 			_expect(tip.size.x > 0 and tip.size.y > 0, "%s: Tip has no size" % target)
 			_expect(page != null and tip.size.x <= page.size.x + 0.5,
 				"%s: Tip wider than page" % target)

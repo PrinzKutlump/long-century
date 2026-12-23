@@ -45,17 +45,14 @@ func _run() -> void:
 	root.add_child(title)
 	current_scene = title
 	await _frames(2)
-	_press(title, "NewGame")
-	await _frames(2)
 	var picker := title.find_child("NationPicker", true, false)
 	if picker == null:
-		_fail("New game did not open the nation picker")
+		_fail("the title page has no nation cards")
 		_finish()
 		return
 	_press(picker, "Row_OTT")
-	_press(picker, "Start")
 	if not await _wait_for_shell():
-		_fail("Start did not open the shell")
+		_fail("the nation card did not open the shell")
 		_finish()
 		return
 	_shell.set_process(false)
@@ -215,7 +212,7 @@ func _return_to_continue() -> void:
 	var title: Node = null
 	for _i in range(120):
 		await process_frame
-		if current_scene != _shell and current_scene != null and current_scene.find_child("NewGame", true, false) != null:
+		if current_scene != _shell and current_scene != null and current_scene.find_child("NationPicker", true, false) != null:
 			title = current_scene
 			break
 	if title == null:

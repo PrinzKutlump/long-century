@@ -36,7 +36,7 @@ func _run() -> void:
 	var shown := await _title_continue()
 	_expect(shown.get("found", false) and shown.get("visible", false), "Continue hidden after a save")
 	var text := str(shown.get("text", ""))
-	_expect(text.contains(OTT_TAG) and text.contains("1836"), "Continue text lacks nation and year: " + text)
+	_expect(text.contains("Ottoman Empire") and text.contains("1836"), "Continue text lacks nation and year: " + text)
 
 	host.call("ClockResume")
 	for i in range(200):

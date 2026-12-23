@@ -11,6 +11,7 @@ public partial class CampaignHost : Node
     private CommandBridge _campaign = null!;
     private readonly GameClock _clock = new();
     private bool _resumeAfterCard;
+    private State? _startWorld;
 
     public override void _Ready()
     {
@@ -48,12 +49,17 @@ public partial class CampaignHost : Node
     /// <summary>PLAY1a: living nations, Great Powers first, then population largest first, ties by tag.</summary>
     public Godot.Collections.Array ListNations()
     {
-        var rows = new List<(string Tag, string Name, bool Civ, bool Great, int Provinces, double Population)>();
-        foreach (var (tag, row) in _state.Nations)
+        // The title page lists the 1836 world, also after returning from a running campaign.
+        var state = _startWorld ??= State.NewGame(7);
+        var ranked = (List<object?>)state.G["rank"]!;
+        var secondary = (List<object?>)state.G["sec"]!;
+        var governments = (JsObject)Tables.Get("GOVS");
+        var rows = new List<(string Tag, string Name, bool Civ, bool Great, int Provinces, double Population, JsObject Country)>();
+        foreach (var (tag, row) in state.Nations)
         {
             if (row is not JsObject country || !Js.Truthy(country.Get("alive"))) continue;
             rows.Add((tag, Js.Str(country.Get("n")), Js.Truthy(country.Get("civ")),
-                Diplomacy.IsGreatPower(_state, tag), Helpers.ProvsOf(_state, tag).Count, Helpers.PopOf(_state, tag)));
+                Diplomacy.IsGreatPower(state, tag), Helpers.ProvsOf(state, tag).Count, Helpers.PopOf(state, tag), country));
         }
         rows.Sort((a, b) =>
         {
@@ -68,6 +74,9 @@ public partial class CampaignHost : Node
             {
                 ["tag"] = row.Tag, ["name"] = row.Name, ["civ"] = row.Civ, ["great"] = row.Great,
                 ["provinces"] = row.Provinces, ["population"] = row.Population,
+                ["secondary"] = secondary.Exists(x => Js.StrictEquals(x, row.Tag)),
+                ["rank"] = ranked.FindIndex(x => Js.StrictEquals(x, row.Tag)) + 1,
+                ["government"] = Js.Str((governments.Get(Js.Str(row.Country.Get("gov"))) as JsObject)?.Get("n")),
             });
         return result;
     }
