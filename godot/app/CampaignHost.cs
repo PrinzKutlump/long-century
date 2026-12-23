@@ -313,6 +313,7 @@ public partial class CampaignHost : Node
         if (!OS.IsDebugBuild() || !order.TryGetValue("kind", out var kind) || kind.AsString() != "cheat")
             return new Dictionary { ["ok"] = false, ["cheat"] = 0 };
 
+        Settle();
         var command = _campaign.Issue();
         command["kind"] = "cheat";
         command["testBuild"] = true;
