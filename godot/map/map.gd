@@ -11,6 +11,9 @@ const LOOK = preload("res://map/look.gd")
 const MAP_DIR = "res://map/generated/"
 const TAP_SLOP = 12.0
 const MAX_ZOOM = 24.0  # GD4: doubled after the 3,000-province stress test (needs about 24x)
+const DOUBLE_TAP_MS := 300
+const DOUBLE_TAP_REACH := 40.0  # screen px between the two taps
+const DOUBLE_TAP_ZOOM := 2.0
 const OPENING_ZOOM := 6.5  # zoom (x whole world) a campaign opens at, over the player's land
 
 var picker := Picker.new()
@@ -23,6 +26,9 @@ var _owners_ready := false
 var _batch_owners := false
 var _batch_fill := PackedInt32Array()
 var _tags: Array = []
+var _capitals := {}
+var _tap_at := Vector2.ZERO
+var _tap_time := -DOUBLE_TAP_MS
 var _player_tag := ""
 var _framed := false
 var _inset_left := 0.0
@@ -75,6 +81,7 @@ func _ready() -> void:
 	add_child(map_rect)
 	map_rect.add_child(land)
 	_tags = metadata.get("owner_tags", [])
+	_capitals = metadata.get("capitals", {})
 	land.load_data(vector, _tags)
 	_apply_owners(_pending_campaign_view)
 	buildings.setup(province_index)
@@ -161,6 +168,26 @@ func _frame_player(view: Dictionary) -> void:
 	xs.sort()
 	ys.sort()
 	focus(Vector2(xs[xs.size() / 2], ys[ys.size() / 2]), fit_scale * OPENING_ZOOM)
+
+
+## The flag in the top-left box centres the player's capital, zooming in if the view is far out.
+func focus_capital() -> void:
+	if not _capitals.has(_player_tag):
+		return
+	var point: Array = _capitals[_player_tag]
+	focus(Vector2(point[0], point[1]), maxf(zoom, fit_scale * OPENING_ZOOM))
+
+
+# One tap selects at once; a second one close by and soon after zooms in there instead.
+func _tap(point: Vector2) -> void:
+	var now := Time.get_ticks_msec()
+	if now - _tap_time <= DOUBLE_TAP_MS and point.distance_to(_tap_at) <= DOUBLE_TAP_REACH:
+		_tap_time = -DOUBLE_TAP_MS
+		_zoom_at(point, DOUBLE_TAP_ZOOM)
+		return
+	_tap_at = point
+	_tap_time = now
+	_select(point)
 
 
 ## Centres a map point in the part of the screen the side panels leave open.
@@ -365,7 +392,7 @@ func _unhandled_input(event: InputEvent) -> void:
 		elif touches.has(event.index):
 			touches.erase(event.index)
 			if not moved and not event.canceled:
-				_select(event.position)
+				_tap(event.position)
 	elif event is InputEventScreenDrag and touches.has(event.index):
 		var previous: Vector2 = touches[event.index]
 		touches[event.index] = event.position
@@ -384,7 +411,7 @@ func _unhandled_input(event: InputEvent) -> void:
 				press_origin = event.position
 				moved = false
 			elif not moved:
-				_select(event.position)
+				_tap(event.position)
 		elif event.pressed and event.button_index == MOUSE_BUTTON_WHEEL_UP:
 			_zoom_at(event.position, 1.15)
 		elif event.pressed and event.button_index == MOUSE_BUTTON_WHEEL_DOWN:

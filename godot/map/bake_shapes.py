@@ -222,6 +222,9 @@ def main():
                       for record in records],
         "palette": palette,
         "owner_tags": ["", *countries.keys(), ""],
+        # Where "go to the capital" lands: a shape of the capital's sim province.
+        "capitals": {nation["tag"]: records[by_sim[nation["cap"]] - 1]["centre"]
+                     for nation in world["nats"] if nation.get("cap") in by_sim},
     }, separators=(",", ":")))
     terrain = {record["tag"]: {"terrain": record["terrain"], "neighbour": record["neighbour"],
                                "sim": record["sim"], "owner": record["owner_tag"]}

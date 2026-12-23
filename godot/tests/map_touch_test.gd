@@ -69,6 +69,23 @@ func _run() -> void:
 	await process_frame
 	await process_frame
 	_expect(_picked == [shape], "a tap on filled ground picked %s, not %d" % [_picked, shape])
+
+	# A second tap right after zooms in on the spot and does not select again.
+	var zoom: float = map.zoom
+	_touch(Vector2(459, 208), true)
+	_touch(Vector2(459, 208), false)
+	await process_frame
+	await process_frame
+	_expect(is_equal_approx(map.zoom, zoom * 2.0), "a double tap did not zoom in")
+	_expect(_picked == [shape], "a double tap selected twice: %s" % [_picked])
+
+	map.set_campaign_view({"country": "OTT"})
+	map.focus(Vector2(100, 100))
+	map.focus_capital()
+	var index: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://map/generated/province_index.json"))
+	var capital: Array = index.capitals.OTT
+	var shown: Vector2 = map.map_rect.position + Vector2(capital[0], capital[1]) * map.zoom
+	_expect(shown.distance_to(Vector2(457.5, 206)) < 1.0, "the capital was not centred: %s" % shown)
 	print("map_touch_test: %d failure(s)" % _failures.size())
 	quit(mini(_failures.size(), 1))
 
