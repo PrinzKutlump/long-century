@@ -31,7 +31,7 @@ func _run() -> void:
 
 func _check_pass_buttons(fixture: Dictionary) -> void:
 	var view: Dictionary = fixture.duplicate(true)
-	view["nation"]["reforms"] = {"vote": 0, "press": 2}
+	view["politics"]["reforms"] = _reform_rows(0, 2)
 	var sheet := POLITICS_SHEET.new()
 	root.add_child(sheet)
 	sent.clear()
@@ -40,27 +40,39 @@ func _check_pass_buttons(fixture: Dictionary) -> void:
 		return {"ok": true, "txt": "Passed."}
 	sheet.set_campaign_view(view)
 	await process_frame
-	var passes := _buttons(sheet, tr("UI_POLITICS_PASS"))
+	var passes := sheet.find_children("Pass", "Button", true, false)
 	_expect(passes.size() == 1, "one Pass button, under the franchise row only (found %d)" % passes.size())
 	if passes.size() == 1:
 		passes[0].pressed.emit()
+		(sheet.find_child("DialogConfirm", true, false) as Button).pressed.emit()
 		_expect(sent.size() == 1 and sent[0] == {"kind": "law", "reform": "vote"}, "Pass sends one law order for vote")
 	sheet.queue_free()
 	await process_frame
 
 
+## B595: the sheet draws reform rows from politics.reforms, which the host fills from the sim.
+func _reform_rows(vote: int, press: int = -1) -> Array:
+	var rows := [{"id": "vote", "kind": "p", "name": "Franchise", "level": vote, "can": true, "why": "",
+		"levels": ["Landed", "Wealth-weighted", "Universal male", "Universal"]}]
+	if press >= 0:
+		rows.append({"id": "press", "kind": "p", "name": "Press", "level": press, "can": false, "why": "",
+			"levels": ["State press", "Censored", "Free"]})
+	return rows
+
+
 func _check_refusal_reason(fixture: Dictionary) -> void:
 	var view: Dictionary = fixture.duplicate(true)
-	view["nation"]["reforms"] = {"vote": 0}
+	view["politics"]["reforms"] = _reform_rows(0)
 	var sheet := POLITICS_SHEET.new()
 	root.add_child(sheet)
 	sheet.exec_command = func(_command: Dictionary) -> Dictionary:
 		return {"ok": false, "why": "Parliament will not pass it yet."}
 	sheet.set_campaign_view(view)
 	await process_frame
-	var passes := _buttons(sheet, tr("UI_POLITICS_PASS"))
+	var passes := sheet.find_children("Pass", "Button", true, false)
 	if passes.size() == 1:
 		passes[0].pressed.emit()
+		(sheet.find_child("DialogConfirm", true, false) as Button).pressed.emit()
 		await process_frame
 		_expect(_has_label(sheet, "Parliament will not pass it yet."), "refusal reason is shown under the row")
 	else:

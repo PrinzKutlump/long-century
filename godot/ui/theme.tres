@@ -1,5 +1,8 @@
 [gd_resource type="Theme" load_steps=12 format=3]
 
+[ext_resource type="FontFile" path="res://fonts/LiberationSerif-Regular.ttf" id="1_font"]
+[ext_resource type="Texture2D" path="res://art/ui/pill_red.png" id="2_red"]
+
 [sub_resource type="StyleBoxFlat" id="TopBar"]
 bg_color = Color(0.95686275, 0.9254902, 0.84705883, 0.84)
 border_width_left = 1
@@ -32,36 +35,87 @@ draw_center = false
 border_width_top = 1
 border_color = Color(1, 1, 1, 0.75)
 
-[sub_resource type="Image" id="ButtonGradientImage"]
-data = {
-"data": PackedByteArray(155, 120, 32, 255, 155, 120, 32, 255, 155, 120, 32, 255, 155, 120, 32, 255, 249, 243, 227, 255, 155, 120, 32, 255, 155, 120, 32, 255, 233, 220, 185, 255, 155, 120, 32, 255, 155, 120, 32, 255, 155, 120, 32, 255, 155, 120, 32, 255),
-"format": "RGBA8",
-"height": 4,
-"mipmaps": false,
-"width": 3
-}
-
-[sub_resource type="ImageTexture" id="ButtonGradientTexture"]
-image = SubResource("ButtonGradientImage")
-
-[sub_resource type="StyleBoxTexture" id="ButtonNormal"]
-texture = SubResource("ButtonGradientTexture")
-texture_margin_left = 1.0
-texture_margin_top = 1.0
-texture_margin_right = 1.0
-texture_margin_bottom = 1.0
-
-[sub_resource type="StyleBoxFlat" id="PrimaryButton"]
-bg_color = Color(0.83137256, 0.68627453, 0.21568628, 1)
+[sub_resource type="StyleBoxFlat" id="Pill"]
+content_margin_left = 4.0
+content_margin_top = 1.0
+content_margin_right = 4.0
+content_margin_bottom = 1.0
+bg_color = Color(0.98039216, 0.95294118, 0.88235294, 1.0)
 border_width_left = 1
 border_width_top = 1
 border_width_right = 1
 border_width_bottom = 1
-border_color = Color(0.60784316, 0.47058824, 0.1254902, 1)
+border_color = Color(0.70980392, 0.60392157, 0.40000000, 0.75)
+corner_radius_top_left = 999
+corner_radius_top_right = 999
+corner_radius_bottom_right = 999
+corner_radius_bottom_left = 999
+corner_detail = 12
+shadow_color = Color(0.31372549, 0.21960784, 0.03137255, 0.16)
+shadow_size = 3
+shadow_offset = Vector2(0, 2)
+
+[sub_resource type="StyleBoxFlat" id="PillDown"]
+content_margin_left = 4.0
+content_margin_top = 1.0
+content_margin_right = 4.0
+content_margin_bottom = 1.0
+bg_color = Color(0.93725490, 0.87450980, 0.72156863, 1.0)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.54117647, 0.38039216, 0.08627451, 0.9)
+corner_radius_top_left = 999
+corner_radius_top_right = 999
+corner_radius_bottom_right = 999
+corner_radius_bottom_left = 999
+corner_detail = 12
+
+[sub_resource type="StyleBoxFlat" id="PillOff"]
+content_margin_left = 4.0
+content_margin_top = 1.0
+content_margin_right = 4.0
+content_margin_bottom = 1.0
+bg_color = Color(0.96078431, 0.92549020, 0.84313725, 0.6)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.83529412, 0.75686275, 0.60000000, 0.8)
+corner_radius_top_left = 999
+corner_radius_top_right = 999
+corner_radius_bottom_right = 999
+corner_radius_bottom_left = 999
+corner_detail = 12
+
+[sub_resource type="StyleBoxFlat" id="Field"]
+content_margin_left = 10.0
+content_margin_top = 6.0
+content_margin_right = 10.0
+content_margin_bottom = 6.0
+bg_color = Color(0.97254902, 0.94117647, 0.86274510, 1.0)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.70980392, 0.60392157, 0.40000000, 1.0)
 corner_radius_top_left = 4
 corner_radius_top_right = 4
 corner_radius_bottom_right = 4
 corner_radius_bottom_left = 4
+corner_detail = 12
+
+[sub_resource type="StyleBoxTexture" id="Primary"]
+content_margin_left = 13.0
+content_margin_top = 4.0
+content_margin_right = 13.0
+content_margin_bottom = 4.0
+texture = ExtResource("2_red")
+texture_margin_left = 21.0
+texture_margin_top = 21.0
+texture_margin_right = 21.0
+texture_margin_bottom = 21.0
 
 [sub_resource type="StyleBoxFlat" id="Focus"]
 draw_center = false
@@ -84,24 +138,28 @@ border_width_bottom = 1
 border_color = Color(0.60784316, 0.47058824, 0.1254902, 1)
 
 [resource]
+default_font = ExtResource("1_font")
 default_font_size = 16
-Label/colors/font_color = Color(0.17254902, 0.13333334, 0.11764706, 1)
-Button/colors/font_color = Color(0.17254902, 0.13333334, 0.11764706, 1)
-Button/colors/font_hover_color = Color(0.17254902, 0.13333334, 0.11764706, 1)
-Button/colors/font_pressed_color = Color(0.17254902, 0.13333334, 0.11764706, 1)
-Button/colors/font_focus_color = Color(0.17254902, 0.13333334, 0.11764706, 1)
-Button/styles/normal = SubResource("ButtonNormal")
-Button/styles/hover = SubResource("ButtonNormal")
-Button/styles/pressed = SubResource("ButtonNormal")
+Label/colors/font_color = Color(0.16470588, 0.11372549, 0.05490196, 1.0)
+Button/colors/font_color = Color(0.16470588, 0.11372549, 0.05490196, 1.0)
+Button/colors/font_hover_color = Color(0.16470588, 0.11372549, 0.05490196, 1.0)
+Button/colors/font_pressed_color = Color(0.16470588, 0.11372549, 0.05490196, 1.0)
+Button/colors/font_focus_color = Color(0.16470588, 0.11372549, 0.05490196, 1.0)
+Button/styles/normal = SubResource("Pill")
+Button/styles/hover = SubResource("Pill")
+Button/styles/pressed = SubResource("PillDown")
+Button/styles/disabled = SubResource("PillOff")
+Button/colors/font_disabled_color = Color(0.41568627, 0.33333333, 0.20784314, 0.65)
+Button/colors/font_hover_pressed_color = Color(0.16470588, 0.11372549, 0.05490196, 1.0)
 Button/styles/focus = SubResource("Focus")
 PrimaryButton/base_type = &"Button"
-PrimaryButton/colors/font_color = Color(0.17254902, 0.13333334, 0.11764706, 1)
-PrimaryButton/colors/font_hover_color = Color(0.17254902, 0.13333334, 0.11764706, 1)
-PrimaryButton/colors/font_pressed_color = Color(0.17254902, 0.13333334, 0.11764706, 1)
-PrimaryButton/colors/font_focus_color = Color(0.17254902, 0.13333334, 0.11764706, 1)
-PrimaryButton/styles/normal = SubResource("PrimaryButton")
-PrimaryButton/styles/hover = SubResource("PrimaryButton")
-PrimaryButton/styles/pressed = SubResource("PrimaryButton")
+PrimaryButton/colors/font_color = Color(1, 0.96470588, 0.88627451, 1)
+PrimaryButton/colors/font_hover_color = Color(1, 0.96470588, 0.88627451, 1)
+PrimaryButton/colors/font_pressed_color = Color(1, 0.96470588, 0.88627451, 1)
+PrimaryButton/colors/font_focus_color = Color(1, 0.96470588, 0.88627451, 1)
+PrimaryButton/styles/normal = SubResource("Primary")
+PrimaryButton/styles/hover = SubResource("Primary")
+PrimaryButton/styles/pressed = SubResource("Primary")
 PrimaryButton/styles/focus = SubResource("Focus")
 PanelContainer/styles/panel = SubResource("Panel")
 HSeparator/styles/separator = SubResource("Divider")
@@ -116,3 +174,35 @@ GlassPanel/styles/panel = SubResource("Panel")
 GlassPanel/styles/top_light = SubResource("PanelLight")
 GlassLowDetail/base_type = &"PanelContainer"
 GlassLowDetail/styles/panel = SubResource("LowDetail")
+OptionButton/styles/normal = SubResource("Pill")
+OptionButton/styles/hover = SubResource("Pill")
+OptionButton/styles/pressed = SubResource("PillDown")
+OptionButton/styles/disabled = SubResource("PillOff")
+OptionButton/colors/font_color = Color(0.16470588, 0.11372549, 0.05490196, 1.0)
+OptionButton/colors/font_hover_color = Color(0.16470588, 0.11372549, 0.05490196, 1.0)
+OptionButton/colors/font_pressed_color = Color(0.16470588, 0.11372549, 0.05490196, 1.0)
+OptionButton/colors/font_focus_color = Color(0.16470588, 0.11372549, 0.05490196, 1.0)
+OptionButton/colors/font_hover_pressed_color = Color(0.16470588, 0.11372549, 0.05490196, 1.0)
+MenuButton/styles/normal = SubResource("Pill")
+MenuButton/styles/hover = SubResource("Pill")
+MenuButton/styles/pressed = SubResource("PillDown")
+MenuButton/styles/disabled = SubResource("PillOff")
+MenuButton/colors/font_color = Color(0.16470588, 0.11372549, 0.05490196, 1.0)
+MenuButton/colors/font_hover_color = Color(0.16470588, 0.11372549, 0.05490196, 1.0)
+MenuButton/colors/font_pressed_color = Color(0.16470588, 0.11372549, 0.05490196, 1.0)
+MenuButton/colors/font_focus_color = Color(0.16470588, 0.11372549, 0.05490196, 1.0)
+MenuButton/colors/font_hover_pressed_color = Color(0.16470588, 0.11372549, 0.05490196, 1.0)
+CheckBox/colors/font_color = Color(0.16470588, 0.11372549, 0.05490196, 1.0)
+CheckBox/colors/font_hover_color = Color(0.16470588, 0.11372549, 0.05490196, 1.0)
+CheckBox/colors/font_pressed_color = Color(0.16470588, 0.11372549, 0.05490196, 1.0)
+CheckBox/colors/font_focus_color = Color(0.16470588, 0.11372549, 0.05490196, 1.0)
+CheckBox/colors/font_hover_pressed_color = Color(0.16470588, 0.11372549, 0.05490196, 1.0)
+CheckButton/colors/font_color = Color(0.16470588, 0.11372549, 0.05490196, 1.0)
+CheckButton/colors/font_hover_color = Color(0.16470588, 0.11372549, 0.05490196, 1.0)
+CheckButton/colors/font_pressed_color = Color(0.16470588, 0.11372549, 0.05490196, 1.0)
+CheckButton/colors/font_focus_color = Color(0.16470588, 0.11372549, 0.05490196, 1.0)
+CheckButton/colors/font_hover_pressed_color = Color(0.16470588, 0.11372549, 0.05490196, 1.0)
+LineEdit/colors/font_color = Color(0.16470588, 0.11372549, 0.05490196, 1.0)
+LineEdit/styles/normal = SubResource("Field")
+RichTextLabel/colors/default_color = Color(0.16470588, 0.11372549, 0.05490196, 1.0)
+TooltipLabel/colors/font_color = Color(0.16470588, 0.11372549, 0.05490196, 1.0)

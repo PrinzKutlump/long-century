@@ -64,34 +64,16 @@ func _check_panel(theme: Theme) -> void:
 
 
 func _check_buttons(theme: Theme) -> void:
-	var normal := theme.get_stylebox("normal", "Button") as StyleBoxTexture
-	_expect(normal != null, "Button normal must be a gradient StyleBoxTexture")
+	# B595: the old game's cream pill and red call-to-action replace the gold bevel.
+	var normal := theme.get_stylebox("normal", "Button") as StyleBoxFlat
+	_expect(normal != null, "Button normal must be a flat pill")
 	if normal != null:
-		_expect(normal.texture_margin_left == 1.0 and normal.texture_margin_top == 1.0
-			and normal.texture_margin_right == 1.0 and normal.texture_margin_bottom == 1.0,
-			"Button border margin must be 1 px")
-		var texture := normal.texture as ImageTexture
-		_expect(texture != null, "Button gradient texture missing")
-		if texture != null:
-			var image := texture.get_image()
-			_expect(image != null and image.get_width() == 3 and image.get_height() == 4,
-				"Button gradient image size differs")
-			if image != null:
-				_color_near(image.get_pixel(0, 0), "#9b7820", 1.0, "Button border colour")
-				_color_near(image.get_pixel(1, 1), "#f9f3e3", 1.0, "Button gradient top")
-				_color_near(image.get_pixel(1, 2), "#e9dcb9", 1.0, "Button gradient bottom")
+		_color_near(normal.bg_color, "#faf3e1", 1.0, "Button fill")
+		_expect(normal.corner_radius_top_left >= 22, "Button is not a pill")
 	for color_name: String in ["font_color", "font_hover_color", "font_pressed_color", "font_focus_color"]:
-		_color_near(theme.get_color(color_name, "Button"), "#2c221e", 1.0, "Button " + color_name)
-	var primary := theme.get_stylebox("normal", "PrimaryButton") as StyleBoxFlat
-	_expect(primary != null, "PrimaryButton style missing")
-	if primary != null:
-		_color_near(primary.bg_color, "#d4af37", 1.0, "PrimaryButton fill")
-		_check_border(primary, 1, "#9b7820", 1.0, "PrimaryButton")
-		_expect(primary.corner_radius_top_left == 4 and primary.corner_radius_top_right == 4
-			and primary.corner_radius_bottom_left == 4 and primary.corner_radius_bottom_right == 4,
-			"PrimaryButton corner radius differs")
-	_color_near(theme.get_color("font_color", "PrimaryButton"), "#2c221e", 1.0, "PrimaryButton font")
-
+		_color_near(theme.get_color(color_name, "Button"), "#2a1d0e", 1.0, "Button " + color_name)
+	_expect(theme.get_stylebox("normal", "PrimaryButton") is StyleBoxTexture, "PrimaryButton must be the red pill")
+	_color_near(theme.get_color("font_color", "PrimaryButton"), "#fff6e2", 1.0, "PrimaryButton font")
 
 func _check_divider(theme: Theme) -> void:
 	var line := theme.get_stylebox("separator", "HSeparator") as StyleBoxLine
@@ -121,7 +103,7 @@ func _panel_type(low_detail: bool) -> String:
 
 func _check_contrast(theme: Theme) -> void:
 	var text := theme.get_color("font_color", "Label")
-	_color_near(text, "#2c221e", 1.0, "body text colour")
+	_color_near(text, "#2a1d0e", 1.0, "body text colour")
 	var panel := theme.get_stylebox("panel", "GlassPanel") as StyleBoxFlat
 	if panel == null:
 		return

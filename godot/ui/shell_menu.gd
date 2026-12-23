@@ -23,7 +23,9 @@ func _init(owner_shell: Control) -> void:
 func menu_button(key: String, action: Callable) -> Button:
 	var button := Button.new()
 	button.text = tr(key)
-	button.custom_minimum_size.y = 44
+	button.custom_minimum_size = Vector2(120, 52)
+	button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	button.mouse_filter = Control.MOUSE_FILTER_PASS
 	button.pressed.connect(action)
 	return button
 

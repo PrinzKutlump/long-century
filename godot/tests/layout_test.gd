@@ -26,7 +26,7 @@ func _check_layout(target: Vector2i, text_scale: float) -> void:
 	shell.theme = shell.theme.duplicate()
 	shell.theme.default_font_size = roundi(shell.theme.default_font_size * text_scale)
 	viewport.add_child(shell)
-	var menu: Button = shell.get_node("Rail/Menu")
+	var menu: Button = shell.get_node("TopStrip/Gauges/Menu")
 	var close: Button = shell.get_node("Sheet/Body/Close")
 	var map: Control = shell.get_node("Map")
 	var sheet: Control = shell.get_node("Sheet")
@@ -40,10 +40,12 @@ func _check_layout(target: Vector2i, text_scale: float) -> void:
 	var chrome_share := (strip.size.x * strip.size.y + rail.size.x * rail.size.y) / (target.x * target.y)
 	var bounds := Rect2(Vector2.ZERO, Vector2(target))
 	var context := "%s at %d%% text" % [target, roundi(text_scale * 100.0)]
-	_expect(sheet.visible and map_share >= 0.55, context + ": map takes under 55%")
+	# The old game's pages lie over the whole map; the icon rail stays beside them.
+	_expect(sheet.visible and not sheet.get_global_rect().intersects(rail.get_global_rect()),
+		context + ": page covers the rail")
+	_expect(map_share >= 0.55, context + ": map takes under 55%")
 	_expect(chrome_share <= 0.15, context + ": chrome exceeds 15%")
-	_expect(not map.get_rect().intersects(sheet.get_rect()), context + ": map overlaps sheet")
-	_expect(menu.text == "Menu" and close.text == "Close", context + ": translations unavailable")
+	_expect(menu.tooltip_text == "Menu" and close.text == "Close", context + ": translations unavailable")
 	for button in [menu, close]:
 		_expect(button.size.x >= 44 and button.size.y >= 44, context + ": undersized touch target")
 	for control in [map, sheet, strip, rail, menu, close, shell.get_node("TopStrip/Gauges")]:

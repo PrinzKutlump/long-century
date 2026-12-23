@@ -47,10 +47,10 @@ func _check_shell(host: Node, target: Vector2i, text_scale: float) -> void:
 		viewport.free()
 		return
 	_check_buttons(host, pause, speeds, context + ": initial")
-	var map_rect := (shell.get_node("Map") as Control).get_global_rect()
+	var top := (shell.get_node("TopStrip") as Control).get_global_rect()
 	var bounds := Rect2(Vector2.ZERO, Vector2(target))
 	_expect(bounds.encloses(bar.get_global_rect()), context + ": speed bar overflows")
-	_expect(map_rect.encloses(bar.get_global_rect()), context + ": speed bar leaves the map")
+	_expect(top.encloses(bar.get_global_rect()), context + ": speed button leaves the top bar")
 	for button: Button in [pause, speeds[1], speeds[2], speeds[3]]:
 		_expect(button.size.x >= 44 and button.size.y >= 44, context + ": undersized speed button")
 
@@ -78,15 +78,13 @@ func _check_shell(host: Node, target: Vector2i, text_scale: float) -> void:
 	_expect((speeds[1] as Button).button_pressed, context + ": external speed 1 not mirrored")
 	_expect(not (speeds[2] as Button).button_pressed, context + ": external speed 2 not mirrored")
 	_expect(not (speeds[3] as Button).button_pressed, context + ": external speed 3 not mirrored")
-	var menu := shell.get_node("Rail/Menu") as Button
+	var menu := shell.get_node("TopStrip/Gauges/Menu") as Button
 	menu.pressed.emit()
 	await process_frame
 	var sheet := shell.get_node("Sheet") as Control
-	_expect(sheet.visible and not (shell.get_node("Map") as Control).get_global_rect().intersects(sheet.get_global_rect()),
-		context + ": sheet covers the map")
-	var open_map := (shell.get_node("Map") as Control).get_global_rect()
-	_expect(open_map.encloses(bar.get_global_rect()),
-		context + ": open sheet pushes the speed bar off the map")
+	var strip := (shell.get_node("TopStrip") as Control).get_global_rect()
+	_expect(sheet.visible and not strip.intersects(sheet.get_global_rect()), context + ": page covers the top bar")
+	_expect(strip.encloses(bar.get_global_rect()), context + ": open page pushes the speed button out of the bar")
 	viewport.free()
 
 

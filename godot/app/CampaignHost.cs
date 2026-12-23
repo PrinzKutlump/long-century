@@ -172,6 +172,22 @@ public partial class CampaignHost : Node
         return ClockResult(advanced, card);
     }
 
+    /// <summary>B595: the old game's red End button. Runs one month now; the clock is not changed.</summary>
+    public Dictionary EndMonth()
+    {
+        if (Js.Truthy(_state.G.Get("card"))) return ClockResult(false, true);
+        var advanced = Turn.AdvanceCampaign(_state, _state.T, headless: false) is not null;
+        if (advanced && _state.T > 0 && _state.T % 12 == 0)
+            Autosave();
+        var card = Js.Truthy(_state.G.Get("card"));
+        if (card)
+        {
+            _resumeAfterCard = !_clock.Paused;
+            _clock.Pause();
+        }
+        return ClockResult(advanced, card);
+    }
+
     private Dictionary ClockResult(bool advanced, bool card) => new()
     {
         ["advanced"] = advanced,

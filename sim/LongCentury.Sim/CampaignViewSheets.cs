@@ -47,7 +47,58 @@ internal static class CampaignViewSheets
             ["upperHouse"] = upper,
             ["movements"] = movements,
             ["govElect"] = government?.Get("elect"),
+            // B595: what the old Politics page showed beside each reform (src/ui3.js pgPol).
+            ["support"] = ReformGauges(state, country, Politics.ReformSupport),
+            ["pressure"] = ReformGauges(state, country, Politics.ReformPressure),
+            ["anger"] = Anger(state, country),
+            ["reforms"] = ReformRows(state, country),
         };
+    }
+
+    private static JsObject ReformGauges(State state, JsObject country, Func<State, JsObject, string, double> gauge) =>
+        new() { ["p"] = gauge(state, country, "p"), ["s"] = gauge(state, country, "s") };
+
+    private static List<object?> ReformRows(State state, JsObject country)
+    {
+        var rows = new List<object?>();
+        if (country.Get("reforms") is not JsObject current || country.Get("stat") is not JsObject) return rows;
+        var bargain = Js.Truthy(Politics.FranchiseConcession(state, country).Get("available"));
+        foreach (var item in Tables.List("REFORMS"))
+        {
+            var reform = (JsObject)item!;
+            var id = Js.Str(reform.Get("id"));
+            if (current.Get(id) is null) continue;
+            var verdict = Politics.CanReform(state, country, reform);
+            var can = Js.Truthy(verdict.Get("ok"));
+            var concession = !can && id == "vote" && bargain
+                && Js.Truthy(Politics.CanReform(state, country, reform, true).Get("ok"));
+            rows.Add(new JsObject
+            {
+                ["id"] = id,
+                ["kind"] = reform.Get("k"),
+                ["name"] = reform.Get("n"),
+                ["levels"] = Clone(reform.Get("lv")),
+                ["level"] = Js.Or0(current.Get(id)),
+                ["can"] = can || concession,
+                ["concession"] = concession,
+                ["why"] = can || concession ? "" : verdict.Get("why"),
+            });
+        }
+        return rows;
+    }
+
+    /// <summary>Population-weighted militancy of the nation's provinces (natFig in src/ui.js).</summary>
+    private static double Anger(State state, JsObject country)
+    {
+        double militancy = 0, people = 0;
+        foreach (var province in Helpers.ProvsOf(state, Js.Str(country.Get("tag"))))
+            foreach (var item in (List<object?>)province.Get("pops")!)
+            {
+                var pop = (JsObject)item!;
+                militancy += Js.Num(pop.Get("mil")) * Js.Num(pop.Get("n"));
+                people += Js.Num(pop.Get("n"));
+            }
+        return people > 0 ? militancy / people : 0;
     }
 
     private static JsObject ResearchBlock(State state, JsObject country)

@@ -267,7 +267,7 @@ func _show_page(page: String) -> bool:
 
 func _show_page_menu() -> bool:
 	_close_sheet()
-	return _press(_shell, "Rail/Menu")
+	return _press(_shell, "TopStrip/Gauges/Menu")
 
 
 func _close_sheet() -> void:

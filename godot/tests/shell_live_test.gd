@@ -58,7 +58,7 @@ func _check_month_13(shell: Node, host: Node) -> void:
 	var expected_money := _pounds(float(view["treasury"]))
 	if int(previous.get("month", -1)) == 12:
 		var sign_text := "+" if change >= 0 else "-"
-		expected_money += " (%s%s)" % [sign_text, _grouped(absi(change))]
+		expected_money += " (%s%s)" % [sign_text, _pounds(absi(change)).trim_prefix("£")]
 	_expect(treasury_label.text == expected_money,
 		"month 13 treasury differs: " + treasury_label.text + " != " + expected_money)
 
@@ -123,20 +123,17 @@ func _check_card_and_resume(shell: Node, host: Node) -> void:
 	_expect(int(host.call("GetCampaignView").get("month", -1)) == frozen + 1,
 		"month did not increase after choosing")
 
+## The old header's short form (moneyS in src/ui.js): £49k, £1.0k, £2.4M.
 func _pounds(amount: float) -> String:
-	var pounds := roundi(amount)
-	var sign_text := "-" if pounds < 0 else ""
-	return sign_text + str(tr("GN_FIGURE_MONEY")) % _grouped(absi(pounds))
-
-func _grouped(number: int) -> String:
-	var digits := str(number)
-	var grouped := ""
-	var count := digits.length()
-	for index in count:
-		if index > 0 and (count - index) % 3 == 0:
-			grouped += ","
-		grouped += digits[index]
-	return grouped
+	var value := absf(amount)
+	var out := str(roundi(value))
+	if value >= 1e6:
+		out = ("%.0f" if value >= 1e7 else "%.1f") % (value / 1e6) + "M"
+	elif value >= 1e4:
+		out = "%dk" % roundi(value / 1e3)
+	elif value >= 1e3:
+		out = "%.1fk" % (value / 1e3)
+	return ("-£" if amount < 0 and roundi(amount) != 0 else "£") + out
 
 func _expect(condition: bool, message: String) -> void:
 	if not condition:

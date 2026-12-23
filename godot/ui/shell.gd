@@ -1,8 +1,9 @@
 extends Control
 
 const RAIL_WIDTH := 56.0
-const STRIP_HEIGHT := 44.0
 const MAP_FRACTION := 0.55
+const PARCHMENT = preload("res://ui/parchment.gd")
+const CHROME = preload("res://ui/chrome.gd")
 const MAX_SHEET_WIDTH := 420.0
 const ENGLISH = preload("res://ui/strings.en.translation")
 const FLAG = preload("res://ui/nation_flag.gd")
@@ -31,7 +32,7 @@ var _decision_set_aside := false
 var _choice_error: Label
 var _order_notice: Label
 var _elapsed := 0.0
-var _speed_bar: HBoxContainer
+var _speed_bar: Control
 var _pause_button: Button
 var _speed_buttons: Dictionary = {}
 var _map: Node
@@ -40,6 +41,7 @@ var _province_id := ""
 var _menu: RefCounted
 var _audio: Node
 var _pending_cues: Dictionary = {}
+var _chrome: RefCounted
 
 signal campaign_choice_requested(option_id: String)
 
@@ -51,14 +53,18 @@ func _ready() -> void:
 	_audio.name = "AudioManager"
 	add_child(_audio)
 	_audio.call("set_level", AUDIO_MANAGER.LEVEL_MEDIUM)
-	$Rail/Menu.text = tr("UI_MENU")
 	$Sheet/Body/Close.text = tr("UI_CLOSE")
-	$TopStrip/Gauges/DateLabel.text = tr("UI_DATE")
-	$TopStrip/Gauges/TreasuryLabel.text = tr("UI_TREASURY")
+	_chrome = CHROME.new(self)
+	_chrome.more_button.pressed.connect(_toggle_campaign_menu)
+	_chrome.gear_button.pressed.connect(func(): _menu.open_settings_page())
+	_chrome.end_button.pressed.connect(end_month)
 	set_gauges(tr("UI_UNAVAILABLE"), tr("UI_UNAVAILABLE"))
 	_build_speed_bar()
 	_build_decision_button()
-	$Rail/Menu.pressed.connect(_toggle_campaign_menu)
+	$Sheet.draw.connect(_draw_sheet_paper)
+	$Sheet/Body.add_theme_constant_override("separation", 0)
+	$Sheet/Body/Scroll.scroll_deadzone = 10
+	$Sheet/Body/Scroll.vertical_scroll_mode = ScrollContainer.SCROLL_MODE_SHOW_NEVER
 	$Sheet/Body/Close.pressed.connect(func(): set_sheet_open(false))
 	resized.connect(_layout)
 	_layout()
@@ -91,28 +97,35 @@ func clock_step_now(seconds: float) -> Dictionary:
 		set_campaign_view(view)
 	return result
 
+## The old header had one "»" button; the three speeds drop under it while time runs.
 func _build_speed_bar() -> void:
-	_speed_bar = HBoxContainer.new()
+	_speed_bar = Control.new()
 	_speed_bar.name = "SpeedBar"
-	_speed_bar.add_theme_constant_override("separation", 4)
 	add_child(_speed_bar)
-	_pause_button = _clock_button("Pause", tr("CLK_PAUSE"))
+	_pause_button = _clock_button("Pause", "»", Vector2.ZERO)
 	_pause_button.toggle_mode = true
 	_pause_button.pressed.connect(_toggle_clock_pause)
 	var group := ButtonGroup.new()
 	for speed: int in SPEED_VALUES:
-		var button := _clock_button("Speed%d" % speed, tr("CLK_SPEED_%d" % speed))
+		var at := Vector2((speed - 3) * 48, 50)
+		var button := _clock_button("Speed%d" % speed, tr("CLK_SPEED_%d" % speed), at)
 		button.toggle_mode = true
 		button.button_group = group
 		button.pressed.connect(_set_clock_speed.bind(speed))
 		_speed_buttons[speed] = button
 	sync_clock_buttons()
 
-func _clock_button(node_name: String, caption: String) -> Button:
+func _clock_button(node_name: String, caption: String, at: Vector2) -> Button:
 	var button := Button.new()
 	button.name = node_name
 	button.text = caption
-	button.custom_minimum_size = Vector2(48, 44)
+	button.position = at
+	button.size = Vector2(44, 44)
+	button.add_theme_font_override("font", PARCHMENT.BOLD)
+	button.add_theme_font_size_override("font_size", 19 if node_name == "Pause" else 14)
+	var round_look := PARCHMENT.box(Color("#FAF3E1"), Color(PARCHMENT.LINE2, 0.75), 999, 1, 4)
+	var on_look := PARCHMENT.box(PARCHMENT.PANEL2, PARCHMENT.RED, 999, 1, 4)
+	PARCHMENT.style_button(button, round_look, PARCHMENT.INK, on_look if node_name != "Pause" else round_look)
 	_speed_bar.add_child(button)
 	return button
 
@@ -141,7 +154,11 @@ func sync_clock_buttons() -> void:
 	if host == null:
 		return
 	var state: Dictionary = host.call("ClockState")
-	_pause_button.button_pressed = bool(state.get("paused", true))
+	var paused := bool(state.get("paused", true))
+	_pause_button.button_pressed = paused
+	_pause_button.text = "»" if paused else "II"
+	for key: int in _speed_buttons:
+		(_speed_buttons[key] as Button).visible = not paused
 	var speed := int(state.get("speed", 1))
 	for key: int in _speed_buttons:
 		var button: Button = _speed_buttons[key]
@@ -160,7 +177,10 @@ func set_campaign_view(view: Dictionary) -> void:
 		_give_campaign_view(_campaign_page)
 	if is_instance_valid(_map) and _map.has_method("set_campaign_view"):
 		_map.call("set_campaign_view", view)
+		_chrome.frame_capital.call_deferred(view)
+	_chrome.announce(view, $TopStrip/Gauges/DateValue.text)
 	_refresh_province()
+	_layout()
 	if _has_pending_decision():
 		if (is_instance_valid(_event_card) and _event_card.visible) or not _decision_set_aside:
 			_show_campaign_decision()
@@ -187,19 +207,20 @@ func _set_flag() -> void:
 			formed = str(nation_formed)
 	$TopStrip/Gauges/Flag.texture = FLAG.texture_for(tag, formed)
 
+## The old "More" sheet: every page and the game menu as a grid of tiles.
 func _toggle_campaign_menu() -> void:
 	if $Sheet.visible:
 		set_sheet_open(false)
 		return
 	_clear_campaign_page()
-	var menu := VBoxContainer.new()
+	var menu := GridContainer.new()
+	menu.columns = 4
+	menu.add_theme_constant_override("h_separation", 8)
+	menu.add_theme_constant_override("v_separation", 8)
 	_campaign_page = menu
 	sheet_host.add_child(menu)
 	for page: String in PAGE_TABLE.ORDER:
-		var button := Button.new()
-		button.text = tr(PAGE_TABLE.PAGES[page]["label"])
-		button.custom_minimum_size.y = 44
-		button.pressed.connect(open_campaign_page.bind(page))
+		var button: Button = _menu.menu_button(PAGE_TABLE.PAGES[page]["label"], open_campaign_page.bind(page))
 		menu.add_child(button)
 	menu.add_child(_menu.menu_button("UI_SAVE", _menu.open_save_menu))
 	menu.add_child(_menu.menu_button("UI_SETTINGS", _menu.open_settings_page))
@@ -213,6 +234,7 @@ func open_campaign_page(page: String) -> void:
 	_clear_campaign_page()
 	var entry: Dictionary = PAGE_TABLE.PAGES[page]
 	_campaign_page = entry["script"].new()
+	_campaign_page.set_meta("page", page)
 	sheet_host.add_child(_campaign_page)
 	_wire_campaign_page(_campaign_page, str(entry["wire"]))
 	_give_campaign_view(_campaign_page)
@@ -224,6 +246,7 @@ func open_campaign_page(page: String) -> void:
 		_campaign_page.page_requested.connect(open_campaign_page)
 	if _campaign_page.has_signal("works_requested"):
 		_campaign_page.works_requested.connect(open_campaign_page.bind("works"))
+	$Sheet/Body/Scroll.scroll_vertical = 0
 	set_sheet_open(true)
 
 ## PLAY2c: gives a page the orders it needs; every order goes through the campaign host.
@@ -273,6 +296,7 @@ func _show_order_notice(text: String) -> void:
 		_order_notice.offset_right = -8
 		_order_notice.offset_top = 84
 		_order_notice.offset_bottom = 116
+		_order_notice.add_theme_stylebox_override("normal", PARCHMENT.box(PARCHMENT.PANEL, PARCHMENT.RED, 6))
 		add_child(_order_notice)
 	_order_notice.text = text
 	_order_notice.visible = true
@@ -411,15 +435,31 @@ func _has_pending_decision() -> bool:
 	var decision: Variant = _campaign_view.get("decision")
 	return decision is Dictionary and not (decision as Dictionary).is_empty()
 
+## The red button: one month now. An open card must be answered first.
+func end_month() -> void:
+	if _has_pending_decision():
+		_decision_set_aside = false
+		_show_campaign_decision()
+		return
+	var host := get_node_or_null("/root/CampaignHost")
+	if host == null:
+		return
+	var result: Dictionary = host.call("EndMonth")
+	_elapsed = 0.0
+	var view: Dictionary = result.get("view", {})
+	if not view.is_empty():
+		request_cue("tick")
+		set_campaign_view(view)
+
 func _build_decision_button() -> void:
 	_decision_button = Button.new()
 	_decision_button.name = "DecisionWaiting"
 	_decision_button.text = tr("PLAY3_DECISION_WAITING")
-	_decision_button.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	_decision_button.custom_minimum_size = Vector2(48, 44)
+	PARCHMENT.style_button(_decision_button, PARCHMENT.red_box(), PARCHMENT.CREAM)
+	_decision_button.size = Vector2(170, 44)
 	_decision_button.visible = false
 	_decision_button.pressed.connect(_open_waiting_decision)
-	$Rail.add_child(_decision_button)
+	add_child(_decision_button)
 
 func _set_decision_button(is_shown: bool) -> void:
 	if is_instance_valid(_decision_button):
@@ -453,22 +493,11 @@ func _set_gauges(previous_month: Variant, previous_treasury: Variant) -> void:
 	if previous_month != null and previous_treasury != null and int(previous_month) == month - 1:
 		var change := roundi(treasury) - roundi(float(previous_treasury))
 		var sign_text := "+" if change >= 0 else "-"
-		treasury_text += " (%s%s)" % [sign_text, _group_digits(str(absi(change)))]
+		treasury_text += " (%s%s)" % [sign_text, _pounds_text(absi(change)).trim_prefix("£")]
 	set_gauges(date_text, treasury_text)
 
 func _pounds_text(amount: float) -> String:
-	var pounds := roundi(amount)
-	var sign_text := "-" if pounds < 0 else ""
-	return sign_text + str(tr("GN_FIGURE_MONEY")) % _group_digits(str(absi(pounds)))
-
-func _group_digits(digits: String) -> String:
-	var grouped := ""
-	var count := digits.length()
-	for index in count:
-		if index > 0 and (count - index) % 3 == 0:
-			grouped += ","
-		grouped += digits[index]
-	return grouped
+	return _chrome.money_text(amount)
 
 func set_gauges(date_text: String, treasury_text: String) -> void:
 	$TopStrip/Gauges/DateValue.text = date_text
@@ -476,31 +505,71 @@ func set_gauges(date_text: String, treasury_text: String) -> void:
 
 func set_sheet_open(is_open: bool) -> void:
 	$Sheet.visible = is_open
+	if is_open and is_instance_valid(_chrome):
+		_chrome.close_stats()
 	_layout()
 
+## Old landscape frame: top bar at the right, icon rail at the left, pages over the whole map,
+## the province panel on the right.
 func _layout() -> void:
+	if _chrome == null:
+		return
 	var margins := _safe_margins()
 	var origin := Vector2(margins["left"], margins["top"])
 	var inner := Vector2(
 		maxf(0.0, size.x - margins["left"] - margins["right"]),
 		maxf(0.0, size.y - margins["top"] - margins["bottom"]))
-	var strip_height := maxf(STRIP_HEIGHT, $TopStrip.get_combined_minimum_size().y)
-	var rail_width := maxf(RAIL_WIDTH, $Rail.get_combined_minimum_size().x)
-	var body_height := maxf(0.0, inner.y - strip_height)
-	var sheet_width := minf(MAX_SHEET_WIDTH, maxf(0.0, floorf(inner.x * (1.0 - MAP_FRACTION) - rail_width)))
-	var visible_sheet_width := sheet_width if $Sheet.visible else 0.0
-	$TopStrip.position = origin
-	$TopStrip.size = Vector2(inner.x, strip_height)
-	$Rail.position = origin + Vector2(0, strip_height)
-	$Rail.size = Vector2(rail_width, $Rail.get_combined_minimum_size().y)
-	$Map.position = origin + Vector2(rail_width, strip_height)
-	$Map.size = Vector2(maxf(0.0, inner.x - rail_width - visible_sheet_width), body_height)
-	$Sheet.position = origin + Vector2(inner.x - sheet_width, strip_height)
-	$Sheet.size = Vector2(sheet_width, body_height)
+	var top: float = CHROME.TOP_HEIGHT
+	var is_page: bool = $Sheet.visible and not is_instance_valid(_province_page)
+	var is_panel: bool = $Sheet.visible and is_instance_valid(_province_page)
+	var bar_width: float = _chrome.layout_top(is_page, _speed_bar)
+	$TopStrip.position = origin + Vector2(inner.x - bar_width, 0)
+	$TopStrip.size = Vector2(bar_width, top)
 	if is_instance_valid(_speed_bar):
-		var bar_size := _speed_bar.get_combined_minimum_size()
-		_speed_bar.size = bar_size
-		_speed_bar.position = $Map.position + Vector2(8, maxf(0.0, $Map.size.y - bar_size.y - 8))
+		_speed_bar.position = _chrome.speed_slot(is_page)
+		_speed_bar.size = Vector2(44, 44)
+	var rail_y := maxf(top + 1.0, floorf((inner.y - CHROME.RAIL_HEIGHT) / 2.0))
+	$Rail.position = origin + Vector2(CHROME.RAIL_X, rail_y)
+	$Rail.size = Vector2(48, CHROME.RAIL_HEIGHT)
+	var panel_width := minf(MAX_SHEET_WIDTH, maxf(0.0, floorf(inner.x * (1.0 - MAP_FRACTION) - RAIL_WIDTH) - 4))
+	$Map.position = origin + Vector2(RAIL_WIDTH, top)
+	$Map.size = Vector2(maxf(0.0, inner.x - RAIL_WIDTH - (panel_width + 4 if is_panel else 0.0)), inner.y - top)
+	_chrome.ticker.visible = is_page
+	_chrome.ticker.position = origin + Vector2(RAIL_WIDTH, top)
+	_chrome.ticker.size = Vector2(inner.x - RAIL_WIDTH, CHROME.TICKER_HEIGHT)
+	if is_panel:
+		$Sheet.position = origin + Vector2(inner.x - panel_width - 4, top + 4)
+		$Sheet.size = Vector2(panel_width, inner.y - top - 8)
+	else:
+		var below: float = top + CHROME.TICKER_HEIGHT
+		$Sheet.position = origin + Vector2(RAIL_WIDTH, below)
+		$Sheet.size = Vector2(inner.x - RAIL_WIDTH, inner.y - below)
+	_style_sheet(is_panel)
+	$Sheet/Body/Close.visible = is_panel or (is_instance_valid(_campaign_page) and _campaign_page is GridContainer)
+	_chrome.map_buttons.visible = not is_page and _map != null
+	_chrome.map_buttons.position = Vector2($Map.position.x + $Map.size.x - 52, origin.y + 52)
+	_chrome.map_buttons.size = Vector2(44, 274)
+	if is_page or is_panel:
+		_chrome.toast.visible = false
+	_chrome.toast.position = Vector2($Map.position.x + $Map.size.x - 290, origin.y + 50)
+	if is_instance_valid(_decision_button):
+		_decision_button.position = Vector2($Map.position.x + 8, $Map.position.y + $Map.size.y - 52)
+	var page := str(_campaign_page.get_meta("page", "")) if is_instance_valid(_campaign_page) else ""
+	_chrome.highlight(page if is_page else "")
+
+func _style_sheet(is_panel: bool) -> void:
+	var look: StyleBoxFlat
+	if is_panel:
+		look = PARCHMENT.box(PARCHMENT.PANEL, PARCHMENT.LINE2, 12, 1, 10)
+		look.border_width_left = 3
+		PARCHMENT.padded(look, 10, 6)
+	else:
+		look = PARCHMENT.box(PARCHMENT.BG)
+		PARCHMENT.padded(look, 10, 0)
+	$Sheet.add_theme_stylebox_override("panel", look)
+
+func _draw_sheet_paper() -> void:
+	$Sheet.draw_texture_rect(PARCHMENT.PAPER, Rect2(Vector2.ZERO, $Sheet.size), true)
 
 func _safe_margins() -> Dictionary:
 	if not OS.has_feature("mobile"):

@@ -17,27 +17,19 @@ map_scene = ExtResource("3")
 
 [node name="TopStrip" type="PanelContainer" parent="."]
 
-[node name="Gauges" type="HBoxContainer" parent="TopStrip"]
-alignment = 1
-theme_override_constants/separation = 16
+[node name="Gauges" type="Control" parent="TopStrip"]
 
 [node name="Flag" type="TextureRect" parent="TopStrip/Gauges"]
-custom_minimum_size = Vector2(45, 30)
 expand_mode = 1
-stretch_mode = 5
-
-[node name="DateLabel" type="Label" parent="TopStrip/Gauges"]
+stretch_mode = 6
 
 [node name="DateValue" type="Label" parent="TopStrip/Gauges"]
 
-[node name="TreasuryLabel" type="Label" parent="TopStrip/Gauges"]
-
 [node name="TreasuryValue" type="Label" parent="TopStrip/Gauges"]
 
-[node name="Rail" type="VBoxContainer" parent="."]
+[node name="Rail" type="PanelContainer" parent="."]
 
-[node name="Menu" type="Button" parent="Rail"]
-custom_minimum_size = Vector2(48, 44)
+[node name="Items" type="VBoxContainer" parent="Rail"]
 
 [node name="Map" type="SubViewportContainer" parent="."]
 stretch = true

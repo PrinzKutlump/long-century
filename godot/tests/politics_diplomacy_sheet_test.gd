@@ -46,7 +46,11 @@ func _check_layout(target: Vector2i, text_scale: float, fixture: Dictionary) -> 
 	var diplomacy := DIPLOMACY_SHEET.new()
 	shell.sheet_host.add_child(politics)
 	shell.sheet_host.add_child(diplomacy)
-	politics.set_campaign_view(fixture)
+	var with_rows: Dictionary = fixture.duplicate(true)
+	with_rows["politics"]["reforms"] = [{"id": "vote", "kind": "p", "name": "Franchise", "can": false,
+		"why": "", "level": int(fixture["nation"]["reforms"]["vote"]),
+		"levels": ["Landed", "Wealth-weighted", "Universal male", "Universal"]}]
+	politics.set_campaign_view(with_rows)
 	diplomacy.set_campaign_view(fixture)
 	await process_frame
 	await process_frame
@@ -60,11 +64,11 @@ func _check_layout(target: Vector2i, text_scale: float, fixture: Dictionary) -> 
 	for page: Control in [politics, diplomacy]:
 		for control: Control in _controls(page):
 			_expect(control.get_global_rect().end.x <= sheet.get_global_rect().end.x, context + ": " + control.name)
-	_expect(_has_line(politics, "Next election: %d months" % int(nation["elect"])), context + ": election month")
+	_expect(_has_line(politics, "%d months" % int(nation["elect"])), context + ": election month")
 	_expect(_has_line(politics, "Support in the chamber: %d%%" % chamber), context + ": chamber support")
-	_expect(_has_line(politics, "Conservative: %d%%" % floori(float(nation["lastVote"]["CON"]) * 100.0 + 0.5)),
+	_expect(_has_line(politics, "Conservative %d%%" % floori(float(nation["lastVote"]["CON"]) * 100.0 + 0.5)),
 		context + ": last election share")
-	_expect(_has_line(politics, "Franchise: %s" % franchise[int(nation["reforms"]["vote"])]), context + ": franchise")
+	_expect(_reform_level(politics, "vote") == franchise[int(nation["reforms"]["vote"])], context + ": franchise")
 	_expect(_has_line(diplomacy, "Infamy: %.1f of 25" % float(nation["infamy"])), context + ": infamy")
 	_expect(_has_line(politics, "No movement threatens the state."), context + ": movements")
 	_expect(_has_text(diplomacy, "NED: %d · Their rating: %d" % [int(facts["NED"]["rel"]), int(facts["NED"]["relBack"])]),
@@ -74,7 +78,7 @@ func _check_layout(target: Vector2i, text_scale: float, fixture: Dictionary) -> 
 	_expect(_has_line(diplomacy, "Causes for war"), context + ": causes section")
 
 	politics.set_campaign_view({})
-	_expect(not _has_line(politics, "Next election: 39 months"), context + ": stale values")
+	_expect(not _has_line(politics, "39 months"), context + ": stale values")
 	viewport.queue_free()
 
 
@@ -101,7 +105,7 @@ func _check_modernisation_orders() -> void:
 		sent.append(command.duplicate())
 		return {"ok": true, "txt": "Modernisation order accepted."}
 	politics.set_campaign_view({"nation": nation, "politics": {}})
-	_expect(_has_line(politics, "Modernisation: 10% of 100"), "modernisation progress")
+	_expect(_has_line(politics, "Progress: 10%"), "modernisation progress")
 	_expect(_has_line(politics, "Research points: 200"), "modernisation points")
 	_expect(_has_text(politics, "Not enough research points."), "disabled reform reason")
 	_find_button(politics, "Enact").pressed.emit()
@@ -171,7 +175,16 @@ func _has_line(page: Control, value: String) -> bool:
 	for control: Control in _controls(page):
 		if control is Label and (control as Label).text == value:
 			return true
+		if control.has_meta("plain") and str(control.get_meta("plain")) == value:
+			return true
 	return false
+
+
+func _reform_level(page: Control, id: String) -> String:
+	var row := page.find_child("Reform_" + id, true, false)
+	if row == null:
+		return ""
+	return (row.find_child("Detail", true, false) as Label).text
 
 
 func _has_text(page: Control, fragment: String) -> bool:
