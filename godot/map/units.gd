@@ -14,6 +14,14 @@ var _provinces: Array
 var _centres := {}
 var _colours := {}
 var _pieces: Array[Dictionary] = []
+# Owner (23 Dec 2026): pieces keep a steady on-screen size. TARGET_PX is the width of a
+# piece on screen; the map-space scale is that target divided by the zoom, capped to
+# [MIN_SCALE, MAX_SCALE] so a far-zoomed-in map never shows giant pieces.
+const TARGET_PX := 18.0
+const BASE_WIDTH := 20.0
+const MIN_SCALE := 0.05
+const MAX_SCALE := 2.0
+var _zoom := 1.0
 
 
 func setup(picker: RefCounted, provinces: Array, palette: Array) -> void:
@@ -25,6 +33,17 @@ func setup(picker: RefCounted, provinces: Array, palette: Array) -> void:
 			_centres[location] = Vector2i(int(province.centre[0]), int(province.centre[1]))
 		if province.owner_tag != "":
 			_colours[province.owner_tag] = Color.html(palette[int(province.owner)])
+
+
+func set_zoom(zoom: float) -> void:
+	if is_equal_approx(zoom, _zoom):
+		return
+	_zoom = maxf(zoom, 0.0001)
+	queue_redraw()
+
+
+func piece_scale() -> float:
+	return clampf(TARGET_PX / (BASE_WIDTH * _zoom), MIN_SCALE, MAX_SCALE)
 
 
 func set_campaign_view(view: Dictionary) -> void:
@@ -105,7 +124,7 @@ func _available(point: Vector2i, occupied: Array[Vector2i]) -> bool:
 
 func _draw() -> void:
 	for piece in _pieces:
-		draw_set_transform(Vector2(piece.anchor))
+		draw_set_transform(Vector2(piece.anchor), 0.0, Vector2.ONE * piece_scale())
 		var paint: Color = piece.colour
 		if piece.naval:
 			draw_colored_polygon(_hull, OUTLINE)

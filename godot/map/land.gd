@@ -260,13 +260,16 @@ func _draw() -> void:
 func _draw_labels() -> void:
 	if not labels_on:
 		return
+	# Owner (23 Dec 2026): text was sized in map units and then scaled up, so it went soft.
+	# Labels are now drawn in screen (canvas) space at their real pixel size, so they stay crisp.
 	var font := ThemeDB.fallback_font
-	var zoom := 1.0 / line_scale
+	var to_canvas := get_global_transform()
+	draw_set_transform_matrix(to_canvas.affine_inverse())
 	var placed: Array[Rect2] = []
 	for kind in [1, 0]:
 		if kind == 0 and detail < PROVINCE_LABEL_DETAIL:
 			continue
-		var font_size := roundi((NATION_PX if kind == 1 else PROVINCE_PX) / zoom)
+		var font_size := roundi(NATION_PX if kind == 1 else PROVINCE_PX)
 		if not width_cache.has(font_size):
 			var widths := []
 			for label in labels:
@@ -279,17 +282,16 @@ func _draw_labels() -> void:
 				continue
 			var text: String = label.t
 			var width: float = widths[index]
-			var at := Vector2(float(label.x), float(label.y))
+			var at: Vector2 = to_canvas * Vector2(float(label.x), float(label.y))
 			var box := Rect2(Vector2(at.x - width * 0.5, at.y - font_size), Vector2(width, font_size * 1.2))
-			var screen_box := Rect2(box.position * zoom, box.size * zoom)
 			var clash := false
 			for other in placed:
-				if other.intersects(screen_box):
+				if other.intersects(box):
 					clash = true
 					break
 			if clash:
 				continue
-			placed.append(screen_box)
+			placed.append(box)
 			var baseline := Vector2(at.x - width * 0.5, at.y + font_size * 0.35)
 			draw_string_outline(font, baseline, text, HORIZONTAL_ALIGNMENT_LEFT, -1, font_size, 3, HALO)
 			draw_string(font, baseline, text, HORIZONTAL_ALIGNMENT_LEFT, -1, font_size, INK)

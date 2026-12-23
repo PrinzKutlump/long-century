@@ -268,6 +268,7 @@ func _retint() -> void:
 func _show_zoom() -> void:
 	map_rect.scale = Vector2.ONE * zoom
 	land.set_zoom(zoom, fit_scale)
+	units.set_zoom(zoom)
 	if overview_ready:
 		overview.visible = zoom < fit_scale * OVERVIEW_DETAIL
 		land.set_overview_active(overview.visible)

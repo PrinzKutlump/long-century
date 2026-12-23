@@ -138,7 +138,19 @@ public partial class CampaignHost : Node
     /// <summary>Canonical month-0 core hash, checked against the JS dump by the headless test.</summary>
     public string GetCoreHash() => Canon.Sha256(_state.CoreText());
 
-    public Dictionary GetCampaignView() => AsDictionary(_campaign.View());
+    public Dictionary GetCampaignView()
+    {
+        // Owner (23 Dec 2026): screens show nation names, not tags. The names ride in the view.
+        var view = AsDictionary(_campaign.View());
+        var names = new Dictionary();
+        foreach (var row in ListNations())
+        {
+            var nation = (Dictionary)row;
+            names[nation["tag"]] = nation["name"];
+        }
+        view["nationNames"] = names;
+        return view;
+    }
 
     /// <summary>CLK2b: current speed and paused flag of the UI clock.</summary>
     public Dictionary ClockState() => new() { ["speed"] = _clock.Speed, ["paused"] = _clock.Paused };
