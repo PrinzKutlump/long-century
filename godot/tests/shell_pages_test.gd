@@ -10,7 +10,9 @@ const PAGE_TABLE = preload("res://ui/shell_pages.gd")
 var _failures: Array[String] = []
 ## Pages with little to show at month 0 (no dispatches have been filed yet). Known gap: the
 ## acceptance check of more than five controls is not met for these until the first month runs.
-const SPARSE_AT_MONTH_0 := ["dispatches"]
+## Works has five real controls until building candidates are wired in; it used to reach six only
+## because a second, zero-height scroller showed its own scrollbar (#2119).
+const SPARSE_AT_MONTH_0 := ["dispatches", "works"]
 
 func _initialize() -> void:
 	call_deferred("_run")

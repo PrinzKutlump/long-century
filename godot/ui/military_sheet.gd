@@ -258,5 +258,7 @@ func _add_row(title: String, value: String) -> void:
 	var number := Label.new()
 	number.text = value
 	number.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	number.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	number.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 	row.add_child(number)
 	add_child(row)
