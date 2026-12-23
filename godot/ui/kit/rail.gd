@@ -34,9 +34,11 @@ func select(id: String) -> void:
 		(_buttons[key] as Button).set_pressed_no_signal(key == id)
 
 
-## A short screen (640x360) shrinks the items, never under the touch size.
+## A short screen (640x360) closes the gaps and shrinks the items, never under the touch size.
 func fit(height: float) -> void:
-	var gap := get_theme_constant("separation")
+	var roomy := height >= ITEMS.size() * T.RAIL_STEP
+	var gap := T.RAIL_STEP - int(T.RAIL_ITEM.y) if roomy else 4
+	add_theme_constant_override("separation", gap)
 	var item := clampf(floorf(height / ITEMS.size()) - gap, T.TOUCH, T.RAIL_ITEM.y)
 	for button: Button in _buttons.values():
 		button.custom_minimum_size.y = item

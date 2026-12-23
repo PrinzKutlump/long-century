@@ -21,6 +21,21 @@ public sealed class CampaignViewSheetsTests(ITestOutputHelper output)
     }
 
     [Fact]
+    public void Trend_lists_the_players_yearly_history_and_leaves_gaps_out()
+    {
+        var state = State.NewGame(7);
+        state.G["hist"] = new JsObject
+        {
+            ["n"] = new JsObject
+            {
+                [state.Player!] = new JsObject { ["pop"] = new List<object?> { null, 10.0, 11.0 } },
+            },
+        };
+        var trend = (JsObject)new CommandBridge(state).View()["trend"]!;
+        Assert.Equal(new List<object?> { 10.0, 11.0 }, (List<object?>)trend["pop"]!);
+    }
+
+    [Fact]
     public void NewGameViewPublishesFixtureBlocksAndLeavesStateUntouched()
     {
         var state = State.NewGame(7);

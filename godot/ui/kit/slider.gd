@@ -42,8 +42,8 @@ func _init(id: String = "Rate", maximum: int = 100) -> void:
 	head.add_child(_money)
 	var line := PARTS.row()
 	box.add_child(line)
-	_minus = PARTS.button("−", "Flat", id + "Minus")
-	_plus = PARTS.button("+", "Flat", id + "Plus")
+	_minus = PARTS.button("−", "", id + "Minus")
+	_plus = PARTS.button("+", "", id + "Plus")
 	slider = DRAG.new()
 	slider.name = id + "Slider"
 	slider.max_value = maximum

@@ -3,6 +3,7 @@ extends RefCounted
 
 const T = preload("res://ui/kit/tokens.gd")
 const BAR = preload("res://ui/kit/bar.gd")
+const SPARK = preload("res://ui/kit/spark.gd")
 
 
 static func label(text: String, variation: String = "", node_name: String = "", wrap: bool = false) -> Label:
@@ -54,21 +55,25 @@ static func row(separation: int = T.GAP) -> HBoxContainer:
 	return out
 
 
-## Label, big figure and one short note. Returns the card; "Name", "Figure" and "Note" are inside it.
+## Label, big figure, trend line and one short note, in a sunken well. "Name", "Figure", "Trend" and
+## "Note" are inside it.
 static func stat_tile(node_name: String, title: String, figure: String, note: String = "") -> PanelContainer:
 	var tile := card(node_name)
+	tile.theme_type_variation = "Well"
 	var box := column(0)
 	tile.add_child(box)
 	box.add_child(label(title, "Muted", "Name"))
 	var value := label(figure, "Figure", "Figure", true)
 	box.add_child(value)
+	box.add_child(SPARK.new())
 	var line := label(note, "Muted", "Note", true)
 	line.visible = not note.is_empty()
 	box.add_child(line)
 	return tile
 
 
-static func set_tile(tile: Control, figure: String, note: String = "") -> void:
+static func set_tile(tile: Control, figure: String, note: String = "", trend: Array = []) -> void:
+	tile.find_child("Trend", true, false).set("values", trend)
 	(tile.find_child("Figure", true, false) as Label).text = figure
 	var line := tile.find_child("Note", true, false) as Label
 	line.text = note

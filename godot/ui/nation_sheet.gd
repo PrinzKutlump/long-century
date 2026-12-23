@@ -159,7 +159,11 @@ func _summary(nation: Dictionary, stats: Dictionary, fresh: bool) -> void:
 		["WarExhaustion", "NATION_WAR_EXHAUSTION", tr("NATION_PART_OF") % [floori(float(nation.get("we", 0)) + 0.5), 100]],
 		["Infamy", "NATION_INFAMY", tr("NATION_DECIMAL_PART_OF") % [float(nation.get("infamy", 0)), 25]],
 	]
-	_tiles("Tiles", tiles, fresh)
+	# Trend lines only where the campaign keeps a history: yearly people, income and rank.
+	var trend: Dictionary = _view.get("trend", {})
+	var lines := {"People": trend.get("pop", []), "AnnualIncome": trend.get("inc", []),
+		"Rank": (trend.get("rank", []) as Array).map(func(place): return -float(place))}  # up is better
+	_tiles("Tiles", tiles, fresh, lines)
 
 
 func _taxes(nation: Dictionary, stats: Dictionary, fresh: bool) -> void:
@@ -240,7 +244,7 @@ func _no_orders(fresh: bool) -> void:
 
 
 ## rows: [[node_name, title_key, figure, note?], ...], two tiles across.
-func _tiles(group: String, rows: Array, fresh: bool) -> void:
+func _tiles(group: String, rows: Array, fresh: bool, lines: Dictionary = {}) -> void:
 	var grid := _body.get_node_or_null(group) as GridContainer
 	if grid == null:
 		grid = GridContainer.new()
@@ -252,7 +256,8 @@ func _tiles(group: String, rows: Array, fresh: bool) -> void:
 		for row: Array in rows:
 			grid.add_child(PARTS.stat_tile(row[0], tr(row[1]), ""))
 	for row: Array in rows:
-		PARTS.set_tile(grid.get_node(row[0] as String), row[2], row[3] if row.size() > 3 else "")
+		PARTS.set_tile(grid.get_node(row[0] as String), row[2], row[3] if row.size() > 3 else "",
+			lines.get(row[0], []))
 
 
 func _rate(item: String, node_name: String, title: String, percent: int, effect: String, maximum: int = 100) -> void:

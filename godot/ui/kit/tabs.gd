@@ -11,15 +11,9 @@ var _buttons := {}
 
 
 func _init() -> void:
-	theme_type_variation = "Card"
+	theme_type_variation = "Tray"
 	_row = PARTS.row(2)
 	add_child(_row)
-
-
-func _ready() -> void:
-	var tight := get_theme_stylebox("panel").duplicate() as StyleBox
-	tight.set_content_margin_all(4)
-	add_theme_stylebox_override("panel", tight)
 
 
 ## items: [[id, caption, node_name], ...]

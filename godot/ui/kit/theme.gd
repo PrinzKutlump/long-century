@@ -1,6 +1,6 @@
 extends RefCounted
-## The Night atlas Theme, built from tokens.gd. Type variations: Primary, Tab, Rail, Flat (Button);
-## Card, Well, Chip (PanelContainer); Title, Muted, Small, Figure, Good, Bad (Label).
+## The Night atlas Theme, built from tokens.gd. Type variations: Primary, Tab, Rail (Button);
+## Card, Well, Tray, Chip (PanelContainer); Title, Muted, Small, Figure, Good, Bad (Label).
 
 const T = preload("res://ui/kit/tokens.gd")
 const SLAB = preload("res://ui/kit/slab.gd")
@@ -18,11 +18,11 @@ static func build(font_size: int = T.SIZE_BODY) -> Theme:
 	_label(theme, "Figure", T.BOLD_FONT, roundi(T.SIZE_FIGURE * scale), T.INK)
 	_label(theme, "Good", T.BOLD_FONT, roundi(T.SIZE_BODY * scale), T.GOOD)
 	_label(theme, "Bad", T.BOLD_FONT, roundi(T.SIZE_BODY * scale), T.BAD)
-	# Sliders, number tiles and tabs keep their first look until the owner has picked theirs.
-	_button(theme, "Flat", T.CARD2, T.INK)
-	_button(theme, "Tab", Color.TRANSPARENT, T.INK)
+	# Tabs: a raised gold key in a dark sunken tray (owner's card, 23 Dec 2026).
+	_button(theme, "Tab", Color.TRANSPARENT, T.MUT)
 	for state in ["pressed", "hover_pressed"]:
-		theme.set_stylebox(state, "Tab", box(T.ACC, T.RADIUS))
+		theme.set_stylebox(state, "Tab", _slab(T.GOLD_STOPS, T.GOLD_UNDER, T.RADIUS, T.BUTTON_DEPTH, 0, 6))
+	_panel(theme, "Tray", box(T.TRAY, T.RADIUS, 4))
 	_slab_button(theme, "Button", T.NAVY_STOPS, T.NAVY_UNDER, T.INK)
 	_slab_button(theme, "Primary", T.GOLD_STOPS, T.GOLD_UNDER, T.ACC_INK)
 	_slab_button(theme, "Rail", T.PANEL_STOPS, T.PANEL_UNDER, T.INK)
@@ -35,13 +35,13 @@ static func build(font_size: int = T.SIZE_BODY) -> Theme:
 	# Four tabs must fit the narrow panel of a 640 wide screen.
 	theme.set_font_size("font_size", "Tab", roundi((T.SIZE_BODY - 1) * scale))
 	for state in ["normal", "hover", "pressed", "hover_pressed"]:
-		var tight := (theme.get_stylebox(state, "Tab") as StyleBoxFlat).duplicate() as StyleBoxFlat
+		var tight := theme.get_stylebox(state, "Tab").duplicate() as StyleBox
 		tight.content_margin_left = 2
 		tight.content_margin_right = 2
 		theme.set_stylebox(state, "Tab", tight)
 	theme.set_font_size("font_size", "Rail", roundi(T.SIZE_LABEL * scale))
 	theme.set_stylebox("panel", "PanelContainer", _slab(T.PANEL_STOPS, T.PANEL_UNDER, T.RADIUS_PANEL, T.PANEL_DEPTH, 0, T.PAD))
-	_panel(theme, "Card", box(T.CARD, T.RADIUS, T.PAD))
+	_panel(theme, "Card", well())
 	_panel(theme, "Well", well())
 	_panel(theme, "Chip", _slab(T.PANEL_STOPS, T.PANEL_UNDER, T.RADIUS_PANEL, T.PANEL_DEPTH, 0, 6))
 	var line := StyleBoxLine.new()
@@ -158,7 +158,7 @@ static func _knob() -> ImageTexture:
 	for y in T.KNOB:
 		for x in T.KNOB:
 			var d := Vector2(x + 0.5, y + 0.5).distance_to(centre)
-			var colour: Color = Color.WHITE if d < T.KNOB / 2.0 - 3.5 else T.ACC
+			var colour: Color = T.KNOB_FACE.lerp(Color.WHITE, clampf(1.0 - Vector2(x, y).distance_to(centre * 0.7) / T.KNOB, 0.0, 1.0)) if d < T.KNOB / 2.0 - 3.5 else T.ACC
 			colour.a = clampf(T.KNOB / 2.0 - d, 0.0, 1.0)
 			image.set_pixel(x, y, colour)
 	return ImageTexture.create_from_image(image)

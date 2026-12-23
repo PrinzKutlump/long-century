@@ -63,6 +63,8 @@ func _ready() -> void:
 	page.add_child(tiles)
 	tiles.add_child(PARTS.stat_tile("People", "People", "25.4M", "growing"))
 	tiles.add_child(PARTS.stat_tile("Army", "Army", "120k", "12 brigades"))
+	PARTS.set_tile(tiles.get_node("People"), "25.4M", "growing", [21.0, 22.0, 22.0, 23.5, 24.1, 25.4])
+	PARTS.set_tile(tiles.get_node("Army"), "120k", "no history yet, no line")
 	page.add_child(PARTS.bar(0.63, T.ACC, "Bar"))
 	var markers := PARTS.row()
 	page.add_child(markers)
