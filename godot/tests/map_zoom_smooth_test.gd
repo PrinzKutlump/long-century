@@ -9,6 +9,10 @@ var _failures := 0
 
 
 func _initialize() -> void:
+	# A script error stops _run before it can quit; without this the run never ends (it stalled CI).
+	create_timer(60.0).timeout.connect(func() -> void:
+		push_error("timed out")
+		quit(1))
 	call_deferred("_run")
 
 
