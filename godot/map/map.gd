@@ -45,6 +45,7 @@ var zoom := 1.0
 var fit_scale := 1.0
 var last_screen := Vector2.ZERO
 # Test-build readout for the A56 phone test (GD5): selected province and frame rate.
+const SHOW_READOUT := false
 var readout := Label.new()
 var selected_tag := ""
 var worst_frame_ms := 0.0
@@ -102,7 +103,9 @@ func _ready() -> void:
 		static_map_bytes += 2048 * 1334 * 3  # overview ID picture, RGB at half width
 	get_viewport().size_changed.connect(_on_resize)
 	_fit()
-	if OS.is_debug_build():
+	# Owner (23 Dec 2026): the fps / worst-ms readout is hidden by default, even in test builds.
+	# It appears only when SHOW_READOUT is set; a Settings switch for it is a later ticket.
+	if OS.is_debug_build() and SHOW_READOUT:
 		var layer := CanvasLayer.new()
 		readout.position = Vector2(12, 8)
 		readout.add_theme_font_size_override("font_size", 18)

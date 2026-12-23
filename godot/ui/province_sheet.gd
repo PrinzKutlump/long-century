@@ -82,6 +82,8 @@ func _add_row(key: String, label_key: String, value: String, rows: Array) -> voi
 	button.name = "Stat" + key
 	button.text = text
 	button.alignment = HORIZONTAL_ALIGNMENT_LEFT
+	# Owner (23 Dec 2026): facts with a breakdown look like text, not buttons. The tap target stays.
+	button.flat = true
 	button.custom_minimum_size = MIN_TOUCH
 	button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	button.pressed.connect(_open_breakdown.bind(tr(label_key), rows, button))
