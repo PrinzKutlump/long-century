@@ -105,7 +105,7 @@ jobs:
           for t in godot/tests/*_test.gd godot/tests/test_*.gd; do
             [ -f "$t" ] || continue
             echo "== $t"
-            godot --headless --path godot --script "res://tests/$(basename "$t")" > "$RUNNER_TEMP/t.log" 2>&1 || { echo "FAILED $t"; fail=1; }
+            timeout 120 godot --headless --path godot --script "res://tests/$(basename "$t")" > "$RUNNER_TEMP/t.log" 2>&1 || { echo "FAILED $t"; fail=1; }
             tail -3 "$RUNNER_TEMP/t.log"
           done
           exit $fail
