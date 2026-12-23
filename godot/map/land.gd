@@ -421,9 +421,16 @@ func _draw_labels(node: Node2D) -> void:
 		var font: Font = NAMES.nation_font() if name.nation else NAMES.PROVINCE_FONT
 		var size: int = name.size
 		var lines: PackedStringArray = name.lines
+		var top := rect.position.y
+		if name.flag != null:
+			var box: Vector2 = name.flag_size
+			var flag := Rect2(Vector2(rect.get_center().x - box.x * 0.5, top).round(), box)
+			node.draw_rect(flag.grow(1.0), LOOK.NAME_FLAG_EDGE)
+			node.draw_texture_rect(name.flag, flag, false)
+			top += box.y + LOOK.NAME_FLAG_GAP
 		for row in lines.size():
 			var width := font.get_string_size(lines[row], HORIZONTAL_ALIGNMENT_LEFT, -1, size).x
-			var baseline := Vector2(rect.get_center().x - width * 0.5, rect.position.y + (row + 0.8) * size * NAMES.LINE_HEIGHT)
+			var baseline := Vector2(rect.get_center().x - width * 0.5, top + (row + 0.8) * size * NAMES.LINE_HEIGHT)
 			node.draw_string_outline(font, baseline, lines[row], HORIZONTAL_ALIGNMENT_LEFT, -1, size, LOOK.NAME_HALO_SIZE,
 				LOOK.NAME_HALO)
 			node.draw_string(font, baseline, lines[row], HORIZONTAL_ALIGNMENT_LEFT, -1, size,

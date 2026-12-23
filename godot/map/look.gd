@@ -34,6 +34,9 @@ const NAME := Color("#f4ecd8")
 const PROVINCE_NAME := Color("#e4dccb")
 const NAME_HALO := Color(0.051, 0.078, 0.102, 0.92)
 const NAME_HALO_SIZE := 4
+const NAME_FLAG := Vector2(24, 16)  # the flag above each nation name (owner, 23 Dec)
+const NAME_FLAG_GAP := 2.0
+const NAME_FLAG_EDGE := Color(0.02, 0.03, 0.05, 0.8)
 
 # Army and fleet counters.
 const COUNTER_EDGE := Color(1, 1, 1, 0.75)

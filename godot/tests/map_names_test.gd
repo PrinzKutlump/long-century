@@ -27,6 +27,9 @@ func _run() -> void:
 		map._zoom_at(Vector2(457, 206), map.fit_scale * factor / map.zoom)
 		var placed: Array = map.land.placed_names()
 		_expect(not placed.is_empty(), "no names at zoom %.0f" % factor)
+		if factor < 7.0:
+			var flagged: int = placed.filter(func(name): return name.flag != null).size()
+			_expect(flagged * 4 >= placed.size() * 3, "only %d of %d nation names carry a flag at %.0fx" % [flagged, placed.size(), factor])
 		for name: Dictionary in placed:
 			var point: Vector2 = name.rect.get_center() / map.zoom
 			_expect(map.land.on_own_land.call(by_tag[name.tag], point), "%s drawn off its land at %.0fx" % [name.tag, factor])
