@@ -117,13 +117,7 @@ texture_margin_top = 21.0
 texture_margin_right = 21.0
 texture_margin_bottom = 21.0
 
-[sub_resource type="StyleBoxFlat" id="Focus"]
-draw_center = false
-border_width_left = 2
-border_width_top = 2
-border_width_right = 2
-border_width_bottom = 2
-border_color = Color(0.60784316, 0.47058824, 0.1254902, 1)
+[sub_resource type="StyleBoxEmpty" id="Focus"]
 
 [sub_resource type="StyleBoxLine" id="Divider"]
 color = Color(0.60784316, 0.47058824, 0.1254902, 0.3)
@@ -206,3 +200,8 @@ LineEdit/colors/font_color = Color(0.16470588, 0.11372549, 0.05490196, 1.0)
 LineEdit/styles/normal = SubResource("Field")
 RichTextLabel/colors/default_color = Color(0.16470588, 0.11372549, 0.05490196, 1.0)
 TooltipLabel/colors/font_color = Color(0.16470588, 0.11372549, 0.05490196, 1.0)
+OptionButton/styles/focus = SubResource("Focus")
+MenuButton/styles/focus = SubResource("Focus")
+CheckBox/styles/focus = SubResource("Focus")
+CheckButton/styles/focus = SubResource("Focus")
+LinkButton/styles/focus = SubResource("Focus")
