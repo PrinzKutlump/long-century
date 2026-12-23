@@ -135,7 +135,7 @@ func _check_bridge(fixture: Dictionary) -> void:
 	await process_frame
 	_expect(_row_matches(sheet, "InterestRate", "Interest rate · 3% a year"), "Interest rate from the live rank")
 	_expect(_row_matches(sheet, "CreditLock", "Lenders have shut their doors on us until 1941."), "Credit lock from noBorrow")
-	_expect(sheet.find_child("BudgetEditsUnavailable", true, false) != null, "Budget edits explain the missing order kinds")
+	_expect(sheet.find_child("BudgetEditsUnavailable", true, false) == null, "Budget edits are routed through the bridge (PLAY4c)")
 	var default_button: Button = sheet.find_child("DefaultDebt", true, false)
 	_expect(default_button != null and default_button.disabled, "Default is disabled")
 	_expect(_row_matches(sheet, "DefaultDebtReason", "Defaulting on the debt has no campaign order yet."),
