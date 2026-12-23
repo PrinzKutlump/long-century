@@ -622,3 +622,4 @@ Rules: docs/DEV_WORKFLOW.md section 'Feature ledger'. Done rows stay forever for
 | B593 | PLAY8a: run the playthrough test in CI (playable first, owner 22 Dec 2026) | done | ticket #2117 closed by PR 2116 | PLAY8 #2089 stays open for the owner phone result | 2026-12-23 |
 | B595 | Phone screenshots (23 Dec 2026): missing land drawn as sea, oversized pieces, blurry names, codes instead of nation names, debug overlay; then copy the old map look into the Godot map | unverified | from owner, project thread; issue #2121 |  |
 | B596 | Touch: finger swipe scrolls every list, tap selects, whole navigation works by touch (owner 23 Dec, issue #2118) | unverified | from owner Tipu, 23 Dec 2026 (issue #2118) |  |
+| B601 | Game stutters. Map zoom is stutter and laggy. | unverified | from owner, project thread 23 Dec 2026 |  |
