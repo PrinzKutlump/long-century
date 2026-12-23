@@ -25,7 +25,20 @@ func configure(command: Callable) -> void:
 		_configure_settings()
 
 
+## The Android back button closes settings or the nation picker first; from the title it quits.
+func _notification(what: int) -> void:
+	if what != NOTIFICATION_WM_GO_BACK_REQUEST:
+		return
+	if is_instance_valid(_settings):
+		_close_settings()
+	elif is_instance_valid(_picker):
+		_close_picker()
+	else:
+		get_tree().quit()
+
+
 func _ready() -> void:
+	get_tree().quit_on_go_back = false
 	TranslationServer.add_translation(ENGLISH)
 	var background := ColorRect.new()
 	background.color = Color(0.957, 0.925, 0.847)

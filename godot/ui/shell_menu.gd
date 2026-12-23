@@ -36,13 +36,19 @@ func _host() -> Node:
 ## It never quits; closing the window quits after the host autosaves.
 func setup_lifecycle() -> void:
 	shell.get_tree().set_auto_accept_quit(false)
+	shell.get_tree().quit_on_go_back = false
 	_lifecycle = ANDROID_LIFECYCLE.new()
 	shell.add_child(_lifecycle)
 	_lifecycle.back_requested.connect(on_back_requested)
 
 
 func on_back_requested() -> void:
-	if shell.get_node("Sheet").visible:
+	if is_instance_valid(_settings_page):
+		_close_settings_page()
+	elif is_instance_valid(shell._event_card) and shell._event_card.visible:
+		shell._event_card.hide()
+		shell._on_decision_set_aside()
+	elif shell.get_node("Sheet").visible:
 		shell.set_sheet_open(false)
 	else:
 		shell._toggle_campaign_menu()
