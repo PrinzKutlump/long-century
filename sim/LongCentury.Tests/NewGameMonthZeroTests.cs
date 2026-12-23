@@ -7,7 +7,7 @@ namespace LongCentury.Tests;
 /// <summary>
 /// NG3 (B261): State.NewGame builds month 0 in C#, byte-identical to the JS dump for the same seed.
 /// The expected hashes are the JS game as the player meets it: newGame(null, seed), then the nation pick (ui.js pick)
-/// sets the player and the ai flags. Before the start-money fix (B597) the JS dump set the player before the warm-up,
+/// sets the player and the ai flags. Before the start-money fix (B600) the JS dump set the player before the warm-up,
 /// which gave 69727f19... (seed 7) and 787897ad... (seed 11); the player-first path no longer matches the game.
 /// </summary>
 public sealed class NewGameMonthZeroTests
