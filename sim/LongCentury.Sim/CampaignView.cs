@@ -36,7 +36,7 @@ public sealed record CampaignView(int Month, string Country, string Name, double
                     facts[tag] = Diplomacy.Facts(state, country, tag);
             view["diplomacy"] = new JsObject
             {
-                ["casusBelli"] = Diplomacy.Claims(state, country).Cast<object?>().ToList(),
+                ["casusBelli"] = Diplomacy.ClaimsForScreen(state, country).Cast<object?>().ToList(),
                 ["facts"] = facts,
             };
         }

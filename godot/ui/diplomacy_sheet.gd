@@ -4,10 +4,16 @@ const STANCES := {
 	"Improve relations": "improveDo", "Alliance": "ally",
 	"Guarantee": "guarantee", "Build influence": "influenceDo",
 }
-const WAR_WHY := "Declare war has no campaign command in this build."
 const NO_ORDERS := "Campaign orders are unavailable."
+const COAL_AT := 25.0
 
 var exec_command: Callable
+var _causes: Array = []
+var _infamy := 0.0
+var _target_picker: OptionButton
+var _war_button: Button
+var _war_reason: Label
+var _war_panel: VBoxContainer
 
 
 func submit_stance(command: Dictionary) -> Variant:
@@ -23,6 +29,8 @@ func set_campaign_view(view: Dictionary) -> void:
 
 	_add_line("Diplomacy")
 	var nation: Dictionary = view.get("nation", {})
+	_causes = view.get("diplomacy", {}).get("casusBelli", [])
+	_infamy = float(nation.get("infamy", 0.0))
 	if nation.is_empty():
 		_add_line("Campaign diplomacy is unavailable.")
 		return
@@ -85,8 +93,8 @@ func set_campaign_view(view: Dictionary) -> void:
 	_add_stance_actions(countries)
 
 
-# The four routed stances send a diplomacy command for the chosen nation. Declare war has no
-# DiplomacyOrders route yet, so it stays disabled with the reason rather than inventing a kind.
+# The four routed stances send a diplomacy command for the chosen nation. Declare war lists the
+# claims against the chosen nation, then asks for confirmation before it sends the order.
 func _add_stance_actions(countries: Array) -> void:
 	_add_line("Diplomatic actions")
 	var row := HFlowContainer.new()
@@ -104,15 +112,111 @@ func _add_stance_actions(countries: Array) -> void:
 		if button.disabled:
 			button.tooltip_text = NO_ORDERS if not exec_command.is_valid() else "No nation to address."
 		row.add_child(button)
-	var war := Button.new()
-	war.text = "Declare war"
-	war.custom_minimum_size = Vector2(44, 44)
-	war.disabled = true
-	war.tooltip_text = WAR_WHY
-	row.add_child(war)
+	_war_button = Button.new()
+	_war_button.name = "DeclareWar"
+	_war_button.text = tr("DIP_WAR_BUTTON")
+	_war_button.custom_minimum_size = Vector2(44, 44)
+	_war_button.pressed.connect(_on_war_pressed)
+	row.add_child(_war_button)
 	add_child(row)
+	_target_picker = target
+	target.item_selected.connect(func(_index: int) -> void: _refresh_war())
+	_war_reason = _label("")
+	add_child(_war_reason)
+	_war_panel = VBoxContainer.new()
+	add_child(_war_panel)
+	_refresh_war()
+
+
+func _selected_target() -> String:
+	if _target_picker == null or _target_picker.item_count == 0 or _target_picker.selected < 0:
+		return ""
+	return _target_picker.get_item_text(_target_picker.selected)
+
+
+func _claims_against(country: String) -> Array:
+	var out: Array = []
+	for cause: Dictionary in _causes:
+		if cause.get("t") == country:
+			out.append(cause)
+	return out
+
+
+# The button is enabled only when an order can be sent and a claim exists; otherwise the reason
+# is shown as visible text under it.
+func _refresh_war() -> void:
+	_clear_war_panel()
+	var target := _selected_target()
+	var blocked := ""
 	if not exec_command.is_valid():
-		_add_line(NO_ORDERS)
+		blocked = NO_ORDERS
+	elif target.is_empty():
+		blocked = tr("DIP_WAR_NO_TARGET")
+	elif _claims_against(target).is_empty():
+		blocked = tr("DIP_WAR_NO_CAUSE")
+	_war_button.disabled = not blocked.is_empty()
+	_war_reason.text = blocked
+	_war_reason.visible = not blocked.is_empty()
+
+
+func _on_war_pressed() -> void:
+	_clear_war_panel()
+	_war_panel.add_child(_label(tr("DIP_WAR_PICK")))
+	for cause: Dictionary in _claims_against(_selected_target()):
+		var button := Button.new()
+		button.text = tr("DIP_WAR_CLAIM_ROW") % [str(cause.get("why", cause.get("k", ""))), float(cause.get("infamy", 0.0))]
+		button.custom_minimum_size = Vector2(44, 44)
+		button.pressed.connect(_open_confirm.bind(cause))
+		_war_panel.add_child(button)
+	var cancel := Button.new()
+	cancel.text = tr("DIP_WAR_CANCEL")
+	cancel.custom_minimum_size = Vector2(44, 44)
+	cancel.pressed.connect(_refresh_war)
+	_war_panel.add_child(cancel)
+
+
+func _open_confirm(cause: Dictionary) -> void:
+	_clear_war_panel()
+	var added := float(cause.get("infamy", 0.0))
+	var total := _infamy + added
+	_war_panel.add_child(_label(tr("DIP_WAR_TAKE") % str(cause.get("why", cause.get("k", "")))))
+	_war_panel.add_child(_label(tr("DIP_WAR_INFAMY") % [added, total]))
+	if total > COAL_AT:
+		_war_panel.add_child(_label(tr("DIP_WAR_COALITION")))
+	var row := HBoxContainer.new()
+	var confirm := Button.new()
+	confirm.name = "ConfirmWar"
+	confirm.text = tr("DIP_WAR_BUTTON")
+	confirm.custom_minimum_size = Vector2(44, 44)
+	confirm.pressed.connect(_send_war.bind(cause))
+	row.add_child(confirm)
+	var cancel := Button.new()
+	cancel.text = tr("DIP_WAR_CANCEL")
+	cancel.custom_minimum_size = Vector2(44, 44)
+	cancel.pressed.connect(_refresh_war)
+	row.add_child(cancel)
+	_war_panel.add_child(row)
+
+
+# Only Confirm sends the order; the panel is cleared first so a second press cannot send it again.
+func _send_war(cause: Dictionary) -> void:
+	_clear_war_panel()
+	_run_stance({"kind": "declareWar", "target": cause.get("t"), "claim": cause.get("index")})
+
+
+func _clear_war_panel() -> void:
+	if _war_panel == null:
+		return
+	for child in _war_panel.get_children():
+		_war_panel.remove_child(child)
+		child.queue_free()
+
+
+func _label(value: String) -> Label:
+	var label := Label.new()
+	label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	label.text = value
+	return label
 
 
 func _diplomacy_stance_button(label: String, action: String, target: OptionButton) -> Button:

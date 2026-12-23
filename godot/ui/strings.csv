@@ -307,6 +307,15 @@ BUILD_SILO,Grain silo
 BUILD_POLICE,Police station
 BUILD_COURT,Courthouse
 BUILD_WORSHIP,Place of worship
+DIP_WAR_BUTTON,Declare war
+DIP_WAR_CANCEL,Cancel
+DIP_WAR_NO_CAUSE,We have no cause for war against them.
+DIP_WAR_NO_TARGET,No nation to address.
+DIP_WAR_PICK,Choose a cause for war:
+DIP_WAR_CLAIM_ROW,"%s · infamy +%.1f"
+DIP_WAR_TAKE,We would take: %s
+DIP_WAR_INFAMY,"Infamy +%.1f, new total %.1f of 25"
+DIP_WAR_COALITION,Our neighbours and the Great Powers will form a coalition against us.
 UI_PROV_BUILD,Build here
 UI_POLITICS_PASS,Pass
 UI_ORDERS_UNAVAILABLE,Campaign orders are unavailable.
