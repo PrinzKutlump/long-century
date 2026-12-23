@@ -68,6 +68,13 @@ func _check(target: Vector2i) -> void:
 	await _tap(shell.get_node("TopStrip/Gauges/Menu"))
 	_expect(sheet.visible and shell.get("_campaign_page") is GridContainer, context + ": chronicle button opens no menu")
 	await _tap(shell.get_node("Rail/Items/Atlas"))
+	var holder := shell.get_node("Map") as Control
+	var painted := 0.0
+	for part: Rect2 in shell.get_node("Background").call("showing"):
+		_expect(not part.intersects(holder.get_global_rect()), context + ": parchment is painted under the map")
+		painted += part.get_area()
+	var shown := float(target.x * target.y) - holder.get_global_rect().get_area()
+	_expect(is_equal_approx(painted, shown), context + ": parchment leaves a gap beside the map")
 	for button: Control in shell.get_node("MapButtons").get_children():
 		_expect(Rect2(Vector2.ZERO, Vector2(target)).encloses(button.get_global_rect()),
 			context + ": map button " + button.name + " is off screen")
