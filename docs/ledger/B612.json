@@ -1,0 +1,6 @@
+{
+ "id": "B612",
+ "ask": "Fix the five Godot headless tests that fail on main (build_mode, cheat, guide_news_ledger, new_game_host, title_settings) and empty godot/tests/known_failing.txt",
+ "status": "unverified",
+ "note": "from project thread, 23 Dec 2026 (checked on GitHub run 51383339032)"
+}
