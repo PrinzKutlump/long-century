@@ -3,5 +3,7 @@
  "ask": "PLAY8a: run the playthrough test in CI (playable first, owner 22 Dec 2026)",
  "status": "done",
  "note": "ticket #2117 closed by PR 2116 | PLAY8 #2089 stays open for the owner phone result",
- "done": "2026-12-23"
+ "done": "2026-12-23",
+ "probe": "godot --headless --path godot --script res://tests/playthrough_test.gd (0 failures, month 120)",
+ "nosrc": true
 }
