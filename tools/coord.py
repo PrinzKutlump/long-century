@@ -19,6 +19,7 @@ from datetime import datetime, timedelta, timezone
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import gh_retry  # noqa: E402  (B509: retries GitHub rate limits)
+import visual_proof  # noqa: E402  (23 Dec 2026: phone-proof rules for screen PRs)
 from coord_checks import (ID_RE, LEDGER_RE, OVERLAP_OK_RE, OWNER_ASK_GRANDFATHERED, PAUSED, WORKERS,  # noqa: E402
                           APPEND_ONLY, lint_ticket, ask_has_home, claim_overlaps, claim_refusal, code_pr_problems, command_text,
                           dependency_numbers, file_overlaps, labels, plan_id, plan_id_in, prio, ready_pool,
@@ -748,8 +749,10 @@ def cmd_pr_check(pr_no):
         problems.append("the body has no `Ledger: <id>` (or `Ledger: plan <PLAN-ID>`) line")
     if plan_id(body) and not plan_id_in(plan_text(), plan_id(body)):
         problems.append(f"`Ledger: plan {plan_id(body)}` names an ID that is not in docs/MASTER_PLAN.md")
-    pr_paths = [f["filename"] for f in (gh(f"repos/{REPO}/pulls/{pr_no}/files?per_page=100") or [])]
+    pr_files = gh(f"repos/{REPO}/pulls/{pr_no}/files?per_page=100") or []
+    pr_paths = [f["filename"] for f in pr_files]
     problems += code_pr_problems(body, pr_paths)  # every PR that changes sim/, src/ or godot/ (B427)
+    problems += visual_proof.problems(body, pr_files)  # screen PRs: screenshots, touch test, Not checked (B594)
     if not re.search(r"^\s*\**Agent\**\s*:\s*(codex|claude|kimi|aistudio|deepseek|opencode|owner)\b", body, re.I | re.M):
         problems.append("the body has no `Agent: claude|opencode|kimi|aistudio|owner` line")
     import ledger as _ledger
@@ -814,6 +817,7 @@ def main(a):
         rest = a[a.index("--sample") + 1:] if "--sample" in a else []
         return coord_speed.cmd_speed(rest[0] if rest else None)
     if a[0] == "--selftest":
+        visual_proof.selftest()
         return selftest()
     if a[0] == "pr-check":
         return cmd_pr_check(a[1])

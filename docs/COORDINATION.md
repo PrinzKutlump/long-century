@@ -71,6 +71,12 @@ A ticket may carry `ready` only if all of these hold:
 6. **Session end:** comment on your ticket what is done, what is left, last commit, tests run. The next agent starts from that comment, not from a chat.
 7. **Do not respec a ticket while a worker PR on it is open.** Editing the `Files:` line under an open PR makes the Files check fail the PR (four false rejections on 20 Dec). Comment on the PR or ask the worker to push instead; respec only after the PR is merged or closed.
 8. **Shared append-only files.** `godot/ui/strings.csv` is listed in `APPEND_ONLY` in `tools/coord_checks.py`: it never counts as an overlap between tickets or PRs. Workers merge `origin/main` before pushing and keep both sides' rows.
+9. **Screens need phone proof (owner, 23 Dec 2026).** A PR that changes `godot/ui/`, `godot/map/` or `godot/app/` must have:
+   a `## Screenshots` section with at least two phone-size images, one beside the old JS screen (the word JS in the section);
+   a test under `godot/tests/` that sends real `InputEventScreenTouch` or `InputEventScreenDrag` events, not direct signals;
+   and a `Not checked:` line saying what was not run or seen. `coord.py pr-check` fails the PR without them (`tools/visual_proof.py`).
+   Other PRs (docs, ledger, sim, tools) are not affected. What is only a written rule: the screenshot itself being honest, and
+   whether a touch test really covers the screen. The reviewer checks both before merging.
 
 ## 5. Session start (every agent, every time)
 
