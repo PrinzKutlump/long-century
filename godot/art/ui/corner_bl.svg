@@ -1,1 +1,9 @@
-<svg width='88' height='88' xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><g transform='rotate(270 12 12)' fill='none' stroke='#9A7B45' stroke-width='1.2' stroke-linecap='round'><path d='M2 22 V9 Q2 2 9 2 H22'/><path d='M5 22 V10 Q5 5 10 5 H22' opacity='.55'/><path d='M9 9 q4 0 4 4 q-4 0 -4 -4z' fill='#9C2A22' stroke='none'/><circle cx='2' cy='22' r='1.4' fill='#9A7B45' stroke='none'/><circle cx='22' cy='2' r='1.4' fill='#9A7B45' stroke='none'/></g></svg>
+<svg width='88' height='88' xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'>
+<g transform='rotate(270 12 12)' fill='none' stroke='#9A7B45' stroke-width='1.2' stroke-linecap='round'>
+<path d='M2 22 V9 Q2 2 9 2 H22'/>
+<path d='M5 22 V10 Q5 5 10 5 H22' opacity='.55'/>
+<path d='M9 9 q4 0 4 4 q-4 0 -4 -4z' fill='#9C2A22' stroke='none'/>
+<circle cx='2' cy='22' r='1.4' fill='#9A7B45' stroke='none'/>
+<circle cx='22' cy='2' r='1.4' fill='#9A7B45' stroke='none'/>
+</g>
+</svg>
