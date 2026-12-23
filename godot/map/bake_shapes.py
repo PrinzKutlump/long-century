@@ -28,7 +28,7 @@ from pathlib import Path
 import numpy as np
 from PIL import Image, ImageDraw
 
-from bake_gaps import OldMap, fill_gaps, label_point
+from bake_gaps import OldMap, fill_gaps, label_points
 
 ROOT = Path(__file__).resolve().parents[2]
 HERE = Path(__file__).resolve().parent
@@ -38,7 +38,8 @@ MAP_TO_SIM = ROOT / "data/geo/map_to_sim.csv"
 WORLD = ROOT / "data/world/world.json"
 RADIUS = 6371.0088
 WIDTH = 4096
-NAME_REACH = 220  # pixels around a capital that a nation name may sit in
+PART_MIN = 2500  # pixels; a separate part this large gets the nation name too
+NAME_REACH = 110  # pixels around a capital that a nation name may sit in
 LAT_LIMIT = 85.0  # Miller frame top and bottom, degrees
 UNOWNED_COLOUR = "#ddd5bf"
 # Parchment look copied from the old game (owner, 23 Dec 2026): sea and the 1836 hand tint,
@@ -263,13 +264,9 @@ def main():
         anchor = capital or max(own, key=lambda record: record["area"])
         owner = owner_ids[nation["tag"]]
         mine = owners_by_pixel == owner
-        # Keep to the home country around the capital, not the far end of an empire.
-        hx, hy = anchor["centre"]
-        near = np.zeros_like(mine)
-        near[max(0, hy - NAME_REACH):hy + NAME_REACH, max(0, hx - NAME_REACH):hx + NAME_REACH] = True
-        x, y = label_point(mine & near, anchor["centre"]) or anchor["centre"]
-        labels.append({"t": nation["n"], "x": x, "y": y, "k": 1, "g": nation["tag"],
-                       "a": sum(record["area"] for record in own)})
+        area = sum(record["area"] for record in own)
+        for x, y in label_points(mine, anchor["centre"], NAME_REACH, PART_MIN):
+            labels.append({"t": nation["n"], "x": x, "y": y, "k": 1, "g": nation["tag"], "a": area})
 
     palette = [SEA_COLOUR, *countries.values(), UNOWNED_COLOUR]
     tinted = [SEA_COLOUR, *map(parchment, countries.values()), UNOWNED_COLOUR]

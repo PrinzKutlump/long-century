@@ -135,8 +135,8 @@ def trace(mask):
     return loops
 
 
-def label_point(mask, seed):
-    """A roomy point of the connected part of `mask` holding `seed` (else its largest part)."""
+def _parts(mask):
+    """Connected parts of a half-size picture of `mask`, as lists of (y, x)."""
     small = mask[::2, ::2]
     seen = np.zeros_like(small)
     parts = []
@@ -153,29 +153,43 @@ def label_point(mask, seed):
                     seen[ny, nx] = True
                     stack.append((ny, nx))
         parts.append(part)
-    if not parts:
-        return None
-    home = (seed[1] // 2, seed[0] // 2)
-    chosen = next((p for p in parts if home in p), max(parts, key=len))
-    keep = np.zeros_like(small)
-    ys, xs = np.array(chosen).T
-    keep[ys, xs] = True
-    # Peel the edge off until nothing is left; the last pixels are the farthest from any border.
-    core = keep
-    while True:
+    return parts
+
+
+def _roomy(part):
+    """The full-size pixel of a part that is farthest from its edge."""
+    ys, xs = np.array(part).T
+    top, left = ys.min() - 1, xs.min() - 1
+    core = np.zeros((ys.max() - top + 2, xs.max() - left + 2), bool)
+    core[ys - top, xs - left] = True
+    while True:  # peel the edge off until nothing is left
         inner = core.copy()
         inner[1:, :] &= core[:-1, :]
         inner[:-1, :] &= core[1:, :]
         inner[:, 1:] &= core[:, :-1]
         inner[:, :-1] &= core[:, 1:]
-        inner[0, :] = inner[-1, :] = False
         if not inner.any():
             break
         core = inner
     ys, xs = np.nonzero(core)
     nearest = int(np.argmin((ys - ys.mean()) ** 2 + (xs - xs.mean()) ** 2))
-    x, y = int(xs[nearest]) * 2, int(ys[nearest]) * 2
-    return (x, y) if mask[y, x] else (int(xs[nearest]) * 2, int(ys[nearest]) * 2)
+    return int(xs[nearest] + left) * 2, int(ys[nearest] + top) * 2
+
+
+def label_points(mask, seed, reach, min_pixels):
+    """Where a nation's name may go: near its capital first, then each other large separate part."""
+    hx, hy = seed
+    near = np.zeros_like(mask)
+    near[max(0, hy - reach):hy + reach, max(0, hx - reach):hx + reach] = True
+    home = (hy // 2, hx // 2)
+    local = _parts(mask & near)
+    if not local:
+        return [seed]
+    points = [_roomy(next((p for p in local if home in p), max(local, key=len)))]
+    for part in _parts(mask):
+        if len(part) * 4 >= min_pixels and (points[0][1] // 2, points[0][0] // 2) not in part:
+            points.append(_roomy(part))
+    return points
 
 
 def fill_gaps(image, land, owned, project, old_map, shape_of_sim):

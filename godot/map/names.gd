@@ -9,6 +9,8 @@ const PROVINCE_FONT := preload("res://art/fonts/libre-caslon-text-400.woff2")
 const NATION_SPACING := 2
 const PROVINCE_PX := 12
 const PAD := 4.0
+const NATION_MIN := 36.0  # screen px across; smaller nations are named once the player zooms in
+const REPEAT_GAP := 140.0  # screen px between two copies of one nation name
 const LINE_HEIGHT := 1.2
 
 static var _nation_font: FontVariation
@@ -62,6 +64,12 @@ static func place(labels: Array, kind: int, zoom: float, on_land := Callable(), 
 		var text := str(label.t).to_upper() if nation else str(label.t)
 		var across := sqrt(float(label.get("a", 0.0))) * zoom
 		var size := roundi(clampf(across / 9.0, 11.0, 16.0)) if nation else PROVINCE_PX
+		var tag := str(label.get("g", ""))
+		if nation and across < NATION_MIN and tag != first:
+			continue
+		var here := Vector2(float(label.x), float(label.y)) * zoom
+		if nation and result.any(func(other): return other.tag == tag and other.rect.get_center().distance_to(here) < REPEAT_GAP):
+			continue
 		var cap := maxf(48.0, across * 1.4)
 		var layouts := _layouts(font, text, size)
 		var found := false
@@ -83,7 +91,7 @@ static func place(labels: Array, kind: int, zoom: float, on_land := Callable(), 
 					continue
 				taken.append(rect)
 				result.append({"lines": lines, "rect": rect, "size": size, "nation": nation,
-					"tag": str(label.get("g", ""))})
+					"tag": tag})
 				found = true
 				break
 			if found:
