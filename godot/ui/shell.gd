@@ -107,8 +107,7 @@ func _build_speed_bar() -> void:
 	_pause_button.pressed.connect(_toggle_clock_pause)
 	var group := ButtonGroup.new()
 	for speed: int in SPEED_VALUES:
-		var at := Vector2((speed - 3) * 48, 50)
-		var button := _clock_button("Speed%d" % speed, tr("CLK_SPEED_%d" % speed), at)
+		var button := _clock_button("Speed%d" % speed, tr("CLK_SPEED_%d" % speed), Vector2.ZERO)
 		button.toggle_mode = true
 		button.button_group = group
 		button.pressed.connect(_set_clock_speed.bind(speed))
@@ -528,6 +527,10 @@ func _layout() -> void:
 	if is_instance_valid(_speed_bar):
 		_speed_bar.position = _chrome.speed_slot(is_page)
 		_speed_bar.size = Vector2(44, 44)
+		# The speeds sit on the bare top row left of the header, never over the news line.
+		for speed: int in _speed_buttons:
+			var x: float = $TopStrip.position.x - _speed_bar.position.x - 48 * (4 - speed)
+			(_speed_buttons[speed] as Button).position = Vector2(x, 0)
 	var rail_y := maxf(top + 1.0, floorf((inner.y - CHROME.RAIL_HEIGHT) / 2.0))
 	$Rail.position = origin + Vector2(CHROME.RAIL_X, rail_y)
 	$Rail.size = Vector2(48, CHROME.RAIL_HEIGHT)

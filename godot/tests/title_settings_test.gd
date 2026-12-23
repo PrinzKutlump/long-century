@@ -41,7 +41,7 @@ func _check(screen: Control, target: Vector2i, kind: String) -> void:
 			failures.append("%s %s: %s undersized" % [target, kind, node_name])
 	var expected := "The Long Century" if kind == "title" else "Settings"
 	var heading := screen.find_child("Heading" if kind == "title" else "Title", true, false)
-	if heading == null or str(heading.get("text")) != expected:
+	if heading == null or str(heading.get_meta("plain", heading.get("text"))) != expected:
 		failures.append("%s %s: translation missing" % [target, kind])
 	for node in screen.find_children("*", "Control", true, false):
 		var text := str(node.get("text")).to_lower()

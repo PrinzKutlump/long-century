@@ -43,7 +43,8 @@ func _begin_slide() -> void:
 	drag_started.emit()
 
 func _set_from(x: float) -> void:
-	value = lerpf(min_value, max_value, clampf(x / maxf(size.x, 1.0), 0.0, 1.0))
+	var thumb := get_theme_icon("grabber").get_width()
+	value = lerpf(min_value, max_value, clampf((x - thumb * 0.5) / maxf(size.x - thumb, 1.0), 0.0, 1.0))
 
 func _scroll_by(dy: float) -> void:
 	var parent := get_parent()

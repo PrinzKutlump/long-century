@@ -1,10 +1,6 @@
 keys,en
-NATION_TAB_SUMMARY,Summary
-NATION_TAB_BUDGET,Budget
 NATION_TAB_AIMS,Aims
-NATION_ROW,%s · %s
 NATION_UNAVAILABLE,Unavailable
-NATION_AIMS_UNAVAILABLE,Aims are unavailable in this campaign view.
 NATION_PEOPLE,People
 NATION_LITERACY,Literacy
 NATION_ANNUAL_INCOME,National income a year
@@ -34,7 +30,6 @@ NATION_PAY,Pay
 NATION_SUPPLIES,Supplies and building
 NATION_INTEREST,Interest
 NATION_DEBT,Debt
-NATION_RATES,Tax and spending rates
 NATION_TAX_POOR,The poor
 NATION_TAX_MIDDLE,The middle classes
 NATION_TAX_RICH,The rich
@@ -80,7 +75,49 @@ NATION_ORDERS_UNAVAILABLE,Campaign orders are unavailable.
 NATION_ORDER_SENT,Order sent.
 NATION_DEFAULT_UNAVAILABLE,Defaulting on the debt has no campaign order yet.
 NATION_BUDGET_EDITS_UNAVAILABLE,Tax rates tariffs and spending cannot be changed through campaign orders yet.
-NATION_AIMS_BRIDGE,The campaign view does not publish the nation aims yet.
-NATION_AIM_ROW,%s · %s → %s
-NATION_AIM_PROGRESS,%d%% complete
-NATION_TARIFF_INTERIM,Interim: tariffs change by law later (#2017).
+NATION_SECTION_STATE,State
+NATION_SECTION_BUDGET,Budget
+NATION_SECTION_TAXES,Taxes
+NATION_SECTION_SPENDING,Spending
+NATION_STATE_TITLE,The state of the nation
+NATION_BUDGET_TITLE,The budget
+NATION_BUDGET_NOTE,"The credit limit is about five years of income. Defaulting wipes out the debt, but it costs prestige and closes the credit market for ten years."
+NATION_TAXES_NOTE,"Each class is taxed at its own rate. The slider sets the rate at once; the money shows when the month ends."
+NATION_SPENDING_NOTE,"Each budget line pays a group of public servants. Cutting a line saves money now but weakens what it buys."
+NATION_TAX_POOR_NOTE,"Farmers, labourers, craftsmen and soldiers. Heavy taxes here anger the most people but raise the least from each."
+NATION_TAX_MIDDLE_NOTE,"Artisans, clerks, clergy, officials and officers. They pay well and notice it."
+NATION_TAX_RICH_NOTE,"Aristocrats and capitalists. They pay the most, and they invest what they keep."
+NATION_TARIFF_RATE_NOTE,"Tariffs raise money and protect home industry; they make imports dearer. Your trade policy sets the highest rate."
+NATION_SPEND_EDU_NOTE,Pays clergy and teachers. It raises literacy and research.
+NATION_SPEND_ADM_NOTE,Pays officials. It decides how well taxes are collected.
+NATION_SPEND_SOC_NOTE,"Relief, pensions and health care, if reforms allow. It calms the poor."
+NATION_SPEND_MIL_NOTE,Pays soldiers and their officers. It buys supplies and morale.
+NATION_GREAT_POWER,a Great Power
+NATION_AMONG,among the nations
+NATION_A_YEAR,a year
+NATION_OF_PEOPLE,of the people
+NATION_IN_BLACK,"a month, in the black"
+NATION_DEBT_OF,debt %s
+NATION_NO_DEBT,no debt
+NATION_CREDIT,Credit
+NATION_SHOWS_LATER,The money shows when the month ends.
+CAB_ARMY,Army & navy
+CAB_RESEARCH,Research
+CAB_WORKS,Works
+CAB_DIPLOMACY,Diplomacy
+CAB_NO_RESEARCH,No research is under way: our scholars sit idle.
+CAB_MONEY_SHORT,The treasury is running out.
+CAB_TREASURY,Treasury %s · %s per month
+CAB_CENTURY,Your century so far
+CAB_HEADLINES,The headlines of your reign are kept in the chronicle. The latest:
+CAB_NO_HEADLINES,The headlines of your reign are kept here as they happen.
+CAB_READ,Read the chronicle
+CAB_STATE_TITLE,The State of the Nation
+CAB_SUMMARY_FOR,A summary for %s
+CAB_OF,of %d nations
+CAB_WARS,Wars
+CAB_PEACE,At peace
+CAB_MONTH_BUDGET,Budget this month
+CAB_INCOME,Income
+CAB_SPENT,Spending
+CAB_OPEN_BUDGET,Open the budget

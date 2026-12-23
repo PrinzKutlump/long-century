@@ -129,8 +129,13 @@ func _once(key: String, action: Callable) -> void:
 func _change_tax() -> void:
 	if not _show_page("nat"):
 		return
-	_press(_shell.get("sheet_host"), "Budget")
-	_press(_shell.get("sheet_host"), "TaxRate0Plus")
+	var slider := _shell.get("sheet_host").find_child("TaxRate0Slider", true, false) as HSlider
+	if slider == null:
+		_fail("missing the poor tax slider")
+		return
+	slider.drag_started.emit()
+	slider.value += 1
+	slider.drag_ended.emit(true)
 
 
 func _order_research() -> void:

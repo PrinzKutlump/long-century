@@ -92,7 +92,7 @@ public static class Society
             if (best == null) continue;
             List(c, "acc").Add(best);
             if (tag == s.Player)
-                Money.Msg(s, "politics", "Your government now treats the " + best + " people as full citizens; they are a sizeable part of the nation.");
+                Money.Msg(s, "politics", "Your government now treats the " + char.ToUpperInvariant(best[0]) + best[1..] + " people as full citizens; they are a sizeable part of the nation.");
         }
     }
 

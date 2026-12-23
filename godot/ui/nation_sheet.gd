@@ -1,59 +1,32 @@
-extends VBoxContainer
-## The nation sheet. Numbers come from the published CampaignView; the campaign must
-## supply the ExecCommand adapter for every budget order.
-## GD28-live-3 (#1202): ranking from the live ledger, credit details and the repay order.
+extends "res://ui/page_kit.gd"
+## "Budget & nation", the old game's nat page (src/ui3.js pgNat): headpiece, jump pills and the
+## State, Budget, Taxes and Spending frames. Every order goes through exec_command.
 
-const SCROLL_SLIDER = preload("res://ui/scroll_slider.gd")
+const PARCH_SLIDER = preload("res://ui/parch_slider.gd")
 const ENGLISH = preload("res://ui/nation_sheet.en.translation")
 const FLAG = preload("res://ui/nation_flag.gd")
-const MIN_TOUCH := Vector2(44, 44)
+const VIGNETTE = preload("res://art/ui/vignette_nat.svg")
 const CREDIT_MONTHS := 60
 const START_YEAR := 1836
-const TARIFF_MAX := 60  # percent; the sim also stops at the trade policy's own cap
-
+const COALITION_AT := 25
+## Highest tariff each trade policy allows, in percent (src/defs.js TRADE).
+const TARIFF_MAX := {"free": 15, "prot": 60}
 var exec_command: Callable
 var _view: Dictionary = {}
-var _tabs := ButtonGroup.new()
-var _flag: TextureRect
-var _title: Label
-var _body: VBoxContainer
-var _selected := "summary"
 var _status := ""
-var _dragging := ""  # the budget item whose slider the player is holding
-var _drag_value := 0.0
+var _status_item := ""  # the slider the status line belongs under
+var _dragging := false
 
 
 func _ready() -> void:
 	TranslationServer.add_translation(ENGLISH)
-	var header := HBoxContainer.new()
-	header.name = "Header"
-	header.add_theme_constant_override("separation", 8)
-	add_child(header)
-	_flag = TextureRect.new()
-	_flag.name = "NationFlag"
-	_flag.custom_minimum_size = Vector2(45, 30)
-	_flag.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-	_flag.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-	_flag.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
-	_flag.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-	header.add_child(_flag)
-	_title = _add_text(header, "NationName", "")
-	_title.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	_title.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-	var tabs := HBoxContainer.new()
-	add_child(tabs)
-	_add_tab(tabs, "summary", "NATION_TAB_SUMMARY", "Summary")
-	_add_tab(tabs, "budget", "NATION_TAB_BUDGET", "Budget")
-	_add_tab(tabs, "aims", "NATION_TAB_AIMS", "Aims")
-	_body = VBoxContainer.new()
-	_body.name = "Details"
-	add_child(_body)
 	_render()
 
 
 func set_campaign_view(view: Dictionary) -> void:
 	_view = view
-	if is_node_ready():
+	# A month may pass while a thumb is held; redraw after the finger lifts.
+	if is_node_ready() and not _dragging:
 		_render()
 
 
@@ -69,205 +42,175 @@ func configure_bridge(bridge: Object) -> void:
 	configure(Callable(bridge, "apply"))
 
 
-func _add_tab(parent: Control, section: String, key: String, node_name: String) -> void:
-	var button := Button.new()
-	button.name = node_name
-	button.text = tr(key)
-	button.custom_minimum_size = MIN_TOUCH
-	button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	button.toggle_mode = true
-	button.button_group = _tabs
-	button.button_pressed = section == _selected
-	button.pressed.connect(_select.bind(section))
-	parent.add_child(button)
-
-
-func _select(section: String) -> void:
-	_selected = section
-	_status = ""
-	_render()
-
-
 func _render() -> void:
-	for child in _body.get_children():
-		_body.remove_child(child)
-		child.queue_free()
-	_title.text = str(_view.get("name", ""))
+	clear_page()
 	var nation: Dictionary = _view.get("nation", {})
 	if nation.is_empty():
-		_flag.texture = null
-		_add_text(_body, "Unavailable", tr("NATION_UNAVAILABLE"))
+		var missing := UI.label(tr("NATION_UNAVAILABLE"), 16, UI.MUTED, UI.ITALIC)
+		missing.name = "Unavailable"
+		add_child(missing)
 		return
-	_set_flag(nation)
+	var rule := "%s, %s rule" % [_lookup("GOV", nation.get("gov", "")), _lookup("PARTY", nation.get("ideo", ""))]
+	headpiece(VIGNETTE, str(_view.get("name", "")), rule, "NationName")
+	_add_flag(nation)
+	var names := [tr("NATION_SECTION_STATE"), tr("NATION_SECTION_BUDGET"), tr("NATION_SECTION_TAXES"),
+		tr("NATION_SECTION_SPENDING")]
+	if _view.get("aims") is Array:
+		names.append(tr("NATION_TAB_AIMS"))
+	jumpbar(names)
 	var stats: Dictionary = nation.get("stat", {})
-	match _selected:
-		"summary":
-			_summary(nation, stats)
-		"budget":
-			_budget(nation, stats)
-		"aims":
-			_aims()
-	if not _status.is_empty():
-		_add_text(_body, "OrderStatus", _status)
+	_state(frame(tr("NATION_STATE_TITLE")), nation, stats)
+	_budget(frame(tr("NATION_BUDGET_TITLE"), _signed(float(stats.get("net", 0))), tr("NATION_BUDGET_NOTE")), nation, stats)
+	_taxes(frame(tr("NATION_SECTION_TAXES"), "", tr("NATION_TAXES_NOTE")), nation)
+	_spending(frame(tr("NATION_SECTION_SPENDING"), "", tr("NATION_SPENDING_NOTE")), nation)
+	if _view.get("aims") is Array:
+		_aims(frame(tr("NATION_TAB_AIMS")))
+	pass_touches(self)
 
 
 ## flagOf: a formed nation shows the formed tag's flag, as src/flags.js:30 does.
-func _set_flag(nation: Dictionary) -> void:
+func _add_flag(nation: Dictionary) -> void:
 	var tag := str(nation.get("tag", _view.get("country", "")))
 	var raw_formed: Variant = nation.get("formed", _view.get("formed"))
-	var formed := "" if raw_formed == null else str(raw_formed)
-	_flag.texture = FLAG.texture_for(tag, formed)
+	var flag := TextureRect.new()
+	flag.name = "NationFlag"
+	flag.texture = FLAG.texture_for(tag, "" if raw_formed == null else str(raw_formed))
+	flag.custom_minimum_size = Vector2(45, 30)
+	flag.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	flag.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	flag.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
+	flag.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	get_child(0).add_child(flag)
+	get_child(0).move_child(flag, 1)
 
 
-func _summary(nation: Dictionary, stats: Dictionary) -> void:
-	_rank_row()
-	_row("People", "NATION_PEOPLE", _people(float(stats.get("pop", 0))))
-	_row("Literacy", "NATION_LITERACY", _percent(float(stats.get("lit", 0))))
-	_row("AnnualIncome", "NATION_ANNUAL_INCOME", _money(float(stats.get("gdp", 0)) * 12.0))
-	_row("Government", "NATION_GOVERNMENT", _lookup("GOV", nation.get("gov", "")))
-	_row("Party", "NATION_PARTY", _lookup("PARTY", nation.get("ideo", "")))
-	_row("Economy", "NATION_ECONOMY", _lookup("ECON", nation.get("econ", "")))
-	_row("Trade", "NATION_TRADE_POLICY", _lookup("TRADE", nation.get("trade", "")))
-	_row("Status", "NATION_STATUS", tr("NATION_CIVILIZED") if nation.get("civ", false) else tr("NATION_UNRECOGNIZED"))
-	_row("Prestige", "NATION_PRESTIGE", str(floori(float(nation.get("pres", 0)) + 0.5)))
-	_row("WarExhaustion", "NATION_WAR_EXHAUSTION", tr("NATION_PART_OF") % [floori(float(nation.get("we", 0)) + 0.5), 100])
-	_row("Infamy", "NATION_INFAMY", tr("NATION_DECIMAL_PART_OF") % [float(nation.get("infamy", 0)), 25])
+func _state(body: VBoxContainer, nation: Dictionary, stats: Dictionary) -> void:
+	var tiles := grid(body)
+	var rank := _player_rank()
+	if rank > 0:
+		var total: int = (_view.get("ledger", []) as Array).size()
+		tile(tiles, "Rank", tr("NATION_RANK"), tr("NATION_RANK_OF") % [ordinal(rank, self), total],
+			tr("NATION_GREAT_POWER") if rank <= 8 else tr("NATION_AMONG"))
+	else:
+		tile(tiles, "RankUnavailable", tr("NATION_RANK"), "—", tr("NATION_RANK_UNAVAILABLE"))
+	tile(tiles, "People", tr("NATION_PEOPLE"), people(float(stats.get("pop", 0))),
+		tr("NATION_LITERACY") + " " + percent(float(stats.get("lit", 0))))
+	tile(tiles, "AnnualIncome", tr("NATION_ANNUAL_INCOME"), money(float(stats.get("gdp", 0)) * 12.0), tr("NATION_A_YEAR"))
+	tile(tiles, "Literacy", tr("NATION_LITERACY"), percent(float(stats.get("lit", 0))), tr("NATION_OF_PEOPLE"))
+	fact(body, "Government", tr("NATION_GOVERNMENT"), _lookup("GOV", nation.get("gov", "")))
+	fact(body, "Party", tr("NATION_PARTY"), _lookup("PARTY", nation.get("ideo", "")))
+	fact(body, "Economy", tr("NATION_ECONOMY"), _lookup("ECON", nation.get("econ", "")))
+	fact(body, "Trade", tr("NATION_TRADE_POLICY"), _lookup("TRADE", nation.get("trade", "")))
+	var civil := bool(nation.get("civ", false))
+	fact(body, "Status", tr("NATION_STATUS"), tr("NATION_CIVILIZED") if civil else tr("NATION_UNRECOGNIZED"),
+		UI.TURQ if civil else UI.RED)
+	var prestige := float(nation.get("pres", 0))
+	gauge(body, "Prestige", tr("NATION_PRESTIGE"), prestige / maxf(150.0, prestige), str(floori(prestige + 0.5)), UI.GOLD)
+	var tired := float(nation.get("we", 0))
+	gauge(body, "WarExhaustion", tr("NATION_WAR_EXHAUSTION"), tired / 100.0,
+		tr("NATION_PART_OF") % [floori(tired + 0.5), 100], UI.RED if tired >= 40 else UI.GOLD, 0.5)
+	var infamy := float(nation.get("infamy", 0))
+	gauge(body, "Infamy", tr("NATION_INFAMY"), infamy / (COALITION_AT * 1.2),
+		tr("NATION_DECIMAL_PART_OF") % [infamy, COALITION_AT], UI.RED if infamy > COALITION_AT - 6 else UI.GOLD, 1.0 / 1.2)
 
 
-func _budget(nation: Dictionary, stats: Dictionary) -> void:
+func _budget(body: VBoxContainer, nation: Dictionary, stats: Dictionary) -> void:
 	var net := float(stats.get("net", 0))
 	var treasury := float(_view.get("treasury", 0))
-	_row("Balance", "NATION_BALANCE", ("+" if net >= 0 else "−") + _money(absf(net)))
-	_row("Treasury", "NATION_TREASURY", _money(treasury))
+	var debt := float(nation.get("debt", 0))
+	var reserve := tr("NATION_IN_BLACK")
 	if net < 0:
-		var reserve := tr("NATION_NO_RESERVES")
-		if treasury > 0:
-			var months := floori(treasury / -net)
+		var months := floori(treasury / -net) if treasury > 0 else 0
+		if months <= 0:
+			reserve = tr("NATION_NO_RESERVES")
+		else:
 			reserve = tr("NATION_ONE_MONTH_RESERVES") if months == 1 else tr("NATION_MONTHS_RESERVES") % months
-		_add_text(_body, "Reserves", reserve)
-	_add_text(_body, "Revenue", tr("NATION_REVENUE"))
-	_row("Taxes", "NATION_TAXES", _money(float(stats.get("taxes", 0))))
-	_row("Tariffs", "NATION_TARIFFS", _money(float(stats.get("tariffs", 0))))
-	_add_text(_body, "Spending", tr("NATION_SPENDING"))
-	_row("Pay", "NATION_PAY", _money(float(stats.get("pay", 0))))
-	_row("Supplies", "NATION_SUPPLIES", _money(float(stats.get("gov", 0))))
-	_row("Interest", "NATION_INTEREST", _money(float(stats.get("interest", 0))))
+	var tiles := grid(body)
+	tile(tiles, "Balance", tr("NATION_BALANCE"), _signed(net), reserve, net < 0)
+	tile(tiles, "Treasury", tr("NATION_TREASURY"), money(treasury), tr("NATION_DEBT_OF") % money(debt) if debt > 0 else tr("NATION_NO_DEBT"),
+		treasury < 0)
+	var coming := [["Taxes", "NATION_TAXES", "taxes"], ["Tariffs", "NATION_TARIFFS", "tariffs"]]
+	var going := [["Pay", "NATION_PAY", "pay"], ["Supplies", "NATION_SUPPLIES", "gov"], ["Interest", "NATION_INTEREST", "interest"]]
+	var top := 1.0
+	top = maxf(top, float(stats.get("taxes", 0)) + float(stats.get("tariffs", 0)))
+	top = maxf(top, float(stats.get("pay", 0)) + float(stats.get("gov", 0)) + float(stats.get("interest", 0)))
+	for part: Array in [["NATION_REVENUE", coming, UI.TURQ], ["NATION_SPENDING", going, UI.RED]]:
+		body.add_child(UI.smallcaps(tr(part[0]), 17))
+		for row: Array in part[1]:
+			var amount := float(stats.get(row[2], 0))
+			gauge(body, row[0], tr(row[1]), amount / top, money(amount), part[2])
+	body.add_child(UI.smallcaps(tr("NATION_CREDIT"), 17))
 	var credit := maxf(500.0, float(stats.get("inc", 0)) * CREDIT_MONTHS)
-	_row("Credit", "NATION_DEBT", tr("NATION_MONEY_PART_OF") % [_money(float(nation.get("debt", 0))), _money(credit)])
-	_row("InterestRate", "NATION_INTEREST_RATE", tr("NATION_PER_YEAR") % _percent(_interest_rate(nation, stats)))
+	gauge(body, "Credit", tr("NATION_DEBT"), debt / credit,
+		tr("NATION_MONEY_PART_OF") % [money(debt), money(credit)], UI.RED if debt > 0.8 * credit else UI.GOLD)
+	fact(body, "InterestRate", tr("NATION_INTEREST_RATE"), tr("NATION_PER_YEAR") % percent(_interest_rate(nation, stats)))
 	var no_borrow := float(nation.get("noBorrow", 0))
 	if no_borrow > float(_view.get("month", 0)):
 		var until := START_YEAR + ceili(no_borrow / 12.0)
-		_add_text(_body, "CreditLock", tr("NATION_CREDIT_LOCK") % until)
-	_budget_settings(nation)
-	_budget_actions(nation)
+		_note(body, "CreditLock", tr("NATION_CREDIT_LOCK") % until, UI.RED)
+	if debt > 0:
+		_action_button(body, "RepayLoans", "NATION_REPAY_ALL", {"kind": "repayall"}, exec_command.is_valid(),
+			"NATION_ORDERS_UNAVAILABLE")
+		_action_button(body, "DefaultDebt", "NATION_DEFAULT", {}, false, "NATION_DEFAULT_UNAVAILABLE")
 
 
-func _budget_settings(nation: Dictionary) -> void:
-	_add_text(_body, "Rates", tr("NATION_RATES"))
+func _taxes(body: VBoxContainer, nation: Dictionary) -> void:
 	var taxes: Array = nation.get("tax", [])
-	var tax_keys := ["NATION_TAX_POOR", "NATION_TAX_MIDDLE", "NATION_TAX_RICH"]
+	var keys := ["NATION_TAX_POOR", "NATION_TAX_MIDDLE", "NATION_TAX_RICH"]
 	for index in mini(taxes.size(), 3):
-		var percent := roundi(float(taxes[index]) * 100.0)
-		_rate_row("tax%d" % index, "TaxRate%d" % index, tax_keys[index], percent)
-	# Interim slider (owner, 22 Dec): tariffs change by bill once #2017 lands.
-	_rate_row("tariff", "TariffRate", "NATION_TARIFF_RATE", roundi(float(nation.get("tariff", 0)) * 100.0), TARIFF_MAX)
-	_add_text(_body, "TariffInterim", tr("NATION_TARIFF_INTERIM"))
-	var efficiency: Dictionary = nation.get("eff", {})
-	_row("TaxEfficiency", "NATION_TAX_EFFICIENCY", _percent(float(efficiency.get("tax", 0))))
+		_rate(body, "tax%d" % index, "TaxRate%d" % index, keys[index], roundi(float(taxes[index]) * 100.0))
+	var maximum: int = TARIFF_MAX.get(str(nation.get("trade", "")), 60)
+	_rate(body, "tariff", "TariffRate", "NATION_TARIFF_RATE", roundi(float(nation.get("tariff", 0)) * 100.0), maximum)
+	var share := float(nation.get("eff", {}).get("tax", 0))
+	gauge(body, "TaxEfficiency", tr("NATION_TAX_EFFICIENCY"), share, percent(share), UI.TURQ)
+	if not exec_command.is_valid():
+		_note(body, "BudgetEditsUnavailable", tr("NATION_BUDGET_EDITS_UNAVAILABLE"), UI.RED)
+
+
+func _spending(body: VBoxContainer, nation: Dictionary) -> void:
 	var spending: Dictionary = nation.get("sp", {})
 	for key in ["edu", "adm", "soc", "mil"]:
-		var percent := roundi(float(spending.get(key, 0)) * 100.0)
-		_rate_row(key, "Spending_" + key, "NATION_SPEND_" + key.to_upper(), percent)
-	_row("AdminEfficiency", "NATION_ADMIN_EFFICIENCY", _percent(float(efficiency.get("admin", 0))))
-	if not exec_command.is_valid():
-		_add_text(_body, "BudgetEditsUnavailable", tr("NATION_BUDGET_EDITS_UNAVAILABLE"))
+		var share := roundi(float(spending.get(key, 0)) * 100.0)
+		_rate(body, key, "Spending_" + key, "NATION_SPEND_" + key.to_upper(), share)
+	var admin := float(nation.get("eff", {}).get("admin", 0))
+	gauge(body, "AdminEfficiency", tr("NATION_ADMIN_EFFICIENCY"), admin, percent(admin), UI.TURQ)
 
 
-## A rate line: the readable row, then minus, slider and plus. Orders go out on release or a button press.
-func _rate_row(item: String, node_name: String, key: String, percent: int, maximum: int = 100) -> void:
-	var routed := exec_command.is_valid()
-	var shown := percent
-	if _dragging == item:
-		shown = roundi(_drag_value)
-	_row(node_name, key, "%d%%" % shown)
-	var line := HBoxContainer.new()
-	line.name = node_name + "Controls"
-	line.add_theme_constant_override("separation", 8)
-	_body.add_child(line)
-	var minus := _step_button(node_name + "Minus", "−", item, shown, -1, routed, maximum)
-	line.add_child(minus)
-	var slider: HSlider = SCROLL_SLIDER.new()
-	slider.name = node_name + "Slider"
-	slider.min_value = 0
-	slider.max_value = maximum
-	slider.step = 1
-	slider.value = shown
-	slider.editable = routed
-	slider.custom_minimum_size = Vector2(120, MIN_TOUCH.y)
-	slider.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	slider.drag_started.connect(_on_slider_grabbed.bind(item, slider))
-	slider.value_changed.connect(_on_slider_moved.bind(item))
-	slider.drag_ended.connect(_on_slider_released.bind(item, slider))
-	line.add_child(slider)
-	var plus := _step_button(node_name + "Plus", "+", item, shown, 1, routed, maximum)
-	line.add_child(plus)
+func _rate(body: VBoxContainer, item: String, node_name: String, key: String, value: int, maximum := 100) -> void:
+	var row := PARCH_SLIDER.new()
+	row.setup(node_name, tr(key), value, maximum, exec_command.is_valid(), info_button(tr(key), tr(key + "_NOTE")))
+	row.grabbed.connect(func() -> void: _dragging = true)
+	row.cancelled.connect(func() -> void:
+		_dragging = false
+		_render.call_deferred())
+	row.committed.connect(func(chosen: int) -> void:
+		_dragging = false
+		_status_item = item
+		_order({"kind": "budget", "item": item, "value": chosen}))
+	body.add_child(row)
+	if _status_item == item and not _status.is_empty():
+		_note(body, "OrderStatus", _status, UI.TURQ)
 
 
-func _step_button(node_name: String, text: String, item: String, percent: int, step: int, routed: bool, maximum: int) -> Button:
-	var button := Button.new()
+func _note(body: Control, node_name: String, text: String, colour: Color) -> void:
+	var line := UI.label(text, 14, colour, UI.ITALIC)
+	line.name = node_name
+	body.add_child(line)
+
+
+func _action_button(body: Control, node_name: String, key: String, command: Dictionary, enabled: bool, reason_key: String) -> void:
+	var button := UI.pill(tr(key), enabled)
 	button.name = node_name
-	button.text = text
-	button.custom_minimum_size = MIN_TOUCH
-	var target := percent + step
-	button.disabled = not routed or target < 0 or target > maximum
-	button.pressed.connect(_send_budget.bind(item, target))
-	return button
-
-
-func _on_slider_grabbed(item: String, slider: HSlider) -> void:
-	_dragging = item
-	_drag_value = slider.value
-
-
-func _on_slider_moved(value: float, item: String) -> void:
-	if _dragging == item:
-		_drag_value = value
-
-
-func _on_slider_released(changed: bool, item: String, slider: HSlider) -> void:
-	_dragging = ""
-	if changed:
-		_send_budget(item, roundi(slider.value))
-	else:
-		_render()
-
-
-func _send_budget(item: String, value: int) -> void:
-	_order({"kind": "budget", "item": item, "value": value})
-
-
-func _budget_actions(nation: Dictionary) -> void:
-	if float(nation.get("debt", 0)) <= 0:
-		return
-	var routed := exec_command.is_valid()
-	_action_button("RepayLoans", "NATION_REPAY_ALL", {"kind": "repayall"}, routed, "NATION_ORDERS_UNAVAILABLE")
-	_action_button("DefaultDebt", "NATION_DEFAULT", {}, false, "NATION_DEFAULT_UNAVAILABLE")
-
-
-func _action_button(node_name: String, key: String, command: Dictionary, enabled: bool, reason_key: String) -> void:
-	var button := Button.new()
-	button.name = node_name
-	button.text = tr(key)
-	button.custom_minimum_size = MIN_TOUCH
-	button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	button.disabled = not enabled
 	if enabled:
-		button.pressed.connect(_order.bind(command))
+		button.pressed.connect(func() -> void:
+			_status_item = "debt"
+			_order(command))
 	else:
+		UI.disable(button)
 		button.tooltip_text = tr(reason_key)
-		_add_text(_body, node_name + "Reason", tr(reason_key))
-	_body.add_child(button)
+	body.add_child(button)
+	if not enabled:
+		_note(body, node_name + "Reason", tr(reason_key), UI.MUTED)
 
 
 func _order(command: Dictionary) -> void:
@@ -279,10 +222,16 @@ func _order(command: Dictionary) -> void:
 	_status = tr("NATION_ORDER_SENT")
 	if result is Dictionary:
 		_status = str(result.get("txt", result.get("why", tr("NATION_ORDER_SENT"))))
+		if command.get("kind") == "budget" and bool(result.get("ok", false)):
+			_status += " " + tr("NATION_SHOWS_LATER")
 	if result is Dictionary and result.get("view") is Dictionary:
 		set_campaign_view(result["view"])
 	else:
 		_render()
+
+
+func _signed(value: float) -> String:
+	return ("+" if value >= 0 else "−") + money(absf(value))
 
 
 ## The rank of the player in the live ledger, or 0 when the bridge publishes no rankings.
@@ -294,16 +243,6 @@ func _player_rank() -> int:
 		if row is Dictionary and str(row.get("tag", "")) == tag:
 			return int(row.get("rank", index + 1))
 	return 0
-
-
-func _rank_row() -> void:
-	var rank := _player_rank()
-	if rank <= 0:
-		_add_text(_body, "RankUnavailable", tr("NATION_RANK_UNAVAILABLE"))
-		return
-	var ledger: Array = _view.get("ledger", [])
-	var total := ledger.size()
-	_row("Rank", "NATION_RANK", tr("NATION_RANK_OF") % [_ordinal(rank), total])
 
 
 ## interestRate(c) from src/econ.js:216, ranked by position in G.rank.
@@ -320,79 +259,26 @@ func _interest_rate(nation: Dictionary, stats: Dictionary) -> float:
 	return base + 0.012 * share + 0.004 * share * share
 
 
-func _ordinal(value: int) -> String:
+static func ordinal(value: int, on: Object) -> String:
 	var rest := value % 100
-	if rest >= 11 and rest <= 13:
-		return "%d%s" % [value, tr("NATION_ORD_TH")]
-	match value % 10:
-		1:
-			return "%d%s" % [value, tr("NATION_ORD_ST")]
-		2:
-			return "%d%s" % [value, tr("NATION_ORD_ND")]
-		3:
-			return "%d%s" % [value, tr("NATION_ORD_RD")]
-	return "%d%s" % [value, tr("NATION_ORD_TH")]
+	var key := "NATION_ORD_TH"
+	if rest < 11 or rest > 13:
+		key = {1: "NATION_ORD_ST", 2: "NATION_ORD_ND", 3: "NATION_ORD_RD"}.get(value % 10, key)
+	return "%d%s" % [value, on.tr(key)]
 
 
-## Aims are rows published by the campaign bridge: t (title), now, goal and p (0 to 1).
-func _aims() -> void:
-	var published: Variant = _view.get("aims")
-	var rows: Array = published if published is Array else []
-	if rows.is_empty():
-		_add_text(_body, "AimsUnavailable", tr("NATION_AIMS_UNAVAILABLE"))
-		_add_text(_body, "AimsBridge", tr("NATION_AIMS_BRIDGE"))
-		return
+func _aims(body: VBoxContainer) -> void:
+	var rows: Array = _view.get("aims")
 	for index in rows.size():
 		var aim: Variant = rows[index]
 		if not aim is Dictionary:
 			continue
 		var progress := clampf(float(aim.get("p", 0)), 0.0, 1.0)
-		_add_text(_body, "Aim%d" % index, tr("NATION_AIM_ROW") % [aim.get("t", ""), aim.get("now", ""), aim.get("goal", "")])
-		_add_text(_body, "AimProgress%d" % index, tr("NATION_AIM_PROGRESS") % floori(progress * 100.0 + 0.5))
+		gauge(body, "Aim%d" % index, str(aim.get("t", "")), progress, percent(progress), UI.GOLD)
+		_note(body, "AimGoal%d" % index, "%s → %s" % [aim.get("now", ""), aim.get("goal", "")], UI.MUTED)
 
 
 func _lookup(category: String, id: String) -> String:
 	var key := "NATION_%s_%s" % [category, id.to_upper()]
 	var translated := tr(key)
 	return tr("NATION_UNAVAILABLE") if translated == key else translated
-
-
-func _row(node_name: String, key: String, value: String) -> void:
-	_add_text(_body, node_name, tr("NATION_ROW") % [tr(key), value])
-
-
-func _add_text(parent: Control, node_name: String, value: String) -> Label:
-	var label := Label.new()
-	label.name = node_name
-	label.text = value
-	label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	parent.add_child(label)
-	return label
-
-
-func _percent(value: float) -> String:
-	return "%d%%" % floori(value * 100.0 + 0.5)
-
-
-func _people(value: float) -> String:
-	if value >= 1_000_000:
-		return "%.2fbn" % (value / 1_000_000.0)
-	if value >= 10_000:
-		return "%.0fM" % (value / 1_000.0)
-	if value >= 1_000:
-		return "%.1fM" % (value / 1_000.0)
-	return "%dk" % floori(value + 0.5)
-
-
-func _money(value: float) -> String:
-	var amount := absf(value)
-	var prefix := ("−" if value < 0 else "") + "£"
-	if amount >= 10_000_000:
-		return prefix + ("%.0fM" % (amount / 1_000_000.0))
-	if amount >= 1_000_000:
-		return prefix + ("%.1fM" % (amount / 1_000_000.0))
-	if amount >= 10_000:
-		return prefix + ("%dk" % floori(amount / 1_000.0 + 0.5))
-	if amount >= 1_000:
-		return prefix + ("%.1fk" % (amount / 1_000.0))
-	return prefix + str(floori(amount + 0.5))

@@ -12,7 +12,7 @@ const TICKER_HEIGHT := 32.0
 const TOAST_SECONDS := 6.0
 ## Rail button, icon, page it opens ("" returns to the map).
 const RAIL_ITEMS := [
-	["Cabinet", "over", "nat"], ["Atlas", "map", ""], ["Economy", "eco", "eco"],
+	["Cabinet", "over", "over"], ["Atlas", "map", ""], ["Economy", "eco", "eco"],
 	["Research", "tech", "research"], ["Works", "works", "works"], ["Government", "pol", "pol"],
 ]
 ## Buttons down the right edge of the map (#mapbtns).
@@ -240,6 +240,8 @@ func _open_rail(page: String) -> void:
 ## Marks the rail button of the page on screen; no page means the Atlas.
 func highlight(page: String) -> void:
 	_page = page
+	if page == "nat":  # Budget & nation is opened from the Cabinet
+		page = "over"
 	var items := shell.get_node("Rail/Items")
 	var index := 0
 	for item: Array in RAIL_ITEMS:

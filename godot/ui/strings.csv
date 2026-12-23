@@ -336,3 +336,7 @@ UI_SAVE_CONFIRM_LOAD,Press Load again to load this save.
 UI_SAVE_CONFIRM_DELETE,Press Del again to delete this save.
 UI_END_MONTH,End month
 UI_YOU_LEAD,You lead %s. %s.
+UI_SECTION_PLAY,Play
+UI_SECTION_LOOK,Look
+UI_SECTION_PRIVACY,Privacy
+UI_SECTION_ABOUT,About

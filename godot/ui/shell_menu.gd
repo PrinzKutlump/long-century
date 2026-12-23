@@ -148,11 +148,17 @@ func open_settings_page() -> void:
 		return
 	_settings_page = SETTINGS_SCENE.instantiate()
 	_settings_page.connect("closed", _close_settings_page)
-	shell.add_child(_settings_page)
+	# Its own layer, so a page's pinned jump pills never sit on top of it or take its taps.
+	var layer := CanvasLayer.new()
+	layer.name = "SettingsLayer"
+	layer.layer = 3
+	layer.add_child(_settings_page)
+	shell.add_child(layer)
 	_settings_page.call("configure", Callable(), OS.is_debug_build())
 
 
 func _close_settings_page() -> void:
 	if is_instance_valid(_settings_page):
-		_settings_page.queue_free()
+		_settings_page.get_parent().name = "ClosingSettings"
+		_settings_page.get_parent().queue_free()
 	_settings_page = null

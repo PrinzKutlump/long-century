@@ -1,6 +1,6 @@
 extends SceneTree
 
-## PLAY4c (#2080): tax and spending sliders on the nation sheet's Budget tab.
+## PLAY4c (#2080): tax and spending sliders on the Budget & nation page.
 
 const SHEET = preload("res://ui/nation_sheet.gd")
 const FIXTURE := "res://tests/fixtures/campaign_view_seed7.json"
@@ -21,7 +21,7 @@ func _run() -> void:
 		return
 	await _check_orders(view)
 	await _check_refusal(view)
-	await _check_buttons(view)
+	await _check_figure(view)
 	await _check_tariff(view)
 	print("Nation budget: %d failures" % _failures)
 	quit(0 if _failures == 0 else 1)
@@ -32,8 +32,6 @@ func _sheet(view: Dictionary) -> Control:
 	sheet.exec_command = _record
 	root.add_child(sheet)
 	sheet.set_campaign_view(view)
-	await process_frame
-	sheet.find_child("Budget", true, false).pressed.emit()
 	await process_frame
 	return sheet
 
@@ -80,19 +78,18 @@ func _check_refusal(view: Dictionary) -> void:
 	sheet.queue_free()
 
 
-func _check_buttons(view: Dictionary) -> void:
+func _check_figure(view: Dictionary) -> void:
 	_orders.clear()
 	var sheet := await _sheet(view)
-	var plus: Button = sheet.find_child("TaxRate1Plus", true, false)
-	var minus: Button = sheet.find_child("TaxRate1Minus", true, false)
-	_expect(plus.custom_minimum_size.x >= 44 and plus.custom_minimum_size.y >= 44, "Plus is at least 44x44")
-	_expect(minus.custom_minimum_size.x >= 44 and minus.custom_minimum_size.y >= 44, "Minus is at least 44x44")
-	plus.pressed.emit()
+	var slider: HSlider = sheet.find_child("TaxRate1Slider", true, false)
+	var figure: Label = sheet.find_child("TaxRate1Value", true, false)
+	_expect(figure.text == "2%", "The figure starts at the rate")
+	slider.drag_started.emit()
+	slider.value = 40
+	_expect(figure.text == "was 2%  →  40%", "The figure follows the drag: " + figure.text)
+	slider.drag_ended.emit(true)
 	await process_frame
-	_expect(_orders.size() == 1 and _orders[0].get("item") == "tax1" and _orders[0].get("value") == 3, "Plus sends value +1")
-	minus.pressed.emit()
-	await process_frame
-	_expect(_orders.size() == 2 and _orders[1].get("value") == 1, "Minus sends value -1")
+	_expect(_orders.size() == 1 and _orders[0].get("item") == "tax1" and _orders[0].get("value") == 40, "Release sends tax1 = 40")
 	sheet.queue_free()
 
 
@@ -102,7 +99,6 @@ func _check_tariff(view: Dictionary) -> void:
 	var sheet := await _sheet(view)
 	var slider: HSlider = sheet.find_child("TariffRateSlider", true, false)
 	_expect(slider != null and slider.max_value == 60 and slider.step == 1, "Tariff is a 0-60 slider")
-	_expect(sheet.find_child("TariffRateMinus", true, false) != null, "Tariff has a minus button")
 	slider.value = 25
 	slider.drag_started.emit()
 	slider.drag_ended.emit(true)

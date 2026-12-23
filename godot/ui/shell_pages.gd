@@ -11,6 +11,7 @@ const ORDER := [
 ]
 
 const PAGES := {
+	"over": {"label": "GN_NATION", "script": preload("res://ui/cabinet_sheet.gd"), "wire": "none"},
 	"nat": {"label": "GN_NATION", "script": preload("res://ui/nation_sheet.gd"), "wire": "one"},
 	"eco": {"label": "GN_ECONOMY", "script": preload("res://ui/economy_sheet.gd"), "wire": "prop"},
 	"pol": {"label": "GN_POLITICS", "script": preload("res://ui/politics_sheet.gd"), "wire": "prop"},
