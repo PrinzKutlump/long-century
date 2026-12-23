@@ -6,6 +6,7 @@ const PARTS = preload("res://ui/kit/parts.gd")
 const ICON = preload("res://ui/kit/icon.gd")
 const HUD = preload("res://ui/kit/hud.gd")
 const SAMPLE = preload("res://ui/kit/sample.gd")
+const UNREAD = preload("res://ui/kit/unread.gd")
 const ENGLISH = preload("res://ui/strings.en.translation")
 const FLAG = preload("res://ui/nation_flag.gd")
 const ANDROID_LIFECYCLE = preload("res://app/android_lifecycle.gd")
@@ -45,9 +46,7 @@ var _pending_cues: Dictionary = {}
 var _hud: HBoxContainer
 var _group := ""  # the lit rail item
 var _sample: Control
-var _read := {}  # dispatches already seen, by month and text
-var _unread := 0
-var _badge: Label
+var _unread: Label
 
 signal campaign_choice_requested(option_id: String)
 
@@ -83,27 +82,9 @@ func _build_chrome() -> void:
 	$TopStrip/Open.pressed.connect(_on_chip_pressed)
 	$Rail.build()
 	ICON.on($TopRight/Menu, "settings")
-	_badge = PARTS.label("", "Small", "Unread")
-	_badge.add_theme_color_override("font_color", T.ACC_INK)
-	_badge.add_theme_stylebox_override("normal", NIGHT_THEME.box(T.BAD, 9, 2))
-	_badge.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	_badge.custom_minimum_size = Vector2(18, 18)
-	_badge.position = Vector2(T.TOUCH - 16.0, -4.0)
-	_badge.visible = false
-	$TopRight/Menu.add_child(_badge)
+	_unread = UNREAD.new()
+	$TopRight/Menu.add_child(_unread)
 	$TopRight/Menu.pressed.connect(_open_by_finger.bind(_toggle_campaign_menu))
-
-## Letters that arrived since the dispatches were last opened. Those in the first view count as read.
-func _count_unread(mark_read: bool) -> void:
-	_unread = 0
-	for report: Dictionary in _campaign_view.get("reports", []):
-		var key := "%s %s" % [report.get("month"), report.get("text")]
-		if mark_read:
-			_read[key] = true
-		elif not _read.has(key):
-			_unread += 1
-	_badge.text = str(mini(_unread, 99))
-	_badge.visible = _unread > 0
 
 ## The flag centres the map on the capital; the rest of the chip opens the nation.
 func _on_chip_pressed() -> void:
@@ -214,7 +195,7 @@ func set_campaign_view(view: Dictionary) -> void:
 	var previous_treasury: Variant = _campaign_view.get("treasury")
 	var previous_view := _campaign_view
 	_campaign_view = view
-	_count_unread(previous_view.is_empty())
+	_unread.count_in(view, previous_view.is_empty())
 	for cue_name: String in SHELL_CUES.war_cues(previous_view, view):
 		request_cue(cue_name)
 	_set_flag()
@@ -261,8 +242,8 @@ func _toggle_campaign_menu() -> void:
 	$Sheet.reset(tr("UI_MENU"))
 	for page: String in PAGE_TABLE.MENU:
 		var caption := tr(PAGE_TABLE.PAGES[page]["label"])
-		if page == "dispatches" and _unread > 0:
-			caption = "%s (%d)" % [caption, _unread]
+		if page == "dispatches" and _unread.total > 0:
+			caption = "%s (%d)" % [caption, _unread.total]
 		var button := PARTS.button(caption)
 		button.pressed.connect(open_campaign_page.bind(page))
 		menu.add_child(button)
@@ -292,7 +273,7 @@ func open_campaign_page(page: String) -> void:
 	_give_campaign_view(_campaign_page)
 	$Sheet.pin(_campaign_page)
 	if page == "dispatches":
-		_count_unread(true)
+		_unread.count_in(_campaign_view, true)
 	if page == "guide":
 		_campaign_page.show_coach("over", int(_campaign_view.get("month", 0)))
 	elif page == "dispatches":

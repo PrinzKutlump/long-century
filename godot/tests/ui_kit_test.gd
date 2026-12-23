@@ -114,7 +114,7 @@ func _check(size: Vector2i) -> void:
 	_expect(not sheet.visible, "the lit rail button closes the panel")
 
 	# A new letter shows its count on the Menu button until the dispatches are opened.
-	_shell.call("_count_unread", true)
+	_shell.get("_unread").count_in(_host.call("GetCampaignView"), true)
 	var view: Dictionary = _host.call("GetCampaignView")
 	view["reports"] = (view.get("reports", []) as Array) + [{"month": 9999, "text": "A letter."}]
 	_shell.set_campaign_view(view)
