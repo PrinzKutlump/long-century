@@ -120,7 +120,42 @@ func _add_reforms(heading: String, catalogue: Dictionary, reforms: Dictionary) -
 		var levels: Array = definition[1]
 		var level := int(reforms[key])
 		if level >= 0 and level < levels.size():
-			_add_line("%s: %s" % [definition[0], levels[level]])
+			_add_law_row(key, "%s: %s" % [definition[0], levels[level]], level < levels.size() - 1)
+
+
+## One reform row with a Pass button when a higher level exists; a refusal reason shows under the row.
+func _add_law_row(key: String, text: String, can_pass: bool) -> void:
+	var box := VBoxContainer.new()
+	var row := HBoxContainer.new()
+	var label := Label.new()
+	label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	label.text = text
+	row.add_child(label)
+	var reason := Label.new()
+	reason.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	if can_pass:
+		var button := Button.new()
+		button.custom_minimum_size = Vector2(44, 44)
+		button.text = tr("UI_POLITICS_PASS")
+		button.pressed.connect(func() -> void: _order_into(reason, {"kind": "law", "reform": key}))
+		row.add_child(button)
+	box.add_child(row)
+	box.add_child(reason)
+	add_child(box)
+
+
+func _order_into(target: Label, command: Dictionary) -> void:
+	if not exec_command.is_valid():
+		target.text = tr("UI_ORDERS_UNAVAILABLE")
+		return
+	var result: Variant = exec_command.call(command)
+	if result is Dictionary and not bool(result.get("ok", false)):
+		target.text = str(result.get("why", result.get("txt", tr("UI_ORDER_REFUSED"))))
+	elif result is Dictionary:
+		target.text = str(result.get("txt", tr("UI_ORDER_SENT")))
+	else:
+		target.text = tr("UI_ORDER_SENT")
 
 
 func _add_party_shares(heading: String, shares: Dictionary) -> void:

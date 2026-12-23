@@ -307,3 +307,11 @@ BUILD_SILO,Grain silo
 BUILD_POLICE,Police station
 BUILD_COURT,Courthouse
 BUILD_WORSHIP,Place of worship
+UI_POLITICS_PASS,Pass
+UI_ORDERS_UNAVAILABLE,Campaign orders are unavailable.
+UI_ORDER_REFUSED,Order refused.
+UI_ORDER_SENT,Order sent.
+UI_ARMY_GOING_HOME,The army is going home.
+UI_MOBILISE,Mobilise
+UI_MOBILISE_CONFIRM,Mobilising costs money and worries your neighbours. Mobilise now?
+UI_SEND_HOME,Send home
