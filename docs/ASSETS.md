@@ -12,6 +12,8 @@ Every shipped asset: file, source, licence, author.
 - public/fonts/old-standard-tt-{400,400-italic,700}.woff2, public/fonts/OFL-old-standard-tt.txt | Old Standard TT, npm @fontsource/old-standard-tt 5.3.0 (latin subset) | OFL-1.1 | The Old Standard Project Authors
 - public/fonts/libre-caslon-text-{400,400-italic,700}.woff2, public/fonts/OFL-libre-caslon-text.txt | Libre Caslon Text, npm @fontsource/libre-caslon-text 5.3.0 (latin subset) | OFL-1.1 | The Libre Caslon Text Project Authors
 - public/fonts/cinzel-{400,700}.woff2, public/fonts/OFL-cinzel.txt | Cinzel, npm @fontsource/cinzel 5.3.0 (latin subset) | OFL-1.1 | The Cinzel Project Authors
+- godot/art/fonts/Inter-{Regular,SemiBold,Bold}.otf, OFL-inter.txt | Inter 4.0, Debian/Ubuntu package fonts-inter | OFL-1.1 | The Inter Project Authors
+- godot/art/fonts/cinzel-700.woff2, OFL-cinzel.txt | copy of public/fonts/cinzel-700.woff2 | OFL-1.1 | The Cinzel Project Authors
 
 Geodata above is tracked by the geodata workflow; files under assets/ are covered by the checker below.
 

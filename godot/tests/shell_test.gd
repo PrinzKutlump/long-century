@@ -52,7 +52,7 @@ func _check_shell(host: Node, target: Vector2i, text_scale: float) -> void:
 	_expect(bounds.encloses(bar.get_global_rect()), context + ": speed bar overflows")
 	_expect(map_rect.encloses(bar.get_global_rect()), context + ": speed bar leaves the map")
 	for button: Button in [pause, speeds[1], speeds[2], speeds[3]]:
-		_expect(button.size.x >= 44 and button.size.y >= 44, context + ": undersized speed button")
+		_expect(button.size.x >= 48 and button.size.y >= 48, context + ": undersized speed button")
 
 	(speeds[2] as Button).pressed.emit()
 	await process_frame
@@ -78,15 +78,12 @@ func _check_shell(host: Node, target: Vector2i, text_scale: float) -> void:
 	_expect((speeds[1] as Button).button_pressed, context + ": external speed 1 not mirrored")
 	_expect(not (speeds[2] as Button).button_pressed, context + ": external speed 2 not mirrored")
 	_expect(not (speeds[3] as Button).button_pressed, context + ": external speed 3 not mirrored")
-	var menu := shell.get_node("Rail/Menu") as Button
+	var menu := shell.get_node("TopRight/Menu") as Button
 	menu.pressed.emit()
-	await process_frame
+	await create_timer(0.3).timeout
 	var sheet := shell.get_node("Sheet") as Control
-	_expect(sheet.visible and not (shell.get_node("Map") as Control).get_global_rect().intersects(sheet.get_global_rect()),
-		context + ": sheet covers the map")
-	var open_map := (shell.get_node("Map") as Control).get_global_rect()
-	_expect(open_map.encloses(bar.get_global_rect()),
-		context + ": open sheet pushes the speed bar off the map")
+	_expect(sheet.visible and not bar.get_global_rect().intersects(sheet.get_global_rect()),
+		context + ": the open panel covers the speed bar")
 	viewport.free()
 
 

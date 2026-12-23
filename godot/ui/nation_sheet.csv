@@ -1,6 +1,7 @@
 keys,en
 NATION_TAB_SUMMARY,Summary
-NATION_TAB_BUDGET,Budget
+NATION_TAB_TAXES,Taxes
+NATION_TAB_SPEND,Spending
 NATION_TAB_AIMS,Aims
 NATION_ROW,%s · %s
 NATION_UNAVAILABLE,Unavailable
@@ -84,3 +85,9 @@ NATION_AIMS_BRIDGE,The campaign view does not publish the nation aims yet.
 NATION_AIM_ROW,%s · %s → %s
 NATION_AIM_PROGRESS,%d%% complete
 NATION_TARIFF_INTERIM,Interim: tariffs change by law later (#2017).
+NATION_IN_OUT,In %s · out %s
+NATION_A_MONTH,a month
+NATION_TAX_COLLECTED,%s of tax comes in
+NATION_EFFECT_EDU,%s can read
+NATION_EFFECT_ADM,%s efficient
+NATION_CREDIT_LIMIT,of %s credit

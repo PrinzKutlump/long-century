@@ -1,9 +1,11 @@
 extends Control
 
-const RAIL_WIDTH := 56.0
-const STRIP_HEIGHT := 44.0
-const MAP_FRACTION := 0.55
-const MAX_SHEET_WIDTH := 420.0
+const T = preload("res://ui/kit/tokens.gd")
+const NIGHT_THEME = preload("res://ui/kit/theme.gd")
+const PARTS = preload("res://ui/kit/parts.gd")
+const ICON = preload("res://ui/kit/icon.gd")
+const HUD = preload("res://ui/kit/hud.gd")
+const SAMPLE = preload("res://ui/kit/sample.gd")
 const ENGLISH = preload("res://ui/strings.en.translation")
 const FLAG = preload("res://ui/nation_flag.gd")
 const ANDROID_LIFECYCLE = preload("res://app/android_lifecycle.gd")
@@ -40,26 +42,26 @@ var _province_id := ""
 var _menu: RefCounted
 var _audio: Node
 var _pending_cues: Dictionary = {}
+var _hud: HBoxContainer
+var _group := ""  # the lit rail item
+var _sample: Control
 
 signal campaign_choice_requested(option_id: String)
 
 func _ready() -> void:
 	TranslationServer.add_translation(ENGLISH)
+	theme = NIGHT_THEME.build(theme.default_font_size if theme != null else T.SIZE_BODY)
+	_build_chrome()
 	get_tree().node_added.connect(_on_tree_node_added)
 	_bind_buttons(self)
 	_audio = AUDIO_MANAGER.new()
 	_audio.name = "AudioManager"
 	add_child(_audio)
 	_audio.call("set_level", AUDIO_MANAGER.LEVEL_MEDIUM)
-	$Rail/Menu.text = tr("UI_MENU")
-	$Sheet/Body/Close.text = tr("UI_CLOSE")
-	$TopStrip/Gauges/DateLabel.text = tr("UI_DATE")
-	$TopStrip/Gauges/TreasuryLabel.text = tr("UI_TREASURY")
-	set_gauges(tr("UI_UNAVAILABLE"), tr("UI_UNAVAILABLE"))
 	_build_speed_bar()
 	_build_decision_button()
-	$Rail/Menu.pressed.connect(_toggle_campaign_menu)
-	$Sheet/Body/Close.pressed.connect(func(): set_sheet_open(false))
+	$Rail.picked.connect(_on_rail_picked)
+	$Sheet.close_requested.connect(func(): set_sheet_open(false))
 	resized.connect(_layout)
 	_layout()
 	_menu = SHELL_MENU.new(self)
@@ -68,6 +70,33 @@ func _ready() -> void:
 		_map = map_scene.instantiate()
 		$Map/Viewport.add_child(_map)
 		_map.province_selected.connect(_on_province_selected)
+	_layout()
+
+## The chip, the rail and the two round buttons at the top right.
+func _build_chrome() -> void:
+	_hud = $TopStrip/Gauges
+	_hud.set_script(HUD)
+	_hud.build()
+	$TopStrip/Open.pressed.connect(_open_by_finger.bind(open_campaign_page.bind("nat")))
+	$Rail.build()
+	ICON.on($TopRight/Dispatches, "dispatches")
+	ICON.on($TopRight/Menu, "settings")
+	$TopRight/Dispatches.pressed.connect(_open_by_finger.bind(open_campaign_page.bind("dispatches")))
+	$TopRight/Menu.pressed.connect(_open_by_finger.bind(_toggle_campaign_menu))
+
+## A rail item opens its first page; pressing the lit one closes the panel.
+func _on_rail_picked(group: String) -> void:
+	if $Sheet.visible and _group == group:
+		set_sheet_open(false)
+		return
+	_open_by_finger(open_campaign_page.bind(PAGE_TABLE.GROUPS[group][0]))
+
+## A panel opened by a tap on the chip, rail or top buttons slides in from the right.
+func _open_by_finger(open: Callable) -> void:
+	var was_open: bool = $Sheet.visible
+	open.call()
+	if not was_open and $Sheet.visible:
+		$Sheet.slide_in($Sheet.position)
 
 func _process(delta: float) -> void:
 	_flush_cues()
@@ -112,7 +141,8 @@ func _clock_button(node_name: String, caption: String) -> Button:
 	var button := Button.new()
 	button.name = node_name
 	button.text = caption
-	button.custom_minimum_size = Vector2(48, 44)
+	button.custom_minimum_size = Vector2(T.TOUCH, T.TOUCH)
+	button.theme_type_variation = "Rail"
 	_speed_bar.add_child(button)
 	return button
 
@@ -195,15 +225,16 @@ func _toggle_campaign_menu() -> void:
 	var menu := VBoxContainer.new()
 	_campaign_page = menu
 	sheet_host.add_child(menu)
-	for page: String in PAGE_TABLE.ORDER:
-		var button := Button.new()
-		button.text = tr(PAGE_TABLE.PAGES[page]["label"])
-		button.custom_minimum_size.y = 44
+	$Sheet.reset(tr("UI_MENU"))
+	for page: String in PAGE_TABLE.MENU:
+		var button := PARTS.button(tr(PAGE_TABLE.PAGES[page]["label"]))
 		button.pressed.connect(open_campaign_page.bind(page))
 		menu.add_child(button)
 	menu.add_child(_menu.menu_button("UI_SAVE", _menu.open_save_menu))
 	menu.add_child(_menu.menu_button("UI_SETTINGS", _menu.open_settings_page))
 	menu.add_child(_menu.menu_button("UI_MAIN_MENU", _menu.go_main_menu))
+	if OS.is_debug_build():
+		menu.add_child(_menu.menu_button("UI_PARTS_SAMPLE", _open_sample))
 	set_sheet_open(true)
 
 
@@ -212,10 +243,18 @@ func open_campaign_page(page: String) -> void:
 		return
 	_clear_campaign_page()
 	var entry: Dictionary = PAGE_TABLE.PAGES[page]
+	$Sheet.reset(tr(entry["label"]))
+	_light(PAGE_TABLE.group_of(page))
+	if PAGE_TABLE.GROUPS.get(_group, []).size() > 1:
+		var items: Array = []
+		for id: String in PAGE_TABLE.GROUPS[_group]:
+			items.append([id, tr(PAGE_TABLE.PAGES[id]["tab"]), "Tab_" + id])
+		$Sheet.add_tabs(items, page).selected.connect(open_campaign_page)
 	_campaign_page = entry["script"].new()
 	sheet_host.add_child(_campaign_page)
 	_wire_campaign_page(_campaign_page, str(entry["wire"]))
 	_give_campaign_view(_campaign_page)
+	$Sheet.pin(_campaign_page)
 	if page == "guide":
 		_campaign_page.show_coach("over", int(_campaign_view.get("month", 0)))
 	elif page == "dispatches":
@@ -287,7 +326,19 @@ func _clear_campaign_page() -> void:
 		sheet_host.remove_child(_campaign_page)
 		_campaign_page.queue_free()
 	_campaign_page = null
+	_light("")
 	_clear_province()
+
+func _light(group: String) -> void:
+	_group = group
+	$Rail.select(group)
+
+func _open_sample() -> void:
+	set_sheet_open(false)
+	if not is_instance_valid(_sample):
+		_sample = SAMPLE.new()
+		add_child(_sample)
+	_sample.show()
 
 ## PLAY5c: a tap on a land shape opens its province; sea or an unknown shape closes an open province.
 func _on_province_selected(id: int) -> void:
@@ -306,6 +357,7 @@ func _show_province(province: String) -> void:
 	_province_id = province
 	_province_page = PROVINCE_SHEET.new()
 	_province_page.name = "Province"
+	$Sheet.reset(tr("UI_PROVINCE"))
 	sheet_host.add_child(_province_page)
 	_province_page.build_requested.connect(_open_build_for)
 	if not _province_page.call("show_province", _campaign_view, _province_id):
@@ -385,7 +437,7 @@ func _flush_cues() -> void:
 
 
 func _on_tree_node_added(node: Node) -> void:
-	if node is BaseButton and is_ancestor_of(node):
+	if node is BaseButton and is_ancestor_of(node) and not (node as BaseButton).pressed.is_connected(request_cue):
 		(node as BaseButton).pressed.connect(request_cue.bind("tap"))
 
 
@@ -416,14 +468,16 @@ func _build_decision_button() -> void:
 	_decision_button.name = "DecisionWaiting"
 	_decision_button.text = tr("PLAY3_DECISION_WAITING")
 	_decision_button.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	_decision_button.custom_minimum_size = Vector2(48, 44)
+	_decision_button.theme_type_variation = "Primary"
+	_decision_button.custom_minimum_size = Vector2(T.TOUCH, T.TOUCH)
 	_decision_button.visible = false
 	_decision_button.pressed.connect(_open_waiting_decision)
-	$Rail.add_child(_decision_button)
+	add_child(_decision_button)
 
 func _set_decision_button(is_shown: bool) -> void:
 	if is_instance_valid(_decision_button):
 		_decision_button.visible = is_shown
+		_layout()
 
 func _show_choice_error() -> void:
 	if not is_instance_valid(_choice_error):
@@ -449,58 +503,56 @@ func _set_gauges(previous_month: Variant, previous_treasury: Variant) -> void:
 	var month := int(_campaign_view.get("month", 0))
 	var treasury := float(_campaign_view.get("treasury", 0.0))
 	var date_text := "%s %d" % [tr(MONTH_KEYS[posmod(month, 12)]), 1836 + floori(month / 12.0)]
-	var treasury_text := _pounds_text(treasury)
-	if previous_month != null and previous_treasury != null and int(previous_month) == month - 1:
-		var change := roundi(treasury) - roundi(float(previous_treasury))
-		var sign_text := "+" if change >= 0 else "-"
-		treasury_text += " (%s%s)" % [sign_text, _group_digits(str(absi(change)))]
-	set_gauges(date_text, treasury_text)
-
-func _pounds_text(amount: float) -> String:
-	var pounds := roundi(amount)
-	var sign_text := "-" if pounds < 0 else ""
-	return sign_text + str(tr("GN_FIGURE_MONEY")) % _group_digits(str(absi(pounds)))
-
-func _group_digits(digits: String) -> String:
-	var grouped := ""
-	var count := digits.length()
-	for index in count:
-		if index > 0 and (count - index) % 3 == 0:
-			grouped += ","
-		grouped += digits[index]
-	return grouped
-
-func set_gauges(date_text: String, treasury_text: String) -> void:
-	$TopStrip/Gauges/DateValue.text = date_text
-	$TopStrip/Gauges/TreasuryValue.text = treasury_text
+	var has_change := previous_month != null and previous_treasury != null and int(previous_month) == month - 1
+	var change := float(roundi(treasury) - roundi(float(previous_treasury))) if has_change else 0.0
+	_hud.set_values(date_text, PARTS.money(treasury), change, has_change)
+	var rank := 0
+	var ledger: Array = _campaign_view.get("ledger", [])
+	for index in ledger.size():
+		var row: Variant = ledger[index]
+		if row is Dictionary and str(row.get("tag", "")) == str(_campaign_view.get("country", "")):
+			rank = int(row.get("rank", index + 1))
+	_hud.set_rank(tr("UI_RANK"), str(rank) if rank > 0 else "")
 
 func set_sheet_open(is_open: bool) -> void:
 	$Sheet.visible = is_open
+	if not is_open:
+		_light("")
 	_layout()
 
+## The map fills the screen; the chip, rail, buttons and panel float over it.
 func _layout() -> void:
 	var margins := _safe_margins()
 	var origin := Vector2(margins["left"], margins["top"])
 	var inner := Vector2(
 		maxf(0.0, size.x - margins["left"] - margins["right"]),
 		maxf(0.0, size.y - margins["top"] - margins["bottom"]))
-	var strip_height := maxf(STRIP_HEIGHT, $TopStrip.get_combined_minimum_size().y)
-	var rail_width := maxf(RAIL_WIDTH, $Rail.get_combined_minimum_size().x)
-	var body_height := maxf(0.0, inner.y - strip_height)
-	var sheet_width := minf(MAX_SHEET_WIDTH, maxf(0.0, floorf(inner.x * (1.0 - MAP_FRACTION) - rail_width)))
-	var visible_sheet_width := sheet_width if $Sheet.visible else 0.0
-	$TopStrip.position = origin
-	$TopStrip.size = Vector2(inner.x, strip_height)
-	$Rail.position = origin + Vector2(0, strip_height)
-	$Rail.size = Vector2(rail_width, $Rail.get_combined_minimum_size().y)
-	$Map.position = origin + Vector2(rail_width, strip_height)
-	$Map.size = Vector2(maxf(0.0, inner.x - rail_width - visible_sheet_width), body_height)
-	$Sheet.position = origin + Vector2(inner.x - sheet_width, strip_height)
-	$Sheet.size = Vector2(sheet_width, body_height)
+	$Map.position = Vector2.ZERO
+	$Map.size = size
+	$TopStrip.position = origin + T.CHIP.position
+	$TopStrip.size = Vector2(minf(T.CHIP.size.x, inner.x * 0.32), T.CHIP.size.y)
+	var rail_top := origin.y + T.RAIL_AT.y
+	$Rail.fit(origin.y + inner.y - rail_top - T.EDGE)
+	$Rail.position = Vector2(origin.x + T.RAIL_AT.x, rail_top)
+	$Rail.size = $Rail.get_combined_minimum_size()
+	var open: bool = $Sheet.visible
+	var panel_width := minf(T.PANEL_MAX_W, floorf(inner.x * T.PANEL_SHARE - T.EDGE))
+	$Sheet.size = Vector2(panel_width, inner.y - T.EDGE * 1.5)
+	$Sheet.settle(origin + Vector2(inner.x - panel_width - T.EDGE, T.EDGE / 2.0))
+	var top_right: Vector2 = $TopRight.get_combined_minimum_size()
+	$TopRight.visible = not open
+	$TopRight.size = top_right
+	$TopRight.position = origin + Vector2(inner.x - top_right.x - T.EDGE, T.EDGE)
+	var left := T.RAIL_AT.x + T.RAIL_ITEM.x + T.EDGE
 	if is_instance_valid(_speed_bar):
 		var bar_size := _speed_bar.get_combined_minimum_size()
 		_speed_bar.size = bar_size
-		_speed_bar.position = $Map.position + Vector2(8, maxf(0.0, $Map.size.y - bar_size.y - 8))
+		_speed_bar.position = origin + Vector2(left, inner.y - bar_size.y - T.EDGE)
+	if is_instance_valid(_decision_button):
+		_decision_button.size = Vector2(minf(300.0, inner.x - panel_width - left - 16.0), T.TOUCH)
+		_decision_button.position = origin + Vector2(left, inner.y - 2.0 * T.TOUCH - 2.0 * T.EDGE)
+	if is_instance_valid(_map) and _map.has_method("set_view_insets"):
+		_map.call("set_view_insets", origin.x + left, (panel_width + T.EDGE) if open else 0.0)
 
 func _safe_margins() -> Dictionary:
 	if not OS.has_feature("mobile"):

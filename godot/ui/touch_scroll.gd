@@ -19,7 +19,9 @@ func _on_node_added(node: Node) -> void:
 		return
 	var control := node as Control
 	if control is BaseButton:
-		control.gui_input.connect(_on_button_input.bind(control))
+		# A pinned header is moved between parents, so a button can enter the tree twice.
+		if not control.gui_input.is_connected(_on_button_input):
+			control.gui_input.connect(_on_button_input.bind(control))
 	if not _inside_scroll(control):
 		return
 	# Sliders and text fields keep their own input (the budget slider scrolls by itself).
@@ -60,7 +62,7 @@ func show_reason(text: String) -> void:
 		panel.offset_left = 80.0
 		panel.offset_right = -80.0
 		panel.offset_top = 52.0
-		panel.theme = load("res://ui/theme.tres")
+		panel.theme = load("res://ui/kit/theme.gd").build()
 		_layer.add_child(panel)
 		_reason = Label.new()
 		_reason.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER

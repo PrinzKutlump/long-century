@@ -129,7 +129,7 @@ func _once(key: String, action: Callable) -> void:
 func _change_tax() -> void:
 	if not _show_page("nat"):
 		return
-	_press(_shell.get("sheet_host"), "Budget")
+	_press(_shell, "Taxes")
 	_press(_shell.get("sheet_host"), "TaxRate0Plus")
 
 
@@ -260,20 +260,25 @@ func _open_card() -> Node:
 
 func _show_page(page: String) -> bool:
 	_close_sheet()
-	if not _show_page_menu():
+	if page in PAGE_TABLE.MENU:
+		return _show_page_menu() and _press_text(_shell.get("sheet_host"), tr(PAGE_TABLE.PAGES[page]["label"]))
+	var group: String = PAGE_TABLE.group_of(page)
+	if not _press(_shell, "Rail/" + group.capitalize()):
 		return false
-	return _press_text(_shell.get("sheet_host"), tr(PAGE_TABLE.PAGES[page]["label"]))
+	if page == PAGE_TABLE.GROUPS[group][0]:
+		return true
+	return _press(_shell, "Tab_" + page)
 
 
 func _show_page_menu() -> bool:
 	_close_sheet()
-	return _press(_shell, "Rail/Menu")
+	return _press(_shell, "TopRight/Menu")
 
 
 func _close_sheet() -> void:
 	var sheet := _shell.get_node_or_null("Sheet") as Control
 	if sheet != null and sheet.visible:
-		_press(_shell, "Sheet/Body/Close")
+		_press(_shell, "Sheet/Body/Header/Close")
 
 
 func _press(node: Node, path: String) -> bool:

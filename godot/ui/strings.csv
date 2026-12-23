@@ -334,3 +334,13 @@ UI_SAVE_FAILED,Save failed.
 UI_SAVE_DELETED,Save deleted.
 UI_SAVE_CONFIRM_LOAD,Press Load again to load this save.
 UI_SAVE_CONFIRM_DELETE,Press Del again to delete this save.
+UI_RAIL_NATION,Nation
+UI_RAIL_ECONOMY,Economy
+UI_RAIL_ARMY,Army
+UI_RAIL_WORLD,World
+UI_RAIL_REFORM,Reform
+UI_RANK,Rank
+UI_PARTS_SAMPLE,Parts sample (test)
+UI_TAB_MARKETS,Markets
+UI_TAB_LAWS,Laws
+UI_PROVINCE,Province
