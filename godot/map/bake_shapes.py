@@ -11,6 +11,7 @@ Outputs:
   ocean 0. Read with integer texelFetch-style decoding only.
 - vector.json: smooth fills (outer rings), classified borders (0 province line, 1 nation
   border, 2 coast) and labels, as bake.py wrote them for the 184 frame.
+- land_mask.png (+ .import): all land (Natural Earth), the neutral ground under the shapes.
 - province_index.json: per shape tag, owner slot, centre pixel, sim id and terrain.
 - terrain.json: terrain class per shape for the colonization tint (GIS2c, GD33).
 
@@ -27,6 +28,8 @@ from pathlib import Path
 import numpy as np
 from PIL import Image, ImageDraw
 
+from bake_gaps import fill_gaps
+
 ROOT = Path(__file__).resolve().parents[2]
 HERE = Path(__file__).resolve().parent
 OUT = HERE / "generated"
@@ -36,7 +39,16 @@ WORLD = ROOT / "data/world/world.json"
 RADIUS = 6371.0088
 WIDTH = 4096
 LAT_LIMIT = 85.0  # Miller frame top and bottom, degrees
-UNOWNED_COLOUR = "#7d7a6e"
+UNOWNED_COLOUR = "#ddd5bf"
+# Parchment look copied from the old game (owner, 23 Dec 2026): sea and the 1836 hand tint,
+# which greys each nation colour (saturation 0.4) and mixes it half way into paper.
+SEA_COLOUR = "#bccbc4"
+PAPER = (0xEF, 0xE2, 0xC2)
+TINT_SATURATION = 0.4
+TINT_MIX = 0.5
+# All land (Natural Earth, public domain). Drawn as neutral ground under the province shapes,
+# so land with no shape does not read as sea. Drawing only: no IDs, no sim data.
+LAND = ROOT / "data/geo/boundaries/ne_10m_admin1_simplified.geojson"
 REACH = (2, 3, 4, 6)  # pixels to look past a border before calling it coast
 IMPORT = """[remap]
 
@@ -53,6 +65,14 @@ process/fix_alpha_border=false
 process/premult_alpha=false
 process/size_limit=0
 """
+
+
+def parchment(colour):
+    """The old game's 1836 map tint of a nation colour."""
+    parts = [int(colour[i:i + 2], 16) for i in (1, 3, 5)]
+    grey = 0.3 * parts[0] + 0.59 * parts[1] + 0.11 * parts[2]
+    faded = [max(0, min(255, round(grey + (v - grey) * TINT_SATURATION))) for v in parts]
+    return "#" + "".join("%02x" % round(v + (p - v) * TINT_MIX) for v, p in zip(faded, PAPER))
 
 
 def miller_y(lat_deg):
@@ -80,6 +100,17 @@ def ring_area(points):
     for (x1, y1), (x2, y2) in zip(points, points[1:] + points[:1]):
         total += x1 * y2 - x2 * y1
     return abs(total) / 2
+
+
+def land_mask(polygons):
+    """All land as a greyscale picture, drawn at twice the size so edges come out smooth."""
+    stamp = Image.new("L", (WIDTH * 2, HEIGHT * 2), 0)
+    draw = ImageDraw.Draw(stamp)
+    for ring in polygons:
+        points = [to_px(RADIUS * math.radians(lon), miller_y(max(-LAT_LIMIT, min(LAT_LIMIT, lat)))) for lon, lat in ring]
+        # The outline closes the slivers between neighbouring regions, which were simplified one by one.
+        draw.polygon([(x * 2, y * 2) for x, y in points], fill=255, outline=255, width=2)
+    return stamp.resize((WIDTH, HEIGHT), Image.LANCZOS)
 
 
 def main():
@@ -131,6 +162,16 @@ def main():
             "area": sum(ring_area(points) for points in outer),
             "centre": [0, 0],
         })
+
+    def project(lon, lat):
+        return to_px(RADIUS * math.radians(lon), miller_y(max(-LAT_LIMIT, min(LAT_LIMIT, lat))))
+
+    land = [polygon[0] for feature in json.loads(LAND.read_text(encoding="utf-8"))["features"]
+            if feature["properties"].get("adm0_a3") != "ATA" for polygon in polygons_of(feature["geometry"])]
+    gaps = fill_gaps(image, land, lambda i: records[i - 1]["owner"] != unowned, project)
+    for gap in gaps:
+        points = list(zip(gap["r"][0::2], gap["r"][1::2]))
+        segments.extend((gap["i"], a, b) for a, b in zip(points, points[1:] + points[:1]))
 
     # Pixel id picture as integers: id = R + 256 * G. Used for centres and border sides.
     pixels = np.asarray(image, dtype=np.uint8)
@@ -184,7 +225,7 @@ def main():
 
     # Labels: every shape name at its centre; each nation name on its capital's shape when
     # the nation still holds it, else on its largest shape.
-    labels = [{"t": record["name"], "x": record["centre"][0], "y": record["centre"][1], "k": 0}
+    labels = [{"t": record["name"], "x": record["centre"][0], "y": record["centre"][1], "k": 0, "a": record["area"]}
               for record in records]
     for nation in world["nats"]:
         owner_index = owner_ids[nation["tag"]]
@@ -193,14 +234,18 @@ def main():
             continue
         capital = next((record for record in own if record["sim"] == nation.get("cap")), None)
         anchor = capital or max(own, key=lambda record: record["area"])
-        labels.append({"t": nation["n"], "x": anchor["centre"][0], "y": anchor["centre"][1], "k": 1})
+        labels.append({"t": nation["n"], "x": anchor["centre"][0], "y": anchor["centre"][1], "k": 1,
+                       "a": sum(record["area"] for record in own)})
 
-    palette = ["#18303a", *countries.values(), UNOWNED_COLOUR]
+    palette = [SEA_COLOUR, *countries.values(), UNOWNED_COLOUR]
+    tinted = [SEA_COLOUR, *map(parchment, countries.values()), UNOWNED_COLOUR]
     OUT.mkdir(exist_ok=True)
     (OUT / "vector.json").write_text(json.dumps({
-        "palette": palette, "fills": fills, "edges": edges, "labels": labels,
+        "palette": tinted, "fills": fills, "edges": edges, "labels": labels, "gaps": gaps,
     }, separators=(",", ":")))
     image.save(OUT / "province_ids.png")
+    land_mask(land).save(OUT / "land_mask.png")
+    (OUT / "land_mask.png.import").write_text(IMPORT)
     # IDs must stay byte-exact: no VRAM compression, no mipmaps, no sRGB fix-ups.
     (OUT / "province_ids.png.import").write_text(IMPORT)
     # Overview ID picture (dynamic map, owner 7 Dec 2026 after the coordinator's note): the same

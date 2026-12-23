@@ -10,8 +10,8 @@ uniform sampler2D palette_map : filter_nearest, repeat_disable;  // one RGBA col
 uniform float province_count = 415.0;
 uniform float owner_count = 1.0;
 uniform float selected = 0.0;
-uniform vec4 border_colour : source_color = vec4(0.10, 0.09, 0.07, 0.9);
-uniform vec4 coast_colour : source_color = vec4(0.10, 0.09, 0.07, 0.8);
+uniform vec4 border_colour : source_color = vec4(0.24, 0.20, 0.14, 0.75);
+uniform vec4 coast_colour : source_color = vec4(0.45, 0.52, 0.48, 0.9);
 
 float id_at(vec2 uv) {
 	vec4 c = texture(id_map, uv);
