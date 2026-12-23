@@ -104,7 +104,10 @@ func _show_step(host: Node, result: Dictionary) -> void:
 		if bool(result.get("advanced", false)) and int(host.call("ClockState").get("speed", 1)) == 1:
 			request_cue("tick")
 		var view: Dictionary = result.get("view", {})
-		set_campaign_view(view)
+		# An open card can report itself again; redrawing then would replace a button under the finger.
+		if bool(result.get("advanced", false)) or view != _campaign_view:
+			set_campaign_view(view)
+
 
 ## The old header had one "»" button; the three speeds drop under it while time runs.
 func _build_speed_bar() -> void:
