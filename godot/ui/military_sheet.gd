@@ -111,6 +111,7 @@ func show_campaign(view: Dictionary) -> void:
 		for workers: Array in mobilization.get("tk", {}).values():
 			away += float(workers[0]) + float(workers[1])
 		_add_row("Away from work", _format_people(away))
+	_mobilisation_controls(mobilization)
 	for commander: Dictionary in commanders + nation.get("leaders", []):
 		var title := "%s · age %d" % [commander["n"], floori(float(commander["age"]))]
 		_add_row(title, "A %d · D %d · M %d" % [commander["atk"], commander["def"], commander["mv"]])
@@ -130,6 +131,31 @@ func show_campaign(view: Dictionary) -> void:
 		theatres.show_theatres(view, theatre_brigades)
 	if not _status.is_empty():
 		_add_row(tr("MILITARY_ORDER_RESULT"), _status)
+
+
+## Stage 0 or no record: Mobilise (asks first). Stage 1 or 2: Send home. Stage 3: the army is going home.
+func _mobilisation_controls(mobilization: Variant) -> void:
+	var stage := 0
+	if mobilization is Dictionary and mobilization.has("st"):
+		stage = int(mobilization["st"])
+	if stage == 3:
+		var going := Label.new()
+		going.text = tr("UI_ARMY_GOING_HOME")
+		add_child(going)
+		return
+	var button := Button.new()
+	button.custom_minimum_size = Vector2(44, 44)
+	if stage == 0:
+		button.text = tr("UI_MOBILISE")
+		var confirm := ConfirmationDialog.new()
+		confirm.dialog_text = tr("UI_MOBILISE_CONFIRM")
+		confirm.confirmed.connect(func() -> void: _send({"kind": "mobilise"}))
+		add_child(confirm)
+		button.pressed.connect(func() -> void: confirm.popup_centered())
+	else:
+		button.text = tr("UI_SEND_HOME")
+		button.pressed.connect(func() -> void: _send({"kind": "demobilise"}))
+	add_child(button)
 
 
 func _muster_section() -> void:

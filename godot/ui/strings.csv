@@ -316,3 +316,11 @@ DIP_WAR_CLAIM_ROW,"%s · infamy +%.1f"
 DIP_WAR_TAKE,We would take: %s
 DIP_WAR_INFAMY,"Infamy +%.1f, new total %.1f of 25"
 DIP_WAR_COALITION,Our neighbours and the Great Powers will form a coalition against us.
+UI_POLITICS_PASS,Pass
+UI_ORDERS_UNAVAILABLE,Campaign orders are unavailable.
+UI_ORDER_REFUSED,Order refused.
+UI_ORDER_SENT,Order sent.
+UI_ARMY_GOING_HOME,The army is going home.
+UI_MOBILISE,Mobilise
+UI_MOBILISE_CONFIRM,Mobilising costs money and worries your neighbours. Mobilise now?
+UI_SEND_HOME,Send home

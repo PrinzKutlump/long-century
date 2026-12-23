@@ -83,3 +83,4 @@ NATION_BUDGET_EDITS_UNAVAILABLE,Tax rates tariffs and spending cannot be changed
 NATION_AIMS_BRIDGE,The campaign view does not publish the nation aims yet.
 NATION_AIM_ROW,%s · %s → %s
 NATION_AIM_PROGRESS,%d%% complete
+NATION_TARIFF_INTERIM,Interim: tariffs change by law later (#2017).
