@@ -325,3 +325,12 @@ UI_ARMY_GOING_HOME,The army is going home.
 UI_MOBILISE,Mobilise
 UI_MOBILISE_CONFIRM,Mobilising costs money and worries your neighbours. Mobilise now?
 UI_SEND_HOME,Send home
+UI_SAVE,Save
+UI_MAIN_MENU,Main menu
+UI_CONTINUE,Continue
+UI_CONTINUE_INFO,Continue: %s %d
+UI_SAVE_DONE,Saved.
+UI_SAVE_FAILED,Save failed.
+UI_SAVE_DELETED,Save deleted.
+UI_SAVE_CONFIRM_LOAD,Press Load again to load this save.
+UI_SAVE_CONFIRM_DELETE,Press Del again to delete this save.
