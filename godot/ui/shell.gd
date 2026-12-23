@@ -75,7 +75,12 @@ func _process(delta: float) -> void:
 	if host == null:
 		return
 	_elapsed += delta
-	clock_step_now(_elapsed)
+	# The month runs in the background, so a pinch or swipe carries on while it is worked out.
+	var step: Dictionary = host.call("ClockPoll", _elapsed)
+	if step.has("started"):
+		_elapsed = 0.0
+	else:
+		_show_step(host, step)
 	sync_clock_buttons()
 
 func clock_step_now(seconds: float) -> Dictionary:
@@ -85,11 +90,15 @@ func clock_step_now(seconds: float) -> Dictionary:
 	var result: Dictionary = host.call("ClockStep", seconds)
 	if bool(result.get("advanced", false)) or bool(result.get("card", false)):
 		_elapsed = 0.0
+	_show_step(host, result)
+	return result
+
+func _show_step(host: Node, result: Dictionary) -> void:
+	if bool(result.get("advanced", false)) or bool(result.get("card", false)):
 		if bool(result.get("advanced", false)) and int(host.call("ClockState").get("speed", 1)) == 1:
 			request_cue("tick")
 		var view: Dictionary = result.get("view", {})
 		set_campaign_view(view)
-	return result
 
 func _build_speed_bar() -> void:
 	_speed_bar = HBoxContainer.new()

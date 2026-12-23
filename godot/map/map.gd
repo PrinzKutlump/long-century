@@ -100,6 +100,7 @@ func _ready() -> void:
 		var id: int = picker.province_at(Vector2i(point))
 		return id > 0 and int(province_index[id - 1].owner) == slots.get(str(label.get("g", "")), -1)
 	buildings.land = land
+	land.settled.connect(buildings.settle)
 	map_rect.add_child(units)
 	units.set_campaign_view(_pending_campaign_view)
 	land.set_player(str(_pending_campaign_view.get("country", "")))
