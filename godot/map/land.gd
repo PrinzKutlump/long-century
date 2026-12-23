@@ -38,6 +38,7 @@ var labels_on := true  # off while zooming; names come back once the zoom settle
 var label_generation := 0
 var _names: Array = []
 var _names_key := ""
+var on_own_land := Callable()  # asked whether a nation name at a map point is on that nation's land
 var detail := 1.0  # zoom relative to the fit-to-screen zoom; province names appear from 3x
 
 
@@ -120,6 +121,7 @@ func change_owner(province: int, owner: int) -> void:
 	if province < 1 or province > fill_owner.size():
 		return
 	fill_owner[province - 1] = owner
+	_names_key = ""
 	_rebuild_mesh()
 
 
@@ -251,7 +253,9 @@ func _draw() -> void:
 		for tile in on_screen:
 			var points: PackedVector2Array = buckets[tile]
 			if points.size() >= 2:
-				draw_multiline(points, style[0], style[1] * line_scale)
+				# While fingers move the lines are one pixel: full-width lines are rebuilt each frame
+				# and cost half of it. Full width returns with the names when the pinch ends.
+				draw_multiline(points, style[0], style[1] * line_scale if labels_on else -1.0)
 	_draw_labels()
 
 
@@ -262,7 +266,7 @@ func placed_names() -> Array:
 	var key := "%d %.4f %d" % [kind, zoom, labels.size()]
 	if key != _names_key:
 		_names_key = key
-		_names = NAMES.place(labels, kind, zoom)
+		_names = NAMES.place(labels, kind, zoom, on_own_land)
 	return _names
 
 

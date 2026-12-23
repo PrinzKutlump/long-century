@@ -27,3 +27,10 @@ The frame-rate readout is off (`SHOW_READOUT` in `map.gd`).
 The map copies the old game's parchment look: `bake_shapes.py` tints the fill colours and writes all land
 outlines (`vector.json` "land", drawn by `backdrop.gd`) so land with no province is not sea. Nation names
 use Cinzel, province names Libre Caslon (placed by `names.gd`: one kind at a time, no overlaps), and armies are numbered badges. `bake_gaps.py` gives European land that no shape covers to the neighbouring shape. The relief overlay is not drawn.
+
+## Land the shapes miss, names and thin lines (23 Dec 2026)
+
+- `bake_gaps.py` colours owned land that no shape covers: in Europe by the neighbouring shape, elsewhere by
+  where the old game's outlines (world.json) put it. Those edges are approximate. Unowned land stays pale.
+- A nation name is only drawn on that nation's own land (`tests/map_names_test.gd`).
+- While fingers move, border lines are one pixel wide; full width returns when the gesture ends.
