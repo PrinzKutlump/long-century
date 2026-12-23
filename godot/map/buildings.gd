@@ -14,6 +14,8 @@ const HOUSE_HALF := 4.0
 const DROP := 30.0
 const SHOW_FROM := 2.5  # zoom relative to fit: the world view stays clean
 var _zoom := 1.0
+var _built_zoom := 0.0
+var _moving_limit := 1.3  # how far the houses may stretch during a pinch before a quick rebuild
 var land: Node2D  # asked where the map names are, so no house covers one
 
 
@@ -30,8 +32,17 @@ func set_zoom(zoom: float, fit: float = 1.0) -> void:
 	if is_equal_approx(zoom, _zoom):
 		return
 	_zoom = maxf(zoom, 0.0001)
+	# While the fingers move, stretch the houses already built; settle() tidies them afterwards.
+	if _mesh != null and absf(log(_zoom / _built_zoom)) < log(_moving_limit):
+		return
 	_rebuild_mesh()
 	queue_redraw()
+
+
+func settle() -> void:
+	if visible and not markers.is_empty():
+		_rebuild_mesh()
+		queue_redraw()
 
 
 func set_campaign_view(view: Dictionary) -> void:
@@ -72,6 +83,7 @@ func _add_marker(id: String, kind: String, in_progress: bool, great_work := fals
 
 func _rebuild_mesh() -> void:
 	_mesh = null
+	_built_zoom = _zoom
 	if markers.is_empty():
 		return
 
@@ -86,7 +98,7 @@ func _rebuild_mesh() -> void:
 		var centre: Vector2 = _centres[id] + Vector2(0, minf(DROP / _zoom, 18.0))
 		var colour := HOUSE if houses[id] else IN_PROGRESS
 		var spot := Rect2(centre * _zoom - Vector2.ONE * HOUSE_HALF, Vector2.ONE * HOUSE_HALF * 2.0)
-		if land != null and land.placed_names().any(func(name: Dictionary) -> bool: return name.rect.intersects(spot)):
+		if land != null and land.labels_on and land.placed_names().any(func(name: Dictionary) -> bool: return name.rect.intersects(spot)):
 			continue
 		for index in [0, 1, 2, 0, 2, 3, 0, 3, 4]:
 			vertices.append(centre + shape[index] * half)

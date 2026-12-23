@@ -6,6 +6,8 @@ extends Node2D
 # GIS2f: the map is cut into square tiles and only tiles near the screen are drawn, so
 # the 415 shapes cost no more per frame than the part of the map the player can see.
 
+signal settled  # the zoom has stopped changing
+
 const LIGHTEN := 0.32
 const TILE := 512.0  # map pixels per tile side
 const NAMES = preload("res://map/names.gd")
@@ -38,6 +40,7 @@ var labels_on := true  # off while zooming; names come back once the zoom settle
 var label_generation := 0
 var _names: Array = []
 var _names_key := ""
+var _avoid_hash := 0  # the counters the cached names made room for
 var keep_clear := Callable()  # screen boxes of the army counters, which names give way to
 var player := ""
 var on_own_land := Callable()  # asked whether a nation name at a map point is on that nation's land
@@ -119,8 +122,13 @@ func set_selected(province: int) -> void:
 
 
 func set_player(tag: String) -> void:
+	# Placing names is costly up close, so keep them unless the player or a counter has moved.
+	var spots: int = hash(keep_clear.call()) if keep_clear.is_valid() else 0
+	if tag == player and spots == _avoid_hash:
+		return
 	player = tag
-	_names_key = ""  # the armies moved too
+	_avoid_hash = spots
+	_names_key = ""
 	queue_redraw()
 
 
@@ -156,6 +164,7 @@ func set_zoom(zoom: float, fit: float = 1.0) -> void:
 	get_tree().create_timer(0.15).timeout.connect(func() -> void:
 		if generation == label_generation:
 			labels_on = true
+			settled.emit()
 			queue_redraw())
 	queue_redraw()
 

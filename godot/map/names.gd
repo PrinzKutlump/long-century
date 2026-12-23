@@ -14,6 +14,7 @@ const REPEAT_GAP := 140.0  # screen px between two copies of one nation name
 const LINE_HEIGHT := 1.2
 
 static var _nation_font: FontVariation
+static var _widths := {}  # measuring text is slow and the same names come back at every zoom
 
 
 static func nation_font() -> Font:
@@ -25,7 +26,17 @@ static func nation_font() -> Font:
 
 
 static func _width(font: Font, text: String, size: int) -> float:
-	return font.get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, size).x
+	var key := "%d %d %s" % [font.get_instance_id(), size, text]
+	if not _widths.has(key):
+		_widths[key] = font.get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, size).x
+	return _widths[key]
+
+
+static func _touches(taken: Array[Rect2], area: Rect2) -> bool:
+	for other in taken:
+		if other.intersects(area):
+			return true
+	return false
 
 
 # One line, or two split at the space that leaves the halves most even.
@@ -87,7 +98,7 @@ static func place(labels: Array, kind: int, zoom: float, on_land := Callable(), 
 				if nation and on_land.is_valid() and not on_land.call(label, centre / zoom):
 					continue
 				var rect := Rect2(centre - Vector2(width, height) * 0.5, Vector2(width, height))
-				if taken.any(func(other: Rect2) -> bool: return other.intersects(rect.grow(PAD))):
+				if _touches(taken, rect.grow(PAD)):
 					continue
 				taken.append(rect)
 				result.append({"lines": lines, "rect": rect, "size": size, "nation": nation,
