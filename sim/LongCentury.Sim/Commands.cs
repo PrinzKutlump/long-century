@@ -59,6 +59,8 @@ public static partial class Commands
             "works" => WorksOrder(state, country, command),
             "agenda" => AgendaOrder(state, country, command),
             "budget" => BudgetOrder(country, command),
+            "importPolicy" => ImportPolicyOrder(country, command),
+            "upgrade" => UpgradeOrder(state, country, command),
             _ => Refuse("Unknown campaign order."),
         };
 

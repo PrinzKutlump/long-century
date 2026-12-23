@@ -1,0 +1,188 @@
+keys,en
+MN_CANCEL,Cancel
+MN_CLOSE,Close
+MN_ORDERS_UNAVAILABLE,Orders are unavailable in this view.
+MN_ORDER_SENT,Order sent.
+MN_ORDER_REFUSED,The order was refused.
+MN_ECO_TITLE,The economy
+MN_ECO_LINE,"Mills, markets, prices and trade"
+MN_ECO_NONE,The economy is unavailable.
+MN_SUMMARY,Summary
+MN_BUILDING,Building
+MN_INDUSTRY,Industry
+MN_PRICES,Prices
+MN_TRADE,Trade
+MN_MARKET,Market
+MN_PRICES_TITLE,Prices over the years
+MN_MARKET_TITLE,World market
+MN_UNDER_WAY_N,%d under way
+MN_IDLE,idle
+MN_INDUSTRY_INFO,A margin is what a factory earns over what its inputs cost. Capitalists invest in the goods with the best margins.
+MN_TRADE_INFO,"A month's flow, by value."
+MN_NATIONAL_INCOME,National income
+MN_A_YEAR,a year
+MN_CAPITAL,Capital to invest
+MN_PRIVATE,in private hands
+MN_IMPORTS,Imports
+MN_EXPORTS,Exports
+MN_A_MONTH,a month
+MN_LIFE_NEEDS,Life needs of the poor
+MN_EVERYDAY_NEEDS,Everyday needs of the poor
+MN_WORKERS,Factory workers
+MN_IMMIGRANTS,Immigrants
+MN_IMPORT_POLICY,Import policy
+MN_POLICY_NOTE,Customs offices preserve more access to non-priority imports.
+MN_POLICY_BALANCED,Balanced
+MN_POLICY_INDUSTRY,Industry first
+MN_POLICY_ESSENTIALS,Essentials first
+MN_INTEREST,Interest paid
+MN_DEBT_CHANGE,Net change in debt
+MN_DEBT,Debt
+MN_REPAY,Repay all loans
+MN_DIVIDENDS_IN,Foreign dividends received
+MN_DIVIDENDS_OUT,Dividends remitted abroad
+MN_HOUSEHOLDS,Provincial markets and households
+MN_SUBSISTENCE,Subsistence population
+MN_CRAFT,Craft workers
+MN_CLERKS,Clerks
+MN_CRAFT_OPEN,Craft vacancies
+MN_CLERK_OPEN,Clerk vacancies
+MN_HOUSE_INCOME,Household income
+MN_HOUSE_TAX,Household taxes
+MN_IN,in %s
+MN_NOTHING_BUILT,Nothing is being built.
+MN_WORKS_UNDER_WAY,Works under way
+MN_OF,%d of %d
+MN_OPEN_WORKS,Open Works: what to build next
+MN_LEVELS,%s levels
+MN_MARGIN,margin
+MN_NO_FACTORIES,No factories yet.
+MN_PRICE_NOTE,Against the 1836 price. The dashed line is 1.0. Tap a good to draw it.
+MN_PRICE_WAIT,The chart appears after the second year.
+MN_BOUGHT,Bought from abroad
+MN_SOLD,Sold abroad
+MN_FROM_SPHERE,"from sphere partner, no tariff"
+MN_TO_SPHERE,"to sphere partner, no tariff"
+MN_NONE,None.
+MN_TRADE_WAIT,Trade figures appear after the next month.
+MN_MARKET_NOTE,Prices against their 1836 level.
+MN_IMPORT_SHARE,import %s
+MN_SHORT,short
+MN_ON_1836,%s on 1836
+MN_RES_LINE,"Studies, discoveries and the march of knowledge"
+MN_RES_NONE,Research is unavailable.
+MN_NOW,Now
+MN_ADOPTION,Adoption
+MN_ADOPTION_TITLE,Factory adoption
+MN_SCHOLARS,The scholars
+MN_SCHOLARS_INFO,"Scholars master one technology at a time. Points come from literacy, education spending and the learned classes. Studies ahead of their date cost more."
+MN_POINTS,Research points
+MN_BANKED,Banked
+MN_IN_HAND,points in hand
+MN_KNOWN,Known
+MN_OF_STUDIES,of %d studies
+MN_PROGRESS,Progress
+MN_SCHOLARS_IDLE,The scholars sit idle; points are kept for the next study. Choose a study below.
+MN_QUEUE_NOTE,Queue (%d of %d): the next study starts by itself when the current one is finished.
+MN_WORKS_IN,%s in %s
+MN_GAIN,%s more theoretical output
+MN_REVIEW_ADOPTION,Review adoption
+MN_MODERNIZE,Modernize
+MN_MODERNIZE_BODY,New methods raise output per worker in %s. Materials: %s.
+MN_NO_ADOPTION,No state-owned works can adopt a new method at present.
+MN_POINTS_UNIT,points
+MN_QUEUED_SHORT,Queued
+MN_WORKS_TITLE,Works board
+MN_WORKS_NONE,The works are unavailable.
+MN_STATUS_TITLE,Works status
+MN_STATUS_BODY,"Treasury %s. About %s of construction this month. %d of %d building slots used, %d waiting. Materials are bought as delivered at market price, so the real bill follows the market."
+MN_TREASURY,Treasury
+MN_SPEND,"Spend, month"
+MN_SLOTS,Slots used
+MN_QUEUE,Queue
+MN_VIEW_BLD,By building
+MN_VIEW_PROV,By province
+MN_VIEW_GRID,Grid
+MN_VIEW_ORD,Orders
+MN_GROUP_MIL,Military
+MN_GROUP_ECO,Economy
+MN_GROUP_SOC,People
+MN_GROUP_CUL,Culture
+MN_GROUP_RAIL,Railway
+MN_SORT,Sort by
+MN_SORT_PAY,Payback
+MN_SORT_COST,Cost
+MN_SORT_LV,Level
+MN_SORT_NAME,Name
+MN_NO_PROVINCE,No province matches. Clear a filter.
+MN_SELECT_ALL,Select all eligible (%d)
+MN_SELECT_ALL_OF,Select all eligible: %s (%d)
+MN_NONE_CAN,No province can build this now.
+MN_MORE,More tools
+MN_CAN_NOW,Can build now
+MN_RAISE,Raise every %s to level %d
+MN_RAISED,Ticked %d provinces below level %d.
+MN_AMOUNT_HINT,20000 or 20k
+MN_BEST,Best value within the amount
+MN_FILL,Fill free slots (%d free)
+MN_TICKED,Ticked %d orders.
+MN_FILL_NONE,No project with a money return can use a free slot.
+MN_TICKS_ONLY,These tools only tick boxes. Nothing is bought until you review and confirm.
+MN_ALL_TICKED,Every eligible province is already ticked.
+MN_AMOUNT_FIRST,"Type an amount first, for example 20000 or 20k."
+MN_TICKED_WITHIN,Ticked %d best-value projects within %s.
+MN_NOT_PRICED,not priced
+MN_NO_RETURN,no money return
+MN_UNDER_A_YEAR,pays back in under a year
+MN_PAYS_IN,pays back in about %d yrs
+MN_TICKS_N,"%d ticked, "
+MN_CAN_N,%d can build
+MN_TICKED_WORD,ticked
+MN_GRID_KEY,"Each cell shows the level now. + can build, – blocked, … building, # queued, ● at maximum, ✓ ticked. Swipe sideways for more."
+MN_PROVINCE,Province
+MN_GOING,Under way
+MN_GOING_NONE,Nothing is being built.
+MN_WAITING,Waiting in the queue
+MN_WAITING_NONE,Nothing is waiting.
+MN_DONE,Finished in the last 12 months
+MN_DONE_NONE,Nothing finished in the last 12 months.
+MN_ORDERS_NOTE,Work that has started cannot be cancelled; waiting orders can be moved or removed.
+MN_GOING_ROW,Building %s · about %d months left · %s paid
+MN_LATE, · short of funds
+MN_WAIT_ROW,"Waiting, place %d of %d · starts when a slot is free"
+MN_DONE_ROW,Finished %s · %s paid
+MN_NAME_IN,%s in %s
+MN_MAP,Map
+MN_FIRST,Already first.
+MN_LAST,Already last.
+MN_REMOVE,Remove
+MN_GREAT,Great works
+MN_GREAT_INFO,Paid for month by month from the treasury. Works marked first are unique: whoever finishes first wins them.
+MN_OVER_MONTHS,over %d months
+MN_MONTHS_LEFT,%d months left
+MN_FIRST_TAG, (first)
+MN_NOT_BEFORE,Not before %d.
+MN_CONDITIONS,We do not meet the conditions.
+MN_BEGIN,Begin
+MN_GREAT_COST,Cost %s over %d months.
+MN_ALL_KINDS,All kinds of building
+MN_BASKET,%d orders · %d kinds · estimated %s
+MN_CLEAR,Clear
+MN_REVIEW,Review (%d)
+MN_REVIEW_TITLE,Review: %d orders
+MN_REVIEW_SUB,"%d start, %d queue, %d skipped"
+MN_BACK,Back
+MN_CONFIRM,Confirm %d orders
+MN_NOTHING_TO_ORDER,Nothing here can be ordered.
+MN_ESTIMATE,Estimated total
+MN_MATERIALS,Materials
+MN_RETURN,Return a month
+MN_AFTER,Treasury after the first month
+MN_LARGE,Large order: the estimate is more than a quarter of the treasury.
+MN_ESTIMATE_NOTE,"Estimated at today's prices; materials are bought as they are delivered, so the final bill follows the market."
+MN_REVIEW_ROW,Level %d → %d · about %d months · estimated %s
+MN_STATE_START,Starts now
+MN_STATE_QUEUE,Joins the queue
+MN_STATE_SKIP,Skipped
+MN_CHANGED,"Things changed since you looked, so here is a fresh estimate. Nothing was ordered."
+MN_RESULT,"Started %d, queued %d, skipped %d."

@@ -246,8 +246,15 @@ func open_campaign_page(page: String) -> void:
 		_campaign_page.page_requested.connect(open_campaign_page)
 	if _campaign_page.has_signal("works_requested"):
 		_campaign_page.works_requested.connect(open_campaign_page.bind("works"))
+	if _campaign_page.has_signal("province_requested"):
+		_campaign_page.province_requested.connect(_show_on_map)
 	$Sheet/Body/Scroll.scroll_vertical = 0
 	set_sheet_open(true)
+
+## B609: a province named in the Works orders, shown in the middle of the map with its sheet.
+func _show_on_map(province: String) -> void:
+	_chrome.call("centre_on", province)
+	_show_province.call_deferred(province)
 
 ## PLAY2c: gives a page the orders it needs; every order goes through the campaign host.
 func _wire_campaign_page(page: Control, wire: String) -> void:
