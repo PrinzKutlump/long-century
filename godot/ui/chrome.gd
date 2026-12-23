@@ -321,7 +321,7 @@ func frame_capital(view: Dictionary) -> void:
 	if capital == "":
 		return
 	var fit := float(map.get("fit_scale"))
-	zoom_by(fit * 4.5 / maxf(0.001, float(map.get("zoom"))))
+	zoom_by(fit * 5.15 / maxf(0.001, float(map.get("zoom"))))
 	_framed = centre_on(capital)
 
 
