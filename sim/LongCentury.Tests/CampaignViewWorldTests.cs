@@ -25,6 +25,8 @@ public sealed class CampaignViewWorldTests(ITestOutputHelper output)
     {
         var state = State.NewGame(7);
         var before = state.CoreText();
+        // Warm-up call so JIT and first-use costs are not in the timed build.
+        new CommandBridge(state).View();
         var watch = Stopwatch.StartNew();
         var view = new CommandBridge(state).View();
         watch.Stop();
