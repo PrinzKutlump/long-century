@@ -51,6 +51,7 @@ func _ready() -> void:
 	var tip := _label("Tip", _pick_tip_key(), true)
 	tip.add_theme_font_size_override("font_size", 12)
 	page.add_child(tip)
+	page.add_child(_continue_button())
 	var buttons := HBoxContainer.new()
 	buttons.alignment = BoxContainer.ALIGNMENT_CENTER
 	buttons.add_theme_constant_override("separation", 12)
@@ -84,6 +85,36 @@ func _button(node_name: String, key: String, action: Callable) -> Button:
 	button.custom_minimum_size = TOUCH_SIZE
 	button.pressed.connect(action)
 	return button
+
+
+## PLAY6b: Continue loads the newest readable save. It stays hidden when there is none.
+func _continue_button() -> Button:
+	var newest := _newest_save()
+	var button := _button("Continue", "UI_CONTINUE", _continue_game.bind(str(newest.get("slot", ""))))
+	button.custom_minimum_size = Vector2(300, 44)
+	button.visible = not newest.is_empty()
+	if not newest.is_empty():
+		button.text = tr("UI_CONTINUE_INFO") % [str(newest.get("player", "")), int(newest.get("year", 1836))]
+	return button
+
+
+func _newest_save() -> Dictionary:
+	var host := get_node_or_null("/root/CampaignHost")
+	if host == null:
+		return {}
+	for row in host.call("ListSaves"):
+		if row is Dictionary and not bool(row.get("broken", false)):
+			return row
+	return {}
+
+
+func _continue_game(slot: String) -> void:
+	var host := get_node_or_null("/root/CampaignHost")
+	if host == null or slot.is_empty():
+		return
+	var result: Dictionary = host.call("LoadGame", slot)
+	if bool(result.get("ok", false)) and ResourceLoader.exists(SHELL_SCENE):
+		get_tree().change_scene_to_file(SHELL_SCENE)
 
 
 func _start_game() -> void:

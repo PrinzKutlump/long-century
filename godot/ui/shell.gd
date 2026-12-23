@@ -11,6 +11,7 @@ const NO_MARGINS := {"left": 0, "top": 0, "right": 0, "bottom": 0}
 const SPEED_VALUES := [1, 2, 3]
 const PAGE_TABLE = preload("res://ui/shell_pages.gd")
 const PROVINCE_SHEET = preload("res://ui/province_sheet.gd")
+const SHELL_MENU = preload("res://ui/shell_menu.gd")
 const NOTICE_SECONDS := 4.0
 const MONTH_KEYS := [
 	"PLAY3_MONTH_1", "PLAY3_MONTH_2", "PLAY3_MONTH_3", "PLAY3_MONTH_4",
@@ -34,9 +35,9 @@ var _speed_buttons: Dictionary = {}
 var _map: Node
 var _province_page: Control
 var _province_id := ""
+var _menu: RefCounted
 
 signal campaign_choice_requested(option_id: String)
-
 
 func _ready() -> void:
 	TranslationServer.add_translation(ENGLISH)
@@ -51,11 +52,12 @@ func _ready() -> void:
 	$Sheet/Body/Close.pressed.connect(func(): set_sheet_open(false))
 	resized.connect(_layout)
 	_layout()
+	_menu = SHELL_MENU.new(self)
+	_menu.setup_lifecycle()
 	if map_scene:
 		_map = map_scene.instantiate()
 		$Map/Viewport.add_child(_map)
 		_map.province_selected.connect(_on_province_selected)
-
 
 func _process(delta: float) -> void:
 	var host := get_node_or_null("/root/CampaignHost")
@@ -64,7 +66,6 @@ func _process(delta: float) -> void:
 	_elapsed += delta
 	clock_step_now(_elapsed)
 	sync_clock_buttons()
-
 
 func clock_step_now(seconds: float) -> Dictionary:
 	var host := get_node_or_null("/root/CampaignHost")
@@ -76,7 +77,6 @@ func clock_step_now(seconds: float) -> Dictionary:
 		var view: Dictionary = result.get("view", {})
 		set_campaign_view(view)
 	return result
-
 
 func _build_speed_bar() -> void:
 	_speed_bar = HBoxContainer.new()
@@ -95,7 +95,6 @@ func _build_speed_bar() -> void:
 		_speed_buttons[speed] = button
 	sync_clock_buttons()
 
-
 func _clock_button(node_name: String, caption: String) -> Button:
 	var button := Button.new()
 	button.name = node_name
@@ -103,7 +102,6 @@ func _clock_button(node_name: String, caption: String) -> Button:
 	button.custom_minimum_size = Vector2(48, 44)
 	_speed_bar.add_child(button)
 	return button
-
 
 func _toggle_clock_pause() -> void:
 	var host := get_node_or_null("/root/CampaignHost")
@@ -116,14 +114,12 @@ func _toggle_clock_pause() -> void:
 		host.call("ClockPause")
 	sync_clock_buttons()
 
-
 func _set_clock_speed(speed: int) -> void:
 	var host := get_node_or_null("/root/CampaignHost")
 	if host == null:
 		return
 	host.call("ClockSetSpeed", speed)
 	sync_clock_buttons()
-
 
 func sync_clock_buttons() -> void:
 	if not is_instance_valid(_pause_button):
@@ -137,7 +133,6 @@ func sync_clock_buttons() -> void:
 	for key: int in _speed_buttons:
 		var button: Button = _speed_buttons[key]
 		button.button_pressed = key == speed
-
 
 func set_campaign_view(view: Dictionary) -> void:
 	var previous_month: Variant = _campaign_view.get("month")
@@ -161,7 +156,6 @@ func set_campaign_view(view: Dictionary) -> void:
 		if is_instance_valid(_event_card):
 			_event_card.hide()
 
-
 ## The player's flag for the top bar, with the formed fallback of flagOf (src/flags.js:30).
 func _set_flag() -> void:
 	var nation: Variant = _campaign_view.get("nation", {})
@@ -177,7 +171,6 @@ func _set_flag() -> void:
 			formed = str(nation_formed)
 	$TopStrip/Gauges/Flag.texture = FLAG.texture_for(tag, formed)
 
-
 func _toggle_campaign_menu() -> void:
 	if $Sheet.visible:
 		set_sheet_open(false)
@@ -192,6 +185,9 @@ func _toggle_campaign_menu() -> void:
 		button.custom_minimum_size.y = 44
 		button.pressed.connect(open_campaign_page.bind(page))
 		menu.add_child(button)
+	menu.add_child(_menu.menu_button("UI_SAVE", _menu.open_save_menu))
+	menu.add_child(_menu.menu_button("UI_SETTINGS", _menu.open_settings_page))
+	menu.add_child(_menu.menu_button("UI_MAIN_MENU", _menu.go_main_menu))
 	set_sheet_open(true)
 
 
@@ -214,7 +210,6 @@ func open_campaign_page(page: String) -> void:
 		_campaign_page.works_requested.connect(open_campaign_page.bind("works"))
 	set_sheet_open(true)
 
-
 ## PLAY2c: gives a page the orders it needs; every order goes through the campaign host.
 func _wire_campaign_page(page: Control, wire: String) -> void:
 	var order := Callable(self, "_issue_order")
@@ -226,13 +221,11 @@ func _wire_campaign_page(page: Control, wire: String) -> void:
 		"two":
 			page.call("configure", Callable(), order)
 
-
 func _give_campaign_view(page: Control) -> void:
 	if page.has_method("show_campaign"):
 		page.call("show_campaign", _campaign_view)
 	elif page.has_method("set_campaign_view"):
 		page.call("set_campaign_view", _campaign_view)
-
 
 ## PLAY2c: runs one order and returns the host's result. A success refreshes every open
 ## page next frame; a refusal shows its reason on the sheet for a few seconds.
@@ -251,7 +244,6 @@ func _issue_order(order: Dictionary) -> Dictionary:
 		_show_order_notice(reason if reason != "" else tr("PLAY2C_ORDER_REFUSED"))
 	return result
 
-
 func _show_order_notice(text: String) -> void:
 	if not is_instance_valid(_order_notice):
 		_order_notice = Label.new()
@@ -269,11 +261,9 @@ func _show_order_notice(text: String) -> void:
 	_order_notice.visible = true
 	get_tree().create_timer(NOTICE_SECONDS).timeout.connect(_hide_order_notice)
 
-
 func _hide_order_notice() -> void:
 	if is_instance_valid(_order_notice):
 		_order_notice.visible = false
-
 
 func _clear_campaign_page() -> void:
 	if is_instance_valid(_campaign_page):
@@ -281,7 +271,6 @@ func _clear_campaign_page() -> void:
 		_campaign_page.queue_free()
 	_campaign_page = null
 	_clear_province()
-
 
 ## PLAY5c: a tap on a land shape opens its province; sea or an unknown shape closes an open province.
 func _on_province_selected(id: int) -> void:
@@ -294,7 +283,6 @@ func _on_province_selected(id: int) -> void:
 			set_sheet_open(false)
 		return
 	_show_province(province)
-
 
 func _show_province(province: String) -> void:
 	_clear_campaign_page()
@@ -309,7 +297,6 @@ func _show_province(province: String) -> void:
 		return
 	set_sheet_open(true)
 
-
 ## PLAY5c: a month passed while a province is open; refresh it in place, or close it if it is gone.
 func _refresh_province() -> void:
 	if not is_instance_valid(_province_page):
@@ -318,14 +305,12 @@ func _refresh_province() -> void:
 		_clear_province()
 		set_sheet_open(false)
 
-
 func _clear_province() -> void:
 	if is_instance_valid(_province_page):
 		sheet_host.remove_child(_province_page)
 		_province_page.queue_free()
 	_province_page = null
 	_province_id = ""
-
 
 ## PLAY5c: Build here opens the build page with this province selected.
 func _open_build_for(province: String) -> void:
@@ -334,7 +319,6 @@ func _open_build_for(province: String) -> void:
 	open_campaign_page("build")
 	if is_instance_valid(_campaign_page):
 		_campaign_page.call("toggle_province", province)
-
 
 func _show_campaign_decision() -> void:
 	_hide_choice_error()
@@ -346,7 +330,6 @@ func _show_campaign_decision() -> void:
 		_event_card.set_aside.connect(_on_decision_set_aside)
 	var decision: Variant = _campaign_view.get("decision")
 	_event_card.show_decision(decision if decision is Dictionary else {})
-
 
 func _on_choice_confirmed(option_id: String) -> void:
 	campaign_choice_requested.emit(option_id)
@@ -366,12 +349,10 @@ func _on_choice_confirmed(option_id: String) -> void:
 	if not view.is_empty():
 		set_campaign_view(view)
 
-
 func _on_decision_set_aside() -> void:
 	if _has_pending_decision():
 		_decision_set_aside = true
 		_set_decision_button(true)
-
 
 func _open_waiting_decision() -> void:
 	_decision_set_aside = false
@@ -379,11 +360,9 @@ func _open_waiting_decision() -> void:
 	if _has_pending_decision():
 		_show_campaign_decision()
 
-
 func _has_pending_decision() -> bool:
 	var decision: Variant = _campaign_view.get("decision")
 	return decision is Dictionary and not (decision as Dictionary).is_empty()
-
 
 func _build_decision_button() -> void:
 	_decision_button = Button.new()
@@ -395,11 +374,9 @@ func _build_decision_button() -> void:
 	_decision_button.pressed.connect(_open_waiting_decision)
 	$Rail.add_child(_decision_button)
 
-
 func _set_decision_button(is_shown: bool) -> void:
 	if is_instance_valid(_decision_button):
 		_decision_button.visible = is_shown
-
 
 func _show_choice_error() -> void:
 	if not is_instance_valid(_choice_error):
@@ -417,11 +394,9 @@ func _show_choice_error() -> void:
 		add_child(_choice_error)
 	_choice_error.visible = true
 
-
 func _hide_choice_error() -> void:
 	if is_instance_valid(_choice_error):
 		_choice_error.visible = false
-
 
 func _set_gauges(previous_month: Variant, previous_treasury: Variant) -> void:
 	var month := int(_campaign_view.get("month", 0))
@@ -434,12 +409,10 @@ func _set_gauges(previous_month: Variant, previous_treasury: Variant) -> void:
 		treasury_text += " (%s%s)" % [sign_text, _group_digits(str(absi(change)))]
 	set_gauges(date_text, treasury_text)
 
-
 func _pounds_text(amount: float) -> String:
 	var pounds := roundi(amount)
 	var sign_text := "-" if pounds < 0 else ""
 	return sign_text + str(tr("GN_FIGURE_MONEY")) % _group_digits(str(absi(pounds)))
-
 
 func _group_digits(digits: String) -> String:
 	var grouped := ""
@@ -450,16 +423,13 @@ func _group_digits(digits: String) -> String:
 		grouped += digits[index]
 	return grouped
 
-
 func set_gauges(date_text: String, treasury_text: String) -> void:
 	$TopStrip/Gauges/DateValue.text = date_text
 	$TopStrip/Gauges/TreasuryValue.text = treasury_text
 
-
 func set_sheet_open(is_open: bool) -> void:
 	$Sheet.visible = is_open
 	_layout()
-
 
 func _layout() -> void:
 	var margins := _safe_margins()
@@ -485,7 +455,6 @@ func _layout() -> void:
 		_speed_bar.size = bar_size
 		_speed_bar.position = $Map.position + Vector2(8, maxf(0.0, $Map.size.y - bar_size.y - 8))
 
-
 func _safe_margins() -> Dictionary:
 	if not OS.has_feature("mobile"):
 		return NO_MARGINS
@@ -500,3 +469,8 @@ func _safe_margins() -> Dictionary:
 		"right": roundi(raw["right"] * scale.x),
 		"bottom": roundi(raw["bottom"] * scale.y),
 	}
+
+
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_WM_CLOSE_REQUEST:
+		get_tree().quit()
