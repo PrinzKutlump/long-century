@@ -27,6 +27,7 @@ internal static class CampaignViewSheets
         view["research"] = ResearchBlock(state, country);
         view["construction"] = ConstructionBlock(state, country);
         view["military"] = MilitaryBlock(state, country);
+        view["army"] = Theatre.ArmySummary(state, country);
         view["trend"] = TrendBlock(state, player);
     }
 
