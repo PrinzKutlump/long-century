@@ -6,13 +6,12 @@ render_mode unshaded;
 // when land changes hands. Widths stay the same on screen at any zoom without rebuilding anything.
 // Vertex data: UV = (left id * 1024 + right id, corner 0..3), COLOR.rg = the segment's direction.
 
-const int GLOW = 0;
 const int LINES = 1;
 
 uniform sampler2D owner_map : filter_nearest, repeat_disable;
 uniform int layer = 1;
 uniform int player = -1;          // the player's owner index
-uniform float width = 1.0;        // screen pixels: nation border, or the glow
+uniform float width = 1.0;        // screen pixels: nation border
 uniform float coast_width = 1.0;
 uniform float province_width = 0.0;  // 0 hides province lines
 uniform float player_width = 1.0;
@@ -41,9 +40,7 @@ void vertex() {
 	bool show = false;
 	float wide = width;
 	paint = colour;
-	if (layer == GLOW) {
-		show = coast;
-	} else if ((a != 0 && own_a == player && (b == 0 || own_b != player))
+	if ((a != 0 && own_a == player && (b == 0 || own_b != player))
 			|| (b != 0 && own_b == player && (a == 0 || own_a != player))) {
 		// The player's own land against anything else, sea included.
 		show = true;

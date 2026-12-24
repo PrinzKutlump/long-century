@@ -13,7 +13,7 @@ Outputs:
 - province_index.json: per shape tag, owner slot, centre pixel, sim id and terrain.
 - terrain.json: terrain class per shape for the colonization tint (GIS2c, GD33).
 
-relief.png is copied from godot/map/relief.png when present; relief_bake.py makes it for this frame.
+shade.png, ground.png and sea.png (terrain_bake.py): the terrain under the map's colours.
 
 Frame: Miller projection in km (R = 6371.0088), full world width mapped to WIDTH px.
 """
@@ -27,6 +27,7 @@ import numpy as np
 from PIL import Image, ImageDraw
 
 import bake_partition
+import terrain_bake
 from bake_gaps import OldMap, fill_gaps, label_points
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -41,7 +42,7 @@ PART_MIN = 2500  # pixels; a separate part this large gets the nation name too
 NAME_REACH = 110  # pixels around a capital that a nation name may sit in
 LAT_LIMIT = 85.0  # Miller frame top and bottom, degrees
 UNOWNED_COLOUR = "#46515a"
-SEA_COLOUR = "#1d4363"
+SEA_COLOUR = "#0c2742"
 # All land (Natural Earth, public domain). Land with no shape is drawn as empty ground, not sea.
 # Drawing only: no IDs, no sim data.
 LAND = ROOT / "data/geo/boundaries/ne_10m_admin1_simplified.geojson"
@@ -166,6 +167,7 @@ def main():
     edges, rings = bake_partition.build(tracing)
     # Taps, names and the tint read the same tiling that is drawn.
     ids = tracing[1::bake_partition.SCALE, 1::bake_partition.SCALE].astype(np.int32)
+    dry = ids != bake_partition.SEA
     ids[ids == empty] = 0
     painted = np.zeros((HEIGHT, WIDTH, 3), np.uint8)
     painted[:, :, 0] = ids & 255
@@ -203,7 +205,7 @@ def main():
     palette = [SEA_COLOUR, *countries.values(), UNOWNED_COLOUR]
     OUT.mkdir(exist_ok=True)
     (OUT / "vector.json").write_text(json.dumps({
-        "palette": palette, "fills": fills, "gaps": gaps, "labels": labels,
+        "palette": palette, "size": [WIDTH, HEIGHT], "fills": fills, "gaps": gaps, "labels": labels,
         "empty": [bake_partition.flat(ring) for ring in rings.get(empty, [])],
         "water": [bake_partition.flat(ring) for ring in rings.get(bake_partition.SEA, [])],
         "edges": [[left, right, bake_partition.flat(line)] for left, right, line in edges],
@@ -211,11 +213,7 @@ def main():
     image.save(OUT / "province_ids.png")
     # IDs must stay byte-exact: no VRAM compression, no mipmaps, no sRGB fix-ups.
     (OUT / "province_ids.png.import").write_text(IMPORT)
-    # Land relief on this frame, made by relief_bake.py (GD4). Optional: no file, no overlay.
-    relief = Path(__file__).resolve().parent / "relief.png"
-    if relief.exists():
-        (OUT / "relief.png").write_bytes(relief.read_bytes())
-        (OUT / "relief.png.import").write_text(IMPORT)
+    terrain_bake.bake(OUT, dry, X_MAX, Y_MAX, RADIUS)
     (OUT / "province_index.json").write_text(json.dumps({
         "provinces": [{key: record[key] for key in
                        ("tag", "name", "owner", "owner_tag", "sim", "terrain", "centre")}

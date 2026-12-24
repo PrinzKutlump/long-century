@@ -3,8 +3,11 @@ extends RefCounted
 ## Every colour, width and size of the map, in one place (B613, look "A. Night atlas", docs/UI_DESIGN.md).
 ## A design choice is a change here; nothing needs a new bake. Widths are pixels of the 915x412 screen.
 
-const SEA := Color("#1d4363")
-const SEA_GLOW := Color("#2a5a80")  # soft shallows along every coast
+# "Living terrain" (owner card, 24 Dec): relief under the nation colours, a deep and shallow sea with a coast glow.
+const SEA := Color("#0c2742")  # deep water, and the screen beside the map
+const SEA_SHALLOW := Color("#2f7a93")
+const SEA_FOAM := Color("#7fc4cc")
+const GROUND_SHARE := 0.3  # natural land colour mixed under each nation colour
 const EMPTY := Color("#46515a")  # land with no nation
 const TONE := Color("#22303c")  # mixed into nation colours so they sit on the dark sea
 const TONE_MIX := 0.0  # owner, 23 Dec: vivid, the nation colour itself
@@ -16,16 +19,14 @@ const NATION_COLOURS := {
 }
 const SELECTED_LIGHTEN := 0.3
 
-const PROVINCE_LINE := Color(0.063, 0.094, 0.122, 0.55)
-const PROVINCE_WIDTH := 0.7
+const PROVINCE_LINE := Color(0.05, 0.035, 0.025, 0.72)  # dark enough to read over mountains
+const PROVINCE_WIDTH := 0.9
 const NATION_LINE := Color("#10181f")
 const NATION_WIDTH := 1.8
-const COAST_LINE := Color("#a9c9dc")
+const COAST_LINE := Color(0.08, 0.063, 0.047, 0.8)
 const COAST_WIDTH := 1.0
 const PLAYER_LINE := Color("#ffd36b")
 const PLAYER_WIDTH := 2.0
-const GLOW_WIDTH := 7.0
-const GLOW_FROM := 2.0  # zoom, times the world view
 const FULL_WIDTH_FROM := 5.0  # zoom, times the world view; below it lines thin out so the world stays light
 const THINNEST := 0.4  # share of the full width on the world view
 const PROVINCE_LINES_FROM := 2.2  # zoom, times the whole-world view

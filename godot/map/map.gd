@@ -133,12 +133,13 @@ func _ready() -> void:
 	else:
 		push_warning("Run godot/map/bake_tint.py after bake_shapes.py to tint inhospitable land.")
 	static_map_bytes = picker.ids.size() + 65536 + 1024
-	for meshes: Array in [land.fill_meshes, land.line_meshes, land.glow_meshes]:
+	for meshes: Array in [land.fill_meshes, land.line_meshes]:
 		for mesh: ArrayMesh in meshes:
 			if mesh != null:  # position, uv and colour per corner
 				static_map_bytes += mesh.surface_get_array_len(0) * (8 + 8 + 4)
-	if land.relief != null:
-		static_map_bytes += land.relief.get_width() * land.relief.get_height() * 4
+	for picture: Texture2D in land.terrain:  # a third more for the smaller copies (mipmaps)
+		var deep_bytes := 1 if picture.get_image().get_format() == Image.FORMAT_L8 else 4
+		static_map_bytes += picture.get_width() * picture.get_height() * deep_bytes * 4 / 3
 	get_viewport().size_changed.connect(_on_resize)
 	_fit()
 	_frame_player(opening)
