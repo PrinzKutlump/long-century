@@ -7,7 +7,7 @@ extends RefCounted
 
 const ORDER := [
 	"nat", "eco", "pol", "dip", "mil", "trade", "research", "build", "works",
-	"dispatches", "guide", "news", "chronicle", "ledger",
+	"guide", "news", "chronicle", "ledger",
 ]
 ## The pages each rail item holds, and the pages that stay in the settings menu.
 const GROUPS := {

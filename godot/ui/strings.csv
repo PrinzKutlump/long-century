@@ -103,9 +103,9 @@ GN_GUIDE_POL_ACTION,Open Politics
 GN_GUIDE_TECH,Research
 GN_GUIDE_TECH_BODY,"Scholars master one technology at a time. Methods for mills, better guns and ships, and trade tools all come from here. Choose studies that match your needs: a nation with mills wants modern methods; one at war wants arms."
 GN_GUIDE_TECH_ACTION,Open Research
-GN_GUIDE_NEWS,Dispatches and goals
-GN_GUIDE_NEWS_BODY,"Dispatches collects letters that matter: events that need your seal, wars, peace, finished works and open decisions. Goals on the Overview score your reign: some are historical, some are for any nation."
-GN_GUIDE_NEWS_ACTION,Open Dispatches
+GN_GUIDE_NEWS,News and goals
+GN_GUIDE_NEWS_BODY,"News in the Menu holds the monthly paper, the letters that need your answer and your own story. Goals on the Overview score your reign: some are historical, some are for any nation."
+GN_GUIDE_NEWS_ACTION,Open News
 GN_ASCENDING,Low to high
 GN_DESCENDING,High to low
 TRADE_TITLE,Trade
