@@ -24,7 +24,7 @@ const PAGES := {
 	"mil": {"label": "GN_MILITARY", "script": preload("res://ui/military_sheet.gd"), "wire": "one"},
 	"trade": {"tab": "TRADE_TITLE", "label": "TRADE_TITLE", "script": preload("res://ui/trade_sheet.gd"), "wire": "none"},
 	"research": {"tab": "RESEARCH_TITLE", "label": "RESEARCH_TITLE", "script": preload("res://ui/research_sheet.gd"), "wire": "two"},
-	"build": {"tab": "GN_BUILD", "label": "GN_BUILD", "script": preload("res://ui/build_mode.gd"), "wire": "two"},
+	"build": {"tab": "GN_BUILD", "label": "GN_BUILD", "script": preload("res://ui/build_places.gd"), "wire": "prop"},
 	"works": {"tab": "GN_WORKS", "label": "GN_WORKS", "script": preload("res://ui/works_board.gd"), "wire": "two"},
 	"dispatches": {"label": "GN_DISPATCHES", "script": preload("res://ui/dispatch.gd"), "wire": "none"},
 	"guide": {"label": "GN_GUIDE", "script": preload("res://ui/guide.gd"), "wire": "none"},

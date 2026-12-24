@@ -104,6 +104,16 @@ public partial class CampaignHost : Node
         return output;
     }
 
+    /// <summary>B620: the price of one more building of this kind in each of the player's provinces.</summary>
+    public Dictionary BuildQuotes(string kind)
+    {
+        Settle();
+        if (_state.Player is not { } me || _state.Nations[me] is not JsObject country ||
+            (kind != "rail" && !((JsObject)Tables.Get("BLD")).ContainsKey(kind)))
+            return new Dictionary();
+        return AsDictionary(Buildings.BuildQuotes(_state, country, kind));
+    }
+
     /// <summary>PLAY1a: answers the open card and resumes the clock only if it was running when the card arrived.</summary>
     public Dictionary ChooseCard(string optionId)
     {
