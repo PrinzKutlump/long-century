@@ -129,13 +129,38 @@ in quickly. Settings can switch off sound and the marching. Recordings and pictu
 | Economy | tabs Build, Markets, Trade; many-place building uses price tags on the map (chosen = gold) | [build](ui_design/build.jpg) |
 | Army | a card for each front; the open card holds its orders | [army](ui_design/army.jpg) |
 | News | monthly newspaper (This month), with Letters and Your story tabs | [news](ui_design/news.jpg) |
-| World | the chosen nation: tabs Standing, Treaties, War (layout only) | [world](ui_design/another-nation.jpg) |
-| Reform | tabs Laws, Research, Government (layout only) | [reform](ui_design/reform.jpg) |
+| World | tabs Standing, Treaties, War | [standing](ui_design/another-nation.jpg), [treaties](ui_design/treaties.jpg), [war](ui_design/war-reasons.jpg) |
+| Peace | war score, terms to tick, whether they accept | [peace](ui_design/peace.jpg) |
+| Reform | tabs Laws, Research, Government | [laws](ui_design/reform.jpg), [research](ui_design/research.jpg), [government](ui_design/government.jpg) |
 | Decision | large centred card | [decision](ui_design/decision.jpg) |
 
-Not drawn yet: Markets, Trade, Research, Government, Ledger, Guide, Settings, saves, find, month summary, peace terms.
-They use the same panel and parts; draw them before building them. Attack and revolt warnings pause time (§4); their
-map scene is not designed yet.
+## 8a. The other pages
+
+Same panel and parts. A page that does not fit scrolls, and the last card fades to show there is more.
+
+| Page | Opens from | What it holds | Picture |
+|---|---|---|---|
+| Economy, Build | Economy | works under way (this replaces the old Works page), Build in many places | [works](ui_design/works.jpg) |
+| All buildings | Province | filter chips, one card per building with its price | [buildings](ui_design/buildings.jpg) |
+| Markets | Economy | each good, its price against 1836, Build where it is short | [markets](ui_design/markets.jpg) |
+| Trade | Economy | imports, exports, balance, what is bought and sold, tariff | [trade](ui_design/trade.jpg) |
+| Taxes | Nation | sliders for poor, middle, rich and tariff (Spending uses the same slider) | [taxes](ui_design/taxes.jpg) |
+| Aims | Nation | one card per aim with progress | [aims](ui_design/aims.jpg) |
+| Navy | Army | a card for each sea; the open card holds its mission | [navy](ui_design/navy.jpg) |
+| Recruit | Army | minus and plus per arm, total, Raise | [recruit](ui_design/recruit.jpg) |
+| Letters | News | what waits for an answer, then what was answered | [letters](ui_design/letters.jpg) |
+| Your story (chronicle) | News | the reign, newest first, with filters | [story](ui_design/story.jpg) |
+| Ledger | tap Rank in the nation chip | pick a measure; nations ranked, yours outlined in gold | [ledger](ui_design/ledger.jpg) |
+| Menu | Menu button | News, Find, Save and load, Guide, Settings, title | [menu](ui_design/menu.jpg) |
+| Save and load | Menu | automatic save and three slots | [saves](ui_design/saves.jpg) |
+| Settings | Menu | sound, marching armies, text size, colours, crash reports, credits | [settings](ui_design/settings.jpg) |
+| Find | Menu | type a place, Go moves the map there | [find](ui_design/find.jpg) |
+| Guide | Menu | one short topic per page, with a button that opens it | [guide page](ui_design/guide-page.jpg) |
+| Revolt or attack | by itself; time stops | camera to the place, red glow, one low bar (as for war) | [revolt](ui_design/revolt.jpg) |
+
+There is no separate month summary: News holds it. The test-build money cheat stays in Settings, test builds only.
+The pictures show what each page should hold, with sample data. Before building a page, check which figures the game
+publishes. Aims, for one, are not published yet. Leave out what the game cannot do; do not invent it.
 
 ## 9. Build order
 
