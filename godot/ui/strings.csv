@@ -347,3 +347,29 @@ UI_PARTS_SAMPLE,Parts sample (test)
 UI_TAB_MARKETS,Markets
 UI_TAB_LAWS,Laws
 UI_PROVINCE,Province
+NEWS_TAB_MONTH,This month
+NEWS_TAB_LETTERS,Letters
+NEWS_TAB_STORY,Your story
+NEWS_MASTHEAD,The %s Gazette
+NEWS_QUIET,A quiet month
+NEWS_QUIET_BODY,No news of note has reached the capital.
+NEWS_AT_WAR,We are at war with %s.
+NEWS_MARKETS,Markets
+NEWS_DEARER,"The price of %s is up %d%% %s."
+NEWS_CHEAPER,"The price of %s is down %d%% %s."
+NEWS_SINCE_MONTH,on last month
+NEWS_SINCE_START,since 1836
+NEWS_PRICES_STEADY,Prices are steady.
+NEWS_CAT_WAR,War
+NEWS_CAT_DIPLOMACY,Abroad
+NEWS_CAT_POLITICS,Politics
+NEWS_CAT_ECONOMY,Works and money
+NEWS_CAT_SCIENCE,Learning
+NEWS_WAITING,WAITING FOR YOUR ANSWER
+NEWS_GAME_WAITS,time waits for you
+NEWS_ANSWER,Read and answer
+NEWS_NO_LETTERS,No letters are waiting for your answer.
+NEWS_EARLIER,EARLIER
+NEWS_NO_STORY,Your story has not begun. Your decisions and deeds will be written here.
+NEWS_YOU_CHOSE,you chose: %s
+NEWS_LAST_HEARD,Last heard %s

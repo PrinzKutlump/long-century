@@ -57,7 +57,7 @@ func _check_live_campaign_pages(target: Vector2i) -> void:
 	rail_menu.pressed.emit()
 	var menu: VBoxContainer = shell.sheet_host.get_child(0)
 	_expect(menu.get_child_count() >= 4, "campaign menu is missing a page")
-	var keys := ["GN_DISPATCHES", "GN_GUIDE", "GN_CHRONICLE", "GN_LEDGER"]
+	var keys := ["GN_NEWS", "GN_GUIDE", "GN_CHRONICLE", "GN_LEDGER"]
 	for index in keys.size():
 		_expect(menu.get_child(index).text == tr(keys[index]), "menu label %d does not use the string table" % index)
 	menu.get_child(2).pressed.emit()
@@ -90,7 +90,7 @@ func _check_live_campaign_pages(target: Vector2i) -> void:
 	shell.open_campaign_page("ledger")
 	shell.set_campaign_view(refreshed)
 	_expect(_buttons(shell.sheet_host).has("Switzerland · 2"), "an open page did not take the live view")
-	shell.open_campaign_page("news")
+	shell.open_campaign_page("chronicle")
 	_expect(_labels(shell.sheet_host).has("A fresh dispatch."), "the chronicle did not take the live view")
 	viewport.queue_free()
 

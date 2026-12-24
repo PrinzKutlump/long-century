@@ -7,14 +7,14 @@ extends RefCounted
 
 const ORDER := [
 	"nat", "eco", "pol", "dip", "mil", "trade", "research", "build", "works",
-	"dispatches", "guide", "news", "ledger",
+	"dispatches", "guide", "news", "chronicle", "ledger",
 ]
 ## The pages each rail item holds, and the pages that stay in the settings menu.
 const GROUPS := {
 	"nation": ["nat"], "economy": ["build", "works", "eco", "trade"], "army": ["mil"],
 	"world": ["dip"], "reform": ["pol", "research"],
 }
-const MENU := ["dispatches", "guide", "news", "ledger"]
+const MENU := ["news", "guide", "chronicle", "ledger"]
 
 const PAGES := {
 	"nat": {"label": "GN_NATION", "script": preload("res://ui/nation_sheet.gd"), "wire": "one"},
@@ -28,7 +28,8 @@ const PAGES := {
 	"works": {"tab": "GN_WORKS", "label": "GN_WORKS", "script": preload("res://ui/works_board.gd"), "wire": "two"},
 	"dispatches": {"label": "GN_DISPATCHES", "script": preload("res://ui/dispatch.gd"), "wire": "none"},
 	"guide": {"label": "GN_GUIDE", "script": preload("res://ui/guide.gd"), "wire": "none"},
-	"news": {"label": "GN_CHRONICLE", "script": preload("res://ui/news.gd"), "wire": "none"},
+	"news": {"label": "GN_NEWS", "script": preload("res://ui/news_page.gd"), "wire": "none"},
+	"chronicle": {"label": "GN_CHRONICLE", "script": preload("res://ui/news.gd"), "wire": "none"},
 	"ledger": {"label": "GN_LEDGER", "script": preload("res://ui/ledger_page.gd"), "wire": "none"},
 }
 

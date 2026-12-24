@@ -202,7 +202,7 @@ func _toggle_campaign_menu() -> void:
 	$Sheet.reset(tr("UI_MENU"))
 	for page: String in PAGE_TABLE.MENU:
 		var caption := tr(PAGE_TABLE.PAGES[page]["label"])
-		if page == "dispatches" and _unread.total > 0:
+		if page == "news" and _unread.total > 0:
 			caption = "%s (%d)" % [caption, _unread.total]
 		var button := PARTS.button(caption)
 		button.pressed.connect(open_campaign_page.bind(page))
@@ -232,11 +232,11 @@ func open_campaign_page(page: String) -> void:
 	_wire_campaign_page(_campaign_page, str(entry["wire"]))
 	_give_campaign_view(_campaign_page)
 	$Sheet.pin(_campaign_page)
-	if page == "dispatches":
+	if page in ["dispatches", "news"]:
 		_unread.count_in(_campaign_view, true)
 	if page == "guide":
 		_campaign_page.show_coach("over", int(_campaign_view.get("month", 0)))
-	elif page == "dispatches":
+	if _campaign_page.has_signal("decision_requested"):
 		_campaign_page.decision_requested.connect(_show_campaign_decision)
 	if _campaign_page.has_signal("page_requested"):
 		_campaign_page.page_requested.connect(open_campaign_page)

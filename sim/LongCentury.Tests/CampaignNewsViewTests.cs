@@ -155,4 +155,61 @@ public sealed class CampaignNewsViewTests
         Assert.Equal("Beta", Js.Str(second.Get("name")));
         Assert.Equal(4.0, Js.Num(second.Get("rank")), 10);
     }
+
+    private static JsObject Line(double t, string cat, string txt) => new() { ["t"] = t, ["cat"] = cat, ["txt"] = txt };
+
+    private static State Campaign(List<object?> msgs) => StateWith(new JsObject
+    {
+        ["t"] = 48.0,
+        ["player"] = "aaa",
+        ["c"] = new JsObject
+        {
+            ["aaa"] = new JsObject { ["tag"] = "aaa", ["n"] = "Alpha" },
+            ["bbb"] = new JsObject { ["tag"] = "bbb", ["n"] = "Beta" },
+        },
+        ["wars"] = new List<object?> { new JsObject { ["a"] = "bbb", ["d"] = "aaa" } },
+        ["msgs"] = msgs,
+        ["log"] = new List<object?>
+        {
+            new JsObject { ["t"] = 5.0, ["txt"] = "Alpha · A decree: Accept." },
+            new JsObject { ["t"] = 3.0, ["txt"] = "Alpha completes a canal." },
+        },
+        ["choices"] = new List<object?> { new JsObject { ["t"] = 5.0, ["title"] = "A decree", ["label"] = "Accept" } },
+    });
+
+    private static List<string> Stories(JsObject view) =>
+        ((List<object?>)((JsObject)view["paper"]!)["stories"]!).Select(s => Js.Str(((JsObject)s!).Get("text"))).ToList();
+
+    [Fact]
+    public void PaperTakesThreeStoriesOfTheLastMonthByWeight()
+    {
+        var view = new JsObject();
+        CampaignNewsView.Populate(Campaign(new List<object?>
+        {
+            Line(47, "science", "Beta studies."),
+            Line(47, "politics", "Beta votes."),
+            Line(47, "war", "Beta mobilizes."),
+            Line(47, "politics", "A decision awaits: something."),
+            Line(47, "diplomacy", "Beta courts Alpha."),
+            Line(20, "war", "Alpha fought long ago."),
+        }), view);
+        Assert.Equal(new[] { "Beta courts Alpha.", "Beta mobilizes.", "Beta votes." }, Stories(view));
+        var paper = (JsObject)view["paper"]!;
+        Assert.Equal("Alpha", Js.Str(paper.Get("masthead")));
+        Assert.Equal(new object?[] { "Beta" }, (List<object?>)paper["enemies"]!);
+    }
+
+    [Fact]
+    public void PaperIsEmptyInAQuietMonthAndStoryKeepsYourOwnRecords()
+    {
+        var view = new JsObject();
+        CampaignNewsView.Populate(Campaign(new List<object?>
+        {
+            Line(20, "war", "Beta declares war on Alpha."),
+            Line(20, "war", "Beta declares war on Gamma."),
+        }), view);
+        Assert.Empty(Stories(view));
+        var story = ((List<object?>)view["story"]!).Select(r => Js.Str(((JsObject)r!).Get("title"))).ToList();
+        Assert.Equal(new[] { "Beta declares war on Alpha.", "A decree", "Alpha completes a canal." }, story);
+    }
 }
