@@ -80,6 +80,7 @@ func _check_mobilise_controls(fixture: Dictionary) -> void:
 	for name in cases:
 		var view: Dictionary = fixture.duplicate(true)
 		view["military"]["mobilization"] = cases[name]
+		view["army"] = {"fronts": [], "reserve": 0.0, "muster": []}
 		var sheet := MILITARY_SHEET.new()
 		root.add_child(sheet)
 		sent.clear()
@@ -87,6 +88,7 @@ func _check_mobilise_controls(fixture: Dictionary) -> void:
 			sent.append(command)
 			return {"ok": true, "txt": "Done."})
 		sheet.show_campaign(view)
+		sheet.select_tab("recruit")
 		await process_frame
 		var mobilise := _buttons(sheet, tr("UI_MOBILISE")).size()
 		var home := _buttons(sheet, tr("UI_SEND_HOME")).size()

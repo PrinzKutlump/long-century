@@ -1,10 +1,15 @@
 extends SceneTree
 
+## B620: the Army page (round 8 option A) in the real campaign, worked by real finger events at 915x412
+## and 640x360: rail, front cards, every order key, a swipe over the keys, Navy, Recruit and mobilisation.
+
 const SHELL = preload("res://ui/shell.tscn")
 const SHEET = preload("res://ui/military_sheet.gd")
-const FIXTURE := "res://tests/fixtures/campaign_view_seed7.json"
-
-var failures: Array[String] = []
+var _failures: Array[String] = []
+var _shell: Control
+var _sheet: Control
+var _host: Node
+var _context := ""
 
 
 func _initialize() -> void:
@@ -12,184 +17,205 @@ func _initialize() -> void:
 
 
 func _run() -> void:
-	var fixture: Variant = JSON.parse_string(FileAccess.get_file_as_string(FIXTURE))
-	if not fixture is Dictionary or not fixture.has_all(["military", "nation", "world", "units"]):
-		push_error("Expanded military campaign fixture could not be read")
+	create_timer(150.0).timeout.connect(func(): quit(1))
+	_host = root.get_node_or_null("CampaignHost")
+	if _host == null:
+		push_error("campaign host was not started")
 		quit(1)
 		return
-	for size in [Vector2i(915, 412), Vector2i(640, 360)]:
-		for text_scale in [1.0, 1.25]:
-			await _check_layout(fixture, size, text_scale)
-	await _check_bridge(fixture)
-	for failure in failures:
+	Input.set_emulate_touch_from_mouse(true)
+	for size: Vector2i in [Vector2i(915, 412), Vector2i(640, 360)]:
+		await _check(size)
+	await _check_war()
+	for failure in _failures:
 		push_error(failure)
-	print("Military and theatre sheets: %d failures" % failures.size())
-	quit(0 if failures.is_empty() else 1)
+	print("military_sheet_test: %d failure(s)" % _failures.size())
+	quit(0 if _failures.is_empty() else 1)
 
 
-func _check_layout(fixture: Dictionary, size: Vector2i, text_scale: float) -> void:
-	var viewport := SubViewport.new()
-	viewport.size = size
-	root.add_child(viewport)
-	var shell := SHELL.instantiate()
-	shell.map_scene = null
-	shell.theme = shell.theme.duplicate()
-	shell.theme.default_font_size = roundi(shell.theme.default_font_size * text_scale)
-	viewport.add_child(shell)
-	shell.set_sheet_open(true)
-	var military := SHEET.new()
-	shell.sheet_host.add_child(military)
-	military.show_campaign(fixture)
-	await process_frame
-	await process_frame
+func _check(size: Vector2i) -> void:
+	_context = str(size) + ": "
+	root.size = size
+	root.content_scale_mode = Window.CONTENT_SCALE_MODE_DISABLED
+	_host.call("StartNewGame", 7, "OTT")
+	_shell = SHELL.instantiate()
+	root.add_child(_shell)
+	_shell.set_process(false)
+	await _frames(6)
+	_shell.set_campaign_view(_host.call("GetCampaignView"))
+	await _frames(6)
+	_sheet = _shell.get_node("Sheet") as Control
+	await _tap(_shell.get_node("Rail/Army"))
+	_expect(_sheet.visible, "Army opens the panel")
+	_expect(_find("Tab_fronts") != null and _find("Tab_navy") != null and _find("Tab_recruit") != null,
+		"Fronts, Navy and Recruit are tabs")
 
-	var context := "%s at %d%% text" % [size, roundi(text_scale * 100)]
-	var sheet: Control = shell.get_node("Sheet")
-	var rows := _rows(military)
-	for key in ["Infantry", "Cavalry", "Artillery", "Reserve", "Being raised", "Conscripts", "Warships"]:
-		var expected: Dictionary = {"Infantry": "2", "Cavalry": "1"}
-		_expect(rows.get(key) == expected.get(key, "0"), context + ": " + key)
-	_expect(rows.get("Soldiers") == "11k" and rows.get("War exhaustion") == "0 of 100", context + ": soldier pool and exhaustion")
-	_expect(rows.get("N. Haeseler · age 56") == "A 3 · D 0 · M 2", context + ": assigned commander")
-	var theatres: VBoxContainer = military.get_child(-1)
-	_expect(theatres.get_child(2).text == "Alps · 3 brigades", context + ": the player's theatre")
-	_expect(_orders(theatres, sheet, context) == ["Hold", "No objective for this stance", "Normal", "Normal"], context + ": saved theatre orders")
+	var fronts := _fronts()
+	_expect(fronts.size() >= 2, "there is a card for each front")
+	var first: String = fronts[0]["id"]
+	for stance: String in SHEET.STANCES:
+		var key := _find("%s_stance_%s" % [first, stance]) as Button
+		_expect(key != null, "the open card has the %s key" % stance)
+		if key == null:
+			continue
+		await _show(key)
+		_expect(key.size.x >= 48 and key.size.y >= 48, "%s is at least 48, got %s" % [stance, key.size])
+		_expect(_sheet.get_global_rect().encloses(key.get_global_rect()), "%s is inside the panel" % stance)
+		await _tap(key)
+		_expect(_front(first)["stance"] == stance, "tapping %s gives the order, got %s" % [stance, _front(first)["stance"]])
+		_expect((_find("%s_stance_%s" % [first, stance]) as Button).theme_type_variation == "Primary",
+			stance + " turns gold")
+	_expect(_find(first + "_it_1") == null, "caution and supply stay behind More")
+	await _tap(_find(first + "_more") as Control)
+	for pick: Array in [["it", 2, "intensity"], ["it", 0, "intensity"], ["pr", 2, "priority"], ["pr", 0, "priority"]]:
+		await _tap(_find("%s_%s_%d" % [first, pick[0], pick[1]]) as Control)
+		_expect(int(_front(first)[pick[2]]) == pick[1], "%s %d is sent" % [pick[2], pick[1]])
 
-	var wartime := fixture.duplicate(true)
-	wartime["military"]["theatres"][fixture["country"]]["alps"] = {"st": "attack", "ob": "ZUR", "it": 2, "pr": 0}
-	wartime["military"]["mobilization"] = {"st": 1, "ph": 0, "tk": {"ZUR": [3.0, 2.0]}}
-	wartime["military"]["recq"] = [{"k": "inf", "left": {"arms": 1.2, "clothes": 2.0}}]
-	wartime["world"]["wars"] = [{"att": ["OTHER"], "def": [fixture["country"]], "ws": 8.5}]
-	military.show_campaign(wartime)
-	await process_frame
-	await process_frame
-	rows = _rows(military)
-	_expect(rows.get("Being raised") == "1" and rows.get("On order · inf") == "4 materials", context + ": queue")
-	_expect(rows.get("At war with OTHER") == "−8", context + ": defender score")
-	_expect(rows.get("Mobilization") == "Month 1 of 2" and rows.get("Away from work") == "5k", context + ": mobilization")
-	_expect(_orders(military.get_child(-1), sheet, context) == ["Attack", "Switzerland", "All-out", "Low"], context + ": wartime orders")
-	viewport.queue_free()
+	var second: String = fronts[1]["id"]
+	_expect(_find(second + "_stance_hold") == null, "another front's card stays short")
+	await _tap(_find(second + "_open") as Control)
+	_expect(_find(second + "_stance_hold") != null and _find(first + "_stance_hold") == null,
+		"tapping a short card opens it and shuts the other")
+	if _find(first + "_key") != null:
+		await _tap(_find(first + "_key") as Control)
+		_expect(_find(first + "_stance_hold") != null, "a short card's order key opens its card")
 
+	var scroll := _sheet.get_node("Body/Scroll") as ScrollContainer
+	scroll.scroll_vertical = 0
+	await _frames(3)
+	var held: String = _front(first)["stance"]
+	var on := (_find(first + "_stance_probe") as Control).get_global_rect().get_center()
+	await _drag(on, on + Vector2(2, -90))
+	_expect(scroll.scroll_vertical > 0, "a swipe on the keys scrolls the panel")
+	_expect(_front(first)["stance"] == held, "a swipe gives no order")
 
-func _check_bridge(fixture: Dictionary) -> void:
-	var view := fixture.duplicate(true)
-	var bridge := Bridge.new(view)
-	var military := SHEET.new()
-	root.add_child(military)
-	military.configure_bridge(bridge)
-	military.set_muster([
-		{"unit": "inf", "name": "Infantry", "province": "ZUR", "cost": "5 arms", "naval": false, "ok": true},
-		{"unit": "bb", "name": "Dreadnought", "province": "ZUR", "cost": "40 steel", "naval": true, "ok": false,
-			"why": "Dreadnoughts need a dry dock."},
-	])
-	military.show_campaign(view)
-	await process_frame
-
-	var stance: OptionButton = military.find_child("alps_stance", true, false)
-	_expect(stance != null and not stance.disabled, "Theatre stance is live with the bridge")
-	if stance != null:
-		stance.select(0)
-		stance.item_selected.emit(0)
-		await process_frame
-	_expect(bridge.commands == [{"kind": "theatre", "region": "alps", "stance": "attack"}], "Stance order route")
-	stance = military.find_child("alps_stance", true, false)
-	_expect(stance != null and stance.get_item_text(stance.selected) == "Attack", "Stance shows the sent order")
-	var intensity: OptionButton = military.find_child("alps_intensity", true, false)
-	if intensity != null:
-		intensity.select(2)
-		intensity.item_selected.emit(2)
-		await process_frame
-	_expect(bridge.commands.back() == {"kind": "theatre", "region": "alps", "intensity": 2.0}, "Intensity order route")
-	var priority: OptionButton = military.find_child("alps_priority", true, false)
-	if priority != null:
-		priority.select(0)
-		priority.item_selected.emit(0)
-		await process_frame
-	_expect(bridge.commands.back() == {"kind": "theatre", "region": "alps", "priority": 0.0}, "Priority order route")
-
-	var recruit: Button = military.find_child("Recruit_inf", true, false)
-	_expect(recruit != null and not recruit.disabled, "Muster offers an enabled recruit")
-	if recruit != null:
-		recruit.pressed.emit()
-		await process_frame
-	_expect(bridge.commands.back() == {"kind": "recruit", "unit": "inf", "province": "ZUR"}, "Recruit order route")
-	var refused: Button = military.find_child("Recruit_bb", true, false)
-	_expect(refused != null and refused.disabled and refused.tooltip_text.begins_with("Dreadnoughts"),
-		"Refused muster says why")
-	_expect(_has_row(military, tr("MILITARY_ORDER_RESULT")), "Order result is reported")
-
-	var bare := SHEET.new()
-	root.add_child(bare)
-	bare.set_muster([{"unit": "inf", "name": "Infantry", "province": "ZUR", "cost": "5 arms", "ok": true}])
-	bare.show_campaign(view)
-	await process_frame
-	var barred: Button = bare.find_child("Recruit_inf", true, false)
-	_expect(barred != null and barred.disabled and not barred.tooltip_text.is_empty(),
-		"Without an order route the muster buttons say why")
-
-	await _measure_frame_time(fixture, bridge)
-	military.queue_free()
-	bare.queue_free()
+	await _tap(_find("Tab_navy") as Control)
+	_expect(_find("Fleet") != null and _find("Recruit_frig") != null, "Navy shows the fleet and ship orders")
+	await _tap(_find("Tab_recruit") as Control)
+	var recruit := _find("Recruit_inf") as Button
+	_expect(recruit != null and not recruit.disabled, "infantry can be raised")
+	await _tap(recruit)
+	_expect(_queue() == 1, "the recruit order joins the queue, got %d" % _queue())
+	await _tap(_find("Mobilise") as Control)
+	_expect(_mobilisation() == 0 and _find("MobiliseQuestion") != null, "Mobilise asks first")
+	await _tap(_find("MobiliseNo") as Control)
+	_expect(_mobilisation() == 0 and _find("Mobilise") != null, "Not yet leaves the army at home")
+	await _tap(_find("Mobilise") as Control)
+	await _tap(_find("MobiliseYes") as Control)
+	_expect(_mobilisation() == 1, "Yes mobilises")
+	await _tap(_find("SendHome") as Control)
+	_expect(_find("SendHome") == null, "Send home is given once")
+	await _tap(_sheet.get_node("Body/Header/Close") as Control)
+	_expect(not _sheet.visible, "the close button shuts the panel")
+	_shell.free()
 
 
-func _measure_frame_time(fixture: Dictionary, bridge: Object) -> void:
-	var viewport := SubViewport.new()
-	viewport.size = Vector2i(915, 412)
-	root.add_child(viewport)
-	var shell := SHELL.instantiate()
-	shell.map_scene = null
-	viewport.add_child(shell)
-	shell.set_sheet_open(true)
-	var live := SHEET.new()
-	shell.sheet_host.add_child(live)
-	live.configure_bridge(bridge)
-	live.show_campaign(fixture)
-	for warmup in 20:
-		await process_frame
-	var start := Time.get_ticks_usec()
-	for frame in 120:
-		await process_frame
-	var frame_ms := (Time.get_ticks_usec() - start) / 120000.0
-	print("Military sheet at 915x412: %.2f ms/frame headless" % frame_ms)
-	viewport.queue_free()
+## A war is drawn from the live view with an enemy added: bars, numbers and the objective list.
+func _check_war() -> void:
+	_context = "war: "
+	root.size = Vector2i(915, 412)
+	_host.call("StartNewGame", 7, "OTT")
+	_shell = SHELL.instantiate()
+	root.add_child(_shell)
+	_shell.set_process(false)
+	await _frames(6)
+	var view: Dictionary = _host.call("GetCampaignView")
+	var front: Dictionary = view["army"]["fronts"][0]
+	front.merge({"enemy": 9.0, "facing": ["Russia"], "stance": "attack",
+		"attack": [{"id": "cauc", "name": "Caucasus"}]}, true)
+	view["world"]["wars"] = [{"att": ["RUS"], "def": ["OTT"], "ws": 8.0}]
+	_shell.set_campaign_view(view)
+	await _frames(6)
+	_sheet = _shell.get_node("Sheet") as Control
+	await _tap(_shell.get_node("Rail/Army"))
+	_expect(_find("Versus") != null, "a front at war shows the two sides on a bar")
+	_expect((_find("Theirs") as Label).text == "9", "the enemy's number is shown")
+	_expect((_find("WarScore") as Label).text == "score −8", "the war score is shown")
+	await _tap(_find(front["id"] + "_objective") as Control)
+	var choice := _find(front["id"] + "_ob_cauc") as Button
+	_expect(choice != null and _find(front["id"] + "_ob_") != null, "the objective list offers the choices")
+	if choice != null:
+		await _tap(choice)
+		var sent: Dictionary = _host.call("GetCampaignView")
+		for card: Dictionary in sent["army"]["fronts"]:
+			if card["id"] == front["id"]:
+				_expect(card["objective"] == "cauc", "picking an objective sends it")
+	_shell.free()
 
 
-class Bridge:
-	var view: Dictionary
-	var commands: Array[Dictionary] = []
-
-	func _init(initial: Dictionary) -> void:
-		view = initial.duplicate(true)
-
-	func apply(command: Dictionary) -> Dictionary:
-		commands.append(command)
-		if command.get("kind") == "recruit":
-			return {"ok": true, "txt": "Infantry ordered at Zurich."}
-		return {"ok": true}
+func _fronts() -> Array:
+	var view: Dictionary = _host.call("GetCampaignView")
+	return view["army"]["fronts"]
 
 
-func _has_row(military: Control, title: String) -> bool:
-	return _rows(military).has(title)
+func _front(id: String) -> Dictionary:
+	for front: Dictionary in _fronts():
+		if front["id"] == id:
+			return front
+	return {}
 
 
-func _orders(theatres: Control, bounds: Control, context: String) -> Array[String]:
-	var values: Array[String] = []
-	for child: Control in theatres.get_children():
-		_expect(child.get_global_rect().end.x <= bounds.get_global_rect().end.x, context + ": theatre overflow")
-		if child is OptionButton:
-			_expect(child.disabled and child.size.y >= 44 and not child.tooltip_text.is_empty(), context + ": theatre picker")
-			values.append(child.get_item_text(child.selected))
-	return values
+func _queue() -> int:
+	var view: Dictionary = _host.call("GetCampaignView")
+	return (view["military"]["recq"] as Array).size()
 
 
-func _rows(military: Control) -> Dictionary:
-	var values := {}
-	for child in military.get_children():
-		if child is HBoxContainer:
-			values[child.get_child(0).text] = child.get_child(1).text
-	return values
+func _mobilisation() -> int:
+	var view: Dictionary = _host.call("GetCampaignView")
+	var mob: Variant = view["military"]["mobilization"]
+	return int(mob["st"]) if mob is Dictionary else 0
+
+
+func _find(node_name: String) -> Node:
+	return _sheet.find_child(node_name, true, false)
 
 
 func _expect(condition: bool, detail: String) -> void:
 	if not condition:
-		failures.append(detail)
+		_failures.append(_context + detail)
+
+
+func _frames(count: int) -> void:
+	for _index in count:
+		await process_frame
+
+
+func _show(control: Control) -> void:
+	var scroll := _sheet.get_node("Body/Scroll") as ScrollContainer
+	if scroll.is_ancestor_of(control):
+		scroll.ensure_control_visible(control)
+		await _frames(3)
+
+
+func _touch(at: Vector2, pressed: bool) -> void:
+	var event := InputEventScreenTouch.new()
+	event.position = at
+	event.pressed = pressed
+	Input.parse_input_event(event)
+
+
+func _drag(from: Vector2, to: Vector2) -> void:
+	_touch(from, true)
+	await _frames(2)
+	for step in range(1, 7):
+		var event := InputEventScreenDrag.new()
+		event.position = from.lerp(to, step / 6.0)
+		event.relative = (to - from) / 6.0
+		Input.parse_input_event(event)
+	await _frames(2)
+	_touch(to, false)
+	await create_timer(0.3).timeout
+	await _frames(3)
+
+
+func _tap(control: Control) -> void:
+	_expect(control != null, "control to tap exists")
+	if control == null:
+		return
+	await _show(control)
+	var at := control.get_global_rect().get_center()
+	_touch(at, true)
+	await _frames(2)
+	_touch(at, false)
+	await create_timer(0.3).timeout
+	await _frames(3)
