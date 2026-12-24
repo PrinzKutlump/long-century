@@ -1,7 +1,7 @@
 extends SceneTree
 
 ## The first minutes in one run with real taps: title, nation choice, the three guided steps, then a war
-## that arrives while a tip is showing. FIRST_RUN_SHOTS=<folder> saves a picture at each point.
+## (its own scene on the map) that arrives while a tip is showing. FIRST_RUN_SHOTS=<folder> saves a picture at each point.
 
 const TITLE = preload("res://ui/title.tscn")
 const ENGLISH = preload("res://ui/strings.en.translation")
@@ -90,14 +90,17 @@ func _war_over_a_tip() -> void:
 	view["nation"]["war"].append("t1")
 	_shell.call("set_campaign_view", view)
 	await create_timer(0.5).timeout
-	var notice := _shell.get_node("StopNotice") as Control
-	_expect(notice.visible and _paused(), "the war did not stop time")
-	_expect(not bubble.visible, "a tip stayed over the war notice")
+	var war := _shell.get("_war") as Control
+	_expect(war.visible and _paused(), "the war did not stop time")
+	_expect(not bubble.visible, "a tip stayed over the war scene")
+	await create_timer(3.0).timeout  # the bar rises once the camera has arrived
 	await _shot("6-war")
-	await _tap("Resume")
+	await _tap("Later")
+	await create_timer(0.4).timeout
+	await _tap_at(_speed("Speed1"))
 	await create_timer(0.6).timeout
-	_expect(not notice.visible and not _paused(), "Resume did not start time")
-	_expect(_guide.get("tip") == tip and bubble.visible, "the tip did not come back after the war notice")
+	_expect(not war.visible and not _paused(), "the war scene did not give the screen back")
+	_expect(_guide.get("tip") == tip and bubble.visible, "the tip did not come back after the war scene")
 
 
 func _finish() -> void:

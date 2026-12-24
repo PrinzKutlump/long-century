@@ -232,7 +232,7 @@ func _on_screen(rect: Rect2) -> Rect2:
 func _tips(delta: float, view: Dictionary) -> void:
 	_dim = false
 	# A tip waits while the war or danger notice is up: one thing to read at a time.
-	if _shell._stop_notice.visible or bool(_preferences.get_value("tips", "all", false)):
+	if _shell._stop_notice.visible or _shell._war.active() or bool(_preferences.get_value("tips", "all", false)):
 		_hide()
 		return
 	if tip != "":

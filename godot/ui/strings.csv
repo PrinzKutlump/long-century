@@ -459,3 +459,16 @@ UI_STOP_MONEY,Money is running out
 UI_STOP_MONEY_WHY,The treasury lasts %d months at this rate.
 UI_STOP_MONEY_ONE,The treasury lasts one month at this rate.
 UI_STOP_MONEY_NONE,The treasury is empty and we are losing money.
+WAR_NAME,War with %s
+WAR_NAME_MANY,War with %s and %d more
+WAR_NUMBERS,%s has %d brigades.
+WAR_NUMBERS_ONE,%s has %d brigade.
+WAR_OURS_FRONT,You have %d on this front.
+WAR_OURS_SEA,"No shared land border. Your armies number %d."
+WAR_OFFER,Offer terms
+WAR_SEND,Send armies
+WAR_LATER,Later
+WAR_OFFER_WHY,"Offer white peace: the war ends on the old borders, with nothing won or lost."
+WAR_OFFER_NOW,Offer peace
+WAR_BACK,Back
+WAR_DONE,Done

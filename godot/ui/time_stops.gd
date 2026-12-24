@@ -45,7 +45,7 @@ func _wars(present: Array, view: Dictionary, nation: Dictionary, me: String, fro
 		var defending: bool = me in war.get("def", [])
 		var others: Array = attackers if defending else war.get("def", [])
 		if defending and not attackers.is_empty():
-			present.append({"key": "war:%s" % war.get("id"), "title": from.tr("UI_STOP_WAR"),
+			present.append({"key": "war:%s" % war.get("id"), "war": str(war.get("id")), "title": from.tr("UI_STOP_WAR"),
 				"detail": from.tr("UI_STOP_WAR_WHY") % ALERTS._name(view, str(attackers[0]))})
 		var invaded := {}  # province name -> the enemy there
 		var landed := {}

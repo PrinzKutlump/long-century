@@ -33,12 +33,16 @@ licence. One line per shipped asset group; the exact file, source, licence and a
 | `godot/art/flags/*.svg` (78 flags, tags listed below) | Original project artwork from `src/flags.js`, exported by `node tools/export_flags.mjs` | original (dedicated CC0) | Long Century contributors |
 | `godot/art/army/line.webp`, `godot/art/army/line_coat.webp` | Figma image generation, model gemini-3.1-flash-image, 24 Dec 2026 (ledger B613); prompt below | AI (commercial terms) | Long Century contributors |
 | `godot/art/title/parade_{horse,line,bearer}.webp` | Figma image generation, model gemini-3.1-flash-image, 24 Dec 2026 (ledger B610); prompts below | AI (commercial terms) | Long Century contributors |
+| `godot/art/war/{line,horse}{,_coat}.webp` | Resized from the title parade figures by script; coat layers split by script; no new pictures (ledger B610) | AI (commercial terms) | Long Century contributors |
+| `godot/audio/war/drums.ogg` | "Horde War Drums (loop)" by William Hector, https://opengameart.org/content/horde-war-drums-loop, retrieved 24 Dec 2026, re-encoded | CC0 | William Hector |
+| `godot/audio/war/cannon.ogg` | "Cannon fire" by Thimras, https://opengameart.org/content/cannon-fire, retrieved 24 Dec 2026, re-encoded | CC0 | Thimras |
+| `godot/audio/war/boom.ogg` | "Muffled Distant Explosion" by NenadSimic, https://opengameart.org/content/muffled-distant-explosion, retrieved 24 Dec 2026, re-encoded | CC0 | NenadSimic |
 | `godot/art/title/map_1836.webp` | The game's own 1836 map, rendered without names by the game (Natural Earth and Cliopatria data, credited below) | original render of PD and CC BY 4.0 data | Long Century contributors |
 | `godot/map/relief.png` | Natural Earth 1:50m shaded relief SR_50M 2.0.0, re-projected by `godot/map/relief_bake.py` | public domain (Natural Earth terms) | Natural Earth contributors |
 | `data/raw/geo/natural_earth/ne_10m_{land,lakes,coastline,rivers_lake_centerlines}.zip`, `ne2_50m_sr.webp`, `sr_50m.webp` | Natural Earth downloads (naturalearthdata.com), checksums in that folder | public domain | Natural Earth contributors |
 | `data/geo/provinces_1836_km.geojson`, `data/geo/boundaries/*.geojson` | Natural Earth admin-1 and Cliopatria polities by `tools/shapes_1836.py`; credit in `NOTICE.md` | Natural Earth PD; Cliopatria CC BY 4.0 | Natural Earth; Seshat Global History Databank |
 | `data/geo/anchors.csv`, `map_to_sim.csv`, `land_classes.csv`, `shapes_1836_report.csv`, `transfers.csv` | Original project tables built and edited in this repository | original (dedicated CC0) | Long Century contributors |
-| `src/platform/audio.js`, `src/ui_audio.js`, `godot/audio/*.gd` | Procedural WebAudio/Godot synthesis in code; no recorded audio media shipped | original (dedicated CC0) | Long Century contributors |
+| `src/platform/audio.js`, `src/ui_audio.js`, `godot/audio/*.gd` | Procedural WebAudio/Godot synthesis in code; no recorded audio there (the war scene ships three CC0 recordings, above) | original (dedicated CC0) | Long Century contributors |
 | `src/flags.js`, `tools/export_flags.mjs`, `tools/gen_pwa_icons.mjs`, `tools/gis_land.py`, `tools/shapes_1836.py` | Source and generator scripts for the original/derived assets above | original (dedicated CC0) | Long Century contributors |
 
 Not assets: code, tests, plans and CI files not listed above. No third-party AI music or pictures are recorded yet;

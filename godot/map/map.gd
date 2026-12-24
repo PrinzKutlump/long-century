@@ -24,6 +24,7 @@ const OPENING_ZOOM := 6.5  # zoom (x whole world) a campaign opens at, over the 
 var picker := Picker.new()
 var province_index: Array
 var static_map_bytes := 0
+var border_edges: Array = []  # [shape, shape, points]: the war scene glows along these
 var _owner_by_tag := {}
 var _unowned := 0
 var _shapes_by_sim := {}
@@ -92,6 +93,7 @@ func _ready() -> void:
 	_tags = metadata.get("owner_tags", [])
 	_capitals = metadata.get("capitals", {})
 	land.load_data(vector, _tags)
+	border_edges = vector.get("edges", [])
 	_apply_owners(_pending_campaign_view)
 	buildings.setup(province_index, _rail_links(vector.get("edges", [])))
 	map_rect.add_child(buildings)

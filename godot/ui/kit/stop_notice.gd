@@ -7,6 +7,8 @@ const PARTS = preload("res://ui/kit/parts.gd")
 const STOPS = preload("res://ui/time_stops.gd")
 const WIDTH := 420.0
 
+signal war_declared(war_id: String)  # a war has its own scene (ui/war/war_scene.gd), not a notice
+
 var _stops: RefCounted = STOPS.new()
 var _bar: Node  # the speed bar
 var _rows: VBoxContainer
@@ -34,6 +36,13 @@ func watch(view: Dictionary) -> void:
 	var found: Array = _stops.check(view, self)
 	if found.is_empty():
 		return
+	_bar.call("stop")
+	var has_scene := not war_declared.get_connections().is_empty()
+	for reason: Dictionary in found.filter(func(row: Dictionary): return has_scene and row.has("war")):
+		war_declared.emit(reason["war"])
+		found.erase(reason)
+	if found.is_empty():
+		return
 	_waiting.append_array(found)
 	for child: Node in _rows.get_children():
 		_rows.remove_child(child)
@@ -43,7 +52,6 @@ func watch(view: Dictionary) -> void:
 		var reason: Dictionary = _waiting[index]
 		_rows.add_child(PARTS.label(reason["title"], "Figure", "Title%d" % index, true))
 		_rows.add_child(PARTS.label(reason["detail"], "Small", "Detail%d" % index, true))
-	_bar.call("stop")
 
 
 ## Every frame: shown inside `area` while unanswered, hidden behind an open panel. It goes away when the

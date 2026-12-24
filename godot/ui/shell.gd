@@ -9,6 +9,7 @@ const SAMPLE = preload("res://ui/kit/sample.gd")
 const UNREAD = preload("res://ui/kit/unread.gd")
 const TIME_BAR = preload("res://ui/kit/time_bar.gd")
 const STOP_NOTICE = preload("res://ui/kit/stop_notice.gd")
+const WAR_SCENE = preload("res://ui/war/war_scene.gd")
 const ENGLISH = preload("res://ui/strings.en.translation")
 const FLAG = preload("res://ui/nation_flag.gd")
 const ANDROID_LIFECYCLE = preload("res://app/android_lifecycle.gd")
@@ -39,6 +40,7 @@ var _elapsed := 0.0
 var _speed_bar: HBoxContainer
 var _stop_notice: PanelContainer
 var _map: Node
+var _war: Control
 var _province_page: Control
 var _province_id := ""
 var _menu: RefCounted
@@ -86,6 +88,10 @@ func _ready() -> void:
 		_map.province_selected.connect(_on_province_selected)
 		if _map.has_signal("province_held"):  # long press starts building there
 			_map.province_held.connect(func(id: int): _open_build_for(str(_map.call("sim_province_at", id))))
+	_war = WAR_SCENE.new()
+	_war.attach(self)
+	if is_instance_valid(_map):  # without a map (screen tests) a war keeps the plain notice
+		_stop_notice.war_declared.connect(_war.declare)
 	move_child(_guide, -1)
 	_layout()
 
@@ -165,7 +171,9 @@ func _refresh_stop_notice() -> void:
 	if is_instance_valid(_decision_button) and _decision_button.visible:
 		bottom = _decision_button.position.y - T.EDGE
 	var right: float = size.x - _safe_margins()["right"] - T.EDGE
-	_stop_notice.refresh(Rect2(left, 0.0, right - left, bottom), $Sheet.visible)
+	var card: bool = is_instance_valid(_event_card) and _event_card.visible
+	_war.refresh($Sheet.visible or card)
+	_stop_notice.refresh(Rect2(left, 0.0, right - left, bottom), $Sheet.visible or _war.active())
 
 func sync_clock_buttons() -> void:
 	if is_instance_valid(_speed_bar):
