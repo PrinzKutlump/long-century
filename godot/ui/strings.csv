@@ -71,7 +71,7 @@ GN_FIGURE_K,%s thousand
 GN_FIGURE_MONEY,£%s
 GN_FIGURE_PERCENT,%s%%
 GN_COACH_OVER,Start here
-GN_COACH_OVER_BODY,"Red and gold strips are warnings; tap one to fix it. The minister's brief below suggests what to do next, with odds. Press End month when you are ready."
+GN_COACH_OVER_BODY,"Tap a button on the left to open a page. Time stops while a page is open. Close it, then the Pause key starts and stops the months, and 1x, 2x and 3x set how fast they pass."
 GN_COACH_NEWS,Your letters
 GN_COACH_NEWS_BODY,"Anything that needs an answer appears here as a sealed decree. The game waits until you decide. Other news, such as wars and finished works, is filed below."
 GN_COACH_NAT,Keep the books
@@ -82,9 +82,9 @@ GN_COACH_MIL,Give each theatre its orders
 GN_COACH_MIL_BODY,"Your brigades form one theatre in each region. At war, choose a stance for every theatre; the minister's advice on its card gives the odds and the losses to expect. The button on the map finds the next theatre that needs orders."
 GN_COACH_DIP,Weigh the odds
 GN_COACH_DIP_BODY,"Pick a cause for war, then read the odds and what rivals will do before declaring. Every land grab raises infamy; at 25 the powers may band together."
-GN_GUIDE_OVER,The Overview
-GN_GUIDE_OVER_BODY,"Alerts come first: red needs you now, gold soon. Tap one to go where it can be fixed. Below are the minister's brief, the nation's vital figures, rivals, wars, the budget and your goals. Tap any figure marked i to see what makes it up."
-GN_GUIDE_OVER_ACTION,Go to the Overview
+GN_GUIDE_OVER,"Your nation"
+GN_GUIDE_OVER_BODY,"The Nation page shows what needs you now, each with a button, and your main figures. Tap your flag at the top to centre the map on your capital."
+GN_GUIDE_OVER_ACTION,"Open Nation"
 GN_GUIDE_ECO,Economy
 GN_GUIDE_ECO_BODY,"Mills turn raw goods into dearer ones. Build where a good is short and its price is above its 1836 level. Railways lift output and the supply limit. Keep the treasury positive: raise taxes before you cut education. The Economy page shows prices, trade and works under way."
 GN_GUIDE_ECO_ACTION,Open Economy
@@ -104,7 +104,7 @@ GN_GUIDE_TECH,Research
 GN_GUIDE_TECH_BODY,"Scholars master one technology at a time. Methods for mills, better guns and ships, and trade tools all come from here. Choose studies that match your needs: a nation with mills wants modern methods; one at war wants arms."
 GN_GUIDE_TECH_ACTION,Open Research
 GN_GUIDE_NEWS,News and goals
-GN_GUIDE_NEWS_BODY,"News in the Menu holds the monthly paper, the letters that need your answer and your own story. Goals on the Overview score your reign: some are historical, some are for any nation."
+GN_GUIDE_NEWS_BODY,"News in the Menu holds the monthly paper, the letters that need your answer and your own story."
 GN_GUIDE_NEWS_ACTION,Open News
 GN_ASCENDING,Low to high
 GN_DESCENDING,High to low
@@ -401,3 +401,30 @@ PLACES_DONE,Started %d.
 PLACES_QUEUED,Queued %d.
 PLACES_CLUSTER,%d places
 PLACES_CLUSTER_CHOSEN,✓ %d of %d
+FS_STEP,"Step %d of %d: %s"
+FS_COUNT,"%d of %d"
+FS_SKIP,"Skip the guide"
+FS_GOT_IT,"Got it"
+FS_STEP_1,"build something"
+FS_STEP_2,"study something"
+FS_STEP_3,"start the clock"
+FS_BUILD_OPEN,"Tap Economy to choose something to build."
+FS_BUILD_TAB,"Tap Build."
+FS_BUILD_PICK,"Tap a price tag to choose a place. The buttons in the panel change what you build."
+FS_BUILD_FIND,"Move the map until you see a price tag, then tap it."
+FS_BUILD_PAY,"Tap the Build button to pay for it."
+FS_STUDY_OPEN,"Tap Reform. Research is kept there."
+FS_STUDY_TAB,"Tap Research."
+FS_STUDY_PICK,"Tap Start to begin a study. Your scholars work on one at a time."
+FS_TIME_CLOSE,"Close this page. Time stands still while a page is open."
+FS_TIME_START,"Tap 1x to let the months pass. The Pause key stops and starts time."
+FS_TIP_PAUSED,"Time waits for you"
+FS_TIP_PAUSED_BODY,"No months pass while a page is open, so take as long as you like."
+FS_TIP_FRONT,"Fronts"
+FS_TIP_FRONT_BODY,"Each card is one front. Tap a card to see its orders."
+FS_TIP_MENU,"You have news"
+FS_TIP_MENU_BODY,"New letters and reports wait for you in the Menu, under News."
+FS_TIP_ARMY,"Your army"
+FS_TIP_ARMY_BODY,"The number counts its brigades. Give your armies orders on the Army page."
+FS_TIP_FLAG,"Lost on the map?"
+FS_TIP_FLAG_BODY,"Tap your flag to jump back to your capital."

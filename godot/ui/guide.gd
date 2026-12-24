@@ -1,9 +1,10 @@
 extends VBoxContainer
 
 signal page_requested(page: String)
+signal tips_reset
 
 const TOPICS := ["over", "eco", "war", "navy", "dip", "pol", "tech", "news"]
-const TARGETS := {"war": "mil", "navy": "mil"}
+const TARGETS := {"over": "nat", "war": "mil", "navy": "mil", "tech": "research"}
 const COACH_TOPICS := ["over", "news", "nat", "eco", "mil", "dip"]
 const PREFERENCES := "user://guide.cfg"
 const TUTORIAL_TOTAL_STEPS := 4
@@ -58,6 +59,7 @@ func _reset_tips() -> void:
 	_preferences.clear()
 	_preferences.save(PREFERENCES)
 	show_coach("over", 0)
+	tips_reset.emit()
 
 
 func _load_preferences() -> void:

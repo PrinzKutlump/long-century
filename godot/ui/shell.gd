@@ -17,6 +17,7 @@ const PROVINCE_SHEET = preload("res://ui/province_sheet.gd")
 const SHELL_MENU = preload("res://ui/shell_menu.gd")
 const AUDIO_MANAGER = preload("res://audio/audio_manager.gd")
 const SHELL_CUES = preload("res://ui/shell_cues.gd")
+const FIRST_STEPS = preload("res://ui/first_steps.gd")
 const NOTICE_SECONDS := 4.0
 const MONTH_KEYS := [
 	"PLAY3_MONTH_1", "PLAY3_MONTH_2", "PLAY3_MONTH_3", "PLAY3_MONTH_4",
@@ -45,6 +46,7 @@ var _hud: HBoxContainer
 var _group := ""  # the lit rail item
 var _sample: Control
 var _unread: Label
+var _guide: Control
 
 signal campaign_choice_requested(option_id: String)
 
@@ -70,12 +72,16 @@ func _ready() -> void:
 	_layout()
 	_menu = SHELL_MENU.new(self)
 	_menu.setup_lifecycle()
+	_guide = FIRST_STEPS.new()
+	_guide.setup(self)
+	add_child(_guide)
 	if map_scene:
 		_map = map_scene.instantiate()
 		$Map/Viewport.add_child(_map)
 		_map.province_selected.connect(_on_province_selected)
 		if _map.has_signal("province_held"):  # long press starts building there
 			_map.province_held.connect(func(id: int): _open_build_for(str(_map.call("sim_province_at", id))))
+	move_child(_guide, -1)
 	_layout()
 
 ## The chip, the rail and the two round buttons at the top right.
@@ -242,6 +248,8 @@ func open_campaign_page(page: String) -> void:
 		_campaign_page.decision_requested.connect(_show_campaign_decision)
 	if _campaign_page.has_signal("page_requested"):
 		_campaign_page.page_requested.connect(open_campaign_page)
+	if _campaign_page.has_signal("tips_reset"):
+		_campaign_page.tips_reset.connect(_guide.reload)
 	if _campaign_page.has_signal("works_requested"):
 		_campaign_page.works_requested.connect(open_campaign_page.bind("works"))
 	set_sheet_open(true)
@@ -274,6 +282,7 @@ func _issue_order(order: Dictionary) -> Dictionary:
 	var view: Dictionary = result.get("view", {})
 	if bool(result.get("ok", false)):
 		request_cue("seal")
+		_guide.order_done(order)
 		if not view.is_empty():
 			set_campaign_view.call_deferred(view)
 	else:
