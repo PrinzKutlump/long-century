@@ -101,6 +101,22 @@ func _run() -> void:
 	var clear := (_shell.get_node("Sheet") as Control).find_child("Clear", true, false) as Button
 	await _tap(clear.get_global_rect().get_center())
 	_expect(page.chosen.is_empty(), "Clear did not undo the choice")
+	# Only farm works show a money figure, named as crops; other buildings show no pound value.
+	for kind: String in ["irr", "school"]:
+		page.choose_kind(kind)
+		var open: Array = page._open_places()
+		_expect(not open.is_empty(), "nowhere can take " + kind)
+		if open.is_empty():
+			continue
+		page.toggle_province(str(open[0]))
+		var tile: Node = (_shell.get_node("Sheet") as Control).find_child("Worth", true, false)
+		var heading: String = (tile.find_child("Name", true, false) as Label).text
+		var figure: String = (tile.find_child("Figure", true, false) as Label).text
+		if kind == "irr":
+			_expect(heading == "Crops" and "£" in figure, "farm works show %s %s" % [heading, figure])
+		else:
+			_expect(figure == "—", "a school shows %s as money" % figure)
+	page.clear_choice()
 	await _tap((_shell.get_node("Sheet/Body/Header/Close") as Control).get_global_rect().get_center())
 	_expect(tags.groups.is_empty(), "tags stayed after the panel closed")
 	_finish()

@@ -30,6 +30,8 @@ public sealed class BuildQuotesTests
         var pay = Buildings.BldPay(state, country, Helpers.P(state, id)!, "school");
         Assert.Equal(pay["cost"], row["cost"]);
         Assert.Equal(pay["net"], row["net"]);
+        Assert.Equal(pay["val"], row["val"]);
+        Assert.Equal(pay["why"], row["gain"]);
     }
 
     [Fact]

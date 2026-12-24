@@ -388,7 +388,9 @@ PLACES_MANY,provinces
 PLACES_OF,of %s
 PLACES_MONTH,"a month, est."
 PLACES_NO_VALUE,not priced
-PLACES_NOTE,"Worth is the game's estimate after upkeep, not cash in the treasury. Cost at today's prices."
+PLACES_NOTE,"Gain: %s. The game puts no money value on it. Cost at today's prices."
+PLACES_CROPS,Crops
+PLACES_CROPS_NOTE,"Extra harvest sold by farmers. The treasury only gets a small part, as tax. Cost at today's prices."
 PLACES_RAIL_NOTE,The game puts no money value on a railway. Cost at today's prices.
 PLACES_SLOTS,Only %d can start now; the rest wait in the queue.
 PLACES_TOO_DEAR,This is more than the treasury holds.

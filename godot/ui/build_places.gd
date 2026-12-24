@@ -133,9 +133,9 @@ func _tile(title: String) -> PanelContainer:
 	return tile
 
 
-func _set_tile(title: String, figure: String, under: String) -> void:
+func _set_tile(title: String, figure: String, under: String, heading := "") -> void:
 	var tile := _tiles.get_node(title)
-	(tile.find_child("Name", true, false) as Label).text = tr("PLACES_" + title.to_upper())
+	(tile.find_child("Name", true, false) as Label).text = tr(heading if heading != "" else "PLACES_" + title.to_upper())
 	(tile.find_child("Figure", true, false) as Label).text = figure
 	(tile.find_child("Under", true, false) as Label).text = under
 
@@ -278,10 +278,14 @@ func _refresh() -> void:
 			(_kind_buttons[id] as Button).theme_type_variation = "Primary" if id == kind else ""
 	_look(_more, "Primary" if kind in MORE_KINDS else "")
 	var cost := 0.0
-	var worth := 0.0
+	var crops := 0.0
+	var gains := PackedStringArray()
 	for id: String in chosen:
 		cost += float(rows[id].get("cost", 0.0))
-		worth += float(rows[id].get("net", 0.0))
+		crops += float(rows[id].get("val", 0.0))
+		var gain := str(rows[id].get("gain", ""))
+		if gain != "" and not gain in gains:
+			gains.append(gain)
 	var open := _open_places()
 	_tiles.visible = not chosen.is_empty()
 	_hint_card.visible = chosen.is_empty() or not _message.is_empty()
@@ -293,10 +297,12 @@ func _refresh() -> void:
 		_hint.text = tr("PLACES_HINT")
 	_set_tile("Chosen", str(chosen.size()), tr("PLACES_ONE" if chosen.size() == 1 else "PLACES_MANY"))
 	_set_tile("Cost", PARTS.money(cost), tr("PLACES_OF") % PARTS.money(treasury))
-	if kind == "rail":
-		_set_tile("Worth", "—", tr("PLACES_NO_VALUE"))
+	# Only farm works have a money figure, and it is the farmers' crops, not the treasury's income.
+	# The game's figure for the other buildings is the AI's ranking score, so it is not shown.
+	if kind == "irr":
+		_set_tile("Worth", PARTS.signed_money(crops), tr("PLACES_MONTH"), "PLACES_CROPS")
 	else:
-		_set_tile("Worth", PARTS.signed_money(worth), tr("PLACES_MONTH"))
+		_set_tile("Worth", "—", tr("PLACES_NO_VALUE"))
 	var notes := PackedStringArray()
 	if not chosen.is_empty() and _message.is_empty():
 		var free := int(_quotes.get("free", 0))
@@ -304,7 +310,12 @@ func _refresh() -> void:
 			notes.append(tr("PLACES_SLOTS") % free)
 		if cost > treasury:
 			notes.append(tr("PLACES_TOO_DEAR"))
-		notes.append(tr("PLACES_RAIL_NOTE" if kind == "rail" else "PLACES_NOTE"))
+		if kind == "irr":
+			notes.append(tr("PLACES_CROPS_NOTE"))
+		elif kind == "rail":
+			notes.append(tr("PLACES_RAIL_NOTE"))
+		else:
+			notes.append(tr("PLACES_NOTE") % ", ".join(gains))
 	_note.text = " ".join(notes)
 	_note.visible = not notes.is_empty()
 	_clear.disabled = chosen.is_empty()

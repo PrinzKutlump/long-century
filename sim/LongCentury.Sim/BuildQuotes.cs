@@ -8,8 +8,9 @@ namespace LongCentury.Sim;
 public static partial class Buildings
 {
     /// <summary>For one kind ("rail" or a BLD key): every province of the nation, with its price at
-    /// today's market and, for buildings, the game's monthly worth after upkeep (bldPay). The game has
-    /// no such figure for a railway, so its rows carry none.</summary>
+    /// today's market and, for buildings, the game's own estimate (bldPay: net, val and its reason).
+    /// Only for farm works is val a sum of money (extra crops at market price); for the rest it is the
+    /// AI's ranking score. The game has no such figure for a railway, so its rows carry none.</summary>
     public static JsObject BuildQuotes(State state, JsObject c, string kind)
     {
         var rows = new JsObject();
@@ -30,6 +31,8 @@ public static partial class Buildings
                 var pay = BldPay(state, c, p, kind);
                 row["cost"] = pay["cost"];
                 row["net"] = pay["net"];
+                row["val"] = pay["val"];
+                row["gain"] = pay["why"];
             }
         }
         var free = rail ? rows.Count : System.Math.Max(0, BuildSlots(state, c) - BldActive(state, c));
