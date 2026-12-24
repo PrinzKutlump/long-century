@@ -3,6 +3,7 @@ using Godot;
 using Godot.Collections;
 using LongCentury.Sim;
 using System.Collections.Generic;
+using System.Threading.Tasks;
 
 /// <summary>Owns one campaign across title and game scene changes.</summary>
 public partial class CampaignHost : Node
@@ -11,6 +12,11 @@ public partial class CampaignHost : Node
     private CommandBridge _campaign = null!;
     private readonly GameClock _clock = new();
     private bool _resumeAfterCard;
+    // The month runs on a worker thread so the screen keeps moving. Only one side touches the state at a time:
+    // every method that reads or writes it calls Settle() first, which waits for the month to finish.
+    private Task<(bool Advanced, string View)>? _month;
+    private Dictionary? _finished;
+    private object? _sentCard;  // the open card the screen already has
 
     public override void _Ready()
     {
@@ -20,11 +26,16 @@ public partial class CampaignHost : Node
         GetTree().NodeAdded += AttachScreen;
     }
 
-    public override void _ExitTree() => GetTree().NodeAdded -= AttachScreen;
+    public override void _ExitTree()
+    {
+        Settle();
+        GetTree().NodeAdded -= AttachScreen;
+    }
 
     /// <summary>Starts a fresh campaign from the C# new-game build (NG3), for the title and the host test.</summary>
     public void StartNewGame(int seed)
     {
+        DropMonth();
         _state = State.NewGame(seed);
         _campaign = new CommandBridge(_state);
         _clock.Pause();
@@ -39,6 +50,7 @@ public partial class CampaignHost : Node
             GD.PushWarning("Unknown or empty nation tag: " + (player ?? ""));
             return;
         }
+        DropMonth();
         _state = State.NewGame(seed, player);
         _campaign = new CommandBridge(_state);
         _clock.Pause();
@@ -48,6 +60,7 @@ public partial class CampaignHost : Node
     /// <summary>PLAY1a: living nations, Great Powers first, then population largest first, ties by tag.</summary>
     public Godot.Collections.Array ListNations()
     {
+        Settle();
         var rows = new List<(string Tag, string Name, bool Civ, bool Great, int Provinces, double Population)>();
         foreach (var (tag, row) in _state.Nations)
         {
@@ -77,6 +90,7 @@ public partial class CampaignHost : Node
     {
         if (order.TryGetValue("kind", out var kind) && kind.AsString() == "cheat")
             return new Dictionary { ["ok"] = false };
+        Settle();
         var command = _campaign.Issue();
         foreach (var (key, value) in order)
         {
@@ -93,6 +107,7 @@ public partial class CampaignHost : Node
     /// <summary>PLAY1a: answers the open card and resumes the clock only if it was running when the card arrived.</summary>
     public Dictionary ChooseCard(string optionId)
     {
+        Settle();
         if (Events.CardChoose(_state, optionId) is null)
             return new Dictionary { ["ok"] = false };
         if (_resumeAfterCard) _clock.Resume();
@@ -136,9 +151,57 @@ public partial class CampaignHost : Node
     }
 
     /// <summary>Canonical month-0 core hash, checked against the JS dump by the headless test.</summary>
-    public string GetCoreHash() => Canon.Sha256(_state.CoreText());
+    public string GetCoreHash()
+    {
+        Settle();
+        return Canon.Sha256(_state.CoreText());
+    }
 
-    public Dictionary GetCampaignView() => AsDictionary(_campaign.View());
+    /// <summary>The old game's rule for which armies are on the map: ours, our friends', and any in or
+    /// beside a province we or a friend control. Display only.</summary>
+    private void AddSight(Dictionary view)
+    {
+        var me = _state.Player;
+        if (me is null || _state.Nations[me] is not JsObject mine) return;
+        var friends = new Array<string> { me };
+        foreach (var tag in (List<object?>)mine["ally"]!) friends.Add((string)tag!);
+        foreach (var war in (List<object?>)mine["war"]!)
+        {
+            var side = War.WarSide(_state, war, me);
+            foreach (var tag in _state.Nations.Keys)
+                if (War.WarSide(_state, war, tag) == side && !friends.Contains(tag)) friends.Add(tag);
+        }
+        var seen = new Dictionary();
+        foreach (var province in _state.PList)
+        {
+            if (province.Get("ctl") is not string holder || !friends.Contains(holder)) continue;
+            var id = Js.Str(province.Get("id"));
+            seen[id] = true;
+            if (World.Map.Adj.TryGetValue(id, out var beside))
+                foreach (var next in beside) seen[next] = true;
+        }
+        view["friends"] = friends;
+        view["seen"] = seen;
+    }
+
+    public Dictionary GetCampaignView()
+    {
+        Settle();
+        return ViewFrom(Canon.Write(_campaign.View()));
+    }
+
+    private Dictionary ViewFrom(string json)
+    {
+        var view = Json.ParseString(json).AsGodotDictionary();
+        // Owner (23 Dec 2026): screens show nation names, not tags. The names ride in the view.
+        var names = new Dictionary();
+        foreach (var (tag, row) in _state.Nations)
+            if (row is JsObject country && Js.Truthy(country.Get("alive")))
+                names[tag] = Js.Str(country.Get("n"));
+        view["nationNames"] = names;
+        AddSight(view);
+        return view;
+    }
 
     /// <summary>CLK2b: current speed and paused flag of the UI clock.</summary>
     public Dictionary ClockState() => new() { ["speed"] = _clock.Speed, ["paused"] = _clock.Paused };
@@ -149,34 +212,88 @@ public partial class CampaignHost : Node
 
     public void ClockResume() => _clock.Resume();
 
-    /// <summary>CLK2b: one clock call. A visible card always pauses and blocks advancing.</summary>
+    /// <summary>CLK2b: one clock call that finishes any month it starts. A visible card pauses and blocks advancing.</summary>
     public Dictionary ClockStep(double elapsedSeconds)
     {
+        _sentCard = null;
+        var step = ClockPoll(elapsedSeconds);
+        if (!step.ContainsKey("started")) return step;
+        Settle();
+        return TakeFinished();
+    }
+
+    /// <summary>ClockStep for the screen: starts a due month in the background and returns at once;
+    /// a later call hands back the result.</summary>
+    public Dictionary ClockPoll(double elapsedSeconds)
+    {
+        if (_month is not null)
+        {
+            if (!_month.IsCompleted) return ClockResult(false, false, "");
+            Settle();
+        }
+        if (_finished is not null) return TakeFinished();
         if (Js.Truthy(_state.G.Get("card")))
         {
             if (!_clock.Paused) _resumeAfterCard = true;
             _clock.Pause();
-            return ClockResult(false, true);
+            // Send it once: rebuilding the whole screen every frame while a card waits made the game crawl.
+            if (ReferenceEquals(_sentCard, _state.G.Get("card"))) return ClockResult(false, false, "");
+            _sentCard = _state.G.Get("card");
+            return ClockResult(false, true, Canon.Write(_campaign.View()));
         }
         if (_clock.MonthsDue(elapsedSeconds) == 0)
-            return ClockResult(false, false);
-        var advanced = Turn.AdvanceCampaign(_state, _state.T, headless: false) is not null;
-        if (advanced && _state.T > 0 && _state.T % 12 == 0)
-            Autosave();
+            return ClockResult(false, false, "");
+        var state = _state;
+        var campaign = _campaign;
+        _month = Task.Run(() =>
+        {
+            var advanced = Turn.AdvanceCampaign(state, state.T, headless: false) is not null;
+            var draw = advanced || Js.Truthy(state.G.Get("card"));
+            return (advanced, draw ? Canon.Write(campaign.View()) : "");
+        });
+        var started = ClockResult(false, false, "");
+        started["started"] = true;
+        return started;
+    }
+
+    // Waits for a running month, then does what must happen on the main thread.
+    private void Settle()
+    {
+        if (_month is null) return;
+        var month = _month;
+        _month = null;
+        var (advanced, view) = month.GetAwaiter().GetResult();
         var card = Js.Truthy(_state.G.Get("card"));
         if (card)
         {
             _resumeAfterCard = !_clock.Paused;
             _clock.Pause();
         }
-        return ClockResult(advanced, card);
+        _finished = ClockResult(advanced, card, view);
+        if (advanced && _state.T > 0 && _state.T % 12 == 0)
+            Autosave();
     }
 
-    private Dictionary ClockResult(bool advanced, bool card) => new()
+    private Dictionary TakeFinished()
+    {
+        var result = _finished!;
+        _finished = null;
+        if (result["card"].AsBool()) _sentCard = _state.G.Get("card");
+        return result;
+    }
+
+    // A new or loaded campaign replaces the state, so an old month's result is thrown away.
+    private void DropMonth()
+    {
+        Settle();
+        _finished = null;
+    }
+
+    private Dictionary ClockResult(bool advanced, bool card, string view) => new()
     {
         ["advanced"] = advanced,
         ["card"] = card,
-        ["view"] = advanced || card ? GetCampaignView() : new Dictionary(),
+        ["view"] = view.Length > 0 ? ViewFrom(view) : new Dictionary(),
     };
 
     private void AttachScreen(Node screen)
@@ -196,6 +313,7 @@ public partial class CampaignHost : Node
         if (!OS.IsDebugBuild() || !order.TryGetValue("kind", out var kind) || kind.AsString() != "cheat")
             return new Dictionary { ["ok"] = false, ["cheat"] = 0 };
 
+        Settle();
         var command = _campaign.Issue();
         command["kind"] = "cheat";
         command["testBuild"] = true;

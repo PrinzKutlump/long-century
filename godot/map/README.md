@@ -1,7 +1,7 @@
 # Province map prototype
 
 The map shows the 415 real-geography 1836 shapes (`data/geo/provinces_1836_km.geojson`). `bake_shapes.py` writes a lossless 4096-pixel ID image (for taps), `vector.json` (smooth fills and classified borders), `province_index.json` (tag, owner, centre and sim id per shape) and `terrain.json`. Each shape takes the owner of its sim province through `data/geo/map_to_sim.csv`. The simulation still runs on the 184 sim provinces until the sim split (GIS2d).
-Below 3x zoom the overview shows the same IDs at half width, coloured on screen by `overview.gdshader` from a live owner table, so owners can change in play. Borders and coasts are found from neighbouring pixels. Call `map.change_owner(id, owner)` when ownership changes. Above 3x the vector land takes over.
+`bake_partition.py` turns the shapes, the land and the filled gaps into one tiling and smooths each border once. `land.gd` builds the meshes once; `fill.gdshader` and `line.gdshader` colour them from a small owner table, so owner changes, selection and zoom rebuild nothing. All colours and widths are in `look.gd` (look "Night atlas", `docs/UI_DESIGN.md`).
 `bake.py` is the old 184-province frame and is no longer run.
 
 From the repo root with Pillow and the pinned Godot editor installed:
@@ -19,8 +19,13 @@ The benchmark requires a display and logs frame times while driving both gesture
 
 Place names come from the baked `vector.json`: province names appear from 3x zoom, nation names sit on their capital. Labels hide while zooming and come back when the zoom settles, and a label that would touch one already drawn is skipped.
 
-Borders are classified from the ID picture: a segment with ocean on one side is a coast, a segment between two nations is a nation border, and the rest are province lines.
+A line is a coast, a nation border, a province line or the player's gold outline according to the owners of its two sides now.
 
 The debug APK bakes the map in CI (`godot.yml`) and opens it 0.8 s after the title.
-Test builds show the frame rate and the tapped province's tag in the top-left corner,
-for the Galaxy A56 phone test (GD5). Release builds hide that readout.
+The frame-rate readout is off (`SHOW_READOUT` in `map.gd`).
+
+## Names, counters and side panels
+
+Names are placed by `names.gd` (nation names, province names close up, no overlaps). Armies are counters; neighbouring armies of one nation share a counter until zoomed in, and the world view shows only the player's. A shell that covers the edges of the screen calls `map.set_view_insets(left, right)` so the camera centres in the open part.
+
+`bake_gaps.py` colours owned land that no shape covers: in Europe by the neighbouring shape, elsewhere by where the old game's outlines (world.json) put it. Those edges are approximate. Unowned land is grey.

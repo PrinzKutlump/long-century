@@ -24,6 +24,7 @@ public partial class CampaignHost
             return new Dictionary { ["ok"] = false, ["why"] = "That slot name is not allowed." };
         try
         {
+            Settle();
             var bytes = Save.Serialize(_state, slot, label);
             Directory.CreateDirectory(SavesPath);
             var path = SlotPath(slot);
@@ -49,6 +50,7 @@ public partial class CampaignHost
         var path = SlotPath(slot);
         if (!TryLoadFile(path, out var loaded) && !TryLoadFile(path + ".bak", out loaded))
             return LoadFail("This save cannot be read.");
+        DropMonth();
         _state = loaded.State;
         _campaign = new CommandBridge(_state);
         _clock.Pause();
@@ -122,7 +124,9 @@ public partial class CampaignHost
     {
         if (what != NotificationApplicationPaused && what != NotificationWMCloseRequest)
             return;
-        if (_state != null && _state.T > 0)
+        if (_state == null) return;
+        Settle();
+        if (_state.T > 0)
             Autosave();
     }
 

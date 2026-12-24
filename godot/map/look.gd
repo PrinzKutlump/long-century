@@ -1,0 +1,69 @@
+extends RefCounted
+
+## Every colour, width and size of the map, in one place (B613, look "A. Night atlas", docs/UI_DESIGN.md).
+## A design choice is a change here; nothing needs a new bake. Widths are pixels of the 915x412 screen.
+
+const SEA := Color("#1d4363")
+const SEA_GLOW := Color("#2a5a80")  # soft shallows along every coast
+const EMPTY := Color("#46515a")  # land with no nation
+const TONE := Color("#22303c")  # mixed into nation colours so they sit on the dark sea
+const TONE_MIX := 0.0  # owner, 23 Dec: vivid, the nation colour itself
+# Display colour per nation tag; a nation not listed uses its colour from the world data.
+const NATION_COLOURS := {
+	"OTT": "#c4473a", "RUS": "#4f7d55", "GBR": "#b8566a", "FRA": "#4a6db0", "AUS": "#c9b06a", "PRU": "#6d7f8f",
+	"EGY": "#c9883d", "PER": "#4f9a8c", "GRE": "#5aa0c8", "SPA": "#c7a23f", "SER": "#8d6a9f", "RMN": "#9a8f4f",
+	"SIC": "#b07a4a", "MOR": "#8f6650", "CHI": "#c9a13b",
+}
+const SELECTED_LIGHTEN := 0.3
+
+const PROVINCE_LINE := Color(0.063, 0.094, 0.122, 0.55)
+const PROVINCE_WIDTH := 0.7
+const NATION_LINE := Color("#10181f")
+const NATION_WIDTH := 1.8
+const COAST_LINE := Color("#a9c9dc")
+const COAST_WIDTH := 1.0
+const PLAYER_LINE := Color("#ffd36b")
+const PLAYER_WIDTH := 2.0
+const GLOW_WIDTH := 7.0
+const GLOW_FROM := 2.0  # zoom, times the world view
+const FULL_WIDTH_FROM := 5.0  # zoom, times the world view; below it lines thin out so the world stays light
+const THINNEST := 0.4  # share of the full width on the world view
+const PROVINCE_LINES_FROM := 2.2  # zoom, times the whole-world view
+
+const NAME := Color("#f4ecd8")
+const PROVINCE_NAME := Color("#e4dccb")
+const NAME_HALO := Color(0.051, 0.078, 0.102, 0.92)
+const NAME_HALO_SIZE := 4
+const NAME_FLAG := Vector2(24, 16)  # the flag above each nation name (owner, 23 Dec)
+const NAME_FLAG_GAP := 2.0
+const NAME_FLAG_EDGE := Color(0.02, 0.03, 0.05, 0.8)
+
+# Army and fleet counters.
+const COUNTER_EDGE := Color(1, 1, 1, 0.75)
+const COUNTER_TEXT := Color.WHITE
+const COUNTER_DARKEN := 0.12  # counters use the nation colour, a little darker so white text reads
+const COUNTER_SIZE := Vector2(38, 20)
+const COUNTER_RADIUS := 6
+const COUNTER_GAP := 6.0  # clear space kept between two counters
+const COUNTER_MERGE := 56.0  # one nation's armies closer than this become one counter until zoomed in
+const MERGE_UNTIL := 10.0  # zoom, times the whole-world view
+const OWN_ONLY_BELOW := 2.5  # on the world view only the player's counters are shown
+const SHADOW := Color(0, 0, 0, 0.45)
+
+const HOUSE := Color("#d9c79a")
+const HOUSE_PLANNED := Color("#98c3c5")
+const HOUSE_HALF := 3.0
+const HOUSES_FROM := 11.0
+
+
+## The colour a nation is painted, from its tag and its colour in the world data.
+static func nation(tag: String, data_colour: Color) -> Color:
+	if NATION_COLOURS.has(tag):
+		data_colour = Color.html(NATION_COLOURS[tag])
+	return data_colour.lerp(TONE, TONE_MIX)
+
+
+static func counter(tag: String, data_colour: Color) -> Color:
+	if NATION_COLOURS.has(tag):
+		data_colour = Color.html(NATION_COLOURS[tag])
+	return data_colour.darkened(COUNTER_DARKEN)
