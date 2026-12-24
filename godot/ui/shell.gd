@@ -8,6 +8,7 @@ const HUD = preload("res://ui/kit/hud.gd")
 const SAMPLE = preload("res://ui/kit/sample.gd")
 const UNREAD = preload("res://ui/kit/unread.gd")
 const TIME_BAR = preload("res://ui/kit/time_bar.gd")
+const STOP_NOTICE = preload("res://ui/kit/stop_notice.gd")
 const ENGLISH = preload("res://ui/strings.en.translation")
 const FLAG = preload("res://ui/nation_flag.gd")
 const ANDROID_LIFECYCLE = preload("res://app/android_lifecycle.gd")
@@ -35,6 +36,7 @@ var _choice_error: Label
 var _order_notice: Label
 var _elapsed := 0.0
 var _speed_bar: HBoxContainer
+var _stop_notice: PanelContainer
 var _map: Node
 var _province_page: Control
 var _province_id := ""
@@ -63,6 +65,9 @@ func _ready() -> void:
 	add_child(_speed_bar)
 	add_child(_speed_bar.tag)
 	_speed_bar.sync()
+	_stop_notice = STOP_NOTICE.new()
+	_stop_notice.build(_speed_bar)
+	add_child(_stop_notice)
 	_build_decision_button()
 	$Rail.picked.connect(_on_rail_picked)
 	$Sheet.close_requested.connect(func(): set_sheet_open(false))
@@ -115,6 +120,7 @@ func _open_by_finger(open: Callable) -> void:
 
 func _process(delta: float) -> void:
 	_flush_cues()
+	_refresh_stop_notice()
 	var host := get_node_or_null("/root/CampaignHost")
 	if host == null:
 		return
@@ -146,6 +152,15 @@ func _show_step(host: Node, result: Dictionary) -> void:
 		if bool(result.get("advanced", false)) or view != _campaign_view:
 			set_campaign_view(view)
 
+## The notice sits at the foot of the visible map, above the waiting-decision button.
+func _refresh_stop_notice() -> void:
+	var left: float = $Rail.position.x + $Rail.size.x + T.EDGE
+	var bottom: float = size.y - _safe_margins()["bottom"] - T.EDGE
+	if is_instance_valid(_decision_button) and _decision_button.visible:
+		bottom = _decision_button.position.y - T.EDGE
+	var right: float = size.x - _safe_margins()["right"] - T.EDGE
+	_stop_notice.refresh(Rect2(left, 0.0, right - left, bottom), $Sheet.visible)
+
 func sync_clock_buttons() -> void:
 	if is_instance_valid(_speed_bar):
 		_speed_bar.sync()
@@ -160,6 +175,7 @@ func set_campaign_view(view: Dictionary) -> void:
 		request_cue(cue_name)
 	_set_flag()
 	_set_gauges(previous_month, previous_treasury)
+	_stop_notice.watch(view)
 	if is_instance_valid(_campaign_page):
 		_give_campaign_view(_campaign_page)
 	if is_instance_valid(_map) and _map.has_method("set_campaign_view"):

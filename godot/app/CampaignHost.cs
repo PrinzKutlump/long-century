@@ -226,6 +226,13 @@ public partial class CampaignHost : Node
 
     public void ClockResume() => _clock.Resume();
 
+    /// <summary>War or danger: stops the clock, so an open card no longer restarts it when answered.</summary>
+    public void ClockStop()
+    {
+        _clock.Pause();
+        _resumeAfterCard = false;
+    }
+
     /// <summary>CLK2b: one clock call that finishes any month it starts. A visible card pauses and blocks advancing.</summary>
     public Dictionary ClockStep(double elapsedSeconds)
     {

@@ -401,3 +401,17 @@ PLACES_DONE,Started %d.
 PLACES_QUEUED,Queued %d.
 PLACES_CLUSTER,%d places
 PLACES_CLUSTER_CHOSEN,✓ %d of %d
+UI_STOP_HEAD,Time stopped
+UI_STOP_RESUME,▶  Resume
+UI_STOP_WAR,War declared
+UI_STOP_WAR_WHY,%s has declared war on us.
+UI_STOP_ATTACK,We are attacked
+UI_STOP_ATTACK_WHY,Troops of %s are in %s.
+UI_STOP_ATTACK_MANY,Troops of %s are in %d of our provinces.
+UI_STOP_REVOLT,Revolt
+UI_STOP_REVOLT_WHY,Rebels have risen in %s.
+UI_STOP_REVOLT_MANY,Rebels have risen in %d provinces.
+UI_STOP_MONEY,Money is running out
+UI_STOP_MONEY_WHY,The treasury lasts %d months at this rate.
+UI_STOP_MONEY_ONE,The treasury lasts one month at this rate.
+UI_STOP_MONEY_NONE,The treasury is empty and we are losing money.
