@@ -32,3 +32,5 @@ Names are placed by `names.gd` (nation names, province names close up, no overla
 
 `stars.gd` draws a gold star on each capital its nation still holds. Houses and dashed railway lines are hidden
 until the shell calls `map.set_buildings_shown(true)` (while the Economy page is open).
+Armies are a painted miniature (`art/army/`, coat coloured by nation) over a strength plate: gold edge yours, red an
+enemy's, white others; fleets are the plate alone. A finger held still emits `province_held(id)` (round 7c).

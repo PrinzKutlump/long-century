@@ -1,11 +1,14 @@
 extends Node2D
 
 signal province_selected(id: int)
+## Round 7c: a finger held still on a province (the shell starts building there).
+signal province_held(id: int)
 
 const Picker = preload("res://map/picker.gd")
 const LAND = preload("res://map/land.gd")
 const TINT_LAYER = preload("res://map/tint_layer.gd")
 const BUILDINGS = preload("res://map/buildings.gd")
+const HOLD_SECONDS := 0.5
 const UNITS = preload("res://map/units.gd")
 const STARS = preload("res://map/stars.gd")
 const LOOK = preload("res://map/look.gd")
@@ -30,6 +33,8 @@ var _tags: Array = []
 var _capitals := {}
 var _tap_at := Vector2.ZERO
 var _tap_time := -DOUBLE_TAP_MS
+var _press := 0  # counts presses, so a hold timer knows whether its press is still down
+var _held := false
 var _player_tag := ""
 var _framed := false
 var _inset_left := 0.0
@@ -207,6 +212,26 @@ func focus_capital() -> void:
 		return
 	var point: Array = _capitals[_player_tag]
 	focus(Vector2(point[0], point[1]), maxf(zoom, fit_scale * OPENING_ZOOM))
+
+
+func _start_hold(point: Vector2) -> void:
+	_press += 1
+	_held = false
+	var press := _press
+	get_tree().create_timer(HOLD_SECONDS).timeout.connect(_on_hold.bind(press, point))
+
+
+# The press is still down, one finger, and has not dragged the map.
+func _on_hold(press: int, point: Vector2) -> void:
+	if press != _press or moved or touches.size() > 1:
+		return
+	var id := province_at_screen(point)
+	if id <= 0:
+		return
+	_held = true
+	land.set_selected(id)
+	selected_tag = province_index[id - 1].tag
+	province_held.emit(id)
 
 
 # One tap selects at once; a second one close by and soon after zooms in there instead.
@@ -421,9 +446,11 @@ func _unhandled_input(event: InputEvent) -> void:
 			touches[event.index] = event.position
 			moved = touches.size() > 1
 			press_origin = event.position
+			_start_hold(event.position)
 		elif touches.has(event.index):
 			touches.erase(event.index)
-			if not moved and not event.canceled:
+			_press += 1
+			if not moved and not _held and not event.canceled:
 				_tap(event.position)
 	elif event is InputEventScreenDrag and touches.has(event.index):
 		var previous: Vector2 = touches[event.index]
@@ -442,8 +469,11 @@ func _unhandled_input(event: InputEvent) -> void:
 			if mouse_down:
 				press_origin = event.position
 				moved = false
-			elif not moved:
-				_tap(event.position)
+				_start_hold(event.position)
+			else:
+				_press += 1
+				if not moved and not _held:
+					_tap(event.position)
 		elif event.pressed and event.button_index == MOUSE_BUTTON_WHEEL_UP:
 			_zoom_at(event.position, 1.15)
 		elif event.pressed and event.button_index == MOUSE_BUTTON_WHEEL_DOWN:

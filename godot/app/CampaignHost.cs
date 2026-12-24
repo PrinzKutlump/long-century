@@ -180,6 +180,10 @@ public partial class CampaignHost : Node
             if (World.Map.Adj.TryGetValue(id, out var beside))
                 foreach (var next in beside) seen[next] = true;
         }
+        var enemies = new Array<string>();
+        foreach (var tag in _state.Nations.Keys)
+            if (War.Hostile(_state, me, tag)) enemies.Add(tag);
+        view["enemies"] = enemies;
         view["friends"] = friends;
         view["seen"] = seen;
     }

@@ -79,6 +79,20 @@ func _run() -> void:
 	_expect(is_equal_approx(map.zoom, zoom * 2.0), "a double tap did not zoom in")
 	_expect(_picked == [shape], "a double tap selected twice: %s" % [_picked])
 
+	# A finger held still reports the province once, and lifting it is not also a tap.
+	var held: Array = []
+	map.province_held.connect(func(id: int) -> void: held.append(id))
+	map.focus(point, map.zoom)
+	await create_timer(0.4).timeout
+	var picked := _picked.size()
+	_touch(Vector2(457, 206), true)
+	await create_timer(0.7).timeout
+	_touch(Vector2(457, 206), false)
+	await process_frame
+	await process_frame
+	_expect(held == [shape], "a long press reported %s, not %d" % [held, shape])
+	_expect(_picked.size() == picked, "lifting after a long press also selected")
+
 	map.set_campaign_view({"country": "OTT"})
 	map.focus(Vector2(100, 100))
 	map.focus_capital()
