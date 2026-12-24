@@ -8,6 +8,7 @@ const Picker = preload("res://map/picker.gd")
 const LAND = preload("res://map/land.gd")
 const TINT_LAYER = preload("res://map/tint_layer.gd")
 const BUILDINGS = preload("res://map/buildings.gd")
+const PRICE_TAGS = preload("res://map/price_tags.gd")
 const HOLD_SECONDS := 0.5
 const UNITS = preload("res://map/units.gd")
 const STARS = preload("res://map/stars.gd")
@@ -45,6 +46,7 @@ var land := LAND.new()
 var buildings := BUILDINGS.new()
 var units := UNITS.new()
 var stars := STARS.new()
+var price_tags := PRICE_TAGS.new()  # B620: build prices, shown by the Build page
 var _pending_campaign_view: Dictionary
 var tint := TINT_LAYER.new()
 var tint_ready := false
@@ -113,6 +115,8 @@ func _ready() -> void:
 	land.settled.connect(stars.queue_redraw)
 	map_rect.add_child(stars)
 	map_rect.add_child(units)
+	price_tags.map = self
+	add_child(price_tags)  # in screen pixels, over everything on the map
 	units.set_campaign_view(_pending_campaign_view)
 	var opening := _pending_campaign_view
 	_set_player(opening)
@@ -223,7 +227,7 @@ func _start_hold(point: Vector2) -> void:
 
 # The press is still down, one finger, and has not dragged the map.
 func _on_hold(press: int, point: Vector2) -> void:
-	if press != _press or moved or touches.size() > 1:
+	if press != _press or moved or touches.size() > 1 or price_tags.covers(point):
 		return
 	var id := province_at_screen(point)
 	if id <= 0:
@@ -236,6 +240,9 @@ func _on_hold(press: int, point: Vector2) -> void:
 
 # One tap selects at once; a second one close by and soon after zooms in there instead.
 func _tap(point: Vector2) -> void:
+	if price_tags.take_tap(point):
+		_tap_time = -DOUBLE_TAP_MS
+		return
 	var now := Time.get_ticks_msec()
 	if now - _tap_time <= DOUBLE_TAP_MS and point.distance_to(_tap_at) <= DOUBLE_TAP_REACH:
 		_tap_time = -DOUBLE_TAP_MS
@@ -410,6 +417,18 @@ func _zoom_at(point: Vector2, multiplier: float) -> void:
 func province_at_screen(point: Vector2) -> int:
 	var pixel := ((point - map_rect.position) / zoom).floor()
 	return picker.province_at(Vector2i(pixel))
+
+
+## The map pixel a price tag or marker of a sim province stands on; Vector2.INF if it has no shape.
+func sim_centre(sim: String) -> Vector2:
+	var shapes: Array = _shapes_by_sim.get(sim, [])
+	if shapes.is_empty():
+		return Vector2.INF
+	var best: int = shapes[0]
+	for index: int in shapes:
+		if province_index[index].tag == sim:
+			best = index
+	return Vector2(province_index[best].centre[0], province_index[best].centre[1])
 
 
 ## PLAY5c: the sim province (e.g. "PAR") under a map shape id, or "" for sea and unknown ids.

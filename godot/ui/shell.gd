@@ -230,6 +230,8 @@ func open_campaign_page(page: String) -> void:
 	_campaign_page = entry["script"].new()
 	sheet_host.add_child(_campaign_page)
 	_wire_campaign_page(_campaign_page, str(entry["wire"]))
+	if _campaign_page.has_method("attach_map") and is_instance_valid(_map):
+		_campaign_page.call("attach_map", _map)
 	_give_campaign_view(_campaign_page)
 	$Sheet.pin(_campaign_page)
 	if page == "dispatches":
@@ -326,6 +328,10 @@ func _on_province_selected(id: int) -> void:
 	var province := ""
 	if is_instance_valid(_map) and _map.has_method("sim_province_at"):
 		province = str(_map.call("sim_province_at", id))
+	if _page_takes_map_taps():  # choosing provinces on the map keeps the page open
+		if not province.is_empty():
+			_campaign_page.call("map_tapped", province)
+		return
 	if province.is_empty():
 		if is_instance_valid(_province_page):
 			_clear_province()
@@ -347,6 +353,9 @@ func _show_province(province: String) -> void:
 		return
 	set_sheet_open(true)
 
+func _page_takes_map_taps() -> bool:
+	return $Sheet.visible and is_instance_valid(_campaign_page) and _campaign_page.has_method("map_tapped")
+
 ## PLAY5c: a month passed while a province is open; refresh it in place, or close it if it is gone.
 func _refresh_province() -> void:
 	if not is_instance_valid(_province_page):
@@ -365,6 +374,9 @@ func _clear_province() -> void:
 ## PLAY5c: Build here opens the build page with this province selected.
 func _open_build_for(province: String) -> void:
 	if province.is_empty():
+		return
+	if _page_takes_map_taps():
+		_campaign_page.call("map_tapped", province)
 		return
 	open_campaign_page("build")
 	if is_instance_valid(_campaign_page):

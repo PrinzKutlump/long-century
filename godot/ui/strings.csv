@@ -347,3 +347,29 @@ UI_PARTS_SAMPLE,Parts sample (test)
 UI_TAB_MARKETS,Markets
 UI_TAB_LAWS,Laws
 UI_PROVINCE,Province
+PLACES_TITLE,Build in many places
+PLACES_TREASURY,Treasury %s
+PLACES_FARM,Farm
+PLACES_MORE,More
+PLACES_HINT,Tap the price tags on the map to choose. Gold tags are chosen.
+PLACES_NONE,Nowhere can take this now.
+PLACES_NOT_OURS,Only in provinces we hold.
+PLACES_CHOSEN,Chosen
+PLACES_COST,Cost
+PLACES_WORTH,Worth
+PLACES_ONE,province
+PLACES_MANY,provinces
+PLACES_OF,of %s
+PLACES_MONTH,"a month, est."
+PLACES_NO_VALUE,not priced
+PLACES_NOTE,"Worth is the game's estimate after upkeep, not cash in the treasury. Cost at today's prices."
+PLACES_RAIL_NOTE,The game puts no money value on a railway. Cost at today's prices.
+PLACES_SLOTS,Only %d can start now; the rest wait in the queue.
+PLACES_TOO_DEAR,This is more than the treasury holds.
+PLACES_CLEAR,Clear
+PLACES_BUILD,Build
+PLACES_BUILD_N,Build %d · %s
+PLACES_DONE,Started %d.
+PLACES_QUEUED,Queued %d.
+PLACES_CLUSTER,%d places
+PLACES_CLUSTER_CHOSEN,✓ %d of %d

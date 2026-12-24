@@ -11,6 +11,7 @@ const ICON = preload("res://ui/kit/icon.gd")
 
 var header: HEADER
 var _slide: Tween
+var _footer: Control
 
 
 func _ready() -> void:
@@ -31,6 +32,10 @@ func reset(title: String) -> void:
 			if child != header:
 				slot.remove_child(child)
 				child.queue_free()
+	if is_instance_valid(_footer):
+		$Body.remove_child(_footer)
+		_footer.queue_free()
+	_footer = null
 	header.visible = true
 	header.title.text = title
 	($Body/Scroll as ScrollContainer).scroll_vertical = 0
@@ -41,10 +46,21 @@ func pin(page: Control) -> void:
 	var own_header: Variant = page.get("pinned_header")
 	if own_header is Control:
 		header.visible = false
-		(own_header as Control).reparent($Body/Header/Slot, false)
+		_adopt(own_header, $Body/Header/Slot)
 	var own_tabs: Variant = page.get("pinned_tabs")
 	if own_tabs is Control:
-		(own_tabs as Control).reparent($Body/Tabs, false)
+		_adopt(own_tabs, $Body/Tabs)
+	var own_footer: Variant = page.get("pinned_footer")
+	if own_footer is Control:  # buttons that stay under the scrolling content
+		_footer = own_footer
+		$Body.add_child(_footer)
+
+
+func _adopt(part: Control, slot: Node) -> void:
+	if part.get_parent() == null:  # built by the page but not yet in the tree
+		slot.add_child(part)
+	else:
+		part.reparent(slot, false)
 
 
 ## Tabs for a rail item that holds several pages.
