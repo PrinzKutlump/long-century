@@ -278,17 +278,28 @@ PLAY3_MONTH_11,November
 PLAY3_MONTH_12,December
 PLAY3_CHOICE_UNAVAILABLE,That choice is no longer available.
 PLAY3_DECISION_WAITING,Decision waiting
-NP_TITLE,Choose a nation
-NP_SUGGESTED,Suggested first game
+NP_TITLE,Choose your nation
 NP_FILTER_ALL,All
-NP_FILTER_GREAT,Great Powers
-NP_FILTER_OTHERS,Others
-NP_ROW,%s · %s · %d provinces
-NP_PEOPLE_M,%s million people
-NP_PEOPLE_K,%s thousand people
-NP_START,Start
-NP_BACK,Back
-NP_START_WHY,Choose a nation first.
+NP_EASY,Easy
+NP_MEDIUM,Medium
+NP_HARD,Hard
+NP_GREAT,Great power
+NP_SMALLER,Smaller power
+NP_OLD_STATE,Old-style state
+NP_PLAY,Play %s
+NP_PEOPLE_TOP,%s most people
+NP_ARMY_TOP,%s largest army
+NP_INDUSTRY_TOP,%s in industry
+NP_SCHOOL_TOP,%s in schooling
+NP_PEOPLE_FIRST,Most people in the world
+NP_ARMY_FIRST,Largest army in the world
+NP_INDUSTRY_FIRST,Leads the world in industry
+NP_SCHOOL_FIRST,Leads the world in schooling
+NP_SMALL_REALM,"A small realm, quick to manage"
+NP_UNMODERN,Has yet to modernise
+NP_NO_FACTORIES,No factories yet
+NP_FEW_READ,Few people can read
+NP_WEAK,Little weight in the world
 CRASH_SETTINGS,Send crash reports
 GN_NATION,Nation
 GN_MILITARY,Military
@@ -328,7 +339,13 @@ UI_SEND_HOME,Send home
 UI_SAVE,Save
 UI_MAIN_MENU,Main menu
 UI_CONTINUE,Continue
-UI_CONTINUE_INFO,Continue: %s %d
+UI_CONTINUE_INFO,"Continue · %s, %d"
+UI_LOAD_GAME,Load a saved game
+UI_LOAD_NONE,No saved games yet.
+UI_LOAD_ROW,"%s · %s, %d"
+UI_LOAD_AUTO,Autosave
+UI_LOAD_SLOT,Save %s
+UI_LOAD_BROKEN,This save cannot be read.
 UI_SAVE_DONE,Saved.
 UI_SAVE_FAILED,Save failed.
 UI_SAVE_DELETED,Save deleted.

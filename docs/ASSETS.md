@@ -32,6 +32,8 @@ licence. One line per shipped asset group; the exact file, source, licence and a
 | `public/icon.svg`, `public/apple-touch-icon.png`, `public/pwa-192x192.png`, `public/pwa-512x512.png`, `public/pwa-maskable-512x512.png` | Original compass emblem in `tools/gen_pwa_icons.mjs` | original (dedicated CC0) | Long Century contributors |
 | `godot/art/flags/*.svg` (78 flags, tags listed below) | Original project artwork from `src/flags.js`, exported by `node tools/export_flags.mjs` | original (dedicated CC0) | Long Century contributors |
 | `godot/art/army/line.webp`, `godot/art/army/line_coat.webp` | Figma image generation, model gemini-3.1-flash-image, 24 Dec 2026 (ledger B613); prompt below | AI (commercial terms) | Long Century contributors |
+| `godot/art/title/parade_{horse,line,bearer}.webp` | Figma image generation, model gemini-3.1-flash-image, 24 Dec 2026 (ledger B610); prompts below | AI (commercial terms) | Long Century contributors |
+| `godot/art/title/map_1836.webp` | The game's own 1836 map, rendered without names by the game (Natural Earth and Cliopatria data, credited below) | original render of PD and CC BY 4.0 data | Long Century contributors |
 | `godot/map/relief.png` | Natural Earth 1:50m shaded relief SR_50M 2.0.0, re-projected by `godot/map/relief_bake.py` | public domain (Natural Earth terms) | Natural Earth contributors |
 | `data/raw/geo/natural_earth/ne_10m_{land,lakes,coastline,rivers_lake_centerlines}.zip`, `ne2_50m_sr.webp`, `sr_50m.webp` | Natural Earth downloads (naturalearthdata.com), checksums in that folder | public domain | Natural Earth contributors |
 | `data/geo/provinces_1836_km.geojson`, `data/geo/boundaries/*.geojson` | Natural Earth admin-1 and Cliopatria polities by `tools/shapes_1836.py`; credit in `NOTICE.md` | Natural Earth PD; Cliopatria CC BY 4.0 | Natural Earth; Seshat Global History Databank |
@@ -52,6 +54,18 @@ tailcoat, white crossbelts, standing on a small round bronze-rimmed base. Realis
 proportions, rich brushwork, strong warm key light from upper left, crisp silhouette, seen from slightly above,
 three-quarter view, centred on a flat solid pure green (#00ff00) background with no shadow. No text, letters, numbers
 or watermark."
+
+## Title parade (B610, round 9)
+
+Three painted soldiers on the title page, chosen by the owner on a card (round 9, B). Background keyed out and resized by
+script; no new pictures were generated. Shared wording: "A premium strategy game army piece: a single museum-quality
+hand-painted military miniature of ... standing on a small round bronze-rimmed base. Realistic sculpted figure with
+natural proportions, rich brushwork, strong warm key light from upper left, crisp silhouette, seen from slightly above,
+three-quarter view, centred on a flat solid pure green (#00ff00) background with no shadow. No text, letters, numbers or
+watermark." Subjects: horse, "an 1836 hussar officer on a brown horse with raised sabre, shako with plume, dark blue
+jacket with gold braid"; line, "an 1836 line infantryman advancing with musket and fixed bayonet, tall black shako with
+plume, dark blue tailcoat, white crossbelts"; bearer, "an 1836 line infantry standard-bearer, tall black shako with
+plume, dark blue tailcoat, white crossbelts, plain deep red silk flag with gold fringe (no emblem)".
 
 ## Free-licence rules for pictures, audio and other assets (2026-11-25, AI art added 2026-11-27)
 

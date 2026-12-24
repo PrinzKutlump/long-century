@@ -3,6 +3,7 @@ using Godot;
 using Godot.Collections;
 using LongCentury.Sim;
 using System.Collections.Generic;
+using System.Linq;
 using System.Threading.Tasks;
 
 /// <summary>Owns one campaign across title and game scene changes.</summary>
@@ -12,6 +13,7 @@ public partial class CampaignHost : Node
     private CommandBridge _campaign = null!;
     private readonly GameClock _clock = new();
     private bool _resumeAfterCard;
+    private State? _startWorld;
     // The month runs on a worker thread so the screen keeps moving. Only one side touches the state at a time:
     // every method that reads or writes it calls Settle() first, which waits for the month to finish.
     private Task<(bool Advanced, string View)>? _month;
@@ -60,13 +62,16 @@ public partial class CampaignHost : Node
     /// <summary>PLAY1a: living nations, Great Powers first, then population largest first, ties by tag.</summary>
     public Godot.Collections.Array ListNations()
     {
-        Settle();
-        var rows = new List<(string Tag, string Name, bool Civ, bool Great, int Provinces, double Population)>();
-        foreach (var (tag, row) in _state.Nations)
+        // The title page lists the 1836 world, also after returning from a running campaign.
+        var state = _startWorld ??= State.NewGame(7);
+        var ranked = (List<object?>)state.G["rank"]!;
+        var armies = (List<object?>)state.G["armies"]!;
+        var rows = new List<(string Tag, string Name, bool Civ, bool Great, int Provinces, double Population, JsObject Country)>();
+        foreach (var (tag, row) in state.Nations)
         {
             if (row is not JsObject country || !Js.Truthy(country.Get("alive"))) continue;
             rows.Add((tag, Js.Str(country.Get("n")), Js.Truthy(country.Get("civ")),
-                Diplomacy.IsGreatPower(_state, tag), Helpers.ProvsOf(_state, tag).Count, Helpers.PopOf(_state, tag)));
+                Diplomacy.IsGreatPower(state, tag), Helpers.ProvsOf(state, tag).Count, Helpers.PopOf(state, tag), country));
         }
         rows.Sort((a, b) =>
         {
@@ -81,6 +86,14 @@ public partial class CampaignHost : Node
             {
                 ["tag"] = row.Tag, ["name"] = row.Name, ["civ"] = row.Civ, ["great"] = row.Great,
                 ["provinces"] = row.Provinces, ["population"] = row.Population,
+                ["rank"] = ranked.FindIndex(x => Js.StrictEquals(x, row.Tag)) + 1,
+                // Land brigades, factory levels and literacy: what the nation choice compares.
+                ["brigades"] = armies.OfType<JsObject>()
+                    .Where(a => Js.StrictEquals(a.Get("o"), row.Tag) && !Js.Truthy(a.Get("reb")) && !Js.Truthy(a.Get("naval")))
+                    .Sum(a => (a.Get("u") as List<object?>)?.Count ?? 0),
+                ["factories"] = Helpers.Sum(Helpers.ProvsOf(state, row.Tag), p =>
+                    Helpers.Sum((p.Get("factories") as List<object?> ?? new()).OfType<JsObject>(), f => Js.Or0(f.Get("lv")))),
+                ["literacy"] = Js.Or0((row.Country.Get("stat") as JsObject)?.Get("lit")),
             });
         return result;
     }
