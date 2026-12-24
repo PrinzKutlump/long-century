@@ -58,6 +58,10 @@ const EDGE := 8.0
 const SLIDE_SECONDS := 0.16
 const BAR_H := 8.0
 const TREND_H := 22.0
+# First steps and tips (round 9): parchment bubble, gold ring, the rest dimmed
+const BUBBLE := Color("eadfc2")
+const GUIDE_RING := Color("ffd36b")
+const GUIDE_SHADE := Color(0, 0, 0, 0.45)
 const TRAY := Color("0c1119")  # the sunken tray behind tabs
 const KNOB_FACE := Color("dfe3ea")
 const KNOB := 30

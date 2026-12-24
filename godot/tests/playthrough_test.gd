@@ -59,6 +59,11 @@ func _run() -> void:
 		_finish()
 		return
 	_shell.set_process(false)
+	for i in 3:
+		await process_frame  # the first-game guide appears; a player who knows the game skips it
+	var skip := _shell.find_child("BubbleButton", true, false) as Button
+	if skip != null and skip.is_visible_in_tree():
+		skip.pressed.emit()
 	_press(_shell, "SpeedBar/Speed3")
 	_press(_shell, "SpeedBar/Pause")
 	_expect(not bool(_host.call("ClockState").get("paused", true)), "Pause did not resume the clock")
