@@ -42,6 +42,8 @@ func _init() -> void:
 	icon.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	header.add_child(icon)
 	header.move_child(icon, 0)
+	header.title.add_theme_font_size_override("font_size", T.SIZE_TITLE - 2)  # the long title must fit
+	header.resized.connect(func(): icon.visible = header.size.x >= 230)  # no room for it on a small screen
 	pinned_header = header
 	_build_kinds()
 	_summary = PARTS.column(T.GAP)
@@ -106,6 +108,19 @@ func _kind_button(id: String) -> Button:
 func _tight(button: Button) -> void:
 	button.add_theme_font_size_override("font_size", T.SIZE_BODY - 1)
 
+
+# Sets the gold or navy look, then trims the side padding so five words fit 270 points.
+func _look(button: Button, variation: String) -> void:
+	for state: String in ["normal", "hover", "pressed", "hover_pressed"]:
+		button.remove_theme_stylebox_override(state)
+	button.theme_type_variation = variation
+	if not is_inside_tree():
+		return
+	for state: String in ["normal", "hover", "pressed", "hover_pressed"]:
+		var style := button.get_theme_stylebox(state).duplicate() as StyleBox
+		style.content_margin_left = 2
+		style.content_margin_right = 2
+		button.add_theme_stylebox_override(state, style)
 
 func _tile(title: String) -> PanelContainer:
 	var tile := PARTS.card(title)
@@ -257,8 +272,11 @@ func _refresh() -> void:
 	var treasury := float(_quotes.get("treasury", 0.0))
 	(pinned_header as HEADER).set_sub(tr("PLACES_TREASURY") % PARTS.money(treasury))
 	for id: String in _kind_buttons:
-		(_kind_buttons[id] as Button).theme_type_variation = "Primary" if id == kind else ""
-	_more.theme_type_variation = "Primary" if kind in MORE_KINDS else ""
+		if id in MAIN_KINDS:
+			_look(_kind_buttons[id], "Primary" if id == kind else "")
+		else:
+			(_kind_buttons[id] as Button).theme_type_variation = "Primary" if id == kind else ""
+	_look(_more, "Primary" if kind in MORE_KINDS else "")
 	var cost := 0.0
 	var worth := 0.0
 	for id: String in chosen:
