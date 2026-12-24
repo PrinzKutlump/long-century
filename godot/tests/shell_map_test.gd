@@ -45,6 +45,7 @@ func _run() -> void:
 		_check_tap_opens(shell, map, view, land)
 		_check_sea_closes(shell, map)
 		_check_build_here(shell, map, view, land)
+	_check_economy_layers(shell, map)
 	viewport.free()
 	_finish()
 
@@ -59,6 +60,17 @@ func _land_shape(map: Node, view: Dictionary) -> Vector2i:
 		if sim != "" and known.has(sim):
 			return Vector2i(shape + 1, 0)
 	return Vector2i.ZERO
+
+## Houses and rail lines show only while an Economy page is open (owner pick 7b).
+func _check_economy_layers(shell: Node, map: Node) -> void:
+	var buildings: Node = map.get("buildings")
+	shell.call("open_campaign_page", "build")
+	_expect(bool(buildings.get("shown")), "Economy page does not show buildings")
+	shell.call("open_campaign_page", "nat")
+	_expect(not bool(buildings.get("shown")), "buildings stay on another page")
+	shell.call("open_campaign_page", "eco")
+	shell.call("set_sheet_open", false)
+	_expect(not bool(buildings.get("shown")), "buildings stay after the panel closes")
 
 func _check_units(map: Node) -> void:
 	var units: Node = map.get("units")

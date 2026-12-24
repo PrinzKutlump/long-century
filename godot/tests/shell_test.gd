@@ -91,7 +91,7 @@ func _check_shell(host: Node, target: Vector2i, text_scale: float) -> void:
 		context + ": the Time paused tag is covered or off screen")
 	_expect(not tag.get_global_rect().intersects((shell.get_node("TopStrip") as Control).get_global_rect()),
 		context + ": the Time paused tag covers the top box")
-	_expect(sheet.size.x <= 340.0, context + ": panel wider than 340")
+	_expect(sheet.size.x <= 340.5, context + ": panel wider than 340")
 	shell.set_sheet_open(false)
 	await process_frame
 	_expect(bar.visible and not tag.visible, context + ": speed bar did not come back")

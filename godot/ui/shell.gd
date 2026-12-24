@@ -309,6 +309,8 @@ func _clear_campaign_page() -> void:
 func _light(group: String) -> void:
 	_group = group
 	$Rail.select(group)
+	if is_instance_valid(_map) and _map.has_method("set_buildings_shown"):
+		_map.call("set_buildings_shown", group == "economy")  # houses and rails belong to the Economy pages
 
 func _open_sample() -> void:
 	set_sheet_open(false)
