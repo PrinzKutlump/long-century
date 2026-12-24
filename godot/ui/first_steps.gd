@@ -37,9 +37,6 @@ func setup(shell: Control) -> void:
 	bubble.visible = false
 	bubble.pressed.connect(_on_button)
 	add_child(bubble)
-	# A speed key only sets the speed. While step 3 asks for 1x, the tap also starts time, as the bubble says.
-	for key: int in [1, 2, 3]:
-		_shell._speed_bar.get_node("Speed%d" % key).pressed.connect(_start_time)
 	reload()
 
 
@@ -49,13 +46,6 @@ func reload() -> void:
 	_preferences.load(PREFERENCES)
 	tip = ""
 	_checked_step = -1
-
-
-func _start_time() -> void:
-	var host := get_node_or_null("/root/CampaignHost")
-	if step == 2 and host != null:
-		host.call("ClockResume")
-		_shell.sync_clock_buttons()
 
 
 ## The shell reports every order the game accepted.
@@ -241,7 +231,8 @@ func _on_screen(rect: Rect2) -> Rect2:
 ## The first tip whose thing is on screen and that has not been shown before.
 func _tips(delta: float, view: Dictionary) -> void:
 	_dim = false
-	if bool(_preferences.get_value("tips", "all", false)):
+	# A tip waits while the war or danger notice is up: one thing to read at a time.
+	if _shell._stop_notice.visible or bool(_preferences.get_value("tips", "all", false)):
 		_hide()
 		return
 	if tip != "":

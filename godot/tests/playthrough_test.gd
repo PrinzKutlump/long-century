@@ -65,8 +65,7 @@ func _run() -> void:
 	if skip != null and skip.is_visible_in_tree():
 		skip.pressed.emit()
 	_press(_shell, "SpeedBar/Speed3")
-	_press(_shell, "SpeedBar/Pause")
-	_expect(not bool(_host.call("ClockState").get("paused", true)), "Pause did not resume the clock")
+	_expect(not bool(_host.call("ClockState").get("paused", true)), "a speed tap did not start the clock")
 	_expect(_month() == 0, "a new Ottoman game did not start in January 1836")
 	_save_shot(0)
 	await _play()

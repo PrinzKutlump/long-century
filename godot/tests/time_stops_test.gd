@@ -90,6 +90,10 @@ func _shell(host: Node, target: Vector2i) -> Control:
 	root.add_child(shell)
 	current_scene = shell
 	await _frames(3)
+	var skip := shell.find_child("BubbleButton", true, false) as Button
+	if skip != null and skip.is_visible_in_tree():
+		skip.pressed.emit()  # the first-game guide holds time; a player who knows the game skips it
+		await _frames(1)
 	return shell
 
 
@@ -142,6 +146,10 @@ func _notice_on_shell(host: Node, target: Vector2i) -> void:
 	_expect(_paused(host) and notice.visible, context + ": closing the panel restarted time after a war")
 	await _tap(shell.get_node("SpeedBar/Pause") as Button)
 	_expect(not _paused(host) and not notice.visible, context + ": the pause key did not clear the notice")
+	shell.set_campaign_view(_attacked(host, "t4"))
+	await _frames(3)
+	await _tap(shell.get_node("SpeedBar/Speed2") as Button)
+	_expect(not _paused(host) and not notice.visible, context + ": a speed key did not clear the notice")
 	host.call("ClockPause")
 	shell.free()
 

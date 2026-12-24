@@ -60,7 +60,11 @@ func _check_shell(host: Node, target: Vector2i, text_scale: float) -> void:
 	(speeds[2] as Button).pressed.emit()
 	await process_frame
 	_expect(int(host.call("ClockState").get("speed", 0)) == 2, context + ": speed 2 press ignored")
+	_expect(not bool(host.call("ClockState").get("paused", true)), context + ": a speed tap did not start time")
 	_check_buttons(host, pause, speeds, context + ": speed 2")
+	pause.pressed.emit()
+	await process_frame
+	_expect(bool(host.call("ClockState").get("paused", false)), context + ": pause press did not pause")
 
 	pause.pressed.emit()
 	await process_frame
@@ -81,6 +85,7 @@ func _check_shell(host: Node, target: Vector2i, text_scale: float) -> void:
 	_expect((speeds[1] as Button).button_pressed, context + ": external speed 1 not mirrored")
 	_expect(not (speeds[2] as Button).button_pressed, context + ": external speed 2 not mirrored")
 	_expect(not (speeds[3] as Button).button_pressed, context + ": external speed 3 not mirrored")
+	host.call("ClockPause")
 	var menu := shell.get_node("TopRight/Menu") as Button
 	menu.pressed.emit()
 	await create_timer(0.3).timeout

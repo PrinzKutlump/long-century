@@ -101,4 +101,5 @@ func _set_speed(speed: int) -> void:
 	if host == null:
 		return
 	host.call("ClockSetSpeed", speed)
+	host.call("ClockResume")  # choosing a speed starts time
 	sync()
