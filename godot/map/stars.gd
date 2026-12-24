@@ -4,7 +4,8 @@ extends Node2D
 
 const LOOK = preload("res://map/look.gd")
 # Screen pixels from the capital's centre, tried in order.
-const NUDGES: Array[Vector2] = [Vector2.ZERO, Vector2(0, -18), Vector2(0, 18), Vector2(-24, 0), Vector2(24, 0)]
+const NUDGES: Array[Vector2] = [Vector2.ZERO, Vector2(-28, 0), Vector2(28, 0), Vector2(0, -26), Vector2(0, 40),
+	Vector2(-28, -22), Vector2(28, -22)]
 
 var _capitals: Array[Dictionary] = []  # {point, shape, slot}
 var _zoom := 1.0
