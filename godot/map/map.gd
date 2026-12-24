@@ -7,6 +7,7 @@ const LAND = preload("res://map/land.gd")
 const TINT_LAYER = preload("res://map/tint_layer.gd")
 const BUILDINGS = preload("res://map/buildings.gd")
 const UNITS = preload("res://map/units.gd")
+const STARS = preload("res://map/stars.gd")
 const LOOK = preload("res://map/look.gd")
 const MAP_DIR = "res://map/generated/"
 const TAP_SLOP = 12.0
@@ -38,6 +39,7 @@ var map_rect := ColorRect.new()
 var land := LAND.new()
 var buildings := BUILDINGS.new()
 var units := UNITS.new()
+var stars := STARS.new()
 var _pending_campaign_view: Dictionary
 var tint := TINT_LAYER.new()
 var tint_ready := false
@@ -84,7 +86,7 @@ func _ready() -> void:
 	_capitals = metadata.get("capitals", {})
 	land.load_data(vector, _tags)
 	_apply_owners(_pending_campaign_view)
-	buildings.setup(province_index)
+	buildings.setup(province_index, _rail_links(vector.get("edges", [])))
 	map_rect.add_child(buildings)
 	buildings.set_campaign_view(_pending_campaign_view)
 	units.setup(picker, province_index, metadata.palette)
@@ -98,6 +100,13 @@ func _ready() -> void:
 	buildings.land = land
 	buildings.picker = picker
 	land.settled.connect(buildings.settle)
+	stars.picker = picker
+	stars.land = land
+	stars.units = units
+	stars.buildings = buildings
+	stars.setup(_capitals, _owner_by_tag)
+	land.settled.connect(stars.queue_redraw)
+	map_rect.add_child(stars)
 	map_rect.add_child(units)
 	units.set_campaign_view(_pending_campaign_view)
 	var opening := _pending_campaign_view
@@ -138,6 +147,7 @@ func set_campaign_view(view: Dictionary) -> void:
 	if units.is_inside_tree():
 		buildings.set_campaign_view(view)
 		units.set_campaign_view(view)
+		stars.queue_redraw()
 		_set_player(view)
 		_frame_player(view)
 	else:
@@ -168,6 +178,27 @@ func _frame_player(view: Dictionary) -> void:
 	xs.sort()
 	ys.sort()
 	focus(Vector2(xs[xs.size() / 2], ys[ys.size() / 2]), fit_scale * OPENING_ZOOM)
+
+
+## The shell calls this with true while the Economy page is open: houses and railways show only then.
+func set_buildings_shown(shown: bool) -> void:
+	buildings.set_shown(shown)
+	stars.queue_redraw()
+
+
+# Pairs of neighbouring sim provinces, from the borders the shapes share.
+func _rail_links(edges: Array) -> Array:
+	var links := {}
+	for edge: Array in edges:
+		var a := int(edge[0])
+		var b := int(edge[1])
+		if a < 1 or b < 1 or a > province_index.size() or b > province_index.size():
+			continue
+		var first: String = province_index[a - 1].sim
+		var second: String = province_index[b - 1].sim
+		if first != second:
+			links[first + "/" + second if first < second else second + "/" + first] = [first, second]
+	return links.values()
 
 
 ## The flag in the top-left box centres the player's capital, zooming in if the view is far out.
@@ -305,6 +336,7 @@ func _show_zoom() -> void:
 	land.set_zoom(zoom, fit_scale)
 	units.set_zoom(zoom, fit_scale)
 	buildings.set_zoom(zoom, fit_scale)
+	stars.set_zoom(zoom, fit_scale)
 
 
 func _fit() -> void:

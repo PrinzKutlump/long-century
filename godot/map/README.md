@@ -29,3 +29,6 @@ The frame-rate readout is off (`SHOW_READOUT` in `map.gd`).
 Names are placed by `names.gd` (nation names, province names close up, no overlaps). Armies are counters; neighbouring armies of one nation share a counter until zoomed in, and the world view shows only the player's. A shell that covers the edges of the screen calls `map.set_view_insets(left, right)` so the camera centres in the open part.
 
 `bake_gaps.py` colours owned land that no shape covers: in Europe by the neighbouring shape, elsewhere by where the old game's outlines (world.json) put it. Those edges are approximate. Unowned land is grey.
+
+`stars.gd` draws a gold star on each capital its nation still holds. Houses and dashed railway lines are hidden
+until the shell calls `map.set_buildings_shown(true)` (while the Economy page is open).
