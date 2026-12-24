@@ -198,7 +198,7 @@ func _fly() -> void:
 	var eased := raw * raw * (3.0 - 2.0 * raw)
 	var now := _from_zoom * pow(zoom / _from_zoom, eased)
 	# The bar takes the foot of the screen, so the front sits a little above the middle.
-	var goal := focus.get_center() + Vector2(0, screen.y * 0.11) / zoom
+	var goal := focus.get_center() + Vector2(0, screen.y * 0.08) / zoom
 	map.focus(_from_point.lerp(goal, eased), now)
 	_flying = raw < 1.0
 

@@ -63,6 +63,16 @@ func _on_shell(host: Node, target: Vector2i) -> void:
 	_expect(war.facts.enemy_total == brigades and brigades > 0, context + ": enemy brigades %d, view %d"
 		% [war.facts.enemy_total, brigades])
 	_expect(war.facts.land_border and not war.facts.columns.is_empty(), context + ": no columns on a land front")
+	var facts_script = load("res://ui/war/war_facts.gd")
+	var owner_of := {}
+	for province: Dictionary in view["provinces"]:
+		owner_of[str(province["id"])] = str(province["owner"])
+	for column: Dictionary in war.facts.columns:  # no column wades: the whole march is on its own land
+		var reach: float = column.halt
+		while reach <= column.from:
+			_expect(facts_script.stands_on(shell._map, owner_of, ["EGY"],
+				column.at + column.toward * reach / war.facts.zoom, war.facts.zoom), context + ": a column marches off its land")
+			reach += 12.0
 	_skip_ahead(war, 3.0)
 	await _frames(3)
 	_expect(shell._map.zoom > before, context + ": the camera did not fly in")

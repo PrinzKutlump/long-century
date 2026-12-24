@@ -13,9 +13,6 @@ const FOOT := 70.0  # screen px, a soldier's height
 const HORSE := 88.0
 const GLOW_COLOUR := Color(1.0, 0.19, 0.12)
 const CORE_COLOUR := Color(1.0, 0.89, 0.63)
-const MARCH_FROM := 150.0  # screen px from the frontier
-const MARCH_TO := 58.0
-const OUR_BACK := 56.0
 # When each gun fires, seconds into the scene, and where along and across our line (screen px).
 const GUNS := [[4.0, -70, 0], [4.6, 90, 8], [5.3, 10, -16], [5.9, -130, 14], [6.5, 140, -4], [7.1, 40, 10]]
 const GUN_REPEAT := 3.2  # after the first volley the guns keep firing while the bar is up
@@ -125,38 +122,41 @@ func _draw_figures() -> void:
 	var sprites: Array = []  # [screen y, anchor, offset, horse, nation, alpha]
 	var plates: Array = []  # [anchor, offset, count, nation, edge, alpha]
 	var dust: Array = []
+	var banners: Array = []  # [anchor, pole foot, nation, alpha]
 	for index in facts.columns.size():
-		_column(index, facts.columns[index], sprites, plates, dust)
-	_our_line(sprites, plates)
+		_column(index, facts.columns[index], sprites, plates, dust, banners)
+	_our_line(sprites, plates, banners)
 	for cloud: Array in dust:
 		_cloud(cloud[0], cloud[1], cloud[2], Color(0.84, 0.70, 0.48, cloud[3]))
 	sprites.sort_custom(func(a: Array, b: Array) -> bool: return a[0] < b[0])
 	for sprite: Array in sprites:
 		_figure(sprite[1], sprite[2], sprite[3], sprite[4], sprite[5])
+	for banner: Array in banners:
+		_banner(banner[0], banner[1], banner[2], banner[3])
 	for plate: Array in plates:
 		_plate(plate[0], plate[1], plate[2], plate[3], plate[4], plate[5])
 	_guns()
 
 
-func _column(index: int, column: Dictionary, sprites: Array, plates: Array, dust: Array) -> void:
+func _column(index: int, column: Dictionary, sprites: Array, plates: Array, dust: Array, banners: Array) -> void:
 	var start := 2.2 + index * 0.25
 	var alpha := clampf((time - start) / 0.4, 0.0, 1.0)
 	if alpha <= 0.0:
 		return
 	var walked := _ease((time - start) / 3.6)
 	var toward: Vector2 = column.toward
-	var head := toward * lerpf(MARCH_FROM, MARCH_TO, walked)
+	var head := toward * lerpf(column.from, column.halt, walked)
 	var anchor: Vector2 = column.at
 	# The road behind them, dashed.
 	_at(anchor)
-	var tail := toward * (MARCH_FROM + 40.0)
+	var tail := toward * float(column.from)
 	for dash in 7:
 		var from := tail.lerp(head, dash / 7.0)
 		_figures.draw_line(from, tail.lerp(head, (dash + 0.55) / 7.0), Color(1.0, 0.35, 0.24, 0.65 * alpha), 4.0, true)
-	var marching := walked < 0.97
+	var marching: bool = walked < 0.97 and column.from > column.halt
 	if marching:
 		for puff in 3:
-			dust.append([anchor, head + toward * (22.0 + puff * 11.0) + Vector2(sin(time * 4.0 + puff) * 5.0, 0),
+			dust.append([anchor, head + toward * (puff * 7.0) + Vector2(sin(time * 4.0 + puff) * 5.0, 0),
 				44.0 + puff * 8.0, alpha * 0.5])
 	var spots := [Vector2(-25, 18), Vector2(25, 18), Vector2(0, 4), Vector2(-20, -18), Vector2(20, -18)]
 	var men := clampi(column.count, 1, 5)
@@ -169,10 +169,11 @@ func _column(index: int, column: Dictionary, sprites: Array, plates: Array, dust
 		var horse: bool = column.cavalry and man == 0
 		sprites.append([(map.map_rect.position + anchor * map.zoom).y + place.y, anchor, place, horse, column.owner, alpha])
 		lowest = maxf(lowest, spot.y)
+	banners.append([anchor, head + Vector2(8, -10), column.owner, alpha])
 	plates.append([anchor, head + Vector2(0, lowest + FOOT * 0.5 + 8.0), column.count, column.owner, LOOK.PLATE_ENEMY, alpha])
 
 
-func _our_line(sprites: Array, plates: Array) -> void:
+func _our_line(sprites: Array, plates: Array, banners: Array) -> void:
 	var line: Dictionary = facts.line
 	var men := mini(int(line.count), 6)
 	if men <= 0:
@@ -181,7 +182,7 @@ func _our_line(sprites: Array, plates: Array) -> void:
 	var along := toward.orthogonal()
 	if along.x < 0.0:
 		along = -along
-	var back := -toward * OUR_BACK
+	var back := -toward * float(line.halt)
 	var anchor: Vector2 = line.at
 	# Side by side across a front that faces up or down; two files deep across one that faces sideways.
 	var files := 1 if absf(along.x) > 0.85 else 2
@@ -197,6 +198,7 @@ func _our_line(sprites: Array, plates: Array) -> void:
 			lowest = place
 		if alpha > 0.0:
 			sprites.append([(map.map_rect.position + anchor * map.zoom).y + place.y, anchor, place, false, facts.me, alpha])
+	banners.append([anchor, back + Vector2(-8, -10), facts.me, clampf((time - 3.4) / 0.4, 0.0, 1.0)])
 	plates.append([anchor, Vector2(back.x, lowest.y + FOOT * 0.5 + 6.0), int(line.count), facts.me, LOOK.PLATE_YOURS,
 		clampf((time - 3.6) / 0.4, 0.0, 1.0)])
 
@@ -207,13 +209,33 @@ func _figure(anchor: Vector2, offset: Vector2, horse: bool, nation: String, alph
 	var size := Vector2(height * art.get_width() / art.get_height(), height)
 	var rect := Rect2(offset - Vector2(size.x * 0.5, size.y * 0.55), size)
 	_at(anchor)
-	_figures.draw_texture_rect(_puff, Rect2(offset + Vector2(-20, size.y * 0.3), Vector2(40, 18)), false,
-		Color(0, 0, 0, 0.45 * alpha))
+	var foot := offset + Vector2(0, size.y * 0.42)
+	_figures.draw_texture_rect(_puff, Rect2(foot - Vector2(24, 11), Vector2(48, 22)), false, Color(0, 0, 0, 0.6 * alpha))
 	for edge: Vector2 in [Vector2(-1.5, 0), Vector2(1.5, 0), Vector2(0, -1.5), Vector2(0, 1.5)]:
 		_figures.draw_texture_rect(art, Rect2(rect.position + edge, rect.size), false, Color(0, 0, 0, 0.4 * alpha))
 	_figures.draw_texture_rect(art, rect, false, Color(1.3, 1.3, 1.3, alpha))
 	var colour: Color = colours.get(nation, Color("b5a780"))
 	_figures.draw_texture_rect(HORSE_COAT if horse else LINE_COAT, rect, false, Color(colour.lightened(0.25), alpha))
+
+
+# A standard in the nation's own colour, flying above its men: the two sides read apart at a glance.
+func _banner(anchor: Vector2, foot: Vector2, nation: String, alpha: float) -> void:
+	if alpha <= 0.0:
+		return
+	_at(anchor)
+	var colour: Color = colours.get(nation, Color("b5a780"))
+	var top := foot + Vector2(0, -66)
+	_figures.draw_line(foot, top, Color(0.1, 0.07, 0.03, alpha), 4.0, true)
+	_figures.draw_line(foot, top, Color(0.85, 0.68, 0.34, alpha), 2.0, true)
+	var cloth := PackedVector2Array([top])
+	for step in range(1, 7):
+		cloth.append(top + Vector2(step * 7.0, sin(time * 5.0 - step * 0.9) * step * 0.55))
+	for step in range(6, -1, -1):
+		cloth.append(top + Vector2(step * 7.0, 27.0 + sin(time * 5.0 - step * 0.9) * step * 0.55))
+	_figures.draw_colored_polygon(cloth, Color(colour.lightened(0.05), alpha))
+	cloth.append(top)
+	_figures.draw_polyline(cloth, Color(1.0, 0.92, 0.7, alpha), 2.0, true)
+	_figures.draw_circle(top, 3.0, Color(0.95, 0.8, 0.4, alpha))
 
 
 func _plate(anchor: Vector2, offset: Vector2, count: int, nation: String, edge: Color, alpha: float) -> void:

@@ -5,6 +5,9 @@ extends RefCounted
 const CLUSTER_GAP := 60.0  # map px: border pieces this close are one front
 const COLUMN_APART := 104.0  # screen px between marching columns
 const SHORTEST_FRONT := 8.0  # map px
+const MARCH_FROM := 150.0  # screen px: the longest march shown
+const FEET := [Vector2(0, 30), Vector2(-24, 38), Vector2(24, 38), Vector2(0, 8)]  # screen px round a group's centre
+const MERGE_WITHIN := 80.0  # screen px: columns closer than this would cover each other
 const FOCUS_MAX := Vector2(520, 300)  # map px: a longer front is shown around the enemy's biggest army
 
 
@@ -30,11 +33,8 @@ static func gather(view: Dictionary, war_id: String, map: Node) -> Dictionary:
 	var owner_of := {}  # sim province -> nation
 	for province: Variant in view.get("provinces", []):
 		owner_of[str(province.get("id", ""))] = str(province.get("owner", ""))
-	var owner_at := func(point: Vector2) -> String:
-		var id: int = map.picker.province_at(Vector2i(point))
-		return str(owner_of.get(map.sim_province_at(id), "")) if id > 0 else ""
 	var facts := {"war": war_id, "me": me, "enemy": str(attackers[0]), "others": attackers.size() - 1,
-		"lead": str(defenders[0]) == me, "owner_at": owner_at, "land_border": true,
+		"lead": str(defenders[0]) == me, "land_border": true,
 		"enemy_total": 0, "our_total": 0, "our_front": 0, "columns": [], "line": {}}
 	var theirs: Array = []  # enemy land stacks {at, count, cavalry}
 	var ours: Array = []
@@ -84,7 +84,9 @@ static func gather(view: Dictionary, war_id: String, map: Node) -> Dictionary:
 	for stack: Dictionary in ours:
 		if stack.at != Vector2.INF and focus.grow(70.0).has_point(stack.at):
 			facts.our_front += stack.count
-	facts.line = {"at": middle, "toward": toward, "count": facts.our_front}
+	facts.line = _stand(map, owner_of, [me], front, middle, -toward, zoom, [56.0, 70.0, 90.0], focus.get_center())
+	facts.line["toward"] = -facts.line.toward
+	facts.line["count"] = facts.our_front
 	if facts.land_border:
 		theirs.sort_custom(func(a: Dictionary, b: Dictionary) -> bool:
 			return a.at.distance_squared_to(middle) < b.at.distance_squared_to(middle))
@@ -93,13 +95,22 @@ static func gather(view: Dictionary, war_id: String, map: Node) -> Dictionary:
 		if axis.x < 0.0 or (absf(axis.x) < 0.01 and axis.y < 0.0):
 			axis = -axis
 		chosen.sort_custom(func(a: Dictionary, b: Dictionary) -> bool: return a.at.dot(axis) < b.at.dot(axis))
+		var taken: Array = []  # where earlier columns halt, map px
 		for index in chosen.size():
 			var aside := axis * (index - (chosen.size() - 1) * 0.5) * lerpf(COLUMN_APART, COLUMN_APART * 1.25, absf(axis.y)) / zoom
-			var at := _nearest_point(front, middle + aside)
-			if at.distance_to(middle + aside) > COLUMN_APART * 0.4 / zoom:
-				at = middle + aside  # a short front: still side by side
-			facts.columns.append({"at": at, "toward": toward,
-				"count": chosen[index].count, "cavalry": chosen[index].cavalry, "owner": chosen[index].owner})
+			var column := _stand(map, owner_of, attackers, front, middle + aside, toward, zoom, [58.0, 74.0, 96.0], focus.get_center(), taken)
+			var stop: Vector2 = column.at + column.toward * column.halt / zoom
+			var near := -1
+			for other in taken.size():
+				if ((taken[other] - stop) * zoom * Vector2(1.0, 0.7)).length() < MERGE_WITHIN:
+					near = other
+			if near >= 0:  # no room for both on this front: they march as one, under one number
+				facts.columns[near].count += chosen[index].count
+				facts.columns[near].cavalry = facts.columns[near].cavalry or chosen[index].cavalry
+				continue
+			taken.append(stop)
+			column.merge({"count": chosen[index].count, "cavalry": chosen[index].cavalry, "owner": chosen[index].owner})
+			facts.columns.append(column)
 	return facts
 
 
@@ -130,6 +141,52 @@ static func _along(line: PackedVector2Array, share: float) -> Vector2:
 			return line[index - 1].lerp(line[index], left / step)
 		left -= step
 	return line[-1]
+
+
+## A place to stand beside the frontier: {at (border point), toward (into `nations`' land), halt and from
+## (screen px from the border)}. The halt and the whole march are on their own land, never sea or a
+## neighbour: border points near `wanted` and directions near `ahead` are tried until one has the room.
+static func _stand(map: Node, owner_of: Dictionary, nations: Array, front: Array, wanted: Vector2,
+		ahead: Vector2, zoom: float, halts: Array, middle: Vector2, taken: Array = []) -> Dictionary:
+	var spots: Array = []  # frontier points, nearest the wanted place first
+	for chain: PackedVector2Array in front:
+		for index in range(1, chain.size()):
+			var steps := ceili(chain[index - 1].distance_to(chain[index]) * zoom / 30.0)
+			for step in steps:
+				spots.append(chain[index - 1].lerp(chain[index], (step + 0.5) / steps))
+	spots.sort_custom(func(a: Vector2, b: Vector2) -> bool: return a.distance_squared_to(wanted) < b.distance_squared_to(wanted))
+	var best := {"at": _nearest_point(front, wanted), "toward": ahead, "halt": halts[0], "from": halts[0]}
+	var score := -INF
+	for spot: Vector2 in spots.slice(0, 60):
+		for turn: float in [0.0, 30.0, -30.0, 60.0, -60.0, 90.0, -90.0, 130.0, -130.0, 180.0]:
+			var direction := ahead.rotated(deg_to_rad(turn))
+			for halt: float in halts:
+				var stop := spot + direction * halt / zoom
+				if not stands_on(map, owner_of, nations, stop, zoom):
+					continue
+				var reach := halt
+				while reach < MARCH_FROM and stands_on(map, owner_of, nations, spot + direction * (reach + 12.0) / zoom, zoom):
+					reach += 12.0
+				var crowd := 0.0
+				for other: Vector2 in taken:
+					crowd += maxf(0.0, COLUMN_APART - ((other - stop) * zoom * Vector2(1.0, 0.7)).length())
+				var dy := (stop.y - middle.y) * zoom  # keep banners on screen and plates above the bar
+				var hidden := maxf(0.0, -90.0 - dy) + maxf(0.0, dy - 70.0)
+				var value := minf(reach - halt, 60.0) - hidden * 4.0 - absf(turn) * 0.4 - spot.distance_to(wanted) * zoom * 0.5 - crowd * 3.0
+				if value > score:
+					score = value
+					best = {"at": spot, "toward": direction, "halt": halt, "from": reach}
+				break
+	return best
+
+
+## Whether a group centred on this map point has its feet on these nations' land.
+static func stands_on(map: Node, owner_of: Dictionary, nations: Array, point: Vector2, zoom: float) -> bool:
+	for foot: Vector2 in FEET:
+		var id: int = map.picker.province_at(Vector2i(point + foot / zoom))
+		if id <= 0 or not _owner(map, owner_of, id) in nations:
+			return false
+	return true
 
 
 static func _add_stack(stacks: Array, stack: Dictionary) -> void:
