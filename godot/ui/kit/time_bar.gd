@@ -51,6 +51,16 @@ func hold(open: bool) -> void:
 		sync()
 
 
+## War or danger: stop the clock, and do not let a closing panel or an answered card start it again.
+func stop() -> void:
+	var host := _host()
+	if host == null:
+		return
+	_resume = false
+	host.call("ClockStop")
+	sync()
+
+
 ## Mirrors the host clock. A card that resumes the clock behind an open panel is stopped again here.
 func sync() -> void:
 	var host := _host()

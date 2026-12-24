@@ -99,6 +99,7 @@ func _play() -> void:
 			sweeps += 1
 			await _sweep_pages()
 		_do_month_actions()
+		_host.call("ClockResume")  # war or a revolt stops the clock; a player presses Resume
 		var step: Dictionary = _shell.call("clock_step_now", 4.0)
 		if bool(step.get("advanced", false)) or bool(step.get("card", false)):
 			stuck = 0
