@@ -11,27 +11,25 @@ const TILE := 512.0  # map pixels per tile side
 const REACH := 64.0  # map px a tiled piece may stick out of its tile; larger pieces are always drawn
 const NAMES = preload("res://map/names.gd")
 const LOOK = preload("res://map/look.gd")
+const SEA_SHADER = preload("res://map/sea.gdshader")
 const FILL_SHADER = preload("res://map/fill.gdshader")
 const LINE_SHADER = preload("res://map/line.gdshader")
 const PROVINCE_NAME_DETAIL := 11.0  # as in the old game, province names wait for a closer view
-# Line layers, as line.gdshader numbers them.
-const GLOW := 0
-const LINES := 1
+const LINES := 1  # the line layer, as line.gdshader numbers it
 const NAME_MARGIN := 240.0  # screen px of names drawn beyond each edge, ready for a pan
 
 var fill_owner := PackedInt32Array()  # per province: owner index; write it, then call apply_owners()
 var fill_points: Array = []   # per province: PackedVector2Array of triangle corners
 var fill_meshes: Array = []   # per tile: ArrayMesh, or null
 var line_meshes: Array = []   # per tile: ArrayMesh, or null
-var glow_meshes: Array = []   # per tile: coasts only
 var tile_cols := 0
 var tile_rows := 0
 var palette: Array[Color] = []
 var selected := 0
 var line_scale := 1.0
 var labels: Array = []
-var relief: Texture2D
-var relief_size := Vector2.ZERO
+var terrain: Array[Texture2D] = []  # ground, sea; empty without them
+var map_size := Vector2.ZERO
 var labels_on := true  # off while zooming; names come back once the zoom settles
 var label_generation := 0
 var _names: Array = []
@@ -46,6 +44,7 @@ var _owner_texture: ImageTexture
 var _layers: Array[Node2D] = []
 var _materials := {}  # layer -> ShaderMaterial
 var _fill_material := ShaderMaterial.new()
+var _sea_material := ShaderMaterial.new()
 var _names_layer := Node2D.new()
 var _drawn_tiles: Array = []  # what the layers last drew, so a short pan redraws nothing
 var _drawn_at := Vector2.ZERO
@@ -118,6 +117,9 @@ func load_data(data: Dictionary, tags: Array = []) -> void:
 			extent = extent.max(corner)
 	tile_cols = int(ceil(extent.x / TILE)) + 1
 	tile_rows = int(ceil(extent.y / TILE)) + 1
+	var size: Array = data.get("size", [0, 0])
+	map_size = Vector2(size[0], size[1])
+	_load_terrain()
 	_build_fills(drawn)
 	_build_lines(data.get("edges", []), empty_id)
 	_owner_image = Image.create(empty_id + 1, 1, false, Image.FORMAT_R8)
@@ -129,6 +131,18 @@ func load_data(data: Dictionary, tags: Array = []) -> void:
 	_build_layers(ImageTexture.create_from_image(palette_image))
 	labels = data.get("labels", [])
 	apply_owners()
+
+
+func _load_terrain() -> void:
+	terrain.clear()
+	if map_size == Vector2.ZERO:
+		return
+	for name in ["ground", "sea"]:
+		var path := "res://map/generated/%s.png" % name
+		if not ResourceLoader.exists(path):
+			terrain.clear()
+			return
+		terrain.append(load(path))
 
 
 static func _area(outline: PackedVector2Array) -> float:
@@ -170,15 +184,12 @@ func _build_fills(drawn: Array) -> void:
 
 func _build_lines(edges: Array, _empty_id: int) -> void:
 	var all: Array = []
-	var coasts: Array = []
 	for _tile in tile_cols * tile_rows + 1:
 		all.append([[], [], []])  # vertices, uvs, colours
-		coasts.append([[], [], []])
 	for edge in edges:
 		var a := int(edge[0])
 		var b := int(edge[1])
 		var flat: Array = edge[2]
-		var coast := a == 0 or b == 0
 		var packed := float(a * 1024 + b)
 		for index in range(0, flat.size() - 2, 2):
 			var start := Vector2(flat[index], flat[index + 1])
@@ -188,13 +199,11 @@ func _build_lines(edges: Array, _empty_id: int) -> void:
 			var along := (end - start).normalized()
 			var direction := Color(along.x * 0.5 + 0.5, along.y * 0.5 + 0.5, 0.0, 1.0)
 			var tile := tile_cols * tile_rows if start.distance_to(end) > REACH * 2.0 else _tile_of((start + end) * 0.5)
-			for target in ([all[tile], coasts[tile]] if coast else [all[tile]]):
-				for corner in 4:
-					target[0].append(end if corner == 1 or corner == 3 else start)
-					target[1].append(Vector2(packed, corner))
-					target[2].append(direction)
+			for corner in 4:
+				all[tile][0].append(end if corner == 1 or corner == 3 else start)
+				all[tile][1].append(Vector2(packed, corner))
+				all[tile][2].append(direction)
 	line_meshes = _meshes(all)
-	glow_meshes = _meshes(coasts)
 
 
 func _meshes(tiles: Array) -> Array:
@@ -243,20 +252,31 @@ func _line_material(layer: int, colour: Color) -> ShaderMaterial:
 	return material
 
 
-# Bottom to top: shallows, land, relief, all borders and coasts in one pass, names.
+# Bottom to top: the sea, land, all borders and coasts in one pass, names.
 func _build_layers(palette_texture: ImageTexture) -> void:
 	for node in _layers:
 		node.queue_free()
 	_layers.clear()
-	_layer(_line_material(GLOW, LOOK.SEA_GLOW), _draw_meshes.bind(true))
+	_sea_material.shader = SEA_SHADER
+	if not terrain.is_empty():
+		for material: ShaderMaterial in [_sea_material, _fill_material]:
+			material.set_shader_parameter("sea_map", terrain[1])
+			material.set_shader_parameter("deep", LOOK.SEA)
+			material.set_shader_parameter("shallow", LOOK.SEA_SHALLOW)
+			material.set_shader_parameter("foam", LOOK.SEA_FOAM)
+	_layer(_sea_material, _draw_sea)
 	_fill_material.shader = FILL_SHADER
 	_fill_material.set_shader_parameter("owner_map", _owner_texture)
 	_fill_material.set_shader_parameter("palette_map", palette_texture)
 	_fill_material.set_shader_parameter("lighten", LOOK.SELECTED_LIGHTEN)
 	_fill_material.set_shader_parameter("selected", selected)
+	_fill_material.set_shader_parameter("terrain", 0.0 if terrain.is_empty() else 1.0)
+	if not terrain.is_empty():
+		_fill_material.set_shader_parameter("ground_map", terrain[0])
+		_fill_material.set_shader_parameter("map_size", map_size)
+		_fill_material.set_shader_parameter("ground_share", LOOK.GROUND_SHARE)
 	_layer(_fill_material, _draw_fills)
-	_layer(null, _draw_relief)
-	_layer(_line_material(LINES, LOOK.NATION_LINE), _draw_meshes.bind(false))
+	_layer(_line_material(LINES, LOOK.NATION_LINE), _draw_meshes)
 	_names_layer = _layer(null, _draw_labels)
 
 
@@ -303,13 +323,6 @@ func apply_owners() -> void:
 	_names_layer.queue_redraw()
 
 
-# Relief is a land-only overlay; it fades in as the player zooms past the fit view (GD4).
-func set_relief(texture: Texture2D, map_size: Vector2) -> void:
-	relief = texture
-	relief_size = map_size
-	_redraw()
-
-
 # Called when the zoom changes: lines and labels keep their size on screen.
 func set_zoom(zoom: float, fit: float = 1.0) -> void:
 	line_scale = 1.0 / maxf(zoom, 0.0001)
@@ -319,14 +332,12 @@ func set_zoom(zoom: float, fit: float = 1.0) -> void:
 	var province := LOOK.PROVINCE_WIDTH if detail >= LOOK.PROVINCE_LINES_FROM else 0.0
 	for layer: int in _materials:
 		var material: ShaderMaterial = _materials[layer]
-		material.set_shader_parameter("width", (LOOK.GLOW_WIDTH if layer == GLOW else LOOK.NATION_WIDTH) * thin)
+		material.set_shader_parameter("width", LOOK.NATION_WIDTH * thin)
 		material.set_shader_parameter("coast_width", LOOK.COAST_WIDTH * thin)
 		material.set_shader_parameter("province_width", province * thin)
 		material.set_shader_parameter("player_width", LOOK.PLAYER_WIDTH * thin)
 		material.set_shader_parameter("unit", line_scale)
 		material.set_shader_parameter("pixel", 1.0 / real)
-	if not _layers.is_empty():
-		_layers[0].visible = detail >= LOOK.GLOW_FROM  # the shallows cannot be seen on the world view
 	# Text is the costly part of a redraw, so hide it during a pinch and show it 0.15 s after.
 	labels_on = false
 	label_generation += 1
@@ -377,18 +388,16 @@ func _draw_fills(node: Node2D) -> void:
 			node.draw_mesh(fill_meshes[tile], null)
 
 
-func _draw_meshes(node: Node2D, coasts_only: bool) -> void:
-	var meshes := glow_meshes if coasts_only else line_meshes
+func _draw_meshes(node: Node2D) -> void:
+	var meshes := line_meshes
 	for tile in _tiles_on_screen():
 		if meshes[tile] != null:
 			node.draw_mesh(meshes[tile], null)
 
 
-func _draw_relief(node: Node2D) -> void:
-	if relief != null:
-		var fade := clampf((detail - 1.0) / 2.0, 0.0, 1.0)
-		if fade > 0.0:
-			node.draw_texture_rect(relief, Rect2(Vector2.ZERO, relief_size), false, Color(1, 1, 1, fade))
+func _draw_sea(node: Node2D) -> void:
+	if not terrain.is_empty():
+		node.draw_texture_rect(terrain[1], Rect2(Vector2.ZERO, map_size), false)
 
 
 # The names now on the map, in screen pixels from the map origin; the army badges keep clear of them.
