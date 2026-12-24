@@ -1,109 +1,150 @@
-# Interface design: Night atlas (owner approved, 23 Dec 2026)
+# Interface design: Night atlas (finished 24 Dec 2026)
 
-Ledger B610. The owner chose style "A. Night atlas" on a decision card after seeing three styles on the same screens.
-This file says how every screen and the map **look and are arranged**. It replaces the parchment copy of the old JS screens
-and the earlier glass pick for anything visual. The old JS game still says what each screen must **do**. Layout budgets
-in `docs/LANDSCAPE.md` and the screen proof rule in `docs/COORDINATION.md` §4 still apply.
+Ledger B610. The owner chose "A. Night atlas" on 23 Dec 2026 and then settled every detail in a ten-round review on
+23 and 24 Dec. This file says how every screen and the map **look, move and sound**. The old JS game still says what each
+screen must **do**. `docs/LANDSCAPE.md` and the screen proof rule in `docs/COORDINATION.md` §4 still apply.
 
-Units below are points at 915x412 (the Godot base viewport).
+Units are points at 915x412 (the Godot base viewport). Pictures are mock-ups with sample data: build each screen from real
+game data and leave out what the game does not have. Where a picture and this text differ, the text wins.
+Older pictures show a flat map; the map is now the terrain map in §6.
 
 ## 1. Rules
 
-1. The map stays on screen on every page except the title. There are no full-screen text pages.
+1. The map stays on screen on every page except the title and the nation choice. There are no full-screen text pages.
 2. One shell: everything that opens, opens in the same right-hand panel. Only a decision uses a centred card.
-3. One set of parts (§4). A screen never draws its own button, slider, card, tab or header.
+3. One set of parts (§5). A screen never draws its own button, slider, card, tab or header.
 4. Show numbers as tiles and bars with one short line of meaning. Never a list of plain text lines.
 5. A choice shows what it costs, what it wins and, where the game knows it, what the other side will do.
-6. Every control is at least 48 high and wide. The pictures show a few at 40 to 44: build those at 48.
+6. Every control is at least 48 high and wide. Where a picture shows a smaller one, build it at 48.
 7. No developer text on screen. All screen text goes through the string table.
+8. Army markers never look like buttons, and no flat person icon stands for an army (it reads as population).
 
-## 2. Colours and type
+## 2. Colours and lettering
+
+Navy and gold. Titles and nation names use Cinzel 700. Everything else uses Inter with tabular figures. Compact sizes:
+title 17, body 13 to 15, labels 12 (never smaller), big figure 18 to 22. Fonts and licences are in `public/fonts/`.
 
 | Token | Value | Use |
 |---|---|---|
-| `panel` | `#151d27` | panel, HUD chip, rail button, round map button |
-| `card` | `#1f2a37` | card, tile, tab strip inside a panel |
-| `card2` | `#283546` | secondary button, close button, slider − and + |
-| `line` | `#35455a` | borders, empty part of a bar or slider |
 | `ink` | `#f6efdc` | main text |
 | `mut` | `#aab6c4` | labels and explanations |
-| `acc` | `#e8b14c` | main button, selected tab, selected rail item, slider fill |
-| `accink` | `#1b1405` | text on `acc` |
+| `acc` | `#e8b14c` | slider fill, selected marks |
+| `accink` | `#1b1405` | text on gold |
+| `well` | `#202b39` | sunken card or tile inside a panel |
+| `line` | `#35455a` | empty part of a bar or slider |
 | `good` / `bad` | `#7fcf8a` / `#f08a7c` | gains and losses (always with a sign or word, not colour alone) |
 
-Titles and nation names: Cinzel 700. Everything else: Inter, with tabular figures. Sizes: title 17, body 13 to 15,
-labels 12 (never smaller), big figure 18 to 22. Corner radius: 14 panel, 10 card and button, round for circular buttons.
-Shadow under floating things: offset 0 6, blur 24, black 45%. Fonts and licences are in `public/fonts/`.
+## 3. Shape: heavy slab, glossy enamel
 
-## 3. Layout
+- **Floating boxes** (panel, nation chip, side buttons, Menu, speed bar, notice): radius 16, 1px border `#05080d`,
+  vertical gradient `#48597a` 0%, `#27354e` 40%, `#141d2c` 44%, `#202c41` 100%, 1px inner highlight white 28%,
+  solid underside 6px `#070b11`, soft shadow offset 0 12, blur 16, black 65%.
+- **Gold button**: gradient `#fff0c0` 0%, `#f0bf58` 46%, `#d99c2c` 50%, `#f4c768` 100%, text `#1b1405`, 1px inner
+  highlight, underside 5px `#6b4a10`.
+- **Navy button**: gradient `#7890b8` 0%, `#425678` 46%, `#2a3a56` 50%, `#3d5173` 100%, underside 5px `#080c12`.
+- **Pressed**: the button moves down by the underside depth (5), the underside goes, inset shadow 0 4 7 black 65%.
+- **Cards and tiles** inside a panel are sunken wells: `well`, radius 10, inset shadow, faint light bottom line.
+
+## 4. Layout
 
 | Thing | x, y, w, h | Notes |
 |---|---|---|
-| Nation chip | 8, 8, 236, 48 | flag, date, money, monthly change, rank. Opens Nation |
-| Rail | 8, 64 + 68 per item, 60x64 | Nation, Economy, Army, World, Reform. Selected item is filled `acc` |
-| Top right | 48x48, 8 apart | settings and saves, dispatches (with count), run time |
-| Map buttons | right edge, 48x48, 8 apart | zoom in, zoom out, capital, lens |
-| End month | 757, 350, 150, 54 | only when no panel is open |
+| Nation chip | 8, 8, ~384, 48 | flag, date, money, monthly change, people, army, rank. Tap the flag to centre the capital |
+| Side buttons | 8, 64 + 68 per item, ~64x64 | Nation, Economy, Army, World, Reform. A little wider than 60 so "Economy" fits |
+| Speed bar | 590, 8, 261, 48 | pause, 1x, 2x, 3x |
+| Menu | top right, 48x48 | one button: settings, saves, news with unread count, find |
 | Notice | 80, 356, 300, 48 | one at a time, only when something needs the player; a tap goes there |
-| Side panel | right edge 8 from the side, y 4 to 8, w 332 to 408 | header, tabs, cards, buttons pinned at the bottom |
-| Decision card | 128, 22, 660, 368 | picture left (232), text and choices right, map dimmed |
+| Side panel | 567, 8, 340, 396 | narrow, on the right; covers Menu while open |
+| "Time paused" | 400, 8 | replaces the speed bar while a panel is open |
+| Decision card | 128, 22, 660, 368 | picture left (232), choices stacked on the right, map dimmed |
 
-The panel is never wider than 408, so at least 55% of the screen stays map. (The budget picture is 422; build it at 408.)
-The notice takes the map screen's controls from about 15% to about 18% of the screen; measure it in the build.
+There are no zoom, capital or layer buttons and no End month button. Pinch and double-tap zoom. The map view follows the
+open page. The panel is never wider than 408, so at least 55% of the screen stays map.
 
-## 4. Shared parts
+**Time.** Months pass by themselves at the chosen speed. Time stops while any panel is open and resumes on close. It
+also pauses for decisions, war declared, attacks, revolts and running out of money. A daily clock stays post-1.0.
 
-Built once under `godot/ui/kit/`, used by every screen:
+**Touch.** One tap on a province opens its panel. Long press starts building. Crowded armies merge until zoomed in.
+
+## 5. Shared parts
+
+Built once under `godot/ui/kit/`; every look value lives in `kit/tokens.gd`.
 
 | Part | Behaviour |
 |---|---|
-| `theme` | the tokens above as one Godot theme |
-| `button` | primary (`acc`) and secondary (`card2`); pressed state follows its own shape; disabled says why on tap |
-| `tabs` | at most four, one selected |
-| `card`, `stat_tile` | tile = label, big figure, one short note |
+| `button` | gold (main) or navy (other); pressed as in §3; disabled says why on tap |
+| `tabs` | at most four; the chosen one is a raised gold key in a dark sunken tray ([picture](ui_design/tabs.jpg)) |
+| `card`, `stat_tile` | tile = label, big figure, one short note and a trend line ([picture](ui_design/tiles.jpg)) |
 | `bar` | 8 high, filled share, optional value text |
-| `slider` | label, value, effect and money line above; 48 − and + at the ends; dragging never scrolls the page |
+| `slider` | round handle with 48 minus and plus keys; effect and money line above ([picture](ui_design/sliders.jpg)) |
 | `panel_header` | icon or flag, title, one line under it, 48 close button |
-| `side_panel` | slides in from the right; contents scroll by finger; Android Back and close do the same |
-| `hud`, `rail` | §3 |
-| `decision_card` | every choice on screen without scrolling where it fits, effect chips under each choice |
-| `map_marker` | army counter and build price chip |
+| `side_panel` | slides in quickly (about 0.2 s); finger scroll; Android Back and close do the same |
+| `decision_card` | every choice visible without scrolling where it fits, effect chips under each |
+| `map_marker` | army figure with strength plate, capital star, build price tag |
 
-## 5. Map look
+A tile with no history shows no trend line. The simulation keeps yearly history only, for people, national income, rank
+and factories, for the player and 12 leading nations.
 
-Sea `#17242f` with a `#1f3140` band along coasts, coast line `#6c8798`. Nation fills are the nation colour mixed 22%
-toward `#22303c`; unowned land `#46515a`. Province lines `#10181f` 0.6 wide, national borders 2.2, the player's border
-gold `#ffd36b` 2. Selected province: white outline 3 and a 22% white wash. Nation names: Cinzel, cream, dark halo.
+## 6. Map
 
-## 6. Screens
+**Living terrain** ([picture](ui_design/map.jpg)). Sample recipe (mock-up, not game code):
 
-| Screen | Panel contents | Picture |
+- Land is 62% nation colour and 38% relief colour, shaded with hill shadows. Nation colours are vivid (not darkened).
+  Each nation has a soft inner glow of its own colour along its border.
+- Sea runs from deep `#0c2742` to shallow `#2f7a93` near land, with a pale coast glow `#7fc4cc` and a soft coast shadow.
+  This is the deep ocean blue the owner picked, now with depth.
+- National borders dark `#14100c`, province lines faint, the player's inner edge gold `#ffd766`.
+- Coasts and borders are true to life. Names are spaced Cinzel capitals with the nation's flag above
+  ([picture](ui_design/names.jpg); the number pills in that picture are old, figures replaced them).
+- Always shown: armies and capital stars. Buildings and railways only with the Economy page open.
+- Armies are painted line-infantry miniatures with a small strength plate ([picture](ui_design/figures.jpg)).
+  Versions for other nations are not made yet.
+- Relief source: Natural Earth rasters `NE1_50M_SR_W` and `SR_50M` (public domain).
+- **To check before building:** static map memory must stay within 80.25 MiB (4096) and 20.25 MiB (2048), and the
+  phone frame rate must hold.
+
+## 7. War on the map, motion and sound
+
+When war is declared ([picture](ui_design/war.jpg)), time stops and:
+
+1. The camera flies to the frontier in about two seconds.
+2. The frontier glows red and pulses.
+3. Enemy columns march toward it with dust and strength plates; your armies stand in their path.
+4. Guns flash and smoke drifts.
+5. A low bar shows the war's name, one line of the numbers, **Offer terms** and **Send armies**.
+
+Sound: war drums, cannon and distant explosions. Armies march on the map only for war and urgent warnings. Pages slide
+in quickly. Settings can switch off sound and the marching. Recordings and pictures: [list](ui_design/PROMPTS.md).
+
+## 8. Screens
+
+| Screen | What it holds | Picture |
 |---|---|---|
-| Map | chip, rail, map buttons, notice, End month | [map](ui_design/map.jpg) |
-| Title | map backdrop, name, Continue, New game, Load, Settings | [title](ui_design/title.jpg) |
-| Choose a nation | tap the map or a flag chip; nation panel with strengths, weaknesses, Play | [pick](ui_design/choose-nation.jpg) |
+| Title | painted soldiers on parade at the right; name and four buttons at the left | [title](ui_design/title.jpg) |
+| Choose a nation | wall of flags with All, Easy, Medium, Hard; nation panel and Play at the right | [pick](ui_design/nation-choice.jpg) |
+| First minutes | three guided steps, skippable | [guide](ui_design/guide.jpg) |
+| Later tips | a small bubble pointing at the thing, once | [tip](ui_design/tip.jpg) |
 | Province | tiles, output bar, Build here, All buildings, Raise troops | [province](ui_design/province.jpg) |
-| Economy | tabs Build, Markets, Trade. Build mode: price chips on provinces | [build](ui_design/build.jpg) |
-| Nation | tabs Summary, Taxes, Spending, Aims. Sliders | [budget](ui_design/budget.jpg) |
-| Army | tabs Armies, Navy, Recruit. Stances, odds, move arrow | [army](ui_design/army.jpg) |
-| World | the chosen nation: tabs Standing, Treaties, War | [nation](ui_design/another-nation.jpg) |
-| Reform | tabs Laws, Research, Government | [reform](ui_design/reform.jpg) |
-| Decision | centred card | [decision](ui_design/decision.jpg) |
+| Nation | up to three things to do, each with a button, above small tiles; tabs Summary, Taxes, Spending, Aims | [nation](ui_design/nation.jpg) |
+| Economy | tabs Build, Markets, Trade; many-place building uses price tags on the map (chosen = gold) | [build](ui_design/build.jpg) |
+| Army | a card for each front; the open card holds its orders | [army](ui_design/army.jpg) |
+| News | monthly newspaper (This month), with Letters and Your story tabs | [news](ui_design/news.jpg) |
+| World | the chosen nation: tabs Standing, Treaties, War (layout only) | [world](ui_design/another-nation.jpg) |
+| Reform | tabs Laws, Research, Government (layout only) | [reform](ui_design/reform.jpg) |
+| Decision | large centred card | [decision](ui_design/decision.jpg) |
 
-Not drawn yet: Markets, Trade, Research, Government, Ledger, News, Guide, Settings, saves, month summary, peace terms.
-They use the same panel and parts; draw them before building them.
+Not drawn yet: Markets, Trade, Research, Government, Ledger, Guide, Settings, saves, find, month summary, peace terms.
+They use the same panel and parts; draw them before building them. Attack and revolt warnings pause time (§4); their
+map scene is not designed yet.
 
-The pictures are sample data. Laws, odds, support shares and some money figures in them are invented for layout: build
-each screen from real game data and leave out what the game does not have.
+## 9. Build order
 
-## 7. Build order
-
-1. Shared parts and theme, with a sample page. Owner checks it on the phone.
-2. Map screen: map look, chip, rail, map buttons, notice, End month.
+1. Shared parts and theme.
+2. Map screen: terrain map, chip, side buttons, speed bar, Menu, notice.
 3. Province panel and building.
 4. Nation and Economy.
-5. Army and World.
-6. Reform.
-7. Title, nation choice, decision card, Settings.
+5. Army, News and the war scene.
+6. World and Reform.
+7. Title, nation choice, guide, tips, decision card, Settings.
 
-Each step is checked on the owner's phone before the next one.
+Each step is checked on the owner's phone before it counts as done.
