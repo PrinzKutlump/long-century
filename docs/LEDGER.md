@@ -628,3 +628,5 @@ Rules: docs/DEV_WORKFLOW.md section 'Feature ledger'. Done rows stay forever for
 | B610 | One coherent interface for the whole game in the Night atlas style the owner chose (23 Dec 2026): map always on screen, one side panel, one set of parts; spec docs/UI_DESIGN.md | unverified | from owner, decision card, 23 Dec 2026 (chose A. Night atlas) |  |
 | B601 | Game stutters. Map zoom is stutter and laggy. | unverified | from owner, project thread 23 Dec 2026 |  |
 | B613 | Night atlas map: bring the Godot map to the chosen look and fix its faults (owner card 23 Dec 2026) | unverified | from owner decision card, project thread 23 Dec 2026 |  |
+| B611 | Screen tests on GitHub really run: build the C# assembly before the headless GDScript tests and block only on new failures (known list in godot/tests/known_failing.txt) | unverified | from project thread, 23 Dec 2026 (owner's screen test fix request) |  |
+| B612 | Fix the five Godot headless tests that fail on main (build_mode, cheat, guide_news_ledger, new_game_host, title_settings) and empty godot/tests/known_failing.txt | unverified | from project thread, 23 Dec 2026 (checked on GitHub run 51383339032) |  |
