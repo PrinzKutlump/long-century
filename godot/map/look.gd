@@ -52,8 +52,15 @@ const SHADOW := Color(0, 0, 0, 0.45)
 
 const HOUSE := Color("#d9c79a")
 const HOUSE_PLANNED := Color("#98c3c5")
-const HOUSE_HALF := 3.0
-const HOUSES_FROM := 11.0
+const HOUSE_HALF := 5.0
+const HOUSES_FROM := 2.5  # houses and railways show only while the Economy page is open
+const STARS_FROM := 2.5
+const STAR_RADIUS := 7.0
+const STAR := Color("#ffd36b")
+const RAIL := Color("#eef2f7")
+const RAIL_BED := Color("#10141d")
+const RAIL_WIDTH := 2.0
+const COUNTER_EDGE_DARK := Color("#10141d")
 
 
 ## The colour a nation is painted, from its tag and its colour in the world data.

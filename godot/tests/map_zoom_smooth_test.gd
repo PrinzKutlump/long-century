@@ -36,6 +36,7 @@ func _run() -> void:
 	var map = MAP.instantiate()
 	map.set_campaign_view({"provinces": [{"id": "PAR", "factories": 2}]})
 	root.add_child(map)
+	map.set_buildings_shown(true)
 	map._zoom_at(Vector2(457, 206), map.fit_scale * 8.0 / map.zoom)
 	await create_timer(0.3).timeout
 	var key: String = map.land._names_key
