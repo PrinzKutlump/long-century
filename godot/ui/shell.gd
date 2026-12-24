@@ -236,7 +236,7 @@ func open_campaign_page(page: String) -> void:
 		_unread.count_in(_campaign_view, true)
 	if page == "guide":
 		_campaign_page.show_coach("over", int(_campaign_view.get("month", 0)))
-	elif page == "dispatches":
+	elif _campaign_page.has_signal("decision_requested"):
 		_campaign_page.decision_requested.connect(_show_campaign_decision)
 	if _campaign_page.has_signal("page_requested"):
 		_campaign_page.page_requested.connect(open_campaign_page)

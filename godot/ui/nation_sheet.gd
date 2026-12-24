@@ -11,13 +11,19 @@ const TABS = preload("res://ui/kit/tabs.gd")
 const SLIDER = preload("res://ui/kit/slider.gd")
 const ENGLISH = preload("res://ui/nation_sheet.en.translation")
 const FLAG = preload("res://ui/nation_flag.gd")
+const ALERTS = preload("res://ui/nation_alerts.gd")
+const THEME = preload("res://ui/kit/theme.gd")
 const CREDIT_MONTHS := 60
 const START_YEAR := 1836
 const TARIFF_MAX := 60  # percent; the sim also stops at the trade policy's own cap
 const TAX_KEYS := ["NATION_TAX_POOR", "NATION_TAX_MIDDLE", "NATION_TAX_RICH"]
 const SPENDING := ["edu", "adm", "soc", "mil"]
 
+signal page_requested(page: String)
+signal decision_requested
+
 var exec_command: Callable
+var _alerts: Array = []
 ## The shell keeps these two in place above the scrolling content (side_panel.pin).
 var pinned_header: Control
 var pinned_tabs: Control
@@ -82,15 +88,18 @@ func _render() -> void:
 	var shape := "none"
 	if not nation.is_empty():
 		var aims: Variant = _view.get("aims")
-		shape = "%s %s %s %s %s" % [_selected, routed, float(nation.get("debt", 0)) > 0,
+		_alerts = ALERTS.find(_view, self).slice(0, 3) if _selected == "summary" else []
+		shape = "%s %s %s %s %s %s" % [_selected, routed, float(nation.get("debt", 0)) > 0,
 			float(nation.get("noBorrow", 0)) > float(_view.get("month", 0)),
-			(aims as Array).size() if aims is Array else 0]
+			(aims as Array).size() if aims is Array else 0,
+			_alerts.map(func(row): return row["id"] + row["go"])]
 	var fresh := shape != _shape
 	_shape = shape
 	if fresh:
 		for child in _body.get_children():
 			_body.remove_child(child)
 			child.queue_free()
+	_body.add_theme_constant_override("separation", T.GAP - 2 if _selected == "summary" else T.GAP)
 	_render_header(nation)
 	if nation.is_empty():
 		if fresh:
@@ -125,6 +134,14 @@ func _render_header(nation: Dictionary) -> void:
 		return
 	_set_flag(nation)
 	var stats: Dictionary = nation.get("stat", {})
+	if _selected == "summary":  # the top box already shows the money and its monthly change
+		var rank := _player_rank()
+		var line := _lookup("GOV", nation.get("gov", ""))
+		if rank > 0:
+			line = tr("NATION_ROW") % [line, tr("NATION_RANK_SHORT") % _ordinal(rank)]
+		header.set_sub(line)
+		header.set_figure("", "", T.INK)
+		return
 	var net := float(stats.get("net", 0))
 	var income := float(stats.get("inc", 0))
 	header.set_sub(tr("NATION_IN_OUT") % [PARTS.money(income), PARTS.money(float(stats.get("exp", income - net)))])
@@ -142,13 +159,22 @@ func _set_flag(nation: Dictionary) -> void:
 
 
 func _summary(nation: Dictionary, stats: Dictionary, fresh: bool) -> void:
+	_needs(fresh)
+	# Trend lines only where the campaign keeps a history: yearly income and rank (none on the headline).
+	var trend: Dictionary = _view.get("trend", {})
+	_headline([
+		["Treasury", "NATION_TREASURY", PARTS.money(float(_view.get("treasury", 0)))],
+		["People", "NATION_PEOPLE", PARTS.people(float(stats.get("pop", 0)))],
+		["Debt", "NATION_DEBT", PARTS.money(float(nation.get("debt", 0)))],
+	])
+	if fresh:
+		_body.add_child(PARTS.label(tr("NATION_MORE"), "Muted", "More"))
 	var rank := _player_rank()
 	var rank_text := tr("NATION_RANK_UNAVAILABLE")
 	if rank > 0:
 		rank_text = tr("NATION_RANK_OF") % [_ordinal(rank), (_view.get("ledger", []) as Array).size()]
 	var tiles := [
 		["Rank", "NATION_RANK", rank_text], ["Prestige", "NATION_PRESTIGE", str(floori(float(nation.get("pres", 0)) + 0.5))],
-		["People", "NATION_PEOPLE", PARTS.people(float(stats.get("pop", 0)))],
 		["Literacy", "NATION_LITERACY", _percent(float(stats.get("lit", 0)))],
 		["AnnualIncome", "NATION_ANNUAL_INCOME", PARTS.money(float(stats.get("gdp", 0)) * 12.0)],
 		["Status", "NATION_STATUS", tr("NATION_CIVILIZED") if nation.get("civ", false) else tr("NATION_UNRECOGNIZED")],
@@ -159,11 +185,75 @@ func _summary(nation: Dictionary, stats: Dictionary, fresh: bool) -> void:
 		["WarExhaustion", "NATION_WAR_EXHAUSTION", tr("NATION_PART_OF") % [floori(float(nation.get("we", 0)) + 0.5), 100]],
 		["Infamy", "NATION_INFAMY", tr("NATION_DECIMAL_PART_OF") % [float(nation.get("infamy", 0)), 25]],
 	]
-	# Trend lines only where the campaign keeps a history: yearly people, income and rank.
-	var trend: Dictionary = _view.get("trend", {})
-	var lines := {"People": trend.get("pop", []), "AnnualIncome": trend.get("inc", []),
+	var lines := {"AnnualIncome": trend.get("inc", []),
 		"Rank": (trend.get("rank", []) as Array).map(func(place): return -float(place))}  # up is better
 	_tiles("Tiles", tiles, fresh, lines)
+
+
+## Up to three things to act on, each with a gold button that opens where it is done.
+func _needs(fresh: bool) -> void:
+	if fresh:
+		_body.add_child(PARTS.label(tr("NATION_NEEDS"), "Muted", "NeedsHeading"))
+		if _alerts.is_empty():
+			var calm := PARTS.card("Calm")
+			calm.theme_type_variation = "Well"
+			var words := PARTS.column(2)
+			calm.add_child(words)
+			words.add_child(PARTS.label(tr("NATION_CALM"), "", "CalmTitle", true))
+			words.add_child(PARTS.label(tr("NATION_CALM_WHY"), "Muted", "CalmWhy", true))
+			_body.add_child(calm)
+		for index in _alerts.size():
+			var card := PARTS.card("Need%d" % index)
+			# Slimmer than a stock card so three of them and the tiles fit without scrolling.
+			card.add_theme_stylebox_override("panel", _slim_well(3))
+			var line := PARTS.row()
+			card.add_child(line)
+			var words := PARTS.column(0)
+			words.alignment = BoxContainer.ALIGNMENT_CENTER
+			line.add_child(words)
+			words.add_child(PARTS.label("", "", "NeedTitle", true))
+			words.add_child(PARTS.label("", "Muted", "NeedDetail", true))
+			var button := PARTS.button(_alerts[index]["button"], "Primary", "Go%d" % index)
+			button.custom_minimum_size.x = 84
+			button.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+			button.pressed.connect(_go.bind(_alerts[index]["go"]))
+			line.add_child(button)
+			_body.add_child(card)
+	for index in _alerts.size():
+		var card := _body.get_node("Need%d" % index)
+		(card.find_child("NeedTitle", true, false) as Label).text = _alerts[index]["title"]
+		(card.find_child("NeedDetail", true, false) as Label).text = _alerts[index]["detail"]
+
+
+func _slim_well(margin: int) -> StyleBoxFlat:
+	var style := THEME.well()
+	style.content_margin_top = margin
+	style.content_margin_bottom = margin
+	return style
+
+
+func _go(target: String) -> void:
+	if target == "decision":
+		decision_requested.emit()
+	elif target == "spending":
+		(pinned_tabs as TABS).select(target)
+	else:
+		page_requested.emit(target)
+
+
+## Three small number tiles side by side.
+func _headline(rows: Array) -> void:
+	var line := _body.get_node_or_null("Headline") as HBoxContainer
+	if line == null:
+		line = PARTS.row()
+		line.name = "Headline"
+		_body.add_child(line)
+		for row: Array in rows:
+			var tile := PARTS.stat_tile(row[0], tr(row[1]), "")
+			tile.add_theme_stylebox_override("panel", _slim_well(5))
+			line.add_child(tile)
+	for row: Array in rows:
+		PARTS.set_tile(line.get_node(row[0] as String), row[2])
 
 
 func _taxes(nation: Dictionary, stats: Dictionary, fresh: bool) -> void:
