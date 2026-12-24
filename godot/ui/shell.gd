@@ -74,6 +74,8 @@ func _ready() -> void:
 		_map = map_scene.instantiate()
 		$Map/Viewport.add_child(_map)
 		_map.province_selected.connect(_on_province_selected)
+		if _map.has_signal("province_held"):  # long press starts building there
+			_map.province_held.connect(func(id: int): _open_build_for(str(_map.call("sim_province_at", id))))
 	_layout()
 
 ## The chip, the rail and the two round buttons at the top right.

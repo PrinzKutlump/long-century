@@ -46,6 +46,10 @@ func _run() -> void:
 		_check_sea_closes(shell, map)
 		_check_build_here(shell, map, view, land)
 	_check_economy_layers(shell, map)
+	if land.x != 0:
+		map.province_held.emit(land.x)
+		_expect(shell.get_node("Sheet").visible and shell.get("_group") == "economy", "long press did not open Build")
+		shell.call("set_sheet_open", false)
 	viewport.free()
 	_finish()
 
