@@ -28,7 +28,7 @@ var palette: Array[Color] = []
 var selected := 0
 var line_scale := 1.0
 var labels: Array = []
-var terrain: Array[Texture2D] = []  # ground, sea; empty without them
+var terrain: Array[Texture2D] = []  # ground, sea, shade; empty without them
 var map_size := Vector2.ZERO
 var labels_on := true  # off while zooming; names come back once the zoom settles
 var label_generation := 0
@@ -137,7 +137,7 @@ func _load_terrain() -> void:
 	terrain.clear()
 	if map_size == Vector2.ZERO:
 		return
-	for name in ["ground", "sea"]:
+	for name in ["ground", "sea", "shade"]:
 		var path := "res://map/generated/%s.png" % name
 		if not ResourceLoader.exists(path):
 			terrain.clear()
@@ -273,6 +273,7 @@ func _build_layers(palette_texture: ImageTexture) -> void:
 	_fill_material.set_shader_parameter("terrain", 0.0 if terrain.is_empty() else 1.0)
 	if not terrain.is_empty():
 		_fill_material.set_shader_parameter("ground_map", terrain[0])
+		_fill_material.set_shader_parameter("shade_map", terrain[2])
 		_fill_material.set_shader_parameter("map_size", map_size)
 		_fill_material.set_shader_parameter("ground_share", LOOK.GROUND_SHARE)
 	_layer(_fill_material, _draw_fills)

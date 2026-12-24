@@ -6,7 +6,8 @@ render_mode unshaded;
 
 uniform sampler2D owner_map : filter_nearest, repeat_disable;    // R8 per id: owner index / 255
 uniform sampler2D palette_map : filter_nearest, repeat_disable;  // one colour per owner index
-uniform sampler2D ground_map : filter_linear_mipmap, repeat_disable;  // RGB natural colour, A relief / 1.4
+uniform sampler2D ground_map : filter_linear_mipmap, repeat_disable;  // natural land colour
+uniform sampler2D shade_map : filter_linear_mipmap, repeat_disable;   // relief light and shadow / 1.4
 uniform vec2 map_size = vec2(4096.0, 2669.0);
 uniform float terrain = 0.0;       // 0 when there are no terrain pictures
 uniform float ground_share = 0.3;  // how much natural colour shows through the nation colour
@@ -39,8 +40,8 @@ void fragment() {
 		vec3 mask = texture(sea_map, at).rgb;
 		COLOR = vec4(mix(deep.rgb, shallow.rgb, mask.r) * mask.b * 1.2 + foam.rgb * mask.g * 0.45, 1.0);
 	} else {
-		vec4 ground = texture(ground_map, at);
-		vec3 laid = mix(paint.rgb, ground.rgb * 0.9, ground_share) * ground.a * 1.32;
+		vec3 ground = texture(ground_map, at).rgb;
+		vec3 laid = mix(paint.rgb, ground * 0.9, ground_share) * texture(shade_map, at).r * 1.32;
 		COLOR = vec4(mix(paint.rgb, laid, relief), 1.0);
 	}
 }

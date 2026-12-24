@@ -3,9 +3,10 @@
 Sources, both Natural Earth 1:50m (public domain), plate carree, in data/raw/geo/natural_earth/:
 ne1_50m.webp (Natural Earth I colour, reduced to 2048x1024) and sr_50m.webp (shaded relief).
 
-Writes two pictures on the map's Miller frame; map/fill.gdshader and map/sea.gdshader colour them:
-- ground.png 2048 wide: RGB the natural colour of the land (spread a little past the coasts), A the
-  mountain light and shadow, stored as factor / 1.4. One picture, so land needs one texture read.
+Writes three pictures on the map's Miller frame; map/fill.gdshader and map/sea.gdshader colour them:
+- shade.png  grey, 8192 wide (twice the map): mountain light and shadow, stored as factor / 1.4, and
+  compressed on the graphics chip (half a byte a pixel) so it stays sharp up close within memory.
+- ground.png 2048 wide: the natural colour of the land, spread a little past the coasts.
 - sea.png    1024 wide, three masks: R shallows, G coast glow, B grain and land shadow (factor / 1.2).
 """
 
@@ -18,6 +19,8 @@ from PIL import Image, ImageFilter
 RAW = Path(__file__).resolve().parents[2] / "data" / "raw" / "geo" / "natural_earth"
 SHADE_STRENGTH = 1.9
 GROUND_WIDTH = 2048
+SHADE_SIZE = (8192, 5336)  # both divisible by 4, as the compression needs
+STRIP = 512  # rows resampled at a time, to keep the bake's memory low
 SEA_WIDTH = 1024
 IMPORT = """[remap]
 
@@ -34,13 +37,15 @@ process/fix_alpha_border=false
 process/premult_alpha=false
 process/size_limit=0
 """
+PACKED = IMPORT.replace("compress/mode=0", "compress/mode=2")
 
 
-def sample(source, width, height, x_max, y_max, radius):
-    """Reads a lon/lat picture at every pixel of a width x height Miller frame."""
+def sample(source, width, height, x_max, y_max, radius, rows=None):
+    """Reads a lon/lat picture at the pixels of a width x height Miller frame (only `rows` if given)."""
     lon = (np.arange(width) + 0.5) / width * 2 * x_max - x_max
     lon = np.degrees(lon / radius)
-    y = y_max - (np.arange(height) + 0.5) / height * 2 * y_max
+    rows = np.arange(height) if rows is None else rows
+    y = y_max - (rows + 0.5) / height * 2 * y_max
     lat = np.degrees(2.5 * (np.arctan(np.exp(y / (1.25 * radius))) - math.pi / 4))
     u = np.clip((lon + 180) / 360 * source.shape[1] - 0.5, 0, source.shape[1] - 1.001)
     v = np.clip((90 - lat) / 180 * source.shape[0] - 0.5, 0, source.shape[0] - 1.001)
@@ -63,9 +68,9 @@ def blur(values, radius):
     return np.asarray(image.filter(ImageFilter.GaussianBlur(radius)), np.float32) / 255
 
 
-def save(out, name, values):
+def save(out, name, values, settings=IMPORT):
     Image.fromarray(np.clip(values, 0, 255).astype(np.uint8)).save(out / name)
-    (out / (name + ".import")).write_text(IMPORT)
+    (out / (name + ".import")).write_text(settings)
 
 
 def bake(out, land, x_max, y_max, radius):
@@ -79,11 +84,17 @@ def bake(out, land, x_max, y_max, radius):
         return np.asarray(mask, np.float32) / 255
 
     small = shrunk(GROUND_WIDTH)
-    # Reduce the sources to about the output's detail first, so sampling them does not speckle.
-    relief = Image.open(RAW / "sr_50m.webp").convert("L").resize((GROUND_WIDTH * 2, GROUND_WIDTH), Image.LANCZOS)
-    shade = sample(np.asarray(relief), GROUND_WIDTH, small.shape[0], x_max, y_max, radius)
-    factor = shade / max(float(np.median(shade[small > 0.5])), 1.0)
-    factor = np.clip(1 + (factor - 1) * SHADE_STRENGTH, 0.55, 1.4)
+    relief = np.asarray(Image.open(RAW / "sr_50m.webp").convert("L"))
+    wide, tall = SHADE_SIZE
+    shade = np.empty((tall, wide), np.uint8)
+    # The flat grey the source uses for level ground: light and shadow are measured from it.
+    flat = float(np.median(sample(relief, GROUND_WIDTH, small.shape[0], x_max, y_max, radius)[small > 0.5]))
+    for top in range(0, tall, STRIP):
+        rows = np.arange(top, min(top + STRIP, tall))
+        factor = sample(relief, wide, tall, x_max, y_max, radius, rows) / max(flat, 1.0)
+        shade[rows] = (np.clip(1 + (factor - 1) * SHADE_STRENGTH, 0.55, 1.4) / 1.4 * 255).astype(np.uint8)
+    crisp = Image.fromarray(shade).filter(ImageFilter.UnsharpMask(radius=2, percent=70, threshold=2))
+    save(out, "shade.png", np.asarray(crisp), PACKED)
 
     natural = np.asarray(Image.open(RAW / "ne1_50m.webp").convert("RGB"))
     ground = sample(natural, GROUND_WIDTH, small.shape[0], x_max, y_max, radius)
@@ -91,7 +102,7 @@ def bake(out, land, x_max, y_max, radius):
     spread = np.dstack([blur(ground[..., i] / 255 * small, 6) for i in range(3)]) * 255
     spread = spread / np.maximum(weight, 1 / 255)
     ground = np.where(small[..., None] > 0.99, ground, np.where(weight > 0.02, spread, ground))
-    save(out, "ground.png", np.dstack([ground, factor / 1.4 * 255]))
+    save(out, "ground.png", ground)
 
     sea = shrunk(SEA_WIDTH)
     scale = SEA_WIDTH / width

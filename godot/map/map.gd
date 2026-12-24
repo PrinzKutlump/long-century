@@ -137,9 +137,10 @@ func _ready() -> void:
 		for mesh: ArrayMesh in meshes:
 			if mesh != null:  # position, uv and colour per corner
 				static_map_bytes += mesh.surface_get_array_len(0) * (8 + 8 + 4)
-	for picture: Texture2D in land.terrain:  # a third more for the smaller copies (mipmaps)
-		var deep_bytes := 1 if picture.get_image().get_format() == Image.FORMAT_L8 else 4
-		static_map_bytes += picture.get_width() * picture.get_height() * deep_bytes * 4 / 3
+	for picture: Texture2D in land.terrain:  # the data holds the smaller copies too; RGB is stored as four bytes
+		var copy := picture.get_image()
+		var bytes := copy.get_data().size()
+		static_map_bytes += bytes * 4 / 3 if copy.get_format() == Image.FORMAT_RGB8 else bytes
 	get_viewport().size_changed.connect(_on_resize)
 	_fit()
 	_frame_player(opening)
