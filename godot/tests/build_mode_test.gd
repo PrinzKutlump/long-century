@@ -52,10 +52,9 @@ func _check_build_mode(target: Vector2i, text_scale: float) -> void:
 	_expect(mode._detail.text.contains("final bill follows the market"), "The estimate explains price changes")
 	_expect(commands.is_empty(), "Selection and review are read-only")
 	await process_frame
-	for child in mode.get_children():
-		if child is Button and child.visible:
-			_expect(child.size.y >= 44, "Button touch target meets the minimum")
-			_expect(Rect2(Vector2.ZERO, Vector2(target)).encloses(child.get_rect()), "Button %s at %s @ %s fits the viewport: %s" % [child.text, target, text_scale, child.get_rect()])
+	for child in _visible_buttons(mode):
+		_expect(child.size.y >= 44, "Button touch target meets the minimum")
+		_expect(Rect2(Vector2.ZERO, Vector2(target)).encloses(child.get_rect()), "Button %s at %s @ %s fits the viewport: %s" % [child.text, target, text_scale, child.get_rect()])
 	month += 1
 	mode.confirm_review()
 	_expect(commands.is_empty(), "A stale review requires confirmation again")
@@ -154,6 +153,16 @@ func _preview(project: String, provinces: Array[String]) -> Dictionary:
 		})
 	return {"month": month, "treasury": treasury, "orders": orders}
 
+
+
+## Buttons may sit in the flow containers, so every visible button below the panel counts.
+func _visible_buttons(node: Node) -> Array[Button]:
+	var found: Array[Button] = []
+	for child in node.get_children():
+		if child is Button and child.visible:
+			found.append(child)
+		found.append_array(_visible_buttons(child))
+	return found
 
 
 func _exec_command(order: Dictionary) -> Dictionary:
