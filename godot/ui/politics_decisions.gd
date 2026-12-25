@@ -79,7 +79,7 @@ func _government(politics: Dictionary, nation: Dictionary) -> void:
 	var voters := int(politics.get("govElect", 0)) > 0
 	var grid := GridContainer.new()
 	grid.name = "Parties"
-	grid.columns = 2
+	grid.columns = 1
 	grid.add_theme_constant_override("h_separation", T.GAP)
 	grid.add_theme_constant_override("v_separation", T.GAP)
 	grid.size_flags_horizontal = Control.SIZE_EXPAND_FILL
