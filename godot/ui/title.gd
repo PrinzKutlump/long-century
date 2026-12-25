@@ -11,6 +11,7 @@ const PARTS = preload("res://ui/kit/parts.gd")
 const T = preload("res://ui/kit/tokens.gd")
 const ART = preload("res://ui/title_art.gd")
 const SAVES = preload("res://ui/title_saves.gd")
+const SettingsStore = preload("res://ui/settings_store.gd")
 const COLUMN_W := 270.0
 const BUTTON_H := 48.0
 const TIP_KEYS := [
@@ -49,7 +50,7 @@ func _notification(what: int) -> void:
 func _ready() -> void:
 	get_tree().quit_on_go_back = false
 	TranslationServer.add_translation(ENGLISH)
-	theme = THEME.build()
+	SettingsStore.load_and_apply()
 	add_child(ART.new())
 	_column = Control.new()
 	_column.name = "Column"
@@ -69,6 +70,12 @@ func _ready() -> void:
 	var tip := _label("Tip", _pick_tip_key(), "Muted")
 	_column.add_child(tip)
 	resized.connect(_layout)
+	_apply_settings()
+
+
+## O9: the saved text size on the whole title, then a fresh layout for it.
+func _apply_settings() -> void:
+	theme = THEME.build(SettingsStore.font_size(T.SIZE_BODY))
 	_layout()
 
 
@@ -89,7 +96,7 @@ func _layout() -> void:
 		button.size = Vector2(COLUMN_W, BUTTON_H)
 		top += BUTTON_H + (4.0 if short else 7.0)
 	var tip := _column.get_node("Tip") as Label
-	tip.add_theme_font_size_override("font_size", 11 if short else 12)
+	tip.add_theme_font_size_override("font_size", SettingsStore.font_size(11 if short else 12))
 	tip.position = Vector2(left, top + 2.0)
 	var room := Vector2(minf(300.0 if short else 360.0, size.x - left - 8.0), 0)
 	tip.custom_minimum_size = room
@@ -234,3 +241,4 @@ func _close_settings() -> void:
 	if is_instance_valid(_settings):
 		_settings.queue_free()
 	_settings = null
+	_apply_settings()
