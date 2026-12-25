@@ -23,7 +23,7 @@ func _init(owner_shell: Control) -> void:
 func menu_button(key: String, action: Callable) -> Button:
 	var button := Button.new()
 	button.text = tr(key)
-	button.custom_minimum_size.y = 44
+	button.custom_minimum_size = Vector2(48, 48)
 	button.pressed.connect(action)
 	return button
 
@@ -59,6 +59,7 @@ func open_save_menu() -> void:
 	var menu := SaveMenu.new()
 	shell._campaign_page = menu
 	shell.sheet_host.add_child(menu)
+	shell.get_node("Sheet").reset(tr("UI_SAVE"))
 	menu.save_requested.connect(_on_save_requested)
 	menu.load_requested.connect(_on_load_requested)
 	menu.delete_requested.connect(_on_delete_requested)

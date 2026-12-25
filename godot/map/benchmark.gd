@@ -42,6 +42,7 @@ func _run() -> void:
 	if map.province_index.is_empty():
 		quit(1)
 		return
+	map.set_buildings_shown(true)  # the busiest case: the Economy page is open
 
 	if not args.is_empty():
 		var expected := 0

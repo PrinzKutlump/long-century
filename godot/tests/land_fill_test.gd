@@ -56,6 +56,7 @@ func _check_vector() -> void:
 	if typeof(parsed) != TYPE_DICTIONARY or not parsed.has("fills"):
 		_expect(false, "vector.json has no fills")
 		return
+	_check_outlines(parsed)
 	var checked := 0
 	var minimum := 1e9
 	var low: Array[String] = []
@@ -79,6 +80,20 @@ func _check_vector() -> void:
 			low.append("%d: %.3f" % [int(fill["o"]), share])
 	_expect(low.is_empty(), "provinces under 95%% filled: %d %s" % [low.size(), str(low.slice(0, 10))])
 	print("vector.json: %d provinces checked, lowest filled share %.4f" % [checked, minimum])
+
+
+# Every outline drawn (provinces, empty land, lakes) must fill; one that fails leaves a hole of sea.
+func _check_outlines(data: Dictionary) -> void:
+	var rings: Array = data.get("empty", []) + data.get("water", [])
+	for fill in data["fills"]:
+		rings += fill["rings"]
+	var broken := 0
+	for ring in rings:
+		var outline := Land._outline(ring)
+		var area := _polygon_area(outline)
+		if area > 1.0 and absf(_corner_area(Land.triangles_for(outline)) - area) > area * 0.02:
+			broken += 1
+	_expect(broken == 0, "%d of %d outlines do not fill" % [broken, rings.size()])
 
 
 func _polygon_area(outline: PackedVector2Array) -> float:

@@ -9,7 +9,7 @@ extends SceneTree
 const SHELL = preload("res://ui/shell.tscn")
 const ENGLISH = preload("res://ui/strings.en.translation")
 const FIXTURE := "res://tests/fixtures/campaign_view_seed7.json"
-const PAGES := ["dispatches", "guide", "news", "ledger"]
+const PAGES := ["dispatches", "guide", "news", "chronicle", "ledger"]
 const ROOTS := ["res://app", "res://ui", "res://map", "res://audio", "res://tests"]
 const FORBIDDEN := [
 	"HTTP" + "Client", "HTTP" + "Request", "Web" + "Socket", "Web" + "RTC",

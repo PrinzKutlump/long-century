@@ -7,6 +7,7 @@ const MIN_TOUCH := Vector2(44, 44)
 const MAX_GROUPS := 8
 const GOOD_KEYS := {"coffee": "UI_PROV_COFFEE", "gold": "UI_PROV_GOLD"}
 var _province: Dictionary = {}
+var _nation_names: Dictionary = {}
 var _name_label: Label
 var _meta: Label
 var _stats: VBoxContainer
@@ -43,6 +44,7 @@ func _ready() -> void:
 
 
 func show_province(view: Dictionary, province_id: String) -> bool:
+	_nation_names = view.get("nationNames", {})
 	var entries: Variant = view.get("provinces")
 	if entries is Array:
 		for entry: Variant in entries:
@@ -82,6 +84,8 @@ func _add_row(key: String, label_key: String, value: String, rows: Array) -> voi
 	button.name = "Stat" + key
 	button.text = text
 	button.alignment = HORIZONTAL_ALIGNMENT_LEFT
+	# Owner (23 Dec 2026): facts with a breakdown look like text, not buttons. The tap target stays.
+	button.flat = true
 	button.custom_minimum_size = MIN_TOUCH
 	button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	button.pressed.connect(_open_breakdown.bind(tr(label_key), rows, button))
@@ -113,7 +117,7 @@ func _meta_text() -> String:
 	var parts: Array[String] = []
 	var owner_tag := "" if _province.get("owner") == null else str(_province.get("owner"))
 	if not owner_tag.is_empty():
-		var owner_text := owner_tag
+		var owner_text: String = str(_nation_names.get(owner_tag, owner_tag))
 		if roundi(float(_province.get("colony", 0.0))) == 0:
 			owner_text += " " + tr("UI_PROV_COLONY")
 		parts.append(owner_text)
@@ -123,7 +127,7 @@ func _meta_text() -> String:
 		parts.append(tr("UI_PROV_UNCLAIMED"))
 	var controller := "" if _province.get("controller") == null else str(_province.get("controller"))
 	if not controller.is_empty() and controller != owner_tag:
-		parts.append(tr("UI_PROV_OCCUPIED") % controller)
+		parts.append(tr("UI_PROV_OCCUPIED") % str(_nation_names.get(controller, controller)))
 	if bool(_province.get("sea", false)):
 		parts.append(tr("UI_PROV_COASTAL"))
 	return " · ".join(PackedStringArray(parts))

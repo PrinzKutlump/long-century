@@ -71,7 +71,7 @@ GN_FIGURE_K,%s thousand
 GN_FIGURE_MONEY,£%s
 GN_FIGURE_PERCENT,%s%%
 GN_COACH_OVER,Start here
-GN_COACH_OVER_BODY,"Red and gold strips are warnings; tap one to fix it. The minister's brief below suggests what to do next, with odds. Press End month when you are ready."
+GN_COACH_OVER_BODY,"Tap a button on the left to open a page. Time stops while a page is open. Close it, then the Pause key starts and stops the months, and 1x, 2x and 3x set how fast they pass."
 GN_COACH_NEWS,Your letters
 GN_COACH_NEWS_BODY,"Anything that needs an answer appears here as a sealed decree. The game waits until you decide. Other news, such as wars and finished works, is filed below."
 GN_COACH_NAT,Keep the books
@@ -82,9 +82,9 @@ GN_COACH_MIL,Give each theatre its orders
 GN_COACH_MIL_BODY,"Your brigades form one theatre in each region. At war, choose a stance for every theatre; the minister's advice on its card gives the odds and the losses to expect. The button on the map finds the next theatre that needs orders."
 GN_COACH_DIP,Weigh the odds
 GN_COACH_DIP_BODY,"Pick a cause for war, then read the odds and what rivals will do before declaring. Every land grab raises infamy; at 25 the powers may band together."
-GN_GUIDE_OVER,The Overview
-GN_GUIDE_OVER_BODY,"Alerts come first: red needs you now, gold soon. Tap one to go where it can be fixed. Below are the minister's brief, the nation's vital figures, rivals, wars, the budget and your goals. Tap any figure marked i to see what makes it up."
-GN_GUIDE_OVER_ACTION,Go to the Overview
+GN_GUIDE_OVER,"Your nation"
+GN_GUIDE_OVER_BODY,"The Nation page shows what needs you now, each with a button, and your main figures. Tap your flag at the top to centre the map on your capital."
+GN_GUIDE_OVER_ACTION,"Open Nation"
 GN_GUIDE_ECO,Economy
 GN_GUIDE_ECO_BODY,"Mills turn raw goods into dearer ones. Build where a good is short and its price is above its 1836 level. Railways lift output and the supply limit. Keep the treasury positive: raise taxes before you cut education. The Economy page shows prices, trade and works under way."
 GN_GUIDE_ECO_ACTION,Open Economy
@@ -103,9 +103,9 @@ GN_GUIDE_POL_ACTION,Open Politics
 GN_GUIDE_TECH,Research
 GN_GUIDE_TECH_BODY,"Scholars master one technology at a time. Methods for mills, better guns and ships, and trade tools all come from here. Choose studies that match your needs: a nation with mills wants modern methods; one at war wants arms."
 GN_GUIDE_TECH_ACTION,Open Research
-GN_GUIDE_NEWS,Dispatches and goals
-GN_GUIDE_NEWS_BODY,"Dispatches collects letters that matter: events that need your seal, wars, peace, finished works and open decisions. Goals on the Overview score your reign: some are historical, some are for any nation."
-GN_GUIDE_NEWS_ACTION,Open Dispatches
+GN_GUIDE_NEWS,News and goals
+GN_GUIDE_NEWS_BODY,"News in the Menu holds the monthly paper, the letters that need your answer and your own story."
+GN_GUIDE_NEWS_ACTION,Open News
 GN_ASCENDING,Low to high
 GN_DESCENDING,High to low
 TRADE_TITLE,Trade
@@ -278,17 +278,28 @@ PLAY3_MONTH_11,November
 PLAY3_MONTH_12,December
 PLAY3_CHOICE_UNAVAILABLE,That choice is no longer available.
 PLAY3_DECISION_WAITING,Decision waiting
-NP_TITLE,Choose a nation
-NP_SUGGESTED,Suggested first game
+NP_TITLE,Choose your nation
 NP_FILTER_ALL,All
-NP_FILTER_GREAT,Great Powers
-NP_FILTER_OTHERS,Others
-NP_ROW,%s · %s · %d provinces
-NP_PEOPLE_M,%s million people
-NP_PEOPLE_K,%s thousand people
-NP_START,Start
-NP_BACK,Back
-NP_START_WHY,Choose a nation first.
+NP_EASY,Easy
+NP_MEDIUM,Medium
+NP_HARD,Hard
+NP_GREAT,Great power
+NP_SMALLER,Smaller power
+NP_OLD_STATE,Old-style state
+NP_PLAY,Play %s
+NP_PEOPLE_TOP,%s most people
+NP_ARMY_TOP,%s largest army
+NP_INDUSTRY_TOP,%s in industry
+NP_SCHOOL_TOP,%s in schooling
+NP_PEOPLE_FIRST,Most people in the world
+NP_ARMY_FIRST,Largest army in the world
+NP_INDUSTRY_FIRST,Leads the world in industry
+NP_SCHOOL_FIRST,Leads the world in schooling
+NP_SMALL_REALM,"A small realm, quick to manage"
+NP_UNMODERN,Has yet to modernise
+NP_NO_FACTORIES,No factories yet
+NP_FEW_READ,Few people can read
+NP_WEAK,Little weight in the world
 CRASH_SETTINGS,Send crash reports
 GN_NATION,Nation
 GN_MILITARY,Military
@@ -328,9 +339,136 @@ UI_SEND_HOME,Send home
 UI_SAVE,Save
 UI_MAIN_MENU,Main menu
 UI_CONTINUE,Continue
-UI_CONTINUE_INFO,Continue: %s %d
+UI_CONTINUE_INFO,"Continue · %s, %d"
+UI_LOAD_GAME,Load a saved game
+UI_LOAD_NONE,No saved games yet.
+UI_LOAD_ROW,"%s · %s, %d"
+UI_LOAD_AUTO,Autosave
+UI_LOAD_SLOT,Save %s
+UI_LOAD_BROKEN,This save cannot be read.
 UI_SAVE_DONE,Saved.
 UI_SAVE_FAILED,Save failed.
 UI_SAVE_DELETED,Save deleted.
 UI_SAVE_CONFIRM_LOAD,Press Load again to load this save.
 UI_SAVE_CONFIRM_DELETE,Press Del again to delete this save.
+UI_RAIL_NATION,Nation
+UI_RAIL_ECONOMY,Economy
+UI_RAIL_ARMY,Army
+UI_RAIL_WORLD,World
+UI_RAIL_REFORM,Reform
+UI_RANK,Rank
+UI_PEOPLE,People
+UI_ARMY,Army
+UI_TIME_PAUSED,Ⅱ  Time paused
+UI_PARTS_SAMPLE,Parts sample (test)
+UI_TAB_MARKETS,Markets
+UI_TAB_LAWS,Laws
+UI_PROVINCE,Province
+NEWS_TAB_MONTH,This month
+NEWS_TAB_LETTERS,Letters
+NEWS_TAB_STORY,Your story
+NEWS_MASTHEAD,The %s Gazette
+NEWS_QUIET,A quiet month
+NEWS_QUIET_BODY,No news of note has reached the capital.
+NEWS_AT_WAR,We are at war with %s.
+NEWS_MARKETS,Markets
+NEWS_DEARER,"The price of %s is up %d%% %s."
+NEWS_CHEAPER,"The price of %s is down %d%% %s."
+NEWS_SINCE_MONTH,on last month
+NEWS_SINCE_START,since 1836
+NEWS_PRICES_STEADY,Prices are steady.
+NEWS_CAT_WAR,War
+NEWS_CAT_DIPLOMACY,Abroad
+NEWS_CAT_POLITICS,Politics
+NEWS_CAT_ECONOMY,Works and money
+NEWS_CAT_SCIENCE,Learning
+NEWS_WAITING,WAITING FOR YOUR ANSWER
+NEWS_GAME_WAITS,time waits for you
+NEWS_ANSWER,Read and answer
+NEWS_NO_LETTERS,No letters are waiting for your answer.
+NEWS_EARLIER,EARLIER
+NEWS_NO_STORY,Your story has not begun. Your decisions and deeds will be written here.
+NEWS_YOU_CHOSE,you chose: %s
+NEWS_LAST_HEARD,Last heard %s
+PLACES_TITLE,Build in many places
+PLACES_TREASURY,Treasury %s
+PLACES_FARM,Farm
+PLACES_MORE,More
+PLACES_HINT,Tap the price tags on the map to choose. Gold tags are chosen.
+PLACES_NONE,Nowhere can take this now.
+PLACES_NOT_OURS,Only in provinces we hold.
+PLACES_CHOSEN,Chosen
+PLACES_COST,Cost
+PLACES_WORTH,Worth
+PLACES_ONE,province
+PLACES_MANY,provinces
+PLACES_OF,of %s
+PLACES_MONTH,"a month, est."
+PLACES_NO_VALUE,not priced
+PLACES_NOTE,"Gain: %s. The game puts no money value on it. Cost at today's prices."
+PLACES_CROPS,Crops
+PLACES_CROPS_NOTE,"Extra harvest sold by farmers. The treasury only gets a small part, as tax. Cost at today's prices."
+PLACES_RAIL_NOTE,The game puts no money value on a railway. Cost at today's prices.
+PLACES_SLOTS,Only %d can start now; the rest wait in the queue.
+PLACES_TOO_DEAR,This is more than the treasury holds.
+PLACES_CLEAR,Clear
+PLACES_BUILD,Build
+PLACES_BUILD_N,Build %d · %s
+PLACES_DONE,Started %d.
+PLACES_QUEUED,Queued %d.
+PLACES_CLUSTER,%d places
+PLACES_CLUSTER_CHOSEN,✓ %d of %d
+FS_STEP,"Step %d of %d: %s"
+FS_COUNT,"%d of %d"
+FS_SKIP,"Skip the guide"
+FS_GOT_IT,"Got it"
+FS_STEP_1,"build something"
+FS_STEP_2,"study something"
+FS_STEP_3,"start the clock"
+FS_BUILD_OPEN,"Tap Economy to choose something to build."
+FS_BUILD_TAB,"Tap Build."
+FS_BUILD_PICK,"Tap a price tag to choose a place. The buttons in the panel change what you build."
+FS_BUILD_FIND,"Move the map until you see a price tag, then tap it."
+FS_BUILD_PAY,"Tap the Build button to pay for it."
+FS_STUDY_OPEN,"Tap Reform. Research is kept there."
+FS_STUDY_TAB,"Tap Research."
+FS_STUDY_PICK,"Tap Start to begin a study. Your scholars work on one at a time."
+FS_TIME_CLOSE,"Close this page. Time stands still while a page is open."
+FS_TIME_START,"Tap 1x to let the months pass. The Pause key stops and starts time."
+FS_TIP_PAUSED,"Time waits for you"
+FS_TIP_PAUSED_BODY,"No months pass while a page is open, so take as long as you like."
+FS_TIP_FRONT,"Fronts"
+FS_TIP_FRONT_BODY,"Each card is one front. Tap a card to see its orders."
+FS_TIP_MENU,"You have news"
+FS_TIP_MENU_BODY,"New letters and reports wait for you in the Menu, under News."
+FS_TIP_ARMY,"Your army"
+FS_TIP_ARMY_BODY,"The number counts its brigades. Give your armies orders on the Army page."
+FS_TIP_FLAG,"Lost on the map?"
+FS_TIP_FLAG_BODY,"Tap your flag to jump back to your capital."
+UI_STOP_HEAD,Time stopped
+UI_STOP_RESUME,▶  Resume
+UI_STOP_WAR,War declared
+UI_STOP_WAR_WHY,%s has declared war on us.
+UI_STOP_ATTACK,We are attacked
+UI_STOP_ATTACK_WHY,Troops of %s are in %s.
+UI_STOP_ATTACK_MANY,Troops of %s are in %d of our provinces.
+UI_STOP_REVOLT,Revolt
+UI_STOP_REVOLT_WHY,Rebels have risen in %s.
+UI_STOP_REVOLT_MANY,Rebels have risen in %d provinces.
+UI_STOP_MONEY,Money is running out
+UI_STOP_MONEY_WHY,The treasury lasts %d months at this rate.
+UI_STOP_MONEY_ONE,The treasury lasts one month at this rate.
+UI_STOP_MONEY_NONE,The treasury is empty and we are losing money.
+WAR_NAME,War with %s
+WAR_NAME_MANY,War with %s and %d more
+WAR_NUMBERS,%s has %d brigades.
+WAR_NUMBERS_ONE,%s has %d brigade.
+WAR_OURS_FRONT,You have %d on this front.
+WAR_OURS_SEA,"No shared land border. Your armies number %d."
+WAR_OFFER,Offer terms
+WAR_SEND,Send armies
+WAR_LATER,Later
+WAR_OFFER_WHY,"Offer white peace: the war ends on the old borders, with nothing won or lost."
+WAR_OFFER_NOW,Offer peace
+WAR_BACK,Back
+WAR_DONE,Done

@@ -3,6 +3,5 @@
 # Remove a name once its test passes; add a name only with a reason in the PR.
 build_mode_test.gd
 cheat_test.gd
-guide_news_ledger_test.gd
 new_game_host_test.gd
 title_settings_test.gd

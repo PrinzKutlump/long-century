@@ -1,3 +1,4 @@
+using System.Linq;
 #nullable enable
 using System;
 using System.Collections.Generic;
@@ -26,6 +27,20 @@ internal static class CampaignViewSheets
         view["research"] = ResearchBlock(state, country);
         view["construction"] = ConstructionBlock(state, country);
         view["military"] = MilitaryBlock(state, country);
+        view["army"] = Theatre.ArmySummary(state, country);
+        view["trend"] = TrendBlock(state, player);
+    }
+
+    /// <summary>The player's yearly history (Money.HistYear) for the trend lines on number tiles; gaps left out.</summary>
+    private static JsObject TrendBlock(State state, string player)
+    {
+        var trend = new JsObject();
+        if (state.G.Get("hist") is not JsObject hist || hist.Get("n") is not JsObject nations
+            || nations.Get(player) is not JsObject mine) return trend;
+        foreach (var key in new[] { "pop", "inc", "rank" })
+            if (mine.Get(key) is List<object?> series)
+                trend[key] = series.Where(value => value is not null).ToList();
+        return trend;
     }
 
     private static JsObject PoliticsBlock(State state, JsObject country)

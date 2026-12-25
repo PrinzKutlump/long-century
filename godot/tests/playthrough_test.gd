@@ -59,9 +59,13 @@ func _run() -> void:
 		_finish()
 		return
 	_shell.set_process(false)
+	for i in 3:
+		await process_frame  # the first-game guide appears; a player who knows the game skips it
+	var skip := _shell.find_child("BubbleButton", true, false) as Button
+	if skip != null and skip.is_visible_in_tree():
+		skip.pressed.emit()
 	_press(_shell, "SpeedBar/Speed3")
-	_press(_shell, "SpeedBar/Pause")
-	_expect(not bool(_host.call("ClockState").get("paused", true)), "Pause did not resume the clock")
+	_expect(not bool(_host.call("ClockState").get("paused", true)), "a speed tap did not start the clock")
 	_expect(_month() == 0, "a new Ottoman game did not start in January 1836")
 	_save_shot(0)
 	await _play()
@@ -94,6 +98,7 @@ func _play() -> void:
 			sweeps += 1
 			await _sweep_pages()
 		_do_month_actions()
+		_host.call("ClockResume")  # war or a revolt stops the clock; a player presses Resume
 		var step: Dictionary = _shell.call("clock_step_now", 4.0)
 		if bool(step.get("advanced", false)) or bool(step.get("card", false)):
 			stuck = 0
@@ -129,7 +134,7 @@ func _once(key: String, action: Callable) -> void:
 func _change_tax() -> void:
 	if not _show_page("nat"):
 		return
-	_press(_shell.get("sheet_host"), "Budget")
+	_press(_shell, "Taxes")
 	_press(_shell.get("sheet_host"), "TaxRate0Plus")
 
 
@@ -260,20 +265,25 @@ func _open_card() -> Node:
 
 func _show_page(page: String) -> bool:
 	_close_sheet()
-	if not _show_page_menu():
+	if page in PAGE_TABLE.MENU:
+		return _show_page_menu() and _press_text(_shell.get("sheet_host"), tr(PAGE_TABLE.PAGES[page]["label"]))
+	var group: String = PAGE_TABLE.group_of(page)
+	if not _press(_shell, "Rail/" + group.capitalize()):
 		return false
-	return _press_text(_shell.get("sheet_host"), tr(PAGE_TABLE.PAGES[page]["label"]))
+	if page == PAGE_TABLE.GROUPS[group][0]:
+		return true
+	return _press(_shell, "Tab_" + page)
 
 
 func _show_page_menu() -> bool:
 	_close_sheet()
-	return _press(_shell, "Rail/Menu")
+	return _press(_shell, "TopRight/Menu")
 
 
 func _close_sheet() -> void:
 	var sheet := _shell.get_node_or_null("Sheet") as Control
 	if sheet != null and sheet.visible:
-		_press(_shell, "Sheet/Body/Close")
+		_press(_shell, "Sheet/Body/Header/Close")
 
 
 func _press(node: Node, path: String) -> bool:
@@ -290,7 +300,7 @@ func _press(node: Node, path: String) -> bool:
 
 
 func _press_text(node: Node, text: String) -> bool:
-	var button := _find_button(node, func(b: Button) -> bool: return b.text == text and b.is_visible_in_tree())
+	var button := _find_button(node, func(b: Button) -> bool: return (b.text == text or b.text.begins_with(text + " (")) and b.is_visible_in_tree())
 	if button == null or button.disabled:
 		_fail("no enabled button reads '%s'" % text)
 		return false

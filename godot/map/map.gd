@@ -1,40 +1,54 @@
 extends Node2D
 
 signal province_selected(id: int)
+## Round 7c: a finger held still on a province (the shell starts building there).
+signal province_held(id: int)
 
 const Picker = preload("res://map/picker.gd")
 const LAND = preload("res://map/land.gd")
 const TINT_LAYER = preload("res://map/tint_layer.gd")
 const BUILDINGS = preload("res://map/buildings.gd")
+const PRICE_TAGS = preload("res://map/price_tags.gd")
+const HOLD_SECONDS := 0.5
 const UNITS = preload("res://map/units.gd")
-const OVERVIEW_SHADER = preload("res://map/overview.gdshader")
+const STARS = preload("res://map/stars.gd")
+const LOOK = preload("res://map/look.gd")
 const MAP_DIR = "res://map/generated/"
 const TAP_SLOP = 12.0
 const MAX_ZOOM = 24.0  # GD4: doubled after the 3,000-province stress test (needs about 24x)
-const OVERVIEW_DETAIL := 3.0  # below this zoom (x fit) the coloured overview stands in for vector land
+const DOUBLE_TAP_MS := 300
+const DOUBLE_TAP_REACH := 40.0  # screen px between the two taps
+const DOUBLE_TAP_ZOOM := 2.0
+const OPENING_ZOOM := 6.5  # zoom (x whole world) a campaign opens at, over the player's land
 
 var picker := Picker.new()
 var province_index: Array
 var static_map_bytes := 0
+var border_edges: Array = []  # [shape, shape, points]: the war scene glows along these
 var _owner_by_tag := {}
 var _unowned := 0
 var _shapes_by_sim := {}
 var _owners_ready := false
 var _batch_owners := false
 var _batch_fill := PackedInt32Array()
-var _overview_dirty := false
+var _tags: Array = []
+var _capitals := {}
+var _tap_at := Vector2.ZERO
+var _tap_time := -DOUBLE_TAP_MS
+var _press := 0  # counts presses, so a hold timer knows whether its press is still down
+var _held := false
+var _player_tag := ""
+var _framed := false
+var _inset_left := 0.0
+var _inset_right := 0.0
 
 var map_rect := ColorRect.new()
 var land := LAND.new()
 var buildings := BUILDINGS.new()
 var units := UNITS.new()
+var stars := STARS.new()
+var price_tags := PRICE_TAGS.new()  # B620: build prices, shown by the Build page
 var _pending_campaign_view: Dictionary
-# Overview (below 3x zoom): ID picture coloured on screen from the owner table (overview.gdshader).
-var overview := ColorRect.new()
-var overview_material: ShaderMaterial
-var overview_owner_image: Image
-var overview_owner_texture: ImageTexture
-var overview_ready := false
 var tint := TINT_LAYER.new()
 var tint_ready := false
 var touches := {}
@@ -45,6 +59,7 @@ var zoom := 1.0
 var fit_scale := 1.0
 var last_screen := Vector2.ZERO
 # Test-build readout for the A56 phone test (GD5): selected province and frame rate.
+const SHOW_READOUT := false
 var readout := Label.new()
 var selected_tag := ""
 var worst_frame_ms := 0.0
@@ -67,21 +82,46 @@ func _ready() -> void:
 		push_error("Bake the vector map with godot/map/bake_shapes.py before importing the project.")
 		return
 
-	map_rect.color = Color.html(vector.palette[0])
+	map_rect.color = LOOK.SEA
 	map_rect.size = Vector2(picker.size)
 	map_rect.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	# The sea is the clear colour, so it also fills the screen beside the map; drawing it again costs a frame.
+	RenderingServer.set_default_clear_color(map_rect.color)
+	map_rect.self_modulate.a = 0.0
 	add_child(map_rect)
-	# The overview goes in first, so the vector land and its lines draw over it.
-	_build_overview(metadata.palette)
 	map_rect.add_child(land)
-	land.load_data(vector)
+	_tags = metadata.get("owner_tags", [])
+	_capitals = metadata.get("capitals", {})
+	land.load_data(vector, _tags)
+	border_edges = vector.get("edges", [])
 	_apply_owners(_pending_campaign_view)
-	buildings.setup(province_index)
+	buildings.setup(province_index, _rail_links(vector.get("edges", [])))
 	map_rect.add_child(buildings)
 	buildings.set_campaign_view(_pending_campaign_view)
 	units.setup(picker, province_index, metadata.palette)
+	land.keep_clear = func() -> Array: return units.spots().map(func(spot): return spot.rect)
+	var slots := {}
+	for record: Dictionary in province_index:
+		slots[record.owner_tag] = int(record.owner)
+	land.on_own_land = func(label: Dictionary, point: Vector2) -> bool:
+		var id: int = picker.province_at(Vector2i(point))
+		return id > 0 and int(province_index[id - 1].owner) == slots.get(str(label.get("g", "")), -1)
+	buildings.land = land
+	buildings.picker = picker
+	land.settled.connect(buildings.settle)
+	stars.picker = picker
+	stars.land = land
+	stars.units = units
+	stars.buildings = buildings
+	stars.setup(_capitals, _owner_by_tag)
+	land.settled.connect(stars.queue_redraw)
+	map_rect.add_child(stars)
 	map_rect.add_child(units)
+	price_tags.map = self
+	add_child(price_tags)  # in screen pixels, over everything on the map
 	units.set_campaign_view(_pending_campaign_view)
+	var opening := _pending_campaign_view
+	_set_player(opening)
 	_pending_campaign_view = {}
 	# Colonization tint (GD33): inhospitable land takes its neighbour's owner colour.
 	var tint_table = JSON.parse_string(FileAccess.get_file_as_string(MAP_DIR + "tint.json"))
@@ -92,17 +132,21 @@ func _ready() -> void:
 		_retint()
 	else:
 		push_warning("Run godot/map/bake_tint.py after bake_shapes.py to tint inhospitable land.")
-	# The relief overlay is optional; it is re-baked for this frame (see README).
-	if ResourceLoader.exists(MAP_DIR + "relief.png"):
-		land.set_relief(load(MAP_DIR + "relief.png") as Texture2D, Vector2(picker.size))
-	static_map_bytes = picker.ids.size() + picker.size.x * picker.size.y * 4 + 65536 + 1024
-	if land.relief != null:
-		static_map_bytes += land.relief.get_width() * land.relief.get_height() * 4
-	if overview_ready:
-		static_map_bytes += 2048 * 1334 * 3  # overview ID picture, RGB at half width
+	static_map_bytes = picker.ids.size() + 65536 + 1024
+	for meshes: Array in [land.fill_meshes, land.line_meshes]:
+		for mesh: ArrayMesh in meshes:
+			if mesh != null:  # position, uv and colour per corner
+				static_map_bytes += mesh.surface_get_array_len(0) * (8 + 8 + 4)
+	for picture: Texture2D in land.terrain:  # the data holds the smaller copies too; RGB is stored as four bytes
+		var copy := picture.get_image()
+		var bytes := copy.get_data().size()
+		static_map_bytes += bytes * 4 / 3 if copy.get_format() == Image.FORMAT_RGB8 else bytes
 	get_viewport().size_changed.connect(_on_resize)
 	_fit()
-	if OS.is_debug_build():
+	_frame_player(opening)
+	# Owner (23 Dec 2026): the fps / worst-ms readout is hidden by default, even in test builds.
+	# It appears only when SHOW_READOUT is set; a Settings switch for it is a later ticket.
+	if OS.is_debug_build() and SHOW_READOUT:
 		var layer := CanvasLayer.new()
 		readout.position = Vector2(12, 8)
 		readout.add_theme_font_size_override("font_size", 18)
@@ -116,8 +160,124 @@ func set_campaign_view(view: Dictionary) -> void:
 	if units.is_inside_tree():
 		buildings.set_campaign_view(view)
 		units.set_campaign_view(view)
+		stars.queue_redraw()
+		_set_player(view)
+		_frame_player(view)
 	else:
 		_pending_campaign_view = view
+
+
+func _set_player(view: Dictionary) -> void:
+	var tag := str(view.get("country", ""))
+	if tag != "":
+		_player_tag = tag
+	land.set_player(_player_tag, int(_owner_by_tag.get(_player_tag, -1)))
+
+
+# The first view of a campaign opens over the player's land, not the whole world.
+func _frame_player(view: Dictionary) -> void:
+	if _framed or not view.has("country") or not _owner_by_tag.has(str(view.country)):
+		return
+	var slot: int = _owner_by_tag[str(view.country)]
+	var centres: Array[Vector2] = []
+	for record: Dictionary in province_index:
+		if int(record.owner) == slot:
+			centres.append(Vector2(record.centre[0], record.centre[1]))
+	if centres.is_empty():
+		return
+	_framed = true
+	var xs := centres.map(func(point): return point.x)
+	var ys := centres.map(func(point): return point.y)
+	xs.sort()
+	ys.sort()
+	focus(Vector2(xs[xs.size() / 2], ys[ys.size() / 2]), fit_scale * OPENING_ZOOM)
+
+
+## The shell calls this with true while the Economy page is open: houses and railways show only then.
+func set_buildings_shown(shown: bool) -> void:
+	buildings.set_shown(shown)
+	stars.queue_redraw()
+
+
+# Pairs of neighbouring sim provinces, from the borders the shapes share.
+func _rail_links(edges: Array) -> Array:
+	var links := {}
+	for edge: Array in edges:
+		var a := int(edge[0])
+		var b := int(edge[1])
+		if a < 1 or b < 1 or a > province_index.size() or b > province_index.size():
+			continue
+		var first: String = province_index[a - 1].sim
+		var second: String = province_index[b - 1].sim
+		if first != second:
+			links[first + "/" + second if first < second else second + "/" + first] = [first, second]
+	return links.values()
+
+
+## The flag in the top-left box centres the player's capital, zooming in if the view is far out.
+func focus_capital() -> void:
+	if not _capitals.has(_player_tag):
+		return
+	var point: Array = _capitals[_player_tag]
+	focus(Vector2(point[0], point[1]), maxf(zoom, fit_scale * OPENING_ZOOM))
+
+
+func _start_hold(point: Vector2) -> void:
+	_press += 1
+	_held = false
+	var press := _press
+	get_tree().create_timer(HOLD_SECONDS).timeout.connect(_on_hold.bind(press, point))
+
+
+# The press is still down, one finger, and has not dragged the map.
+func _on_hold(press: int, point: Vector2) -> void:
+	if press != _press or moved or touches.size() > 1 or price_tags.covers(point):
+		return
+	var id := province_at_screen(point)
+	if id <= 0:
+		return
+	_held = true
+	land.set_selected(id)
+	selected_tag = province_index[id - 1].tag
+	province_held.emit(id)
+
+
+# One tap selects at once; a second one close by and soon after zooms in there instead.
+func _tap(point: Vector2) -> void:
+	if price_tags.take_tap(point):
+		_tap_time = -DOUBLE_TAP_MS
+		return
+	var now := Time.get_ticks_msec()
+	if now - _tap_time <= DOUBLE_TAP_MS and point.distance_to(_tap_at) <= DOUBLE_TAP_REACH:
+		_tap_time = -DOUBLE_TAP_MS
+		_zoom_at(point, DOUBLE_TAP_ZOOM)
+		return
+	_tap_at = point
+	_tap_time = now
+	_select(point)
+
+
+## Centres a map point in the part of the screen the side panels leave open.
+func focus(point: Vector2, scale_to: float = 0.0) -> void:
+	if scale_to > 0.0:
+		zoom = clampf(scale_to, fit_scale, fit_scale * MAX_ZOOM)
+		_show_zoom()
+	map_rect.position = _visible_centre() - point * zoom
+	_clamp_pan()
+
+
+## The new shell lets the map fill the screen under the rail and the side panel: tell the map how many
+## screen pixels each side covers. The point at the centre of the open part stays there; 0, 0 restores.
+func set_view_insets(left: float, right: float) -> void:
+	var point := (_visible_centre() - map_rect.position) / zoom
+	_inset_left = maxf(left, 0.0)
+	_inset_right = maxf(right, 0.0)
+	focus(point)
+
+
+func _visible_centre() -> Vector2:
+	var screen := get_viewport_rect().size
+	return Vector2((_inset_left + screen.x - _inset_right) * 0.5, screen.y * 0.5)
 
 
 func _index_shapes(metadata: Dictionary) -> void:
@@ -147,7 +307,6 @@ func _apply_owners(view: Dictionary) -> void:
 		return
 	_batch_owners = true
 	_batch_fill = land.fill_owner
-	_overview_dirty = false
 	var changed := false
 	for entry in entries:
 		if not entry is Dictionary:
@@ -172,38 +331,8 @@ func _flush_owners() -> void:
 	var owners: PackedInt32Array = _batch_fill
 	if tint_ready:
 		_apply_tint(owners)
-	_flush_overview()
 	land.fill_owner = owners
-	land._rebuild_mesh()
-
-
-# Builds the coloured overview: the half-width ID picture plus two small tables the shader reads.
-# The owner table holds one owner index per province (changed live by change_owner); the palette
-# holds one colour per owner index.
-func _build_overview(palette: Array) -> void:
-	if not ResourceLoader.exists(MAP_DIR + "overview_ids.png"):
-		return
-	var count := province_index.size()
-	overview_owner_image = Image.create(count + 1, 1, false, Image.FORMAT_R8)
-	for index in count:
-		overview_owner_image.set_pixel(index + 1, 0, Color(float(province_index[index].owner) / 255.0, 0, 0))
-	overview_owner_texture = ImageTexture.create_from_image(overview_owner_image)
-	var palette_image := Image.create(palette.size(), 1, false, Image.FORMAT_RGBA8)
-	for index in palette.size():
-		palette_image.set_pixel(index, 0, Color.html(palette[index]))
-	overview_material = ShaderMaterial.new()
-	overview_material.shader = OVERVIEW_SHADER
-	overview_material.set_shader_parameter("id_map", load(MAP_DIR + "overview_ids.png") as Texture2D)
-	overview_material.set_shader_parameter("owner_map", overview_owner_texture)
-	overview_material.set_shader_parameter("palette_map", ImageTexture.create_from_image(palette_image))
-	overview_material.set_shader_parameter("province_count", float(count))
-	overview_material.set_shader_parameter("owner_count", float(palette.size()))
-	overview_material.set_shader_parameter("selected", 0.0)
-	overview.material = overview_material
-	overview.size = Vector2(picker.size)
-	overview.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	map_rect.add_child(overview)
-	overview_ready = true
+	land.apply_owners()
 
 
 # Ownership changes at play time (annexation, war, colonization). Only one table entry changes.
@@ -212,32 +341,10 @@ func change_owner(province: int, owner: int) -> void:
 		return
 	province_index[province - 1].owner = owner
 	if _batch_owners:
-		_write_owner_pixel(province, owner)
 		_batch_fill[province - 1] = owner
 		return
-	_paint(province, owner)
-	_retint()
-
-
-# Paints one province in the vector land and the overview. Tinted shapes go through here only:
-# they are not sim provinces, so province_index keeps their own (unowned) record.
-func _paint(province: int, owner: int) -> void:
-	_write_owner_pixel(province, owner)
-	_flush_overview()
 	land.change_owner(province, owner)
-
-
-func _write_owner_pixel(province: int, owner: int) -> void:
-	if not overview_ready:
-		return
-	overview_owner_image.set_pixel(province, 0, Color(float(owner) / 255.0, 0, 0))
-	_overview_dirty = true
-
-
-func _flush_overview() -> void:
-	if overview_ready and _overview_dirty:
-		overview_owner_texture.update(overview_owner_image)
-		_overview_dirty = false
+	_retint()
 
 
 # Writes the neighbour owner slots of inhospitable shapes into owners; returns true when any exist.
@@ -246,7 +353,6 @@ func _apply_tint(owners: PackedInt32Array) -> bool:
 	for index in changes:
 		var owner := int(changes[index])
 		owners[index] = owner
-		_write_owner_pixel(index + 1, owner)
 	return not changes.is_empty()
 
 
@@ -257,17 +363,16 @@ func _retint() -> void:
 	var owners: PackedInt32Array = land.fill_owner
 	if not _apply_tint(owners):
 		return
-	_flush_overview()
 	land.fill_owner = owners
-	land._rebuild_mesh()
+	land.apply_owners()
 
 
 func _show_zoom() -> void:
 	map_rect.scale = Vector2.ONE * zoom
 	land.set_zoom(zoom, fit_scale)
-	if overview_ready:
-		overview.visible = zoom < fit_scale * OVERVIEW_DETAIL
-		land.set_overview_active(overview.visible)
+	units.set_zoom(zoom, fit_scale)
+	buildings.set_zoom(zoom, fit_scale)
+	stars.set_zoom(zoom, fit_scale)
 
 
 func _fit() -> void:
@@ -296,8 +401,13 @@ func _on_resize() -> void:
 func _clamp_pan() -> void:
 	var screen := get_viewport_rect().size
 	var slack := screen - map_rect.size * zoom
-	map_rect.position.x = slack.x * 0.5 if slack.x >= 0 else clampf(map_rect.position.x, slack.x, 0)
+	# A covered strip can be panned into view, so the map may move that far past its own edge.
+	if slack.x >= 0:
+		map_rect.position.x = slack.x * 0.5 + (_inset_left - _inset_right) * 0.5
+	else:
+		map_rect.position.x = clampf(map_rect.position.x, slack.x - _inset_right, _inset_left)
 	map_rect.position.y = slack.y * 0.5 if slack.y >= 0 else clampf(map_rect.position.y, slack.y, 0)
+	land.moved()
 
 
 func _zoom_at(point: Vector2, multiplier: float) -> void:
@@ -313,6 +423,18 @@ func province_at_screen(point: Vector2) -> int:
 	return picker.province_at(Vector2i(pixel))
 
 
+## The map pixel a price tag or marker of a sim province stands on; Vector2.INF if it has no shape.
+func sim_centre(sim: String) -> Vector2:
+	var shapes: Array = _shapes_by_sim.get(sim, [])
+	if shapes.is_empty():
+		return Vector2.INF
+	var best: int = shapes[0]
+	for index: int in shapes:
+		if province_index[index].tag == sim:
+			best = index
+	return Vector2(province_index[best].centre[0], province_index[best].centre[1])
+
+
 ## PLAY5c: the sim province (e.g. "PAR") under a map shape id, or "" for sea and unknown ids.
 func sim_province_at(id: int) -> String:
 	if id <= 0 or id > province_index.size():
@@ -323,8 +445,6 @@ func sim_province_at(id: int) -> String:
 func _select(point: Vector2) -> void:
 	var id := province_at_screen(point)
 	land.set_selected(id)
-	if overview_ready:
-		overview_material.set_shader_parameter("selected", float(id))
 	selected_tag = province_index[id - 1].tag if id > 0 else ""
 	province_selected.emit(id)
 
@@ -349,10 +469,12 @@ func _unhandled_input(event: InputEvent) -> void:
 			touches[event.index] = event.position
 			moved = touches.size() > 1
 			press_origin = event.position
+			_start_hold(event.position)
 		elif touches.has(event.index):
 			touches.erase(event.index)
-			if not moved and not event.canceled:
-				_select(event.position)
+			_press += 1
+			if not moved and not _held and not event.canceled:
+				_tap(event.position)
 	elif event is InputEventScreenDrag and touches.has(event.index):
 		var previous: Vector2 = touches[event.index]
 		touches[event.index] = event.position
@@ -370,8 +492,11 @@ func _unhandled_input(event: InputEvent) -> void:
 			if mouse_down:
 				press_origin = event.position
 				moved = false
-			elif not moved:
-				_select(event.position)
+				_start_hold(event.position)
+			else:
+				_press += 1
+				if not moved and not _held:
+					_tap(event.position)
 		elif event.pressed and event.button_index == MOUSE_BUTTON_WHEEL_UP:
 			_zoom_at(event.position, 1.15)
 		elif event.pressed and event.button_index == MOUSE_BUTTON_WHEEL_DOWN:

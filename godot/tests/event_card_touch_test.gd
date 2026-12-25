@@ -43,6 +43,7 @@ func _play_to_card(host: Node) -> void:
 	var decision: Dictionary = {}
 	for step in 3000:
 		seconds += 5.0
+		host.call("ClockResume")  # war or a revolt on the way stops the clock
 		var result: Dictionary = shell.clock_step_now(seconds)
 		if bool(result.get("card", false)):
 			decision = result["view"]["decision"]
