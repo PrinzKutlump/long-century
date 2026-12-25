@@ -5,7 +5,9 @@
   python3 tools/pr_check.py --selftest  offline checks
 
 A pull request needs an issue line (`Closes #n` or `Refs #n`) and a `Ledger: <id>` line, may not remove or weaken a
-ledger row, must state the seed-7 hash and a test line when it changes code, and needs screen proof for screens."""
+ledger row, must state the seed-7 hash and a test line when it changes code, and needs screen proof for screens.
+Two open ticket branches (t/...) may not change the same file unless the newer one says `Overlap-approved: yes`.
+An OpenCode pull request fails until Claude has added `Claude-reviewed: <head commit>`; a new push needs a new review."""
 import json
 import os
 import re
@@ -22,6 +24,35 @@ CODE_DIRS = ("sim/", "src/", "godot/")
 HASH_BEFORE_RE = re.compile(r"State hash, seed 7, before\s*:\s*(?!<)\S", re.I)
 HASH_AFTER_RE = re.compile(r"State hash, seed 7, after\s*:\s*(?!<)\S", re.I)
 LOCAL_TEST_RE = re.compile(r"^\s*[-*]?\s*\**Local\**\s*:\s*(?!<)\S", re.I | re.M)
+OVERLAP_OK_RE = re.compile(r"^\s*\**Overlap-approved\**\s*:\s*yes\b", re.I | re.M)
+SHARED_OK = {"docs/LEDGER.md", "docs/LEDGER.json", "docs/REPOMAP.md", "godot/ui/strings.csv"}  # generated or append-only
+CLOSES_RE = re.compile(r"\b(?:close[sd]?|fix(?:e[sd])?|resolve[sd]?|refs?)\s+#(\d+)", re.I)
+WORKER_RE = re.compile(r"^\s*\**Agent\**\s*:\s*opencode\b", re.I | re.M)
+REVIEWED_RE = re.compile(r"^\s*\**Claude-reviewed\**\s*:\s*([0-9a-f]{7,40})\b", re.I | re.M)
+
+
+def review_problems(body, head_sha, ticket_labels):
+    """OpenCode work does not count, and cannot merge, until Claude has reviewed the current commit."""
+    if not (WORKER_RE.search(body) or "agent:opencode" in ticket_labels):
+        return []
+    if any(head_sha.startswith(sha.lower()) for sha in REVIEWED_RE.findall(body)):
+        return []
+    return ["waiting for Claude's review: the reviewer adds `Claude-reviewed: <head commit>` to the body"]
+
+
+def overlap_problems(number, branch, mine, others):
+    """others: (number, branch, is_draft, paths). Only ticket branches are compared, and only the newer one fails."""
+    if not branch.startswith("t/"):
+        return []
+    out = []
+    for n, other_branch, draft, paths in others:
+        if n >= number or draft or not other_branch.startswith("t/"):
+            continue
+        shared = sorted((set(mine) & set(paths)) - SHARED_OK)
+        if shared:
+            out.append(f"changes files also changed by open PR #{n} ({', '.join(shared[:5])}): merge that one first, "
+                       "or the planner adds `Overlap-approved: yes`")
+    return out
 
 
 def code_problems(body, paths):
@@ -75,7 +106,18 @@ def check(number):
         print("dependabot PR: skipped")
         return 0
     body = pr["body"] or ""
-    problems = body_problems(body, pr_files(number))
+    files = pr_files(number)
+    problems = body_problems(body, files)
+    ticket_labels = set()
+    for n in CLOSES_RE.findall(body):
+        ticket_labels |= {l["name"] for l in gh(f"repos/{REPO}/issues/{n}")["labels"]}
+    problems += review_problems(body, pr["head"]["sha"], ticket_labels)
+    branch = pr["head"]["ref"]
+    if branch.startswith("t/") and not OVERLAP_OK_RE.search(body):
+        others = [(o["number"], o["head"]["ref"], o.get("draft"), [f["filename"] for f in pr_files(o["number"])])
+                  for o in gh(f"repos/{REPO}/pulls?state=open&per_page=100")
+                  if o["number"] < int(number) and o["head"]["ref"].startswith("t/")]
+        problems += overlap_problems(int(number), branch, [f["filename"] for f in files], others)
     base_items = list(ledger.load_git_items(f"origin/{pr['base']['ref']}").values())
     if base_items and "Owner-approved ledger change" not in body:
         problems += ledger_problems(base_items, ledger.load()["items"])
@@ -98,6 +140,15 @@ def selftest():
     assert ledger_problems([done], []) == ["ledger row B1 removed"]
     assert ledger_problems([done], [todo]) == ["ledger row B1 went from done to missing"]
     assert ledger_problems([todo], [done]) == []
+    assert review_problems("Agent: claude", "abc1234ff", set()) == []
+    assert review_problems("Agent: opencode", "abc1234ff", set())
+    assert review_problems("", "abc1234ff", {"agent:opencode"})
+    assert review_problems("Agent: opencode\nClaude-reviewed: abc1234", "abc1234ff", set()) == []
+    assert review_problems("Agent: opencode\nClaude-reviewed: abc1234", "999", set())
+    assert overlap_problems(5, "t/a", ["x"], [(3, "t/b", False, ["x"])])
+    assert overlap_problems(5, "t/a", ["x"], [(3, "claude/b", False, ["x"]), (4, "t/c", True, ["x"])]) == []
+    assert overlap_problems(5, "claude/a", ["x"], [(3, "t/b", False, ["x"])]) == []
+    assert overlap_problems(3, "t/a", ["x"], [(5, "t/b", False, ["x"])]) == []
     visual_proof.selftest()
     print("selftest pr_check ok")
     return 0

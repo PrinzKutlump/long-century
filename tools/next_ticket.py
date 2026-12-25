@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
-"""Pick the next ticket a worker may claim (read-only; makes no changes on GitHub).
+"""Pick the next ticket a worker may claim (read-only unless --claim is given).
 
   python3 tools/next_ticket.py            print the next claimable ticket and its claim command
+  python3 tools/next_ticket.py --claim    claim it for opencode and print it; safe with several windows
   python3 tools/next_ticket.py --json     the same as JSON (number, title, branch, files)
   python3 tools/next_ticket.py --count N  list up to N tickets, in claim order
 
@@ -15,12 +16,13 @@ import json
 import os
 import re
 import sys
+import time
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 
 import coord  # noqa: E402
-from coord_checks import labels, ready_pool, ticket_files  # noqa: E402
+from coord_checks import claim_winner, labels, ready_pool, ticket_files  # noqa: E402
 
 
 ID_PREFIX_RE = re.compile(r"^\s*([A-Za-z]{1,4}\d+[a-z]?(?:-[a-z])?)\b[:\s]*")
@@ -60,16 +62,38 @@ def candidates(count):
             "branch": branch,
             "files": sorted(ticket_files(t)),
             "claim": f"/claim opencode {branch}",
+            **({"hard": True} if "hard" in labels(t) else {}),
         })
     return out
+
+
+def claim(picks, agent="opencode", wait=6, tries=30):
+    """Post /claim on the first pick this window can win. The oldest /claim since the last release wins (coord.claim_winner),
+    so two windows that pick the same ticket never both keep it. Returns the pick, or None when none could be claimed."""
+    for p in picks:
+        issue = f"repos/{coord.REPO}/issues/{p['number']}"
+        mine = coord.gh(f"{issue}/comments", "--input", "-", data={"body": f"/claim {agent} {p['branch']}"})["id"]
+        for _ in range(tries):
+            if claim_winner(coord.paged(f"issues/{p['number']}/comments")) != mine:
+                break  # another window was first
+            if "claimed" in labels(coord.gh(issue)):
+                return p
+            time.sleep(wait)
+        else:  # the coordination job never accepted it: give the ticket back
+            coord.gh(f"{issue}/comments", "--input", "-", data={"body": "/release claim was not accepted"})
+    return None
 
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--json", action="store_true")
     ap.add_argument("--count", type=int, default=1)
+    ap.add_argument("--claim", action="store_true")
     args = ap.parse_args()
-    picks = candidates(max(1, args.count))
+    picks = candidates(10 if args.claim else max(1, args.count))
+    if args.claim:
+        won = claim(picks)
+        picks = [won] if won else []
     if args.json:
         print(json.dumps(picks, indent=2))
     elif not picks:
@@ -79,7 +103,9 @@ def main():
             print(f"#{p['number']} [{p['priority']}] {p['title']}")
             print(f"  branch: {p['branch']}")
             print(f"  files:  {', '.join(p['files']) or '(none listed)'}")
-            print(f"  claim:  {p['claim']}")
+            print(f"  claim:  {'DONE, this window owns it' if args.claim else p['claim']}")
+            if p.get("hard"):
+                print("  hard:   yes, hand it to the `strong` subagent")
     return 0 if picks else 1
 
 
