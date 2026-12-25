@@ -1,0 +1,7 @@
+{
+ "id": "B614",
+ "ask": "Attackers refuse early white peace (first 12 months) unless losing; applies to all nations; player told why",
+ "status": "partial",
+ "nosrc": true,
+ "note": "ticket #2174 (owner card 24-25 Dec 2026). C# rule in DiplomacyPeace.cs + 2 tests; refusal text on war screen (PR 2171) still to be shown with a picture."
+}
