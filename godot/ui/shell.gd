@@ -20,6 +20,7 @@ const SHELL_MENU = preload("res://ui/shell_menu.gd")
 const AUDIO_MANAGER = preload("res://audio/audio_manager.gd")
 const SHELL_CUES = preload("res://ui/shell_cues.gd")
 const FIRST_STEPS = preload("res://ui/first_steps.gd")
+const ENDING_PAGE = preload("res://ui/ending_page.gd")
 const NOTICE_SECONDS := 4.0
 const MONTH_KEYS := [
 	"PLAY3_MONTH_1", "PLAY3_MONTH_2", "PLAY3_MONTH_3", "PLAY3_MONTH_4",
@@ -51,6 +52,7 @@ var _group := ""  # the lit rail item
 var _sample: Control
 var _unread: Label
 var _guide: Control
+var _ending_page: Control
 
 signal campaign_choice_requested(option_id: String)
 
@@ -93,6 +95,9 @@ func _ready() -> void:
 	if is_instance_valid(_map):  # without a map (screen tests) a war keeps the plain notice
 		_stop_notice.war_declared.connect(_war.declare)
 	move_child(_guide, -1)
+	_ending_page = ENDING_PAGE.new()
+	_ending_page.setup(self)
+	add_child(_ending_page)
 	_layout()
 
 ## The chip, the rail and the two round buttons at the top right.
@@ -156,6 +161,8 @@ func clock_step_now(seconds: float) -> Dictionary:
 	return result
 
 func _show_step(host: Node, result: Dictionary) -> void:
+	if bool(result.get("failed", false)):
+		_ending_page.show_failed()
 	if bool(result.get("advanced", false)) or bool(result.get("card", false)):
 		if bool(result.get("advanced", false)) and int(host.call("ClockState").get("speed", 1)) == 1:
 			request_cue("tick")
@@ -205,6 +212,7 @@ func set_campaign_view(view: Dictionary) -> void:
 		_set_decision_button(false)
 		if is_instance_valid(_event_card):
 			_event_card.hide()
+	_ending_page.show_view(view)
 
 ## The player's flag for the top bar, with the formed fallback of flagOf (src/flags.js:30).
 func _set_flag() -> void:

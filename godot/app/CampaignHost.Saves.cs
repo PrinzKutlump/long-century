@@ -25,6 +25,7 @@ public partial class CampaignHost
         try
         {
             Settle();
+            if (_failed) return SaveFail(Tr("END_BROKEN_SAVE"));  // never overwrite a good save
             var bytes = Save.Serialize(_state, slot, label);
             Directory.CreateDirectory(SavesPath);
             var path = SlotPath(slot);
@@ -53,8 +54,7 @@ public partial class CampaignHost
         DropMonth();
         _state = loaded.State;
         _campaign = new CommandBridge(_state);
-        _clock.Pause();
-        _resumeAfterCard = false;
+        ResetEnding();
         return new Dictionary { ["ok"] = true, ["why"] = "", ["view"] = GetCampaignView() };
     }
 
@@ -126,7 +126,7 @@ public partial class CampaignHost
             return;
         if (_state == null) return;
         Settle();
-        if (_state.T > 0)
+        if (!_failed && _state.T > 0)
             Autosave();
     }
 

@@ -40,11 +40,17 @@ func setup_lifecycle() -> void:
 	_lifecycle = ANDROID_LIFECYCLE.new()
 	shell.add_child(_lifecycle)
 	_lifecycle.back_requested.connect(on_back_requested)
+	# A phone call or a switch to another app stops time until the player starts it again.
+	_lifecycle.app_paused.connect(func() -> void:
+		if is_instance_valid(shell._speed_bar):
+			shell._speed_bar.stop())
 
 
 func on_back_requested() -> void:
 	if is_instance_valid(_settings_page):
 		_close_settings_page()
+	elif is_instance_valid(shell._ending_page) and shell._ending_page.is_open():
+		shell._ending_page.close()
 	elif is_instance_valid(shell._event_card) and shell._event_card.visible:
 		shell._event_card.hide()
 		shell._on_decision_set_aside()
