@@ -6,6 +6,7 @@
 
 A pull request needs an issue line (`Closes #n` or `Refs #n`) and a `Ledger: <id>` line, may not remove or weaken a
 ledger row, must state the seed-7 hash and a test line when it changes code, and needs screen proof for screens.
+A rule or table change needs a filled `Choice check:` line.
 Two open ticket branches (t/...) may not change the same file unless the newer one says `Overlap-approved: yes`.
 An OpenCode pull request fails until Claude has added `Claude-reviewed: <head commit>`; a new push needs a new review."""
 import json
@@ -24,6 +25,7 @@ CODE_DIRS = ("sim/", "src/", "godot/")
 HASH_BEFORE_RE = re.compile(r"State hash, seed 7, before\s*:\s*(?!<)\S", re.I)
 HASH_AFTER_RE = re.compile(r"State hash, seed 7, after\s*:\s*(?!<)\S", re.I)
 LOCAL_TEST_RE = re.compile(r"^\s*[-*]?\s*\**Local\**\s*:\s*(?!<)\S", re.I | re.M)
+CHOICE_RE = re.compile(r"^\s*[-*]?\s*\**Choice check\**\s*:[ \t]*(?!<)\S", re.I | re.M)
 OVERLAP_OK_RE = re.compile(r"^\s*\**Overlap-approved\**\s*:\s*yes\b", re.I | re.M)
 SHARED_OK = {"docs/LEDGER.md", "docs/LEDGER.json", "docs/REPOMAP.md", "godot/ui/strings.csv"}  # generated or append-only
 CLOSES_RE = re.compile(r"\b(?:close[sd]?|fix(?:e[sd])?|resolve[sd]?|refs?)\s+#(\d+)", re.I)
@@ -63,6 +65,17 @@ def code_problems(body, paths):
     return [f"changes code but the body has no filled `{line}` line" for rx, line in needed if not rx.search(body)]
 
 
+def choice_problems(body, paths):
+    rule_or_table = any(
+        (p.startswith("sim/LongCentury.Sim/") and p.endswith(".cs"))
+        or (p.startswith("data/game/") and p.endswith(".json"))
+        for p in paths
+    )
+    if rule_or_table and not CHOICE_RE.search(body):
+        return ["changes a rule or table but the body has no filled `Choice check:` line"]
+    return []
+
+
 def ledger_problems(base_items, head_items):
     head = {r["id"]: r for r in head_items}
     bad = []
@@ -82,7 +95,8 @@ def body_problems(body, files):
         out.append("the body has no `Closes #<issue>` or `Refs #<issue>` line")
     if not LEDGER_RE.search(body):
         out.append("the body has no `Ledger: <id>` line")
-    return out + code_problems(body, [f["filename"] for f in files]) + visual_proof.problems(body, files)
+    paths = [f["filename"] for f in files]
+    return out + code_problems(body, paths) + choice_problems(body, paths) + visual_proof.problems(body, files)
 
 
 def gh(path):
@@ -136,6 +150,18 @@ def selftest():
     assert len(body_problems("Closes #1\nLedger: B1", sim)) == 3
     good = "Closes #1\nLedger: B1\nState hash, seed 7, before: a\nState hash, seed 7, after: a\n- Local: ok"
     assert body_problems(good, sim) == []
+    rule = [{"filename": "sim/LongCentury.Sim/X.cs", "patch": ""}]
+    table = [{"filename": "data/game/x.json", "patch": ""}]
+    tests = [{"filename": "sim/LongCentury.Tests/XTests.cs", "patch": ""}]
+    assert len(body_problems(good, rule)) == 1
+    assert len(body_problems(good, table)) == 1
+    placeholder = good + "\nChoice check: <what the player gains; what the player gives up>"
+    assert len(body_problems(placeholder, rule)) == 1
+    filled = good + "\nChoice check: a school opens; it costs money"
+    assert body_problems(filled, rule) == []
+    assert body_problems(good + "\nChoice check: none, refactor", table) == []
+    assert body_problems(good, docs) == []
+    assert body_problems(good, tests) == []
     done, todo = {"id": "B1", "status": "done"}, {"id": "B1", "status": "missing"}
     assert ledger_problems([done], []) == ["ledger row B1 removed"]
     assert ledger_problems([done], [todo]) == ["ledger row B1 went from done to missing"]
