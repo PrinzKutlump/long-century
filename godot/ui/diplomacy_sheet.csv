@@ -1,0 +1,6 @@
+keys,en
+DIP_TAB_STANDING,Standing
+DIP_TAB_TREATIES,Treaties
+DIP_TAB_WAR,War
+DIP_INFAMY_IF,"Infamy: %.1f now, %.1f more if we take it"
+DIP_END_ALLIANCE,End alliance with %s (relations -25 on both sides)

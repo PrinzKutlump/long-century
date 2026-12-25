@@ -181,11 +181,24 @@ func _diplomacy() -> void:
 			continue
 		var open := func() -> Button:
 			var shown: Control = await page("dip")
+			shown.select_tab("treaties")  # the stances live on the Treaties tab (O7)
+			await frames(3)
 			(shown.find_child("StanceTarget", true, false) as OptionButton).select(index)
 			return captioned(shown, label)[0]
 		await press("world: " + label, open, {"kind": "diplomacy", "action": action, "target": target},
 			func(before: Dictionary, after: Dictionary) -> bool:
 				return str(before["nation"]) + str(before["diplomacy"]) != str(after["nation"]) + str(after["diplomacy"]))
+	var allies: Array = view()["nation"]["ally"]  # the Alliance press above agreed it
+	var ally := str(allies[0]) if not allies.is_empty() else ""
+	if not expect(not ally.is_empty(), "world: no alliance was agreed, so EndAlliance was not checked"):
+		return
+	var end := func() -> Button:
+		var sheet: Control = await page("dip")
+		sheet.select_tab("treaties")
+		await frames(3)
+		return named(sheet, "EndAlliance_" + ally)
+	await press("world: end alliance", end, {"kind": "diplomacy", "action": "unally", "target": ally},
+		func(_before: Dictionary, after: Dictionary) -> bool: return not ally in after["nation"]["ally"])
 
 
 func _declare_war() -> void:
@@ -197,7 +210,9 @@ func _declare_war() -> void:
 				continue
 			var open := func() -> Button:
 				var sheet: Control = await page("dip")
-				var picker: OptionButton = sheet.find_child("StanceTarget", true, false)
+				sheet.select_tab("war")
+				await frames(3)
+				var picker: OptionButton = sheet.find_child("WarTarget", true, false)
 				for i in picker.item_count:
 					if picker.get_item_text(i) == claim["t"]:
 						picker.select(i)
@@ -226,10 +241,9 @@ func _subjects() -> void:
 		rewind()
 		var open := func() -> Button:
 			var sheet: Control = await page("dip")
-			for label: Node in sheet.get_children():
-				if label is Label and (label as Label).text == "Terms with EGY":
-					return captioned(sheet.get_child(label.get_index() + 1), term[1])[0]
-			return null
+			sheet.select_tab("treaties")  # the subject terms live on the Treaties tab (O7)
+			await frames(3)
+			return button_beside(sheet, "Terms with EGY", term[1])
 		await press("world: " + term[1], open, {"kind": "subject", "target": "EGY", "term": term[0]})
 
 
