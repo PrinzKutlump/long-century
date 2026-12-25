@@ -86,10 +86,13 @@ GN_GUIDE_OVER,"Your nation"
 GN_GUIDE_OVER_BODY,"The Nation page shows what needs you now, each with a button, and your main figures. Tap your flag at the top to centre the map on your capital."
 GN_GUIDE_OVER_ACTION,"Open Nation"
 GN_GUIDE_ECO,Economy
-GN_GUIDE_ECO_BODY,"Factories turn raw goods into dearer ones. Railways lift output and help supply armies. On the Economy pages, Build starts new work, Works shows what is under way, Markets shows income and debt, and Trade shows what you buy and sell. Keep the treasury positive: raise taxes before you cut education."
+GN_GUIDE_ECO_BODY,"Factories turn raw goods into dearer ones. Railways lift output and help supply armies. On the Economy pages, Build starts new work, Works shows what is under way, Markets shows income and debt, and Trade shows what you buy and sell.
+Keep the treasury positive: raise taxes before you cut education."
 GN_GUIDE_ECO_ACTION,Open Economy
 GN_GUIDE_WAR,War
-GN_GUIDE_WAR_BODY,"Pick a cause on the World page before you declare. Then open the Army page: your brigades form one theatre in each region. Give every theatre a stance: Attack, Probe, Hold, Dig in, Fall back or Garrison. More sets how hard and how urgently it acts, and at war you can pick an objective. Its general does the marching. Infantry holds the line, cavalry scouts and runs down a beaten enemy, artillery cuts trenches and forts. Each battle, siege and cut-off force moves the war score. Wars raise infamy and war exhaustion."
+GN_GUIDE_WAR_BODY,"Pick a cause on the World page before you declare. Then open the Army page: your brigades form one theatre in each region. Give every theatre a stance: Attack, Probe, Hold, Dig in, Fall back or Garrison.
+More sets how hard and how urgently it acts, and at war you can pick an objective. Its general does the marching.
+Infantry holds the line, cavalry scouts and runs down a beaten enemy, artillery cuts trenches and forts. Each battle, siege and cut-off force moves the war score. Wars raise infamy and war exhaustion."
 GN_GUIDE_WAR_ACTION,Open Army
 GN_GUIDE_NAVY,Navy and blockades
 GN_GUIDE_NAVY_BODY,"Fleets sail by themselves; you cannot give them sea missions in this version. A fleet of warships lying off an enemy's coast blockades it. A blockade strangles trade and moves the war score. Troops need transports with room for every brigade."
