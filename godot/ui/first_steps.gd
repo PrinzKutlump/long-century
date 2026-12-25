@@ -26,6 +26,7 @@ var _dim := false
 var _quiet := 0.0
 var _shown_for := 0.0
 var _checked_step := -1
+var _kind_guided := false
 
 
 func setup(shell: Control) -> void:
@@ -46,6 +47,7 @@ func reload() -> void:
 	_preferences.load(PREFERENCES)
 	tip = ""
 	_checked_step = -1
+	_kind_guided = false
 
 
 ## The shell reports every order the game accepted.
@@ -123,7 +125,7 @@ func _already_done(wanted: int, host: Node, view: Dictionary) -> bool:
 			if _checked_step == 0:
 				return false
 			_checked_step = 0
-			return not _can_build(host)
+			return _affordable_kind(host) == ""
 		1:
 			var nation: Dictionary = view.get("nation", {})
 			var pick: Variant = (view.get("research", {}) as Dictionary).get("pick")
@@ -133,14 +135,14 @@ func _already_done(wanted: int, host: Node, view: Dictionary) -> bool:
 			return not _shell.get_node("Sheet").visible and not bool(host.call("ClockState").get("paused", true))
 
 
-func _can_build(host: Node) -> bool:
+func _affordable_kind(host: Node) -> String:
 	for kind: String in BUILD_KINDS:
 		var quotes: Dictionary = host.call("BuildQuotes", kind)
 		var treasury := float(quotes.get("treasury", 0.0))
 		for row: Dictionary in (quotes.get("rows", {}) as Dictionary).values():
 			if not row.has("why") and float(row.get("cost", 0.0)) <= treasury:
-				return true
-	return false
+				return kind
+	return ""
 
 
 func _guide(wanted: int, host: Node) -> void:
@@ -150,7 +152,7 @@ func _guide(wanted: int, host: Node) -> void:
 	if wanted < 2 and not bool(host.call("ClockState").get("paused", true)):
 		host.call("ClockPause")
 		_shell.sync_clock_buttons()
-	var found: Array = [_build_target, _research_target, _time_target][wanted].call()
+	var found: Array = [_build_target.bind(host), _research_target, _time_target][wanted].call()
 	var target: Rect2 = found[0]
 	_ring = target
 	_dim = bool(found[2]) and target.has_area()
@@ -160,13 +162,18 @@ func _guide(wanted: int, host: Node) -> void:
 
 
 # Each target is [the thing to tap, what to say, dim the rest].
-func _build_target() -> Array:
+func _build_target(host: Node) -> Array:
 	var page: Control = _shell._campaign_page
 	var sheet: Control = _shell.get_node("Sheet")
 	if not sheet.visible or _shell._group != "economy":
 		return [_rect(_shell.get_node("Rail/Economy")), "FS_BUILD_OPEN", true]
 	if not is_instance_valid(page) or page.get_script() != BUILD_PAGE:
 		return [_named(sheet, "Tab_build"), "FS_BUILD_TAB", true]
+	if page.chosen.is_empty() and not _kind_guided:
+		_kind_guided = true
+		var kind := _affordable_kind(host)
+		if kind != "" and page.kind != kind:
+			page.choose_kind(kind)
 	if not page.chosen.is_empty():
 		return [_named(sheet, "BuildAll"), "FS_BUILD_PAY", true]
 	var tag := _price_tag()

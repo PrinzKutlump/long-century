@@ -33,6 +33,7 @@ func _run() -> void:
 		_close()
 		await _frames(2)
 	await _skip_run()
+	await _serbian_run()
 	DirAccess.remove_absolute(PREFERENCES)
 	for failure in _failures:
 		printerr("FAIL: " + failure)
@@ -40,8 +41,8 @@ func _run() -> void:
 	quit(0 if _failures.is_empty() else 1)
 
 
-func _open() -> void:
-	_host.call("StartNewGame", 7, "OTT")
+func _open(nation := "OTT") -> void:
+	_host.call("StartNewGame", 7, nation)
 	root.size = _screen
 	root.content_scale_size = _screen
 	_shell = SHELL.instantiate()
@@ -168,6 +169,61 @@ func _skip_run() -> void:
 		await create_timer(0.3).timeout
 		_expect(_guide.get("step") == 0, "Show tips again did not bring the guide back")
 	_close()
+
+
+func _serbian_run() -> void:
+	DirAccess.remove_absolute(PREFERENCES)
+	_screen = Vector2i(844, 390)
+	await _open("SER")
+	var bubble: Control = _guide.get("bubble")
+	_expect(_guide.get("step") == 0 and bubble.visible, "SER: no first step on a new game")
+	await _tap_node(_node("Rail/Economy"))
+	await create_timer(0.6).timeout
+	var page: Control = _shell.get("_campaign_page")
+	_expect(page.kind == "school", "SER: the build page opened on %s, not the affordable school" % page.kind)
+	var tag: Rect2 = _guide.get("_ring")
+	_expect(tag.has_area(), "SER: no price tag is lit")
+	await _check("SER-1-tag", null)
+	await _tap_node(_find("Kind_fort"))
+	await _frames(10)
+	_expect(page.kind == "fort", "SER: the guide changed the player's kind to %s" % page.kind)
+	await _tap_node(_find("Kind_school"))
+	await create_timer(0.4).timeout
+	_expect(page.kind == "school", "SER: the School button did not choose school")
+	var tag2: Rect2 = _guide.get("_ring")
+	_expect(tag2.has_area(), "SER: no price tag is lit after choosing school")
+	var before: Array = _buildings(_host.call("GetCampaignView"))
+	_expect(before.is_empty(), "SER: SRB already had buildings before the touch: %s" % [before])
+	await _tap(tag2.get_center())
+	await create_timer(0.4).timeout
+	_expect(not page.chosen.is_empty(), "SER: the lit price tag did not choose a province")
+	_expect(page.kind == "school", "SER: the pay step is not for the school: %s" % page.kind)
+	var quotes: Dictionary = _host.call("BuildQuotes", "school")
+	var treasury := float(quotes.get("treasury", 0.0))
+	var row: Dictionary = (quotes.get("rows", {}) as Dictionary).get(page.chosen[0], {})
+	_expect(float(row.get("cost", INF)) <= treasury,
+		"SER: the chosen school costs %s of %s" % [row.get("cost"), treasury])
+	var build := _find("BuildAll")
+	await create_timer(0.2).timeout
+	var pay := tr("FS_BUILD_PAY")
+	_expect(pay == "Tap the Build button. It is paid bit by bit while the work goes on.",
+		"FS_BUILD_PAY is not the new sentence: %s" % pay)
+	_expect((bubble.get("body") as Label).text == pay, "SER: pay bubble says %s" % (bubble.get("body") as Label).text)
+	await _check("SER-2-pay", build)
+	await _tap_node(build)
+	await create_timer(0.4).timeout
+	var after: Array = _buildings(_host.call("GetCampaignView"))
+	_expect(after.size() == 1 and str((after[0] as Dictionary).get("b", "")) == "school",
+		"SER: building did not add one school: %s" % [after])
+	_expect(_guide.get("step") == 1, "SER: building did not finish step 1: step %d" % _guide.get("step"))
+	_close()
+	await _frames(2)
+
+
+func _buildings(view: Dictionary) -> Array:
+	var construction: Dictionary = view.get("construction", {})
+	var buildings: Dictionary = construction.get("buildings", {})
+	return buildings.get("SRB", [])
 
 
 ## The bubble is on screen and clear of what it points at.
