@@ -137,6 +137,31 @@ public partial class CampaignHost : Node
         return AsDictionary(Buildings.BuildQuotes(_state, country, kind));
     }
 
+    /// <summary>O4: the kinds the build page can quote: rail and every building, factory good and great work.</summary>
+    public Dictionary QuoteKinds()
+    {
+        return AsDictionary(Buildings.QuoteKinds());
+    }
+
+    /// <summary>O4: the price of one more factory of this good in each of the player's provinces.</summary>
+    public Dictionary FactoryQuotes(string good)
+    {
+        Settle();
+        if (Stopped || _state.Player is not { } me || _state.Nations[me] is not JsObject country ||
+            !((JsObject)Tables.Get("RECIPE")).ContainsKey(good))
+            return new Dictionary();
+        return AsDictionary(Buildings.FactoryQuotes(_state, country, good));
+    }
+
+    /// <summary>O4: every great work with its effect, months, price and, when blocked, the reason.</summary>
+    public Dictionary GreatWorkQuotes()
+    {
+        Settle();
+        if (Stopped || _state.Player is not { } me || _state.Nations[me] is not JsObject country)
+            return new Dictionary();
+        return AsDictionary(Buildings.GreatWorkQuotes(_state, country));
+    }
+
     /// <summary>PLAY1a: answers the open card and resumes the clock only if it was running when the card arrived.</summary>
     public Dictionary ChooseCard(string optionId)
     {
