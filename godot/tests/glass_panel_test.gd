@@ -141,7 +141,8 @@ func _check_scenes() -> void:
 			continue
 		var text := FileAccess.get_file_as_string("res://ui/" + file)
 		_expect(not text.contains("theme_override_styles/panel"), file + " overrides its panel style")
-		if text.contains("type=\"PanelContainer\""):
+		# The game shell uses the Night atlas theme from ui/kit (docs/UI_DESIGN.md).
+		if file != "shell.tscn" and text.contains("type=\"PanelContainer\""):
 			_expect(text.contains("res://ui/theme.tres"), file + " panel does not use the shared theme")
 
 

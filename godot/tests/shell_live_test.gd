@@ -3,6 +3,7 @@ extends SceneTree
 ## PLAY3 (#2076): live event choices, date and treasury gauges on the shell.
 
 const SHELL = preload("res://ui/shell.tscn")
+const PARTS = preload("res://ui/kit/parts.gd")
 const ENGLISH = preload("res://ui/strings.en.translation")
 
 var _failures: Array[String] = []
@@ -35,8 +36,8 @@ func _run() -> void:
 func _check_start(shell: Node, host: Node) -> void:
 	var view: Dictionary = host.call("GetCampaignView")
 	shell.call("set_campaign_view", view)
-	var date_label := shell.get_node("TopStrip/Gauges/DateValue") as Label
-	var treasury_label := shell.get_node("TopStrip/Gauges/TreasuryValue") as Label
+	var date_label := shell.get_node("TopStrip/Gauges/Info/DateValue") as Label
+	var treasury_label := shell.get_node("TopStrip/Gauges/Info/Money/TreasuryValue") as Label
 	_expect(date_label.text == "January 1836", "month 0 date differs: " + date_label.text)
 	_expect(treasury_label.text == _pounds(float(view["treasury"])),
 		"month 0 treasury differs: " + treasury_label.text)
@@ -51,16 +52,14 @@ func _check_month_13(shell: Node, host: Node) -> void:
 		_expect(bool(step.get("advanced", false)), "month step did not advance")
 	var view: Dictionary = host.call("GetCampaignView")
 	_expect(int(view.get("month", -1)) == 13, "expected month 13, got %s" % view.get("month", -1))
-	var date_label := shell.get_node("TopStrip/Gauges/DateValue") as Label
+	var date_label := shell.get_node("TopStrip/Gauges/Info/DateValue") as Label
 	_expect(date_label.text == "February 1837", "month 13 date differs: " + date_label.text)
-	var treasury_label := shell.get_node("TopStrip/Gauges/TreasuryValue") as Label
-	var change := roundi(float(view["treasury"])) - roundi(float(previous["treasury"]))
-	var expected_money := _pounds(float(view["treasury"]))
-	if int(previous.get("month", -1)) == 12:
-		var sign_text := "+" if change >= 0 else "-"
-		expected_money += " (%s%s)" % [sign_text, _grouped(absi(change))]
-	_expect(treasury_label.text == expected_money,
-		"month 13 treasury differs: " + treasury_label.text + " != " + expected_money)
+	var treasury_label := shell.get_node("TopStrip/Gauges/Info/Money/TreasuryValue") as Label
+	_expect(treasury_label.text == _pounds(float(view["treasury"])), "month 13 treasury differs: " + treasury_label.text)
+	var change_label := shell.get_node("TopStrip/Gauges/Info/Money/Change") as Label
+	var change := float(roundi(float(view["treasury"])) - roundi(float(previous["treasury"])))
+	var expected := PARTS.signed_money(change) if int(previous.get("month", -1)) == 12 else ""
+	_expect(change_label.text == expected, "month 13 change differs: " + change_label.text + " != " + expected)
 
 func _check_card_and_resume(shell: Node, host: Node) -> void:
 	var card_view: Dictionary = {}
@@ -123,20 +122,8 @@ func _check_card_and_resume(shell: Node, host: Node) -> void:
 	_expect(int(host.call("GetCampaignView").get("month", -1)) == frozen + 1,
 		"month did not increase after choosing")
 
-func _pounds(amount: float) -> String:
-	var pounds := roundi(amount)
-	var sign_text := "-" if pounds < 0 else ""
-	return sign_text + str(tr("GN_FIGURE_MONEY")) % _grouped(absi(pounds))
-
-func _grouped(number: int) -> String:
-	var digits := str(number)
-	var grouped := ""
-	var count := digits.length()
-	for index in count:
-		if index > 0 and (count - index) % 3 == 0:
-			grouped += ","
-		grouped += digits[index]
-	return grouped
+func _pounds(value: float) -> String:
+	return PARTS.money(value)
 
 func _expect(condition: bool, message: String) -> void:
 	if not condition:

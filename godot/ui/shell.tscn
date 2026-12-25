@@ -1,8 +1,13 @@
-[gd_scene load_steps=4 format=3]
+[gd_scene load_steps=6 format=3]
 
 [ext_resource type="Script" path="res://ui/shell.gd" id="1"]
-[ext_resource type="Theme" path="res://ui/theme.tres" id="2"]
 [ext_resource type="PackedScene" path="res://map/map.tscn" id="3"]
+[ext_resource type="Script" path="res://ui/kit/rail.gd" id="4"]
+[ext_resource type="Script" path="res://ui/kit/side_panel.gd" id="5"]
+
+; The look is built in code from ui/kit/tokens.gd; this stub only carries the text size.
+[sub_resource type="Theme" id="TextSize"]
+default_font_size = 14
 
 [node name="CampaignShell" type="Control"]
 layout_mode = 3
@@ -11,33 +16,9 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-theme = ExtResource("2")
+theme = SubResource("TextSize")
 script = ExtResource("1")
 map_scene = ExtResource("3")
-
-[node name="TopStrip" type="PanelContainer" parent="."]
-
-[node name="Gauges" type="HBoxContainer" parent="TopStrip"]
-alignment = 1
-theme_override_constants/separation = 16
-
-[node name="Flag" type="TextureRect" parent="TopStrip/Gauges"]
-custom_minimum_size = Vector2(45, 30)
-expand_mode = 1
-stretch_mode = 5
-
-[node name="DateLabel" type="Label" parent="TopStrip/Gauges"]
-
-[node name="DateValue" type="Label" parent="TopStrip/Gauges"]
-
-[node name="TreasuryLabel" type="Label" parent="TopStrip/Gauges"]
-
-[node name="TreasuryValue" type="Label" parent="TopStrip/Gauges"]
-
-[node name="Rail" type="VBoxContainer" parent="."]
-
-[node name="Menu" type="Button" parent="Rail"]
-custom_minimum_size = Vector2(48, 44)
 
 [node name="Map" type="SubViewportContainer" parent="."]
 stretch = true
@@ -45,10 +26,44 @@ stretch = true
 [node name="Viewport" type="SubViewport" parent="Map"]
 handle_input_locally = false
 
+[node name="TopStrip" type="PanelContainer" parent="."]
+theme_type_variation = &"Chip"
+
+[node name="Gauges" type="HBoxContainer" parent="TopStrip"]
+
+[node name="Flag" type="TextureRect" parent="TopStrip/Gauges"]
+custom_minimum_size = Vector2(36, 24)
+size_flags_vertical = 4
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Open" type="Button" parent="TopStrip"]
+flat = true
+
+[node name="Rail" type="VBoxContainer" parent="."]
+script = ExtResource("4")
+
+[node name="TopRight" type="HBoxContainer" parent="."]
+
+[node name="Menu" type="Button" parent="TopRight"]
+custom_minimum_size = Vector2(48, 48)
+theme_type_variation = &"Rail"
+
 [node name="Sheet" type="PanelContainer" parent="."]
 visible = false
+script = ExtResource("5")
 
 [node name="Body" type="VBoxContainer" parent="Sheet"]
+
+[node name="Header" type="HBoxContainer" parent="Sheet/Body"]
+
+[node name="Slot" type="HBoxContainer" parent="Sheet/Body/Header"]
+size_flags_horizontal = 3
+
+[node name="Close" type="Button" parent="Sheet/Body/Header"]
+custom_minimum_size = Vector2(48, 48)
+
+[node name="Tabs" type="VBoxContainer" parent="Sheet/Body"]
 
 [node name="Scroll" type="ScrollContainer" parent="Sheet/Body"]
 size_flags_vertical = 3
@@ -56,6 +71,3 @@ horizontal_scroll_mode = 0
 
 [node name="SheetHost" type="VBoxContainer" parent="Sheet/Body/Scroll"]
 size_flags_horizontal = 3
-
-[node name="Close" type="Button" parent="Sheet/Body"]
-custom_minimum_size = Vector2(44, 44)

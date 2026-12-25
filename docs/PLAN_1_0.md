@@ -71,7 +71,7 @@ Progress gates, not dates (owner, B75; confirmed for Godot 5 Dec 2026: "progress
 | M3 Closed test | G7 | The §M3 gate below on Godot (RL7, 12 testers, 14 days) | GD110, GD111, GD112 | August 2027 |
 | M4 Launch | G7 | 1.0 on Google Play | release tickets | about September 2027 |
 
-Every JS ticket listed in M0–M4 below reaches Godot through [GODOT_TICKET_MAP.md](GODOT_TICKET_MAP.md).
+Every JS ticket listed in M0–M4 below reaches Godot through [GODOT_TICKET_MAP.md](archive/GODOT_TICKET_MAP.md).
 
 > **JS reference note.** M0 to M4 below are the milestones planned for the JavaScript build (dates, PixiJS map, Vite, Capacitor, worker, IndexedDB). Their **gates** (what the player must get) carry to the matching Godot milestone above; their build steps are reference only.
 

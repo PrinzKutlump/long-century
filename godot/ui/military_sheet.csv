@@ -1,10 +1,68 @@
 keys,en
-MILITARY_RAISE,Raise
-MILITARY_MUSTER,Muster
-MILITARY_NO_MUSTER,The campaign does not publish the muster list yet.
 MILITARY_RECRUIT,Recruit
 MILITARY_ORDER_SHIP,Order ship
 MILITARY_ORDERS_UNAVAILABLE,Campaign orders are unavailable.
-MILITARY_ORDER_SENT,Order sent.
-MILITARY_ORDER_RESULT,Order result
-MILITARY_OBJECTIVE_UNAVAILABLE,The objective choices are not published in the campaign view yet.
+ARMY_TAB_FRONTS,Fronts
+ARMY_TAB_NAVY,Navy
+ARMY_TAB_RECRUIT,Recruit
+ARMY_UNAVAILABLE,Army records are unavailable.
+ARMY_AT_PEACE,At peace
+ARMY_AT_WAR,At war with %s
+ARMY_WAR_SCORE,score %s
+ARMY_MORE,More
+ARMY_LESS,Less
+ARMY_NO_BRIGADES,No brigades in the field. Raise some on the Recruit tab.
+ARMY_RESERVE,The reserve · %d brigades
+ARMY_RESERVE_NOTE,Held at the capital with no orders.
+ARMY_NONE_HERE,No brigades of ours
+ARMY_YOU_ENEMY,"You %d, enemy about %d"
+ARMY_QUIET,"You %d, no enemy near"
+ARMY_NONE_SEEN,"You %d, no enemy seen"
+ARMY_REBELS,rebels %d
+ARMY_FACING,Against %s
+ARMY_STANCE_ATTACK,Attack
+ARMY_STANCE_PROBE,Probe
+ARMY_STANCE_HOLD,Hold
+ARMY_STANCE_DIG,Dig in
+ARMY_STANCE_FALL,Fall back
+ARMY_STANCE_GARR,Garrison
+ARMY_CAUTION,When to attack
+ARMY_IT_0,Cautious
+ARMY_IT_1,Normal
+ARMY_IT_2,All-out
+ARMY_SUPPLY,Supply priority
+ARMY_PR_0,Low
+ARMY_PR_1,Normal
+ARMY_PR_2,High
+ARMY_OBJECTIVE,Objective
+ARMY_OB_NEAREST,Nearest enemy ground
+ARMY_OB_HUB,Our hub
+ARMY_INFANTRY,Infantry brigades
+ARMY_CAVALRY,Cavalry brigades
+ARMY_ARTILLERY,Artillery brigades
+ARMY_CONSCRIPTS,Conscripts
+ARMY_SOLDIERS,Soldiers in the population
+ARMY_EXHAUSTION,War exhaustion
+ARMY_OF_100,%d of 100
+ARMY_COMMANDERS,Commanders
+ARMY_GENERAL,%s · age %d
+ARMY_SKILLS,A %d · D %d · M %d
+ARMY_WARSHIPS,Warships
+ARMY_TRANSPORTS,Transports
+ARMY_STATIONS,Seas with a fleet
+ARMY_BLOCKADE,Blockade on us
+ARMY_NAVY_NOTE,Fleets sail by themselves. Choosing their sea missions is not in this version yet.
+ARMY_ON_ORDER,Being raised · %d
+ARMY_MATERIALS,%d materials to come
+ARMY_RAISED_AT,Raised at %s
+ARMY_BUILT_AT,Built at %s
+ARMY_ENEMY,enemy about %d
+ARMY_MOBILISATION,Mobilisation
+ARMY_MOBILIZED,Mobilised
+ARMY_DEMOBILIZING,Demobilising
+ARMY_MOB_MONTH,Month %d of 2
+ARMY_STATUS,Status
+ARMY_AWAY,Away from work
+ARMY_YES_MOBILISE,"Yes, mobilise"
+ARMY_NOT_YET,Not yet
+ARMY_ORDER_REFUSED,The order was refused.

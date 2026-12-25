@@ -6,7 +6,7 @@
 
 **Phases instead of waves.** Waves 0–4 and stages S0–S8 are replaced by phases G0–G7 of [GODOT_PLAN.md](GODOT_PLAN.md) §6: records (G0), map prototype on the A56 (G1), parity tools (G2), the simulation in C# (G3), screens (G4), saves, sound and Android (G5), parity and switch (G6), then the features not built yet and the release (G7). The owner play session of §3.5 stays at every gate.
 
-**Ticket families in Godot.** Each §4 family reaches Godot as follows (ticket by ticket: [GODOT_TICKET_MAP.md](GODOT_TICKET_MAP.md)).
+**Ticket families in Godot.** Each §4 family reaches Godot as follows (ticket by ticket: [GODOT_TICKET_MAP.md](archive/GODOT_TICKET_MAP.md)).
 
 | §4 family | Godot ticket | What changes |
 |---|---|---|
