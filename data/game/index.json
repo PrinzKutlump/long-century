@@ -199,6 +199,12 @@
    "out": "REFORMS.json"
   },
   {
+   "name": "LAWS",
+   "file": "docs/specs/LAWS_DESIGN.md",
+   "kind": "array",
+   "out": "LAWS.json"
+  },
+  {
    "name": "UNITS",
    "file": "defs.js",
    "kind": "object",
