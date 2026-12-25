@@ -32,7 +32,7 @@ Six big laws pass by bill and vote. All other laws change directly. The build pl
 5. Public schooling
 6. Tariff level
 
-Tickets POL3d1 and POL3d2 (#1475, #1476) add these rows, in data file `data/export/LAWS_BIG.json`. The tolerance law (DEM4a, #1470) is not one of the six; it changes directly.
+Tickets POL3d1 and POL3d2 (#1475, #1476) add these rows, in data file `data/game/LAWS_BIG.json`. The tolerance law (DEM4a, #1470) is not one of the six; it changes directly.
 
 ## 3. Design notes: approved
 

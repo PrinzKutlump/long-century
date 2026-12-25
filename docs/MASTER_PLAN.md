@@ -14,7 +14,7 @@
 | PL, PB | GD1, GD2, GD102 | Godot project, pinned version, C# library, CI tiers; public repo rules unchanged |
 | SV | GD25 | New save format from the first Godot save; no old-save import (B123) |
 | PF | GD17 | C# month within 2.0x of the JS month at 1936 on the same box; PF2/PF3 only if Gate 2 misses |
-| MP, WD, NF | GD6, GD108 | Data exported once to `data/export/*.json`; province rollout after parity |
+| MP, WD, NF | GD6, GD108 | Data exported once to `data/game/*.json`; province rollout after parity |
 | DM, FD, TR, FI, EC, SO, PO, RS, DP, NV, MI, HI | GD9–GD16, then GD103–GD107 | Port what is built exactly; unbuilt tickets become post-parity Godot tickets |
 | AI | GD16, GD106 | AI budget ported; evaluator after parity |
 | UI, AR | GD18–GD24, GD28, GD109 | Screens as Godot scenes on one Theme; art files carry over |

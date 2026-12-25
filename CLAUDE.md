@@ -36,7 +36,8 @@ without its ticket (docs/PLAN_JS_RETIREMENT.md). Parts of the C# data and tests 
 - Power uses `Js.Pow`, not `Math.Pow`.
 - A save loads in the build that made it and continues exactly. No NaN or infinity in state.
 - Money, goods and people have a source and a sink. A stated effect is the applied effect.
-- `data/export/*.json` is generated: never edit by hand. New data goes in C#.
+- `data/game/*.json` is the game's data, edited by hand. Changing a value changes how the game plays (owner's yes).
+  Run `python3 tools/check_game_data.py` after an edit.
 - If the simulation changes, state the seed-7 hash before and after and why, and update
   `tools/state_core_hash_cs.txt`.
 

@@ -135,7 +135,7 @@ Each table: what the player gets, how it works (the mechanics, short; full text 
 | Mobile layout | landscape 915x412 and 640x360, 125% text, 44 px targets, map ≥ 55% width, rail plus strip ≤ 15% | A16, FX6, UI11, #85 | ◐ 74 of 74 screens clean; 7 pages need redesign |
 | CI that stays fast and strict | Godot: `dotnet test` and the APK in the quick tier, lockstep parity diff, coord; JS reference keeps its quick tier only | GD1, GD2, GD8, GD102 | ○ (JS tiers ✔) |
 | Public repo hardening | Settings, derived data only, geodata rerun, Pages | PB2 #12, PB3 #13, PB4 #14, PB5 | ◐ PB2 settings done 27 Nov |
-| Province ids as data | Data tables exported once to `data/export/*.json` and read by both engines | GD6 #739 (carries PL4 #170) | ○ |
+| Province ids as data | Data tables exported once to `data/game/*.json` and read by both engines | GD6 #739 (carries PL4 #170) | ○ |
 
 ### F2. The map (B6, B7, A7, A10, A11, B20)
 
