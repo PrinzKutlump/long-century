@@ -64,19 +64,42 @@ jobs:
           mkdir -p "$template_dir"
           unzip -j /tmp/templates.zip "templates/android_*" -d "$template_dir"
       - name: Configure Android export
+        env:
+          TEST_KEYSTORE_B64: ${{ secrets.TEST_KEYSTORE_B64 }}
+          TEST_KEYSTORE_PASSWORD: ${{ secrets.TEST_KEYSTORE_PASSWORD }}
         run: |
+          set -eu
           mkdir -p "$HOME/.config/godot" "$HOME/.android"
-          keytool -genkeypair -keystore "$HOME/.android/debug.keystore" -storepass android \
-            -keypass android -alias androiddebugkey -keyalg RSA -keysize 2048 \
-            -validity 10000 -dname "CN=Android Debug,O=Android,C=US"
+          keystore="$HOME/.android/test-build.keystore"
+          # Test builds use one fixed key kept in a repository secret, so each new test app installs over the last.
+          # The key is never printed or saved in the repository. Without the secret, a new key is made and
+          # the APK will not install over earlier test builds.
+          if [ -n "$TEST_KEYSTORE_B64" ] && [ -n "$TEST_KEYSTORE_PASSWORD" ]; then
+            printf '%s' "$TEST_KEYSTORE_B64" | base64 -d > "$keystore"
+            pass="$TEST_KEYSTORE_PASSWORD"
+            echo "Signing with the fixed test-build key."
+          else
+            pass="$(openssl rand -hex 16)"
+            rm -f "$keystore"
+            keytool -genkeypair -keystore "$keystore" -storepass "$pass" \
+              -keypass "$pass" -alias androiddebugkey -keyalg RSA -keysize 2048 \
+              -validity 10000 -dname "CN=Long Century Test Build,O=Test,C=US"
+            echo "::warning::TEST_KEYSTORE_B64 secret is missing: this build is signed with a new key and will not install over earlier test builds."
+          fi
           cat > "$HOME/.config/godot/editor_settings-4.5.tres" <<SETTINGS
           [gd_resource type="EditorSettings" format=3]
 
           [resource]
           export/android/java_sdk_path = "$JAVA_HOME"
           export/android/android_sdk_path = "$ANDROID_HOME"
-          export/android/debug_keystore = "$HOME/.android/debug.keystore"
+          export/android/debug_keystore = "$keystore"
+          export/android/debug_keystore_user = "androiddebugkey"
+          export/android/debug_keystore_pass = "$pass"
           SETTINGS
+      - name: Set a rising version number
+        run: |
+          sed -i "s/^version\/code=.*/version\/code=$GITHUB_RUN_NUMBER/" godot/export_presets.cfg
+          grep '^version/code' godot/export_presets.cfg
       - name: Bake the province map
         run: |
           python3 -m pip install Pillow==11.3.0 numpy==2.2.6
@@ -105,7 +128,7 @@ jobs:
         run: |
           apk="$RUNNER_TEMP/apk/long-century-godot-debug.apk"
           tools="$ANDROID_HOME/build-tools/$BUILD_TOOLS"
-          "$tools/apksigner" verify "$apk"
+          "$tools/apksigner" verify --print-certs "$apk"
           python3 tools/check_android_alignment.py --zipalign "$tools/zipalign" --bundletool unused "$apk"
           wc -c "$apk"
       - uses: actions/upload-artifact@v4
