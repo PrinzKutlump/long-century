@@ -18,6 +18,7 @@ public partial class CampaignHost
     private string _campaignId = NewCampaignId();
     private bool _dirty;  // something changed since this campaign was started, loaded or last autosaved
     private string _loadedSlot = "";  // the save this campaign was loaded from
+    private string _keepSlot = "";  // the save being loaded: the leaving game's autosave must not use it
 
     private static string SavesPath => ProjectSettings.GlobalizePath(SavesFolder);
 
@@ -51,6 +52,7 @@ public partial class CampaignHost
         for (var number = 1; number <= AutosavesPerCampaign; number++)
         {
             var slot = AutosaveSlot(_campaignId, number);
+            if (slot == _keepSlot) continue;
             if (!TryReadHeader(SlotPath(slot), out var meta))
             {
                 if (unused.Length == 0) unused = slot;
@@ -66,15 +68,18 @@ public partial class CampaignHost
     }
 
     // Loading anything but the furthest point of a campaign starts a new branch with its own autosaves,
-    // so playing on never rotates the later game away.
-    private bool HasLaterSave(string campaign, int year, int month)
+    // so playing on never rotates the other game away. Within one month the later written one is further.
+    private bool IsPassed(string campaign, SaveMetadata loaded)
     {
         if (!Directory.Exists(SavesPath)) return false;
         foreach (var file in Directory.GetFiles(SavesPath, "*.lcsave"))
         {
             if (!IsAllowedSlot(Path.GetFileNameWithoutExtension(file))) continue;
-            if ((TryReadHeader(file, out var meta) || TryReadHeader(file + ".bak", out meta)) &&
-                CampaignOf(meta) == campaign && (meta.Year, meta.Month).CompareTo((year, month)) > 0)
+            if (!TryReadHeader(file, out var other) && !TryReadHeader(file + ".bak", out other)) continue;
+            if (CampaignOf(other) != campaign) continue;
+            var order = (other.Year, other.Month).CompareTo((loaded.Year, loaded.Month));
+            if (order > 0 || (order == 0 && other.Hash != loaded.Hash &&
+                string.CompareOrdinal(other.SavedAtUtc, loaded.SavedAtUtc) > 0))
                 return true;
         }
         return false;
@@ -148,14 +153,18 @@ public partial class CampaignHost
             return LoadFail("That slot name is not allowed.");
         if (!TryLoadSlot(slot, out var loaded))
             return LoadFail("This save cannot be read.");
-        Autosave();  // after the read: this may write over the very file being loaded
         DropMonth();
+        var unsaved = _dirty;
+        _keepSlot = slot;
+        Autosave();
+        _keepSlot = "";
         _state = loaded.State;
         var meta = loaded.Metadata;
         var campaign = CampaignOf(meta);
-        _campaignId = HasLaterSave(campaign, meta.Year, meta.Month) ? NewCampaignId() : campaign;
+        _campaignId = IsPassed(campaign, meta) ? NewCampaignId() : campaign;
         _loadedSlot = slot;
-        _dirty = false;
+        // If the game just left had to be saved, it is now the newest: leaving again saves this one over it.
+        _dirty = unsaved;
         _campaign = new CommandBridge(_state);
         ResetEnding();
         return new Dictionary { ["ok"] = true, ["why"] = "", ["view"] = GetCampaignView() };

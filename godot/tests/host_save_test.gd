@@ -138,6 +138,35 @@ func _check_branches(host: Node) -> void:
 	host.call("Autosave")
 	_expect(_autosaves(host).size() == 1, "deleting the loaded save lost the campaign")
 
+	# Going back to an earlier save keeps it, and leaving then continues from it.
+	for case: String in ["same month", "earliest"]:
+		host.call("StartNewGame", 7, OTT_TAG)
+		_clean(host)
+		for i in 3:
+			await _advance(host, 1)
+			host.call("Autosave")
+		var slot := _slot_of(host, 3 if case == "same month" else 1)
+		host.call("LoadGame", slot)
+		var wanted := str(host.call("GetCoreHash"))
+		host.call("LoadGame", _slot_of(host, 3))
+		if case == "same month":
+			_expect(bool(host.call("ApplyOrder", {"kind": "budget", "item": "tax0", "value": 40}).get("ok", false)), "order refused")
+		else:
+			await _advance(host, 2)
+		host.call("LoadGame", slot)
+		host.call("Autosave")  # the main menu
+		_expect(str(host.call("GetCoreHash")) == wanted, case + ": the earlier save did not load")
+		var newest: Dictionary = _autosaves(host)[0]
+		host.call("LoadGame", newest["slot"])
+		_expect(str(host.call("GetCoreHash")) == wanted, case + ": Continue did not return to the loaded save")
+
+func _slot_of(host: Node, month_number: int) -> String:
+	for row: Dictionary in _autosaves(host):
+		if int(row["month"]) == month_number + 1:
+			return row["slot"]
+	_expect(false, "no autosave for month %d" % month_number)
+	return ""
+
 ## Months played of every autosave, latest first.
 func _months(host: Node) -> Array:
 	var months: Array = _autosaves(host).map(func(row: Dictionary) -> int:
