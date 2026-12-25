@@ -95,6 +95,7 @@ func _check_refusal() -> void:
 
 func _check_touch_under_notice() -> void:
 	await _tap(_shell.get_node("Rail/Army") as Control)
+	await create_timer(0.6).timeout
 	_refuse()
 	_expect(_notice != null and _notice.visible, "the notice is visible over the army page")
 	if _notice == null:
