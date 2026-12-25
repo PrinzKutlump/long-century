@@ -15,31 +15,49 @@ public static partial class Diplomacy
     public const double RefusalWeariness = 10;
     public const double RefusalPrestige = 3;
 
-    /// <param name="side">The winning computer side: 1 attacker, 2 defender.</param>
-    private static void OfferToPlayer(State state, JsObject war, int side)
+    /// <summary>Follows PeaceMonth's computer rules step by step, and asks the player where a computer would be bound.</summary>
+    /// <param name="mine">The player's side: 1 attacker, 2 defender.</param>
+    private static void OfferToPlayer(State state, JsObject war, int mine)
     {
         var month = Number(state.G, "t");
-        if (Js.Truthy(state.G.Get("card")) || Js.Or0(war.Get("offerAt")) > month) return;
+        if (Js.Truthy(state.G.Get("card"))) return;
         var need = Number(WarGoal(war), "ws");
-        var lead = Number(war, "ws") * (side == 1 ? 1 : -1);
+        var score = Number(war, "ws");
         var age = month - Number(war, "start");
-        List<string> keys;
-        if (side == 1 && lead >= need) keys = AiTerms(state, war, 1, lead - need);
-        else if (side == 1 && age > 36 && lead >= 20)
+        var losing = Math.Max(25, need * .6);
+        var side = 3 - mine; // the computer side
+        var waiting = Js.Or0(war.Get("offerAt")) > month;
+        if (waiting && !(score * (side == 1 ? 1 : -1) >= EnforcedPeaceScore)) return;
+        List<string>? keys;
+        if (score >= need)
         {
-            keys = LongWarTerms(state, war, 1);
-            if (keys.Count == 0) return;
+            if (side != 1) return;
+            keys = AiTerms(state, war, 1, score - need);
         }
-        else if (side == 2 && (lead >= Math.Max(25, need * .6) || (age > 36 && lead > 10)))
-            keys = AiTerms(state, war, 2, lead - Math.Max(25, need * .6));
+        else if (score <= -losing || (age > 36 && score < -10))
+        {
+            if (side != 2) return;
+            keys = AiTerms(state, war, 2, -score - losing);
+        }
+        else if (age > (Js.Truthy(war.Get("july")) ? 48 : 36))
+        {
+            if (Math.Abs(score) < 20) keys = null; // the old borders
+            else if (score >= 20 && side == 1)
+            {
+                keys = LongWarTerms(state, war, 1);
+                if (keys.Count == 0) keys = null;
+            }
+            else return;
+        }
         else return;
 
         var enemy = Helpers.C(state, Js.Str(List(war, side == 1 ? "att" : "def")[0]))!;
         var name = Js.Str(enemy.Get("n"));
-        var enforced = lead >= EnforcedPeaceScore;
-        var losses = PlayerLosses(state, war, side, keys);
-        var text = (enforced ? $"We are beaten. {name} dictates the peace: " : $"{name} offers peace on these terms: ") +
-            string.Join("; ", losses) + ".";
+        var white = keys is null;
+        var enforced = !white && score * (side == 1 ? 1 : -1) >= EnforcedPeaceScore;
+        var text = white ? $"{name} offers to end the war on the old borders."
+            : (enforced ? $"We are beaten. {name} dictates the peace: " : $"{name} offers peace on these terms: ") +
+                string.Join("; ", PlayerLosses(state, war, side, keys!)) + ".";
         var options = new List<object?>
         {
             new JsObject
@@ -52,7 +70,7 @@ public static partial class Diplomacy
             options.Add(new JsObject
             {
                 ["k"] = "no", ["label"] = "Fight on",
-                ["txt"] = FormattableString.Invariant(
+                ["txt"] = white ? "The war goes on." : FormattableString.Invariant(
                     $"The war goes on. War weariness rises by {RefusalWeariness} and we lose {RefusalPrestige} prestige."),
             });
         if (!Events.CardOpen(state, new JsObject
@@ -61,7 +79,7 @@ public static partial class Diplomacy
                 ["ctx"] = new JsObject
                 {
                     ["a"] = "peace", ["w"] = war.Get("id"), ["side"] = (double)side,
-                    ["keys"] = keys.Cast<object?>().ToList(),
+                    ["keys"] = keys?.Cast<object?>().ToList(), ["white"] = white,
                 },
                 ["title"] = enforced ? $"{name} dictates peace" : $"{name} offers peace",
                 ["txt"] = text, ["def"] = "yes", ["opts"] = options,
@@ -72,29 +90,51 @@ public static partial class Diplomacy
     private static List<string> PlayerLosses(State state, JsObject war, int side, List<string> keys)
     {
         var goal = Object(war, "goal");
+        var player = Js.Str(List(war, side == 1 ? "def" : "att")[0]);
         var losses = new List<string>();
+        var given = new HashSet<string>();
+        var annexed = false;
+        string GiveUp(string id)
+        {
+            var province = Helpers.P(state, id)!;
+            var owner = Js.Str(province.Get("o"));
+            if (owner != player) return $"{Events.NameOf(state, owner)} gives up {province.Get("n")}";
+            given.Add(id);
+            return "we give up " + Js.Str(province.Get("n"));
+        }
         foreach (var term in PeaceTerms(state, war, side).Where(term => keys.Contains(Js.Str(term.Get("key")))))
-            losses.Add(Js.Str(term.Get("k")) switch
+            switch (Js.Str(term.Get("k")))
             {
-                "goal" => Js.Str(goal.Get("k")) switch
-                {
-                    "annex" => "our nation ends and our lands join theirs",
-                    "conquer" or "colony" when Helpers.P(state, Js.Str(goal.Get("prov"))) is { } province =>
-                        "we give up " + Js.Str(province.Get("n")),
-                    "puppet" => "we become their subject",
-                    "humble" => "we pay them six months of income and lose prestige",
-                    "contain" => "we give back our recent conquests",
-                    "free" => "we free a people they champion",
-                    _ => "they get what they went to war for (" + GoalName(state, war) + ")",
-                },
-                "prov" => "we give up " + Js.Str(Helpers.P(state, Js.Str(term.Get("id")))!.Get("n")),
-                "release" => Js.Str(term.Get("n")).Replace("Release ", "we let go of "),
-                "reps" => FormattableString.Invariant($"we pay a quarter of our income for {ReparationsYears} years"),
-                "hum" => "we are humiliated and lose prestige",
-                "sphere" => "the states in our sphere go free",
-                _ => Js.Str(term.Get("n")),
-            });
-        if (losses.Count == 0) losses.Add("the old borders, and we lose a little prestige");
+                case "goal":
+                    var kind = Js.Str(goal.Get("k"));
+                    annexed |= kind == "annex";
+                    losses.Add(kind switch
+                    {
+                        "annex" => "our lands join theirs",
+                        "conquer" or "colony" when Js.Truthy(goal.Get("prov")) => GiveUp(Js.Str(goal.Get("prov"))),
+                        "puppet" => "we become their subject",
+                        "humble" => "we pay them six months of income",
+                        "contain" => "we give back our recent conquests",
+                        "free" => "we free a people they champion",
+                        _ => "they get what they went to war for (" + GoalName(state, war) + ")",
+                    });
+                    break;
+                case "prov": losses.Add(GiveUp(Js.Str(term.Get("id")))); break;
+                case "release":
+                    var from = Js.Str(term.Get("from"));
+                    var who = from == player ? "we let go of " : Events.NameOf(state, from) + " lets go of ";
+                    losses.Add(Js.Str(term.Get("n")).Replace("Release ", who));
+                    break;
+                case "reps":
+                    losses.Add(FormattableString.Invariant($"we pay a quarter of our income for {ReparationsYears} years"));
+                    break;
+                case "hum": losses.Add("we are humiliated"); break;
+                case "sphere": losses.Add("the states in our sphere go free"); break;
+            }
+        // EndWar takes prestige from the loser whenever the war is not ended as a draw.
+        if (side == 2 || keys.Contains("goal") || keys.Count == 0) losses.Add("we lose prestige");
+        if (annexed || Helpers.ProvsOf(state, player).All(p => given.Contains(Js.Str(p.Get("id")))))
+            losses.Add("with this our nation ends");
         return losses;
     }
 
@@ -104,12 +144,20 @@ public static partial class Diplomacy
         var war = War.WarOf(state, context.Get("w"));
         if (war is null) return;
         var side = (int)Number(context, "side");
+        var white = Js.Truthy(context.Get("white"));
         if (!accept)
         {
+            if (white) return;
             var player = Helpers.C(state, Js.Str(List(war, side == 1 ? "def" : "att")[0]));
             if (player is null) return;
             player["we"] = Math.Min(100, Js.Or0(player.Get("we")) + RefusalWeariness);
             player["pres"] = Math.Max(0, Number(player, "pres") - RefusalPrestige);
+            return;
+        }
+
+        if (white)
+        {
+            EndWar(state, war, "white");
             return;
         }
 

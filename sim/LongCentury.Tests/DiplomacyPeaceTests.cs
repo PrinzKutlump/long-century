@@ -301,11 +301,34 @@ public sealed class DiplomacyPeaceTests
         Diplomacy.PeaceMonth(state);
         var card = (JsObject)state.G["card"]!;
         Assert.EndsWith("dictates peace", Js.Str(card.Get("title")));
-        Assert.Contains("our nation ends", Js.Str(card.Get("txt")));
+        Assert.Contains("with this our nation ends", Js.Str(card.Get("txt")));
         Assert.Single((List<object?>)card["opts"]!);
         Events.CardChoose(state, "yes");
         Assert.False(Js.Truthy(Country(state, att).Get("alive")));
         Assert.DoesNotContain(state.PList, p => Js.StrictEquals(p.Get("o"), att));
+    }
+
+    [Theory]
+    [InlineData(15)]
+    [InlineData(-15)]
+    public void AQuietOldWarEndsInAnOfferOfTheOldBordersAtNoCost(int ws)
+    {
+        // The player defends; the attacker is computer run.
+        var (state, war, att, def) = MakeWar("humble", ws > 0 ? ws : 5);
+        war["att"] = new List<object?> { def };
+        war["def"] = new List<object?> { att };
+        war["start"] = (double)state.T - 37;
+        var me = Country(state, att);
+        me["we"] = 5.0;
+        Diplomacy.PeaceMonth(state);
+        var card = (JsObject)state.G["card"]!;
+        Assert.Contains("old borders", Js.Str(card.Get("txt")));
+        Events.CardChoose(state, "no");
+        Assert.Equal(5.0, Js.Num(me["we"]));
+        state.G["t"] = (double)state.T + Diplomacy.PeaceOfferGapMonths;
+        Diplomacy.PeaceMonth(state);
+        Events.CardChoose(state, "yes");
+        Assert.DoesNotContain(war, (List<object?>)state.G["wars"]!);
     }
 
     [Fact]

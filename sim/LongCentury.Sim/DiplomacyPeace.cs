@@ -301,7 +301,7 @@ public static partial class Diplomacy
             else war["stalemate"] = 0.0;
             if (IsHuman(attacker) || IsHuman(defender))
             {
-                OfferToPlayer(state, war, IsHuman(defender) ? 1 : 2);
+                OfferToPlayer(state, war, IsHuman(attacker) ? 1 : 2);
                 continue;
             }
             if (score >= need) AiPeace(state, war, 1, score - need);
