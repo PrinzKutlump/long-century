@@ -168,8 +168,8 @@ func _check_world_page() -> void:
 	await _wait(3)
 	stance = page.find_child("StanceTarget", true, false) as OptionButton
 	war = page.find_child("WarTarget", true, false) as OptionButton
-	_expect(stance.get_item_text(stance.selected) == "BBB", "StanceTarget still shows the chosen nation")
-	_expect(war.get_item_text(war.selected) == "BBB", "WarTarget still shows the chosen nation")
+	_expect("BBB" == stance.get_item_text(stance.selected), "StanceTarget still shows the chosen nation")
+	_expect("BBB" == war.get_item_text(war.selected), "WarTarget still shows the chosen nation")
 	_expect(_shows(page, "Treaties", true) and _shows(page, "War", false),
 		"the chosen tab stays after the redraw")
 	_expect(_has_line(page, "Order accepted.", true), "the order's answer is still on screen")
