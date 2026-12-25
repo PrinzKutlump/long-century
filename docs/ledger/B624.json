@@ -1,0 +1,6 @@
+{
+ "id": "B624",
+ "ask": "Leave the 13 unused static libraries (57 MB) out of the Android APK (C6 follow-up)",
+ "status": "unverified",
+ "note": "from performance.md section 7"
+}
