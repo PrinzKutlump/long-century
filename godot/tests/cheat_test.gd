@@ -85,15 +85,21 @@ func _check_layout() -> void:
 			screen.call("_set_text_scale", text_scale)
 			await process_frame
 			var button := screen.find_child("CheatButton", true, false) as Button
-			var bounds := Rect2(Vector2.ZERO, Vector2(target))
+			var hint := screen.find_child("CheatHint", true, false) as Control
+			var scroll := screen.find_child("Scroll", true, false) as ScrollContainer
 			var context := "%s at %d%% text" % [target, roundi(text_scale * 100.0)]
 			_expect(button != null, context + ": cheat button missing")
-			if button != null:
+			# The cheat row is the last row of the scrolling Settings list, so a player scrolls to it.
+			# Each control must be fully inside the visible part of that list once it has been scrolled to.
+			if button != null and scroll != null:
+				scroll.ensure_control_visible(button)
+				await process_frame
 				_expect(button.size.x >= 44 and button.size.y >= 44, context + ": cheat button undersized")
-				_expect(bounds.encloses(button.get_global_rect()), context + ": cheat button overflows")
-			var hint := screen.find_child("CheatHint", true, false) as Control
-			if hint != null:
-				_expect(bounds.encloses(hint.get_global_rect()), context + ": cheat hint overflows")
+				_expect(scroll.get_global_rect().encloses(button.get_global_rect()), context + ": cheat button overflows")
+			if hint != null and scroll != null:
+				scroll.ensure_control_visible(hint)
+				await process_frame
+				_expect(scroll.get_global_rect().encloses(hint.get_global_rect()), context + ": cheat hint overflows")
 			viewport.queue_free()
 			await process_frame
 

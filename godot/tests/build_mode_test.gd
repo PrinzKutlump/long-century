@@ -16,6 +16,9 @@ func _run() -> void:
 	for target in [Vector2i(915, 412), Vector2i(640, 360)]:
 		for text_scale in [1.0, 1.25]:
 			await _check_build_mode(target, text_scale)
+	# Touch is sent to the root window, which headless keeps at 915x412; 640x360 has the fit check only.
+	for text_scale in [1.0, 1.25]:
+		await _check_review_touch(Vector2i(915, 412), text_scale)
 	_check_fixture_materials()
 	_check_live_view()
 	print("Build mode: %d failures" % failures)
@@ -52,10 +55,9 @@ func _check_build_mode(target: Vector2i, text_scale: float) -> void:
 	_expect(mode._detail.text.contains("final bill follows the market"), "The estimate explains price changes")
 	_expect(commands.is_empty(), "Selection and review are read-only")
 	await process_frame
-	for child in mode.get_children():
-		if child is Button and child.visible:
-			_expect(child.size.y >= 44, "Button touch target meets the minimum")
-			_expect(Rect2(Vector2.ZERO, Vector2(target)).encloses(child.get_rect()), "Button %s at %s @ %s fits the viewport: %s" % [child.text, target, text_scale, child.get_rect()])
+	for child in _visible_buttons(mode):
+		_expect(child.size.y >= 44, "Button touch target meets the minimum")
+		_expect(Rect2(Vector2.ZERO, Vector2(target)).encloses(child.get_rect()), "Button %s at %s @ %s fits the viewport: %s" % [child.text, target, text_scale, child.get_rect()])
 	month += 1
 	mode.confirm_review()
 	_expect(commands.is_empty(), "A stale review requires confirmation again")
@@ -154,6 +156,56 @@ func _preview(project: String, provinces: Array[String]) -> Dictionary:
 		})
 	return {"month": month, "treasury": treasury, "orders": orders}
 
+
+
+## A real touch press and release, sent to the root window the way a finger reaches the game.
+func _tap(at: Vector2) -> void:
+	for down: bool in [true, false]:
+		var touch := InputEventScreenTouch.new()
+		touch.index = 0
+		touch.pressed = down
+		touch.position = at
+		Input.parse_input_event(touch)
+
+
+## A tap on Review orders must reach the button and show the estimate. The panel sits directly under
+## the root window here, because input sent to a SubViewport does not reach its buttons headless.
+func _check_review_touch(target: Vector2i, text_scale: float) -> void:
+	commands.clear()
+	treasury = 400.0
+	var saved_size := root.size
+	root.size = Vector2i(915, 412)
+	var mode = BUILD_MODE.new()
+	mode.theme = preload("res://ui/theme.tres").duplicate()
+	mode.theme.default_font_size = roundi(16 * text_scale)
+	mode.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	root.add_child(mode)
+	mode.configure(_preview, _exec_command)
+	mode.choose_project("school", "School")
+	mode.toggle_province("a")
+	mode.toggle_province("b")
+	await process_frame
+	var review_button: Button = mode._review_button
+	var context := "%s @ %s" % [target, text_scale]
+	_expect(review_button.visible, "Review orders shows once provinces are selected: " + context)
+	mode._detail.text = ""
+	_tap(review_button.get_global_rect().get_center())
+	await process_frame
+	_expect(mode._detail.text.begins_with("Estimated total"), "A touch on Review orders shows the estimate: " + context)
+	_expect(commands.is_empty(), "A touch on Review orders sends no order: " + context)
+	mode.queue_free()
+	await process_frame
+	root.size = saved_size
+
+
+## Buttons may sit in the flow containers, so every visible button below the panel counts.
+func _visible_buttons(node: Node) -> Array[Button]:
+	var found: Array[Button] = []
+	for child in node.get_children():
+		if child is Button and child.visible:
+			found.append(child)
+		found.append_array(_visible_buttons(child))
+	return found
 
 
 func _exec_command(order: Dictionary) -> Dictionary:
