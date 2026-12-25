@@ -633,3 +633,4 @@ Rules: CLAUDE.md. Done rows stay forever for later audits.
 | B614 | Attackers refuse early white peace (first 12 months) unless losing; applies to all nations; player told why | partial | ticket #2174 (owner card 24-25 Dec 2026). C# rule in DiplomacyPeace.cs + 2 tests; refusal text on war screen (PR 2171) still to be shown with a picture. |  |
 | B620 | Sweep the game's rules, checks, documents and tickets and streamline them (#2172): stop testing and publishing the old browser game, one worker, shorter rules | unverified | from owner, 25 Dec 2026 |  |
 | B621 | Every choice , law and building matters. | unverified | from owner, 25 Dec 2026, project chat (design rule) |  |
+| B622 | The game ends properly: it stops in 1936 and when your nation falls; an error or a phone call cannot run it on | unverified | from 25 Dec 2026 audit plan C4, #2205 |  |

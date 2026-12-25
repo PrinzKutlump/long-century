@@ -8,6 +8,7 @@ const SPEEDS := [1, 2, 3]
 var tag: PanelContainer
 var _pause: Button
 var _buttons: Dictionary = {}
+var _over: PanelContainer  # shown in place of the keys once time cannot run again
 var _held := false  # a panel is open
 var _resume := false  # the clock was running when the panel stopped it
 
@@ -25,14 +26,11 @@ func build() -> void:
 		button.button_group = group
 		button.pressed.connect(_set_speed.bind(speed))
 		_buttons[speed] = button
-	tag = PanelContainer.new()
-	tag.name = "TimePaused"
-	tag.theme_type_variation = "Chip"
-	tag.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	tag = _chip("TimePaused", tr("UI_TIME_PAUSED"))
 	tag.visible = false
-	var words := PARTS.label(tr("UI_TIME_PAUSED"), "Small", "Words")
-	words.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-	tag.add_child(words)
+	_over = _chip("TimeOver", "")
+	_over.visible = false
+	add_child(_over)
 	sync()
 
 
@@ -67,6 +65,7 @@ func sync() -> void:
 	if host == null or _pause == null:
 		return
 	var state: Dictionary = host.call("ClockState")
+	_show_over(state)
 	if _held and not bool(state.get("paused", true)):
 		host.call("ClockPause")
 		_resume = true
@@ -75,6 +74,33 @@ func sync() -> void:
 	var speed := int(state.get("speed", 1))
 	for key: int in _buttons:
 		(_buttons[key] as Button).button_pressed = key == speed
+
+
+func _show_over(state: Dictionary) -> void:
+	var over := ""
+	if bool(state.get("failed", false)):
+		over = "END_BROKEN_TAG"
+	elif not str(state.get("ending", "")).is_empty():
+		over = "END_OVER_TAG"
+	_over.visible = not over.is_empty()
+	_pause.visible = over.is_empty()
+	for button: Button in _buttons.values():
+		button.visible = over.is_empty()
+	(tag.get_child(0) as Label).text = tr("UI_TIME_PAUSED" if over.is_empty() else over)
+	if not over.is_empty():
+		(_over.get_child(0) as Label).text = tr(over)
+
+
+func _chip(node_name: String, text: String) -> PanelContainer:
+	var chip := PanelContainer.new()
+	chip.name = node_name
+	chip.theme_type_variation = "Chip"
+	chip.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	chip.custom_minimum_size.y = T.TOUCH
+	var words := PARTS.label(text, "Small", "Words")
+	words.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	chip.add_child(words)
+	return chip
 
 
 func _host() -> Node:

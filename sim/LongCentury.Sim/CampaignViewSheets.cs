@@ -62,6 +62,10 @@ internal static class CampaignViewSheets
             ["upperHouse"] = upper,
             ["movements"] = movements,
             ["govElect"] = government?.Get("elect"),
+            // B597: what a nation may decide and whom a monarch may appoint (Decisions.cs).
+            ["decisions"] = History.DecisionRows(state, country),
+            ["taken"] = History.TakenDecisionNames(state, country),
+            ["parties"] = History.GovernmentChoices(state),
         };
     }
 

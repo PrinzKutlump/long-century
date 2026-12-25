@@ -40,8 +40,7 @@ public partial class CampaignHost : Node
         DropMonth();
         _state = State.NewGame(seed);
         _campaign = new CommandBridge(_state);
-        _clock.Pause();
-        _resumeAfterCard = false;
+        ResetEnding();
     }
 
     /// <summary>PLAY1a: starts a fresh campaign as a chosen nation, or warns and keeps the running one.</summary>
@@ -55,8 +54,7 @@ public partial class CampaignHost : Node
         DropMonth();
         _state = State.NewGame(seed, player);
         _campaign = new CommandBridge(_state);
-        _clock.Pause();
-        _resumeAfterCard = false;
+        ResetEnding();
     }
 
     /// <summary>PLAY1a: living nations, Great Powers first, then population largest first, ties by tag.</summary>
@@ -104,6 +102,8 @@ public partial class CampaignHost : Node
         if (order.TryGetValue("kind", out var kind) && kind.AsString() == "cheat")
             return new Dictionary { ["ok"] = false };
         Settle();
+        if (_failed) return Refusal("END_BROKEN_ORDER");
+        if (_ending.Length > 0) return Refusal("END_OVER_ORDER");
         var command = _campaign.Issue();
         foreach (var (key, value) in order)
         {
@@ -113,6 +113,7 @@ public partial class CampaignHost : Node
         }
         var result = _campaign.Apply(command);
         var output = AsDictionary(result);
+        CheckEnding();
         if (Js.Truthy(result.Get("ok"))) output["view"] = GetCampaignView();
         return output;
     }
@@ -121,7 +122,7 @@ public partial class CampaignHost : Node
     public Dictionary BuildQuotes(string kind)
     {
         Settle();
-        if (_state.Player is not { } me || _state.Nations[me] is not JsObject country ||
+        if (Stopped || _state.Player is not { } me || _state.Nations[me] is not JsObject country ||
             (kind != "rail" && !((JsObject)Tables.Get("BLD")).ContainsKey(kind)))
             return new Dictionary();
         return AsDictionary(Buildings.BuildQuotes(_state, country, kind));
@@ -131,10 +132,11 @@ public partial class CampaignHost : Node
     public Dictionary ChooseCard(string optionId)
     {
         Settle();
-        if (Events.CardChoose(_state, optionId) is null)
+        if (Stopped || Events.CardChoose(_state, optionId) is null)
             return new Dictionary { ["ok"] = false };
         if (_resumeAfterCard) _clock.Resume();
         _resumeAfterCard = false;
+        CheckEnding();
         return new Dictionary { ["ok"] = true, ["view"] = GetCampaignView() };
     }
 
@@ -227,17 +229,25 @@ public partial class CampaignHost : Node
                 names[tag] = Js.Str(country.Get("n"));
         view["nationNames"] = names;
         AddSight(view);
+        view["ending"] = _ending;
+        if (_ending.Length > 0) view.Remove("decision");  // nothing is left to decide
         return view;
     }
 
     /// <summary>CLK2b: current speed and paused flag of the UI clock.</summary>
-    public Dictionary ClockState() => new() { ["speed"] = _clock.Speed, ["paused"] = _clock.Paused };
+    public Dictionary ClockState() => new()
+    {
+        ["speed"] = _clock.Speed, ["paused"] = _clock.Paused, ["ending"] = _ending, ["failed"] = _failed,
+    };
 
     public void ClockSetSpeed(int speed) => _clock.SetSpeed(speed);
 
     public void ClockPause() => _clock.Pause();
 
-    public void ClockResume() => _clock.Resume();
+    public void ClockResume()
+    {
+        if (!Stopped) _clock.Resume();
+    }
 
     /// <summary>War or danger: stops the clock, so an open card no longer restarts it when answered.</summary>
     public void ClockStop()
@@ -266,6 +276,7 @@ public partial class CampaignHost : Node
             Settle();
         }
         if (_finished is not null) return TakeFinished();
+        if (Stopped) return ClockResult(false, false, "");
         if (Js.Truthy(_state.G.Get("card")))
         {
             if (!_clock.Paused) _resumeAfterCard = true;
@@ -279,8 +290,10 @@ public partial class CampaignHost : Node
             return ClockResult(false, false, "");
         var state = _state;
         var campaign = _campaign;
+        var breaks = _breakNextMonth;
         _month = Task.Run(() =>
         {
+            if (breaks) throw new System.InvalidOperationException("Month broken on purpose by a test.");
             var advanced = Turn.AdvanceCampaign(state, state.T, headless: false) is not null;
             var draw = advanced || Js.Truthy(state.G.Get("card"));
             return (advanced, draw ? Canon.Write(campaign.View()) : "");
@@ -296,8 +309,19 @@ public partial class CampaignHost : Node
         if (_month is null) return;
         var month = _month;
         _month = null;
-        var (advanced, view) = month.GetAwaiter().GetResult();
-        var card = Js.Truthy(_state.G.Get("card"));
+        bool advanced;
+        string view;
+        try
+        {
+            (advanced, view) = month.GetAwaiter().GetResult();
+        }
+        catch (System.Exception error)
+        {
+            FailMonth(error);
+            return;
+        }
+        CheckEnding();
+        var card = _ending.Length == 0 && Js.Truthy(_state.G.Get("card"));
         if (card)
         {
             _resumeAfterCard = !_clock.Paused;
