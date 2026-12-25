@@ -342,6 +342,83 @@ public sealed class DiplomacyPeaceTests
         Assert.DoesNotContain(Diplomacy.PeaceTerms(state, war, 2), t => Js.Str(t.Get("k")) == "prov");
     }
 
+    /// <summary>The player is a junior ally on the losing side; the computer leader is about to give its land away.</summary>
+    private static (State State, JsObject War, string Leader, string Enemy, JsObject Province) JuniorWar(int winner, double lead)
+    {
+        var (state, war, _, _) = MakeWar("humble", winner == 1 ? lead : -lead);
+        var player = state.Player!;
+        var others = state.Nations.Keys.Where(tag => tag != player && Js.Truthy(Country(state, tag).Get("alive")) &&
+            state.PList.Any(p => Js.StrictEquals(p.Get("o"), tag))).Take(2).ToArray();
+        var (leader, enemy) = (others[0], others[1]);
+        war["att"] = winner == 1 ? new List<object?> { enemy } : new List<object?> { leader, player };
+        war["def"] = winner == 1 ? new List<object?> { leader, player } : new List<object?> { enemy };
+        ((JsObject)war["goal"]!)["tag"] = war["def"] is List<object?> d ? d[0] : null;
+        foreach (var tag in new[] { leader, enemy })
+            if (!((List<object?>)Country(state, tag)["war"]!).Contains("w900")) ((List<object?>)Country(state, tag)["war"]!).Add("w900");
+        var province = state.PList.First(p => Js.StrictEquals(p.Get("o"), player));
+        province["ctl"] = enemy;
+        // A second, far larger province, so the occupied one is cheap enough to be asked for.
+        var heartland = state.PList.First(p => Js.Truthy(p.Get("o")) && !Js.StrictEquals(p.Get("o"), player) &&
+            !Js.StrictEquals(p.Get("o"), leader) && !Js.StrictEquals(p.Get("o"), enemy));
+        heartland["o"] = heartland["ctl"] = player;
+        heartland["pop"] = Js.Num(province.Get("pop")) * 100;
+        Country(state, player)["we"] = 5.0;
+        Country(state, player)["pres"] = 20.0;
+        war["start"] = (double)state.T - 2;
+        return (state, war, leader, enemy, province);
+    }
+
+    /// <summary>The computer draws which land to ask for, so try fresh wars until its peace would take ours.</summary>
+    private static (State State, JsObject War, string Leader, string Enemy, JsObject Province) UntilAsked(int winner, double lead)
+    {
+        for (var seed = 1; seed <= 60; seed++)
+        {
+            var made = JuniorWar(winner, lead);
+            made.State.G["seed"] = (double)seed;
+            Diplomacy.PeaceMonth(made.State);
+            if (made.State.G.Get("card") is JsObject) return made;
+        }
+        throw new InvalidOperationException("no peace ever asked for the junior ally's land");
+    }
+
+    [Theory]
+    [InlineData(1)]
+    [InlineData(2)]
+    public void ALeaderCannotSignAwayOurLandUnasked(int winner)
+    {
+        var (state, war, _, enemy, province) = UntilAsked(winner, 80);
+        var player = state.Player!;
+        var card = (JsObject)state.G["card"]!;
+        Assert.EndsWith("would sign away our land", Js.Str(card.Get("title")));
+        Assert.Contains(Js.Str(province.Get("n")), Js.Str(card.Get("txt")));
+        Assert.Equal(player, Js.Str(province.Get("o")));
+        Assert.Contains(war, (List<object?>)state.G["wars"]!); // the peace waits
+
+        Events.CardChoose(state, "no");
+        Assert.DoesNotContain(war, (List<object?>)state.G["wars"]!);
+        var next = Assert.IsType<JsObject>(Assert.Single((List<object?>)state.G["wars"]!,
+            w => ((List<object?>)((JsObject)w!)["def"]!).Contains(player)));
+        Assert.Equal(new object?[] { enemy }, ((List<object?>)next["att"]!).ToArray());
+        Assert.Equal(new object?[] { player }, ((List<object?>)next["def"]!).ToArray());
+        Assert.Equal(80.0, Js.Num(next["ws"]));
+        Assert.Equal(province.Get("id"), ((JsObject)next["goal"]!).Get("prov"));
+        Assert.Equal(player, Js.Str(province.Get("o")));
+        Assert.Equal(enemy, Js.Str(province.Get("ctl")));
+        Assert.Equal(15.0, Js.Num(Country(state, player)["we"]));
+        Assert.Equal(17.0, Js.Num(Country(state, player)["pres"]));
+    }
+
+    [Fact]
+    public void SigningTheLeadersPeaceGivesUpTheLandAndAtNinetyThereIsNoChoice()
+    {
+        var (state, war, _, enemy, province) = UntilAsked(1, 95);
+        var card = (JsObject)state.G["card"]!;
+        Assert.Single((List<object?>)card["opts"]!);
+        Events.CardChoose(state, "yes");
+        Assert.Equal(enemy, Js.Str(province.Get("o")));
+        Assert.DoesNotContain(war, (List<object?>)state.G["wars"]!);
+    }
+
     private static JsObject Country(State state, string tag) => (JsObject)state.Nations[tag]!;
 
     private static string FirstAlive(State state, string except) => state.Nations.Keys.First(tag =>

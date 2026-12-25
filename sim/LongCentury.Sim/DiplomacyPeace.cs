@@ -219,8 +219,15 @@ public static partial class Diplomacy
     private static void AiPeace(State state, JsObject war, int side, double remaining)
     {
         var terms = AiTerms(state, war, side, remaining);
-        if (terms.Count == 0) EndWar(state, war, side == 1 ? "att" : "def");
-        else ApplyPeaceDeal(state, war, side, terms);
+        ComputerPeace(state, war, side, terms);
+    }
+
+    /// <summary>A peace one computer leader makes with another. A player who would pay for it is asked first.</summary>
+    private static void ComputerPeace(State state, JsObject war, int side, List<string> keys)
+    {
+        if (AskJuniorAlly(state, war, side, keys)) return;
+        if (keys.Count == 0) EndWar(state, war, side == 1 ? "att" : "def");
+        else ApplyPeaceDeal(state, war, side, keys);
     }
 
     private static List<string> AiTerms(State state, JsObject war, int side, double remaining)
@@ -248,7 +255,7 @@ public static partial class Diplomacy
     private static void SettleLongWar(State state, JsObject war, int side)
     {
         var selection = LongWarTerms(state, war, side);
-        if (selection.Count > 0) ApplyPeaceDeal(state, war, side, selection);
+        if (selection.Count > 0) ComputerPeace(state, war, side, selection);
         else EndWar(state, war, "white");
     }
 

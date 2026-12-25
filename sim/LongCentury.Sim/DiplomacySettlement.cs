@@ -111,12 +111,15 @@ public static partial class Diplomacy
         return true;
     }
 
+    /// <summary>How far back a beaten conqueror must return what it took.</summary>
+    public const int ContainedReturnMonths = 300;
+
     private static void ContainmentSettlement(State state, JsObject target)
     {
         var tag = Js.Str(target.Get("tag"));
         var month = Number(state.G, "t");
         var gains = target["gains"] as List<object?> ?? new List<object?>();
-        var back = gains.Cast<JsObject>().Where(gain => month - Number(gain, "t") < 180 &&
+        var back = gains.Cast<JsObject>().Where(gain => month - Number(gain, "t") < ContainedReturnMonths &&
             Js.StrictEquals(Helpers.P(state, Js.Str(gain.Get("id")))!.Get("o"), tag)).ToArray();
         var dormant = new Dictionary<string, List<string>>(StringComparer.Ordinal);
         var returned = 0;
@@ -142,7 +145,7 @@ public static partial class Diplomacy
 
         target["gains"] = gains.Cast<JsObject>().Where(gain =>
             Js.StrictEquals(Helpers.P(state, Js.Str(gain.Get("id")))!.Get("o"), tag)).Cast<object?>().ToList();
-        target["infamy"] = Math.Max(0, Number(target, "infamy") * .5 - 5);
+        target["infamy"] = Math.Max(0, Number(target, "infamy") * .7);
         state.G["contained"] = Js.Or0(state.G.Get("contained")) + 1;
         var concession = returned == 0 ? "its ambitions" : FormattableString.Invariant($"{returned} recent conquest{(returned > 1 ? "s" : "")}");
         DiplomacyLog(state, "diplomacy", $"{target.Get("n")} is forced to give up {concession}; its infamy falls.");

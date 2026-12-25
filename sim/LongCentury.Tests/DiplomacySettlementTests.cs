@@ -221,7 +221,7 @@ public sealed class DiplomacySettlementTests
         var gains = (List<object?>)b["gains"]!;
         gains.Add(Gain("p1", "AAA", 190));
         gains.Add(Gain("p2", "DDD", 195));
-        gains.Add(Gain("p3", "AAA", 0));
+        gains.Add(Gain("p3", "AAA", -150)); // taken more than 25 years ago
         s.G["contained"] = 2.0;
         var war = AddWar(s, "w1", "AAA", "BBB", Goal("contain", "BBB"));
         Diplomacy.EndWar(s, war, "att");
@@ -229,7 +229,7 @@ public sealed class DiplomacySettlementTests
         Assert.Null(d["overlord"]); Assert.Equal(0.0, Num(d, "infamy")); Assert.Equal(0.0, Num(d, "we")); Assert.Equal(8.0, Num(d, "pres")); Assert.Equal(3000.0, Num(d, "tr")); Assert.Empty((List<object?>)d["fab"]!);
         Assert.Empty((List<object?>)d["gains"]!);
         var army = ((List<object?>)s.G["armies"]!).Cast<JsObject>().Single(x => Js.StrictEquals(x.Get("o"), "DDD"));
-        Assert.Equal(4, ((List<object?>)army["u"]!).Count); Assert.Equal("p2", army.Get("loc")); Assert.Equal(15.0, Num(b, "infamy"), 12); Assert.Equal(3.0, Num((JsObject)s.G, "contained"), 12);
+        Assert.Equal(4, ((List<object?>)army["u"]!).Count); Assert.Equal("p2", army.Get("loc")); Assert.Equal(28.0, Num(b, "infamy"), 12); Assert.Equal(3.0, Num((JsObject)s.G, "contained"), 12);
         Assert.Equal("p3", ((List<object?>)b["gains"]!).Cast<JsObject>().Single().Get("id"));
         var msgs = ((List<object?>)s.G["msgs"]!).Cast<JsObject>().Select(m => Js.Str(m.Get("txt"))).ToList();
         Assert.Contains("Delta is restored to independence.", msgs);
