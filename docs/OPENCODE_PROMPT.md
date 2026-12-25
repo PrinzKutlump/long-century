@@ -11,13 +11,13 @@ Run these once, in this order, from the clone's folder. Use the same versions CI
 1. `python -m pip install Pillow==11.3.0 numpy==2.2.6` (on Windows `py -3 -m pip install ...`).
 2. `python3 godot/map/bake_shapes.py`, then `python3 godot/map/bake_tint.py`. They write `godot/map/generated/`, which
    the Godot import and the map tests read, so they come before the import.
-3. `godot --headless --path godot --import`. This rewrites a few tracked `.import` files (the font and the strings
-   file). Their changes are not yours: `git reset --hard` restores them, and you never commit them unless your ticket
-   names them.
-4. `dotnet build godot/LongCentury.csproj`. For the C# tests, `dotnet test sim/LongCentury.Tests --filter ...` as the
+3. `dotnet build godot/LongCentury.csproj`. For the C# tests, `dotnet test sim/LongCentury.Tests --filter ...` as the
    ticket says; on a cloud machine set `DOTNET_ROLL_FORWARD=Major`.
-Run Godot tests one at a time. They share one saves folder, so on a shared Windows PC set `APPDATA` to a folder inside
-this clone first (for example `set APPDATA=%CD%\.appdata`) and keep it there for the whole night.
+4. `godot --headless --path godot --import`. It rewrites a few tracked `.import` files (the font and the strings file).
+   Those changes are not yours: `git reset --hard` restores them, and you never commit them unless your ticket names them.
+Run Godot tests one at a time, because they share one user-data folder. If the `godot` command on this PC already sets
+`APPDATA` for Godot alone, set nothing. Otherwise set `APPDATA` only for the single Godot command, to a folder outside
+the clone. Never set `APPDATA` for the whole shell: GitHub's sign-in lives there.
 
 Git ignores some files this clone must see: `*.translation`, `godot/map/generated/`, `pr.md` and `comment.md`. New
 scripts need their `.uid` file and new pictures their `.import` file. If git ignores a file that is on your ticket's
