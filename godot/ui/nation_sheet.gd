@@ -360,6 +360,12 @@ func _rate(item: String, node_name: String, title: String, percent: int, effect:
 
 
 func _send_budget(value: int, item: String) -> void:
+	if item == "tariff":
+		# A tariff can start above its trade policy's limit. Any step down lands on the limit at least,
+		# or the rules would refuse it and the button would seem dead.
+		var limit := int(_view.get("tariffMax", TARIFF_MAX))
+		if value < roundi(float(_view.get("nation", {}).get("tariff", 0)) * 100.0):
+			value = mini(value, limit)
 	_order({"kind": "budget", "item": item, "value": value})
 
 

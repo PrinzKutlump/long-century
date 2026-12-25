@@ -23,6 +23,7 @@ func _run() -> void:
 	await _check_refusal(view)
 	await _check_buttons(view)
 	await _check_tariff(view)
+	await _check_tariff_over_limit(view)
 	print("Nation budget: %d failures" % _failures)
 	quit(0 if _failures == 0 else 1)
 
@@ -109,6 +110,38 @@ func _check_tariff(view: Dictionary) -> void:
 	await process_frame
 	_expect(_orders.size() == 1 and _orders[0].get("item") == "tariff" and _orders[0].get("value") == 25, "Release sends tariff = 25")
 	sheet.queue_free()
+
+
+## A tariff above its trade policy's limit: a finger on − asks for the limit; + still asks for one more.
+func _check_tariff_over_limit(view: Dictionary) -> void:
+	_orders.clear()
+	var high: Dictionary = view.duplicate(true)
+	high["nation"]["tariff"] = 0.2
+	high["tariffMax"] = 15
+	root.size = Vector2i(915, 412)
+	var sheet := await _sheet(high)
+	var list := ScrollContainer.new()  # as in the side panel, so the tariff row can be scrolled to
+	list.size = Vector2(320, 400)
+	root.add_child(list)
+	sheet.reparent(list)
+	sheet.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	for i in 3:
+		await process_frame
+	for name: String in ["TariffRateMinus", "TariffRatePlus"]:
+		var button: Button = sheet.find_child(name, true, false)
+		list.ensure_control_visible(button)
+		for i in 3:
+			await process_frame
+		for down: bool in [true, false]:
+			var touch := InputEventScreenTouch.new()
+			touch.pressed = down
+			touch.position = root.get_final_transform() * button.get_global_rect().get_center()
+			Input.parse_input_event(touch)
+			await process_frame
+			await process_frame
+	var sent := _orders.map(func(row: Dictionary) -> int: return int(row.get("value", -1)))
+	_expect(sent == [15, 21], "Over the limit, minus asks for 15 and plus for 21, got %s" % [sent])
+	list.queue_free()
 
 
 func _expect(condition: bool, description: String) -> void:
