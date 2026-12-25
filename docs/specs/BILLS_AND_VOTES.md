@@ -47,7 +47,7 @@ Existing reforms are reused, so no save or UI change for them. Two are new.
 | school | Public schooling | 0 None, 1 Trinket, 2 Low, 3 Acceptable, 4 Good | existing reform `school` | 1850 |
 | tariff | Tariff level | 0 Free (cap 15%), 1 Low (30%), 2 Medium (50%), 3 Protective (75%) | NEW; replaces the two-way `trade` switch cap (free 0.15, prot 0.75 already in `TRADE`) | 1836 |
 
-Ticket split (file-disjoint, new C# files, not `data/export` which is generated and must not be hand-edited):
+Ticket split (file-disjoint, new C# files, not `data/game`, so no two tickets touch one data file):
 - POL3d1 #1475: `sim/LongCentury.Sim/BillLawsA.cs` (franchise, hours, child) and `sim/LongCentury.Tests/BillLawsATests.cs`.
 - POL3d2 #1476: `sim/LongCentury.Sim/BillLawsB.cs` (relief, school, tariff) and `sim/LongCentury.Tests/BillLawsBTests.cs`. Needs POL3d1 only for the shared type `BillLaw` (id, name, level names, from-year, per-ideology stance); POL3d1 creates it in `BillLawsA.cs`.
 - Each file holds one `BillLaw` row per law, with `Stance` = ideology to a number from -1 to +1 for "raise the level". Test: each row has the levels above, a stance for all 7 ideologies, from-year inside 1836-1936.

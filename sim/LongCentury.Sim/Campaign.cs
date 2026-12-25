@@ -6,7 +6,7 @@ using System.Linq;
 namespace LongCentury.Sim;
 
 /// <summary>
-/// The player campaign (GD16b #1064): src/campaign.js lines 3-179. Agenda focus and metric tables come from data/export
+/// The player campaign (GD16b #1064): src/campaign.js lines 3-179. Agenda focus and metric tables come from data/game
 /// (AGENDA_FOCUS, AGENDA_METRICS); the metric functions are rule code and are ported here by hand. Port first: same key
 /// creation order, same <c>||</c> and nullish rules, so the saved agenda, report and Punjab objects match the JS bytes.
 /// </summary>
@@ -290,7 +290,7 @@ public static class Campaign
         };
     }
 
-    /// <summary>(AGENDA_FOCUS[c.tag]): the nation's preferred goal and its title, from data/export.</summary>
+    /// <summary>(AGENDA_FOCUS[c.tag]): the nation's preferred goal and its title, from data/game.</summary>
     private static (string Key, string Title)? FocusOf(JsObject c)
     {
         var row = ((JsObject)Tables.Get("AGENDA_FOCUS")).Get(Js.Str(c.Get("tag"))) as List<object?>;

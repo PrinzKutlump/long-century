@@ -58,7 +58,7 @@ public static class Js
     public static double Min(double a, double b) => Math.Min(a, b);
 }
 
-/// <summary>The exported data tables (data/export), loaded once from the simulation assembly on first use.</summary>
+/// <summary>The exported data tables (data/game), loaded once from the simulation assembly on first use.</summary>
 public static class Tables
 {
     private static readonly Lazy<Data> Shared = new(Data.LoadEmbedded);

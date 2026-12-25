@@ -6,8 +6,8 @@ import { runInNewContext } from "node:vm";
 const root = new URL("../", import.meta.url);
 const output = new URL("godot/art/flags/", root);
 const read = (path) => readFileSync(new URL(path, root), "utf8");
-const { nats } = JSON.parse(read("data/export/WORLD.json"));
-const dormant = JSON.parse(read("data/export/DORMANT.json"));
+const { nats } = JSON.parse(read("data/game/WORLD.json"));
+const dormant = JSON.parse(read("data/game/DORMANT.json"));
 const countries = Object.fromEntries(dormant.map(([tag, , , col]) => [tag, { col }]));
 for (const { tag, col } of nats) countries[tag] = { col };
 

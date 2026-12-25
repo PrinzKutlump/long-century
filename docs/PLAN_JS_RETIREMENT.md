@@ -12,7 +12,7 @@ Ledger B446 (owner ask, 21 Dec 2026, issue #1648). Tickets JR1-JR14 = #1634-#164
 
 ## Why JS still blocks independence
 
-1. `data/export/*.json` is generated from JS (`tools/export_data.mjs`).
+1. Done (JR4, B450): `data/game/*.json` is edited by hand and no longer generated from JS.
 2. C# tests use 24 `generate-*.mjs` fixture generators and `tools/parity.py` needs node and `dist/`.
 3. `LongCentury.Dump` starts from a JS month-0 dump; `godot.yml` builds `dist/long-century.html`.
 4. JS tiers (quick, full, browser...) and Capacitor/PWA shell still run in CI.

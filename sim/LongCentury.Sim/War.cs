@@ -8,7 +8,7 @@ namespace LongCentury.Sim;
 /// <summary>War lookups from src/mil.js lines 4-6 (warOf, warSide, hostile), needed by freight before the military port (GD12).</summary>
 public static class War
 {
-    /// <summary>Codes read from data/export; no nation tag literals in logic (H3d10).</summary>
+    /// <summary>Codes read from data/game; no nation tag literals in logic (H3d10).</summary>
     internal static class Ids
     {
         private static readonly List<JsObject> WorldNats =

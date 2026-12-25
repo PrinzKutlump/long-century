@@ -50,6 +50,13 @@ jobs:
           else
             echo "- FAIL assets" >> "$GITHUB_STEP_SUMMARY"; tail -20 /tmp/assets.log >> "$GITHUB_STEP_SUMMARY"; exit 1
           fi
+      - name: Game data is complete and consistent
+        run: |
+          if python3 tools/check_game_data.py > /tmp/data.log 2>&1 && python3 tools/test_check_game_data.py >> /tmp/data.log 2>&1; then
+            echo "- PASS game data" >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "- FAIL game data" >> "$GITHUB_STEP_SUMMARY"; tail -20 /tmp/data.log | tee -a "$GITHUB_STEP_SUMMARY"; exit 1
+          fi
       - name: Feature ledger
         run: |
           if python3 tools/ledger.py --check > /tmp/ledger.log 2>&1; then
@@ -97,6 +104,13 @@ jobs:
         if: steps.changes.outputs.sim == 'true'
         run: |
           mkdir -p /tmp/logs
+          # The old game can only be the answer key while data/game still holds what it holds (#1637).
+          rc=0; node tools/export_data.mjs --check > /tmp/logs/data.log 2>&1 || rc=$?
+          if [ $rc -eq 3 ]; then
+            echo "- SKIP parity: data/game has been edited past the old game" >> "$GITHUB_STEP_SUMMARY"; exit 0
+          elif [ $rc -ne 0 ]; then
+            echo "- FAIL data comparison" >> "$GITHUB_STEP_SUMMARY"; tail -20 /tmp/logs/data.log | tee -a "$GITHUB_STEP_SUMMARY"; exit 1
+          fi
           if python3 tools/parity.py --seed 7 --months 3 --require 0 > /tmp/logs/parity.log 2>&1; then
             echo "- PASS $(tail -1 /tmp/logs/parity.log)" >> "$GITHUB_STEP_SUMMARY"
           else

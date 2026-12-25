@@ -128,7 +128,7 @@ public sealed class DataTests
         var isolated = TempDir();
         try
         {
-            var export = Path.Combine(root, "data", "export");
+            var export = Path.Combine(root, "data", "game");
             Directory.CreateDirectory(export);
             File.WriteAllText(Path.Combine(export, "index.json"), "{}");
             var nested = Path.Combine(root, "a", "b");
@@ -138,7 +138,7 @@ public sealed class DataTests
             var lonely = Path.Combine(isolated, "x");
             Directory.CreateDirectory(lonely);
             var error = Assert.Throws<DirectoryNotFoundException>(() => Data.FindExportDir(lonely));
-            Assert.Equal("data/export not found above " + lonely, error.Message);
+            Assert.Equal("data/game not found above " + lonely, error.Message);
         }
         finally
         {

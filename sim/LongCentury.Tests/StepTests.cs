@@ -7,7 +7,7 @@ using Xunit;
 
 namespace LongCentury.Tests;
 
-/// <summary>GD9a (#773): data tables from data/export, the full-state text and the first ported step.</summary>
+/// <summary>GD9a (#773): data tables from data/game, the full-state text and the first ported step.</summary>
 public sealed class StepTests
 {
     private static string Here([CallerFilePath] string path = "") => Path.GetDirectoryName(path)!;

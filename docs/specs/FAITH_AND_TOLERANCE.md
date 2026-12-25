@@ -5,7 +5,7 @@ Owner decisions in force: Q3 "religion in 1.0" (19 Dec), N2 "about 10 faith grou
 
 ## Plain-words design
 - A pop group stays "type x culture" as today (12 types). Faith is NOT a third key on every pop group, because that could double the number of pop rows and slow the month (the 2.0x speed gate is still open). Faith is a share table on each province instead.
-- Each culture belongs to a culture group (`data/export/CULG.json`, 52 cultures in 17 groups). A table maps each culture group to one main faith and at most one minority faith with a share. At game start every province gets `faith` = faith to share of its people, worked out from its pops. It stays fixed in 1.0 (conversion, missionaries and migration of faith are post-1.0).
+- Each culture belongs to a culture group (`data/game/CULG.json`, 52 cultures in 17 groups). A table maps each culture group to one main faith and at most one minority faith with a share. At game start every province gets `faith` = faith to share of its people, worked out from its pops. It stays fixed in 1.0 (conversion, missionaries and migration of faith are post-1.0).
 - Each nation has a state faith: the faith with the most people across its provinces at game start, stored once as `country.faith`.
 - Where a province's faith differs from the state faith, its pops get angrier each month. A tolerance law (four levels) softens that. Nothing here is special to a nation: it is the same formula everywhere.
 
@@ -42,7 +42,7 @@ Main share is `1 - minority share`. These are proposals from general history; th
 - Monthly unrest: for every province of a nation, every pop's `mil` rises by `0.03 x mismatch x (1 - 0.25 x L)`, kept inside 0 to 10 with `Helpers.Clamp`. Example: a province with 60% foreign faith under level 0 gains 0.018 militancy a month, about 0.2 a year; at level 3 it gains a quarter of that. Existing `Society.Month` drags militancy back down, so this is a pressure, not a runaway (tuning later, no owner approval needed).
 
 ## Ticket plan (file-disjoint, in order)
-Test command for every C# ticket: `dotnet test sim/LongCentury.Tests --filter "FullyQualifiedName~<Class>"`. `data/export` is generated and is never hand-edited. `Society.cs` is 593 lines, so it only shrinks.
+Test command for every C# ticket: `dotnet test sim/LongCentury.Tests --filter "FullyQualifiedName~<Class>"`. `data/game` values change only with the owner's yes. `Society.cs` is 593 lines, so it only shrinks.
 | ticket | files | needs | seed 7 |
 |---|---|---|---|
 | DEM1a #1464 | `sim/LongCentury.Sim/PopGroups.cs` (new), `sim/LongCentury.Tests/PopGroupsTests.cs` (new) | none | unchanged |

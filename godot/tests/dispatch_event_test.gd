@@ -103,7 +103,7 @@ func _check_layout(dimensions: Vector2i, text_scale: float) -> void:
 
 
 func _load_rows(name: String) -> Array:
-	var path := ProjectSettings.globalize_path("res://../data/export/%s.json" % name)
+	var path := ProjectSettings.globalize_path("res://../data/game/%s.json" % name)
 	var rows: Variant = JSON.parse_string(FileAccess.get_file_as_string(path))
 	return rows if rows is Array else []
 

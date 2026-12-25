@@ -6,8 +6,8 @@ plan is in git history.
 - `sim/LongCentury.Sim/` is the C# rules library. It has no Godot dependency and is tested with `dotnet test`.
 - `godot/` holds screens and map in GDScript. Screens read one `CampaignView` snapshot and send orders only through
   `ExecCommand`.
-- `data/` is shared game data. `data/export/` is still generated from the old JavaScript code (never edit by hand);
-  moving it off that code is in [PLAN_JS_RETIREMENT.md](PLAN_JS_RETIREMENT.md).
+- `data/` is shared game data. `data/game/` holds the game's data tables, edited by hand
+  ([data/game/README.md](../data/game/README.md)).
 - Map: a province-ID shader (id = R + G*256, sea 0), owner colour by integer, a tap picker decoded once.
 - Android only for 1.0; landscape; offline first.
 - Speed: a month in C# within 2.0 times the old game on the same computer; the phone is the real test.

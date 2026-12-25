@@ -3,6 +3,6 @@
     <TargetFramework>net9.0</TargetFramework>
   </PropertyGroup>
   <ItemGroup>
-    <EmbeddedResource Include="../../data/export/*.json" LogicalName="CampaignData.%(Filename)%(Extension)" />
+    <EmbeddedResource Include="../../data/game/*.json" LogicalName="CampaignData.%(Filename)%(Extension)" />
   </ItemGroup>
 </Project>
