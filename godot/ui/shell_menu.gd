@@ -14,6 +14,8 @@ var _lifecycle: Node
 var _settings_page: Control
 ## A load or delete waits for a second press on the same slot.
 var _pending_action := {}
+## The file behind the page's Autosave row.
+var _autosave_slot := "autosave"
 
 
 func _init(owner_shell: Control) -> void:
@@ -78,7 +80,23 @@ func _refresh_save_menu() -> void:
 	var host := _host()
 	if host == null or not (shell._campaign_page is SaveMenu):
 		return
-	(shell._campaign_page as SaveMenu).refresh_slots(host.call("ListSaves"))
+	(shell._campaign_page as SaveMenu).refresh_slots(_menu_rows(host.call("ListSaves")))
+
+
+## The page has one Autosave row: the newest autosave of the campaign being played.
+func _menu_rows(saves: Array) -> Array:
+	var rows: Array = []
+	var shown := false
+	for row: Dictionary in saves:  # newest first
+		if not bool(row.get("auto", false)):
+			rows.append(row)
+		elif not shown and bool(row.get("current", false)):
+			shown = true
+			_autosave_slot = str(row.get("slot", ""))
+			var newest := row.duplicate()
+			newest["slot"] = "autosave"
+			rows.append(newest)
+	return rows
 
 
 func _menu_status(text: String) -> void:
@@ -111,7 +129,7 @@ func _on_load_requested(slot: String) -> void:
 	var host := _host()
 	if host == null:
 		return
-	var result: Dictionary = host.call("LoadGame", slot)
+	var result: Dictionary = host.call("LoadGame", _autosave_slot if slot == "autosave" else slot)
 	if not bool(result.get("ok", false)):
 		_menu_status(str(result.get("why", "")))
 		return
@@ -143,7 +161,7 @@ func _confirm_action(action: String, slot: String) -> bool:
 func go_main_menu() -> void:
 	var host := _host()
 	if host != null:
-		host.call("SaveGame", "autosave", "Autosave")
+		host.call("Autosave")
 	shell.set_sheet_open(false)
 	shell.get_tree().change_scene_to_file(TITLE_SCENE)
 

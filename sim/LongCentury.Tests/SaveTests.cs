@@ -1,6 +1,8 @@
 using System;
 using System.IO;
+using System.IO.Compression;
 using System.Text;
+using System.Text.Json.Nodes;
 using LongCentury.Sim;
 using Xunit;
 
@@ -78,6 +80,55 @@ public class SaveTests
         {
             Directory.Delete(dir, recursive: true);
         }
+    }
+
+    [Fact]
+    public void Save_RecordsBuildAndCampaign()
+    {
+        var meta = Save.Deserialize(Save.Serialize(MakeState("GBR"), "slot_1", "Britain", "0a1b2c3d")).Metadata;
+        Assert.Equal("0a1b2c3d", meta.Campaign);
+        Assert.Equal(Save.BuildId, meta.Build);
+        Assert.NotEqual("", meta.Build);
+    }
+
+    [Theory]
+    [InlineData(null)]
+    [InlineData("../../x1")]
+    [InlineData("0A1B2C3D")]
+    public void BadCampaignId_IsNotWritten(string? campaign)
+    {
+        var meta = Save.Deserialize(Save.Serialize(MakeState("GBR"), "slot_1", "Britain", campaign)).Metadata;
+        Assert.Equal("", meta.Campaign);
+    }
+
+    [Fact]
+    public void SaveFromBeforeBuildAndCampaign_StillLoads()
+    {
+        var state = MakeState("FRA");
+        var json = JsonNode.Parse(Unzip(Save.Serialize(state, "autosave", "Autosave", "0a1b2c3d")))!.AsObject();
+        json.Remove("build");
+        json.Remove("campaign");
+
+        var loaded = Save.Deserialize(Encoding.UTF8.GetBytes(json.ToJsonString()));
+
+        Assert.Equal("", loaded.Metadata.Build);
+        Assert.Equal("", loaded.Metadata.Campaign);
+        Assert.Equal(Save.ComputeHash(state), Save.ComputeHash(loaded.State));
+    }
+
+    [Fact]
+    public void IsIntact_RejectsCutAndEmptyFiles()
+    {
+        var bytes = Save.Serialize(MakeState("FRA"), "slot_1", "France");
+        Assert.True(Save.IsIntact(bytes));
+        Assert.False(Save.IsIntact(bytes[..(bytes.Length / 2)]));
+        Assert.False(Save.IsIntact(Array.Empty<byte>()));
+    }
+
+    private static string Unzip(byte[] bytes)
+    {
+        using var reader = new StreamReader(new GZipStream(new MemoryStream(bytes), CompressionMode.Decompress));
+        return reader.ReadToEnd();
     }
 
     [Fact]

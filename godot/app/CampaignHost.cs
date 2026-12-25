@@ -37,9 +37,13 @@ public partial class CampaignHost : Node
     /// <summary>Starts a fresh campaign from the C# new-game build (NG3), for the title and the host test.</summary>
     public void StartNewGame(int seed)
     {
+        Autosave();
         DropMonth();
         _state = State.NewGame(seed);
         _campaign = new CommandBridge(_state);
+        _campaignId = NewCampaignId();
+        _loadedSlot = "";
+        _dirty = false;
         ResetEnding();
     }
 
@@ -51,9 +55,13 @@ public partial class CampaignHost : Node
             GD.PushWarning("Unknown or empty nation tag: " + (player ?? ""));
             return;
         }
+        Autosave();
         DropMonth();
         _state = State.NewGame(seed, player);
         _campaign = new CommandBridge(_state);
+        _campaignId = NewCampaignId();
+        _loadedSlot = "";
+        _dirty = false;
         ResetEnding();
     }
 
@@ -113,6 +121,7 @@ public partial class CampaignHost : Node
         }
         var result = _campaign.Apply(command);
         var output = AsDictionary(result);
+        if (Js.Truthy(result.Get("ok"))) _dirty = true;
         CheckEnding();
         if (Js.Truthy(result.Get("ok"))) output["view"] = GetCampaignView();
         return output;
@@ -134,6 +143,7 @@ public partial class CampaignHost : Node
         Settle();
         if (Stopped || Events.CardChoose(_state, optionId) is null)
             return new Dictionary { ["ok"] = false };
+        _dirty = true;
         if (_resumeAfterCard) _clock.Resume();
         _resumeAfterCard = false;
         CheckEnding();
@@ -320,6 +330,7 @@ public partial class CampaignHost : Node
             FailMonth(error);
             return;
         }
+        _dirty = true;
         CheckEnding();
         var card = _ending.Length == 0 && Js.Truthy(_state.G.Get("card"));
         if (card)
@@ -328,7 +339,7 @@ public partial class CampaignHost : Node
             _clock.Pause();
         }
         _finished = ClockResult(advanced, card, view);
-        if (advanced && _state.T > 0 && _state.T % 12 == 0)
+        if (advanced && (_state.T == 1 || _state.T % 12 == 0))
             Autosave();
     }
 
@@ -375,6 +386,7 @@ public partial class CampaignHost : Node
         var command = _campaign.Issue();
         command["kind"] = "cheat";
         command["testBuild"] = true;
+        _dirty = true;
         return AsDictionary(_campaign.Apply(command));
     }
 

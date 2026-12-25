@@ -4,6 +4,7 @@ using System.Collections.Generic;
 using System.Diagnostics;
 using System.IO;
 using System.IO.Compression;
+using System.Reflection;
 using System.Security.Cryptography;
 using System.Text;
 using System.Text.Json;
@@ -23,7 +24,9 @@ public sealed record SaveMetadata(
     string Hash,
     long ByteSize,
     double ElapsedMs,
-    string SavedAtUtc);
+    string SavedAtUtc,
+    string Campaign = "",
+    string Build = "");
 
 public sealed record LoadedSave(State State, SaveMetadata Metadata);
 
@@ -36,6 +39,26 @@ public static class Save
     public const int MaxCompressedBytes = 4 * 1024 * 1024;
     public const int MaxUncompressedBytes = 16 * 1024 * 1024;
     public const string AutosaveSlotId = "autosave";
+    public const int CampaignIdLength = 8;
+
+    /// <summary>Which build wrote a save: the assembly version, with the commit when the build had one.</summary>
+    public static string BuildId { get; } = ReadBuildId();
+
+    private static string ReadBuildId()
+    {
+        var version = typeof(Save).Assembly.GetCustomAttribute<AssemblyInformationalVersionAttribute>()
+            ?.InformationalVersion ?? "unknown";
+        return version.Length > MaxLabelLength ? version[..MaxLabelLength] : version;
+    }
+
+    /// <summary>A campaign id goes into autosave file names, so only lower-case hex is accepted.</summary>
+    public static bool IsCampaignId(string? id)
+    {
+        if (id is null || id.Length != CampaignIdLength) return false;
+        foreach (var ch in id)
+            if (!((ch >= '0' && ch <= '9') || (ch >= 'a' && ch <= 'f'))) return false;
+        return true;
+    }
 
     public static string ComputeHash(State state)
     {
@@ -71,7 +94,7 @@ public static class Save
         return value;
     }
 
-    public static byte[] Serialize(State state, string slotId, string? label = null)
+    public static byte[] Serialize(State state, string slotId, string? label = null, string? campaign = null)
     {
         var cleanSlot = ValidateSlotId(slotId);
         var year = state.G["year"] is double y ? (int)y : 1836 + state.T / 12;
@@ -98,6 +121,8 @@ public static class Save
             writer.WriteString("player", player);
             writer.WriteString("hash", hash);
             writer.WriteString("savedAtUtc", savedAt);
+            writer.WriteString("build", BuildId);
+            if (IsCampaignId(campaign)) writer.WriteString("campaign", campaign);
             writer.WriteString("core", core);
             writer.WriteEndObject();
         }
@@ -107,6 +132,33 @@ public static class Save
     public static LoadedSave Deserialize(byte[] payload)
     {
         var sw = Stopwatch.StartNew();
+        var (meta, core) = ReadChecked(payload);
+        var state = State.FromCore(core);
+        sw.Stop();
+        return new LoadedSave(state, meta with { ElapsedMs = sw.Elapsed.TotalMilliseconds });
+    }
+
+    /// <summary>The checked header, without rebuilding the campaign. Throws as Deserialize does.</summary>
+    public static SaveMetadata ReadHeader(byte[] payload) => ReadChecked(payload).Meta;
+
+    /// <summary>True when the file is whole: it unpacks, its header is valid and its checksum matches.
+    /// Cheaper than loading, because the campaign is not rebuilt.</summary>
+    public static bool IsIntact(byte[] payload)
+    {
+        try
+        {
+            ReadChecked(payload);
+            return true;
+        }
+        catch (Exception e) when (e is InvalidDataException or JsonException or ArgumentException
+            or InvalidOperationException or KeyNotFoundException or FormatException)
+        {
+            return false;
+        }
+    }
+
+    private static (SaveMetadata Meta, string Core) ReadChecked(byte[] payload)
+    {
         if (payload.Length == 0 || payload.Length > MaxCompressedBytes)
             throw new InvalidDataException("Save payload size is out of bounds.");
 
@@ -162,10 +214,12 @@ public static class Save
         if (!string.Equals(actualHash, hash, StringComparison.Ordinal))
             throw new InvalidDataException("Save checksum mismatch.");
 
-        var state = State.FromCore(core);
-        sw.Stop();
-        var meta = new SaveMetadata(slot, label, year, month, player, hash, payload.Length, sw.Elapsed.TotalMilliseconds, savedAt);
-        return new LoadedSave(state, meta);
+        // Saves made before build and campaign were recorded have neither.
+        var build = root.TryGetProperty("build", out var bProp) ? ValidateText(bProp.GetString(), "build") : "";
+        var campaign = root.TryGetProperty("campaign", out var cProp) ? cProp.GetString() : null;
+        var meta = new SaveMetadata(slot, label, year, month, player, hash, payload.Length, 0, savedAt,
+            IsCampaignId(campaign) ? campaign! : "", build);
+        return (meta, core);
     }
 }
 

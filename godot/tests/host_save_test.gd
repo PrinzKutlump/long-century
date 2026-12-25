@@ -7,6 +7,9 @@ const OTHER_TAG := "SWI"
 var failures: Array[String] = []
 
 func _initialize() -> void:
+	create_timer(120.0).timeout.connect(func() -> void:
+		push_error("host_save_test: timed out")
+		quit(1))
 	call_deferred("_run")
 
 func _run() -> void:
@@ -17,9 +20,7 @@ func _run() -> void:
 	_clean(host)
 	host.call("StartNewGame", 7, OTT_TAG)
 	await _advance(host, 12)
-	var autosave := _find(host.call("ListSaves"), "autosave")
-	_expect(not autosave.is_empty() and not bool(autosave.get("broken", false)),
-		"autosave missing after 12 months")
+	_expect(_autosaves(host).size() == 2, "autosaves expected after months 1 and 12")
 	await _advance(host, 2)
 	var hash14 := str(host.call("GetCoreHash"))
 	var save_start := Time.get_ticks_usec()
@@ -53,6 +54,7 @@ func _run() -> void:
 	_expect(bool(from_bak.get("ok", false)), "cut main file did not load from .bak")
 	_expect(str(host.call("GetCoreHash")) == hash14, "bak hash differs from previous save")
 	_check_both_broken(host)
+	await _check_autosaves(host)
 	host.call("DeleteSave", "slot_1")
 	_expect(_find(host.call("ListSaves"), "slot_1").is_empty(), "DeleteSave left slot_1 listed")
 	_clean(host)
@@ -61,6 +63,120 @@ func _run() -> void:
 		push_error(failure)
 	print("host_save_test: %d failure(s)" % failures.size())
 	quit(0 if failures.is_empty() else 1)
+
+## C11: three autosaves for each campaign in turn, and none of them touches another campaign's.
+func _check_autosaves(host: Node) -> void:
+	_clean(host)
+	# An older build's single autosave stays where it is.
+	host.call("StartNewGame", 7, OTHER_TAG)
+	await _advance(host, 1)
+	host.call("SaveGame", "slot_2", "old")
+	DirAccess.rename_absolute(ProjectSettings.globalize_path("user://saves/slot_2.lcsave"),
+		ProjectSettings.globalize_path("user://saves/autosave.lcsave"))
+	var old_bytes := FileAccess.get_file_as_bytes("user://saves/autosave.lcsave")
+	host.call("StartNewGame", 7, OTT_TAG)
+	host.call("Autosave")
+	_expect(_autosaves(host).filter(func(row: Dictionary) -> bool: return bool(row["current"])).is_empty(),
+		"a game with no month played wrote an autosave")
+	for i in 5:
+		await _advance(host, 1)
+		host.call("Autosave")
+		OS.delay_msec(20)
+	var mine := _autosaves(host).filter(func(row: Dictionary) -> bool: return bool(row["current"]))
+	_expect(mine.size() == 3, "three autosaves expected, got %d" % mine.size())
+	var months: Array = mine.map(func(row: Dictionary) -> int: return int(row["month"]))
+	_expect(months == [6, 5, 4], "autosaves not taken in turn: " + str(months))
+	_expect(FileAccess.get_file_as_bytes("user://saves/autosave.lcsave") == old_bytes, "the old autosave was changed")
+	_expect(bool(host.call("LoadGame", "autosave").get("ok", false))
+		and str(host.call("GetCampaignView").get("country", "")) == OTHER_TAG,
+		"the old autosave did not load as itself")
+	await _check_branches(host)
+	# A damaged save is not copied over its good spare.
+	host.call("SaveGame", "slot_1", "a")
+	host.call("SaveGame", "slot_1", "b")
+	_truncate(ProjectSettings.globalize_path("user://saves/slot_1.lcsave"))
+	var spare := FileAccess.get_file_as_bytes("user://saves/slot_1.lcsave.bak")
+	var listed := _find(host.call("ListSaves"), "slot_1")
+	_expect(not bool(listed.get("broken", false)) and str(listed.get("label", "")) == "a", "spare not listed")
+	host.call("SaveGame", "slot_1", "c")
+	_expect(FileAccess.get_file_as_bytes("user://saves/slot_1.lcsave.bak") == spare, "damaged file replaced the spare")
+
+## Loading, deleting, pausing and leaving a campaign never lose it.
+func _check_branches(host: Node) -> void:
+	host.call("StartNewGame", 7, OTT_TAG)  # autosaves the game being left, so clean afterwards
+	_clean(host)
+	_expect(not bool(host.call("SaveGame", "autosave", "button").get("ok", true)), "autosave at month 0")
+	await _advance(host, 1)
+	_expect(_autosaves(host).size() == 1, "no autosave after the first month")
+	host.call("SaveGame", "slot_1", "month 1")
+	await _advance(host, 2)
+	host.notification(Node.NOTIFICATION_APPLICATION_PAUSED)
+	host.notification(Node.NOTIFICATION_APPLICATION_PAUSED)
+	host.call("SaveGame", "autosave", "button")
+	_expect(_months(host) == [3, 1], "a pause did not save, or one month used two autosaves: " + str(_months(host)))
+	# Loading the older save and playing on keeps the later game.
+	host.call("LoadGame", "slot_1")
+	for i in 4:
+		await _advance(host, 1)
+		host.notification(Node.NOTIFICATION_APPLICATION_PAUSED)
+	_expect(_months(host).has(3), "playing an older save rotated the later game away: " + str(_months(host)))
+	# Starting or loading another game autosaves the one being left.
+	await _advance(host, 1)
+	host.call("StartNewGame", 7, OTHER_TAG)
+	_expect(_months(host).has(6), "a new game dropped unsaved months: " + str(_months(host)))
+	await _advance(host, 2)
+	host.call("LoadGame", "slot_1")
+	_expect(_months(host).has(2), "loading dropped the running campaign: " + str(_months(host)))
+	# Deleting the save just loaded must not leave the campaign with none.
+	_clean(host)
+	await _advance(host, 1)
+	host.call("SaveGame", "slot_1", "only")
+	for row: Dictionary in _autosaves(host):
+		host.call("DeleteSave", row["slot"])
+	host.call("LoadGame", "slot_1")
+	host.call("DeleteSave", "slot_1")
+	host.call("Autosave")
+	_expect(_autosaves(host).size() == 1, "deleting the loaded save lost the campaign")
+
+	# Going back to an earlier save keeps it, and leaving then continues from it.
+	for case: String in ["same month", "earliest"]:
+		host.call("StartNewGame", 7, OTT_TAG)
+		_clean(host)
+		for i in 3:
+			await _advance(host, 1)
+			host.call("Autosave")
+		var slot := _slot_of(host, 3 if case == "same month" else 1)
+		host.call("LoadGame", slot)
+		var wanted := str(host.call("GetCoreHash"))
+		host.call("LoadGame", _slot_of(host, 3))
+		if case == "same month":
+			_expect(bool(host.call("ApplyOrder", {"kind": "budget", "item": "tax0", "value": 40}).get("ok", false)), "order refused")
+		else:
+			await _advance(host, 2)
+		host.call("LoadGame", slot)
+		host.call("Autosave")  # the main menu
+		_expect(str(host.call("GetCoreHash")) == wanted, case + ": the earlier save did not load")
+		var newest: Dictionary = _autosaves(host)[0]
+		host.call("LoadGame", newest["slot"])
+		_expect(str(host.call("GetCoreHash")) == wanted, case + ": Continue did not return to the loaded save")
+
+func _slot_of(host: Node, month_number: int) -> String:
+	for row: Dictionary in _autosaves(host):
+		if int(row["month"]) == month_number + 1:
+			return row["slot"]
+	_expect(false, "no autosave for month %d" % month_number)
+	return ""
+
+## Months played of every autosave, latest first.
+func _months(host: Node) -> Array:
+	var months: Array = _autosaves(host).map(func(row: Dictionary) -> int:
+		return (int(row["year"]) - 1836) * 12 + int(row["month"]) - 1)
+	months.sort()
+	months.reverse()
+	return months
+
+func _autosaves(host: Node) -> Array:
+	return Array(host.call("ListSaves")).filter(func(row: Dictionary) -> bool: return bool(row["auto"]))
 
 func _check_metadata(host: Node, hash14: String, hash15: String) -> void:
 	var entry := _find(host.call("ListSaves"), "slot_1")
@@ -119,8 +235,8 @@ func _find(saves: Array, slot: String) -> Dictionary:
 	return {}
 
 func _clean(host: Node) -> void:
-	for slot in ["autosave", "slot_1", "slot_2", "slot_3"]:
-		host.call("DeleteSave", slot)
+	for row: Dictionary in host.call("ListSaves"):
+		host.call("DeleteSave", row["slot"])
 
 func _expect(condition: bool, message: String) -> void:
 	if not condition:

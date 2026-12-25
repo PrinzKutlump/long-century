@@ -288,11 +288,18 @@ func _decision_card() -> void:
 func _phone_call() -> void:
 	await start("SWI")
 	months(2)
-	host.call("DeleteSave", "autosave")
+	for row: Dictionary in host.call("ListSaves"):
+		if bool(row.get("auto", false)):
+			host.call("DeleteSave", row["slot"])
 	var now: String = host.call("GetCoreHash")
 	root.propagate_notification(Node.NOTIFICATION_APPLICATION_PAUSED)
 	await frames(3)
-	var loaded: Dictionary = host.call("LoadGame", "autosave")
+	var slot := ""
+	for row: Dictionary in host.call("ListSaves"):
+		if bool(row.get("auto", false)) and bool(row.get("current", false)):
+			slot = row["slot"]
+			break
+	var loaded: Dictionary = host.call("LoadGame", slot)
 	expect(bool(loaded.get("ok", false)) and host.call("GetCoreHash") == now,
 		"phone call: the campaign was not autosaved when the app was interrupted")
 
