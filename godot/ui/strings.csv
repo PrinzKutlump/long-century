@@ -492,3 +492,5 @@ END_LOAD,Load the save from %d
 END_NO_SAVE,There is no save to load
 UI_SAVE_NO_MONTH,Play a month before autosaving.
 UI_MONTHS_SHORT,Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec
+WAR_REFUSED,Our offer was refused
+WAR_ACCEPTED,Peace is signed
