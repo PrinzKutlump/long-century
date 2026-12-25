@@ -635,3 +635,4 @@ Rules: CLAUDE.md. Done rows stay forever for later audits.
 | B621 | Every choice , law and building matters. | unverified | from owner, 25 Dec 2026, project chat (design rule) |  |
 | B622 | The game ends properly: it stops in 1936 and when your nation falls; an error or a phone call cannot run it on | unverified | from 25 Dec 2026 audit plan C4, #2205 |  |
 | B623 | Test builds install over each other: one fixed test key, rising version code (C6, #2210) | unverified | from PLAN.md C6 25 Dec |  |
+| B624 | Leave the 13 unused static libraries (57 MB) out of the Android APK (C6 follow-up) | unverified | from performance.md section 7 |  |
