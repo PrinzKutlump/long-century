@@ -32,6 +32,7 @@ func _run() -> void:
 	root.add_child(map)
 	await process_frame
 	_check_owners(map, metadata)
+	_check_map_places(map)
 	_finish(map)
 
 
@@ -137,6 +138,32 @@ func _check_owners(map: CountingMap, metadata: Dictionary) -> void:
 	_expect(map.owner_calls == shape_indices.size(), "null owner called change_owner %d times" % map.owner_calls)
 	for index in shape_indices:
 		_expect(int(map.province_index[index].owner) == unowned, "null owner not unowned at shape %d" % index)
+
+
+func _check_map_places(map: CountingMap) -> void:
+	var expected := {
+		"ADE": "YEM", "ADN": "ANK", "ANH": "DRE", "AZR": "TEH", "BSB": "ODE", "BSR": "BAG",
+		"CHP": "SCL", "CMB": "BKK", "CRT": "SAL", "CUZ": "LIM", "DIY": "BAG", "DOB": "SOF",
+		"DOM": "HAI", "FLA": "BRU", "GUY": "CCS", "GVA": "ZUR", "GZH": "KUN", "GZS": "KUN",
+		"HAM": "HNV", "HES": "STU", "HNL": "CAN", "HSA": "RIY", "ICE": "COP", "JVC": "JAV",
+		"KSL": "DRE", "KUE": "KUN", "MCK": "HNV", "MIN": "STL", "MNP": "ASM", "MOD": "TUS",
+		"MRV": "BOH", "NMX": "SFO", "NRR": "STO", "PAN": "BOG", "PFZ": "MUN", "PGO": "AVA",
+		"PIC": "PAR", "PRM": "TUS", "RMG": "ROM", "SAP": "RIO", "SAV": "PIE", "SHN": "AVA",
+		"SUC": "LPZ", "SUL": "JAV", "SYL": "ASM", "TAI": "FUZ", "THE": "SAL", "TYR": "VIE",
+		"VIS": "MNL", "VLD": "IRK", "YAK": "IRK", "YEN": "IRK",
+		"CIS": "DEL", "LUX": "BRU", "MLY": "MLY", "WAU": "WAU", "RUP": "RUP", "SIN": "SIN",
+	}
+	for map_id in expected:
+		var want := str(expected[map_id])
+		var found := false
+		for index in map.province_index.size():
+			var record: Dictionary = map.province_index[index]
+			if str(record.get("tag", "")) != map_id:
+				continue
+			found = true
+			_expect(str(record.get("sim", "")) == want,
+				"map place %s is %s, expected %s" % [map_id, str(record.get("sim", "")), want])
+		_expect(found, "map place %s not found" % map_id)
 
 
 func _sim_owner(map: CountingMap, sim: String) -> int:
