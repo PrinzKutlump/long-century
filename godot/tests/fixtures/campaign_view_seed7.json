@@ -19332,7 +19332,59 @@
    "FAS": 0.05898404976784906
   },
   "movements": [],
-  "govElect": 1
+  "govElect": 1,
+  "decisions": [
+   {
+    "id": "const",
+    "name": "Grant a constitution",
+    "text": "Become a constitutional monarchy with a parliament. Liberals rejoice; reactionaries do not.",
+    "state": "cond",
+    "why": "Only absolute monarchies."
+   },
+   {
+    "id": "slavery",
+    "name": "Abolish slavery",
+    "text": "Free every slave. The planters will be furious.",
+    "state": "cond",
+    "why": "No slaves are held in our lands."
+   },
+   {
+    "id": "west",
+    "name": "Westernize",
+    "text": "Adopt Western learning, law and arms. We become a recognized nation; the old order resents it.",
+    "state": "cond",
+    "why": "Needs modernisation at 100%, or 80% with 25% literacy."
+   },
+   {
+    "id": "bank",
+    "name": "Establish a central bank",
+    "text": "Tax collection +8%.",
+    "state": "cond",
+    "why": "Needs Central banking."
+   },
+   {
+    "id": "annex",
+    "name": "Annex a state in our sphere",
+    "text": "A state long in our sphere joins us outright. Infamy +5.",
+    "state": "cond",
+    "why": "Needs a friendly state of our own culture in our sphere."
+   }
+  ],
+  "taken": [],
+  "parties": [
+   {
+    "id": "REA",
+    "name": "Reactionary"
+   },
+   {
+    "id": "CON",
+    "name": "Conservative"
+   },
+   {
+    "id": "LIB",
+    "name": "Liberal"
+   }
+  ]
  },
  "diplomacy": {
   "casusBelli": [],
