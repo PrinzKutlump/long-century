@@ -73,6 +73,6 @@
  {
   "id": "slavery", "n": "Slavery", "tab": "power", "steps": 2, "interest": {"land": -2, "owners": 0, "church": 1, "army": 0, "town": 1, "workers": 1, "farmers": 0},
   "gain": "Freed people join farms and mills; other powers warm to you by 15",
-  "give": "Pay the planters: 5 years of payments, each year 1% of normal income for every 1% of the people who are slaves. The landowners only lean 1 against. Do not pay: free, but planters' provinces gain 3 anger, plantation output falls 15% for five years, and a nation whose slave provinces could stand alone faces the same secession card as the American Civil War. Abolition no longer cancels that war for nothing."
+  "give": "Pay planters: 5 years, yearly 1% of normal income per 1% enslaved; landowners only 1 against. Or free: planters' provinces +3 anger, plantation output -15% for 5 years; if slave provinces could stand alone, American Civil War secession card. Abolition no longer cancels that war free."
  }
 ]
