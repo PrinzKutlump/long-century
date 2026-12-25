@@ -1,0 +1,22 @@
+# Extra checks for worker pull requests (Agent: opencode or deepseek). B165, owner approved 11 Dec 2026.
+# Other PRs pass this check without doing anything. Rules: tools/worker_pr_check.py.
+name: worker-pr-check
+on:
+  pull_request:
+    types: [opened, edited, synchronize, reopened]
+permissions:
+  contents: read
+  pull-requests: read
+  issues: read
+jobs:
+  worker-checks:
+    name: worker checks
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Self-test the checks
+        run: python3 -I tools/worker_pr_check.py --selftest
+      - name: Check a worker PR (skipped for other agents)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 -I tools/worker_pr_check.py ${{ github.event.pull_request.number }} | tee -a "$GITHUB_STEP_SUMMARY"; exit ${PIPESTATUS[0]}

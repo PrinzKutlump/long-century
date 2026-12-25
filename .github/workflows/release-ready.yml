@@ -1,0 +1,30 @@
+# Releases blocked:dependency tickets once all their parents are merged (21 Dec 2026), and closes tickets that merged PRs name (22 Dec 2026).
+# Runs after each merged pull request and every 15 minutes (tools/coord.py release-ready).
+name: release-ready
+on:
+  pull_request:
+    types: [closed]
+  schedule:
+    - cron: "*/15 * * * *"
+  workflow_dispatch:
+permissions:
+  contents: read
+  issues: write
+concurrency:
+  group: release-ready
+  cancel-in-progress: false
+jobs:
+  release:
+    name: release ready tickets
+    if: github.event_name != 'pull_request' || github.event.pull_request.merged == true
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Lift blocked:dependency where every parent is merged and the template passes
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 tools/coord.py release-ready | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: Close tickets that a merged pull request names in Closes (22 Dec 2026)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 tools/coord.py close-merged | tee -a "$GITHUB_STEP_SUMMARY"

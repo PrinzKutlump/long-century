@@ -1,28 +1,102 @@
-# Pull request rules (tools/pr_check.py). The job named `coord` is a required check.
+# Coordination (docs/COORDINATION.md): claim commands and the board in issue #1 for a second worker, and the
+# pull request rules (tools/pr_check.py). The job named `coord` is a required check.
 name: coord
 on:
+  issue_comment:
+    types: [created]
+  issues:
+    types: [opened, closed, reopened, labeled, unlabeled, edited]
   pull_request:
-    types: [opened, edited, synchronize, reopened]
+    types: [opened, edited, synchronize, reopened, closed]
+  schedule:
+    - cron: "17 2 * * *"
+    - cron: "37 * * * *"  # hourly: stale claims are released after STALE_HOURS (B206); see the stale job
+  workflow_dispatch:
 permissions:
   contents: read
+  issues: write
   pull-requests: read
 concurrency:
-  group: coord-${{ github.event.pull_request.number }}
-  cancel-in-progress: true
+  # Pull-request and comment-command runs get their own group: GitHub keeps one pending run per group, so a shared group drops queued /claim and /blocked commands.
+  group: ${{ (github.event_name == 'pull_request' && format('coord-pr-{0}', github.run_id)) || (github.event_name == 'issue_comment' && format('coord-cmd-{0}', github.run_id)) || 'coord-board' }}
+  cancel-in-progress: false
 jobs:
+  command:
+    name: claim command
+    # Every comment on an issue is passed on: tools/coord.py reads the first line and ignores anything that is not a command.
+    # The old startsWith('/') gate skipped comments with leading text or markdown, such as a bot or agent `/release`.
+    # B577: only comments that can hold a command start this job (contains is a superset; tools/coord.py still reads the first line).
+    # Other comments, such as "Done in PR" notes, used to queue a run and a board refresh each.
+    if: github.event_name == 'issue_comment' && !github.event.issue.pull_request && contains(fromJSON('["OWNER","MEMBER","COLLABORATOR"]'), github.event.comment.author_association) && (contains(github.event.comment.body, '/claim') || contains(github.event.comment.body, '/release') || contains(github.event.comment.body, '/blocked') || contains(github.event.comment.body, '/unblock'))
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Apply /claim, /release, /blocked, /unblock
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BODY: ${{ github.event.comment.body }}
+          COMMENT_ID: ${{ github.event.comment.id }}
+        run: |
+          printf '%s' "$BODY" > /tmp/comment.txt
+          python3 tools/coord.py command ${{ github.event.issue.number }} /tmp/comment.txt
+  gate:
+    # B472: a ready ticket that would get stuck loses `ready`; an edited blocked ticket is unblocked.
+    name: ticket gate
+    if: github.event_name == 'issues' && (github.event.action == 'labeled' || github.event.action == 'edited' || github.event.action == 'opened')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Check the ticket against main (Files, Test, open dependencies)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 tools/coord.py gate ${{ github.event.issue.number }} ${{ github.event.action }}
   pr-check:
     name: coord
+    if: github.event_name == 'pull_request' && github.event.action != 'closed'
     runs-on: ubuntu-latest
-    timeout-minutes: 5
     steps:
       - uses: actions/checkout@v7
         with:
           fetch-depth: 0
       - name: Self-test
-        run: python3 tools/pr_check.py --selftest
+        run: python3 tools/pr_check.py --selftest && python3 tools/coord.py --selftest
       - name: Issue and ledger lines, ledger rows kept, hash lines, screen proof
         env:
           GH_TOKEN: ${{ github.token }}
           PR_NUMBER: ${{ github.event.pull_request.number }}
         shell: bash
         run: python3 tools/pr_check.py "$PR_NUMBER" | tee -a "$GITHUB_STEP_SUMMARY"
+  stale:
+    name: release stale claims
+    if: github.event_name == 'schedule' && github.event.schedule == '37 * * * *'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Release claims with no sign of life for 2 hours (not those with an open PR)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 tools/coord.py stale --notify --release | tee -a "$GITHUB_STEP_SUMMARY"
+  board:
+    name: refresh board
+    needs: [command]
+    # The hourly stale run does not rewrite the board; the daily run and events do.
+    # B577: a comment starts this job only when the command job ran (a claim, release or block changes the board).
+    if: always() && (github.event_name != 'pull_request' || github.event.action == 'opened' || github.event.action == 'closed') && !(github.event_name == 'schedule' && github.event.schedule == '37 * * * *') && (github.event_name != 'issue_comment' || needs.command.result == 'success')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+      - name: Write the board into issue #1
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: if [ -f tools/coord.py ]; then python3 tools/coord.py board --write; else echo "main has no tools/coord.py yet"; fi
+      - name: Audit (B509 - daily and manual runs only; gaps are listed on the board and this step only reports)
+        if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: if [ -f tools/coord.py ]; then python3 tools/coord.py audit | tee -a "$GITHUB_STEP_SUMMARY" || true; fi
+      - name: Weekly speed digest (Mondays, UTC)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: if [ -f tools/coord.py ] && [ "$(date -u +%u)" = "1" ] && [ "${{ github.event_name }}" = "schedule" ]; then python3 tools/coord.py speed | tee -a "$GITHUB_STEP_SUMMARY" || true; fi
