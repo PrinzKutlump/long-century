@@ -57,6 +57,16 @@ public static partial class Events
     /// <summary>decRun(ctx,k): applies a yes/no decision card's "yes" branch.</summary>
     public static void DecRun(State state, JsObject context, string key)
     {
+        if (Js.Str(context.Get("a")) == "peace")
+        {
+            Diplomacy.AnswerPeaceOffer(state, context, key == "yes");
+            return;
+        }
+        if (Js.Str(context.Get("a")) == "ally")
+        {
+            Diplomacy.AnswerAllyPeace(state, context, key == "yes");
+            return;
+        }
         if (key != "yes") return;
         var tag = Js.Str(context.Get("t"));
         var lord = Js.Str(context.Get("lord"));

@@ -158,6 +158,38 @@ public sealed class DiplomacyCoalitionsTests
     }
 
     [Fact]
+    public void ANationThatHasNotYetUnitedFacesACoalitionToo()
+    {
+        var unifier = ((JsObject)Tables.Get("UNIFY_OF")).Keys.First();
+        var (state, target, _, _) = CoalitionSetup(30);
+        var nations = (JsObject)state.G["c"]!;
+        nations.Remove("ZZZ");
+        target["tag"] = unifier;
+        nations[unifier] = target;
+        foreach (var province in state.PList)
+            if (Js.StrictEquals(province.Get("o"), "ZZZ")) province["o"] = unifier;
+        Diplomacy.CoalitionMonth(state);
+        Assert.True(((JsObject)state.G["coal"]!).ContainsKey(unifier));
+    }
+
+    [Theory]
+    [InlineData(10, 90, 25)]   // a tenth of world output: the usual line
+    [InlineData(30, 70, 15)]   // ten points over a fifth
+    [InlineData(80, 20, 10)]   // never below ten
+    public void TheCoalitionLineFallsForAGiant(double own, double rest, double line)
+    {
+        var (state, target, aaa, _) = CoalitionSetup(line);
+        target["stat"] = new JsObject { ["gdp"] = own };
+        aaa["stat"] = new JsObject { ["gdp"] = rest };
+        Assert.Equal(line, Diplomacy.CoalitionLine(state, "ZZZ"), 9);
+        Diplomacy.CoalitionMonth(state);
+        Assert.False(((JsObject)state.G["coal"]!).ContainsKey("ZZZ"));
+        target["infamy"] = line + .1;
+        Diplomacy.CoalitionMonth(state);
+        Assert.True(((JsObject)state.G["coal"]!).ContainsKey("ZZZ"));
+    }
+
+    [Fact]
     public void SideStrengthAddsAlliesAndSphereButSkipsRival()
     {
         var aaa = Country("AAA", "Aland");

@@ -2,7 +2,7 @@
   "before": {
     "t": 3,
     "c": {
-      "AAA": {"tag":"AAA","n":"AAA","pres":10.5,"civ":1,"alive":1,"tech":{},"tr":1400,"ally":[],"war":[1],"rel":{"BBB":48.5,"CCC":-40}},
+      "AAA": {"tag":"AAA","n":"AAA","pres":10.5,"civ":1,"alive":1,"tech":{},"tr":3400,"ally":[],"war":[1],"rel":{"BBB":48.5,"CCC":-40}},
       "BBB": {"tag":"BBB","n":"BBB","pres":10.5,"civ":1,"alive":1,"tech":{},"tr":1400,"ally":[],"war":[],"rel":{"AAA":48,"CCC":-41}},
       "CCC": {"tag":"CCC","n":"CCC","pres":99,"civ":0,"alive":1,"tech":{},"tr":1400,"ally":[],"war":[1],"rel":{}},
       "DDD": {"tag":"DDD","n":"DDD","pres":350,"civ":1,"alive":0,"tech":{},"tr":1400,"ally":[],"war":[],"rel":{}},
@@ -33,7 +33,7 @@
       "state": {
         "t": 3,
         "c": {
-          "AAA": {"tag":"AAA","n":"AAA","pres":10.5,"civ":1,"alive":1,"tech":{},"tr":1400,"ally":[],"war":[1],"rel":{"BBB":48.5,"CCC":-40},"score":{"pres":11,"ind":4,"mil":1}},
+          "AAA": {"tag":"AAA","n":"AAA","pres":10.5,"civ":1,"alive":1,"tech":{},"tr":3400,"ally":[],"war":[1],"rel":{"BBB":48.5,"CCC":-40},"score":{"pres":11,"ind":4,"mil":1}},
           "BBB": {"tag":"BBB","n":"BBB","pres":10.5,"civ":1,"alive":1,"tech":{},"tr":1400,"ally":[],"war":[],"rel":{"AAA":48,"CCC":-41},"score":{"pres":11,"ind":0,"mil":0}},
           "CCC": {"tag":"CCC","n":"CCC","pres":99,"civ":0,"alive":1,"tech":{},"tr":1400,"ally":[],"war":[1],"rel":{},"score":{"pres":99,"ind":0,"mil":0}},
           "DDD": {"tag":"DDD","n":"DDD","pres":350,"civ":1,"alive":0,"tech":{},"tr":1400,"ally":[],"war":[],"rel":{}},
@@ -67,7 +67,7 @@
       "state": {
         "t": 3,
         "c": {
-          "AAA": {"tag":"AAA","n":"AAA","pres":10.5,"civ":1,"alive":1,"tech":{},"tr":1400,"ally":[],"war":[1],"rel":{"BBB":48.5,"CCC":-40},"score":{"pres":11,"ind":4,"mil":1}},
+          "AAA": {"tag":"AAA","n":"AAA","pres":10.5,"civ":1,"alive":1,"tech":{},"tr":3400,"ally":[],"war":[1],"rel":{"BBB":48.5,"CCC":-40},"score":{"pres":11,"ind":4,"mil":1}},
           "BBB": {"tag":"BBB","n":"BBB","pres":10.5,"civ":1,"alive":1,"tech":{},"tr":1400,"ally":[],"war":[],"rel":{"AAA":48,"CCC":-41},"score":{"pres":11,"ind":0,"mil":0}},
           "CCC": {"tag":"CCC","n":"CCC","pres":99,"civ":0,"alive":1,"tech":{},"tr":1400,"ally":[],"war":[1],"rel":{},"score":{"pres":99,"ind":0,"mil":0}},
           "DDD": {"tag":"DDD","n":"DDD","pres":350,"civ":1,"alive":0,"tech":{},"tr":1400,"ally":[],"war":[],"rel":{}},
@@ -101,7 +101,7 @@
       "state": {
         "t": 3,
         "c": {
-          "AAA": {"tag":"AAA","n":"AAA","pres":10.5,"civ":1,"alive":1,"tech":{},"tr":1400,"ally":[],"war":[1],"rel":{"BBB":48.5,"CCC":-40},"score":{"pres":11,"ind":4,"mil":1}},
+          "AAA": {"tag":"AAA","n":"AAA","pres":10.5,"civ":1,"alive":1,"tech":{},"tr":3400,"ally":[],"war":[1],"rel":{"BBB":48.5,"CCC":-40},"score":{"pres":11,"ind":4,"mil":1}},
           "BBB": {"tag":"BBB","n":"BBB","pres":10.5,"civ":1,"alive":1,"tech":{},"tr":1400,"ally":[],"war":[],"rel":{"AAA":48,"CCC":-41},"score":{"pres":11,"ind":0,"mil":0}},
           "CCC": {"tag":"CCC","n":"CCC","pres":99,"civ":0,"alive":1,"tech":{},"tr":1400,"ally":[],"war":[1],"rel":{},"score":{"pres":99,"ind":0,"mil":0}},
           "DDD": {"tag":"DDD","n":"DDD","pres":350,"civ":1,"alive":0,"tech":{},"tr":1400,"ally":[],"war":[],"rel":{}},
@@ -131,11 +131,11 @@
     },
     {
       "name": "preview",
-      "result": {"ok":true,"why":"Would accept: relations 49 to 64 (costs 1000)."},
+      "result": {"ok":true,"why":"Would accept: relations 49 to 64 (costs 3000)."},
       "state": {
         "t": 3,
         "c": {
-          "AAA": {"tag":"AAA","n":"AAA","pres":10.5,"civ":1,"alive":1,"tech":{},"tr":1400,"ally":[],"war":[1],"rel":{"BBB":48.5,"CCC":-40},"score":{"pres":11,"ind":4,"mil":1}},
+          "AAA": {"tag":"AAA","n":"AAA","pres":10.5,"civ":1,"alive":1,"tech":{},"tr":3400,"ally":[],"war":[1],"rel":{"BBB":48.5,"CCC":-40},"score":{"pres":11,"ind":4,"mil":1}},
           "BBB": {"tag":"BBB","n":"BBB","pres":10.5,"civ":1,"alive":1,"tech":{},"tr":1400,"ally":[],"war":[],"rel":{"AAA":48,"CCC":-41},"score":{"pres":11,"ind":0,"mil":0}},
           "CCC": {"tag":"CCC","n":"CCC","pres":99,"civ":0,"alive":1,"tech":{},"tr":1400,"ally":[],"war":[1],"rel":{},"score":{"pres":99,"ind":0,"mil":0}},
           "DDD": {"tag":"DDD","n":"DDD","pres":350,"civ":1,"alive":0,"tech":{},"tr":1400,"ally":[],"war":[],"rel":{}},
@@ -169,7 +169,7 @@
       "state": {
         "t": 3,
         "c": {
-          "AAA": {"tag":"AAA","n":"AAA","pres":10.5,"civ":1,"alive":1,"tech":{},"tr":400,"ally":[],"war":[1],"rel":{"BBB":63.5,"CCC":-40},"score":{"pres":11,"ind":4,"mil":1}},
+          "AAA": {"tag":"AAA","n":"AAA","pres":10.5,"civ":1,"alive":1,"tech":{},"tr":400,"ally":[],"war":[1],"rel":{"BBB":63.5,"CCC":-40},"score":{"pres":11,"ind":4,"mil":1},"gifts":{"BBB":3}},
           "BBB": {"tag":"BBB","n":"BBB","pres":10.5,"civ":1,"alive":1,"tech":{},"tr":1400,"ally":[],"war":[],"rel":{"AAA":63,"CCC":-41},"score":{"pres":11,"ind":0,"mil":0}},
           "CCC": {"tag":"CCC","n":"CCC","pres":99,"civ":0,"alive":1,"tech":{},"tr":1400,"ally":[],"war":[1],"rel":{},"score":{"pres":99,"ind":0,"mil":0}},
           "DDD": {"tag":"DDD","n":"DDD","pres":350,"civ":1,"alive":0,"tech":{},"tr":1400,"ally":[],"war":[],"rel":{}},
@@ -199,11 +199,11 @@
     },
     {
       "name": "too-expensive",
-      "result": {"ok":false,"why":"We cannot spare 1000 for gifts and embassies."},
+      "result": {"ok":false,"why":"We cannot spare 3000 for gifts and embassies."},
       "state": {
         "t": 3,
         "c": {
-          "AAA": {"tag":"AAA","n":"AAA","pres":10.5,"civ":1,"alive":1,"tech":{},"tr":400,"ally":[],"war":[1],"rel":{"BBB":63.5,"CCC":-40},"score":{"pres":11,"ind":4,"mil":1}},
+          "AAA": {"tag":"AAA","n":"AAA","pres":10.5,"civ":1,"alive":1,"tech":{},"tr":400,"ally":[],"war":[1],"rel":{"BBB":63.5,"CCC":-40},"score":{"pres":11,"ind":4,"mil":1},"gifts":{"BBB":3}},
           "BBB": {"tag":"BBB","n":"BBB","pres":10.5,"civ":1,"alive":1,"tech":{},"tr":1400,"ally":[],"war":[],"rel":{"AAA":63,"CCC":-41},"score":{"pres":11,"ind":0,"mil":0}},
           "CCC": {"tag":"CCC","n":"CCC","pres":99,"civ":0,"alive":1,"tech":{},"tr":1400,"ally":[],"war":[1],"rel":{},"score":{"pres":99,"ind":0,"mil":0}},
           "DDD": {"tag":"DDD","n":"DDD","pres":350,"civ":1,"alive":0,"tech":{},"tr":1400,"ally":[],"war":[],"rel":{}},
@@ -237,7 +237,7 @@
       "state": {
         "t": 3,
         "c": {
-          "AAA": {"tag":"AAA","n":"AAA","pres":10.5,"civ":1,"alive":1,"tech":{},"tr":400,"ally":[],"war":[1],"rel":{"BBB":63.5,"CCC":-40},"score":{"pres":11,"ind":4,"mil":1}},
+          "AAA": {"tag":"AAA","n":"AAA","pres":10.5,"civ":1,"alive":1,"tech":{},"tr":400,"ally":[],"war":[1],"rel":{"BBB":63.5,"CCC":-40},"score":{"pres":11,"ind":4,"mil":1},"gifts":{"BBB":3}},
           "BBB": {"tag":"BBB","n":"BBB","pres":10.5,"civ":1,"alive":1,"tech":{},"tr":1400,"ally":[],"war":[],"rel":{"AAA":63,"CCC":-41},"score":{"pres":11,"ind":0,"mil":0}},
           "CCC": {"tag":"CCC","n":"CCC","pres":99,"civ":0,"alive":1,"tech":{},"tr":1400,"ally":[],"war":[1],"rel":{},"score":{"pres":99,"ind":0,"mil":0}},
           "DDD": {"tag":"DDD","n":"DDD","pres":350,"civ":1,"alive":0,"tech":{},"tr":1400,"ally":[],"war":[],"rel":{}},
@@ -271,7 +271,7 @@
       "state": {
         "t": 3,
         "c": {
-          "AAA": {"tag":"AAA","n":"AAA","pres":10.5,"civ":1,"alive":1,"tech":{},"tr":400,"ally":["BBB"],"war":[1],"rel":{"BBB":63.5,"CCC":-40},"score":{"pres":11,"ind":4,"mil":1}},
+          "AAA": {"tag":"AAA","n":"AAA","pres":10.5,"civ":1,"alive":1,"tech":{},"tr":400,"ally":["BBB"],"war":[1],"rel":{"BBB":63.5,"CCC":-40},"score":{"pres":11,"ind":4,"mil":1},"gifts":{"BBB":3}},
           "BBB": {"tag":"BBB","n":"BBB","pres":10.5,"civ":1,"alive":1,"tech":{},"tr":1400,"ally":["AAA"],"war":[],"rel":{"AAA":63,"CCC":-41},"score":{"pres":11,"ind":0,"mil":0}},
           "CCC": {"tag":"CCC","n":"CCC","pres":99,"civ":0,"alive":1,"tech":{},"tr":1400,"ally":[],"war":[1],"rel":{},"score":{"pres":99,"ind":0,"mil":0}},
           "DDD": {"tag":"DDD","n":"DDD","pres":350,"civ":1,"alive":0,"tech":{},"tr":1400,"ally":[],"war":[],"rel":{}},
@@ -305,7 +305,7 @@
       "state": {
         "t": 3,
         "c": {
-          "AAA": {"tag":"AAA","n":"AAA","pres":10.5,"civ":1,"alive":1,"tech":{},"tr":400,"ally":["BBB"],"war":[1],"rel":{"BBB":63.5,"CCC":-40},"score":{"pres":11,"ind":4,"mil":1}},
+          "AAA": {"tag":"AAA","n":"AAA","pres":10.5,"civ":1,"alive":1,"tech":{},"tr":400,"ally":["BBB"],"war":[1],"rel":{"BBB":63.5,"CCC":-40},"score":{"pres":11,"ind":4,"mil":1},"gifts":{"BBB":3}},
           "BBB": {"tag":"BBB","n":"BBB","pres":10.5,"civ":1,"alive":1,"tech":{},"tr":1400,"ally":["AAA"],"war":[],"rel":{"AAA":63,"CCC":-41},"score":{"pres":11,"ind":0,"mil":0}},
           "CCC": {"tag":"CCC","n":"CCC","pres":99,"civ":0,"alive":1,"tech":{},"tr":1400,"ally":[],"war":[1],"rel":{},"score":{"pres":99,"ind":0,"mil":0}},
           "DDD": {"tag":"DDD","n":"DDD","pres":350,"civ":1,"alive":0,"tech":{},"tr":1400,"ally":[],"war":[],"rel":{}},
@@ -339,7 +339,7 @@
       "state": {
         "t": 3,
         "c": {
-          "AAA": {"tag":"AAA","n":"AAA","pres":10.5,"civ":1,"alive":1,"tech":{},"tr":400,"ally":[],"war":[1],"rel":{"BBB":38.5,"CCC":-40},"score":{"pres":11,"ind":4,"mil":1}},
+          "AAA": {"tag":"AAA","n":"AAA","pres":10.5,"civ":1,"alive":1,"tech":{},"tr":400,"ally":[],"war":[1],"rel":{"BBB":38.5,"CCC":-40},"score":{"pres":11,"ind":4,"mil":1},"gifts":{"BBB":3}},
           "BBB": {"tag":"BBB","n":"BBB","pres":10.5,"civ":1,"alive":1,"tech":{},"tr":1400,"ally":[],"war":[],"rel":{"AAA":38,"CCC":-41},"score":{"pres":11,"ind":0,"mil":0}},
           "CCC": {"tag":"CCC","n":"CCC","pres":99,"civ":0,"alive":1,"tech":{},"tr":1400,"ally":[],"war":[1],"rel":{},"score":{"pres":99,"ind":0,"mil":0}},
           "DDD": {"tag":"DDD","n":"DDD","pres":350,"civ":1,"alive":0,"tech":{},"tr":1400,"ally":[],"war":[],"rel":{}},

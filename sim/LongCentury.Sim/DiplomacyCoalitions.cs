@@ -26,6 +26,28 @@ public static partial class Diplomacy
         }).ToList();
     }
 
+    /// <summary>Above this share of world output a nation is feared sooner.</summary>
+    public const double GiantShare = .2;
+    /// <summary>The lowest the coalition line falls to, however large the nation.</summary>
+    public const double LowestCoalitionLine = 10;
+
+    /// <summary>Infamy above which a coalition forms: COAL_AT, less 1 for each percent of world output above a fifth.</summary>
+    public static double CoalitionLine(State state, string tag)
+    {
+        double world = 0, own = 0;
+        foreach (var (other, row) in state.Nations)
+        {
+            var country = (JsObject)row!;
+            if (!Js.Truthy(country.Get("alive"))) continue;
+            var output = Js.Or0((country["stat"] as JsObject)?.Get("gdp"));
+            world += output;
+            if (other == tag) own = output;
+        }
+        var line = Js.Num(Tables.Get("COAL_AT"));
+        var excess = own / Math.Max(1, world) - GiantShare;
+        return excess > 0 ? Math.Max(LowestCoalitionLine, line - excess * 100) : line;
+    }
+
     public static void CoalitionMonth(State state)
     {
         var coalitions = state.G["coal"] as JsObject ?? new JsObject();
@@ -44,7 +66,7 @@ public static partial class Diplomacy
             var infamy = Number(target, "infamy");
             if (coalition is not null)
             {
-                if (infamy < 15)
+                if (infamy < CoalitionLine(state, tag) * .6)
                 {
                     coalitions.Remove(tag);
                     DiplomacyLog(state, "diplomacy", $"The coalition against {target.Get("n")} breaks up.");
@@ -58,12 +80,11 @@ public static partial class Diplomacy
                     coalitions.Remove(tag);
                     continue;
                 }
-                if (month % 2 == 0 && Helpers.Rng(state) < .3) LaunchContainmentWar(state, target, remaining);
+                if (month % 2 == 0 && Helpers.Rng(state) < .6) LaunchContainmentWar(state, target, remaining);
                 continue;
             }
 
-            if (infamy <= Js.Num(Tables.Get("COAL_AT")) ||
-                (Js.Truthy(((JsObject)Tables.Get("UNIFY_OF")).Get(tag)) && !Js.Truthy(target.Get("formed")))) continue;
+            if (infamy <= CoalitionLine(state, tag)) continue;
             var members = CoalitionMembers(state, target);
             if (members.Count < 2) continue;
             coalitions[tag] = new JsObject { ["t0"] = state.G.Get("t"), ["mem"] = members };
@@ -91,7 +112,7 @@ public static partial class Diplomacy
         var tag = Js.Str(target.Get("tag"));
         var capital = Js.Str(target.Get("cap"));
         string? best = null;
-        var threshold = 1.15;
+        var threshold = .95;
         foreach (var contender in members.Cast<string>())
         {
             var member = Helpers.C(state, contender)!;

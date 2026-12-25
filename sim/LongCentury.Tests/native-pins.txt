@@ -3,8 +3,8 @@
 # Seed 11 months 600 and 1200 re-pinned for #2052: the old values held canals leaked from the seed 7 run.
 # Format: <sha256>  seed <n> player <tag|AI> month <m>
 b11c7adfc0b2e58047f09a71d536b90378f4ce30b13f6d69b4dde7c786696edd  seed 7 player SWI month 120
-a6b06d0657bb478596198021fa2d7670ec99bee64c8c4ee5a5d64258c2fe81a0  seed 7 player SWI month 600
-5902ee56da0bfb85f0a9cecd9aedaeedd4f7e8ed2a2e9b2129e7237336c31f04  seed 7 player SWI month 1200
+457f48c7559916d2c7288612da331d5a851c8e8d4582725787765cab172b40fe  seed 7 player SWI month 600
+851994b19dc4df5b2e9023b4442553f0a16924000e798914e71e2379a3eb06b4  seed 7 player SWI month 1200
 379238b9d5c82b24474f3e745e94a67a615f33e70cd40217389d1d9c71ec17a9  seed 11 player AI month 120
-f8ae59c8aa80cfda5366ccf92189da8807a13f65d905362363e7513eb78c7e51  seed 11 player AI month 600
-e674c60c877d5d5d6616351e24efc0a7f90f6a9a19e01ed15b30b964b01a97b4  seed 11 player AI month 1200
+7bc2e98d130ccebec365a2a5b93dbb4f0e047fd4ae8db1cb0dc5786e641dec48  seed 11 player AI month 600
+40d007b21361d554fafb63f43c96eeef9339559df4b42f73068a899bd912828e  seed 11 player AI month 1200
