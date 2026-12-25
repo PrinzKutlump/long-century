@@ -264,7 +264,7 @@ func _frames(count: int) -> void:
 
 
 func _touch(at: Vector2, pressed: bool) -> void:
-	var event := InputEventScreenTouch.new()
+	var event: InputEventScreenTouch = InputEventScreenTouch.new()
 	event.position = at
 	event.pressed = pressed
 	Input.parse_input_event(event)
