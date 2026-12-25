@@ -58,8 +58,7 @@ func watch(view: Dictionary) -> void:
 ## player starts the clock, here or with the pause key.
 func refresh(area: Rect2, panel_open: bool) -> void:
 	var host := get_node_or_null("/root/CampaignHost")
-	if not _waiting.is_empty() and not panel_open and host != null \
-			and not bool(host.call("ClockState").get("paused", true)):
+	if not _waiting.is_empty() and not panel_open and host != null and _done_with(host.call("ClockState")):
 		_waiting.clear()
 	visible = not _waiting.is_empty() and not panel_open
 	if not visible:
@@ -68,6 +67,12 @@ func refresh(area: Rect2, panel_open: bool) -> void:
 	size = Vector2(width, 0.0)
 	size = Vector2(width, get_combined_minimum_size().y)
 	position = Vector2(area.position.x + floorf((area.size.x - width) / 2.0), area.end.y - size.y)
+
+
+## Time is running again, or can never run again.
+func _done_with(clock: Dictionary) -> bool:
+	return not bool(clock.get("paused", true)) or bool(clock.get("failed", false)) \
+		or not str(clock.get("ending", "")).is_empty()
 
 
 func _resume() -> void:

@@ -472,3 +472,21 @@ WAR_OFFER_WHY,"Offer white peace: the war ends on the old borders, with nothing 
 WAR_OFFER_NOW,Offer peace
 WAR_BACK,Back
 WAR_DONE,Done
+END_TITLE_1936,The year 1936
+END_TITLE_FALL,The fall of %s
+END_TEXT_1936,"A hundred years are told. %s has reached 1936, and the game is over."
+END_TEXT_FALL,"%s is gone from the map. Our story ends here, in %s."
+END_RANK,Rank %d among the nations.
+END_PROVINCES,Provinces held: %d.
+END_MAP,Look at the map
+END_MENU,Main menu
+END_SEE,See how it ended
+END_OVER_TAG,The game has ended
+END_OVER_ORDER,The game has ended. No more orders can be given.
+END_BROKEN_TAG,Stopped by an error
+END_BROKEN_TITLE,The game had to stop
+END_BROKEN_TEXT,"Something went wrong while working out this month. Your saves are safe. Load one to carry on."
+END_BROKEN_ORDER,The game stopped on an error. Load a save.
+END_BROKEN_SAVE,"Not saved: the game stopped on an error, so your last good save is kept."
+END_LOAD,Load the save from %d
+END_NO_SAVE,There is no save to load
