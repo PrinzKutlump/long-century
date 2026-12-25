@@ -65,8 +65,7 @@ jobs:
           unzip -j /tmp/templates.zip "templates/android_*" -d "$template_dir"
       - name: Configure Android export
         env:
-          TEST_KEYSTORE_B64: ${{ secrets.TEST_KEYSTORE_B64 }}
-          TEST_KEYSTORE_PASSWORD: ${{ secrets.TEST_KEYSTORE_PASSWORD }}
+          TEST_BUILD_KEY: ${{ secrets.TEST_BUILD_KEY }}
         run: |
           set -eu
           mkdir -p "$HOME/.config/godot" "$HOME/.android"
@@ -74,9 +73,11 @@ jobs:
           # Test builds use one fixed key kept in a repository secret, so each new test app installs over the last.
           # The key is never printed or saved in the repository. Without the secret, a new key is made and
           # the APK will not install over earlier test builds.
-          if [ -n "$TEST_KEYSTORE_B64" ] && [ -n "$TEST_KEYSTORE_PASSWORD" ]; then
-            printf '%s' "$TEST_KEYSTORE_B64" | base64 -d > "$keystore"
-            pass="$TEST_KEYSTORE_PASSWORD"
+          # The one secret is "<password>:<base64 of keystore>". The password is hex, so it has no colon.
+          if [ -n "$TEST_BUILD_KEY" ] && [ "${TEST_BUILD_KEY#*:}" != "$TEST_BUILD_KEY" ]; then
+            pass="${TEST_BUILD_KEY%%:*}"
+            echo "::add-mask::$pass"
+            printf '%s' "${TEST_BUILD_KEY#*:}" | base64 -d > "$keystore"
             echo "Signing with the fixed test-build key."
           else
             pass="$(openssl rand -hex 16)"
@@ -84,7 +85,7 @@ jobs:
             keytool -genkeypair -keystore "$keystore" -storepass "$pass" \
               -keypass "$pass" -alias androiddebugkey -keyalg RSA -keysize 2048 \
               -validity 10000 -dname "CN=Long Century Test Build,O=Test,C=US"
-            echo "::warning::TEST_KEYSTORE_B64 secret is missing: this build is signed with a new key and will not install over earlier test builds."
+            echo "::warning::TEST_BUILD_KEY secret is missing: this build is signed with a new key and will not install over earlier test builds."
           fi
           cat > "$HOME/.config/godot/editor_settings-4.5.tres" <<SETTINGS
           [gd_resource type="EditorSettings" format=3]
