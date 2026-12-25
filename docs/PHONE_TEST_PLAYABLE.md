@@ -5,7 +5,7 @@ This shows what works on your phone. It is not a final test.
 
 **Part 1: install and play**
 
-1. Download the test app from the newest **Godot Android** run on main. Its name is `long-century-godot-main-test`. Allow installs from this source if Android asks.
+1. Download the test app from the newest **Godot Android** run on main. Its name is `long-century-godot-main-test`. Allow installs from this source if Android asks. The first time, uninstall the old app once first. This erases its saves. Android will not install over it because the test key changed.
 2. Open the game. Tap **New game**. Tap **Ottoman Empire**, then **Play Ottoman Empire**.
 3. If the clock is stopped, tap **Pause**. Then tap **3x** for speed.
 4. When a card appears, read it, pick one answer and tap **Seal the decree**. Time should carry on after it.
@@ -18,7 +18,7 @@ This shows what works on your phone. It is not a final test.
 **Part 2: install the next build over the first**
 
 10. Download the newer test app from a later **Godot Android** run, as in step 1.
-11. Install it over the old one. Do not uninstall first, or your saves are lost. If Android refuses, stop and tell Claude which message it showed.
+11. Install it over the old one. Later builds with the same name should install over it and keep your saves. Nobody has tried this on a phone yet. If Android refuses, do not uninstall without telling Claude first, and say which message it showed.
 
 **Part 3: continue the same game**
 
