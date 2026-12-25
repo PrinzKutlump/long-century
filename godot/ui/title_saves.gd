@@ -50,7 +50,7 @@ func show_saves(rows: Array) -> void:
 	for row: Dictionary in rows:
 		var slot := str(row.get("slot", ""))
 		var broken := bool(row.get("broken", false))
-		var kind := tr("UI_LOAD_AUTO") if slot == "autosave" else tr("UI_LOAD_SLOT") % slot.get_slice("_", 1)
+		var kind := tr("UI_LOAD_AUTO") if bool(row.get("auto", false)) else tr("UI_LOAD_SLOT") % slot.get_slice("_", 1)
 		var text := tr("UI_LOAD_ROW") % [kind, str(row.get("name", "")), int(row.get("year", 1836))]
 		var button := PARTS.button(text, "", "Load_" + slot, tr("UI_LOAD_BROKEN") if broken else "")
 		button.clip_text = true

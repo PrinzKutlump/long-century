@@ -40,6 +40,8 @@ public partial class CampaignHost : Node
         DropMonth();
         _state = State.NewGame(seed);
         _campaign = new CommandBridge(_state);
+        _campaignId = NewCampaignId();
+        _dirty = false;
         ResetEnding();
     }
 
@@ -54,6 +56,8 @@ public partial class CampaignHost : Node
         DropMonth();
         _state = State.NewGame(seed, player);
         _campaign = new CommandBridge(_state);
+        _campaignId = NewCampaignId();
+        _dirty = false;
         ResetEnding();
     }
 
@@ -113,6 +117,7 @@ public partial class CampaignHost : Node
         }
         var result = _campaign.Apply(command);
         var output = AsDictionary(result);
+        if (Js.Truthy(result.Get("ok"))) _dirty = true;
         CheckEnding();
         if (Js.Truthy(result.Get("ok"))) output["view"] = GetCampaignView();
         return output;
@@ -134,6 +139,7 @@ public partial class CampaignHost : Node
         Settle();
         if (Stopped || Events.CardChoose(_state, optionId) is null)
             return new Dictionary { ["ok"] = false };
+        _dirty = true;
         if (_resumeAfterCard) _clock.Resume();
         _resumeAfterCard = false;
         CheckEnding();
@@ -320,6 +326,7 @@ public partial class CampaignHost : Node
             FailMonth(error);
             return;
         }
+        _dirty = true;
         CheckEnding();
         var card = _ending.Length == 0 && Js.Truthy(_state.G.Get("card"));
         if (card)
@@ -375,6 +382,7 @@ public partial class CampaignHost : Node
         var command = _campaign.Issue();
         command["kind"] = "cheat";
         command["testBuild"] = true;
+        _dirty = true;
         return AsDictionary(_campaign.Apply(command));
     }
 

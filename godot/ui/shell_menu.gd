@@ -78,7 +78,22 @@ func _refresh_save_menu() -> void:
 	var host := _host()
 	if host == null or not (shell._campaign_page is SaveMenu):
 		return
-	(shell._campaign_page as SaveMenu).refresh_slots(host.call("ListSaves"))
+	(shell._campaign_page as SaveMenu).refresh_slots(_menu_rows(host.call("ListSaves")))
+
+
+## The page has one Autosave row: the newest autosave of the campaign being played.
+func _menu_rows(saves: Array) -> Array:
+	var rows: Array = []
+	var shown := false
+	for row: Dictionary in saves:  # newest first
+		if not bool(row.get("auto", false)):
+			rows.append(row)
+		elif not shown and bool(row.get("current", false)):
+			shown = true
+			var newest := row.duplicate()
+			newest["slot"] = "autosave"
+			rows.append(newest)
+	return rows
 
 
 func _menu_status(text: String) -> void:
@@ -143,7 +158,7 @@ func _confirm_action(action: String, slot: String) -> bool:
 func go_main_menu() -> void:
 	var host := _host()
 	if host != null:
-		host.call("SaveGame", "autosave", "Autosave")
+		host.call("Autosave")
 	shell.set_sheet_open(false)
 	shell.get_tree().change_scene_to_file(TITLE_SCENE)
 

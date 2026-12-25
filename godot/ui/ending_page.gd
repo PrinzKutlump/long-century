@@ -117,11 +117,10 @@ func _fill_failed() -> void:
 	_title(tr("END_BROKEN_TITLE"))
 	_line(tr("END_BROKEN_TEXT"))
 	var host := get_node_or_null("/root/CampaignHost")
-	var player := str(_shell._campaign_view.get("country", ""))
 	var save := {}
 	if host != null:
 		for row: Dictionary in host.call("ListSaves"):  # newest first
-			if not row.get("broken", false) and str(row.get("player", "")) == player:
+			if not row.get("broken", false) and bool(row.get("current", false)):
 				save = row
 				break
 	if save.is_empty():
