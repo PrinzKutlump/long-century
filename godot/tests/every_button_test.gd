@@ -57,7 +57,7 @@ func _run() -> void:
 # ---- Nation page: taxes, tariff, spending ----------------------------------
 
 func _budget() -> void:
-	# Not GBR: nations on free trade start with a 20% tariff over its 15% limit, so their − and + are refused (#2215).
+	await _tariff_over_limit()
 	await start("OTT")
 	var rates := [["taxes", "TaxRate0", "tax0"], ["taxes", "TaxRate1", "tax1"], ["taxes", "TaxRate2", "tax2"],
 		["taxes", "TariffRate", "tariff"], ["spending", "Spending_edu", "edu"], ["spending", "Spending_adm", "adm"],
@@ -74,6 +74,20 @@ func _budget() -> void:
 			return named(sheet, rate[1] + ("Plus" if up else "Minus"))
 		await press("budget: " + item, open, {"kind": "budget", "item": item, "value": target},
 			func(_before: Dictionary, after: Dictionary) -> bool: return _rate_of(after, item) == target)
+
+
+## Britain starts at 20% under free trade's 15% limit: − goes straight to the limit.
+func _tariff_over_limit() -> void:
+	await start("GBR")
+	if not expect(_rate_of(view(), "tariff") > int(view()["tariffMax"]), "tariff: GBR no longer starts over its limit"):
+		return
+	var open := func() -> Button:
+		var sheet: Control = await page("nat")
+		sheet.pinned_tabs.select("taxes")
+		await frames(3)
+		return named(sheet, "TariffRateMinus")
+	await press("budget: tariff over its limit", open, {"kind": "budget", "item": "tariff", "value": 15},
+		func(_before: Dictionary, after: Dictionary) -> bool: return _rate_of(after, "tariff") == 15)
 
 
 func _rate_of(seen: Dictionary, item: String) -> int:

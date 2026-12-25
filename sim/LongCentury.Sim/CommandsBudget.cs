@@ -29,6 +29,9 @@ public static partial class Commands
         return Math.Min(TariffCeiling, policy);
     }
 
+    /// <summary>The highest whole tariff percent this nation's trade policy allows, for the screen.</summary>
+    public static int TariffCapPercent(JsObject country) => (int)Math.Floor(TariffCap(country) * 100 + 1e-9);
+
     /// <summary>PLAY4a (#2078): set one tax rate or spending line to a whole percent, 0 to 100.</summary>
     private static JsObject BudgetOrder(JsObject country, JsObject command)
     {

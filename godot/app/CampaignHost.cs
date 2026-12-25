@@ -239,6 +239,8 @@ public partial class CampaignHost : Node
                 names[tag] = Js.Str(country.Get("n"));
         view["nationNames"] = names;
         AddSight(view);
+        if (_state.Player is { } player && _state.Nations[player] is JsObject mine)
+            view["tariffMax"] = Commands.TariffCapPercent(mine);
         view["ending"] = _ending;
         if (_ending.Length > 0) view.Remove("decision");  // nothing is left to decide
         return view;
