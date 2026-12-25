@@ -147,6 +147,31 @@ public sealed class DiplomacyPeaceTests
     }
 
     [Fact]
+    public void EarlyWhitePeaceIsRefusedByAttackerUnlessLosing()
+    {
+        // The player is the defender; the computer attacker must answer the offer.
+        static (State, JsObject) Setup(double ws, double ageMonths)
+        {
+            var (state, war, att, def) = MakeWar("humble", ws);
+            war["att"] = new List<object?> { def };
+            war["def"] = new List<object?> { att };
+            war["start"] = (double)state.T - ageMonths;
+            return (state, war);
+        }
+
+        var (s1, w1) = Setup(0, 0);
+        var refused = Diplomacy.OfferPeace(s1, w1, "white");
+        Assert.False(Js.Truthy(refused.Get("ok")));
+        Assert.Equal("The attacker refuses peace in the first 12 months of a war unless it is losing.", Js.Str(refused.Get("txt")));
+
+        var (s2, w2) = Setup(-15, 0); // the attacker is losing, so it accepts
+        Assert.True(Js.Truthy(Diplomacy.OfferPeace(s2, w2, "white").Get("ok")));
+
+        var (s3, w3) = Setup(0, 12); // twelve months in, the rule no longer applies
+        Assert.True(Js.Truthy(Diplomacy.OfferPeace(s3, w3, "white").Get("ok")));
+    }
+
+    [Fact]
     public void OfferPeaceWhiteDealConcedeAndUnknownKinds()
     {
         var (state, war, _, _) = MakeWar("humble", -15);
