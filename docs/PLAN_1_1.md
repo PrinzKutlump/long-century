@@ -1,6 +1,6 @@
 # The Long Century 1.1 and after
 
-> **Godot (owner, 5 Dec 2026, ledger B122 and B123, #730; reworked by GD31 #733).** Everything after 1.0 is built in Godot. 1.0 moves to about September 2027 (GODOT_PLAN §6), so the update dates below move by about five months; the themes and their order stay. Most 1.x tickets are post-parity Godot tickets GD101–GD112 ([GODOT_TICKET_MAP.md](GODOT_TICKET_MAP.md)); the last column of §2 names each one.
+> **Godot (owner, 5 Dec 2026, ledger B122 and B123, #730; reworked by GD31 #733).** Everything after 1.0 is built in Godot. 1.0 moves to about September 2027 (GODOT_PLAN §6), so the update dates below move by about five months; the themes and their order stay. Most 1.x tickets are post-parity Godot tickets GD101–GD112 ([GODOT_TICKET_MAP.md](archive/GODOT_TICKET_MAP.md)); the last column of §2 names each one.
 
 Status: 27 Nov 2026 (Claude, ledger B59). Everything the owner asked for that is not in 1.0 lives here; ledger rows are never dropped. 1.1 work starts only after 1.0 is live, except where a 1.0 ticket needs it. Agents as in `docs/PLAN_1_0.md` section 2.
 

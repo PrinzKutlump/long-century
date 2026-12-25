@@ -4,7 +4,7 @@
 
 Status: **Draft**, not approved. Completed with Era-1 sample frames, PixiJS (`#81`, JS reference) 3-zoom map audit, the 40-picture hero-nation manifest, and `ART1440` (`#228`) 1440p dimensions, WebP export settings, and AI prompt templates for owner review.
 
-This guide binds the look of the map, interface, unit tokens, buildings, portraits, and event pictures to [WOW_PLAN.md](WOW_PLAN.md) §§3–4, [ART_MAP_GPT_PLAN.md](ART_MAP_GPT_PLAN.md), [LANDSCAPE.md](LANDSCAPE.md) (`B67`/`B68`), and [ASSETS.md](ASSETS.md) (`B68`/`B72`).
+This guide binds the look of the map, interface, unit tokens, buildings, portraits, and event pictures to [WOW_PLAN.md](archive/WOW_PLAN.md) §§3–4, [ART_MAP_GPT_PLAN.md](archive/ART_MAP_GPT_PLAN.md), [LANDSCAPE.md](LANDSCAPE.md) (`B67`/`B68`), and [ASSETS.md](ASSETS.md) (`B68`/`B72`).
 
 ## 1. Three asset rules (match `docs/ASSETS.md`)
 
