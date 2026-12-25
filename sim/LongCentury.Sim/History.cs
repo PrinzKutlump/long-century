@@ -167,7 +167,7 @@ public static partial class History
             "The 1839 edict inaugurated the Tanzimat reform era.",
             [
                 new("Back the reformers",
-                    "Open the Tanzimat programme with momentum and the officials' support (the edict itself is a programme card on the Government page).",
+                    "Open the Tanzimat programme with momentum and the officials' support (the edict itself is a separate programme).",
                     (_, c) =>
                     {
                         var programme = Tanzimat(c);

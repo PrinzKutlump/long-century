@@ -2105,7 +2105,7 @@
   "y": 1846,
   "date": 122,
   "until": 146,
-  "history": "This is an alternate-history decision. It uses the Lahore settlement already modelled in the Punjab campaign.",
+  "history": "This is an alternate-history decision. It follows the Lahore settlement.",
   "title": "The Company and Lahore",
   "cond": {
    "$fn": "() => alive(tag) && eligible(G.c[tag])"

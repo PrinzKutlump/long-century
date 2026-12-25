@@ -31,7 +31,7 @@ public static class Regional
         Events.CompanyLahore = AcceptLahoreOffer;
         History.RegisterDispatch("companyLahore", CompanySeat, "The Company and Lahore",
             "Company officials ask London for instructions on commercial negotiations with Punjab.",
-            "This is an alternate-history decision. It uses the Lahore settlement already modelled in the Punjab campaign.",
+            "This is an alternate-history decision. It follows the Lahore settlement.",
             [
                 new("Authorise a commercial offer", "Request access to Punjab grain without acquiring Punjab's territory or tax powers.",
                     MakeLahoreOffer),
