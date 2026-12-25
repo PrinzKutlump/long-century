@@ -62,8 +62,7 @@ public static partial class Diplomacy
                 continue;
             }
 
-            if (infamy <= Js.Num(Tables.Get("COAL_AT")) ||
-                (Js.Truthy(((JsObject)Tables.Get("UNIFY_OF")).Get(tag)) && !Js.Truthy(target.Get("formed")))) continue;
+            if (infamy <= Js.Num(Tables.Get("COAL_AT"))) continue;
             var members = CoalitionMembers(state, target);
             if (members.Count < 2) continue;
             coalitions[tag] = new JsObject { ["t0"] = state.G.Get("t"), ["mem"] = members };

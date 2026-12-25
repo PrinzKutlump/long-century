@@ -52,6 +52,7 @@ public static partial class Diplomacy
             }
         }
 
+        AbandonTheHated(state);
         SpreadInfluence(state);
         foreach (var (_, value) in state.Nations)
             if (((JsObject)value!)["inf"] is JsObject influence)
@@ -64,6 +65,20 @@ public static partial class Diplomacy
         if (month % 6 == 3) AiGuarantees(state);
         PeaceMonth(state);
         if (month % 3 == 0) AiWarMonth(state);
+    }
+
+    /// <summary>Great Powers give up their alliance with a nation whose infamy is high enough to draw a coalition.</summary>
+    private static void AbandonTheHated(State state)
+    {
+        var hated = Js.Num(Tables.Get("COAL_AT"));
+        foreach (var (tag, value) in state.Nations)
+        {
+            var country = (JsObject)value!;
+            if (!Js.Truthy(country.Get("alive")) || !(Number(country, "infamy") > hated)) continue;
+            foreach (var ally in List(country, "ally").Cast<string>().ToArray())
+                if (IsGreatPower(state, ally) && Helpers.C(state, ally) is { } power && Js.Truthy(power.Get("alive")))
+                    EndAlliance(state, power, tag);
+        }
     }
 
     private static void SpreadInfluence(State state)
@@ -141,7 +156,8 @@ public static partial class Diplomacy
             {
                 var partner = (JsObject)row!;
                 if (other == tag || !Js.Truthy(partner.Get("alive")) || retained.Contains(other) || List(partner, "ally").Count >= 3 ||
-                    Number(Object(country, "rel"), other) < 70 || Number(Object(partner, "rel"), tag) < 60) continue;
+                    Number(Object(country, "rel"), other) < 70 || Number(Object(partner, "rel"), tag) < 60 ||
+                    AllianceBar(state, country, partner) is not null || AllianceBar(state, partner, country) is not null) continue;
                 retained.Add(other);
                 List(partner, "ally").Add(tag);
                 Money.Msg(state, "diplomacy", $"{country.Get("n")} and {partner.Get("n")} sign an alliance.");

@@ -178,7 +178,9 @@ public sealed class DiplomacyPeaceTests
         var refused = Diplomacy.OfferPeace(state, war, "white");
         Assert.False(Js.Truthy(refused.Get("ok")));
         Assert.Equal("They think they are winning.", Js.Str(refused.Get("txt")));
-        war["start"] = -25.0;
+        war["start"] = -250.0;
+        Assert.False(Js.Truthy(Diplomacy.OfferPeace(state, war, "white").Get("ok"))); // age alone buys nothing
+        war["ws"] = -9.0;
         var white = Diplomacy.OfferPeace(state, war, "white");
         Assert.True(Js.Truthy(white.Get("ok")));
         Assert.Equal("Peace is made on the old borders.", Js.Str(white.Get("txt")));
@@ -252,6 +254,69 @@ public sealed class DiplomacyPeaceTests
         Assert.Equal(0.0, Js.Num(aiState.G["t"]));
         var history = (JsObject)Country(aiState, aiAtt)["lastWar"]!;
         Assert.Equal("won", Js.Str(((JsObject)history[aiDef]!).Get("res")));
+    }
+
+    [Theory]
+    [InlineData(1)]
+    [InlineData(2)]
+    public void WinningComputerOffersThePlayerTermsAndRefusingCosts(int winner)
+    {
+        var (state, war, att, def) = MakeWar("humble", winner == 1 ? 40 : -40);
+        var player = state.Player!;
+        if (winner == 1)
+        {
+            war["att"] = new List<object?> { def };
+            war["def"] = new List<object?> { att };
+        }
+        var me = Country(state, player);
+        me["we"] = 5.0;
+        me["pres"] = 20.0;
+        war["start"] = (double)state.T - 2;
+        Diplomacy.PeaceMonth(state);
+        var card = (JsObject)state.G["card"]!;
+        Assert.EndsWith("offers peace", Js.Str(card.Get("title")));
+        Assert.Equal(2, ((List<object?>)card["opts"]!).Count);
+
+        Events.CardChoose(state, "no");
+        Assert.Contains(war, (List<object?>)state.G["wars"]!);
+        Assert.Equal(15.0, Js.Num(me["we"]));
+        Assert.Equal(17.0, Js.Num(me["pres"]));
+        Diplomacy.PeaceMonth(state);
+        Assert.Null(state.G.Get("card")); // they do not ask again for six months
+
+        state.G["t"] = (double)state.T + Diplomacy.PeaceOfferGapMonths;
+        Diplomacy.PeaceMonth(state);
+        Events.CardChoose(state, "yes");
+        Assert.DoesNotContain(war, (List<object?>)state.G["wars"]!);
+        Assert.Equal("lost", Js.Str(((JsObject)((JsObject)me["lastWar"]!).Get(
+            Js.Str(Country(state, def).Get("tag")))!).Get("res")));
+    }
+
+    [Fact]
+    public void ACrushedPlayerMustSignAndCanLoseTheNation()
+    {
+        var (state, war, att, def) = MakeWar("annex", 100);
+        war["att"] = new List<object?> { def };
+        war["def"] = new List<object?> { att };
+        Diplomacy.PeaceMonth(state);
+        var card = (JsObject)state.G["card"]!;
+        Assert.EndsWith("dictates peace", Js.Str(card.Get("title")));
+        Assert.Contains("our nation ends", Js.Str(card.Get("txt")));
+        Assert.Single((List<object?>)card["opts"]!);
+        Events.CardChoose(state, "yes");
+        Assert.False(Js.Truthy(Country(state, att).Get("alive")));
+        Assert.DoesNotContain(state.PList, p => Js.StrictEquals(p.Get("o"), att));
+    }
+
+    [Fact]
+    public void ACoalitionLosesNoLandToTheNationItAttacked()
+    {
+        var (state, war, att, def) = MakeWar("humble", -80);
+        var province = state.PList.First(p => Js.StrictEquals(p.Get("o"), att));
+        province["ctl"] = def;
+        Assert.Contains(Diplomacy.PeaceTerms(state, war, 2), t => Js.Str(t.Get("k")) == "prov");
+        ((JsObject)war["goal"]!)["k"] = "contain";
+        Assert.DoesNotContain(Diplomacy.PeaceTerms(state, war, 2), t => Js.Str(t.Get("k")) == "prov");
     }
 
     private static JsObject Country(State state, string tag) => (JsObject)state.Nations[tag]!;

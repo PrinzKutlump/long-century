@@ -28,7 +28,7 @@ public static partial class Diplomacy
         }
         return largest is not null && (Js.StrictEquals(largest, country.Get("cul")) ||
             (country["acc"] is List<object?> accepted && accepted.Contains(largest)) ||
-            (Js.Truthy(country.Get("formed")) && ((JsObject)Tables.Get("UNIFY_OF"))[tag] is List<object?> union && union.Contains(largest)));
+            (((JsObject)Tables.Get("UNIFY_OF"))[tag] is List<object?> union && union.Contains(largest)));
     }
 
     private static double ConquestInfamy(JsObject? attacker, JsObject? oldOwner, double share, double factor = 1, JsObject? province = null) =>

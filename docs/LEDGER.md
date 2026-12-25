@@ -634,3 +634,4 @@ Rules: CLAUDE.md. Done rows stay forever for later audits.
 | B620 | Sweep the game's rules, checks, documents and tickets and streamline them (#2172): stop testing and publishing the old browser game, one worker, shorter rules | unverified | from owner, 25 Dec 2026 |  |
 | B621 | Every choice , law and building matters. | unverified | from owner, 25 Dec 2026, project chat (design rule) |  |
 | B622 | The game ends properly: it stops in 1936 and when your nation falls; an error or a phone call cannot run it on | unverified | from 25 Dec 2026 audit plan C4, #2205 |  |
+| B624 | The world can beat you: enemies make peace on you, friendship costs more and waits, great powers leave hated conquerors, coalitions lose no land, unifiers can face coalitions (plan P1, P5, R1) | unverified | from Tipu, 25 Dec 2026 card |  |

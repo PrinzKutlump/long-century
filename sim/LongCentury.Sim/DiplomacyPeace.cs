@@ -73,6 +73,8 @@ public static partial class Diplomacy
 
         var occupied = state.PList.Where(p => Js.Truthy(p.Get("o")) && they.Contains(p.Get("o")) && we.Contains(p.Get("ctl")) &&
             !(side == 1 && Js.StrictEquals(goal.Get("prov"), p.Get("id")) && goal.Get("k") is "conquer" or "colony")).ToList();
+        // A nation that beats off a coalition keeps its own land but takes none from the coalition.
+        if (side == 2 && goal.Get("k") is "contain") occupied.Clear();
         World.JsSort(occupied, (a, b) => Number(b, "pop") - Number(a, "pop"));
         foreach (var province in occupied)
         {
@@ -201,7 +203,8 @@ public static partial class Diplomacy
                 var warAge = Number(state.G, "t") - Number(war, "start");
                 if (receiverSide == 1 && warAge < EarlyPeaceRefusalMonths && receiverScore > -10)
                     return Refusal("The attacker refuses peace in the first 12 months of a war unless it is losing.");
-                if (!((side == 1 ? score : -score) > -10 || warAge > 24))
+                // The old borders need a score near even, however long the war has lasted.
+                if (!((side == 1 ? score : -score) > -10))
                     return Refusal("They think they are winning.");
                 EndWar(state, war, "white");
                 return Success("Peace is made on the old borders.");
@@ -214,6 +217,13 @@ public static partial class Diplomacy
     }
 
     private static void AiPeace(State state, JsObject war, int side, double remaining)
+    {
+        var terms = AiTerms(state, war, side, remaining);
+        if (terms.Count == 0) EndWar(state, war, side == 1 ? "att" : "def");
+        else ApplyPeaceDeal(state, war, side, terms);
+    }
+
+    private static List<string> AiTerms(State state, JsObject war, int side, double remaining)
     {
         var terms = new List<string>();
         if (side == 1) terms.Add("goal");
@@ -232,11 +242,17 @@ public static partial class Diplomacy
                 if (kind != "prov") break;
             }
         }
-        if (terms.Count == 0) EndWar(state, war, side == 1 ? "att" : "def");
-        else ApplyPeaceDeal(state, war, side, terms);
+        return terms;
     }
 
     private static void SettleLongWar(State state, JsObject war, int side)
+    {
+        var selection = LongWarTerms(state, war, side);
+        if (selection.Count > 0) ApplyPeaceDeal(state, war, side, selection);
+        else EndWar(state, war, "white");
+    }
+
+    private static List<string> LongWarTerms(State state, JsObject war, int side)
     {
         var selection = new List<string>();
         foreach (var term in PeaceTerms(state, war, side))
@@ -245,8 +261,7 @@ public static partial class Diplomacy
             var key = Js.Str(term.Get("key"));
             if (Js.Truthy(JudgePeaceDeal(state, war, side, selection.Append(key)).Get("ok"))) selection.Add(key);
         }
-        if (selection.Count > 0) ApplyPeaceDeal(state, war, side, selection);
-        else EndWar(state, war, "white");
+        return selection;
     }
 
     public static void PeaceMonth(State state)
@@ -284,7 +299,11 @@ public static partial class Diplomacy
                 }
             }
             else war["stalemate"] = 0.0;
-            if (IsHuman(attacker) || IsHuman(defender)) continue;
+            if (IsHuman(attacker) || IsHuman(defender))
+            {
+                OfferToPlayer(state, war, IsHuman(defender) ? 1 : 2);
+                continue;
+            }
             if (score >= need) AiPeace(state, war, 1, score - need);
             else if (score <= -Math.Max(25, need * .6) || (age > 36 && score < -10))
                 AiPeace(state, war, 2, -score - Math.Max(25, need * .6));

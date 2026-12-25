@@ -158,6 +158,21 @@ public sealed class DiplomacyCoalitionsTests
     }
 
     [Fact]
+    public void ANationThatHasNotYetUnitedFacesACoalitionToo()
+    {
+        var unifier = ((JsObject)Tables.Get("UNIFY_OF")).Keys.First();
+        var (state, target, _, _) = CoalitionSetup(30);
+        var nations = (JsObject)state.G["c"]!;
+        nations.Remove("ZZZ");
+        target["tag"] = unifier;
+        nations[unifier] = target;
+        foreach (var province in state.PList)
+            if (Js.StrictEquals(province.Get("o"), "ZZZ")) province["o"] = unifier;
+        Diplomacy.CoalitionMonth(state);
+        Assert.True(((JsObject)state.G["coal"]!).ContainsKey(unifier));
+    }
+
+    [Fact]
     public void SideStrengthAddsAlliesAndSphereButSkipsRival()
     {
         var aaa = Country("AAA", "Aland");

@@ -104,7 +104,7 @@
         "seed": 7,
         "player": "AAA",
         "c": {
-          "AAA": {"tag":"AAA","n":"AAA","alive":1,"civ":1,"war":[],"truce":{},"rel":{"BBB":85},"ally":[],"guar":[],"pres":75,"tr":4000,"stat":{"inc":100},"infPts":10},
+          "AAA": {"tag":"AAA","n":"AAA","alive":1,"civ":1,"war":[],"truce":{},"rel":{"BBB":85},"ally":[],"guar":[],"pres":75,"tr":4000,"stat":{"inc":100},"infPts":10,"gifts":{"BBB":3}},
           "BBB": {"tag":"BBB","n":"BBB","alive":1,"civ":1,"war":[],"truce":{},"rel":{"AAA":20},"ally":[],"guar":[],"pres":75,"tr":5000,"stat":{"inc":100},"inf":{"AAA":50}},
           "CCC": {"tag":"CCC","n":"CCC","alive":1,"civ":1,"war":[],"truce":{},"rel":{"BBB":-40,"AAA":-5},"ally":[],"guar":[],"pres":75,"tr":5000,"stat":{"inc":100}}
         },
@@ -124,7 +124,7 @@
         "seed": 7,
         "player": "AAA",
         "c": {
-          "AAA": {"tag":"AAA","n":"AAA","alive":1,"civ":1,"war":[],"truce":{},"rel":{"BBB":85},"ally":[],"guar":[],"pres":75,"tr":4000,"stat":{"inc":100},"infPts":10},
+          "AAA": {"tag":"AAA","n":"AAA","alive":1,"civ":1,"war":[],"truce":{},"rel":{"BBB":85},"ally":[],"guar":[],"pres":75,"tr":4000,"stat":{"inc":100},"infPts":10,"gifts":{"BBB":3}},
           "BBB": {"tag":"BBB","n":"BBB","alive":1,"civ":1,"war":[],"truce":{},"rel":{"AAA":20},"ally":[],"guar":[],"pres":75,"tr":5000,"stat":{"inc":100},"inf":{"AAA":50}},
           "CCC": {"tag":"CCC","n":"CCC","alive":1,"civ":1,"war":[],"truce":{},"rel":{"BBB":-40,"AAA":-5},"ally":[],"guar":[],"pres":75,"tr":5000,"stat":{"inc":100}}
         },
@@ -144,7 +144,7 @@
         "seed": 7,
         "player": "AAA",
         "c": {
-          "AAA": {"tag":"AAA","n":"AAA","alive":1,"civ":1,"war":[],"truce":{},"rel":{"BBB":85},"ally":[],"guar":[],"pres":75,"tr":4000,"stat":{"inc":100},"infPts":0},
+          "AAA": {"tag":"AAA","n":"AAA","alive":1,"civ":1,"war":[],"truce":{},"rel":{"BBB":85},"ally":[],"guar":[],"pres":75,"tr":4000,"stat":{"inc":100},"infPts":0,"gifts":{"BBB":3}},
           "BBB": {"tag":"BBB","n":"BBB","alive":1,"civ":1,"war":[],"truce":{},"rel":{"AAA":20},"ally":[],"guar":[],"pres":75,"tr":5000,"stat":{"inc":100},"inf":{"AAA":60},"sphere":"AAA"},
           "CCC": {"tag":"CCC","n":"CCC","alive":1,"civ":1,"war":[],"truce":{},"rel":{"BBB":-40,"AAA":-5},"ally":[],"guar":[],"pres":75,"tr":5000,"stat":{"inc":100}}
         },
@@ -178,6 +178,7 @@
             "tr": 4000,
             "stat": {"inc":100},
             "infPts": 0,
+            "gifts": {"BBB":3},
             "cabinetTreaties": [{"t":3,"txt":"BBB and AAA agree to a two-year fiscal compact. The ruler contributes up to 2% of monthly income."}]
           },
           "BBB": {
@@ -234,6 +235,7 @@
             "tr": 4000,
             "stat": {"inc":100},
             "infPts": 0,
+            "gifts": {"BBB":3},
             "cabinetTreaties": [{"t":3,"txt":"BBB and AAA agree to a two-year fiscal compact. The ruler contributes up to 2% of monthly income."}]
           },
           "BBB": {
@@ -290,6 +292,7 @@
             "tr": 4000,
             "stat": {"inc":100},
             "infPts": 0,
+            "gifts": {"BBB":3},
             "cabinetTreaties": [
               {"t":3,"txt":"BBB and AAA agree to a two-year fiscal compact. The ruler contributes up to 2% of monthly income."},
               {"t":27,"txt":"BBB and AAA agree to independence with a two-year truce."}
@@ -354,6 +357,7 @@
             "tr": 4000,
             "stat": {"inc":100},
             "infPts": 0,
+            "gifts": {"BBB":3},
             "cabinetTreaties": [
               {"t":3,"txt":"BBB and AAA agree to a two-year fiscal compact. The ruler contributes up to 2% of monthly income."},
               {"t":27,"txt":"BBB and AAA agree to independence with a two-year truce."}
@@ -419,6 +423,7 @@
             "tr": 4000,
             "stat": {"inc":100},
             "infPts": 0,
+            "gifts": {"BBB":3},
             "cabinetTreaties": [
               {"t":3,"txt":"BBB and AAA agree to a two-year fiscal compact. The ruler contributes up to 2% of monthly income."},
               {"t":27,"txt":"BBB and AAA agree to independence with a two-year truce."}
@@ -484,6 +489,7 @@
             "tr": 4000,
             "stat": {"inc":100},
             "infPts": 0,
+            "gifts": {"BBB":3},
             "cabinetTreaties": [
               {"t":3,"txt":"BBB and AAA agree to a two-year fiscal compact. The ruler contributes up to 2% of monthly income."},
               {"t":27,"txt":"BBB and AAA agree to independence with a two-year truce."}

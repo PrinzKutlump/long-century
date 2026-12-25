@@ -146,10 +146,50 @@ public sealed class DiplomacyTests
 
         ((JsObject)country["rel"]!)["BBB"] = 189.0;
         ((JsObject)partner["rel"]!)["AAA"] = 100.0;
+        state.G["t"] = 15.0;
         Diplomacy.Improve(state, country, "BBB");
         Assert.Equal(200.0, Js.Num(((JsObject)country["rel"]!).Get("BBB")));
         Assert.Equal(115.0, Js.Num(((JsObject)partner["rel"]!).Get("AAA")));
         Assert.Equal(500.0, Js.Num(country.Get("tr")));
+    }
+
+    [Fact]
+    public void ASecondGiftWaitsAndGreatPowersCostMore()
+    {
+        var country = Country("AAA", "Aland");
+        var state = NewState(country, Country("BBB", "Bland"), Country("CCC", "Cland"));
+        country["tr"] = 9000.0;
+        state.G["gp"] = new List<object?> { "BBB" };
+        state.G["sec"] = new List<object?> { "CCC" };
+        Assert.Equal(3000.0, Diplomacy.GiftCost(state, "BBB"));
+        Assert.Equal(2000.0, Diplomacy.GiftCost(state, "CCC"));
+        Assert.True(Js.Truthy(Diplomacy.Improve(state, country, "BBB").Get("ok")));
+        state.G["t"] = 14.0;
+        Assert.Equal("Our last gift is still fresh. They will take another in 1 month.",
+            Js.Str(Diplomacy.Improve(state, country, "BBB").Get("why")));
+        Assert.True(Js.Truthy(Diplomacy.ImproveAsk(state, country, "CCC").Get("ok")));
+        state.G["t"] = 15.0;
+        Assert.True(Js.Truthy(Diplomacy.Improve(state, country, "BBB").Get("ok")));
+        Assert.Equal(3000.0, Js.Num(country.Get("tr")));
+    }
+
+    [Fact]
+    public void NobodyAlliesWithAFriendOfTheirRivalOrAHatedConqueror()
+    {
+        var country = Country("AAA", "Aland");
+        var partner = Country("BBB", "Bland");
+        var state = NewState(country, partner, Country("CCC", "Cland"));
+        ((JsObject)partner["rel"]!)["AAA"] = 80.0;
+        ((JsObject)partner["rel"]!)["CCC"] = -50.0;
+        ((List<object?>)country["ally"]!).Add("CCC");
+        Assert.Equal("Would refuse: we are allied to their rival, Cland.",
+            Js.Str(Diplomacy.AllianceAsk(state, country, "BBB").Get("why")));
+        ((List<object?>)country["ally"]!).Clear();
+        country["infamy"] = 26.0;
+        Assert.True(Js.Truthy(Diplomacy.AllianceAsk(state, country, "BBB").Get("ok")));
+        state.G["gp"] = new List<object?> { "BBB" };
+        Assert.Equal("Would refuse: our conquests are too hated (infamy above 25).",
+            Js.Str(Diplomacy.AllianceAsk(state, country, "BBB").Get("why")));
     }
 
     [Fact]
