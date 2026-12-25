@@ -119,7 +119,7 @@ At most two deals on one bill, one for each group. Same price for player and com
 
 | Deal | What it costs |
 |---|---|
-| **Money** | 8 months of income x the group's share of seats, paid to its people. A second deal with the same group within ten years costs half as much again |
+| **Money** | 8 months of normal income x the group's share of seats, paid to its people. A second deal with the same group within ten years costs half as much again |
 | **Promise** | You will not raise that class's tax for five years. Raise it anyway and the group's mood falls by 0.6, and promises to anyone are worth nothing for ten years |
 
 The old special grant for the franchise bill goes away, because this replaces it.
@@ -134,12 +134,15 @@ Sizes are for **one step** and are first guesses. The measuring run (job O22) tu
 
 | Law, steps, from | You gain | You give up |
 |---|---|---|
-| Poor relief, 3, 1836 | Workers and farmers 0.3 calmer; hunger kills a third fewer | 2.5% of income |
-| Schools, 4, 1850 | Literacy target +5 points, so faster research | 2.5% of income; farm output -1% for ten years |
-| Pensions, 4, 1880 | Everyone poor 0.2 calmer; ruling party's groups lean 0.1 more your way | 2% of income, growing by 0.3 each decade |
-| Health care, 4, 1880 | People +1% every ten years; 0.1 calmer | 2.5% of income |
+| Poor relief, 3, 1836 | Workers and farmers 0.3 calmer; hunger kills a third fewer | 2.5% of normal income |
+| Schools, 4, 1850 | Literacy target +5 points, so faster research | 2.5% of normal income; farm output -1% for ten years |
+| Pensions, 4, 1880 | Everyone poor 0.2 calmer; ruling party's groups lean 0.1 more your way | 2% of normal income, growing by 0.3 each decade |
+| Health care, 4, 1880 | People +1% every ten years; 0.1 calmer | 2.5% of normal income |
 
-All four at the top cost about 36% of income. In my test centuries nations spend about 80% to 115% of what they earn,
+**Normal income** is 14% of what all households in the nation earn, about what a state collects in 1860. It does not
+fall when you cut taxes, so low taxes never make a law or a deal cheap.
+
+All four at the top cost about 36% of normal income. In my test centuries nations spend about 80% to 115% of what they earn,
 so nobody can have all four without higher taxes or a smaller army.
 
 **Laws about work.** They need factories: at least 3% of the nation's output. Before that the card says "We have too
@@ -165,7 +168,7 @@ few factories".
 | Slavery, 2 | Freed people join farms and mills; other powers warm to you by 15 | See below |
 
 **Ending slavery** has two roads, and you pick one on the bill:
-- **Pay the planters:** 5 years of payments, each year 1% of income for every 1% of the people who are slaves. The
+- **Pay the planters:** 5 years of payments, each year 1% of normal income for every 1% of the people who are slaves. The
   landowners only lean 1 against.
 - **Do not pay:** free, but planters' provinces gain 3 anger, plantation output falls 15% for five years, and a nation
   whose slave provinces could stand alone faces the same secession card as the American Civil War. Abolition no longer
@@ -242,7 +245,7 @@ I ran this voting rule on copies of the real game for whole centuries. The laws 
 
 | | Laws in 100 years |
 |---|---|
-| Today | about 0 to 2 for a nation |
+| Today | 0 by vote. The strategy audit checked 47 nations every year. One or two rises came from events |
 | New rule, computer nations, four-year wait | middle nation 11 |
 | New rule, five nations told to reform at every chance, four-year wait | 19 to 25, one every 4 to 5 years |
 | The same with a three-year wait | 23 to 32 |
@@ -320,3 +323,20 @@ passes for free.
 
 Tipu chose on 25 December 2026: **all laws go to a vote, taxes stay on sliders.** This replaces the 20 December
 rule that only six laws need a vote. Tariffs still change only by a vote.
+
+## 16. Checked against the strategy audit
+
+The audit (`strategy.md`, 25 December) says no law can pass today, and that one plan suits every nation. It backs
+winnable laws and laws with a price. Checking against it changed four things:
+
+- **A loophole is closed.** The audit found that near-zero taxes with a tariff is the best plan. Prices counted in
+  state income would then have been almost free. They now count in normal income (section 6).
+- **Deals need money to matter.** Well-played nations hold 81 to 283 months of income, so any deal is pocket money.
+  L5 waits for P3, and its test must show a rich nation feeling the price.
+- **Order.** L1 to L3 are safe at any time. L4 to L18 wait until peace, the World and Build pages and the first phone
+  session are done, as the audits on strategy and on risks both advise. L1 to L8 are the first release; the rest follow only
+  if it works.
+- **One more test for "done".** Play the peaceful, conquering, diplomatic and reforming roads with Prussia, Japan and
+  the Ottomans. The laws worth passing first must not be the same three for all of them.
+
+What this design does not fix: wars without danger, bought allies and rivals without aims. Those are other jobs.
