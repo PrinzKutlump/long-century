@@ -216,7 +216,7 @@ def claim_refusal(issue, open_numbers, needs=None):
     ls = labels(issue)
     if "ready" not in ls:
         return "the ticket is not labelled `ready`"
-    paused = sorted(l for l in ls if l.startswith("paused:"))
+    paused = sorted(l for l in ls if l.startswith("paused:") or l == "parked")
     if paused:
         return "the ticket is labelled " + ", ".join(f"`{l}`" for l in paused)
     if "blocked" in ls:
