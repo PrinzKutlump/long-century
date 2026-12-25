@@ -16,6 +16,7 @@ func _initialize() -> void:
 func _run() -> void:
 	# The base DisplayServer reports a touchscreen when touch is emulated, which turns on ScrollContainer finger drag.
 	Input.set_emulate_touch_from_mouse(true)
+	TranslationServer.add_translation(preload("res://ui/strings.en.translation"))
 	var host := root.get_node_or_null("CampaignHost")
 	var nations: Array = host.call("ListNations") if host != null else []
 	_expect(not nations.is_empty(), "CampaignHost did not list nations")
@@ -86,10 +87,10 @@ func _check_picker_scroll(nations: Array) -> void:
 	if not rows.is_empty():
 		var before := scroll.scroll_vertical
 		var start_point := rows[0].get_global_rect().get_center()
+		var chosen := rows.filter(func(row: Button) -> bool: return row.button_pressed)
 		await _drag(viewport, start_point, start_point + Vector2(0, -180))
 		_expect(scroll.scroll_vertical > before + 20, "picker: finger drag over a row did not scroll (%d -> %d)" % [before, scroll.scroll_vertical])
-		for row in rows:
-			_expect(not row.button_pressed, "picker: the swipe selected %s" % row.name)
+		_expect(rows.filter(func(row: Button) -> bool: return row.button_pressed) == chosen, "picker: the swipe changed the selection")
 	picker.queue_free()
 	await process_frame
 

@@ -182,5 +182,12 @@ class ClaimTests(unittest.TestCase):
         self.assertIn(("1", "/release claim was not accepted"), posted)
 
 
+class ParkedTests(unittest.TestCase):
+    def test_a_parked_ticket_is_refused_even_when_labelled_ready(self):
+        import coord_checks
+        issue = {"number": 1, "title": "X", "body": "", "labels": [{"name": "ready"}, {"name": "parked"}]}
+        self.assertIn("parked", coord_checks.claim_refusal(issue, set()))
+
+
 if __name__ == "__main__":
     unittest.main()

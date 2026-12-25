@@ -4,6 +4,7 @@ extends SceneTree
 
 const TITLE = preload("res://ui/title.tscn")
 const PICKER = preload("res://ui/nation_picker.gd")
+const RULES = preload("res://ui/nation_rating.gd")
 const ENGLISH = preload("res://ui/strings.en.translation")
 const OTT_TAG := "OTT"
 var failures: Array[String] = []
@@ -36,26 +37,26 @@ func _check_layout(nations: Array, target: Vector2i) -> void:
 		var button := picker.find_child(node_name, true, false) as Control
 		_expect(button != null and bounds.encloses(button.get_global_rect()) and button.size.y >= 44.0,
 			"%s: %s missing, overflow or under 44 px" % [target, node_name])
-	var heading := picker.find_child("SuggestedHeading", true, false) as Label
-	_expect(heading != null and heading.text == TranslationServer.translate("NP_SUGGESTED"),
-		"%s: suggested heading missing" % target)
 	var rows := _rows(picker)
-	_expect(not rows.is_empty() and str(rows[0].name) == "Row_" + OTT_TAG and rows[0].icon != null,
-		"%s: Ottoman row not first or has no flag" % target)
+	_expect(rows.size() == nations.size(), "%s: %d of %d nations reachable" % [target, rows.size(), nations.size()])
+	_expect(not rows.is_empty() and str(rows[0].name) == "Row_" + _first(nations), "%s: not ordered by standing" % target)
 	for row: Button in rows:
 		_expect(row.size.y >= 48.0, "%s: row %s under 48 px" % [target, row.name])
+		_expect(row.find_children("*", "TextureRect", true, false)[0].texture != null, "%s: %s has no flag" % [target, row.name])
+	var ott := picker.find_child("Row_" + OTT_TAG, true, false) as Button
 	var start := picker.find_child("Start", true, false) as Button
-	_expect(start != null and start.disabled and not start.tooltip_text.is_empty(), "%s: Start guard" % target)
+	_expect(ott != null and ott.button_pressed and start != null and not start.disabled, "%s: no nation preselected" % target)
 	_check_filters(picker, nations, target)
 	viewport.queue_free()
 	await process_frame
+func _first(nations: Array) -> String:
+	for nation: Dictionary in nations:
+		if int(nation["rank"]) == 1:
+			return str(nation["tag"])
+	return ""
 func _check_filters(picker: Node, nations: Array, target: Vector2i) -> void:
-	var want := {"great": {}, "others": {}}
-	for raw in nations:
-		var nation: Dictionary = raw
-		var key := "great" if bool(nation.get("great", false)) else "others"
-		want[key]["Row_" + str(nation["tag"])] = true
-	for item: Array in [["FilterGreat", "great"], ["FilterOthers", "others"], ["FilterAll", ""]]:
+	var seen := 0
+	for item: Array in [["FilterEasy", "easy"], ["FilterMedium", "medium"], ["FilterHard", "hard"], ["FilterAll", ""]]:
 		var button := picker.find_child(item[0], true, false) as Button
 		_expect(button != null, "%s: missing %s" % [target, item[0]])
 		if button == null:
@@ -63,11 +64,12 @@ func _check_filters(picker: Node, nations: Array, target: Vector2i) -> void:
 		button.button_pressed = true
 		button.pressed.emit()
 		var rows := _rows(picker)
-		var expected: Dictionary = want.get(item[1], {})
-		var count := nations.size() if item[1] == "" else expected.size()
-		_expect(rows.size() == count, "%s: %s shows %d of %d" % [target, item[0], rows.size(), count])
-		for row: Button in rows:
-			_expect(item[1] == "" or expected.has(str(row.name)), "%s: %s showed %s" % [target, item[0], row.name])
+		var count := nations.filter(func(n: Dictionary) -> bool: return item[1] == "" or RULES.difficulty(n) == item[1]).size()
+		_expect(count > 0 and rows.size() == count, "%s: %s shows %d of %d" % [target, item[0], rows.size(), count])
+		if item[1] != "":
+			seen += rows.size()
+			_expect(rows.any(func(row: Button) -> bool: return row.button_pressed), "%s: %s selects nothing" % [target, item[0]])
+	_expect(seen == nations.size(), "%s: the three levels hold %d of %d nations" % [target, seen, nations.size()])
 func _check_title_flow(host: Node) -> void:
 	change_scene_to_packed(TITLE)
 	await scene_changed

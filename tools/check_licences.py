@@ -20,7 +20,7 @@ COVERED_ROOTS = (
     "assets", "public/fonts", "godot/art/flags", "godot/audio", "data/geo", "data/raw/geo/natural_earth",
 )
 COVERED_FILES = (
-    "godot/map/relief.png", "public/icon.svg", "public/apple-touch-icon.png", "public/pwa-192x192.png",
+    "public/icon.svg", "public/apple-touch-icon.png", "public/pwa-192x192.png",
     "public/pwa-512x512.png", "public/pwa-maskable-512x512.png", "src/platform/audio.js", "src/ui_audio.js",
     "src/flags.js", "tools/export_flags.mjs", "tools/gen_pwa_icons.mjs", "tools/gis_land.py", "tools/shapes_1836.py",
 )

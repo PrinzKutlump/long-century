@@ -76,20 +76,13 @@ func _check_building(shell: Node, host: Node) -> void:
 	await process_frame
 	var page: Object = shell.get("_campaign_page")
 	var before: String = JSON.stringify(host.call("GetCampaignView").get("construction", {}))
-	# Railways need railway technology, which nobody has at month 0; barracks need none.
-	page.call("choose_project", "barracks", "Barracks")
-	var provinces: Array = host.call("GetCampaignView").get("provinces", [])
-	var target := ""
-	for province: Dictionary in provinces:
-		if bool(page.call("_bld_can", "barracks", province).get("ok", false)):
-			target = str(province.get("id", ""))
-			break
-	_expect(target != "", "no province can take barracks at month 0")
-	if target == "":
+	page.call("choose_kind", "barracks")
+	var open: Array = page.call("_open_places")
+	_expect(not open.is_empty(), "no province can take barracks at month 0")
+	if open.is_empty():
 		return
-	page.call("toggle_province", target)
-	page.call("review_selection")
-	page.call("confirm_review")
+	page.call("toggle_province", str(open[0]))
+	page.call("build_chosen")
 	await process_frame
 	await process_frame
 	var after: String = JSON.stringify(host.call("GetCampaignView").get("construction", {}))

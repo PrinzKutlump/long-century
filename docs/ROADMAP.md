@@ -1,6 +1,6 @@
 # The Long Century: roadmap (features → mechanics → tickets)
 
-> **Godot (owner, 5 Dec 2026, ledger B122 and B123, #730; reworked by GD31 #733).** The game is being rebuilt in Godot: the simulation in C# (`sim/`), the map and screens in GDScript (`godot/`). [GODOT_PLAN.md](GODOT_PLAN.md) is the top plan and wins on engine matters. Every feature in this file is still wanted; what changed is **how** it is built and **when**: first the port of what `main` already has (phases G1–G6), then the features not built yet (phase G7). Every paused JS ticket and its Godot successor: [GODOT_TICKET_MAP.md](GODOT_TICKET_MAP.md).
+> **Godot (owner, 5 Dec 2026, ledger B122 and B123, #730; reworked by GD31 #733).** The game is being rebuilt in Godot: the simulation in C# (`sim/`), the map and screens in GDScript (`godot/`). [GODOT_PLAN.md](GODOT_PLAN.md) is the top plan and wins on engine matters. Every feature in this file is still wanted; what changed is **how** it is built and **when**: first the port of what `main` already has (phases G1–G6), then the features not built yet (phase G7). Every paused JS ticket and its Godot successor: [GODOT_TICKET_MAP.md](archive/GODOT_TICKET_MAP.md).
 
 Status: 27 Nov 2026 (Claude, ledger B26). This file is the **map of everything**: every feature the owner asked for (ledger), every planned ticket (`docs/MASTER_PLAN.md` §4) and every open issue, grouped by what the player sees. `docs/MASTER_PLAN.md` keeps the ticket details and targets, `docs/DESIGN.md` the mechanics in full, `docs/LEDGER.md` the owner's asks, issue #1 the live board.
 
@@ -25,7 +25,7 @@ Legend: ✔ built · ◐ partly built · ○ planned, not started · ? needs des
 | G6 | Parity audit of every done ledger row, owner phone test, switch | GD29, GD30 | Gate 3: owner says go on the A56; JS moves to `legacy/` |
 | G7 | The features below that are not built yet, then the closed test and the store | GD101–GD112, then release tickets | owner's release go |
 
-The port tickets GD0–GD31 are listed in GODOT_PLAN §8; the post-parity tickets GD101–GD112 in GODOT_TICKET_MAP §2. How the wave and stage lists in §2 map to this: §2 is the JS order of work and is kept as a **JS reference** record. Its tickets reach Godot through [GODOT_TICKET_MAP.md](GODOT_TICKET_MAP.md); for example Stage A (stable base) becomes GD1, GD2, GD17 and GD25, Stage B (daily clock, living map, modern UI) becomes GD3–GD5, GD18–GD24, GD28 and GD101, and Stages D–I become GD103–GD112.
+The port tickets GD0–GD31 are listed in GODOT_PLAN §8; the post-parity tickets GD101–GD112 in GODOT_TICKET_MAP §2. How the wave and stage lists in §2 map to this: §2 is the JS order of work and is kept as a **JS reference** record. Its tickets reach Godot through [GODOT_TICKET_MAP.md](archive/GODOT_TICKET_MAP.md); for example Stage A (stable base) becomes GD1, GD2, GD17 and GD25, Stage B (daily clock, living map, modern UI) becomes GD3–GD5, GD18–GD24, GD28 and GD101, and Stages D–I become GD103–GD112.
 
 ### 0.1 Playable first (owner, 22 Dec 2026, B591, #2071)
 
@@ -381,7 +381,7 @@ Each table: what the player gets, how it works (the mechanics, short; full text 
 | One roadmap, nothing missed | This file and the audit check | B26, #88 | ✔ with this PR |
 | Ledger catches up with audits | A6, A15, A16, B2, A26; A1 back to partial | #82 LED3 | ○ |
 
-### F23. Google AI Studio's AI features and revenue (B40–B43) — plan: [AI_FEATURES.md](AI_FEATURES.md)
+### F23. Google AI Studio's AI features and revenue (B40–B43) — plan: [AI_FEATURES.md](archive/AI_FEATURES.md)
 
 Owner 27 Nov: online features encouraged, the game must still work fully offline (B41); AI art allowed (B42); revenue from ads and similar (B43).
 

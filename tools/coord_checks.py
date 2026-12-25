@@ -15,7 +15,7 @@ OVERLAP_OK_RE = re.compile(r"^\s*\**Overlap-approved\**\s*:\s*yes\b", re.I | re.
 # One pool for every worker (B211, owner 12 Dec 2026): any worker takes the first ready ticket, and the first /claim wins.
 # The audit warns when the ready pool is smaller than the number of workers. Override with env COORD_WORKERS (integer).
 WORKERS = int(os.environ.get("COORD_WORKERS", 9))
-PAUSED = ("paused:js", "paused:port-first")
+PAUSED = ("paused:js", "paused:port-first", "parked")
 NEEDS_OWNER_LABEL = "needs-owner"
 # `Ledger: A5` in a body, or the issue form's "### Ledger" heading followed by its answer (B427: moved here from coord.py)
 LEDGER_RE = re.compile(r"^\s*(?:\**Ledger\**\s*:|###\s*Ledger\s*\n+)\s*(?:Ledger\s*:\s*)?(.+)$", re.I | re.M)
@@ -216,7 +216,7 @@ def claim_refusal(issue, open_numbers, needs=None):
     ls = labels(issue)
     if "ready" not in ls:
         return "the ticket is not labelled `ready`"
-    paused = sorted(l for l in ls if l.startswith("paused:"))
+    paused = sorted(l for l in ls if l.startswith("paused:") or l == "parked")
     if paused:
         return "the ticket is labelled " + ", ".join(f"`{l}`" for l in paused)
     if "blocked" in ls:
