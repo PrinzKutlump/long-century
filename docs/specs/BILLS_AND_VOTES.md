@@ -1,7 +1,7 @@
 # Spec: bills and votes, data fields (POL3a #1472) and the six big laws (POL3d1 #1475, POL3d2 #1476)
 
 **Partly replaced on 25 Dec 2026 by [LAWS_DESIGN.md](LAWS_DESIGN.md)**: groups vote instead of parties, tariffs have
-no four levels, and every law may become a bill. Where the two differ, LAWS_DESIGN.md wins.
+no four levels, and every law is a bill. Where the two differ, LAWS_DESIGN.md wins.
 
 Status: PROPOSAL for owner approval, 21 Dec 2026. Ledger B432. It changes how laws are passed, so nothing is built until the owner approves the PR.
 Owner decisions in force: Q4 "laws pass by bills and votes"; 20 Dec "six bill laws: franchise, working hours, child labour ban, poor relief, public schooling, tariff level (owner may swap)"; rule 1 (same rules for every nation, differences from data).

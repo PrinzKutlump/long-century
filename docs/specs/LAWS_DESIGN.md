@@ -220,7 +220,7 @@ careful ruler rarely sees one, and a greedy one does.
 - A Liberal government no longer cuts your tariff by itself. That would break "only by a vote".
 - **The four taxes** become three plus the tariff, because a customs tax and a tariff are the same thing: income
   (poor, middle, rich), land, and excise on drink and tobacco.
-- Tax sliders stay free to move. Their political price is mood (section 2). See the choice at the end.
+- Tax sliders stay free to move. Their political price is mood (section 2). Tipu chose this on 25 December.
 
 ## 10. Computer nations
 
@@ -300,7 +300,7 @@ the seed-7 hash before and after. Files near 600 lines get only a call, and the 
 | **L14** | Parties and forms of the state | `GovernmentEffects.cs`, its test, `Decisions.cs`, `DiplomacyDeclaration.cs` | L13 | Sonnet, Opus review |
 | **L15** | Strikes and their message | `Strikes.cs`, its test, calls in `EconCore.cs`, `Turn.cs` | L10, L11 | Sonnet |
 | **L16** | Tariffs by vote | `Tariffs.cs`, its test, `EconIncome.cs`, `Politics.cs` (remove the party's cap). Rewrites #2017 | L6, L9 | OpenCode hard |
-| **L17** | Land tax and excise | `TaxCategories.cs`, its test, `EconIncome.cs`. Rewrites #2018 | L16, your choice | OpenCode hard |
+| **L17** | Land tax and excise | `TaxCategories.cs`, its test, `EconIncome.cs`. Rewrites #2018 | L16 | OpenCode hard |
 | **L18** | Government tab: groups, moods, party and state with gain and price | `government_page.gd`, `.csv`, `_test.gd` | L8, L14 | Sonnet |
 
 **In plan terms:** P2 is L1 to L8. P15 is L9 and L10. P16 is L11 to L14 and L18. P17 is L15.
@@ -316,17 +316,7 @@ or P21 (`Decisions.cs`).
 nation, and 10 to 20 for one that reforms all the time. Job O22 marks at least 11 of the 15 laws "Real", and nothing
 passes for free.
 
-## 15. The one choice only you can make
+## 15. Decided: which changes need a vote
 
-**Which changes need a vote?** Two papers disagree. Your 20 December card lists six laws that go to a vote and lets
-the others change at once. The game design paper says all laws go to a vote. The tax paper says tax rates need one
-too, but you never chose that.
-
-| | Good | Bad |
-|---|---|---|
-| **A. All laws by vote, taxes by slider** (my advice) | One rule to learn. Every law has a price. You can still save the treasury at once | You cannot rush a law in a crisis |
-| **B. Six laws by vote, the rest at once** | Faster, more freedom | Ten laws would have no political price, against your own rule |
-| **C. All laws and all taxes by vote** | The strongest parliament | Slow. A state near bankruptcy must wait for a vote |
-
-The design above is written for A. If you pick B, L4 gets a shorter path for ten laws. If you pick C, L17 uses the
-tariff vote.
+Tipu chose on 25 December 2026: **all laws go to a vote, taxes stay on sliders.** This replaces the 20 December
+rule that only six laws need a vote. Tariffs still change only by a vote.
