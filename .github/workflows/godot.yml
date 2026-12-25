@@ -2,6 +2,9 @@ name: Godot Android
 
 on:
   workflow_call:  # full.yml runs this for every pull request that changes more than documents
+    secrets:
+      TEST_BUILD_KEY:
+        required: false
   push:
     branches: [main]
     paths: ['godot/**', 'sim/**', 'data/world/world.json', 'data/game/**', 'data/geo/**', '.github/workflows/godot.yml', 'tools/check_android_alignment.py']
@@ -65,27 +68,38 @@ jobs:
           unzip -j /tmp/templates.zip "templates/android_*" -d "$template_dir"
       - name: Configure Android export
         env:
-          TEST_BUILD_KEY: ${{ secrets.TEST_BUILD_KEY }}
+          # Only a push to main gets the secret. Pull request builds, including those called from full.yml, never see it.
+          TEST_BUILD_KEY: ${{ (github.event_name == 'push' && github.ref == 'refs/heads/main') && secrets.TEST_BUILD_KEY || '' }}
+          IS_MAIN_BUILD: ${{ github.event_name == 'push' && github.ref == 'refs/heads/main' }}
         run: |
           set -eu
           mkdir -p "$HOME/.config/godot" "$HOME/.android"
           keystore="$HOME/.android/test-build.keystore"
-          # Test builds use one fixed key kept in a repository secret, so each new test app installs over the last.
-          # The key is never printed or saved in the repository. Without the secret, a new key is made and
-          # the APK will not install over earlier test builds.
-          # The one secret is "<password>:<base64 of keystore>". The password is hex, so it has no colon.
-          if [ -n "$TEST_BUILD_KEY" ] && [ "${TEST_BUILD_KEY#*:}" != "$TEST_BUILD_KEY" ]; then
-            pass="${TEST_BUILD_KEY%%:*}"
+          # Main builds use one fixed test key from the TEST_BUILD_KEY secret, so each new main test app installs over the last.
+          # The key is never printed or saved in the repository. The secret is "<password>:<base64 keystore>"; the password is hex.
+          # Spaces and line ends are removed first, because a paste can add them.
+          clean="$(printf '%s' "$TEST_BUILD_KEY" | tr -d ' \t\r\n')"
+          if [ "$IS_MAIN_BUILD" = "true" ] && [ -n "$clean" ] && [ "${clean#*:}" != "$clean" ]; then
+            pass="${clean%%:*}"
             echo "::add-mask::$pass"
-            printf '%s' "${TEST_BUILD_KEY#*:}" | base64 -d > "$keystore"
+            printf '%s' "${clean#*:}" | base64 -d > "$keystore"
+            if ! keytool -list -keystore "$keystore" -storepass "$pass" -alias androiddebugkey >/dev/null 2>&1; then
+              echo "::error::The TEST_BUILD_KEY secret does not open. Paste it again as one copy, with no extra text."
+              exit 1
+            fi
             echo "Signing with the fixed test-build key."
           else
             pass="$(openssl rand -hex 16)"
+            echo "::add-mask::$pass"
             rm -f "$keystore"
             keytool -genkeypair -keystore "$keystore" -storepass "$pass" \
               -keypass "$pass" -alias androiddebugkey -keyalg RSA -keysize 2048 \
               -validity 10000 -dname "CN=Long Century Test Build,O=Test,C=US"
-            echo "::warning::TEST_BUILD_KEY secret is missing: this build is signed with a new key and will not install over earlier test builds."
+            if [ "$IS_MAIN_BUILD" = "true" ]; then
+              echo "::warning::TEST_BUILD_KEY secret is missing: this main build is signed with a new key and will not install over earlier test builds."
+            else
+              echo "::notice::Pull request build: signed with a new key, so it will not install over main test builds."
+            fi
           fi
           cat > "$HOME/.config/godot/editor_settings-4.5.tres" <<SETTINGS
           [gd_resource type="EditorSettings" format=3]
@@ -98,6 +112,8 @@ jobs:
           export/android/debug_keystore_pass = "$pass"
           SETTINGS
       - name: Set a rising version number
+        # GITHUB_RUN_NUMBER is the run number of the workflow that started the job. A push to main starts
+        # its own run, so main builds count up on their own. A called workflow (full.yml) reports the caller's number.
         run: |
           sed -i "s/^version\/code=.*/version\/code=$GITHUB_RUN_NUMBER/" godot/export_presets.cfg
           grep '^version/code' godot/export_presets.cfg
@@ -132,8 +148,15 @@ jobs:
           "$tools/apksigner" verify --print-certs "$apk"
           python3 tools/check_android_alignment.py --zipalign "$tools/zipalign" --bundletool unused "$apk"
           wc -c "$apk"
+      - name: Name the APK for its kind of build
+        env:
+          IS_MAIN_BUILD: ${{ github.event_name == 'push' && github.ref == 'refs/heads/main' }}
+        run: |
+          if [ "$IS_MAIN_BUILD" = "true" ]; then base=long-century-godot-main-test; else base=long-century-godot-pr-new-key; fi
+          mv "$RUNNER_TEMP/apk/long-century-godot-debug.apk" "$RUNNER_TEMP/apk/$base.apk"
+          echo "APK_BASE=$base" >> "$GITHUB_ENV"
       - uses: actions/upload-artifact@v4
         with:
-          name: long-century-godot-debug
-          path: ${{ runner.temp }}/apk/long-century-godot-debug.apk
+          name: ${{ env.APK_BASE }}
+          path: ${{ runner.temp }}/apk/${{ env.APK_BASE }}.apk
           if-no-files-found: error
