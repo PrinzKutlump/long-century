@@ -41,7 +41,7 @@ class LedgerPureHelpersTests(unittest.TestCase):
         expected = (
             "# Feature ledger\n\n"
             "Generated from docs/ledger/*.json by tools/ledger.py. Do not edit by hand.\n"
-            "Rules: docs/DEV_WORKFLOW.md section 'Feature ledger'. Done rows stay forever for later audits.\n\n"
+            "Rules: CLAUDE.md. Done rows stay forever for later audits.\n\n"
             "\n## A. Alpha\n\n"
             "| ID | Ask | Status | Ticket or evidence | Done on |\n"
             "|---|---|---|---|---|\n"

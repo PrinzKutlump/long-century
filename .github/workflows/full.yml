@@ -1,11 +1,10 @@
-# Full tier: every PR to main, and nightly.
-# Engine tests split into 4 parallel shards, then seed 7 full century.
+# Full tier: every PR to main. The job named `full` is a required check.
+# It runs the Godot app and C# tests (godot.yml) for any change beyond documents, and the retired JavaScript
+# game's tests only when something that game reads has changed (tools/ci_changes.py).
 name: full
 on:
   pull_request:
     branches: [main]
-  schedule:
-    - cron: "17 3 * * 0"
   workflow_dispatch:
 concurrency:
   group: full-${{ github.ref }}
@@ -13,7 +12,32 @@ concurrency:
 permissions:
   contents: read
 jobs:
+  changes:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      game: ${{ steps.changes.outputs.game }}
+      js: ${{ steps.changes.outputs.js }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 2
+      - id: changes
+        env:
+          EVENT: ${{ github.event_name }}
+        run: |
+          if [ "$EVENT" = pull_request ]; then
+            git diff --no-renames --name-only HEAD^1 HEAD | python3 tools/ci_changes.py | tee -a "$GITHUB_OUTPUT"
+          else
+            python3 tools/ci_changes.py --all | tee -a "$GITHUB_OUTPUT"
+          fi
+  game:
+    needs: changes
+    if: needs.changes.outputs.game == 'true'
+    uses: ./.github/workflows/godot.yml
   engine:
+    needs: changes
+    if: needs.changes.outputs.js == 'true'
     name: engine shard ${{ matrix.shard }} of 4
     runs-on: ubuntu-latest
     timeout-minutes: 40
@@ -56,6 +80,8 @@ jobs:
           path: /tmp/logs/
           if-no-files-found: ignore
   century:
+    needs: changes
+    if: needs.changes.outputs.js == 'true'
     name: seed 7 full century
     runs-on: ubuntu-latest
     timeout-minutes: 30
@@ -96,12 +122,20 @@ jobs:
             dist/lc-app-bundle.js
           if-no-files-found: ignore
   full:
-    needs: [engine, century]
+    needs: [changes, game, engine, century]
     if: always()
     runs-on: ubuntu-latest
     steps:
-      - name: Require both tiers to pass
+      - name: Require every check this change needed
         env:
+          CHANGES: ${{ needs.changes.result }}
+          NEED_GAME: ${{ needs.changes.outputs.game }}
+          NEED_JS: ${{ needs.changes.outputs.js }}
+          GAME: ${{ needs.game.result }}
           ENGINE: ${{ needs.engine.result }}
           CENTURY: ${{ needs.century.result }}
-        run: test "$ENGINE" = success && test "$CENTURY" = success
+        run: |
+          echo "changes=$CHANGES game=$NEED_GAME:$GAME js=$NEED_JS:$ENGINE,$CENTURY"
+          test "$CHANGES" = success
+          if [ "$NEED_GAME" = true ]; then test "$GAME" = success; fi
+          if [ "$NEED_JS" = true ]; then test "$ENGINE" = success && test "$CENTURY" = success; fi

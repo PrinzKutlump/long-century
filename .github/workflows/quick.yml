@@ -1,6 +1,6 @@
-# Quick tier: every push to a branch other than main.
-# Build, syntax check, and the engine tests listed in tests-quick.txt (each under 30 s).
-# Seed 7 to 1866 is not run: century.js has no year limit yet.
+# Quick tier: every PR to main. The job named `quick` is a required check.
+# Always: asset licences and the ledger. The retired JavaScript game is built and tested only when something it reads
+# changed, and the C#-against-JavaScript parity steps only when the simulation did (tools/ci_changes.py).
 name: quick
 on:
   # Owner (6 Dec 2026): no push run; the pull_request run is the required check. Was push + pull_request, so every PR push ran twice.
@@ -18,10 +18,25 @@ jobs:
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - id: changes
+        name: What this change needs
+        env:
+          EVENT: ${{ github.event_name }}
+        run: |
+          python3 tools/ci_changes.py --selftest
+          if [ "$EVENT" = pull_request ]; then
+            git diff --no-renames --name-only HEAD^1 HEAD | python3 tools/ci_changes.py | tee -a "$GITHUB_OUTPUT"
+          else
+            python3 tools/ci_changes.py --all | tee -a "$GITHUB_OUTPUT"
+          fi
       - uses: actions/setup-node@v4
+        if: steps.changes.outputs.sim == 'true'
         with:
           node-version: 22
       - name: Build
+        if: steps.changes.outputs.sim == 'true'
         run: |
           if (npm ci && npm run build) > /tmp/build.log 2>&1; then
             echo "- PASS build" >> "$GITHUB_STEP_SUMMARY"
@@ -43,6 +58,7 @@ jobs:
             echo "- FAIL ledger" >> "$GITHUB_STEP_SUMMARY"; tail -20 /tmp/ledger.log >> "$GITHUB_STEP_SUMMARY"; exit 1
           fi
       - name: Syntax check (node --check)
+        if: steps.changes.outputs.js == 'true'
         run: |
           fail=0
           for f in src/*.js; do
@@ -56,6 +72,7 @@ jobs:
           done
           exit $fail
       - name: Quick engine tests (under 30 s each)
+        if: steps.changes.outputs.js == 'true'
         run: |
           fail=0
           mkdir -p /tmp/logs
@@ -73,20 +90,13 @@ jobs:
           done
           exit $fail
       - uses: actions/setup-dotnet@v6
+        if: steps.changes.outputs.sim == 'true'
         with:
           dotnet-version: '9.0.x'
-      - name: C# simulation tests and lockstep parity (GD8)
-        # Month 0 must match the JS dump byte for byte; later months report the first differing field until the
-        # modules are ported (GD9-GD17 raise --require as they land).
-        env:
-          PIN_ARTIFACT_DIR: ${{ github.workspace }}/pin-artifacts
+      - name: C# against the JavaScript answer key (month 0 and ported steps)
+        if: steps.changes.outputs.sim == 'true'
         run: |
           mkdir -p /tmp/logs
-          if dotnet test sim/LongCentury.Tests/LongCentury.Tests.csproj --configuration Release > /tmp/logs/dotnet-test.log 2>&1; then
-            echo "- PASS dotnet test" >> "$GITHUB_STEP_SUMMARY"
-          else
-            echo "- FAIL dotnet test" >> "$GITHUB_STEP_SUMMARY"; tail -20 /tmp/logs/dotnet-test.log | tee -a "$GITHUB_STEP_SUMMARY"; exit 1
-          fi
           if python3 tools/parity.py --seed 7 --months 3 --require 0 > /tmp/logs/parity.log 2>&1; then
             echo "- PASS $(tail -1 /tmp/logs/parity.log)" >> "$GITHUB_STEP_SUMMARY"
           else
@@ -104,14 +114,8 @@ jobs:
             fi
           done
       - uses: actions/upload-artifact@v4
-        if: always()
+        if: always() && steps.changes.outputs.sim == 'true'
         with:
           name: quick-logs
           path: /tmp/logs/
-          if-no-files-found: ignore
-      - uses: actions/upload-artifact@v4
-        if: failure()
-        with:
-          name: native-pin-core-text
-          path: pin-artifacts/
           if-no-files-found: ignore
