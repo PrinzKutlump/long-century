@@ -42,6 +42,10 @@ def decode(value, path, made, errors):
         return out
     if not isinstance(value, dict):
         return value
+    for marker, kind in (("$ref", str), ("$fn", str), ("$set", list), ("$map", list), ("$num", str)):
+        if marker in value and not isinstance(value[marker], kind):
+            errors.append(f"{path}: {marker} must hold a {'list' if kind is list else 'string'}")
+            return None
     if "$ref" in value:
         if value["$ref"] not in made:
             errors.append(f"{path}: $ref {value['$ref']} points to nothing loaded before it")
@@ -50,7 +54,7 @@ def decode(value, path, made, errors):
     if "$num" in value:
         if value["$num"] not in NUMS:
             errors.append(f"{path}: $num must be one of {sorted(NUMS)}")
-        return 0
+        return float(value["$num"]) if value["$num"] in NUMS else None
     if "$fn" in value or "$undef" in value:
         return None
     if "$set" in value:
@@ -140,7 +144,8 @@ def check_world(values, errors):
     for pid, p in by_id.items():
         if p.get("o") is not None and p["o"] not in tags:
             errors.append(f"province {pid}: owner {p['o']} is not a nation")
-        if not isinstance(p.get("pop"), (int, float)) or p["pop"] < 0:
+        pop = p.get("pop")
+        if isinstance(pop, bool) or not isinstance(pop, (int, float)) or not pop >= 0:
             errors.append(f"province {pid}: population must be a number, zero or more")
         for field in ("farm", "mine"):
             if p.get(field) and p[field] not in goods:
@@ -150,6 +155,11 @@ def check_world(values, errors):
                 errors.append(f"province {pid}: neighbour {other} does not exist")
             elif pid not in by_id[other].get("adj", []):
                 errors.append(f"province {pid}: {other} does not list it back as a neighbour")
+    listed = {p["id"] for p in provs}
+    for part in (name for name in values if name.startswith("WORLD_PROVINCES_")):
+        for p in values[part]:
+            if p["id"] not in listed:
+                errors.append(f"province {p['id']}: in {part} but not in WORLD.provs")
     for n in nats:
         capital = by_id.get(n.get("cap"))
         if capital is None:
@@ -158,13 +168,30 @@ def check_world(values, errors):
             errors.append(f"nation {n['tag']}: capital {n['cap']} belongs to {capital.get('o')}")
 
 
-def check_dir(directory: Path):
+def check_map(values, map_file: Path, errors):
+    """The phone map is drawn from data/world/world.json, so what both hold must match."""
+    world, drawn = values.get("WORLD"), read(map_file)
+    if world is None:
+        return
+    for key, ident, fields in (("provs", "id", ("o",)), ("nats", "tag", ("n", "col", "cap"))):
+        mine = {row[ident]: row for row in world.get(key, [])}
+        theirs = {row[ident]: row for row in drawn[key]}
+        for name in sorted(set(mine) ^ set(theirs)):
+            errors.append(f"{name}: in only one of data/game and {map_file.name}")
+        for name in sorted(set(mine) & set(theirs)):
+            for field in fields:
+                if mine[name].get(field) != theirs[name].get(field):
+                    errors.append(f"{name}: {field} differs between data/game and {map_file.name}")
+
+
+def check_dir(directory: Path, map_file: Path = ROOT / "data" / "world" / "world.json"):
     errors = []
     try:
         values = load(directory, errors)
         if not errors:
             check_world(values, errors)
-    except (KeyError, TypeError, AttributeError) as exc:
+            check_map(values, map_file, errors)
+    except (OSError, ValueError, KeyError, TypeError, AttributeError) as exc:
         errors.append(f"{directory}: a table has the wrong shape ({type(exc).__name__}: {exc})")
     return errors
 

@@ -58,6 +58,20 @@ class CheckGameDataTests(unittest.TestCase):
         for text in ("owner ZZZ", "population", "farm nothing", "neighbour NOPE", "does not list it back", "capital LON"):
             self.assertReports(text)
 
+    def test_marker_types_bad_population_and_unlisted_province(self):
+        self.edit("GK.json", lambda g: g.__setitem__(0, {"$set": "iron"}))
+        self.assertReports("$set must hold a list")
+        self.setUp()
+        self.edit("WORLD_PROVINCES_1.json", lambda p: p[0].update(pop={"$num": "NaN"}))
+        self.assertReports("population")
+        self.setUp()
+        self.edit("WORLD_PROVINCES_1.json", lambda p: p.append(dict(p[0], id="NEW", adj=[])))
+        self.assertReports("not in WORLD.provs")
+
+    def test_map_file_must_agree(self):
+        self.edit("WORLD.json", lambda w: w["nats"][0].update(col="#000000"))
+        self.assertReports("GBR: col differs")
+
 
 if __name__ == "__main__":
     unittest.main()
