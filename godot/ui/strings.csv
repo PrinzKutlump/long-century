@@ -86,22 +86,22 @@ GN_GUIDE_OVER,"Your nation"
 GN_GUIDE_OVER_BODY,"The Nation page shows what needs you now, each with a button, and your main figures. Tap your flag at the top to centre the map on your capital."
 GN_GUIDE_OVER_ACTION,"Open Nation"
 GN_GUIDE_ECO,Economy
-GN_GUIDE_ECO_BODY,"Mills turn raw goods into dearer ones. Build where a good is short and its price is above its 1836 level. Railways lift output and the supply limit. Keep the treasury positive: raise taxes before you cut education. The Economy page shows prices, trade and works under way."
+GN_GUIDE_ECO_BODY,"Factories turn raw goods into dearer ones. Railways lift output and help supply armies. On the Economy pages, Build starts new work, Works shows what is under way, Markets shows income and debt, and Trade shows what you buy and sell. Keep the treasury positive: raise taxes before you cut education."
 GN_GUIDE_ECO_ACTION,Open Economy
 GN_GUIDE_WAR,War
-GN_GUIDE_WAR_BODY,"Pick a cause on the World page and weigh the odds before you declare. Then open the Military page: your brigades form one theatre in each region. Give every theatre a stance (Attack, Probe, Hold, Dig in, Fall back or Garrison), an objective, an intensity and a priority; its general does the marching. The minister's advice on each card shows the odds and the expected losses. Infantry holds the line, cavalry scouts and runs down a beaten enemy, artillery cuts trenches and forts. Each battle, siege and cut-off force moves the war score. When it reaches your goal, force peace. Wars raise infamy and war exhaustion."
-GN_GUIDE_WAR_ACTION,Open Military
+GN_GUIDE_WAR_BODY,"Pick a cause on the World page before you declare. Then open the Army page: your brigades form one theatre in each region. Give every theatre a stance: Attack, Probe, Hold, Dig in, Fall back or Garrison. More sets how hard and how urgently it acts, and at war you can pick an objective. Its general does the marching. Infantry holds the line, cavalry scouts and runs down a beaten enemy, artillery cuts trenches and forts. Each battle, siege and cut-off force moves the war score. Wars raise infamy and war exhaustion."
+GN_GUIDE_WAR_ACTION,Open Army
 GN_GUIDE_NAVY,Navy and blockades
-GN_GUIDE_NAVY_BODY,"Ships are posted to seas, not moved one by one. Give each sea a mission: blockade an enemy, patrol and escort, seek battle, cover a landing, or stay in port. A blockade strangles trade and moves the war score. Troops need transports with room for every brigade, and a patrol keeps the lanes safer."
-GN_GUIDE_NAVY_ACTION,Open Military
+GN_GUIDE_NAVY_BODY,"Fleets sail by themselves; you cannot give them sea missions in this version. A fleet of warships lying off an enemy's coast blockades it. A blockade strangles trade and moves the war score. Troops need transports with room for every brigade."
+GN_GUIDE_NAVY_ACTION,Open Army
 GN_GUIDE_DIP,Diplomacy
 GN_GUIDE_DIP_BODY,"Relations decide who will ally, guarantee or fight. Guarantee weak states to hold rivals back, but you must fight if they are attacked. Infamy above 25 can unite the powers against you. A congress may settle a crisis without war."
 GN_GUIDE_DIP_ACTION,Open the World page
 GN_GUIDE_POL,Politics
 GN_GUIDE_POL_BODY,People gather into movements when militancy passes 5. Reforms calm them but anger the old guard. Elections shift power between parties; the ruling party shapes laws. Education and food lower militancy over time. Decisions are one-time historical choices.
-GN_GUIDE_POL_ACTION,Open Politics
+GN_GUIDE_POL_ACTION,Open Reform
 GN_GUIDE_TECH,Research
-GN_GUIDE_TECH_BODY,"Scholars master one technology at a time. Methods for mills, better guns and ships, and trade tools all come from here. Choose studies that match your needs: a nation with mills wants modern methods; one at war wants arms."
+GN_GUIDE_TECH_BODY,"Scholars master one study at a time. Better farms and factories, better guns and ships, railways and tax collection all come from here. Choose studies that match your needs: a peaceful nation gains most from trade and industry, one at war from arms."
 GN_GUIDE_TECH_ACTION,Open Research
 GN_GUIDE_NEWS,News and goals
 GN_GUIDE_NEWS_BODY,"News in the Menu holds the monthly paper, the letters that need your answer and your own story."
