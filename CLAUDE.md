@@ -29,6 +29,8 @@ without its ticket (docs/PLAN_JS_RETIREMENT.md). Parts of the C# data and tests 
 - Lines under 300 characters, files under 600 lines.
 
 ## Game rules
+- "Every choice , law and building matters." (owner, 25 Dec 2026, B621). Each one has a real effect the player can see;
+  none is filler or decoration.
 - Same rules for every nation, player and AI. No nation tag test in logic (`Tag == "GBR"`); differences come from data.
 - Randomness only through the game's seeded generator (`Helpers.Rng`); previews never draw from it.
 - Power uses `Js.Pow`, not `Math.Pow`.
