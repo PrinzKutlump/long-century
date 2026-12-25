@@ -31,6 +31,7 @@ licence. One line per shipped asset group; the exact file, source, licence and a
 | `public/fonts/cinzel-{400,700}.woff2`, `public/fonts/OFL-cinzel.txt` | npm `@fontsource/cinzel` 5.3.0, latin subset; OFL text shipped beside the fonts | OFL-1.1 | The Cinzel Project Authors |
 | `public/icon.svg`, `public/apple-touch-icon.png`, `public/pwa-192x192.png`, `public/pwa-512x512.png`, `public/pwa-maskable-512x512.png` | Original compass emblem in `tools/gen_pwa_icons.mjs` | original (dedicated CC0) | Long Century contributors |
 | `godot/art/flags/*.svg` (78 flags, tags listed below) | Original project artwork from `src/flags.js`, exported by `node tools/export_flags.mjs` | original (dedicated CC0) | Long Century contributors |
+| `godot/art/flags/KOR.svg` | Placeholder drawn by hand for this ticket; not exported from `src/flags.js`; do not re-export | original (dedicated CC0) | Long Century contributors |
 | `godot/art/army/line.webp`, `godot/art/army/line_coat.webp` | Figma image generation, model gemini-3.1-flash-image, 24 Dec 2026 (ledger B613); prompt below | AI (commercial terms) | Long Century contributors |
 | `godot/art/title/parade_{horse,line,bearer}.webp` | Figma image generation, model gemini-3.1-flash-image, 24 Dec 2026 (ledger B610); prompts below | AI (commercial terms) | Long Century contributors |
 | `godot/art/war/{line,horse}{,_coat}.webp` | Resized from the title parade figures by script; coat layers split by script; no new pictures (ledger B610) | AI (commercial terms) | Long Century contributors |
@@ -201,6 +202,7 @@ Each tag below ships as `godot/art/flags/<TAG>.svg`. Source and author are the o
 Long Century project artwork in `src/flags.js`, under the repository licence. Tags
 without a drawn design use their existing nation colour, as in the JavaScript game.
 Regenerate with `node tools/export_flags.mjs` or verify with `node tools/export_flags.mjs --check`.
+`KOR` is a hand-drawn placeholder. Do not re-export it: `node tools/export_flags.mjs` would overwrite it with the old Japan-like picture (and `--check` now reports `KOR.svg` as stale; that is expected).
 
 - `AFG`, `ALB`, `ARG`, `ARM`, `AUS`, `BAV`, `BEL`, `BOL`, `BRA`, `BUK`, `BUL`, `BUR`, `CHI`, `CHL`, `CLM`
 - `CRO`, `CSA`, `CUB`, `CZE`, `DAI`, `DEN`, `ECU`, `EGY`, `ETH`, `FIN`, `FRA`, `GBR`, `GER`, `GRE`, `HAI`
