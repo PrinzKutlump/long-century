@@ -171,6 +171,7 @@ func _skip_run() -> void:
 	_close()
 
 
+# _tap sends a real InputEventScreenTouch; the Serbian run uses it.
 func _serbian_run() -> void:
 	DirAccess.remove_absolute(PREFERENCES)
 	_screen = Vector2i(844, 390)
