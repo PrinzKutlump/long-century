@@ -5,7 +5,6 @@ const NIGHT_THEME = preload("res://ui/kit/theme.gd")
 const PARTS = preload("res://ui/kit/parts.gd")
 const ICON = preload("res://ui/kit/icon.gd")
 const HUD = preload("res://ui/kit/hud.gd")
-const SAMPLE = preload("res://ui/kit/sample.gd")
 const UNREAD = preload("res://ui/kit/unread.gd")
 const TIME_BAR = preload("res://ui/kit/time_bar.gd")
 const STOP_NOTICE = preload("res://ui/kit/stop_notice.gd")
@@ -15,13 +14,13 @@ const FLAG = preload("res://ui/nation_flag.gd")
 const ANDROID_LIFECYCLE = preload("res://app/android_lifecycle.gd")
 const NO_MARGINS := {"left": 0, "top": 0, "right": 0, "bottom": 0}
 const PAGE_TABLE = preload("res://ui/shell_pages.gd")
-const PROVINCE_SHEET = preload("res://ui/province_sheet.gd")
+const SHELL_DECISION = preload("res://ui/shell_decision.gd")
+const SHELL_PROVINCE = preload("res://ui/shell_province.gd")
 const SHELL_MENU = preload("res://ui/shell_menu.gd")
 const AUDIO_MANAGER = preload("res://audio/audio_manager.gd")
 const SHELL_CUES = preload("res://ui/shell_cues.gd")
 const FIRST_STEPS = preload("res://ui/first_steps.gd")
 const ENDING_PAGE = preload("res://ui/ending_page.gd")
-const NOTICE_SECONDS := 4.0
 const MONTH_KEYS := [
 	"PLAY3_MONTH_1", "PLAY3_MONTH_2", "PLAY3_MONTH_3", "PLAY3_MONTH_4",
 	"PLAY3_MONTH_5", "PLAY3_MONTH_6", "PLAY3_MONTH_7", "PLAY3_MONTH_8",
@@ -53,12 +52,18 @@ var _sample: Control
 var _unread: Label
 var _guide: Control
 var _ending_page: Control
+var _pages: RefCounted
+var _decision: RefCounted
+var _province: RefCounted
 
 signal campaign_choice_requested(option_id: String)
 
 func _ready() -> void:
 	TranslationServer.add_translation(ENGLISH)
 	theme = NIGHT_THEME.build(theme.default_font_size if theme != null else T.SIZE_BODY)
+	_pages = PAGE_TABLE.new(self)
+	_decision = SHELL_DECISION.new(self)
+	_province = SHELL_PROVINCE.new(self)
 	_build_chrome()
 	get_tree().node_added.connect(_on_tree_node_added)
 	_bind_buttons(self)
@@ -229,237 +234,9 @@ func _set_flag() -> void:
 			formed = str(nation_formed)
 	$TopStrip/Gauges/Flag.texture = FLAG.texture_for(tag, formed)
 
-func _toggle_campaign_menu() -> void:
-	if $Sheet.visible:
-		set_sheet_open(false)
-		return
-	_clear_campaign_page()
-	var menu := VBoxContainer.new()
-	_campaign_page = menu
-	sheet_host.add_child(menu)
-	$Sheet.reset(tr("UI_MENU"))
-	for page: String in PAGE_TABLE.MENU:
-		var caption := tr(PAGE_TABLE.PAGES[page]["label"])
-		if page == "news" and _unread.total > 0:
-			caption = "%s (%d)" % [caption, _unread.total]
-		var button := PARTS.button(caption)
-		button.pressed.connect(open_campaign_page.bind(page))
-		menu.add_child(button)
-	menu.add_child(_menu.menu_button("UI_SAVE", _menu.open_save_menu))
-	menu.add_child(_menu.menu_button("UI_SETTINGS", _menu.open_settings_page))
-	menu.add_child(_menu.menu_button("UI_MAIN_MENU", _menu.go_main_menu))
-	if OS.is_debug_build():
-		menu.add_child(_menu.menu_button("UI_PARTS_SAMPLE", _open_sample))
-	set_sheet_open(true)
-
-
-func open_campaign_page(page: String) -> void:
-	if not PAGE_TABLE.PAGES.has(page):
-		return
-	_clear_campaign_page()
-	var entry: Dictionary = PAGE_TABLE.PAGES[page]
-	$Sheet.reset(tr(entry["label"]))
-	_light(PAGE_TABLE.group_of(page))
-	if PAGE_TABLE.GROUPS.get(_group, []).size() > 1:
-		var items: Array = []
-		for id: String in PAGE_TABLE.GROUPS[_group]:
-			items.append([id, tr(PAGE_TABLE.PAGES[id]["tab"]), "Tab_" + id])
-		$Sheet.add_tabs(items, page).selected.connect(open_campaign_page)
-	_campaign_page = entry["script"].new()
-	sheet_host.add_child(_campaign_page)
-	_wire_campaign_page(_campaign_page, str(entry["wire"]))
-	if _campaign_page.has_method("attach_map") and is_instance_valid(_map):
-		_campaign_page.call("attach_map", _map)
-	_give_campaign_view(_campaign_page)
-	$Sheet.pin(_campaign_page)
-	if page in ["dispatches", "news"]:
-		_unread.count_in(_campaign_view, true)
-	if page == "guide":
-		_campaign_page.show_coach("over", int(_campaign_view.get("month", 0)))
-	if _campaign_page.has_signal("decision_requested"):
-		_campaign_page.decision_requested.connect(_show_campaign_decision)
-	if _campaign_page.has_signal("page_requested"):
-		_campaign_page.page_requested.connect(open_campaign_page)
-	if _campaign_page.has_signal("tips_reset"):
-		_campaign_page.tips_reset.connect(_guide.reload)
-	if _campaign_page.has_signal("works_requested"):
-		_campaign_page.works_requested.connect(open_campaign_page.bind("works"))
-	set_sheet_open(true)
-
-## PLAY2c: gives a page the orders it needs; every order goes through the campaign host.
-func _wire_campaign_page(page: Control, wire: String) -> void:
-	var order := Callable(self, "_issue_order")
-	match wire:
-		"prop":
-			page.set("exec_command", order)
-		"one":
-			page.call("configure", order)
-		"two":
-			page.call("configure", Callable(), order)
-
-func _give_campaign_view(page: Control) -> void:
-	if page.has_method("show_campaign"):
-		page.call("show_campaign", _campaign_view)
-	elif page.has_method("set_campaign_view"):
-		page.call("set_campaign_view", _campaign_view)
-
-## PLAY2c: runs one order and returns the host's result. A success refreshes every open
-## page next frame; a refusal shows its reason on the sheet for a few seconds.
-func _issue_order(order: Dictionary) -> Dictionary:
-	var host := get_node_or_null("/root/CampaignHost")
-	if host == null:
-		_show_order_notice(tr("PLAY2C_NO_CAMPAIGN"))
-		return {"ok": false}
-	var result: Dictionary = host.call("ApplyOrder", order)
-	var view: Dictionary = result.get("view", {})
-	if bool(result.get("ok", false)):
-		request_cue("seal")
-		_guide.order_done(order)
-		if not view.is_empty():
-			set_campaign_view.call_deferred(view)
-	else:
-		var reason := str(result.get("txt", result.get("why", "")))
-		_show_order_notice(reason if reason != "" else tr("PLAY2C_ORDER_REFUSED"))
-	return result
-
-func _show_order_notice(text: String) -> void:
-	if not is_instance_valid(_order_notice):
-		_order_notice = Label.new()
-		_order_notice.name = "OrderNotice"
-		_order_notice.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-		_order_notice.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-		_order_notice.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		_order_notice.anchor_right = 1.0
-		_order_notice.offset_left = 8
-		_order_notice.offset_right = -8
-		_order_notice.offset_top = 84
-		_order_notice.offset_bottom = 116
-		add_child(_order_notice)
-	_order_notice.text = text
-	_order_notice.visible = true
-	get_tree().create_timer(NOTICE_SECONDS).timeout.connect(_hide_order_notice)
-
-func _hide_order_notice() -> void:
-	if is_instance_valid(_order_notice):
-		_order_notice.visible = false
-
-func _clear_campaign_page() -> void:
-	if is_instance_valid(_campaign_page):
-		sheet_host.remove_child(_campaign_page)
-		_campaign_page.queue_free()
-	_campaign_page = null
-	_light("")
-	_clear_province()
-
-func _light(group: String) -> void:
-	_group = group
-	$Rail.select(group)
-	if is_instance_valid(_map) and _map.has_method("set_buildings_shown"):
-		_map.call("set_buildings_shown", group == "economy")  # houses and rails belong to the Economy pages
-
-func _open_sample() -> void:
-	set_sheet_open(false)
-	if not is_instance_valid(_sample):
-		_sample = SAMPLE.new()
-		add_child(_sample)
-	_sample.show()
-
-## PLAY5c: a tap on a land shape opens its province; sea or an unknown shape closes an open province.
-func _on_province_selected(id: int) -> void:
-	var province := ""
-	if is_instance_valid(_map) and _map.has_method("sim_province_at"):
-		province = str(_map.call("sim_province_at", id))
-	if _page_takes_map_taps():  # choosing provinces on the map keeps the page open
-		if not province.is_empty():
-			_campaign_page.call("map_tapped", province)
-		return
-	if province.is_empty():
-		if is_instance_valid(_province_page):
-			_clear_province()
-			set_sheet_open(false)
-		return
-	_show_province(province)
-
-func _show_province(province: String) -> void:
-	_clear_campaign_page()
-	_province_id = province
-	_province_page = PROVINCE_SHEET.new()
-	_province_page.name = "Province"
-	$Sheet.reset(tr("UI_PROVINCE"))
-	sheet_host.add_child(_province_page)
-	_province_page.build_requested.connect(_open_build_for)
-	if not _province_page.call("show_province", _campaign_view, _province_id):
-		_clear_province()
-		set_sheet_open(false)
-		return
-	set_sheet_open(true)
-
-func _page_takes_map_taps() -> bool:
-	return $Sheet.visible and is_instance_valid(_campaign_page) and _campaign_page.has_method("map_tapped")
-
-## PLAY5c: a month passed while a province is open; refresh it in place, or close it if it is gone.
-func _refresh_province() -> void:
-	if not is_instance_valid(_province_page):
-		return
-	if not _province_page.call("show_province", _campaign_view, _province_id):
-		_clear_province()
-		set_sheet_open(false)
-
-func _clear_province() -> void:
-	if is_instance_valid(_province_page):
-		sheet_host.remove_child(_province_page)
-		_province_page.queue_free()
-	_province_page = null
-	_province_id = ""
-
-## PLAY5c: Build here opens the build page with this province selected.
-func _open_build_for(province: String) -> void:
-	if province.is_empty():
-		return
-	if _page_takes_map_taps():
-		_campaign_page.call("map_tapped", province)
-		return
-	open_campaign_page("build")
-	if is_instance_valid(_campaign_page):
-		_campaign_page.call("toggle_province", province)
-
-func _show_campaign_decision() -> void:
-	_hide_choice_error()
-	_set_decision_button(false)
-	if not is_instance_valid(_event_card):
-		_event_card = preload("res://ui/event_card.gd").new()
-		add_child(_event_card)
-		_event_card.choice_confirmed.connect(_on_choice_confirmed)
-		_event_card.set_aside.connect(_on_decision_set_aside)
-	var was_showing := _event_card.visible
-	var decision: Variant = _campaign_view.get("decision")
-	_event_card.show_decision(decision if decision is Dictionary else {})
-	if not was_showing and _event_card.visible:
-		request_cue("bell")
-
-func _on_choice_confirmed(option_id: String) -> void:
-	campaign_choice_requested.emit(option_id)
-	var host := get_node_or_null("/root/CampaignHost")
-	if host == null:
-		return
-	var result: Dictionary = host.call("ChooseCard", option_id)
-	if not bool(result.get("ok", false)):
-		_show_choice_error()
-		return
-	_hide_choice_error()
-	request_cue("seal")
-	if is_instance_valid(_event_card):
-		_event_card.hide()
-	_decision_set_aside = false
-	_set_decision_button(false)
-	var view: Dictionary = result.get("view", {})
-	if not view.is_empty():
-		set_campaign_view(view)
-
 ## PLAY7 (#2088): one cue per frame; the most important pending cue plays in _process.
 func request_cue(cue_name: String) -> void:
 	_pending_cues[cue_name] = true
-
 
 func _flush_cues() -> void:
 	if _pending_cues.is_empty():
@@ -469,69 +246,15 @@ func _flush_cues() -> void:
 	if cue_name != "" and is_instance_valid(_audio):
 		_audio.call("play_cue", cue_name)
 
-
 func _on_tree_node_added(node: Node) -> void:
 	if node is BaseButton and is_ancestor_of(node) and not (node as BaseButton).pressed.is_connected(request_cue):
 		(node as BaseButton).pressed.connect(request_cue.bind("tap"))
-
 
 func _bind_buttons(root_node: Node) -> void:
 	for child: Node in root_node.get_children():
 		if child is BaseButton:
 			(child as BaseButton).pressed.connect(request_cue.bind("tap"))
 		_bind_buttons(child)
-
-
-func _on_decision_set_aside() -> void:
-	if _has_pending_decision():
-		_decision_set_aside = true
-		_set_decision_button(true)
-
-func _open_waiting_decision() -> void:
-	_decision_set_aside = false
-	_set_decision_button(false)
-	if _has_pending_decision():
-		_show_campaign_decision()
-
-func _has_pending_decision() -> bool:
-	var decision: Variant = _campaign_view.get("decision")
-	return decision is Dictionary and not (decision as Dictionary).is_empty()
-
-func _build_decision_button() -> void:
-	_decision_button = Button.new()
-	_decision_button.name = "DecisionWaiting"
-	_decision_button.text = tr("PLAY3_DECISION_WAITING")
-	_decision_button.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	_decision_button.theme_type_variation = "Primary"
-	_decision_button.custom_minimum_size = Vector2(T.TOUCH, T.TOUCH)
-	_decision_button.visible = false
-	_decision_button.pressed.connect(_open_waiting_decision)
-	add_child(_decision_button)
-
-func _set_decision_button(is_shown: bool) -> void:
-	if is_instance_valid(_decision_button):
-		_decision_button.visible = is_shown
-		_layout()
-
-func _show_choice_error() -> void:
-	if not is_instance_valid(_choice_error):
-		_choice_error = Label.new()
-		_choice_error.name = "ChoiceUnavailable"
-		_choice_error.text = tr("PLAY3_CHOICE_UNAVAILABLE")
-		_choice_error.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-		_choice_error.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-		_choice_error.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		_choice_error.anchor_right = 1.0
-		_choice_error.offset_left = 8
-		_choice_error.offset_right = -8
-		_choice_error.offset_top = 48
-		_choice_error.offset_bottom = 80
-		add_child(_choice_error)
-	_choice_error.visible = true
-
-func _hide_choice_error() -> void:
-	if is_instance_valid(_choice_error):
-		_choice_error.visible = false
 
 func _set_gauges(previous_month: Variant, previous_treasury: Variant) -> void:
 	var month := int(_campaign_view.get("month", 0))
@@ -613,7 +336,55 @@ func _safe_margins() -> Dictionary:
 		"bottom": roundi(raw["bottom"] * scale.y),
 	}
 
-
 func _notification(what: int) -> void:
 	if what == NOTIFICATION_WM_CLOSE_REQUEST:
 		get_tree().quit()
+
+## The names the rest of the screen code calls; the work is in the three helpers.
+func _toggle_campaign_menu() -> void:
+	_pages._toggle_campaign_menu()
+
+func open_campaign_page(page: String) -> void:
+	_pages.open_campaign_page(page)
+
+func _issue_order(order: Dictionary) -> Dictionary:
+	return _pages._issue_order(order)
+
+func _clear_campaign_page() -> void:
+	_pages._clear_campaign_page()
+
+func _open_sample() -> void:
+	_pages._open_sample()
+
+func _show_campaign_decision() -> void:
+	_decision._show_campaign_decision()
+
+func _on_decision_set_aside() -> void:
+	_decision._on_decision_set_aside()
+
+func _has_pending_decision() -> bool:
+	return _decision._has_pending_decision()
+
+func _set_decision_button(is_shown: bool) -> void:
+	_decision._set_decision_button(is_shown)
+
+func _build_decision_button() -> void:
+	_decision._build_decision_button()
+
+func _light(group: String) -> void:
+	_pages._light(group)
+
+func _give_campaign_view(page: Control) -> void:
+	_pages._give_campaign_view(page)
+
+func _on_province_selected(id: int) -> void:
+	_province._on_province_selected(id)
+
+func _open_build_for(province: String) -> void:
+	_province._open_build_for(province)
+
+func _refresh_province() -> void:
+	_province._refresh_province()
+
+func _clear_province() -> void:
+	_province._clear_province()
