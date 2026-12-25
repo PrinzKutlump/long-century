@@ -37,10 +37,12 @@ public partial class CampaignHost : Node
     /// <summary>Starts a fresh campaign from the C# new-game build (NG3), for the title and the host test.</summary>
     public void StartNewGame(int seed)
     {
+        Autosave();
         DropMonth();
         _state = State.NewGame(seed);
         _campaign = new CommandBridge(_state);
         _campaignId = NewCampaignId();
+        _loadedSlot = "";
         _dirty = false;
         ResetEnding();
     }
@@ -53,10 +55,12 @@ public partial class CampaignHost : Node
             GD.PushWarning("Unknown or empty nation tag: " + (player ?? ""));
             return;
         }
+        Autosave();
         DropMonth();
         _state = State.NewGame(seed, player);
         _campaign = new CommandBridge(_state);
         _campaignId = NewCampaignId();
+        _loadedSlot = "";
         _dirty = false;
         ResetEnding();
     }
@@ -335,7 +339,7 @@ public partial class CampaignHost : Node
             _clock.Pause();
         }
         _finished = ClockResult(advanced, card, view);
-        if (advanced && _state.T > 0 && _state.T % 12 == 0)
+        if (advanced && (_state.T == 1 || _state.T % 12 == 0))
             Autosave();
     }
 

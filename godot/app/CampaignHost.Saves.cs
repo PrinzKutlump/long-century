@@ -17,6 +17,7 @@ public partial class CampaignHost
 
     private string _campaignId = NewCampaignId();
     private bool _dirty;  // something changed since this campaign was started, loaded or last autosaved
+    private string _loadedSlot = "";  // the save this campaign was loaded from
 
     private static string SavesPath => ProjectSettings.GlobalizePath(SavesFolder);
 
@@ -38,37 +39,62 @@ public partial class CampaignHost
 
     private static string AutosaveSlot(string campaign, int number) => $"auto_{campaign}_{number}";
 
-    // The three are taken in turn: an unused one first, then the one written longest ago.
+    // The three hold three different months, taken in turn: the one already holding this month, else an
+    // unused or unreadable one, else the earliest in the game. The phone's clock plays no part.
     private string NextAutosaveSlot()
     {
+        var now = (_state.G["year"] is double year ? (int)year : 1836 + _state.T / 12, _state.T % 12 + 1);
+        var unused = "";
+        var same = "";
         var next = "";
-        var oldest = DateTime.MaxValue;
+        var earliest = (int.MaxValue, 0);
         for (var number = 1; number <= AutosavesPerCampaign; number++)
         {
             var slot = AutosaveSlot(_campaignId, number);
-            if (!File.Exists(SlotPath(slot))) return slot;
-            var written = File.GetLastWriteTimeUtc(SlotPath(slot));
-            if (written >= oldest) continue;
-            oldest = written;
+            if (!TryReadHeader(SlotPath(slot), out var meta))
+            {
+                if (unused.Length == 0) unused = slot;
+                continue;
+            }
+            var date = (meta.Year, meta.Month);
+            if (date == now) same = slot;
+            if (date.CompareTo(earliest) >= 0) continue;
+            earliest = date;
             next = slot;
         }
-        return next;
+        return same.Length > 0 ? same : unused.Length > 0 ? unused : next;
     }
 
-    // "autosave" as a slot to load means this campaign's newest one that can be read.
-    private string NewestAutosaveSlot()
+    // Loading anything but the furthest point of a campaign starts a new branch with its own autosaves,
+    // so playing on never rotates the later game away.
+    private bool HasLaterSave(string campaign, int year, int month)
     {
-        var newest = "autosave";
-        var savedAt = "";
-        for (var number = 1; number <= AutosavesPerCampaign; number++)
+        if (!Directory.Exists(SavesPath)) return false;
+        foreach (var file in Directory.GetFiles(SavesPath, "*.lcsave"))
         {
-            var slot = AutosaveSlot(_campaignId, number);
-            if (!TryLoadSlot(slot, out var loaded) ||
-                string.CompareOrdinal(loaded.Metadata.SavedAtUtc, savedAt) <= 0) continue;
-            savedAt = loaded.Metadata.SavedAtUtc;
-            newest = slot;
+            if (!IsAllowedSlot(Path.GetFileNameWithoutExtension(file))) continue;
+            if ((TryReadHeader(file, out var meta) || TryReadHeader(file + ".bak", out meta)) &&
+                CampaignOf(meta) == campaign && (meta.Year, meta.Month).CompareTo((year, month)) > 0)
+                return true;
         }
-        return newest;
+        return false;
+    }
+
+    private static bool TryReadHeader(string path, out SaveMetadata meta)
+    {
+        meta = null!;
+        try
+        {
+            if (!File.Exists(path)) return false;
+            meta = Save.ReadHeader(File.ReadAllBytes(path));
+            return true;
+        }
+        catch (Exception e) when (e is InvalidDataException or JsonException or ArgumentException
+            or InvalidOperationException or KeyNotFoundException or FormatException or IOException
+            or UnauthorizedAccessException or NotSupportedException)
+        {
+            return false;
+        }
     }
 
     /// <summary>Writes a slot through a temp file, keeping the previous file as .bak.
@@ -81,21 +107,29 @@ public partial class CampaignHost
         {
             Settle();
             if (_failed) return SaveFail(Tr("END_BROKEN_SAVE"));  // never overwrite a good save
+            if (slot == "autosave" && _state.T == 0) return SaveFail(Tr("UI_SAVE_NO_MONTH"));
             var automatic = slot == "autosave";
             Directory.CreateDirectory(SavesPath);
             if (automatic) slot = NextAutosaveSlot();
             var bytes = Save.Serialize(_state, slot, label, _campaignId);
             var path = SlotPath(slot);
             var tmp = path + ".tmp";
-            using (var file = File.Create(tmp))
+            try
             {
-                file.Write(bytes);
-                file.Flush(flushToDisk: true);
+                using (var file = File.Create(tmp))
+                {
+                    file.Write(bytes);
+                    file.Flush(flushToDisk: true);
+                }
+                // A damaged or unreadable file must not replace the good spare.
+                if (TryReadHeader(path, out _))
+                    File.Copy(path, path + ".bak", overwrite: true);
+                File.Move(tmp, path, overwrite: true);
             }
-            // A damaged file must not replace the good spare.
-            if (File.Exists(path) && Save.IsIntact(File.ReadAllBytes(path)))
-                File.Copy(path, path + ".bak", overwrite: true);
-            File.Move(tmp, path, overwrite: true);
+            finally
+            {
+                if (File.Exists(tmp)) File.Delete(tmp);  // a failed write leaves nothing behind
+            }
             if (automatic) _dirty = false;
             return new Dictionary { ["ok"] = true, ["why"] = "" };
         }
@@ -106,17 +140,21 @@ public partial class CampaignHost
         catch (NotSupportedException ex) { return SaveFail(ex.Message); }
     }
 
-    /// <summary>Loads a slot, falling back to .bak when the main file cannot be read.</summary>
+    /// <summary>Loads a slot, falling back to .bak when the main file cannot be read. The campaign being
+    /// left is autosaved first.</summary>
     public Dictionary LoadGame(string slot)
     {
         if (!IsAllowedSlot(slot))
             return LoadFail("That slot name is not allowed.");
-        if (slot == "autosave") slot = NewestAutosaveSlot();
         if (!TryLoadSlot(slot, out var loaded))
             return LoadFail("This save cannot be read.");
+        Autosave();  // after the read: this may write over the very file being loaded
         DropMonth();
         _state = loaded.State;
-        _campaignId = CampaignOf(loaded.Metadata);
+        var meta = loaded.Metadata;
+        var campaign = CampaignOf(meta);
+        _campaignId = HasLaterSave(campaign, meta.Year, meta.Month) ? NewCampaignId() : campaign;
+        _loadedSlot = slot;
         _dirty = false;
         _campaign = new CommandBridge(_state);
         ResetEnding();
@@ -145,7 +183,7 @@ public partial class CampaignHost
                 {
                     ["slot"] = slot, ["label"] = meta.Label, ["year"] = meta.Year, ["month"] = meta.Month,
                     ["player"] = meta.Player, ["savedAtUtc"] = meta.SavedAtUtc,
-                    ["auto"] = automatic, ["current"] = CampaignOf(meta) == _campaignId,
+                    ["auto"] = automatic, ["current"] = CampaignOf(meta) == _campaignId || slot == _loadedSlot,
                 }));
             }
             else
@@ -186,6 +224,7 @@ public partial class CampaignHost
             catch (IOException ex) { GD.PushWarning("Save delete failed: " + ex.Message); }
             catch (UnauthorizedAccessException ex) { GD.PushWarning("Save delete failed: " + ex.Message); }
         }
+        if (removed) _dirty = true;  // the deleted file may have been the only copy of this campaign
         return removed;
     }
 
@@ -196,7 +235,8 @@ public partial class CampaignHost
             Autosave();
     }
 
-    /// <summary>The automatic autosave: a new year, a pause, closing, or leaving for the main menu. A game
+    /// <summary>The automatic autosave: the first month, a new year, a pause, closing, leaving for the main
+    /// menu, or before another game is started or loaded. A game
     /// with no month played writes none, and neither does one with nothing changed since the last.</summary>
     public void Autosave()
     {

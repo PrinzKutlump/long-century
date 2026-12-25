@@ -14,6 +14,8 @@ var _lifecycle: Node
 var _settings_page: Control
 ## A load or delete waits for a second press on the same slot.
 var _pending_action := {}
+## The file behind the page's Autosave row.
+var _autosave_slot := "autosave"
 
 
 func _init(owner_shell: Control) -> void:
@@ -90,6 +92,7 @@ func _menu_rows(saves: Array) -> Array:
 			rows.append(row)
 		elif not shown and bool(row.get("current", false)):
 			shown = true
+			_autosave_slot = str(row.get("slot", ""))
 			var newest := row.duplicate()
 			newest["slot"] = "autosave"
 			rows.append(newest)
@@ -126,7 +129,7 @@ func _on_load_requested(slot: String) -> void:
 	var host := _host()
 	if host == null:
 		return
-	var result: Dictionary = host.call("LoadGame", slot)
+	var result: Dictionary = host.call("LoadGame", _autosave_slot if slot == "autosave" else slot)
 	if not bool(result.get("ok", false)):
 		_menu_status(str(result.get("why", "")))
 		return

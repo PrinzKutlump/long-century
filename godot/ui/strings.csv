@@ -490,3 +490,4 @@ END_BROKEN_ORDER,The game stopped on an error. Load a save.
 END_BROKEN_SAVE,"Not saved: the game stopped on an error, so your last good save is kept."
 END_LOAD,Load the save from %d
 END_NO_SAVE,There is no save to load
+UI_SAVE_NO_MONTH,Play a month before autosaving.

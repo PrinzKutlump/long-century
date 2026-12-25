@@ -138,6 +138,9 @@ public static class Save
         return new LoadedSave(state, meta with { ElapsedMs = sw.Elapsed.TotalMilliseconds });
     }
 
+    /// <summary>The checked header, without rebuilding the campaign. Throws as Deserialize does.</summary>
+    public static SaveMetadata ReadHeader(byte[] payload) => ReadChecked(payload).Meta;
+
     /// <summary>True when the file is whole: it unpacks, its header is valid and its checksum matches.
     /// Cheaper than loading, because the campaign is not rebuilt.</summary>
     public static bool IsIntact(byte[] payload)
