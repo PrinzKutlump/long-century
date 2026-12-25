@@ -4,7 +4,7 @@ Status: planner decision, 21 Dec 2026, ledger B432. No gameplay change, so no ow
 
 ## What the checks found (21 Dec 2026, main b3f98ba)
 1. `Buildings.cs` is 925 lines, over the 600-line cap. `Society.cs` is 593 lines (under the cap); `Money.cs` 261, `Investment.cs` 381, `Economy.cs` 447.
-2. The pattern `"[A-Z]{3}"` used to size the tickets (64 and 63 sites) mostly matches things that are not nation tags: province ids (SYD, TOR, CAI, ...), pop-type codes (CRA, BUR = bureaucrat, LAB, FAR, ...), ideology codes (REA, CON, ...) and table names (BLD, PTK). Checked against the 62 nation tags of `data/export/WORLD.json`, the real nation-tag sites are:
+2. The pattern `"[A-Z]{3}"` used to size the tickets (64 and 63 sites) mostly matches things that are not nation tags: province ids (SYD, TOR, CAI, ...), pop-type codes (CRA, BUR = bureaucrat, LAB, FAR, ...), ideology codes (REA, CON, ...) and table names (BLD, PTK). Checked against the 62 nation tags of `data/game/WORLD.json`, the real nation-tag sites are:
    - `Buildings.cs:538` `SuezPowers = { "GBR", "FRA" }`
    - `Money.cs:50` `"USA"` in `CreditInvestmentFactor` (a JS copy; the tag test stays valid as data, see below)
    - `Buildings.cs:737` `"YEM"` is a province id in `AddLane` (not a nation) and `Society.cs` `BUR` is the bureaucrat pop type (not Burma): leave both.

@@ -1,20 +1,20 @@
-// GD6 (#739): export the frozen JS engine's data tables to data/export/*.json so the C# port reads the same numbers.
-// Read-only: loads the engine sources in a sandbox, never changes src/. Usage:
-//   node tools/export_data.mjs            write data/export/
-//   node tools/export_data.mjs --check    exit 1 if data/export/ differs from a fresh export
-// JSON conventions (also in data/export/README.md):
+// GD6 (#739): first wrote the game's data tables from the retired JS engine. data/game is now hand-edited and this
+// tool never writes it (#1637). Read-only: loads the engine sources in a sandbox. Usage:
+//   node tools/export_data.mjs --check    exit 0 if data/game still equals what the JS engine holds, 3 if not
+// CI uses that to decide whether the JS engine can still be the answer key for the C# parity steps.
+// JSON conventions (also in data/game/README.md):
 //   {"$set":[...]}  a JavaScript Set          {"$map":[[k,v],...]}  a Map
 //   {"$num":"Infinity"|"-Infinity"|"NaN"}       {"$undef":1}  undefined inside an array
 //   {"$fn":"<source>"}  a function (rule code, ported by hand; kept for reference)
 //   {"$ref":"TABLE/key/0/key"}  the same object as at that path (first place it appears, tables in engine order)
 import { createRequire } from "node:module";
-import { readFileSync, writeFileSync, mkdirSync, readdirSync, unlinkSync } from "node:fs";
+import { readFileSync, readdirSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const require = createRequire(import.meta.url);
 export const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
-export const OUT = join(ROOT, "data/export");
+export const OUT = join(ROOT, "data/game");
 const FILES = require(join(ROOT, "engine-files.json"));
 const { readEngineFile } = require(join(ROOT, "scripts/transpile-engine.cjs"));
 
@@ -148,14 +148,6 @@ export function importInto(api, dir = OUT) {
  return count;
 }
 
-export function writeExport(dir = OUT) {
- const { files, manifest } = buildExport();
- mkdirSync(dir, { recursive: true });
- for (const f of readdirSync(dir)) if (f.endsWith(".json") && !(f in files)) unlinkSync(join(dir, f));
- for (const [f, text] of Object.entries(files)) writeFileSync(join(dir, f), text);
- return manifest;
-}
-
 export function checkExport(dir = OUT) {
  const { files } = buildExport();
  const differ = [];
@@ -169,12 +161,11 @@ export function checkExport(dir = OUT) {
 }
 
 if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
- if (process.argv.includes("--check")) {
-  const differ = checkExport();
-  console.log(differ.length ? `data/export is stale: ${differ.join(", ")}` : "data/export matches the engine");
-  process.exit(differ.length ? 1 : 0);
+ if (!process.argv.includes("--check")) {
+  console.log("data/game is edited by hand; this tool no longer writes it. Use --check to compare.");
+  process.exit(2);
  }
- const m = writeExport();
- const n = m.tables.filter(t => t.kind !== "constant").length;
- console.log(`wrote ${n} tables and ${m.tables.length - n} constants to data/export/`);
+ const differ = checkExport();
+ console.log(differ.length ? `data/game differs from the JS engine: ${differ.join(", ")}` : "data/game matches the JS engine");
+ process.exit(differ.length ? 3 : 0);
 }

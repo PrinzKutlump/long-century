@@ -484,7 +484,7 @@ Rules: CLAUDE.md. Done rows stay forever for later audits.
 | B447 | JR1: Own the hash pins in C# (#1634) | done | ticket #1634 closed completed (merged) | from docs/PLAN_JS_RETIREMENT.md | 2026-12-22 |
 | B448 | JR2: Audit which C# tests still need JS at run time (#1635) | done | ticket #1635 closed completed (merged) | from docs/PLAN_JS_RETIREMENT.md | 2026-12-22 |
 | B449 | JR3: C# month 0 for the dump tool and parity step (#1636) | unverified | from docs/PLAN_JS_RETIREMENT.md |  |
-| B450 | JR4: Rename data/export to data/game and own it (#1637) | unverified | from docs/PLAN_JS_RETIREMENT.md |  |
+| B450 | JR4: Rename data/export to data/game and own it (#1637) | done | data/export renamed to data/game, hand-edited; tools/check_game_data.py runs in quick.yml (#1637) | 2026-12-25 |
 | B451 | JR5: Own the nation flags and the campaign-1836 start file (#1638) | unverified | from docs/PLAN_JS_RETIREMENT.md |  |
 | B452 | JR6: C#-only CI tier (#1639) | done | ticket #1639 closed completed (merged) | from docs/PLAN_JS_RETIREMENT.md | 2026-12-22 |
 | B453 | JR7: Move JS-only parity workflows to manual (#1640) | unverified | from docs/PLAN_JS_RETIREMENT.md |  |

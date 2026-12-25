@@ -8,7 +8,7 @@ namespace LongCentury.Sim;
 
 public static partial class History
 {
-    /// <summary>H3d7 (B418): nation tags, dormant tags and non-nation ids read from data/export.</summary>
+    /// <summary>H3d7 (B418): nation tags, dormant tags and non-nation ids read from data/game.</summary>
     private static class DecisionData
     {
         private static readonly Lazy<List<JsObject>> Nations = new(() =>

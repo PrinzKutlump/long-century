@@ -11,7 +11,7 @@ namespace LongCentury.Sim;
 /// </summary>
 public static partial class Events
 {
-    /// <summary>Codes read from data/export; no nation tag literals in logic (H3d1).</summary>
+    /// <summary>Codes read from data/game; no nation tag literals in logic (H3d1).</summary>
     private static class Ids
     {
         private static readonly List<JsObject> WorldNats =

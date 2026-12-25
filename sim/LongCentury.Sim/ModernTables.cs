@@ -5,7 +5,7 @@ namespace LongCentury.Sim;
 
 /// <summary>
 /// GD17d-1 (#1225, B241): the modernisation reform table and the helper values of src/modern.js (lines 3-21). The table comes
-/// from data/export (MOD_REFORMS, MOD_BY, MOD_INCL, MOD_START). MOD_GAP is a constant, not an exported table. Port first: the
+/// from data/game (MOD_REFORMS, MOD_BY, MOD_INCL, MOD_START). MOD_GAP is a constant, not an exported table. Port first: the
 /// monthly reform phase (modMonth) is ported by GD17d-2 to GD17d-4. rpOf (src/society.js) is not in this ticket.
 /// </summary>
 public static class ModernTables

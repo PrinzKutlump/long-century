@@ -5,7 +5,7 @@ using System.Linq;
 
 namespace LongCentury.Sim;
 
-/// <summary>Codes read from data/export; no nation tag literals in logic (H3d8).</summary>
+/// <summary>Codes read from data/game; no nation tag literals in logic (H3d8).</summary>
 internal static class NationDataIds
 {
     private static readonly List<JsObject> WorldNats =

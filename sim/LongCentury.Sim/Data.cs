@@ -29,8 +29,7 @@ public sealed class JsUndefined
 }
 
 /// <summary>
-/// The JS engine's data tables from data/export (GD6, conventions in data/export/README.md), decoded the way
-/// tools/export_data.mjs decodes them: $ref entries become the same C# object, so shared rows stay shared.
+/// The game's data tables from data/game (hand-edited; conventions in data/game/README.md). Decoding: $ref entries become the same C# object, so shared rows stay shared.
 /// </summary>
 public sealed class Data
 {
@@ -41,7 +40,7 @@ public sealed class Data
 
     public object? this[string name] => Values[name];
 
-    /// <summary>Reads data/export/index.json, every table in engine order and constants.json.</summary>
+    /// <summary>Reads data/game/index.json, every table in engine order and constants.json.</summary>
     public static Data Load(string dir) => Load(file => File.ReadAllText(Path.Combine(dir, file)));
 
     internal static Data LoadEmbedded() => Load(file =>
@@ -70,15 +69,15 @@ public sealed class Data
         return data;
     }
 
-    /// <summary>The repository's data/export folder, found by walking up from a start folder.</summary>
+    /// <summary>The repository's data/game folder, found by walking up from a start folder.</summary>
     public static string FindExportDir(string start)
     {
         for (var dir = new DirectoryInfo(start); dir != null; dir = dir.Parent)
         {
-            var candidate = Path.Combine(dir.FullName, "data", "export");
+            var candidate = Path.Combine(dir.FullName, "data", "game");
             if (File.Exists(Path.Combine(candidate, "index.json"))) return candidate;
         }
-        throw new DirectoryNotFoundException("data/export not found above " + start);
+        throw new DirectoryNotFoundException("data/game not found above " + start);
     }
 
     private static object? Decode(object? json, string path, Dictionary<string, object> made)
@@ -131,7 +130,7 @@ public sealed class Data
     }
 
     /// <summary>
-    /// Encodes the tables back to the export form, as tools/export_data.mjs does (shared objects as $ref to the first
+    /// Encodes the tables back to the file form (shared objects as $ref to the first
     /// place they appear, tables in engine order). Used by the tests to prove the decode loses nothing.
     /// </summary>
     public (Dictionary<string, object?> Files, JsObject Constants) Encode()

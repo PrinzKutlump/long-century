@@ -10,7 +10,7 @@ Owner decision in force: Q6 (19 Dec 2026) "tech prerequisites yes". Same rules f
 - The AI obeys the same rule (its pick and queue go through the same check), so the seed-7 state hash changes by design.
 
 ## Where the table lives and why
-`data/export/TECHS.json` is generated from the frozen JS game and must not be hand-edited. The prerequisites are new data, so they go in C#, one file per field so five tickets never touch the same file:
+`data/game/TECHS.json` is shared by many tickets. The prerequisites are new data, so they go in C#, one file per field so five tickets never touch the same file:
 `sim/LongCentury.Sim/TechPrereqs<Field>.cs`, each a `internal static partial class TechPrereqs` holding `internal static readonly (string Id, string[] Pre)[] <Field>` with one row per tech that has parents (roots are left out). `Techs.cs` is not edited. RES2c adds `TechPrereqs.cs` (lookup `Of(id)` joining the five arrays) and wires `Research.Ready` (which already reads a `pre` list, empty today).
 
 ## Test each field ticket adds
