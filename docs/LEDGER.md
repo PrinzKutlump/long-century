@@ -634,5 +634,5 @@ Rules: CLAUDE.md. Done rows stay forever for later audits.
 | B620 | Sweep the game's rules, checks, documents and tickets and streamline them (#2172): stop testing and publishing the old browser game, one worker, shorter rules | unverified | from owner, 25 Dec 2026 |  |
 | B621 | Every choice , law and building matters. | unverified | from owner, 25 Dec 2026, project chat (design rule) |  |
 | B622 | The game ends properly: it stops in 1936 and when your nation falls; an error or a phone call cannot run it on | unverified | from 25 Dec 2026 audit plan C4, #2205 |  |
-| B624 | No campaign can be lost: each campaign keeps its own autosaves, and a damaged save falls back to its spare | unverified | from 25 Dec 2026 audit plan C11, #2190 |  |
 | B623 | Test builds install over each other: one fixed test key, rising version code (C6, #2210) | unverified | from PLAN.md C6 25 Dec |  |
+| B624 | No campaign can be lost: each campaign keeps its own autosaves, and a damaged save falls back to its spare | unverified | from 25 Dec 2026 audit plan C11, #2190 |  |
