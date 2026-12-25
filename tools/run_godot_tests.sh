@@ -14,7 +14,9 @@ for t in godot/tests/*_test.gd godot/tests/test_*.gd; do
   [ -f "$t" ] || continue
   name=$(basename "$t")
   echo "== $t"
-  timeout 180 godot --headless --path godot --script "res://tests/$name" > "$logs/$name.log" 2>&1
+  limit=180
+  [ "$name" = every_button_test.gd ] && limit=420  # it plays the whole game through, button by button
+  timeout "$limit" godot --headless --path godot --script "res://tests/$name" > "$logs/$name.log" 2>&1
   rc=$?
   # A script error can leave the exit code at 0 (the test still reaches quit), so the words count as a failure too.
   if [ "$rc" -eq 0 ] && grep -q "SCRIPT ERROR" "$logs/$name.log"; then
@@ -22,7 +24,7 @@ for t in godot/tests/*_test.gd godot/tests/test_*.gd; do
     rc=1
   fi
   if [ "$rc" -ne 0 ]; then
-    [ "$rc" -eq 124 ] && echo "TIMEOUT after 180 s: $name" >> "$logs/timeouts.txt"
+    [ "$rc" -eq 124 ] && echo "TIMEOUT after $limit s: $name" >> "$logs/timeouts.txt"
     failing+=("$name")
     tail -3 "$logs/$name.log"
   fi
