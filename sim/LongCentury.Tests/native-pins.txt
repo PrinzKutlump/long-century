@@ -1,10 +1,13 @@
 # Native hash pins (JR1, B447). Core hash = sha256(State.CoreText()).
 # Source: native C# simulation after the B600 start-money re-pin (tools/state_core_hash_cs.txt).
 # Seed 11 months 600 and 1200 re-pinned for #2052: the old values held canals leaked from the seed 7 run.
+# O19 (#2201), 26 Dec 2026: armies can no longer walk over open water (14 Adj pairs are sea crossings, blocked for
+# land moves, retreats and supply hops), so AI marches, retreats and battles differ. Every pin except seed 7 month 120
+# re-pinned; seed 7 month 120 happens before any blocked crossing is used.
 # Format: <sha256>  seed <n> player <tag|AI> month <m>
 b11c7adfc0b2e58047f09a71d536b90378f4ce30b13f6d69b4dde7c786696edd  seed 7 player SWI month 120
-a6b06d0657bb478596198021fa2d7670ec99bee64c8c4ee5a5d64258c2fe81a0  seed 7 player SWI month 600
-5902ee56da0bfb85f0a9cecd9aedaeedd4f7e8ed2a2e9b2129e7237336c31f04  seed 7 player SWI month 1200
-379238b9d5c82b24474f3e745e94a67a615f33e70cd40217389d1d9c71ec17a9  seed 11 player AI month 120
-f8ae59c8aa80cfda5366ccf92189da8807a13f65d905362363e7513eb78c7e51  seed 11 player AI month 600
-e674c60c877d5d5d6616351e24efc0a7f90f6a9a19e01ed15b30b964b01a97b4  seed 11 player AI month 1200
+85288f83c517cff6d33d1df59b9b4a59ce1ae8b1a71c5c8b1c859247533ed974  seed 7 player SWI month 600
+5dda627b96c0e9e48c4162bafc7aa9b275a94dae193d36cdb67dca01a1b0e663  seed 7 player SWI month 1200
+697a5a713f3d08c92de50ed832a14d12f959affebf2749ef3b28e4163ebd5b25  seed 11 player AI month 120
+55526b64b4ae014feec35a9f27c1e545821edb8567263e20911339e7430ecbb2  seed 11 player AI month 600
+6c55fe6a9bb71175b186c899c3da4d370fdaa9b8055c68e39d4a1db061a97d5b  seed 11 player AI month 1200
