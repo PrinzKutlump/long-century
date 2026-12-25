@@ -35,6 +35,9 @@ jobs:
     needs: changes
     if: needs.changes.outputs.game == 'true'
     uses: ./.github/workflows/godot.yml
+    # Only a push to main passes the test-build key. Pull request builds get a new key instead.
+    secrets:
+      TEST_BUILD_KEY: ${{ (github.event_name == 'push' && github.ref == 'refs/heads/main') && secrets.TEST_BUILD_KEY || '' }}
   engine:
     needs: changes
     if: needs.changes.outputs.js == 'true'

@@ -60,12 +60,16 @@ franchise law:
 | Universal male vote | 1 | 1.2 | 1 | 1.5 | 1.2 | 0.6 | 0.35 |
 | Universal vote | 0.9 | 1.1 | 1 | 1.5 | 1.2 | 0.75 | 0.45 |
 
+- **No parliament** means every form of state that holds no elections (`elect` is 0 in `data/game/GOVS.json`): absolute
+  monarchy and all three dictatorships. They use the first row whatever the franchise law says. When the form changes,
+  seats move to the new row at the usual pace.
 - Each step of the trade union law gives workers 15% more voice.
 - Under the open ballot, a third of the farmers' voice goes to landowners and a third of the workers' to business
   owners. The secret ballot ends that.
 - Seats move by at most 3 points a year (your 22 December choice).
-- **A group with 34 or more seats that is firmly against blocks the bill** (your 22 December choice). A deal, or fear
-  of revolt, can lift the block.
+- **A group with 34 or more seats that is firmly against blocks the bill** (your 22 December choice). Firmly against
+  means a leaning of -1 or lower, so at most a quarter of the group votes yes (section 4). A deal, or fear of revolt,
+  lifts the block when it raises the leaning above -1. For a group at -2 or lower, a deal alone is not enough.
 
 So a wider vote slowly makes social laws possible, and a growing industry gives seats to owners and workers. Nobody
 has to script it.
@@ -86,6 +90,17 @@ each point, between 0 and 100%.
 
 A bill passes with 51 or more seats and no block. The seats and leanings are fixed when you propose, so the promise on
 the card holds. No dice.
+
+**The word beside each group** comes from the same leaning:
+
+| Word | Leaning | Share voting yes |
+|---|---|---|
+| *For* | +1 or higher | 75% or more |
+| *Split* | between -1 and +1 | more than 25%, less than 75% |
+| *Against* | -1 or lower | 25% or less |
+
+So *Against* is the same as firmly against: a group that says *Against* and has 34 seats blocks, and no other group
+does. In the example of section 1 the church is for, the townspeople against, the landowners and the army split.
 
 **Interest in one step up:**
 
@@ -256,8 +271,10 @@ slow it further. Belgium's business owners passed a third of the seats and from 
 minimum wage and shorter hours, so the block works as you decided.
 
 **Limits.** Two worlds were tried (seeds 7 and 42), and the four-year wait on seed 7 only. Nobody played it, and
-nothing was seen on a phone. The church had 32 seats in Britain and 47 in Prussia in 1856, which looks too many. That
-is on the tuning list.
+nothing was seen on a phone. The trial counted all four forms without elections as "no parliament" and blocked at a
+leaning of -1; other limits were not tried. It also kept laws about power from the dictatorships, and gave their
+party's groups +0.5, not +1, so section 7's rules for dictatorships are untested. The church had 32 seats in Britain
+and 47 in Prussia in 1856, which looks too many. That is on the tuning list.
 
 ## 12. The Reform page on the phone
 
