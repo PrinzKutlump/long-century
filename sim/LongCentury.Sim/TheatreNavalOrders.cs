@@ -16,11 +16,11 @@ public static partial class Theatre
             !Js.Truthy(a.Get("naval")) && !Js.Truthy(a.Get("reb")) && ArmyPath(a).Count > 0 &&
             !World.Map.Adj[Location(a)].Contains(Js.Str(ArmyPath(a)[0])));
 
-    private static bool HasSeaLane(string province) => World.Map.SeaAdj[province].Count > 0;
+    private static bool HasSeaLane(State state, string province) => state.SeaAdj[province].Count > 0;
 
-    private static bool IsEnemyHomePort(JsObject province, HashSet<object?> owners) =>
+    private static bool IsEnemyHomePort(State state, JsObject province, HashSet<object?> owners) =>
         Js.Truthy(province.Get("sea")) && Js.Truthy(province.Get("o")) && owners.Contains(province.Get("o")) &&
-        Js.StrictEquals(province.Get("ctl"), province.Get("o")) && HasSeaLane(Js.Str(province.Get("id")));
+        Js.StrictEquals(province.Get("ctl"), province.Get("o")) && HasSeaLane(state, Js.Str(province.Get("id")));
 
     /// <summary>navOrders: give idle fleets the current station's mission orders.</summary>
     public static void ExecuteNavalOrders(State state, JsObject country, string region) =>
@@ -58,7 +58,7 @@ public static partial class Theatre
         {
             var targetOwner = station.Get("tg");
             var owners = Js.Truthy(targetOwner) && enemies.Contains(targetOwner) ? new HashSet<object?> { targetOwner } : enemies;
-            var ports = state.PList.Where(p => IsEnemyHomePort(p, owners) && Js.StrictEquals(SeaRegionValue(Js.Str(p.Get("id"))), region)).ToList();
+            var ports = state.PList.Where(p => IsEnemyHomePort(state, p, owners) && Js.StrictEquals(SeaRegionValue(Js.Str(p.Get("id"))), region)).ToList();
             World.JsSort(ports, (a, b) => Js.Num(b.Get("pop")) - Js.Num(a.Get("pop")));
             var portIds = ports.Select(p => Js.Str(p.Get("id"))).ToHashSet();
             foreach (var fleet in assigned)
@@ -115,7 +115,7 @@ public static partial class Theatre
                 foreach (var id in RegionProvinces(landing))
                 {
                     var province = Helpers.P(state, id)!;
-                    if (!Js.Truthy(province.Get("sea")) || !Js.StrictEquals(SeaRegionValue(id), region) || Js.Truthy(province.Get("waste")) || !HasSeaLane(id)) continue;
+                    if (!Js.Truthy(province.Get("sea")) || !Js.StrictEquals(SeaRegionValue(id), region) || Js.Truthy(province.Get("waste")) || !HasSeaLane(state, id)) continue;
                     if (destination is null || (enemies.Contains(province.Get("ctl")) && !enemies.Contains(Helpers.P(state, destination)!.Get("ctl"))))
                         destination = id;
                 }
@@ -205,7 +205,7 @@ public static partial class Theatre
         var enemyOwners = enemies.ToHashSet();
         foreach (var province in state.PList)
         {
-            if (!IsEnemyHomePort(province, enemyOwners)) continue;
+            if (!IsEnemyHomePort(state, province, enemyOwners)) continue;
             var region = SeaRegionOf(Js.Str(province.Get("id")));
             if (!regions.TryGetValue(region, out var group)) regions[region] = group = new NavalPortGroup(province);
             group.Count++;

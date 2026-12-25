@@ -144,19 +144,37 @@ public static partial class Buildings
         return max;
     }
 
-    /// <summary>addLane(a,b,m): a sea lane used by the great works (src/build.js 173).</summary>
+    /// <summary>The sea lanes each canal great work opens (src/build.js, the great works' addLane calls).</summary>
+    internal static readonly (string Work, string A, string B, double Months)[] CanalLanes =
+    {
+        ("suez", "CAI", "YEM", 1), ("suez", "CAI", "BOM", 2), ("suez", "CAI", "MUS", 2),
+        ("kiel", "SLH", "HNV", 1), ("kiel", "SLH", "LON", 1),
+        ("panama", "JAM", "LIM", 2), ("panama", "JAM", "SFO", 3), ("panama", "JAM", "SCL", 3),
+    };
+
+    /// <summary>
+    /// addLane(a,b,m): a sea lane used by the great works (src/build.js 173). It is written to this campaign's G.lanes
+    /// only; <see cref="State.SeaAdj"/> reads it from there.
+    /// </summary>
     public static void AddLane(State state, string a, string b, double months)
     {
-        var sea = World.Map.SeaAdj;
-        if (sea[a].Any(edge => edge.To == b)) return;
-        sea[a].Add((b, months));
-        sea[b].Add((a, months));
+        // Not state.SeaAdj: that already counts a finished work's lanes before they are written here.
+        if (World.Map.SeaAdj[a].Any(edge => edge.To == b)) return;
         if (state.G.Get("lanes") is not List<object?> lanes)
         {
             lanes = new List<object?>();
             state.G["lanes"] = lanes;
         }
+        if (lanes.OfType<List<object?>>().Any(l => (Js.Str(l[0]) == a && Js.Str(l[1]) == b) ||
+            (Js.Str(l[0]) == b && Js.Str(l[1]) == a))) return;
         lanes.Add(new List<object?> { a, b, months });
+    }
+
+    /// <summary>Records every sea lane a canal great work opens.</summary>
+    public static void OpenCanal(State state, string work)
+    {
+        foreach (var (id, a, b, months) in CanalLanes)
+            if (id == work) AddLane(state, a, b, months);
     }
 
     private const string RailNoLand = "These provinces are not joined by land, and railways do not cross the sea.";

@@ -1,6 +1,7 @@
 #nullable enable
 using System;
 using System.Collections.Generic;
+using System.Linq;
 
 namespace LongCentury.Sim;
 
@@ -37,6 +38,52 @@ public sealed class State
     /// <summary>Provinces grouped by owner tag (Helpers.ProvsOf); null until built, reset by RebuildPList.</summary>
     internal Dictionary<string, List<JsObject>>? OwnerCache;
     internal int OwnerCacheVersion = -1;
+
+    private (List<object?>? Lanes, int Count, int Works, Dictionary<string, List<(string To, double M)>> Map)? _sea;
+
+    /// <summary>
+    /// This campaign's sea lanes: the 1836 map plus its own canals. <see cref="World.Map"/> is shared by every campaign
+    /// and is never changed. Rebuilt from G, so a loaded save has its routes back. G.lanes gives the order they were
+    /// opened in; gwDone covers saves that show a canal as built but never recorded its lanes.
+    /// </summary>
+    public Dictionary<string, List<(string To, double M)>> SeaAdj
+    {
+        get
+        {
+            var lanes = G.Get("lanes") as List<object?>;
+            var works = 0;
+            if (G.Get("gwDone") is JsObject done)
+                for (var i = 0; i < Buildings.CanalLanes.Length; i++)
+                    if (done.Get(Buildings.CanalLanes[i].Work) is List<object?> { Count: > 0 }) works |= 1 << i;
+            if ((lanes?.Count ?? 0) == 0 && works == 0) return World.Map.SeaAdj;
+            if (_sea is { } c && c.Lanes == lanes && c.Count == (lanes?.Count ?? 0) && c.Works == works) return c.Map;
+
+            var map = new Dictionary<string, List<(string To, double M)>>(World.Map.SeaAdj, StringComparer.Ordinal);
+            var copied = new HashSet<string>(StringComparer.Ordinal);
+            void Link(string from, string to, double months)
+            {
+                if (map[from].Any(edge => edge.To == to)) return;
+                if (copied.Add(from)) map[from] = new(map[from]);
+                map[from].Add((to, months));
+            }
+            void Open(string a, string b, double months)
+            {
+                if (!map.ContainsKey(a) || !map.ContainsKey(b)) return;
+                Link(a, b, months);
+                Link(b, a, months);
+            }
+            if (lanes != null)
+                foreach (var lane in lanes.OfType<List<object?>>()) Open(Js.Str(lane[0]), Js.Str(lane[1]), Js.Num(lane[2]));
+            for (var i = 0; i < Buildings.CanalLanes.Length; i++)
+                if ((works & (1 << i)) != 0)
+                {
+                    var (_, a, b, months) = Buildings.CanalLanes[i];
+                    Open(a, b, months);
+                }
+            _sea = (lanes, lanes?.Count ?? 0, works, map);
+            return map;
+        }
+    }
 
     public State(JsObject g)
     {

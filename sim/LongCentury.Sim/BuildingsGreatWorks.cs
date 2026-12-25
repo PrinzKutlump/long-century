@@ -258,9 +258,7 @@ public static partial class Buildings
             case "telegraph": Pres(10); Gwx("admin", .05); break;
             case "suez":
                 Pres(25);
-                AddLane(state, "CAI", "YEM", 1);
-                AddLane(state, "CAI", "BOM", 2);
-                AddLane(state, "CAI", "MUS", 2);
+                OpenCanal(state, id);
                 Canal("suez");
                 break;
             case "transcon": Rail(new[] { "STL", "PLN", "SFO", "ORG", "CIN" }, 2); Pres(10); break;
@@ -281,15 +279,13 @@ public static partial class Buildings
                 break;
             }
             case "gotthard": Rail(new[] { "ZUR", "PIE", "LOM", "STU" }, 2); Pres(8); break;
-            case "kiel": AddLane(state, "SLH", "HNV", 1); AddLane(state, "SLH", "LON", 1); Pres(8); break;
+            case "kiel": OpenCanal(state, id); Pres(8); break;
             case "eiffel": Pres(20); break;
             case "baghdad": Rail(new[] { "IST", "ANK", "ERZ", "BAG", "SMY" }, 2); Pres(10); break;
             case "transsib": Rail(new[] { "URA", "OMS", "IRK", "KAZ" }, 2); Pres(15); break;
             case "panama":
                 Pres(30);
-                AddLane(state, "JAM", "LIM", 2);
-                AddLane(state, "JAM", "SFO", 3);
-                AddLane(state, "JAM", "SCL", 3);
+                OpenCanal(state, id);
                 Canal("panama");
                 break;
             case "univ":

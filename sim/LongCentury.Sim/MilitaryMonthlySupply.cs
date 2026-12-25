@@ -170,7 +170,7 @@ public static partial class Military
             {
                 var next = new List<string>();
                 foreach (var port in front)
-                    foreach (var (neighbor, _) in World.Map.SeaAdj[port])
+                    foreach (var (neighbor, _) in state.SeaAdj[port])
                         if (zones.Add(neighbor)) next.Add(neighbor);
                 front = next;
             }
