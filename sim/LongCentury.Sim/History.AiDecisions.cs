@@ -112,15 +112,22 @@ public static partial class History
         RecordDecision(state, country, id, Js.Str(decision.Get("n")));
     }
 
-    private static bool AnnexSphereMember(State state, JsObject country, string tag)
+    private static JsObject? AnnexTarget(State state, JsObject country)
     {
-        if (!Events.IsGp(state, tag)) return false;
+        var tag = Js.Str(country.Get("tag"));
         var accepted = (List<object?>)country["acc"]!;
         var target = state.Nations.Select(row => (JsObject)row.Value!).FirstOrDefault(nation =>
             Js.Truthy(nation.Get("alive")) && Js.StrictEquals(nation.Get("sphere"), tag) &&
             Js.Or0(nation.Get("refuse")) <= state.T && (Js.StrictEquals(nation.Get("cul"), country.Get("cul")) ||
                 accepted.Contains(nation.Get("cul"))) && Js.Or0(((JsObject)nation["rel"]!).Get(tag)) >= 80 &&
             Helpers.PopOf(state, Js.Str(nation.Get("tag"))) < Helpers.PopOf(state, tag) / 3);
+        return target;
+    }
+
+    private static bool AnnexSphereMember(State state, JsObject country, string tag)
+    {
+        if (!Events.IsGp(state, tag)) return false;
+        var target = AnnexTarget(state, country);
         if (target is null) return false;
         var targetTag = Js.Str(target.Get("tag"));
         var name = Js.Str(country.Get("n"));
@@ -137,13 +144,31 @@ public static partial class History
 
     private static bool FormDecisionUnion(State state, JsObject country, string id)
     {
-        // UNIFY is keyed by the formable nation tag, in data order: Italy first, Germany second.
+        if (!CanFormUnion(state, country, id)) return false;
+        Events.FormNation(state, country, UnionTarget(id).Target);
+        return true;
+    }
+
+    // UNIFY is keyed by the formable nation tag, in data order: Italy first, Germany second.
+    private static (string Target, int Minimum) UnionTarget(string id)
+    {
         var targets = ((JsObject)Tables.Get("UNIFY")).Keys.ToArray();
-        var (target, minimum) = id == "italy" ? (targets[0], 3) : (targets[1], 5);
+        return id == "italy" ? (targets[0], 3) : (targets[1], 5);
+    }
+
+    // The first candidate in each unification rule is its historic proposer.
+    private static bool ProposesUnion(JsObject country, string id)
+    {
+        var rule = (JsObject)((JsObject)Tables.Get("UNIFY"))[UnionTarget(id).Target]!;
+        return Js.StrictEquals(((List<object?>)rule["by"]!)[0], country.Get("tag"));
+    }
+
+    private static bool CanFormUnion(State state, JsObject country, string id)
+    {
+        var (target, minimum) = UnionTarget(id);
         var rule = (JsObject)((JsObject)Tables.Get("UNIFY"))[target]!;
         var tag = country.Get("tag");
-        // The first candidate in each unification rule is its historic proposer.
-        if (!Js.StrictEquals(((List<object?>)rule["by"]!)[0], tag) || Js.Truthy(country.Get("formed")) ||
+        if (!ProposesUnion(country, id) || Js.Truthy(country.Get("formed")) ||
             Events.FormedAlive(state, target) || !Events.UnifyOpen(state, target, country)) return false;
         var count = ((List<object?>)rule["need"]!).Count(province =>
         {
@@ -151,9 +176,7 @@ public static partial class History
             return Js.StrictEquals(owner, tag) ||
                 (Js.Truthy(owner) && Js.StrictEquals(Helpers.C(state, Js.Str(owner))?.Get("sphere"), tag));
         });
-        if (count < minimum) return false;
-        Events.FormNation(state, country, target);
-        return true;
+        return count >= minimum;
     }
 
     private static void ProclaimMonroeDoctrine(State state, JsObject country, string tag)
