@@ -47,7 +47,10 @@ def candidates(count):
     open_numbers = {i["number"] for i in issues}
     pr_linked = coord.open_pr_tickets(prs)
     claimed = [t for t in tickets if "claimed" in labels(t)]
-    claimed_files = set().union(*(ticket_files(t) for t in claimed)) if claimed else set()
+    # A ticket whose pull request is still open keeps its files taken too, so a second window never gets a file that an
+    # unmerged pull request already changes (night runs, 25 Dec 2026).
+    in_review = [t for t in tickets if t["number"] in pr_linked]
+    claimed_files = set().union(*(ticket_files(t) for t in claimed + in_review)) if (claimed or in_review) else set()
     # The same gate /claim uses (coord.claim_refusal): Needs labels resolve to numbers, unresolved labels block.
     needs = coord.needs_resolution(tickets)
     pool = ready_pool(tickets, open_numbers, pr_linked, claimed_files, needs)
