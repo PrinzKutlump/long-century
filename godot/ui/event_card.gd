@@ -6,6 +6,7 @@ signal set_aside
 
 var _body: VBoxContainer
 var _panel: PanelContainer
+var _scroll: ScrollContainer
 var _confirm: Button
 var _selection := ""
 var _choices := ButtonGroup.new()
@@ -18,6 +19,7 @@ func show_decision(decision: Dictionary) -> void:
 	if visible and not decision.is_empty() and decision == _shown:
 		return
 	_reset()
+	_scroll_to_top()
 	visible = not decision.is_empty()
 	if not visible:
 		return
@@ -32,6 +34,8 @@ func show_decision(decision: Dictionary) -> void:
 	for option: Dictionary in decision.get("opts", []):
 		var id: String = option["k"]
 		var button := _button(option["label"], func(): _select(id))
+		button.set_meta("label", option["label"])
+		button.set_meta("option_id", id)
 		button.toggle_mode = true
 		button.button_group = _choices
 		_body.add_child(button)
@@ -45,6 +49,7 @@ func show_decision(decision: Dictionary) -> void:
 func show_event_record(record: Dictionary) -> void:
 	_ensure_panel()
 	_reset()
+	_scroll_to_top()
 	visible = true
 	add_paragraph(_body, record.get("title", String(record["id"]).capitalize()), "Heading", true)
 	var year: int = record.get("y", 1836 + int(record.get("date", 0) / 12.0))
@@ -61,14 +66,14 @@ func _ensure_panel() -> void:
 	_panel = PanelContainer.new()
 	_panel.mouse_filter = Control.MOUSE_FILTER_STOP
 	add_child(_panel)
-	var scroll := ScrollContainer.new()
-	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
-	scroll.follow_focus = true
-	_panel.add_child(scroll)
+	_scroll = ScrollContainer.new()
+	_scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	_scroll.follow_focus = true
+	_panel.add_child(_scroll)
 	_body = VBoxContainer.new()
 	_body.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	_body.add_theme_constant_override("separation", 8)
-	scroll.add_child(_body)
+	_scroll.add_child(_body)
 	resized.connect(_fit_panel)
 	_fit_panel()
 
@@ -86,12 +91,30 @@ func _reset() -> void:
 	_shown = {}
 
 
+func _scroll_to_top() -> void:
+	if is_instance_valid(_scroll):
+		_scroll.scroll_vertical = 0
+	_scroll_to_top_deferred.call_deferred()
+
+
+func _scroll_to_top_deferred() -> void:
+	if is_instance_valid(_scroll):
+		_scroll.scroll_vertical = 0
+
+
 func _select(id: String) -> void:
 	_selection = id
+	for child in _body.get_children():
+		if child is Button and child.has_meta("label"):
+			var button := child as Button
+			var label: String = button.get_meta("label")
+			var chosen: bool = button.get_meta("option_id") == id
+			button.text = ("\u2713 " + label) if chosen else label
+			button.theme_type_variation = "Primary" if chosen else ""
 	_confirm.disabled = false
 	_confirm.text = tr("EVENT_SEAL_DECREE")
 	# The seal button sits below the fold on a phone; bring it into view.
-	(_body.get_parent() as ScrollContainer).ensure_control_visible.call_deferred(_confirm)
+	_scroll.ensure_control_visible.call_deferred(_confirm)
 
 
 func _confirm_selection() -> void:
