@@ -21,6 +21,7 @@ const AUDIO_MANAGER = preload("res://audio/audio_manager.gd")
 const SHELL_CUES = preload("res://ui/shell_cues.gd")
 const FIRST_STEPS = preload("res://ui/first_steps.gd")
 const ENDING_PAGE = preload("res://ui/ending_page.gd")
+const SettingsStore = preload("res://ui/settings_store.gd")
 const MONTH_KEYS := [
 	"PLAY3_MONTH_1", "PLAY3_MONTH_2", "PLAY3_MONTH_3", "PLAY3_MONTH_4",
 	"PLAY3_MONTH_5", "PLAY3_MONTH_6", "PLAY3_MONTH_7", "PLAY3_MONTH_8",
@@ -55,12 +56,15 @@ var _ending_page: Control
 var _pages: RefCounted
 var _decision: RefCounted
 var _province: RefCounted
+var _base_font_size := T.SIZE_BODY  # the scene's unscaled 14
 
 signal campaign_choice_requested(option_id: String)
 
 func _ready() -> void:
 	TranslationServer.add_translation(ENGLISH)
-	theme = NIGHT_THEME.build(theme.default_font_size if theme != null else T.SIZE_BODY)
+	SettingsStore.load_and_apply()
+	_base_font_size = theme.default_font_size if theme != null else T.SIZE_BODY
+	theme = NIGHT_THEME.build(SettingsStore.font_size(_base_font_size))
 	_pages = PAGE_TABLE.new(self)
 	_decision = SHELL_DECISION.new(self)
 	_province = SHELL_PROVINCE.new(self)
@@ -104,6 +108,13 @@ func _ready() -> void:
 	_ending_page.setup(self)
 	add_child(_ending_page)
 	_layout()
+
+
+## O9: the saved text size on the whole shell, from the unscaled base, then one fresh layout.
+func apply_settings() -> void:
+	theme = NIGHT_THEME.build(SettingsStore.font_size(_base_font_size))
+	_layout()
+
 
 ## The chip, the rail and the two round buttons at the top right.
 func _build_chrome() -> void:

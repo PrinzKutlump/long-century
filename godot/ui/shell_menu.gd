@@ -179,3 +179,4 @@ func _close_settings_page() -> void:
 	if is_instance_valid(_settings_page):
 		_settings_page.queue_free()
 	_settings_page = null
+	shell.call("apply_settings")

@@ -9,6 +9,7 @@ const FLAG = preload("res://ui/nation_flag.gd")
 const T = preload("res://ui/kit/tokens.gd")
 const PARTS = preload("res://ui/kit/parts.gd")
 const THEME = preload("res://ui/kit/theme.gd")
+const SettingsStore = preload("res://ui/settings_store.gd")
 const RULES = preload("res://ui/nation_rating.gd")
 const MAP = preload("res://art/title/map_1836.webp")
 const SUGGESTED := "OTT"
@@ -37,7 +38,7 @@ var _start: Button
 
 func _ready() -> void:
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	theme = THEME.build()
+	theme = THEME.build(SettingsStore.font_size(T.SIZE_BODY))
 	_build()
 	resized.connect(_layout)
 	_layout()

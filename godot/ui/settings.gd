@@ -13,6 +13,7 @@ const TEXT_SCALES: Array[float] = [0.9, 1.0, 1.12, 1.25, 1.5]
 const TEXT_KEYS := ["UI_SMALL", "UI_MEDIUM", "UI_LARGE", "UI_TEXT_125", "UI_TEXT_150"]
 const CREDIT_TEXT := "Historical boundaries: Cliopatria, Seshat Global History Databank, CC BY 4.0 (doi:10.1038/s41597-025-04516-9)."
 const CRASH_REPORT = preload("res://crash_report.gd")
+const Store = preload("res://ui/settings_store.gd")
 
 var _sound_on := true
 var _text_scale := 1.0
@@ -24,9 +25,10 @@ var _cheat_hint: Label
 
 
 func _ready() -> void:
+	_sound_on = Store.sound_on
+	_text_scale = Store.text_scale
 	_build()
 	_apply_text_scale()
-	_apply_sound()
 
 
 func _build() -> void:
@@ -108,7 +110,7 @@ func _text_row() -> VBoxContainer:
 		button.button_group = group
 		button.custom_minimum_size = TOUCH_SIZE
 		button.button_pressed = is_equal_approx(TEXT_SCALES[index], _text_scale)
-		button.pressed.connect(_set_text_scale.bind(TEXT_SCALES[index]))
+		button.pressed.connect(_pick_text_scale.bind(TEXT_SCALES[index]))
 		row.add_child(button)
 	return column
 
@@ -176,7 +178,8 @@ func _set_crash_allowed(enabled: bool) -> void:
 
 
 func _set_palette(palette_name: String) -> void:
-	Palettes.set_current(palette_name)
+	if Palettes.set_current(palette_name):
+		Store.save()
 
 
 ## The host supplies the ExecCommand route and says whether this is a test build.
@@ -234,13 +237,16 @@ func _update_cheat_hint() -> void:
 
 func _set_sound(enabled: bool) -> void:
 	_sound_on = enabled
-	_apply_sound()
+	Store.sound_on = enabled
+	Store.apply_sound()
+	Store.save()
 
 
-func _apply_sound() -> void:
-	var master := AudioServer.get_bus_index("Master")
-	if master >= 0:
-		AudioServer.set_bus_mute(master, not _sound_on)
+## The text buttons save the size; _set_text_scale itself stays unsaved (cheat_test.gd calls it).
+func _pick_text_scale(scale: float) -> void:
+	_set_text_scale(scale)
+	Store.text_scale = scale
+	Store.save()
 
 
 func _set_text_scale(scale: float) -> void:
