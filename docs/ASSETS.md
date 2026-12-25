@@ -42,7 +42,7 @@ licence. One line per shipped asset group; the exact file, source, licence and a
 | `data/raw/geo/natural_earth/ne1_50m.webp` | Natural Earth I 1:50m with shaded relief and water, reduced to 2048x1024 (naciscdn.org, 24 Dec 2026) | public domain | Natural Earth contributors |
 | `data/raw/geo/natural_earth/ne_10m_{land,lakes,coastline,rivers_lake_centerlines}.zip`, `ne2_50m_sr.webp`, `sr_50m.webp` | Natural Earth downloads (naturalearthdata.com), checksums in that folder | public domain | Natural Earth contributors |
 | `data/geo/provinces_1836_km.geojson`, `data/geo/boundaries/*.geojson` | Natural Earth admin-1 and Cliopatria polities by `tools/shapes_1836.py`; credit in `NOTICE.md` | Natural Earth PD; Cliopatria CC BY 4.0 | Natural Earth; Seshat Global History Databank |
-| `data/geo/anchors.csv`, `map_to_sim.csv`, `land_classes.csv`, `shapes_1836_report.csv`, `transfers.csv` | Original project tables built and edited in this repository | original (dedicated CC0) | Long Century contributors |
+| `data/geo/anchors.csv`, `map_to_sim.csv`, `land_classes.csv`, `shapes_1836_report.csv`, `transfers.csv`, `problem_spots_415.json` | Original project tables built and edited in this repository | original (dedicated CC0) | Long Century contributors |
 | `src/platform/audio.js`, `src/ui_audio.js`, `godot/audio/*.gd` | Procedural WebAudio/Godot synthesis in code; no recorded audio there (the war scene ships three CC0 recordings, above) | original (dedicated CC0) | Long Century contributors |
 | `src/flags.js`, `tools/export_flags.mjs`, `tools/gen_pwa_icons.mjs`, `tools/gis_land.py`, `tools/shapes_1836.py` | Source and generator scripts for the original/derived assets above | original (dedicated CC0) | Long Century contributors |
 
