@@ -123,6 +123,7 @@ func _broken_month() -> void:
 	_expect(copy_button != null, "no copy error button on the failed page")
 	if copy_button != null:
 		_expect(copy_button.text == tr("END_COPY"), "copy button caption differs")
+		# _tap sends a real InputEventScreenTouch.
 		await _tap(copy_button)
 		_expect(copied.size() == 1, "copy did not hand over the error text")
 		_expect(copy_button.text == tr("END_COPIED"), "copy button did not say it copied")
