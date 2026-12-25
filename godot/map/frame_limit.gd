@@ -16,7 +16,7 @@ func _input(event: InputEvent) -> void:
 
 
 func _process(delta: float) -> void:
-	if not enabled:
+	if not enabled or not has_node("/root/CampaignHost"):
 		return
 	_idle += delta
 	var paused: bool = bool(get_node("/root/CampaignHost").call("ClockState")["paused"])
