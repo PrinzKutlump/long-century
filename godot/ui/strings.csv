@@ -342,7 +342,7 @@ UI_CONTINUE,Continue
 UI_CONTINUE_INFO,"Continue · %s, %d"
 UI_LOAD_GAME,Load a saved game
 UI_LOAD_NONE,No saved games yet.
-UI_LOAD_ROW,"%s · %s, %d"
+UI_LOAD_ROW,"%s · %s, %s %d"
 UI_LOAD_AUTO,Autosave
 UI_LOAD_SLOT,Save %s
 UI_LOAD_BROKEN,This save cannot be read.
@@ -491,3 +491,4 @@ END_BROKEN_SAVE,"Not saved: the game stopped on an error, so your last good save
 END_LOAD,Load the save from %d
 END_NO_SAVE,There is no save to load
 UI_SAVE_NO_MONTH,Play a month before autosaving.
+UI_MONTHS_SHORT,Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec
