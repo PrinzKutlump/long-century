@@ -42,7 +42,10 @@ public static partial class Diplomacy
             "prov" => "we give up " + Js.Str(Helpers.P(state, Js.Str(term.Get("id")))!.Get("n")),
             "release" => Js.Str(term.Get("n")).Replace("Release ", "we let go of "),
             _ => "we give up " + Js.Str(Helpers.P(state, Js.Str(Object(war, "goal").Get("prov")))!.Get("n")),
-        });
+        }).ToList();
+        if (keys.Contains("sphere") && state.Nations.Any(item => item.Value is JsObject other &&
+                Js.Truthy(other.Get("alive")) && Js.StrictEquals(other.Get("sphere"), player)))
+            losses.Add("the states in our sphere go free");
         var options = new List<object?>
         {
             new JsObject { ["k"] = "yes", ["label"] = "Sign the treaty", ["txt"] = "The war ends for all of us on these terms." },
@@ -69,11 +72,15 @@ public static partial class Diplomacy
         return true;
     }
 
+    /// <summary>A leader can fall while a card is open; the war is then left to PeaceMonth.</summary>
+    private static bool LeadersAlive(State state, JsObject war) => new[] { "att", "def" }.All(side =>
+        Helpers.C(state, Js.Str(List(war, side).FirstOrDefault())) is { } leader && Js.Truthy(leader.Get("alive")));
+
     /// <summary>Applies the player's answer to the leader's peace.</summary>
     internal static void AnswerAllyPeace(State state, JsObject context, bool sign)
     {
         var war = War.WarOf(state, context.Get("w"));
-        if (war is null) return;
+        if (war is null || !LeadersAlive(state, war)) return;
         var side = (int)Number(context, "side");
         var keys = List(context, "keys").Select(key => Js.Str(key)).ToList();
         if (sign)
@@ -85,24 +92,25 @@ public static partial class Diplomacy
         FightOnAlone(state, war, side, keys);
     }
 
-    /// <summary>The leader signs everything but the player's land; the player stays at war over it, at the same score.</summary>
+    /// <summary>The leader signs everything but what is the player's; the player stays at war over it, at the same score.</summary>
     private static void FightOnAlone(State state, JsObject war, int side, List<string> keys)
     {
         var player = state.Player!;
         var country = Helpers.C(state, player)!;
+        var taken = TakenFrom(state, war, side, keys, player);
+        if (taken.Count == 0)
+        {
+            // The land was retaken before we answered: nothing is left to fight for, and the peace goes through.
+            ApplyPeaceDeal(state, war, side, keys);
+            return;
+        }
+
         country["we"] = Math.Min(100, Js.Or0(country.Get("we")) + RefusalWeariness);
         country["pres"] = Math.Max(0, Number(country, "pres") - RefusalPrestige);
-        var taken = TakenFrom(state, war, side, keys, player);
-        if (taken.Count == 0) return; // the land changed hands meanwhile; the leader will come back with new terms
-
         var goal = Object(war, "goal");
         var lead = Number(war, "ws") * (side == 1 ? 1 : -1);
         var start = war.Get("start");
         var foes = List(war, side == 1 ? "att" : "def").Select(tag => Js.Str(tag)).ToList();
-        var occupations = state.PList.Where(p =>
-                (Js.StrictEquals(p.Get("o"), player) && foes.Contains(Js.Str(p.Get("ctl")))) ||
-                (Js.StrictEquals(p.Get("ctl"), player) && foes.Contains(Js.Str(p.Get("o")))))
-            .Select(p => (Province: p, Holder: p.Get("ctl"))).ToList();
 
         var prize = taken.FirstOrDefault(term => Js.StrictEquals(term.Get("k"), "goal"))
             ?? taken.FirstOrDefault(term => Js.StrictEquals(term.Get("k"), "prov"));
@@ -110,12 +118,15 @@ public static partial class Diplomacy
         if (prize is null) aim["cul"] = taken[0].Get("cul");
         else
         {
-            aim["k"] = "conquer";
+            aim["k"] = Js.StrictEquals(prize.Get("k"), "goal") ? goal.Get("k") : "conquer"; // a colony stays a colony
             aim["prov"] = Js.StrictEquals(prize.Get("k"), "goal") ? goal.Get("prov") : prize.Get("id");
         }
 
-        var spared = taken.Select(term => Js.Str(term.Get("key"))).ToHashSet();
-        ApplyPeaceDeal(state, war, side, keys.Where(key => !spared.Contains(key)).ToList());
+        // We leave the old war before the leader signs, so nothing in the treaty can touch our land, sphere or truces.
+        var side2 = side == 1 ? "def" : "att";
+        war[side2] = List(war, side2).Where(tag => !Js.StrictEquals(tag, player)).ToList();
+        country["war"] = List(country, "war").Where(id => !Js.StrictEquals(id, war.Get("id"))).ToList();
+        ApplyPeaceDeal(state, war, side, keys);
 
         foes = foes.Where(tag => Helpers.C(state, tag) is { } foe && Js.Truthy(foe.Get("alive"))).ToList();
         if (foes.Count == 0 || !Js.Truthy(country.Get("alive"))) return;
@@ -126,15 +137,8 @@ public static partial class Diplomacy
             ["offerAt"] = Number(state.G, "t") + PeaceOfferGapMonths,
         };
         List(state.G, "wars").Add(next);
-        foreach (var foe in foes)
-        {
-            JoinWar(state, next, foe, 1);
-            Object(country, "truce").Remove(foe);
-            Object(Helpers.C(state, foe)!, "truce").Remove(player);
-        }
+        foreach (var foe in foes) JoinWar(state, next, foe, 1);
         JoinWar(state, next, player, 2);
-        foreach (var (province, holder) in occupations)
-            if (Js.StrictEquals(province.Get("o"), player) || foes.Contains(Js.Str(province.Get("o")))) province["ctl"] = holder;
         DiplomacyLog(state, "war", $"{country.Get("n")} fights on alone against {Events.NameOf(state, foes[0])}.");
     }
 }

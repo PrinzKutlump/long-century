@@ -142,7 +142,7 @@ public static partial class Diplomacy
     internal static void AnswerPeaceOffer(State state, JsObject context, bool accept)
     {
         var war = War.WarOf(state, context.Get("w"));
-        if (war is null) return;
+        if (war is null || !LeadersAlive(state, war)) return;
         var side = (int)Number(context, "side");
         var white = Js.Truthy(context.Get("white"));
         if (!accept)

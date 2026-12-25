@@ -419,6 +419,27 @@ public sealed class DiplomacyPeaceTests
         Assert.DoesNotContain(war, (List<object?>)state.G["wars"]!);
     }
 
+    [Fact]
+    public void FightingOnKeepsOurSphereAndLandRetakenFirstCostsNothing()
+    {
+        var (state, war, _, _, _) = UntilAsked(1, 80);
+        var player = state.Player!;
+        var friend = state.Nations.Keys.First(tag => tag != player && ((List<object?>)Country(state, tag)["war"]!).Count == 0 &&
+            Js.Truthy(Country(state, tag).Get("alive")));
+        Country(state, friend)["sphere"] = player;
+        ((List<object?>)((JsObject)((JsObject)state.G["card"]!)["ctx"]!)["keys"]!).Add("sphere");
+        Events.CardChoose(state, "no");
+        Assert.Equal(player, Js.Str(Country(state, friend).Get("sphere")));
+
+        var (s2, w2, _, _, province) = UntilAsked(1, 80);
+        province["ctl"] = province["o"]; // we retake it before answering
+        var me = Country(s2, s2.Player!);
+        Events.CardChoose(s2, "no");
+        Assert.Equal(5.0, Js.Num(me["we"]));
+        Assert.Equal(s2.Player, Js.Str(province.Get("o")));
+        Assert.DoesNotContain(w2, (List<object?>)s2.G["wars"]!);
+    }
+
     private static JsObject Country(State state, string tag) => (JsObject)state.Nations[tag]!;
 
     private static string FirstAlive(State state, string except) => state.Nations.Keys.First(tag =>
