@@ -7,11 +7,13 @@ Every shipped asset: file, source, licence, author.
 - data/raw/geo/ne_{10m,50m}_{coastline,land,lakes,rivers_lake_centerlines,admin_0_countries,admin_1_states_provinces}.geojson, data/raw/geo/ne_10m_populated_places.geojson | Natural Earth vector, github.com/nvkelso/natural-earth-vector at commit ca96624a56bd078437bca8184e78163e5039ad19 (fetched by the geodata workflow, clipped to lat -60..80) | public domain | Natural Earth contributors
 - data/raw/geo/ohm_admin_{1836-01-01,1866-01-01,1900-01-01,1914-01-01}.geojson | OpenHistoricalMap Overpass API, admin_level 2 and 4 boundaries, features with a non-CC0 license tag dropped (see data/raw/geo/SOURCES.md) | CC0 | OpenHistoricalMap contributors
 - assets/map/land.geojson | Derived from data/raw/geo/natural_earth ne_10m_land and ne_10m_lakes (Natural Earth, public domain), Miller projection, simplified, by `python3 tools/gis_land.py` (GIS1a, #631) | public domain | Natural Earth contributors
-- godot/map/relief.png (512 px RGBA land-only shading overlay on the 415-shape Miller frame, GD4) | Derived from Natural Earth 1:50m Shaded Relief, SR_50M version 2.0.0 (uploaded by the owner, 6 Dec 2026), re-projected by `python3 godot/map/relief_bake.py` after `bake_shapes.py` | public domain (Natural Earth terms) | Natural Earth contributors
+- data/raw/geo/natural_earth/ne1_50m.webp | Natural Earth I 1:50m with shaded relief and water (NE1_50M_SR_W, naciscdn.org, 24 Dec 2026), reduced to 2048x1024; `godot/map/terrain_bake.py` turns it and sr_50m.webp into the map's terrain at bake time | public domain (Natural Earth terms) | Natural Earth contributors
 
 - public/fonts/old-standard-tt-{400,400-italic,700}.woff2, public/fonts/OFL-old-standard-tt.txt | Old Standard TT, npm @fontsource/old-standard-tt 5.3.0 (latin subset) | OFL-1.1 | The Old Standard Project Authors
 - public/fonts/libre-caslon-text-{400,400-italic,700}.woff2, public/fonts/OFL-libre-caslon-text.txt | Libre Caslon Text, npm @fontsource/libre-caslon-text 5.3.0 (latin subset) | OFL-1.1 | The Libre Caslon Text Project Authors
 - public/fonts/cinzel-{400,700}.woff2, public/fonts/OFL-cinzel.txt | Cinzel, npm @fontsource/cinzel 5.3.0 (latin subset) | OFL-1.1 | The Cinzel Project Authors
+- godot/art/fonts/Inter-{Regular,SemiBold,Bold}.otf, OFL-inter.txt | Inter 4.0, Debian/Ubuntu package fonts-inter | OFL-1.1 | The Inter Project Authors
+- godot/art/fonts/cinzel-700.woff2, OFL-cinzel.txt | copy of public/fonts/cinzel-700.woff2 | OFL-1.1 | The Cinzel Project Authors
 
 Geodata above is tracked by the geodata workflow; files under assets/ are covered by the checker below.
 
@@ -29,16 +31,46 @@ licence. One line per shipped asset group; the exact file, source, licence and a
 | `public/fonts/cinzel-{400,700}.woff2`, `public/fonts/OFL-cinzel.txt` | npm `@fontsource/cinzel` 5.3.0, latin subset; OFL text shipped beside the fonts | OFL-1.1 | The Cinzel Project Authors |
 | `public/icon.svg`, `public/apple-touch-icon.png`, `public/pwa-192x192.png`, `public/pwa-512x512.png`, `public/pwa-maskable-512x512.png` | Original compass emblem in `tools/gen_pwa_icons.mjs` | original (dedicated CC0) | Long Century contributors |
 | `godot/art/flags/*.svg` (78 flags, tags listed below) | Original project artwork from `src/flags.js`, exported by `node tools/export_flags.mjs` | original (dedicated CC0) | Long Century contributors |
+| `godot/art/army/line.webp`, `godot/art/army/line_coat.webp` | Figma image generation, model gemini-3.1-flash-image, 24 Dec 2026 (ledger B613); prompt below | AI (commercial terms) | Long Century contributors |
+| `godot/art/title/parade_{horse,line,bearer}.webp` | Figma image generation, model gemini-3.1-flash-image, 24 Dec 2026 (ledger B610); prompts below | AI (commercial terms) | Long Century contributors |
+| `godot/art/war/{line,horse}{,_coat}.webp` | Resized from the title parade figures by script; coat layers split by script; no new pictures (ledger B610) | AI (commercial terms) | Long Century contributors |
+| `godot/audio/war/drums.ogg` | "Horde War Drums (loop)" by William Hector, https://opengameart.org/content/horde-war-drums-loop, retrieved 24 Dec 2026, re-encoded | CC0 | William Hector |
+| `godot/audio/war/cannon.ogg` | "Cannon fire" by Thimras, https://opengameart.org/content/cannon-fire, retrieved 24 Dec 2026, re-encoded | CC0 | Thimras |
+| `godot/audio/war/boom.ogg` | "Muffled Distant Explosion" by NenadSimic, https://opengameart.org/content/muffled-distant-explosion, retrieved 24 Dec 2026, re-encoded | CC0 | NenadSimic |
+| `godot/art/title/map_1836.webp` | The game's own 1836 map, rendered without names by the game (Natural Earth and Cliopatria data, credited below) | original render of PD and CC BY 4.0 data | Long Century contributors |
 | `godot/map/relief.png` | Natural Earth 1:50m shaded relief SR_50M 2.0.0, re-projected by `godot/map/relief_bake.py` | public domain (Natural Earth terms) | Natural Earth contributors |
+| `data/raw/geo/natural_earth/ne1_50m.webp` | Natural Earth I 1:50m with shaded relief and water, reduced to 2048x1024 (naciscdn.org, 24 Dec 2026) | public domain | Natural Earth contributors |
 | `data/raw/geo/natural_earth/ne_10m_{land,lakes,coastline,rivers_lake_centerlines}.zip`, `ne2_50m_sr.webp`, `sr_50m.webp` | Natural Earth downloads (naturalearthdata.com), checksums in that folder | public domain | Natural Earth contributors |
 | `data/geo/provinces_1836_km.geojson`, `data/geo/boundaries/*.geojson` | Natural Earth admin-1 and Cliopatria polities by `tools/shapes_1836.py`; credit in `NOTICE.md` | Natural Earth PD; Cliopatria CC BY 4.0 | Natural Earth; Seshat Global History Databank |
 | `data/geo/anchors.csv`, `map_to_sim.csv`, `land_classes.csv`, `shapes_1836_report.csv`, `transfers.csv` | Original project tables built and edited in this repository | original (dedicated CC0) | Long Century contributors |
-| `src/platform/audio.js`, `src/ui_audio.js`, `godot/audio/*.gd` | Procedural WebAudio/Godot synthesis in code; no recorded audio media shipped | original (dedicated CC0) | Long Century contributors |
+| `src/platform/audio.js`, `src/ui_audio.js`, `godot/audio/*.gd` | Procedural WebAudio/Godot synthesis in code; no recorded audio there (the war scene ships three CC0 recordings, above) | original (dedicated CC0) | Long Century contributors |
 | `src/flags.js`, `tools/export_flags.mjs`, `tools/gen_pwa_icons.mjs`, `tools/gis_land.py`, `tools/shapes_1836.py` | Source and generator scripts for the original/derived assets above | original (dedicated CC0) | Long Century contributors |
 
 Not assets: code, tests, plans and CI files not listed above. No third-party AI music or pictures are recorded yet;
 when added they need an `AI` row with tool, model, prompt, created and reviewed_by, or a `CC0` row with source,
 author and retrieved date.
+
+## Army miniature (B613)
+
+Trial picture, chosen by the owner on a card (round 7a); final nation variants are not made. Cut out and split into a
+coat layer by script. Prompt: "A premium strategy game army piece: a single museum-quality hand-painted military
+miniature of an 1836 line infantryman advancing with musket and fixed bayonet, tall black shako with plume, dark blue
+tailcoat, white crossbelts, standing on a small round bronze-rimmed base. Realistic sculpted figure with natural
+proportions, rich brushwork, strong warm key light from upper left, crisp silhouette, seen from slightly above,
+three-quarter view, centred on a flat solid pure green (#00ff00) background with no shadow. No text, letters, numbers
+or watermark."
+
+## Title parade (B610, round 9)
+
+Three painted soldiers on the title page, chosen by the owner on a card (round 9, B). Background keyed out and resized by
+script; no new pictures were generated. Shared wording: "A premium strategy game army piece: a single museum-quality
+hand-painted military miniature of ... standing on a small round bronze-rimmed base. Realistic sculpted figure with
+natural proportions, rich brushwork, strong warm key light from upper left, crisp silhouette, seen from slightly above,
+three-quarter view, centred on a flat solid pure green (#00ff00) background with no shadow. No text, letters, numbers or
+watermark." Subjects: horse, "an 1836 hussar officer on a brown horse with raised sabre, shako with plume, dark blue
+jacket with gold braid"; line, "an 1836 line infantryman advancing with musket and fixed bayonet, tall black shako with
+plume, dark blue tailcoat, white crossbelts"; bearer, "an 1836 line infantry standard-bearer, tall black shako with
+plume, dark blue tailcoat, white crossbelts, plain deep red silk flag with gold fringe (no emblem)".
 
 ## Free-licence rules for pictures, audio and other assets (2026-11-25, AI art added 2026-11-27)
 

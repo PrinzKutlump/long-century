@@ -45,27 +45,27 @@ func _check(view: Dictionary, size: Vector2i, font_size: int) -> void:
 	_expect(_row_matches(sheet, "NationName", "Switzerland"), "JS nation title")
 	_expect(_flag_matches(sheet, "SWI"), "Nation sheet shows the country flag")
 	_expect(_flag_matches(shell, "SWI"), "Top bar shows the player flag")
-	_expect(_row_matches(sheet, "People", "People · 2.6M"), "JS population")
-	_expect(_row_matches(sheet, "Literacy", "Literacy · 74%"), "JS literacy")
-	_expect(_row_matches(sheet, "AnnualIncome", "National income a year · £337k"), "JS annual income")
-	_expect(_row_matches(sheet, "Government", "Government · Democracy"), "JS government")
-	_expect(_row_matches(sheet, "Prestige", "Prestige · 10"), "JS prestige")
-	_expect(_row_matches(sheet, "Infamy", "Infamy · 0.0 of 25"), "JS infamy")
+	_expect(_tile_matches(sheet, "People", "2.6M"), "JS population")
+	_expect(_tile_matches(sheet, "Literacy", "74%"), "JS literacy")
+	_expect(_tile_matches(sheet, "AnnualIncome", "£337k"), "JS annual income")
+	_expect(_tile_matches(sheet, "Government", "Democracy"), "JS government")
+	_expect(_tile_matches(sheet, "Prestige", "10"), "JS prestige")
+	_expect(_tile_matches(sheet, "Infamy", "0.0 of 25"), "JS infamy")
 
-	var budget: Button = sheet.find_child("Budget", true, false)
-	budget.pressed.emit()
-	await process_frame
-	_expect(_row_matches(sheet, "Balance", "Monthly balance · +£783"), "JS monthly balance")
-	_expect(_row_matches(sheet, "Treasury", "Treasury · £2.1M"), "JS treasury")
-	_expect(_row_matches(sheet, "Taxes", "Taxes · £359"), "JS tax revenue")
-	_expect(_row_matches(sheet, "Tariffs", "Tariffs · £1.7k"), "JS tariff revenue")
-	_expect(_row_matches(sheet, "Pay", "Pay · £1.3k"), "JS pay")
-	_expect(_row_matches(sheet, "Credit", "Debt · £0 of £125k"), "JS credit limit")
-	_expect(_row_matches(sheet, "TaxRate0", "The poor · 2%"), "JS tax rate")
-	_expect(_row_matches(sheet, "Spending_edu", "Education · 60%"), "JS education spending")
+	await _open_tab(sheet, "Spending")
+	_expect(_row_matches(sheet, "NationName", "Switzerland"), "Title stays on every tab")
+	_expect((sheet.find_child("Big", true, false) as Label).text == "+£783", "JS monthly balance")
+	_expect(_tile_matches(sheet, "Treasury", "£2.1M"), "JS treasury")
+	_expect(_tile_matches(sheet, "Pay", "£1.3k"), "JS pay")
+	_expect(_tile_matches(sheet, "Credit", "£0"), "JS debt")
+	_expect(_row_matches(sheet, "Spending_edu", "60%"), "JS education spending")
+	await _open_tab(sheet, "Taxes")
+	_expect(_tile_matches(sheet, "TaxRevenue", "£359"), "JS tax revenue")
+	_expect(_tile_matches(sheet, "TariffRevenue", "£1.7k"), "JS tariff revenue")
+	_expect(_row_matches(sheet, "TaxRate0", "2%"), "JS tax rate")
 
 	var bounds: Rect2 = shell.get_node("Sheet").get_global_rect()
-	for tab in ["Summary", "Budget", "Aims"]:
+	for tab in ["Summary", "Taxes", "Spending", "Aims"]:
 		var button: Button = sheet.find_child(tab, true, false)
 		var rect := button.get_global_rect()
 		_expect(rect.size.x >= 44 and rect.size.y >= 44, "Tabs meet touch size")
@@ -129,11 +129,9 @@ func _check_bridge(fixture: Dictionary) -> void:
 	sheet.set_campaign_view(bridge.view)
 	await process_frame
 
-	_expect(_row_matches(sheet, "Rank", "Rank · 2nd of 3"), "Live ledger rank")
-	var budget: Button = sheet.find_child("Budget", true, false)
-	budget.pressed.emit()
-	await process_frame
-	_expect(_row_matches(sheet, "InterestRate", "Interest rate · 3% a year"), "Interest rate from the live rank")
+	_expect(_tile_matches(sheet, "Rank", "2nd of 3"), "Live ledger rank")
+	await _open_tab(sheet, "Spending")
+	_expect(_tile_matches(sheet, "InterestRate", "3% a year"), "Interest rate from the live rank")
 	_expect(_row_matches(sheet, "CreditLock", "Lenders have shut their doors on us until 1941."), "Credit lock from noBorrow")
 	_expect(sheet.find_child("BudgetEditsUnavailable", true, false) == null, "Budget edits are routed through the bridge (PLAY4c)")
 	var default_button: Button = sheet.find_child("DefaultDebt", true, false)
@@ -146,7 +144,7 @@ func _check_bridge(fixture: Dictionary) -> void:
 		repay.pressed.emit()
 		await process_frame
 	_expect(bridge.commands == [{"kind": "repayall"}], "Repay runs through the campaign bridge")
-	_expect(_row_matches(sheet, "Credit", "Debt · £0 of £125k"), "Repay applies the view returned by the bridge")
+	_expect(_tile_matches(sheet, "Credit", "£0"), "Repay applies the view returned by the bridge")
 	_expect(sheet._status.begins_with("We repaid"), "Bridge result is reported")
 
 	var aims: Button = sheet.find_child("Aims", true, false)
@@ -161,9 +159,7 @@ func _check_bridge(fixture: Dictionary) -> void:
 	owed["nation"]["debt"] = 500.0
 	bare.set_campaign_view(owed)
 	await process_frame
-	var bare_budget: Button = bare.find_child("Budget", true, false)
-	bare_budget.pressed.emit()
-	await process_frame
+	await _open_tab(bare, "Spending")
 	var barred: Button = bare.find_child("RepayLoans", true, false)
 	_expect(barred != null and barred.disabled and barred.tooltip_text != "",
 		"Without an order route the repay button says why it is disabled")
@@ -184,6 +180,16 @@ class Bridge:
 			view["nation"]["debt"] = 0.0
 			return {"ok": true, "txt": "We repaid £1.0k of our debt.", "view": view}
 		return {"ok": false, "why": "Unknown campaign order.", "view": view}
+
+
+func _open_tab(sheet: Control, tab: String) -> void:
+	(sheet.find_child(tab, true, false) as Button).pressed.emit()
+	await process_frame
+
+
+func _tile_matches(sheet: Control, tile_name: String, figure: String) -> bool:
+	var tile := sheet.find_child(tile_name, true, false) as Control
+	return tile != null and (tile.find_child("Figure", true, false) as Label).text == figure
 
 
 func _row_matches(sheet: Control, row_name: String, value: String) -> bool:

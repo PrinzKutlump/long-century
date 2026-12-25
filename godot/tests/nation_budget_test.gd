@@ -27,13 +27,13 @@ func _run() -> void:
 	quit(0 if _failures == 0 else 1)
 
 
-func _sheet(view: Dictionary) -> Control:
+func _sheet(view: Dictionary, tab: String = "Taxes") -> Control:
 	var sheet := SHEET.new()
 	sheet.exec_command = _record
 	root.add_child(sheet)
 	sheet.set_campaign_view(view)
 	await process_frame
-	sheet.find_child("Budget", true, false).pressed.emit()
+	sheet.find_child(tab, true, false).pressed.emit()
 	await process_frame
 	return sheet
 
@@ -67,7 +67,7 @@ func _check_orders(view: Dictionary) -> void:
 func _check_refusal(view: Dictionary) -> void:
 	_orders.clear()
 	_refuse = true
-	var sheet := await _sheet(view)
+	var sheet := await _sheet(view, "Spending")
 	var slider: HSlider = sheet.find_child("Spending_eduSlider", true, false)
 	var old := slider.value
 	slider.value = 10
@@ -85,7 +85,7 @@ func _check_buttons(view: Dictionary) -> void:
 	var sheet := await _sheet(view)
 	var plus: Button = sheet.find_child("TaxRate1Plus", true, false)
 	var minus: Button = sheet.find_child("TaxRate1Minus", true, false)
-	_expect(plus.custom_minimum_size.x >= 44 and plus.custom_minimum_size.y >= 44, "Plus is at least 44x44")
+	_expect(plus.custom_minimum_size.x >= 48 and plus.custom_minimum_size.y >= 44, "Plus is at least 44x44")
 	_expect(minus.custom_minimum_size.x >= 44 and minus.custom_minimum_size.y >= 44, "Minus is at least 44x44")
 	plus.pressed.emit()
 	await process_frame

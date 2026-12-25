@@ -1,6 +1,7 @@
 keys,en
 NATION_TAB_SUMMARY,Summary
-NATION_TAB_BUDGET,Budget
+NATION_TAB_TAXES,Taxes
+NATION_TAB_SPEND,Spending
 NATION_TAB_AIMS,Aims
 NATION_ROW,%s · %s
 NATION_UNAVAILABLE,Unavailable
@@ -84,3 +85,56 @@ NATION_AIMS_BRIDGE,The campaign view does not publish the nation aims yet.
 NATION_AIM_ROW,%s · %s → %s
 NATION_AIM_PROGRESS,%d%% complete
 NATION_TARIFF_INTERIM,Interim: tariffs change by law later (#2017).
+NATION_IN_OUT,In %s · out %s
+NATION_A_MONTH,a month
+NATION_TAX_COLLECTED,%s of tax comes in
+NATION_EFFECT_EDU,%s can read
+NATION_EFFECT_ADM,%s efficient
+NATION_CREDIT_LIMIT,of %s credit
+NATION_NEEDS,NEEDS YOU NOW
+NATION_MORE,More about the nation
+NATION_RANK_SHORT,Rank %s
+NATION_CALM,Nothing needs you right now
+NATION_CALM_WHY,"No decisions, fighting or money trouble. Let time run."
+NATION_GO_ANSWER,Answer
+NATION_GO_ARMY,Army
+NATION_GO_REFORM,Reform
+NATION_GO_RESEARCH,Research
+NATION_NEED_DECISION,A decision is waiting
+NATION_NEED_REBELS,Rebels have risen
+NATION_NEED_REBELS_ONE,In %s
+NATION_NEED_REBELS_MANY,In %d of your provinces
+NATION_NEED_HELD,%s holds our land
+NATION_NEED_HELD_MANY,%d of your provinces
+NATION_NEED_WAR,At war with %s
+NATION_NEED_WARS,At war with %s and %d more
+NATION_NEED_BRIGADES,"Their brigades: %d, yours: %d"
+NATION_NEED_MONEY,Money runs out in %d months
+NATION_NEED_MONEY_ONE,Money runs out in 1 month
+NATION_NEED_MONEY_NONE,The treasury is empty
+NATION_NEED_MONEY_WHY,You spend more than you earn
+NATION_NEED_BREWING,Revolt brewing
+NATION_NEED_BREWING_WHY,"%s in %s"
+NATION_REBEL_NATIONAL,%s nationalists
+NATION_REBEL_REA,Reactionaries
+NATION_REBEL_CON,Legitimists
+NATION_REBEL_LIB,Liberals
+NATION_REBEL_SOC,Socialists
+NATION_REBEL_ANL,Anarchists
+NATION_REBEL_COM,Communists
+NATION_REBEL_FAS,Fascists
+NATION_REBEL_OTHER,Angry subjects
+NATION_NEED_RESEARCH,Nothing is being researched
+NATION_NEED_RESEARCH_WHY,Choose what to study next
+NATION_GO_WORLD,World
+NATION_NEED_COALITION,A coalition is against us
+NATION_NEED_COALITION_WHY,States in it: %d
+NATION_NEED_BLOCKADE,Our ports are blockaded
+NATION_NEED_BLOCKADE_WHY,Trade is being cut
+NATION_NEED_BADLY,The war is going badly
+NATION_NEED_WEARY,The people are weary of war
+NATION_NEED_WEARY_WHY,War exhaustion %d of 100
+NATION_NEED_DEBT,Lenders are losing patience
+NATION_NEED_DEBT_WHY,Debt is %d%% of the limit
+NATION_NEED_INFAMY,Our neighbours are alarmed
+NATION_NEED_INFAMY_WHY,Infamy %d of 25

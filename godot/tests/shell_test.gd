@@ -51,13 +51,20 @@ func _check_shell(host: Node, target: Vector2i, text_scale: float) -> void:
 	var bounds := Rect2(Vector2.ZERO, Vector2(target))
 	_expect(bounds.encloses(bar.get_global_rect()), context + ": speed bar overflows")
 	_expect(map_rect.encloses(bar.get_global_rect()), context + ": speed bar leaves the map")
+	for other: String in ["TopStrip", "TopRight"]:
+		_expect(not bar.get_global_rect().intersects((shell.get_node(other) as Control).get_global_rect()),
+			context + ": speed bar covers " + other)
 	for button: Button in [pause, speeds[1], speeds[2], speeds[3]]:
-		_expect(button.size.x >= 44 and button.size.y >= 44, context + ": undersized speed button")
+		_expect(button.size.x >= 48 and button.size.y >= 48, context + ": undersized speed button")
 
 	(speeds[2] as Button).pressed.emit()
 	await process_frame
 	_expect(int(host.call("ClockState").get("speed", 0)) == 2, context + ": speed 2 press ignored")
+	_expect(not bool(host.call("ClockState").get("paused", true)), context + ": a speed tap did not start time")
 	_check_buttons(host, pause, speeds, context + ": speed 2")
+	pause.pressed.emit()
+	await process_frame
+	_expect(bool(host.call("ClockState").get("paused", false)), context + ": pause press did not pause")
 
 	pause.pressed.emit()
 	await process_frame
@@ -78,15 +85,33 @@ func _check_shell(host: Node, target: Vector2i, text_scale: float) -> void:
 	_expect((speeds[1] as Button).button_pressed, context + ": external speed 1 not mirrored")
 	_expect(not (speeds[2] as Button).button_pressed, context + ": external speed 2 not mirrored")
 	_expect(not (speeds[3] as Button).button_pressed, context + ": external speed 3 not mirrored")
-	var menu := shell.get_node("Rail/Menu") as Button
+	host.call("ClockPause")
+	var menu := shell.get_node("TopRight/Menu") as Button
 	menu.pressed.emit()
-	await process_frame
+	await create_timer(0.3).timeout
 	var sheet := shell.get_node("Sheet") as Control
-	_expect(sheet.visible and not (shell.get_node("Map") as Control).get_global_rect().intersects(sheet.get_global_rect()),
-		context + ": sheet covers the map")
-	var open_map := (shell.get_node("Map") as Control).get_global_rect()
-	_expect(open_map.encloses(bar.get_global_rect()),
-		context + ": open sheet pushes the speed bar off the map")
+	var tag := shell.get_node("TimePaused") as Control
+	_expect(sheet.visible and not bar.visible and tag.visible, context + ": no Time paused tag with a panel open")
+	_expect(bounds.encloses(tag.get_global_rect()) and not tag.get_global_rect().intersects(sheet.get_global_rect()),
+		context + ": the Time paused tag is covered or off screen")
+	_expect(not tag.get_global_rect().intersects((shell.get_node("TopStrip") as Control).get_global_rect()),
+		context + ": the Time paused tag covers the top box")
+	_expect(sheet.size.x <= 340.5, context + ": panel wider than 340")
+	shell.set_sheet_open(false)
+	await process_frame
+	_expect(bar.visible and not tag.visible, context + ": speed bar did not come back")
+	_expect(bool(host.call("ClockState").get("paused", false)), context + ": a stopped clock started on close")
+	host.call("ClockResume")
+	shell.set_sheet_open(true)
+	await process_frame
+	_expect(bool(host.call("ClockState").get("paused", false)), context + ": time ran with a panel open")
+	host.call("ClockResume")  # an answered card resumes the clock behind the panel
+	await process_frame
+	await process_frame
+	_expect(bool(host.call("ClockState").get("paused", false)), context + ": a resume behind the panel stuck")
+	shell.set_sheet_open(false)
+	_expect(not bool(host.call("ClockState").get("paused", true)), context + ": time did not resume on close")
+	host.call("ClockPause")
 	viewport.free()
 
 

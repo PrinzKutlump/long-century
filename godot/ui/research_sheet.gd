@@ -82,6 +82,7 @@ func _add_pick(pick: Variant, studies: Dictionary) -> void:
 	var row := HBoxContainer.new()
 	add_child(row)
 	_add_order(row, tr("RESEARCH_START_PICK") % studies[pick].name, {"kind": "research", "tech": pick})
+	row.get_child(0).name = "Pick"
 
 
 func _estimate(months: int) -> String:
