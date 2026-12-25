@@ -23,6 +23,8 @@ Flags for the owner: group 9 and group 10 are the least certain. Shares per prov
 
 ## 2. Bills: six big laws (N3)
 
+**Replaced on 25 Dec 2026:** the owner chose "All laws vote, taxes stay sliders" (specs/LAWS_DESIGN.md, section 15).
+
 Six big laws pass by bill and vote. All other laws change directly. The build plan named no list, so these six are proposed and need the owner's yes:
 
 1. Franchise (wider suffrage)
