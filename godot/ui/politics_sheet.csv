@@ -1,0 +1,10 @@
+keys,en
+POLITICS_NATIONAL_DECISIONS,National decisions
+POLITICS_ALREADY_DECIDED,Already decided: %s
+POLITICS_WHO_GOVERNS,Who governs
+POLITICS_IN_POWER,In power: %s
+POLITICS_DECIDE,Decide
+POLITICS_CONFIRM_DECIDE,"Yes, decide"
+POLITICS_NOT_NOW,Not now
+POLITICS_VOTERS_DECIDE,"Under this constitution, the voters decide."
+POLITICS_ALREADY_IN_POWER,Already in power.
