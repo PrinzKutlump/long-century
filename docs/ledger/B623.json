@@ -1,0 +1,6 @@
+{
+ "id": "B623",
+ "ask": "Test builds install over each other: one fixed test key, rising version code (C6, #2210)",
+ "status": "unverified",
+ "note": "from PLAN.md C6 25 Dec"
+}
