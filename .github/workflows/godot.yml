@@ -1,8 +1,7 @@
 name: Godot Android
 
 on:
-  pull_request:
-    paths: ['godot/**', 'sim/**', 'data/world/world.json', 'data/geo/**', '.github/workflows/godot.yml', 'tools/check_android_alignment.py']
+  workflow_call:  # full.yml runs this for every pull request that changes more than documents
   push:
     branches: [main]
     paths: ['godot/**', 'sim/**', 'data/world/world.json', 'data/geo/**', '.github/workflows/godot.yml', 'tools/check_android_alignment.py']
@@ -12,9 +11,9 @@ permissions:
   contents: read
 
 jobs:
-  quick:
+  csharp:
     runs-on: ubuntu-24.04
-    timeout-minutes: 10
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-dotnet@v6

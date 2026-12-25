@@ -149,5 +149,38 @@ class MainTests(unittest.TestCase):
         self.assertEqual("NONE: no Ready ticket is free and file-disjoint. Stop and report.\n", out)
 
 
+class ClaimTests(unittest.TestCase):
+    PICKS = [{"number": 1, "branch": "t/a-x"}, {"number": 2, "branch": "t/b-y"}]
+
+    def run_claim(self, winners, labelled):
+        posted = []
+
+        def gh(*args, data=None):
+            if data:
+                posted.append((args[0].split("/")[-2], data["body"]))
+                return {"id": 100 + len(posted)}
+            return {"labels": [{"name": n} for n in labelled]}
+
+        with mock.patch.object(next_ticket.coord, "gh", gh), \
+                mock.patch.object(next_ticket.coord, "paged", lambda path: []), \
+                mock.patch.object(next_ticket, "claim_winner", lambda comments: winners.pop(0) if len(winners) > 1 else winners[0]):
+            return next_ticket.claim(list(self.PICKS), wait=0, tries=2), posted
+
+    def test_first_claim_wins_and_is_returned(self):
+        won, posted = self.run_claim([101], ["claimed"])
+        self.assertEqual(1, won["number"])
+        self.assertEqual([("1", "/claim opencode t/a-x")], posted)
+
+    def test_a_window_that_was_second_moves_to_the_next_ticket(self):
+        won, posted = self.run_claim([55, 102], ["claimed"])
+        self.assertEqual(2, won["number"])
+        self.assertEqual(2, len(posted))
+
+    def test_a_claim_the_board_never_accepts_is_given_back(self):
+        won, posted = self.run_claim([101, 101, 103], [])
+        self.assertIsNone(won)
+        self.assertIn(("1", "/release claim was not accepted"), posted)
+
+
 if __name__ == "__main__":
     unittest.main()

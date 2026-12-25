@@ -1,6 +1,7 @@
 """Visual proof for player-visible screens (owner request, 23 Dec 2026, after the first phone build failed).
 A PR that changes godot/ui, godot/map or godot/app must carry:
-  1. a `## Screenshots` section with at least two phone-size images, one of them beside the old JS screen (the word JS);
+  1. a `## Screenshots` section with at least two phone-size images, one of them beside the design picture from
+     docs/UI_DESIGN.md (the word design);
   2. a godot/tests file that adds a real touch test (InputEventScreenTouch or InputEventScreenDrag, not direct signals);
   3. a `Not checked:` line saying what was not run or seen (a placeholder does not count).
 PRs that touch no such folder (docs, ledger, sim, tools) pass unchanged.
@@ -48,8 +49,8 @@ def problems(body, files):
         out.append("changes godot/ui, godot/map or godot/app but the body has no `## Screenshots` section")
     else:
         images = len(IMAGE_RE.findall(section))
-        if images < 2 or not re.search(r"\bJS\b", section):
-            out.append("the Screenshots section needs at least two phone-size images, one beside the old JS screen "
+        if images < 2 or not re.search(r"\bdesign\b", section, re.I):
+            out.append("the Screenshots section needs at least two phone-size images, one beside the design picture "
                        f"(found {images} image(s))")
     if not has_touch_test(files):
         out.append("changes godot/ui, godot/map or godot/app but no godot/tests file adds a real touch test "
@@ -61,7 +62,7 @@ def problems(body, files):
 
 
 def selftest():
-    shot = "## Screenshots\n![new phone](a.png) ![old JS phone](b.png)\n\n"
+    shot = "## Screenshots\n![new phone](a.png) ![design picture](b.png)\n\n"
     test = [{"filename": "godot/tests/x_test.gd", "patch": "+\tvar e := InputEventScreenDrag.new()"}]
     ui = [{"filename": "godot/ui/menu.gd", "patch": ""}]
     good = shot + "Not checked: full-size tablet layout\n"

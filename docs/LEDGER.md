@@ -1,7 +1,7 @@
 # Feature ledger
 
 Generated from docs/ledger/*.json by tools/ledger.py. Do not edit by hand.
-Rules: docs/DEV_WORKFLOW.md section 'Feature ledger'. Done rows stay forever for later audits.
+Rules: CLAUDE.md. Done rows stay forever for later audits.
 
 
 ## A. Devlet-i Aliyye asks (Ottoman 1911+ game) as carried into the Long Century
@@ -628,3 +628,4 @@ Rules: docs/DEV_WORKFLOW.md section 'Feature ledger'. Done rows stay forever for
 | B611 | Screen tests on GitHub really run: build the C# assembly before the headless GDScript tests and block only on new failures (known list in godot/tests/known_failing.txt) | unverified | from project thread, 23 Dec 2026 (owner's screen test fix request) |  |
 | B612 | Fix the five Godot headless tests that fail on main (build_mode, cheat, guide_news_ledger, new_game_host, title_settings) and empty godot/tests/known_failing.txt | unverified | from project thread, 23 Dec 2026 (checked on GitHub run 51383339032) |  |
 | B614 | Attackers refuse early white peace (first 12 months) unless losing; applies to all nations; player told why | partial | ticket #2174 (owner card 24-25 Dec 2026). C# rule in DiplomacyPeace.cs + 2 tests; refusal text on war screen (PR 2171) still to be shown with a picture. |  |
+| B620 | Sweep the game's rules, checks, documents and tickets and streamline them (#2172): stop testing and publishing the old browser game, one worker, shorter rules | unverified | from owner, 25 Dec 2026 |  |

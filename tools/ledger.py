@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Feature ledger tool. Source of truth: docs/ledger/*.json (per-row files). docs/LEDGER.md is generated.
 
-  python3 tools/ledger.py --open      list open items (read this at the start of every session)
+  python3 tools/ledger.py --open      list open items
   python3 tools/ledger.py --check     validate; fail on removed ids, stale md, dead probes
   python3 tools/ledger.py --render    rewrite docs/LEDGER.md (no Totals line; see --totals)
   python3 tools/ledger.py --totals    print status counts on demand (B304)
@@ -12,7 +12,6 @@ A done or partial row needs a probe (or nosrc:true for process rows): a regex th
 feature, the probe stops matching and --check fails, so features cannot vanish silently.
 """
 import json, re, subprocess, sys, glob, os
-from coord_checks import LEDGER_FILE_RE, next_ledger_ids as next_ids  # tools/ is on sys.path (script dir or coord.py's)
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DIR = os.path.join(ROOT, "docs", "ledger")
@@ -21,6 +20,14 @@ JS = os.path.join(ROOT, "docs", "LEDGER.json")
 MD = os.path.join(ROOT, "docs", "LEDGER.md")
 STATUS = ["done", "partial", "missing", "unverified", "closed"]
 OPEN = ["partial", "missing", "unverified"]
+LEDGER_FILE_RE = re.compile(r"(?:^|/)docs/ledger/([A-Za-z]+\d+[a-z]*)\.json$")
+
+
+def next_ids(taken, n=1, prefix="B"):
+    """The next n free ids above every id in `taken` (an id on an open branch counts as taken)."""
+    nums = [int(m.group(1)) for i in taken for m in [re.fullmatch(prefix + r"(\d+)[a-z]*", i)] if m]
+    start = max(nums, default=0)
+    return [f"{prefix}{start + k}" for k in range(1, n + 1)]
 
 
 def _sort_key(row_id):
@@ -58,7 +65,7 @@ def render(d):
         "# Feature ledger",
         "",
         "Generated from docs/ledger/*.json by tools/ledger.py. Do not edit by hand.",
-        "Rules: docs/DEV_WORKFLOW.md section 'Feature ledger'. Done rows stay forever for later audits.",
+        "Rules: CLAUDE.md. Done rows stay forever for later audits.",
         "",
     ]
     for g in d["groups"]:
@@ -108,8 +115,9 @@ def load_git_items(ref="origin/main"):
 
 
 def reserved_ids():
-    """Every ledger id that origin/main or an origin/t/* branch already has (a row file on the branch is a reservation)."""
-    refs = subprocess.run(["git", "for-each-ref", "--format=%(refname:short)", "refs/remotes/origin/t/", "refs/remotes/origin/main"],
+    """Every ledger id that origin/main, an origin/t/* or an origin/claude/* branch already has (a row file on the branch is a reservation)."""
+    refs = subprocess.run(["git", "for-each-ref", "--format=%(refname:short)", "refs/remotes/origin/t/", "refs/remotes/origin/claude/",
+                           "refs/remotes/origin/main"],
                           cwd=ROOT, capture_output=True, text=True).stdout.split()
     taken = set()
     for ref in refs:
@@ -169,7 +177,7 @@ def main(a):
     if "--check" in a:
         return check()
     if "--next" in a:
-        # B508: next free ids, counting origin/main and every origin/t/* branch, so parallel planner PRs do not collide.
+        # B508: next free ids, counting origin/main and every work branch, so parallel pull requests do not collide.
         n = int(a[a.index("--next") + 1]) if len(a) > a.index("--next") + 1 and a[a.index("--next") + 1].isdigit() else 1
         print(" ".join(next_ids(reserved_ids(), n)))
         return 0
