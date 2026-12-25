@@ -6,6 +6,24 @@ Claude plans the work and reviews your pull request. Your work counts as done on
 
 Each window uses its own folder (its own clone). Never share a folder between two windows.
 
+## A fresh clone (first ticket in a folder, or after a new clone)
+Run these once, in this order, from the clone's folder. Use the same versions CI uses (Pillow 11.3.0, numpy 2.2.6).
+1. `python -m pip install Pillow==11.3.0 numpy==2.2.6` (on Windows `py -3 -m pip install ...`).
+2. `python3 godot/map/bake_shapes.py`, then `python3 godot/map/bake_tint.py`. They write `godot/map/generated/`, which
+   the Godot import and the map tests read, so they come before the import.
+3. `godot --headless --path godot --import`. This rewrites a few tracked `.import` files (the font and the strings
+   file). Their changes are not yours: `git reset --hard` restores them, and you never commit them unless your ticket
+   names them.
+4. `dotnet build godot/LongCentury.csproj`. For the C# tests, `dotnet test sim/LongCentury.Tests --filter ...` as the
+   ticket says; on a cloud machine set `DOTNET_ROLL_FORWARD=Major`.
+Run Godot tests one at a time. They share one saves folder, so on a shared Windows PC set `APPDATA` to a folder inside
+this clone first (for example `set APPDATA=%CD%\.appdata`) and keep it there for the whole night.
+
+Git ignores some files this clone must see: `*.translation`, `godot/map/generated/`, `pr.md` and `comment.md`. New
+scripts need their `.uid` file and new pictures their `.import` file. If git ignores a file that is on your ticket's
+`Files:` line, add it with `git add -f <file>`. If a file you need is missing from `git status` after you change it,
+say so in your report and stop instead of guessing.
+
 ## One ticket, start to finish
 1. `git checkout main`, then `git pull origin main`. If `git status` shows unfinished changes, stop and report.
 2. `python3 tools/next_ticket.py --claim` (on Windows `py -3` also works). It claims a ticket for this window and
@@ -17,7 +35,7 @@ Each window uses its own folder (its own clone). Never share a folder between tw
 6. If a test still fails after one real fix, hand it to the `strong` subagent. If that fails too, comment
    `/blocked <the test and the error>` on the ticket and stop.
 7. Commit. Put `Closes #<number>`, `Ledger: <id>` and `Agent: opencode` at the end of the message.
-8. Check before pushing: every changed file is on the ticket's `Files:` line; no more than 300 added lines; new screen
+8. Check before pushing: every changed file is on the ticket's `Files:` line (use `git add -f` for an ignored one); no more than 300 added lines; new screen
    text is at the END of `godot/ui/strings.csv` and read with `tr()`; no nation-tag test such as `== "GBR"`.
 9. `git push -u origin <branch>`. Write the description to `pr.md` (do not commit it), then
    `gh api -X POST repos/PrinzKutlump/long-century/pulls -f title="..." -f base=main -f head=<branch> -F body=@pr.md`
@@ -58,7 +76,8 @@ follows the one-ticket steps above. There, "stop" or "stop and report" about a t
    `gh api -X POST repos/PrinzKutlump/long-century/issues/<number>/comments -F body=@comment.md`.
    Open no pull request for it. If you already pushed its branch, say so in the comment. If the comment fails, stop the night.
 5. After every ticket, done or blocked, clear this window's folder while still on the ticket's branch: check that
-   `git branch --show-current` prints that branch (if not, stop the night), then `git reset --hard`, `git clean -fd` and `git checkout main`.
+   `git branch --show-current` prints that branch (if not, stop the night), then `git reset --hard`, `git clean -fd` and `git checkout main`. The clean-up removes only untracked files that are
+   not ignored, so a new `.uid` or `.import` you did not commit is lost: commit it on the ticket first or report it.
    For a blocked ticket also `git branch -D <branch>`. Then go to step 1. Never build on another ticket's branch.
 6. Files of a claimed ticket or an open pull request stay taken; the picker skips them. Never work around that.
 7. Never widen access: no new hosts, secrets, other repositories or changes to OpenCode's permission settings. Work only

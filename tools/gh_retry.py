@@ -23,6 +23,8 @@ def run(cmd, data=None, **kw):
     text = json.dumps(data) if data is not None else kw.pop("input", None)
     kw.setdefault("capture_output", True)
     kw.setdefault("text", True)
+    kw.setdefault("encoding", "utf-8")  # Windows would otherwise decode as cp1252
+    kw.setdefault("errors", "replace")
     for wait in (*WAITS, None):
         r = subprocess.run(cmd, input=text, **kw)
         if r.returncode == 0 or wait is None or not transient(r.stderr):
