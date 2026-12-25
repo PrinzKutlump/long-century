@@ -120,8 +120,8 @@ public static partial class Military
         var location = Js.Str(army.Get("loc"));
         if (World.Map.Adj[location].Contains(next)) return LandEdgeTime(state, army, next);
 
-        var lane = World.Map.SeaAdj[location].FindIndex(edge => edge.To == next);
-        var months = lane >= 0 ? World.Map.SeaAdj[location][lane].M : 1.0;
+        var lane = state.SeaAdj[location].FindIndex(edge => edge.To == next);
+        var months = lane >= 0 ? state.SeaAdj[location][lane].M : 1.0;
         var path = BattleArray(army, "path");
         var lands = path.Count < 2 || path[1] is null || World.Map.Adj[next].Contains(Js.Str(path[1]));
         return months + (!Js.Truthy(army.Get("naval")) && lands &&

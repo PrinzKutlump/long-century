@@ -327,7 +327,7 @@ public static partial class Military
         {
             var id = Js.Str(province.Get("id"));
             if (!Js.Truthy(province.Get("sea")) || !Js.StrictEquals(province.Get("o"), tag) ||
-                !Js.StrictEquals(province.Get("ctl"), tag) || World.Map.SeaAdj[id].Count == 0) continue;
+                !Js.StrictEquals(province.Get("ctl"), tag) || state.SeaAdj[id].Count == 0) continue;
             var distance = World.Hypot(Num(province.Get("x")) - Num(capital.Get("x")), Num(province.Get("y")) - Num(capital.Get("y")));
             var score = Js.Or0(province.Get("port")) * 40 - distance / 6 + (province == capital ? 60 : 0);
             if (score <= bestScore) continue;

@@ -66,7 +66,7 @@ public static partial class Military
         var armies = BattleArray(state.G, "armies").Cast<JsObject>();
         string? best = null;
         var bestScore = -1e9;
-        foreach (var (port, _) in World.Map.SeaAdj[battlefield])
+        foreach (var (port, _) in state.SeaAdj[battlefield])
         {
             var province = Helpers.P(state, port)!;
             if (!Js.Truthy(province.Get("sea")) || Js.Truthy(province.Get("waste"))) continue;

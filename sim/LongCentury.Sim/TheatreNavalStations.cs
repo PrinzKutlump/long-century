@@ -80,7 +80,7 @@ public static partial class Theatre
         {
             if (!Js.Truthy(p.Get("sea")) || !Js.StrictEquals(p.Get("o"), tag) || !Js.StrictEquals(p.Get("ctl"), tag)) continue;
             var id = Js.Str(p.Get("id"));
-            if (World.Map.SeaAdj[id].Count == 0 || (!string.IsNullOrEmpty(region) && !Js.StrictEquals(SeaRegionValue(id), region))) continue;
+            if (state.SeaAdj[id].Count == 0 || (!string.IsNullOrEmpty(region) && !Js.StrictEquals(SeaRegionValue(id), region))) continue;
             if (Js.Truthy(strength) && AllArmies(state).Cast<JsObject>().Any(enemy =>
                 Location(enemy) == id && Js.Truthy(enemy.Get("naval")) && War.Hostile(state, tag, ArmyTag(enemy)) &&
                 ArmyUnits(enemy).Cast<JsObject>().Any(IsWarship) && ArmyStrength(state, enemy) > strength * .6)) continue;
@@ -101,7 +101,7 @@ public static partial class Theatre
         foreach (var p in state.PList)
         {
             var id = Js.Str(p.Get("id"));
-            if (!Js.Truthy(p.Get("sea")) || !Js.StrictEquals(SeaRegionValue(id), region) || World.Map.SeaAdj[id].Count == 0) continue;
+            if (!Js.Truthy(p.Get("sea")) || !Js.StrictEquals(SeaRegionValue(id), region) || state.SeaAdj[id].Count == 0) continue;
             var controller = Js.Truthy(p.Get("ctl")) ? Js.Str(p.Get("ctl")) : "";
             var score = (Military.FriendlyLand(state, tag, controller) ? 1e6 : 0) + Js.Num(p.Get("pop"));
             if (!(score > bestScore)) continue;

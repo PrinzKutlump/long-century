@@ -64,7 +64,7 @@ public static partial class Military
             if (!landOnly && Js.Truthy(Helpers.P(state, current)!.Get("sea")) &&
                 (naval || ignoreCapacity || embarked || PortCapacity(armies, tag, current, army) >= units - .01))
             {
-                foreach (var (next, months) in World.Map.SeaAdj[current])
+                foreach (var (next, months) in state.SeaAdj[current])
                     Visit(next, months * (naval ? .8 : 1.2));
             }
 
@@ -250,7 +250,7 @@ public static partial class Military
             var province = Helpers.P(state, current.Province)!;
             var controller = province["ctl"] as string;
             if (!string.IsNullOrEmpty(controller) && FriendlyLand(state, tag, controller)) return snapshot.Hops[key] = current.Hops;
-            if (coast is null && Js.Truthy(province.Get("sea")) && World.Map.SeaAdj[current.Province].Count > 0 &&
+            if (coast is null && Js.Truthy(province.Get("sea")) && state.SeaAdj[current.Province].Count > 0 &&
                 !HostileSupplyPosition(state, tag, snapshot.NavalAt, current.Province))
                 coast = current.Hops;
             foreach (var next in World.Map.Adj[current.Province])

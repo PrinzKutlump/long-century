@@ -17,7 +17,7 @@ public static partial class Diplomacy
         {
             var from = Js.Str(home.Get("id"));
             return (land && World.Map.Adj[from].Contains(id)) ||
-                (sea && Js.Truthy(province.Get("sea")) && Js.Truthy(home.Get("sea")) && World.Map.SeaAdj[from].Any(edge => edge.To == id));
+                (sea && Js.Truthy(province.Get("sea")) && Js.Truthy(home.Get("sea")) && state.SeaAdj[from].Any(edge => edge.To == id));
         });
 
     public static List<JsObject> Claims(State state, JsObject country)
