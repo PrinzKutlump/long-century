@@ -173,6 +173,9 @@ public static partial class Diplomacy
         return results;
     }
 
+    /// <summary>Months after a war starts in which an attacker refuses white peace unless it is losing.</summary>
+    public const int EarlyPeaceRefusalMonths = 12;
+
     public static JsObject OfferPeace(State state, JsObject war, string kind, IEnumerable<string>? keys = null)
     {
         var need = Number(WarGoal(war), "ws");
@@ -192,7 +195,13 @@ public static partial class Diplomacy
                 var effects = ApplyPeaceDeal(state, war, side, selection);
                 return Success("Peace is signed" + (effects.Count > 0 ? ": " + string.Join(", ", effects) : "") + ".");
             case "white":
-                if (!((side == 1 ? score : -score) > -10 || Number(state.G, "t") - Number(war, "start") > 24))
+                // Any attacker, player or computer, refuses an early white peace unless it is losing.
+                var receiverSide = 3 - side;
+                var receiverScore = receiverSide == 1 ? score : -score;
+                var warAge = Number(state.G, "t") - Number(war, "start");
+                if (receiverSide == 1 && warAge < EarlyPeaceRefusalMonths && receiverScore > -10)
+                    return Refusal("The attacker refuses peace in the first 12 months of a war unless it is losing.");
+                if (!((side == 1 ? score : -score) > -10 || warAge > 24))
                     return Refusal("They think they are winning.");
                 EndWar(state, war, "white");
                 return Success("Peace is made on the old borders.");
