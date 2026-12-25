@@ -138,7 +138,7 @@ public static class Objectives
             }
 
         if (!Js.Truthy(o.Get("civ0")))
-            Add("h_civ", Js.Truthy(c.Get("civ")) ? 1 : (Clamp01(lit / .18) + Clamp01(techs / 10)) / 2 * .95, 18, techs, 10);
+            Add("h_civ", Js.Truthy(c.Get("civ")) ? 1 : (Clamp01(lit / .18) + Clamp01(techs / 10.0)) / 2 * .95, 18, techs, 10);
         if (!rows.Any(row => row.Id == "h_hold"))
             Add("h_hold", Hold("h_hold"), 10, kept, ids.Count, kept == ids.Count, HeldOf("h_hold"));
         if (Js.Truthy(c.Get("civ")) && !rows.Any(row => row.Kind is "unify" or "abolish" or "expand"))
