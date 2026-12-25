@@ -3,6 +3,6 @@
  "ask": "JR4: Rename data/export to data/game and own it (#1637)",
  "status": "done",
  "note": "data/export renamed to data/game, hand-edited; tools/check_game_data.py runs in quick.yml (#1637)",
- "probe": "tools/check_game_data.py::def check_world",
- "done": "2026-12-25"
+ "done": "2026-12-25",
+ "nosrc": true
 }
