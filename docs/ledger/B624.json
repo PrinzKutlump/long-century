@@ -1,6 +1,6 @@
 {
  "id": "B624",
- "ask": "No campaign can be lost: each campaign keeps its own autosaves, and a damaged save falls back to its spare",
+ "ask": "Leave the 13 unused static libraries (57 MB) out of the Android APK (C6 follow-up)",
  "status": "unverified",
- "note": "from 25 Dec 2026 audit plan C11, #2190"
+ "note": "from performance.md section 7"
 }

@@ -42,6 +42,7 @@ var _confirm_button := Button.new()
 var _undo_button := Button.new()
 var _clear_button := Button.new()
 var _works_button := Button.new()
+var _actions := HFlowContainer.new()
 
 
 func _ready() -> void:
@@ -49,6 +50,8 @@ func _ready() -> void:
 		label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		add_child(label)
 	_add_project_picker()
+	# The action buttons wrap onto a second row so the panel still fits 640x360 at 125% text.
+	add_child(_actions)
 	_add_button(_review_button, "Review orders", review_selection)
 	_add_button(_confirm_button, "Confirm orders", confirm_review)
 	_add_button(_undo_button, "Undo all queued", undo_queued)
@@ -260,7 +263,7 @@ func _add_button(button: Button, caption: String, action: Callable) -> void:
 	button.custom_minimum_size.y = 44
 	button.text = caption
 	button.pressed.connect(action)
-	add_child(button)
+	_actions.add_child(button)
 
 
 func _live_preview(project: String, provinces: Array[String]) -> Dictionary:

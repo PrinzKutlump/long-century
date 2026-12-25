@@ -1,7 +1,4 @@
 # Godot headless tests that fail on main (checked on GitHub, 23 Dec 2026, run 51383339032).
 # tools/run_godot_tests.sh fails the job only for a test NOT listed here.
+# Empty since the C8 job (25 Dec 2026): build_mode, cheat and new_game_host were fixed, title_settings passed.
 # Remove a name once its test passes; add a name only with a reason in the PR.
-build_mode_test.gd
-cheat_test.gd
-new_game_host_test.gd
-title_settings_test.gd

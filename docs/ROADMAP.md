@@ -50,7 +50,7 @@ A ticket here is done only when a player can reach the feature in the running ga
 
 Built and working in the **JS reference** on `main` (frozen 5 Dec 2026; this is what Godot must match): 62 playable nations (77 with dormant ones) from January 1836 to 1936, one month per turn, on a 184-province map; same rules for every nation; economy with production, markets, trade, railways, debt and default; society, research, modernisation programmes (Tanzimat); politics and reforms; theatre war with infantry, cavalry and artillery, mobilisation, generals, supply; naval interception and blockade; 104 events and 79 dispatches; Build mode and the Works board; autosave and save slots in IndexedDB; flags for every nation; the £100 million cheat; era sound cues; a web build (JS reference only); the coordination system (board, claims, ledger checks).
 
-In Godot nothing is built yet (G1 starts with GD1). Biggest gaps beyond the port: a dynamic graphics-chip map, a modern UI, an installable Android app tested on the owner's phone, the true-Earth map, the game-theory evaluator, most of the Ottoman-game features, demography, the history ledger, art and music, and the release path.
+In Godot the Night atlas design is on main (PR 2179), and test APKs are built from main by the `Godot Android` run. Phone testing has started; see docs/PHONE_TEST_PLAYABLE.md. Biggest gaps beyond the port: a dynamic graphics-chip map, a modern UI, an installable Android app tested on the owner's phone, the true-Earth map, the game-theory evaluator, most of the Ottoman-game features, demography, the history ledger, art and music, and the release path.
 
 ## 2. Wave order (MASTER_PLAN v3.1 §3, owner 1 Dec 2026, B88)
 

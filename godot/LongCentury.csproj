@@ -7,4 +7,12 @@
     <ProjectReference Include="../sim/LongCentury.Sim/LongCentury.Sim.csproj" />
     <EmbeddedResource Include="app/campaign-1836.json.gz" LogicalName="Campaign1836" />
   </ItemGroup>
+  <!-- The Android build copies 13 Mono static libraries (*.a, 57 MB) into the APK. The app never loads them. -->
+  <Target Name="LeaveOutStaticLibraries" AfterTargets="Build;Publish" Condition="'$(OutDir)' != ''">
+    <ItemGroup>
+      <StaticLibraryFiles Include="$(OutDir)**/*.a" />
+      <StaticLibraryFiles Include="$(PublishDir)**/*.a" Condition="'$(PublishDir)' != ''" />
+    </ItemGroup>
+    <Delete Files="@(StaticLibraryFiles)" ContinueOnError="true" />
+  </Target>
 </Project>
