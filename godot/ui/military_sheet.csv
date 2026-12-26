@@ -51,7 +51,7 @@ ARMY_WARSHIPS,Warships
 ARMY_TRANSPORTS,Transports
 ARMY_STATIONS,Seas with a fleet
 ARMY_BLOCKADE,Blockade on us
-ARMY_NAVY_NOTE,Fleets sail by themselves. Choosing their sea missions is not in this version yet.
+ARMY_NAVY_NOTE,Fleets sail by themselves. You cannot choose their sea missions.
 ARMY_ON_ORDER,Being raised · %d
 ARMY_MATERIALS,%d materials to come
 ARMY_RAISED_AT,Raised at %s

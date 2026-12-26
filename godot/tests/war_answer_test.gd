@@ -60,7 +60,8 @@ func _check_answer(host: Node, target: Vector2i, text_scale: float) -> void:
 	await _tap(war, "Offer")
 	var title := war.find_child("WarName", true, false) as Label
 	var answer := war.find_child("Numbers", true, false) as Label
-	var notice := shell.find_child("OrderNotice", true, false) as Label
+	var notice_node := shell.find_child("OrderNotice", true, false)
+	var notice := (notice_node.find_child("Words", true, false) if notice_node != null and notice_node.find_child("Words", true, false) != null else notice_node) as Label
 	_expect(title != null and title.text == tr("WAR_REFUSED"), context + ": title is not WAR_REFUSED")
 	_expect(answer != null and answer.text != "", context + ": no answer text")
 	_expect(notice != null and answer != null and notice.text == answer.text,
