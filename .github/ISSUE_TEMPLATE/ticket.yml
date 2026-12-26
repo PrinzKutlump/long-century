@@ -57,6 +57,13 @@ body:
       description: One or two sentences. What changes for the player, and why.
     validations:
       required: true
+  - type: textarea
+    id: choice_check
+    attributes:
+      label: Choice check
+      description: What the player gains and what the player gives up. Write "none" when no rule or table changes.
+    validations:
+      required: true
   - type: input
     id: plan_section
     attributes:

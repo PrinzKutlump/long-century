@@ -10,10 +10,45 @@ const NUDGES: Array[Vector2] = [Vector2.ZERO, Vector2(-28, 0), Vector2(28, 0), V
 var _capitals: Array[Dictionary] = []  # {point, shape, slot}
 var _zoom := 1.0
 var _fit := 1.0
+var texture: ImageTexture
 var picker: RefCounted
 var land: Node2D
 var units: Node2D
 var buildings: Node2D
+
+
+func _init() -> void:
+	texture = _make_texture()
+	texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
+
+
+func _make_texture() -> ImageTexture:
+	var image := Image.create(64, 64, false, Image.FORMAT_RGBA8)
+	image.fill(Color(0, 0, 0, 0))
+	var star := PackedVector2Array()
+	for index in 10:
+		var reach := 28.0 * (1.0 if index % 2 == 0 else 0.45)
+		star.append(Vector2(32, 32) + Vector2.from_angle(TAU * index / 10.0 - PI / 2.0) * reach)
+	for y in 64:
+		for x in 64:
+			var point := Vector2(x + 0.5, y + 0.5)
+			if _near_outline(point, star, 2.0):
+				image.set_pixel(x, y, LOOK.COUNTER_EDGE_DARK)
+			elif Geometry2D.is_point_in_polygon(point, star):
+				image.set_pixel(x, y, LOOK.STAR)
+	image.generate_mipmaps()
+	return ImageTexture.create_from_image(image)
+
+
+func _near_outline(point: Vector2, star: PackedVector2Array, width: float) -> bool:
+	for index in star.size():
+		var a := star[index]
+		var b := star[(index + 1) % star.size()]
+		var ab := b - a
+		var along := clampf((point - a).dot(ab) / ab.length_squared(), 0.0, 1.0)
+		if point.distance_to(a + ab * along) <= width:
+			return true
+	return false
 
 
 func setup(capitals: Dictionary, slots: Dictionary) -> void:
@@ -57,14 +92,7 @@ func spots() -> Array[Vector2]:
 
 
 func _draw() -> void:
-	var star := PackedVector2Array()
-	for index in 10:
-		var reach := LOOK.STAR_RADIUS * (1.0 if index % 2 == 0 else 0.45)
-		star.append(Vector2.from_angle(TAU * index / 10.0 - PI / 2.0) * reach)
-	var edge := star.duplicate()
-	edge.append(star[0])
+	var side := LOOK.STAR_RADIUS * 2.0 * 32.0 / 28.0 / _zoom
 	for at: Vector2 in spots():
-		# Draw in screen pixels: the parent's zoom is cancelled here.
-		draw_set_transform(at / _zoom, 0.0, Vector2.ONE / _zoom)
-		draw_colored_polygon(star, LOOK.STAR)
-		draw_polyline(edge, LOOK.COUNTER_EDGE_DARK, 1.0, true)
+		var rect := Rect2(at / _zoom - Vector2.ONE * side * 0.5, Vector2.ONE * side)
+		draw_texture_rect(texture, rect, false)

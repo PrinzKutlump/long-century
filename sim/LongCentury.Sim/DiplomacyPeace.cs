@@ -176,16 +176,45 @@ public static partial class Diplomacy
     /// <summary>Months after a war starts in which an attacker refuses white peace unless it is losing.</summary>
     public const int EarlyPeaceRefusalMonths = 12;
 
-    public static JsObject OfferPeace(State state, JsObject war, string kind, IEnumerable<string>? keys = null)
+    /// <summary>
+    /// The attacker's "enforce" answer: null when the enemy would take it, else today's refusal text. Read-only; the view
+    /// may call it (it never ends a war).
+    /// </summary>
+    public static string? EnforceRefusal(State state, JsObject war)
     {
         var need = Number(WarGoal(war), "ws");
-        var side = List(war, "att").Contains(state.G.Get("player")) ? 1 : 2;
         var score = Number(war, "ws");
+        return !(score >= need)
+            ? FormattableString.Invariant($"They refuse: we need war score {need}, we have {Helpers.Round(score)}.")
+            : null;
+    }
+
+    /// <summary>
+    /// The "white" answer for the side offering (1 attacker, 2 defender): null when the enemy would take it, else today's
+    /// refusal text. Any attacker, player or computer, refuses an early white peace unless it is losing. Read-only; the
+    /// view may call it (it never ends a war).
+    /// </summary>
+    public static string? WhitePeaceRefusal(State state, JsObject war, int side)
+    {
+        var score = Number(war, "ws");
+        var receiverSide = 3 - side;
+        var receiverScore = receiverSide == 1 ? score : -score;
+        var warAge = Number(state.G, "t") - Number(war, "start");
+        if (receiverSide == 1 && warAge < EarlyPeaceRefusalMonths && receiverScore > -10)
+            return "The attacker refuses peace in the first 12 months of a war unless it is losing.";
+        if (!((side == 1 ? score : -score) > -10 || warAge > 24))
+            return "They think they are winning.";
+        return null;
+    }
+
+    public static JsObject OfferPeace(State state, JsObject war, string kind, IEnumerable<string>? keys = null)
+    {
+        var side = List(war, "att").Contains(state.G.Get("player")) ? 1 : 2;
         switch (kind)
         {
             case "enforce" when side == 1:
-                if (!(score >= need))
-                    return Refusal(FormattableString.Invariant($"They refuse: we need war score {need}, we have {Helpers.Round(score)}."));
+                var enforceRefusal = EnforceRefusal(state, war);
+                if (enforceRefusal is not null) return Refusal(enforceRefusal);
                 EndWar(state, war, "att");
                 return Success("They accept our terms.");
             case "deal":
@@ -195,14 +224,8 @@ public static partial class Diplomacy
                 var effects = ApplyPeaceDeal(state, war, side, selection);
                 return Success("Peace is signed" + (effects.Count > 0 ? ": " + string.Join(", ", effects) : "") + ".");
             case "white":
-                // Any attacker, player or computer, refuses an early white peace unless it is losing.
-                var receiverSide = 3 - side;
-                var receiverScore = receiverSide == 1 ? score : -score;
-                var warAge = Number(state.G, "t") - Number(war, "start");
-                if (receiverSide == 1 && warAge < EarlyPeaceRefusalMonths && receiverScore > -10)
-                    return Refusal("The attacker refuses peace in the first 12 months of a war unless it is losing.");
-                if (!((side == 1 ? score : -score) > -10 || warAge > 24))
-                    return Refusal("They think they are winning.");
+                var whiteRefusal = WhitePeaceRefusal(state, war, side);
+                if (whiteRefusal is not null) return Refusal(whiteRefusal);
                 EndWar(state, war, "white");
                 return Success("Peace is made on the old borders.");
             case "concede":

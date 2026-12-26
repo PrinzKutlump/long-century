@@ -130,7 +130,7 @@ def last_claim(issue_no):
 
 
 def branch_age(branch):
-    r = gh_retry.run(["gh", "api", f"repos/{REPO}/branches/{branch}"], capture_output=True, text=True)
+    r = gh_retry.run(["gh", "api", f"repos/{REPO}/branches/{branch}"], capture_output=True, text=True, encoding="utf-8")
     if r.returncode:
         return None
     return age_days(json.loads(r.stdout)["commit"]["commit"]["committer"]["date"])
@@ -553,7 +553,7 @@ def cmd_audit():
         print(f"GAP ticket #{t['number']} has no `Plan: <system> > <feature> · phase <n>` line")
     repomap_rc = subprocess.run(
         [sys.executable, os.path.join(ROOT, "tools", "repomap.py"), "--check"],
-        capture_output=True, text=True,
+        capture_output=True, text=True, encoding="utf-8",
     ).returncode
     if repomap_rc:
         print("GAP docs/REPOMAP.md is missing or stale (run: python3 tools/repomap.py)")
