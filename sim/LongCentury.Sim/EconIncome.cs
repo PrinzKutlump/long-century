@@ -520,7 +520,7 @@ public static class EconIncome
                 if (people > 0)
                     foreach (var q in households) q["cash"] = Num(q.Get("cash")) + relief * Num(q.Get("n")) / people;
             }
-            var interest = MoneyRules.Interest(state, c);
+            var interest = MoneyRules.PayInterest(state, c, provinces);
             var stat = Obj(c, "stat");
             var companyBudget = !warm && companyOwners.Contains(tag) ? LandRevenue.CompanyBudget(state, c) : 0;
             var inc = taxes + Num(stat.Get("tariffs")) - companyBudget;

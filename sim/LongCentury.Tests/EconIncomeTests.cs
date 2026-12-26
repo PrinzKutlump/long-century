@@ -143,7 +143,9 @@ public sealed class EconIncomeTests
         Assert.Equal(14.4, Js.Num(farmers.Get("cash")), 10);
         Assert.Equal(4.0, Js.Num(aristocrats.Get("inc")), 10);
         Assert.Equal(1.2, Js.Num(aristocrats.Get("_tax")), 10);
-        Assert.Equal(2.8, Js.Num(aristocrats.Get("cash")), 10);
+        // P3 (#2243): the only middle or rich pop also gets the whole month's interest on the 500 debt, on top of 4.0 - 1.2.
+        const double interest = 500 * (.03 + .012 * (500.0 / 1200) + .004 * (500.0 / 1200) * (500.0 / 1200)) / 12;
+        Assert.Equal(2.8 + interest, Js.Num(aristocrats.Get("cash")), 10);
         var stat = (JsObject)world.Country["stat"]!;
         var n = (JsObject)stat["N"]!;
         Assert.Equal(100.0, Js.Num(n.Get("FAR")), 10);
@@ -174,6 +176,48 @@ public sealed class EconIncomeTests
         Assert.Equal(0.0, Js.Num(country.Get("debt")), 10);
         Assert.Equal(0.25, Js.Num(((JsObject)country["eff"]!).Get("tax")), 10);
         Assert.Equal(0.4, Js.Num(((JsObject)country["eff"]!).Get("admin")), 10);
+    }
+
+    /// <summary>P3 (#2243): the same month with and without debt; only interest may differ, and it only changes hands.</summary>
+    [Theory]
+    [InlineData(false, 1000)]
+    [InlineData(true, 1000)]
+    [InlineData(false, 0)] // the state borrows to pay the interest
+    [InlineData(true, 0)]
+    public void InterestMovesFromTheTreasuryToTheHoldersAndNoMoneyIsLost(bool bonded, double treasury)
+    {
+        World Month(double debt)
+        {
+            var world = Fixture(treasury, debt, 10, ("FAR", 100), ("ARI", 50), ("CLK", 150));
+            if (bonded) Money.SeedHomeBonds(world.State);
+            Run(world);
+            return world;
+        }
+        static double Cash(World w, string type) => Js.Num(Pop(w, type).Get("cash"));
+        // Treasury less debt, so that borrowing or repaying does not count as a gain or a loss.
+        static double State(World w) => Js.Num(w.Country.Get("tr")) - Js.Num(w.Country.Get("debt"));
+        World free = Month(0), owing = Month(400);
+        var interest = Js.Num(((JsObject)owing.Country["stat"]!).Get("interest"));
+        Assert.True(interest > 0);
+        var lost = State(free) - (State(owing) + 400);
+        double aristocrats = Cash(owing, "ARI") - Cash(free, "ARI"), clerks = Cash(owing, "CLK") - Cash(free, "CLK");
+        Assert.Equal(interest, lost, 9);
+        Assert.Equal(lost, aristocrats + clerks, 9);
+        Assert.Equal(interest / 4, aristocrats, 9); // 50 of the 200 holders
+        Assert.Equal(Cash(free, "FAR"), Cash(owing, "FAR"), 10); // the poor get nothing
+    }
+
+    [Theory]
+    [InlineData(false)]
+    [InlineData(true)]
+    public void InterestIsNotChargedWhenNobodyHoldsTheDebt(bool bonded)
+    {
+        var world = Fixture(1000, 500, 10, ("FAR", 100));
+        if (bonded) Money.SeedHomeBonds(world.State);
+        Run(world);
+        var stat = (JsObject)world.Country["stat"]!;
+        Assert.Equal(0.0, Js.Num(stat.Get("interest")), 10);
+        Assert.Equal(1000 + Js.Num(stat.Get("inc")), Js.Num(world.Country.Get("tr")) + 500, 10); // only the 500 repaid left
     }
 
     [Fact]

@@ -81,6 +81,25 @@ public static class MoneyRules
         return Money.BondInterest(c) + Money.DebtInterest(state, c);
     }
 
+    /// <summary>
+    /// Pays the month's interest to the nation's own middle and rich households (s above 0), by head, and returns what they
+    /// got; the caller takes exactly that from the treasury. Debt so moves money from taxpayers to lenders. Bonded and
+    /// unbonded debt follow this one rule. With no such household there is no lender to pay, so nothing is charged.
+    /// Every bond is a home bond today; a bond with a foreign creditor would need its own payee here.
+    /// </summary>
+    public static double PayInterest(State state, JsObject c, IEnumerable<JsObject> provinces)
+    {
+        var interest = Interest(state, c);
+        if (!(interest > 0)) return 0;
+        var types = (JsObject)Tables.Get("PTYPES");
+        var holders = provinces.SelectMany(p => ((List<object?>)p["pops"]!).Cast<JsObject>())
+            .Where(q => Js.Num(((JsObject)types[Js.Str(q.Get("t"))]!).Get("s")) > 0 && Js.Or0(q.Get("n")) > 0).ToList();
+        var people = holders.Sum(q => Js.Num(q.Get("n")));
+        if (!(people > 0)) return 0;
+        foreach (var q in holders) q["cash"] = Js.Or0(q.Get("cash")) + interest * (Js.Num(q.Get("n")) / people);
+        return interest;
+    }
+
     // ---- bankruptcy ----
 
     public static bool Broke(State state, JsObject c) => Js.Or0(c.Get("brokeUntil")) > state.T;
