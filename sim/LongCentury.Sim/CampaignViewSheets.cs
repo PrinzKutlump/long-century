@@ -72,11 +72,32 @@ internal static class CampaignViewSheets
     private static JsObject ResearchBlock(State state, JsObject country)
     {
         var known = country.Get("tech") as JsObject;
-        var techs = new List<object?>();
+        var rows = new List<JsObject>();
         foreach (var tech in Tables.List("TECHS"))
+            if (tech is JsObject row) rows.Add(row);
+        var names = new Dictionary<string, string>(StringComparer.Ordinal);
+        foreach (var row in rows) names[Js.Str(row.Get("id"))] = Js.Str(row.Get("n"));
+        var current = country.Get("res") as string;
+        var queue = country.Get("resQ") as List<object?> ?? new List<object?>();
+        var points = country.Get("stat") is JsObject ? Research.Points(state, country) : 0;
+        JsObject? currentTech = null;
+        var techs = new List<object?>();
+        foreach (var row in rows)
         {
-            if (tech is not JsObject row) continue;
             var id = Js.Str(row.Get("id"));
+            if (id == current) currentTech = row;
+            var isKnown = known?.Get(id) is not (null or JsUndefined);
+            var missing = new List<object?>();
+            if (!isKnown)
+            {
+                var pre = row.Get("pre") is List<object?> list ? list.Cast<string>() : Enumerable.Empty<string>();
+                foreach (var parent in pre.Concat(TechPrereqs.Of(id)).Distinct())
+                    if (!Js.Truthy(known?.Get(parent))) missing.Add(names.GetValueOrDefault(parent, parent));
+            }
+            var rest = queue.Where(item => !Js.StrictEquals(item, id)).Cast<string>();
+            var ready = id != current
+                && Research.Ready(state, country, id, Array.Empty<string>())
+                && Research.ChainOk(state, country, id, rest);
             techs.Add(new JsObject
             {
                 ["id"] = id,
@@ -85,15 +106,26 @@ internal static class CampaignViewSheets
                 ["year"] = row.Get("y"),
                 ["base"] = row.Get("c"),
                 ["fx"] = Clone(row.Get("fx")),
-                ["known"] = known?.Get(id) is not (null or JsUndefined),
+                ["known"] = isKnown,
                 ["available"] = Research.Available(state, country, row),
                 ["cost"] = Research.Cost(state, country, row),
+                ["ready"] = ready,
+                ["missing"] = missing,
             });
+        }
+        double? left = null;
+        if (currentTech != null && points > 0)
+        {
+            var cost = Research.Cost(state, country, currentTech);
+            var have = Js.Num(country.Get("rp"));
+            left = Math.Max(1, Math.Ceiling((cost - have) / points));
         }
         return new JsObject
         {
             ["pick"] = Research.Pick(state, country),
             ["techs"] = techs,
+            ["points"] = points,
+            ["left"] = left,
         };
     }
 

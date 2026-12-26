@@ -45,7 +45,7 @@ public sealed class CampaignViewSheetsTests(ITestOutputHelper output)
         Assert.Equal(before, state.CoreText());
 
         var fixture = Fixture();
-        foreach (var name in new[] { "politics", "research", "construction", "military" })
+        foreach (var name in new[] { "politics", "construction", "military" })
         {
             var expected = Assert.IsType<JsObject>(fixture[name]);
             var actual = Assert.IsType<JsObject>(view![name]);
@@ -59,11 +59,134 @@ public sealed class CampaignViewSheetsTests(ITestOutputHelper output)
 
         var research = Assert.IsType<JsObject>(view["research"]);
         var fixtureResearch = Assert.IsType<JsObject>(fixture["research"]);
+        Assert.All(fixtureResearch.Keys, key => Assert.True(research.ContainsKey(key), key));
         var techs = Assert.IsType<List<object?>>(research["techs"]);
         var fixtureTechs = Assert.IsType<List<object?>>(fixtureResearch["techs"]);
         Assert.NotEmpty(techs);
-        Assert.Equal(Assert.IsType<JsObject>(fixtureTechs[0]).Keys.ToArray(),
-            Assert.IsType<JsObject>(techs[0]).Keys.ToArray());
+        Assert.All(Assert.IsType<JsObject>(fixtureTechs[0]).Keys,
+            key => Assert.True(Assert.IsType<JsObject>(techs[0]).ContainsKey(key), key));
+    }
+
+    [Fact]
+    public void ResearchReadyMatchesOrderInThreeStates()
+    {
+        var states = new List<State>();
+        var idle = State.NewGame(7, "OTT");
+        states.Add(idle);
+        var running = State.NewGame(7, "OTT");
+        var runningCountry = Helpers.C(running, "OTT")!;
+        var rows = Tables.List("TECHS").Cast<JsObject>().ToList();
+        var byId = rows.ToDictionary(r => Js.Str(r.Get("id")), r => r);
+        var known = (JsObject)runningCountry["tech"]!;
+        var pair = new List<string>();
+        foreach (var second in rows)
+        {
+            var secondId = Js.Str(second.Get("id"));
+            if (Js.Truthy(known.Get(secondId)) || !Research.Available(running, runningCountry, second)) continue;
+            foreach (var parent in TechPrereqs.Of(secondId))
+            {
+                if (Js.Truthy(known.Get(parent)) || !byId.TryGetValue(parent, out var parentRow)
+                    || !Research.Available(running, runningCountry, parentRow)) continue;
+                if (Research.Ready(running, runningCountry, parent, Array.Empty<string>())
+                    && Research.Ready(running, runningCountry, secondId, new[] { parent }))
+                {
+                    pair = [parent, secondId];
+                    break;
+                }
+            }
+            if (pair.Count == 2) break;
+        }
+        Assert.Equal(2, pair.Count);
+        var current = rows.Select(r => Js.Str(r.Get("id")))
+            .First(id => id != pair[0] && id != pair[1] && !Js.Truthy(known.Get(id)));
+        runningCountry["res"] = current;
+        runningCountry["resQ"] = new List<object?> { pair[0], pair[1] };
+        states.Add(running);
+        var later = State.NewGame(7, "OTT");
+        later.G["t"] = 288.0;
+        states.Add(later);
+        foreach (var state in states)
+        {
+            var before = state.CoreText();
+            var country = Helpers.C(state, "OTT")!;
+            var research = Assert.IsType<JsObject>(new CommandBridge(state).View()!["research"]);
+            Assert.Equal(before, state.CoreText());
+            var techs = Assert.IsType<List<object?>>(research["techs"]).Cast<JsObject>().ToList();
+            var readyCount = 0;
+            foreach (var row in techs)
+            {
+                var id = Js.Str(row["id"]);
+                var savedRes = country["res"];
+                var savedQueue = country["resQ"];
+                var order = Research.Order(state, country, new JsObject { ["tech"] = id }, true);
+                var ok = Js.Truthy(order.Get("ok"));
+                country["res"] = savedRes;
+                country["resQ"] = savedQueue;
+                Assert.Equal(ok, Assert.IsType<bool>(row["ready"]));
+                if (!ok) continue;
+                readyCount++;
+                Assert.Empty(Assert.IsType<List<object?>>(row["missing"]));
+            }
+            Assert.True(readyCount > 0, $"state {states.IndexOf(state)} has no ready study");
+            Assert.True(readyCount < techs.Count, $"state {states.IndexOf(state)} has all studies ready");
+        }
+    }
+
+    [Fact]
+    public void ResearchMissingListsUnknownParentName()
+    {
+        var state = State.NewGame(7, "OTT");
+        var country = Helpers.C(state, "OTT")!;
+        var known = (JsObject)country["tech"]!;
+        var preview = (JsObject)new CommandBridge(state).View()!["research"]!;
+        var rows = Assert.IsType<List<object?>>(preview["techs"]).Cast<JsObject>().ToList();
+        var names = Tables.List("TECHS").Cast<JsObject>()
+            .ToDictionary(r => Js.Str(r.Get("id")), r => r.Get("n"));
+        var found = false;
+        foreach (var row in rows)
+        {
+            var id = Js.Str(row["id"]);
+            if (Js.Truthy(known.Get(id)))
+            {
+                Assert.Empty(Assert.IsType<List<object?>>(row["missing"]));
+                continue;
+            }
+            var needed = TechPrereqs.Of(id).Where(p => !Js.Truthy(known.Get(p))).ToList();
+            if (needed.Count != 1) continue;
+            Assert.Equal(new List<object?> { names[needed[0]] },
+                Assert.IsType<List<object?>>(row["missing"]));
+            found = true;
+            break;
+        }
+        Assert.True(found, "no study with one unknown parent");
+    }
+
+    [Fact]
+    public void ResearchLeftMatchesRealMonths()
+    {
+        var idle = State.NewGame(7, "OTT");
+        var idleResearch = Assert.IsType<JsObject>(new CommandBridge(idle).View()!["research"]);
+        Assert.Null(idleResearch["left"]);
+        var state = State.NewGame(7, "OTT");
+        var country = Helpers.C(state, "OTT")!;
+        var known = (JsObject)country["tech"]!;
+        var row = Tables.List("TECHS").Cast<JsObject>().First(r =>
+            !Js.Truthy(known.Get(Js.Str(r.Get("id"))))
+            && Research.Ready(state, country, Js.Str(r.Get("id")), Array.Empty<string>()));
+        var current = Js.Str(row.Get("id"));
+        country["res"] = current;
+        country["resQ"] = new List<object?>();
+        var first = (JsObject)new CommandBridge(state).View()!["research"]!;
+        var points = Assert.IsType<double>(first["points"]);
+        Assert.True(points > 0);
+        country["rp"] = Research.Cost(state, country, row) - points * 2.5;
+        var research = Assert.IsType<JsObject>(new CommandBridge(state).View()!["research"]);
+        var left = Assert.IsType<double>(research["left"]);
+        Assert.Equal(3.0, left);
+        for (var i = 0; i < (int)left - 1; i++) Research.Month(state);
+        Assert.False(Js.Truthy(known.Get(current)), "study finished before left months");
+        Research.Month(state);
+        Assert.True(Js.Truthy(known.Get(current)), "study unfinished after left months");
     }
 
     [Fact]
