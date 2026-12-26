@@ -21,6 +21,7 @@ func _run() -> void:
 			await _check(view, size, font_size)
 	await _check_formed(view)
 	await _check_bridge(view)
+	await _check_taxes_by_touch(view)
 	print("Nation sheet: %d failures" % _failures)
 	quit(0 if _failures == 0 else 1)
 
@@ -136,7 +137,7 @@ func _check_bridge(fixture: Dictionary) -> void:
 	_expect(sheet.find_child("BudgetEditsUnavailable", true, false) == null, "Budget edits are routed through the bridge (PLAY4c)")
 	var default_button: Button = sheet.find_child("DefaultDebt", true, false)
 	_expect(default_button != null and default_button.disabled, "Default is disabled")
-	_expect(_row_matches(sheet, "DefaultDebtReason", "Defaulting on the debt has no campaign order yet."),
+	_expect(_row_matches(sheet, "DefaultDebtReason", "Defaulting on the debt is not possible in this version."),
 		"Default says why it is disabled")
 	var repay: Button = sheet.find_child("RepayLoans", true, false)
 	_expect(repay != null and not repay.disabled, "Repay is offered when debt is owed")
@@ -165,6 +166,54 @@ func _check_bridge(fixture: Dictionary) -> void:
 		"Without an order route the repay button says why it is disabled")
 	sheet.queue_free()
 	bare.queue_free()
+
+
+func _check_taxes_by_touch(view: Dictionary) -> void:
+	root.size = Vector2i(915, 412)
+	root.content_scale_size = Vector2i(915, 412)
+	var shell := SHELL.instantiate()
+	shell.map_scene = null
+	root.add_child(shell)
+	shell.set_campaign_view(view)
+	shell.set_sheet_open(true)
+	var sheet := SHEET.new()
+	sheet.set_campaign_view(view)
+	shell.sheet_host.add_child(sheet)
+	await _wait(4)
+	await _tap(sheet.find_child("Taxes", true, false))
+	_expect(_row_matches(sheet, "TariffInterim", "Set the tariff with the slider above."),
+		"Taxes tab shows the new tariff sentence")
+	_expect(_row_matches(sheet, "BudgetEditsUnavailable", "You cannot change taxes, tariffs or spending here."),
+		"Taxes tab shows the new budget sentence")
+	shell.free()
+
+
+## A finger goes down, moves a few points and lifts, as on a phone.
+func _tap(button: Control) -> void:
+	_expect(button != null, "Button to tap exists")
+	if button == null:
+		return
+	var at := button.get_global_rect().get_center()
+	var down := InputEventScreenTouch.new()
+	down.position = at
+	down.pressed = true
+	Input.parse_input_event(down)
+	await _wait(2)
+	var drag := InputEventScreenDrag.new()
+	drag.position = at + Vector2(3, 2)
+	drag.relative = Vector2(3, 2)
+	Input.parse_input_event(drag)
+	await _wait(2)
+	var up := InputEventScreenTouch.new()
+	up.position = at + Vector2(3, 2)
+	up.pressed = false
+	Input.parse_input_event(up)
+	await _wait(4)
+
+
+func _wait(frames: int) -> void:
+	for index in frames:
+		await process_frame
 
 
 class Bridge:

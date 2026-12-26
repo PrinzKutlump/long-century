@@ -79,12 +79,12 @@ NATION_REPAY_ALL,Repay all loans
 NATION_DEFAULT,Default on the debt
 NATION_ORDERS_UNAVAILABLE,Campaign orders are unavailable.
 NATION_ORDER_SENT,Order sent.
-NATION_DEFAULT_UNAVAILABLE,Defaulting on the debt has no campaign order yet.
-NATION_BUDGET_EDITS_UNAVAILABLE,Tax rates tariffs and spending cannot be changed through campaign orders yet.
-NATION_AIMS_BRIDGE,The campaign view does not publish the nation aims yet.
+NATION_DEFAULT_UNAVAILABLE,Defaulting on the debt is not possible in this version.
+NATION_BUDGET_EDITS_UNAVAILABLE,"You cannot change taxes, tariffs or spending here."
+NATION_AIMS_BRIDGE,There are no national aims to show.
 NATION_AIM_ROW,%s · %s → %s
 NATION_AIM_PROGRESS,%d%% complete
-NATION_TARIFF_INTERIM,Interim: tariffs change by law later (#2017).
+NATION_TARIFF_INTERIM,Set the tariff with the slider above.
 NATION_IN_OUT,In %s · out %s
 NATION_A_MONTH,a month
 NATION_TAX_COLLECTED,%s of tax comes in
