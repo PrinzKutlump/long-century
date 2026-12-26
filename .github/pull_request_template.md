@@ -9,6 +9,8 @@ Ledger: <ledger id>
 <!-- Code changes (sim/, src/, godot/) also need both lines: -->
 - State hash, seed 7, before: <hash>
 - State hash, seed 7, after: <hash>
+<!-- Changes in sim/LongCentury.Sim/ or data/game/ also need: -->
+Choice check: <what the player gains; what the player gives up; or "none, why">
 
 ## Screenshots
 <!-- Only for godot/ui, godot/map or godot/app: phone-size before and after, beside the design picture from

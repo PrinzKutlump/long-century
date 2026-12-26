@@ -5,13 +5,20 @@ const GOVERNMENTS := {
 	"dem": "Democracy", "pres": "Presidential dictatorship",
 	"prol": "Proletarian dictatorship", "fasc": "Fascist dictatorship",
 }
+const CITIZENSHIP := {
+	"res": "Residency", "limited": "Limited citizenship", "culture": "Culture only",
+}
+## O6 (#2188): plural names, so "In power" no longer prints "Reactionarys".
 const PARTIES := {
+	"REA": "Reactionaries", "CON": "Conservatives", "LIB": "Liberals",
+	"SOC": "Socialists", "ANL": "Anarcho-liberals", "COM": "Communists",
+	"FAS": "Fascists",
+}
+## The singular names, for rebel movements ("Liberal rebels", not "Liberals rebels").
+const PARTY_ONE := {
 	"REA": "Reactionary", "CON": "Conservative", "LIB": "Liberal",
 	"SOC": "Socialist", "ANL": "Anarcho-liberal", "COM": "Communist",
 	"FAS": "Fascist",
-}
-const CITIZENSHIP := {
-	"res": "Residency", "limited": "Limited citizenship", "culture": "Culture only",
 }
 
 const SOCIAL_LEVELS := ["None", "Trinket", "Low", "Acceptable", "Good"]
@@ -54,6 +61,8 @@ const SOCIAL_REFORMS := {
 	"school": ["Schools", SOCIAL_LEVELS],
 }
 
+const DECISIONS := preload("res://ui/politics_decisions.gd")
+
 var exec_command: Callable
 
 
@@ -68,12 +77,15 @@ func set_campaign_view(view: Dictionary) -> void:
 		_add_line("Campaign politics are unavailable.")
 		return
 
+	var politics: Dictionary = view.get("politics", {})
+	var decisions := DECISIONS.new()
+	add_child(decisions)
+	decisions.setup(politics, nation, _send)
 	var government: String = nation["gov"]
 	var party: String = nation["ideo"]
-	var politics: Dictionary = view.get("politics", {})
 	var upper_house: Dictionary = politics.get("upperHouse", nation.get("uh", {}))
 	_add_line("Government: %s" % GOVERNMENTS.get(government, government))
-	_add_line("In power: %ss" % PARTIES.get(party, party))
+	_add_line("In power: %s" % PARTIES.get(party, party))
 	var election := "None"
 	if int(politics.get("govElect", int(government in ["const", "dem"]))) > 0:
 		election = "%d months" % int(nation["elect"])
@@ -99,7 +111,7 @@ func _add_movements(movements: Array) -> void:
 	for movement: Dictionary in movements.slice(0, 6):
 		var key: String = movement["key"]
 		var suffix := key.substr(2)
-		var name := "%s rebels" % {"ANL": "Anarchist", "CON": "Legitimist"}.get(suffix, PARTIES.get(suffix, suffix))
+		var name := "%s rebels" % {"ANL": "Anarchist", "CON": "Legitimist"}.get(suffix, PARTY_ONE.get(suffix, suffix))
 		if key.begins_with("N:"):
 			name = "%s nationalists" % (suffix.left(1).to_upper() + suffix.substr(1))
 		var size: float = movement["n"]
@@ -156,6 +168,16 @@ func _order_into(target: Label, command: Dictionary) -> void:
 		target.text = str(result.get("txt", tr("UI_ORDER_SENT")))
 	else:
 		target.text = tr("UI_ORDER_SENT")
+
+
+## O6 (#2188): the decisions panel sends its orders through this, so the answer lands on the card.
+func _send(command: Dictionary) -> Dictionary:
+	if not exec_command.is_valid():
+		return {"ok": false, "why": tr("UI_ORDERS_UNAVAILABLE")}
+	var result: Variant = exec_command.call(command)
+	if result is Dictionary:
+		return result
+	return {"ok": false, "why": tr("UI_ORDER_REFUSED")}
 
 
 func _add_party_shares(heading: String, shares: Dictionary) -> void:

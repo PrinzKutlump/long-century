@@ -158,4 +158,22 @@ public sealed class DataTests
         var world = (JsObject)data["WORLD"]!;
         Assert.Same(((List<object?>)data["WORLD_PROVINCES_1"]!)[0], ((List<object?>)world["provs"]!)[0]);
     }
+
+    [Fact]
+    public void BuildingDescriptionsArePlainPlayerText()
+    {
+        var data = Data.LoadEmbedded();
+        var buildings = (JsObject)data["BLD"]!;
+        var count = 0;
+        foreach (var (key, value) in buildings)
+        {
+            var row = Assert.IsType<JsObject>(value);
+            var text = Assert.IsType<string>(row["d"]);
+            Assert.False(string.IsNullOrWhiteSpace(text), key + " has no description");
+            Assert.False(text.Contains("Read by", StringComparison.Ordinal), key + " shows a Read by note");
+            Assert.True(text.EndsWith(".", StringComparison.Ordinal), key + " does not end with a full stop");
+            count++;
+        }
+        Assert.True(count > 0);
+    }
 }
