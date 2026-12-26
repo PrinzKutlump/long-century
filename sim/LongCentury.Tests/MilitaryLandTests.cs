@@ -1,4 +1,5 @@
 #nullable enable
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using LongCentury.Sim;
@@ -151,5 +152,122 @@ public sealed class MilitaryLandTests
         Assert.Equal(50.0, ((JsObject)a[1]!)["n"]);
         Assert.Equal(63.0, ((JsObject)b[0]!)["n"]);
         Assert.Equal(4.2, ((JsObject)state.Nations["TST"]!)["we"]);
+    }
+
+    // O19 (#2201): the Adj pairs that are a step over open water, not a land border, and the real land borders that
+    // look similar but must stay open (the game's map has land between them).
+    private static readonly (string From, string To)[] OpenWaterSteps =
+    {
+        ("ADD", "YEM"), ("ALG", "AND"), ("AND", "MOR"), ("ATH", "CAI"), ("ATH", "TRP"), ("BKH", "TIF"),
+        ("COP", "NOR"), ("COP", "STO"), ("ERZ", "ODE"), ("JIN", "SEO"), ("KHA", "MEC"), ("MOG", "YEM"),
+        ("MUS", "SHI"), ("MUS", "SND"),
+    };
+
+    private static readonly (string From, string To)[] RealLandBorders =
+    {
+        ("ANK", "IST"), ("IST", "SMY"), ("ASW", "DAM"), ("ASW", "MEC"), ("COP", "SLH"), ("COP", "PSN"),
+        ("PEK", "SEO"), ("RIY", "SHI"),
+    };
+
+    private static JsObject LandArmy(string location) => new()
+    {
+        ["o"] = "TST", ["loc"] = location, ["path"] = new List<object?>(),
+        ["u"] = new List<object?> { new JsObject { ["k"] = "inf", ["str"] = 1.0 } },
+    };
+
+    /// <summary>Every province exists (Adj readers dereference Helpers.P); only the open ids are walkable land.</summary>
+    private static State LandState(string[] openIds, params JsObject[] armies)
+    {
+        var open = new HashSet<string>(openIds, StringComparer.Ordinal);
+        var provinces = new JsObject();
+        foreach (var id in World.Map.Order)
+            provinces[id] = new JsObject
+            {
+                ["id"] = id, ["n"] = id, ["o"] = "TST", ["ctl"] = "TST", ["t"] = "p", ["rail"] = 0.0,
+                ["fort"] = 0.0, ["sea"] = 1.0, ["waste"] = !open.Contains(id),
+            };
+        return new State(new JsObject
+        {
+            ["t"] = 1.0, ["seed"] = 7.0, ["player"] = "TST", ["wars"] = new List<object?>(),
+            ["armies"] = armies.Cast<object?>().ToList(), ["prov"] = provinces, ["c"] = new JsObject(),
+        });
+    }
+
+    [Fact]
+    public void IstanbulToAnkaraIsAOneStepLandRouteBothWays()
+    {
+        var army = LandArmy("IST");
+        var state = LandState(World.Map.Order.ToArray(), army);
+        Assert.True(Military.OrderLandMove(state, army, "ANK"));
+        Assert.Equal(new List<object?> { "ANK" }, Assert.IsType<List<object?>>(army["path"]));
+        army["loc"] = "ANK";
+        Assert.True(Military.OrderLandMove(state, army, "IST"));
+        Assert.Equal(new List<object?> { "IST" }, Assert.IsType<List<object?>>(army["path"]));
+    }
+
+    [Fact]
+    public void NoOneStepLandRouteCrossesOpenWaterButTheLandBordersStayOpen()
+    {
+        var state = LandState(World.Map.Order.ToArray());
+        foreach (var (from, to) in OpenWaterSteps)
+        {
+            // A mistyped code in the list fails here: the pair must be a real Adj step.
+            Assert.Contains(to, World.Map.Adj[from]);
+            Assert.Contains(from, World.Map.Adj[to]);
+            foreach (var (start, end) in new[] { (from, to), (to, from) })
+            {
+                var route = Military.FindLandPath(state, LandArmy(start), end);
+                Assert.True(route is null || route.Count > 1, $"{start} to {end} still has a one-step land route");
+            }
+        }
+
+        foreach (var (from, to) in RealLandBorders)
+            foreach (var (start, end) in new[] { (from, to), (to, from) })
+                Assert.Equal(new List<string> { end }, Military.FindLandPath(state, LandArmy(start), end));
+    }
+
+    [Fact]
+    public void TheStraitOfGibraltarNeedsTransportsAndThenEmbarksTheArmy()
+    {
+        var army = LandArmy("AND");
+        var state = LandState(new[] { "AND", "MOR" }, army);
+        Assert.False(Military.OrderLandMove(state, army, "MOR"));
+        Assert.False(Military.OrderMove(state, army, "MOR"));
+        Assert.Empty(Assert.IsType<List<object?>>(army["path"]!));
+
+        ((List<object?>)state.G["armies"]!).Add(new JsObject
+        {
+            ["o"] = "TST", ["loc"] = "AND", ["naval"] = true, ["path"] = new List<object?>(),
+            ["u"] = new List<object?> { new JsObject { ["k"] = "steam", ["str"] = 1.0 } },
+        });
+        var check = Military.SeaCheck(state, army, "MOR");
+        Assert.Equal(1.0, check["ok"]);
+        Assert.Equal(1.0, check["sea"]);
+        Assert.Equal("AND", check["port"]);
+        Assert.True(Military.OrderMove(state, army, "MOR"));
+        Assert.Equal(new List<object?> { "MOR" }, Assert.IsType<List<object?>>(army["path"]));
+        var transport = Assert.IsType<JsObject>(army["tr"]);
+        Assert.Equal("AND", transport["p"]);
+        Assert.Equal(1.0, transport["n"]);
+    }
+
+    [Fact]
+    public void ALosingArmyNeverRetreatsAcrossOpenWater()
+    {
+        foreach (var (from, to) in OpenWaterSteps)
+            foreach (var (field, shore) in new[] { (from, to), (to, from) })
+            {
+                var unit = new JsObject { ["k"] = "inf", ["str"] = 1.0 };
+                var army = new JsObject
+                {
+                    ["o"] = "TST", ["loc"] = field, ["path"] = new List<object?>(),
+                    ["u"] = new List<object?> { unit },
+                };
+                // The far shore is the only friendly, unwasted exit; the army must still not take it.
+                var state = LandState(new[] { field, shore }, army);
+                Military.RetreatLandArmy(state, army, field);
+                Assert.Equal(field, army["loc"]);
+                Assert.Equal(.3, unit["str"]);
+            }
     }
 }

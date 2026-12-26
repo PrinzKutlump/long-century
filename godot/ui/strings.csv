@@ -432,7 +432,7 @@ FS_BUILD_OPEN,"Tap Economy to choose something to build."
 FS_BUILD_TAB,"Tap Build."
 FS_BUILD_PICK,"Tap a price tag to choose a place. The buttons in the panel change what you build."
 FS_BUILD_FIND,"Move the map until you see a price tag, then tap it."
-FS_BUILD_PAY,"Tap the Build button to pay for it."
+FS_BUILD_PAY,"Tap the Build button. It is paid bit by bit while the work goes on."
 FS_STUDY_OPEN,"Tap Reform. Research is kept there."
 FS_STUDY_TAB,"Tap Research."
 FS_STUDY_PICK,"Tap Start to begin a study. Your scholars work on one at a time."
@@ -495,3 +495,8 @@ END_LOAD,Load the save from %d
 END_NO_SAVE,There is no save to load
 UI_SAVE_NO_MONTH,Play a month before autosaving.
 UI_MONTHS_SHORT,Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec
+NEWS_FILTER_ALL,All
+NEWS_FILTER_WAR,War
+NEWS_FILTER_WORLD,World
+NEWS_FILTER_WORKS,Works
+NEWS_NO_MATCH,"Nothing of this kind yet."

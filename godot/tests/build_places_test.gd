@@ -36,6 +36,8 @@ func _run() -> void:
 	if _failures.size() > 0:
 		return _finish()
 	await create_timer(0.4).timeout  # the panel slides in
+	# The page above was opened by a real InputEventScreenTouch (_tap).
+	_check_quote_calls()
 	var tags = _map.price_tags
 	var build := (_shell.get_node("Sheet") as Control).find_child("BuildAll", true, false) as Button
 	_expect(build.disabled, "Build is on with nothing chosen")
@@ -127,6 +129,17 @@ func _count(tags) -> int:
 	for group: Dictionary in tags.groups:
 		total += group.members.size()
 	return total
+
+
+# O4: the host calls behind the build page: the kind list, a factory's effect and price, a great work's price.
+func _check_quote_calls() -> void:
+	var kinds: Dictionary = _host.call("QuoteKinds")
+	_expect(kinds.buildings[0] == "rail", "QuoteKinds puts %s first, not rail" % [kinds.buildings[0]])
+	var clothes: Dictionary = _host.call("FactoryQuotes", "clothes")
+	_expect(clothes.effect == "Makes clothes from fabric.", "the clothes effect is %s" % [clothes.effect])
+	_expect(_host.call("FactoryQuotes", "nope").is_empty(), "an unknown factory good was not refused")
+	var works: Dictionary = _host.call("GreatWorkQuotes")
+	_expect(works.rows.univ.cost == 50000, "the university costs %s" % [works.rows.univ.cost])
 
 
 func _check_targets(tags) -> void:

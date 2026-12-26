@@ -117,11 +117,45 @@ internal static class CampaignViewSheets
         return new JsObject
         {
             ["queue"] = country.Get("bq") is List<object?> queue ? CloneList(queue) : new List<object?>(),
-            ["ledger"] = state.G.Get("constructionLedger") is JsObject ledger ? CloneObject(ledger) : new JsObject(),
+            ["ledger"] = ConstructionLedger(state, country),
             ["buildings"] = buildings,
             ["completedBuildings"] = completed,
             ["greatWorks"] = GreatWorks(state),
         };
+    }
+
+    private static JsObject ConstructionLedger(State state, JsObject country)
+    {
+        var view = new JsObject();
+        if (state.G.Get("constructionLedger") is not JsObject ledger) return view;
+        var active = new HashSet<string>(StringComparer.Ordinal);
+        foreach (var province in state.PList)
+            if (province.Get("build") is List<object?> build)
+                foreach (var item in build)
+                    if (item is JsObject project && project.Get("ledgerId") is not (null or JsUndefined))
+                        active.Add(Js.Str(project.Get("ledgerId")));
+        var cutoff = Js.Num(state.G.Get("t")) - 12;
+        var recent = new List<JsObject>();
+        if (country.Get("completedWorks") is List<object?> works)
+            foreach (var item in works)
+                if (item is JsObject work && work.Get("orderId") is not (null or JsUndefined)
+                    && Js.Num(work.Get("t")) >= cutoff)
+                    recent.Add(work);
+        foreach (var (key, raw) in ledger)
+        {
+            if (raw is not JsObject entry) continue;
+            var keep = active.Contains(key);
+            if (!keep && entry.Get("orderId") is not (null or JsUndefined))
+                foreach (var work in recent)
+                    if (Js.StrictEquals(entry.Get("orderId"), work.Get("orderId"))
+                        && Js.StrictEquals(entry.Get("province"), work.Get("province")))
+                    {
+                        keep = true;
+                        break;
+                    }
+            if (keep) view[key] = CloneObject(entry);
+        }
+        return view;
     }
 
     private static List<object?> GreatWorks(State state)

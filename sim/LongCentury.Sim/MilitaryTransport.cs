@@ -62,7 +62,7 @@ public static partial class Military
     {
         foreach (var next in path)
         {
-            if (!World.Map.Adj[start].Contains(next)) return start;
+            if (!ArmyLandLink(start, next)) return start;
             start = next;
         }
         return null;
@@ -84,7 +84,7 @@ public static partial class Military
         var location = Js.Str(army.Get("loc"));
         var path = BattleArray(army, "path");
         var embarked = Js.Truthy(army.Get("tr"));
-        if (path.Count == 0 || !Js.Truthy(path[0]) || World.Map.Adj[location].Contains(Js.Str(path[0])))
+        if (path.Count == 0 || !Js.Truthy(path[0]) || ArmyLandLink(location, Js.Str(path[0])))
         {
             if (embarked)
             {
@@ -118,12 +118,12 @@ public static partial class Military
     internal static double MovementEdgeTime(State state, JsObject army, string next)
     {
         var location = Js.Str(army.Get("loc"));
-        if (World.Map.Adj[location].Contains(next)) return LandEdgeTime(state, army, next);
+        if (ArmyLandLink(location, next)) return LandEdgeTime(state, army, next);
 
         var lane = state.SeaAdj[location].FindIndex(edge => edge.To == next);
         var months = lane >= 0 ? state.SeaAdj[location][lane].M : 1.0;
         var path = BattleArray(army, "path");
-        var lands = path.Count < 2 || path[1] is null || World.Map.Adj[next].Contains(Js.Str(path[1]));
+        var lands = path.Count < 2 || path[1] is null || ArmyLandLink(next, Js.Str(path[1]));
         return months + (!Js.Truthy(army.Get("naval")) && lands &&
             IsOpposedLanding(state, army, Helpers.P(state, next)!) ? 1 : 0);
     }

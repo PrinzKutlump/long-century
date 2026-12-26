@@ -14,7 +14,7 @@ public static partial class Theatre
     private static IEnumerable<JsObject> ArmiesWithSeaLeg(State state, string tag) =>
         AllArmies(state).Cast<JsObject>().Where(a => Js.StrictEquals(a.Get("o"), tag) &&
             !Js.Truthy(a.Get("naval")) && !Js.Truthy(a.Get("reb")) && ArmyPath(a).Count > 0 &&
-            !World.Map.Adj[Location(a)].Contains(Js.Str(ArmyPath(a)[0])));
+            !Military.ArmyLandLink(Location(a), Js.Str(ArmyPath(a)[0])));
 
     private static bool HasSeaLane(State state, string province) => state.SeaAdj[province].Count > 0;
 
