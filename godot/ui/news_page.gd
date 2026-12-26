@@ -20,6 +20,7 @@ var pinned_header: HBoxContainer
 var pinned_tabs: PanelContainer
 var _view: Dictionary
 var _tab := "paper"
+var _filter := "all"
 var _header: HEADER
 var _body: VBoxContainer
 var _paper: PanelContainer
@@ -81,7 +82,7 @@ func _scroll() -> ScrollContainer:
 ## Rebuilds only when what this page shows has changed, so a button is not swapped under a finger.
 func _redraw() -> void:
 	var decision := _decision()
-	var shown := JSON.stringify([_tab, _view.get("month"), _view.get("paper"), _view.get("story"), decision])
+	var shown := JSON.stringify([_tab, _filter, _view.get("month"), _view.get("paper"), _view.get("story"), decision])
 	if shown == _drawn:
 		return
 	_drawn = shown
@@ -129,7 +130,7 @@ func _show_paper() -> void:
 	var masthead := _print(tr("NEWS_MASTHEAD") % str(paper["masthead"]), T.TITLE_FONT, 16, "Masthead")
 	masthead.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	page.add_child(masthead)
-	var issue := _print("%s · %s" % [paper["nation"], _date(int(paper["month"]))], PRINT_BODY, 10, "Issue")
+	var issue := _print("%s · %s" % [paper["nation"], _date(int(paper["month"]))], PRINT_BODY, 12, "Issue")
 	issue.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	page.add_child(issue)
 	page.add_child(_rule(2))
@@ -143,7 +144,7 @@ func _show_paper() -> void:
 			lead[1] = ("%s %s" % [lead[1], tr("NEWS_AT_WAR") % ", ".join(PackedStringArray(enemies))]).strip_edges()
 	page.add_child(_print(str(lead[0]).to_upper(), PRINT_BOLD, 17, "Headline"))
 	if not str(lead[1]).is_empty():
-		page.add_child(_print(str(lead[1]), PRINT_BODY, 12, "LeadBody"))
+		page.add_child(_print(str(lead[1]), PRINT_BODY, 13, "LeadBody"))
 	page.add_child(_rule(1))
 	var columns := PARTS.row(8)
 	columns.name = "Columns"
@@ -193,8 +194,8 @@ func _column(story: Dictionary, node_name: String) -> VBoxContainer:
 func _article(heading: String, text: String, node_name: String) -> VBoxContainer:
 	var box := PARTS.column(0)
 	box.name = node_name
-	box.add_child(_print(heading, PRINT_BOLD, 12, "Heading"))
-	box.add_child(_print(text, PRINT_BODY, 11, "Text"))
+	box.add_child(_print(heading, PRINT_BOLD, 13, "Heading"))
+	box.add_child(_print(text, PRINT_BODY, 12, "Text"))
 	return box
 
 
@@ -263,11 +264,51 @@ func _show_letters(decision: Dictionary) -> void:
 
 
 func _show_story() -> void:
+	var filters := GridContainer.new()
+	filters.name = "Filters"
+	filters.columns = 4
+	filters.add_theme_constant_override("h_separation", 4)
+	_body.add_child(filters)
+	for pair: Array in [["all", "NEWS_FILTER_ALL"], ["war", "NEWS_FILTER_WAR"],
+			["world", "NEWS_FILTER_WORLD"], ["works", "NEWS_FILTER_WORKS"]]:
+		var id: String = pair[0]
+		var button := PARTS.button(tr(pair[1]), "Primary" if _filter == id else "", "Filter_" + id)
+		button.custom_minimum_size.y = 48
+		button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		button.pressed.connect(_on_filter.bind(id))
+		filters.add_child(button)
+	for button: Button in filters.get_children():
+		for state: String in ["normal", "hover", "pressed", "hover_pressed"]:
+			var style := button.get_theme_stylebox(state).duplicate() as StyleBox
+			style.content_margin_left = 2
+			style.content_margin_right = 2
+			button.add_theme_stylebox_override(state, style)
 	var rows := _rows()
-	if rows.is_empty():
-		_body.add_child(PARTS.label(tr("NEWS_NO_STORY"), "Muted", "NoStory", true))
-	for row: Dictionary in rows.slice(0, 60):
+	var shown := _filtered_rows(rows)
+	if shown.is_empty():
+		var no_match := _filter != "all" or not rows.is_empty()
+		_body.add_child(PARTS.label(tr("NEWS_NO_MATCH" if no_match else "NEWS_NO_STORY"), "Muted",
+			"NoMatch" if no_match else "NoStory", true))
+	for row: Dictionary in shown.slice(0, 60):
 		_body.add_child(_entry(row))
+
+
+func _on_filter(id: String) -> void:
+	_filter = id
+	_redraw()
+
+
+func _filtered_rows(rows: Array) -> Array:
+	match _filter:
+		"war":
+			return rows.filter(func(row: Dictionary): return str(row.get("category", "")) == "war")
+		"world":
+			return rows.filter(func(row: Dictionary):
+				return str(row.get("category", "")) in ["diplomacy", "politics"])
+		"works":
+			return rows.filter(func(row: Dictionary):
+				return str(row.get("category", "")) in ["economy", "science"])
+	return rows
 
 
 func _rows() -> Array:

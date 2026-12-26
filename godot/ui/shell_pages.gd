@@ -10,7 +10,9 @@ extends RefCounted
 
 const PARTS = preload("res://ui/kit/parts.gd")
 const SAMPLE = preload("res://ui/kit/sample.gd")
+const T = preload("res://ui/kit/tokens.gd")
 const NOTICE_SECONDS := 4.0
+const NOTICE_WIDTH := 420.0
 
 const ORDER := [
 	"nat", "eco", "pol", "dip", "mil", "trade", "research", "build", "works",
@@ -153,26 +155,58 @@ func _issue_order(order: Dictionary) -> Dictionary:
 
 func _show_order_notice(text: String) -> void:
 	if not is_instance_valid(shell._order_notice):
-		shell._order_notice = Label.new()
-		shell._order_notice.name = "OrderNotice"
-		shell._order_notice.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-		shell._order_notice.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-		shell._order_notice.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		shell._order_notice.anchor_right = 1.0
-		shell._order_notice.offset_left = 8
-		shell._order_notice.offset_right = -8
-		shell._order_notice.offset_top = 84
-		shell._order_notice.offset_bottom = 116
-		shell.add_child(shell._order_notice)
+		var panel := PanelContainer.new()
+		panel.name = "OrderNotice"
+		panel.z_index = 5
+		panel.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		panel.anchor_left = 0.5
+		panel.anchor_right = 0.5
+		panel.anchor_top = 1.0
+		panel.anchor_bottom = 1.0
+		panel.offset_left = -NOTICE_WIDTH / 2.0
+		panel.offset_right = NOTICE_WIDTH / 2.0
+		panel.offset_top = -8.0
+		panel.offset_bottom = -8.0
+		panel.grow_horizontal = Control.GROW_DIRECTION_BOTH
+		panel.grow_vertical = Control.GROW_DIRECTION_BEGIN
+		var style := StyleBoxFlat.new()
+		style.bg_color = T.PANEL
+		style.border_color = T.BAD
+		style.set_border_width_all(1)
+		style.set_corner_radius_all(T.RADIUS)
+		style.set_content_margin_all(T.PAD)
+		panel.add_theme_stylebox_override("panel", style)
+		var words := PARTS.label("", "", "Words", true)
+		words.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		words.add_theme_color_override("font_color", T.INK)
+		words.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		panel.add_child(words)
+		var timer := Timer.new()
+		timer.name = "Timer"
+		timer.one_shot = true
+		timer.wait_time = NOTICE_SECONDS
+		timer.timeout.connect(_hide_order_notice)
+		panel.add_child(timer)
+		shell.add_child(panel)
+		shell._order_notice = words
+	var panel := shell._order_notice.get_parent() as PanelContainer
 	shell._order_notice.text = text
-	shell._order_notice.visible = true
-	shell.get_tree().create_timer(NOTICE_SECONDS).timeout.connect(_hide_order_notice)
+	panel.visible = true
+	(panel.get_node("Timer") as Timer).start(NOTICE_SECONDS)
 
 func _hide_order_notice() -> void:
-	if is_instance_valid(shell._order_notice):
-		shell._order_notice.visible = false
+	if not is_instance_valid(shell._order_notice):
+		return
+	var panel := shell._order_notice.get_parent() as Control
+	if panel == null:
+		return
+	panel.visible = false
+	var timer := panel.get_node_or_null("Timer") as Timer
+	if timer != null:
+		timer.stop()
 
 func _clear_campaign_page() -> void:
+	_hide_order_notice()
 	if is_instance_valid(shell._campaign_page):
 		shell.sheet_host.remove_child(shell._campaign_page)
 		shell._campaign_page.queue_free()

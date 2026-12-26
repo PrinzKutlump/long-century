@@ -31,23 +31,22 @@ public static partial class Buildings
         return GwOk(state, c, id) ? "ok" : "cond";
     }
 
+    /// <summary>The refusal text for a great work whose gwState(c,w) is st. Not the GW row's own "why"
+    /// field, which holds JavaScript. Shared by gwStart and O4's great work quotes.</summary>
+    internal static string GwWhy(JsObject w, string st) => st switch
+    {
+        "done" => "Already built.",
+        "date" => "Not before " + Js.Str(w.Get("y")) + ".",
+        "building" => "Already under way.",
+        _ => "We do not meet the conditions.",
+    };
+
     /// <summary>startGW(c,id): begin a great work (src/build.js 175).</summary>
     public static JsObject GwStart(State state, JsObject c, string id)
     {
         var w = GwRow(id);
         var st = GwState(state, c, w);
-        if (st != "ok")
-            return new JsObject
-            {
-                ["ok"] = false,
-                ["txt"] = st switch
-                {
-                    "done" => "Already built.",
-                    "date" => "Not before " + Js.Str(w.Get("y")) + ".",
-                    "building" => "Already under way.",
-                    _ => "We do not meet the conditions.",
-                },
-            };
+        if (st != "ok") return new JsObject { ["ok"] = false, ["txt"] = GwWhy(w, st) };
         if (c.Get("gw") is not JsObject works)
         {
             works = new JsObject();

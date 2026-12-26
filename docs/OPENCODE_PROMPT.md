@@ -51,6 +51,7 @@ Agent: opencode
 
 State hash, seed 7, before: <hash, or "unchanged, not run" if the ticket says Seed 7: no>
 State hash, seed 7, after: <same>
+Choice check: <what the player gains; what the player gives up; or "none, why"> (only when sim/LongCentury.Sim/ or data/game/ changes)
 - Local: <test command and its pass/fail line>
 Not checked: <what you could not test>
 ```
