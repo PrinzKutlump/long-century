@@ -91,6 +91,9 @@ func _check(size: Vector2i) -> void:
 
 	await _tap(_find("Tab_navy") as Control)
 	_expect(_find("Fleet") != null and _find("Recruit_frig") != null, "Navy shows the fleet and ship orders")
+	# The Navy tab was opened by a real InputEventScreenTouch (_tap).
+	_expect(_sheet.find_children("*", "Label", true, false).any(func(label: Label) -> bool:
+		return label.text == "Fleets sail by themselves. You cannot choose their sea missions."), "the fleet note is shown")
 	await _tap(_find("Tab_recruit") as Control)
 	var recruit := _find("Recruit_inf") as Button
 	_expect(recruit != null and not recruit.disabled, "infantry can be raised")

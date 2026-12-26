@@ -88,6 +88,58 @@ public sealed class CampaignViewSheetsTests(ITestOutputHelper output)
     }
 
     [Fact]
+    public void ConstructionLedgerKeepsRunningProjectsAndRecentCompletedWorks()
+    {
+        var state = State.NewGame(7);
+        var player = state.Player!;
+        var country = Helpers.C(state, player)!;
+        var first = state.PList[0];
+        var second = state.PList[1];
+        var firstId = Js.Str(first.Get("id"));
+        var secondId = Js.Str(second.Get("id"));
+        state.G["t"] = 20.0;
+        first["build"] = new List<object?> { new JsObject { ["k"] = "bld", ["ledgerId"] = 1.0 } };
+        second["build"] = new List<object?>();
+        country["completedWorks"] = new List<object?>
+        {
+            new JsObject { ["t"] = 17.0, ["province"] = firstId, ["kind"] = "school", ["orderId"] = 2.0,
+                ["owner"] = player, ["paid"] = 80.0 },
+            new JsObject { ["t"] = 7.0, ["province"] = firstId, ["kind"] = "school", ["orderId"] = 3.0,
+                ["owner"] = player, ["paid"] = 40.0 },
+            new JsObject { ["t"] = 19.0, ["province"] = firstId, ["kind"] = "school", ["orderId"] = 5.0,
+                ["owner"] = player, ["paid"] = 70.0 },
+        };
+        state.G["constructionLedger"] = new JsObject
+        {
+            ["1"] = new JsObject { ["id"] = 1.0, ["province"] = firstId, ["status"] = "Under construction",
+                ["orderId"] = null, ["paid"] = 10.0,
+                ["payments"] = new List<object?> { new JsObject { ["m"] = 20.0, ["v"] = 4.0 } } },
+            ["2"] = new JsObject { ["id"] = 2.0, ["province"] = firstId, ["status"] = "Completed",
+                ["orderId"] = 2.0, ["paid"] = 80.0, ["payments"] = new List<object?>() },
+            ["3"] = new JsObject { ["id"] = 3.0, ["province"] = firstId, ["status"] = "Completed",
+                ["orderId"] = 3.0, ["paid"] = 40.0, ["payments"] = new List<object?>() },
+            ["4"] = new JsObject { ["id"] = 4.0, ["province"] = firstId, ["status"] = "Canceled after transfer",
+                ["orderId"] = null, ["paid"] = 15.0, ["payments"] = new List<object?>() },
+            ["5"] = new JsObject { ["id"] = 5.0, ["province"] = secondId, ["status"] = "Completed",
+                ["orderId"] = 5.0, ["paid"] = 70.0, ["payments"] = new List<object?>() },
+        };
+
+        var before = state.CoreText();
+        var view = new CommandBridge(state).View();
+        Assert.NotNull(view);
+        Assert.Equal(before, state.CoreText());
+        var construction = Assert.IsType<JsObject>(view!["construction"]);
+        var ledger = Assert.IsType<JsObject>(construction["ledger"]);
+        Assert.Equal(new[] { "1", "2" }, ledger.Keys.ToArray());
+        var running = Assert.IsType<JsObject>(ledger["1"]);
+        Assert.Equal("Under construction", running["status"]);
+        var payments = Assert.IsType<List<object?>>(running["payments"]);
+        Assert.Single(payments);
+        Assert.Equal(20.0, Js.Num(Assert.IsType<JsObject>(payments[0]).Get("m")));
+        Assert.Equal(80.0, Js.Num(Assert.IsType<JsObject>(ledger["2"]).Get("paid")));
+    }
+
+    [Fact]
     public void ViewBuildTimeAtMonthZeroAndAfter120Months()
     {
         var state = State.NewGame(7);

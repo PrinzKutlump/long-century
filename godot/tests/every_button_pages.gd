@@ -276,3 +276,30 @@ func _works() -> void:
 	second = ids.call(view())[1]
 	await press("works: remove", works_button.bind("Remove queued order", 1), {"kind": "queueRemove", "id": second},
 		func(_before: Dictionary, after: Dictionary) -> bool: return not second in ids.call(after))
+	await _decrees()
+
+
+# ---- Reform page: decisions and who governs ---------------------------------
+
+## O6 (#2188): the national decisions and the choice of who governs on the Laws page.
+func _decrees() -> void:
+	await start("OTT")  # an absolute monarchy that can grant a constitution in 1836
+	var asked := func() -> Button:
+		var sheet: Control = await page("pol")
+		await tap(named(sheet, "Decide_const"), "ask to decide")
+		return named(sheet, "Confirm_const")
+	await press("laws: decide const", asked, {"kind": "decision", "id": "const"},
+		func(_before: Dictionary, after: Dictionary) -> bool: return str(after["nation"]["gov"]) != "abs" \
+			or not (after["politics"]["taken"] as Array).is_empty())
+	await start("OTT")  # the constitution above brought elections; a fresh start has none
+	var party := ""
+	for row: Dictionary in view()["politics"]["parties"]:
+		if str(row["id"]) != str(nation()["ideo"]):
+			party = str(row["id"])
+			break
+	if not expect(not party.is_empty(), "laws: no party out of power for OTT"):
+		return
+	var open := func() -> Button:
+		return named(await page("pol"), "Party_" + party)
+	await press("laws: appoint " + party, open, {"kind": "government", "party": party},
+		func(_before: Dictionary, after: Dictionary) -> bool: return str(after["nation"]["ideo"]) == party)

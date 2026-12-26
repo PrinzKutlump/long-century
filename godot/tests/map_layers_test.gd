@@ -38,6 +38,26 @@ func _run() -> void:
 	_expect(map.stars.spots().is_empty() and before > 0, "a star stays on a capital its nation no longer holds")
 	map.focus(Vector2(100, 100), map.fit_scale)
 	_expect(not map.stars.visible, "stars show on the world view")
+	_expect(map.stars.texture != null and map.stars.texture.get_width() == 64, "stars have no 64 pixel picture")
+	var limit = root.get_node("FrameLimit")
+	limit.enabled = true
+	await create_timer(2.5).timeout
+	_expect(Engine.max_fps == 30, "paused idle game is not limited to 30 fps")
+	for pressed: bool in [true, false]:
+		var touch := InputEventScreenTouch.new()
+		touch.index = 0
+		touch.position = Vector2(200, 100)
+		touch.pressed = pressed
+		Input.parse_input_event(touch)
+		await process_frame
+		await process_frame
+	_expect(Engine.max_fps == 60, "touching the paused game does not raise the limit to 60 fps")
+	root.get_node("CampaignHost").call("ClockResume")
+	await create_timer(2.5).timeout
+	_expect(Engine.max_fps == 60, "running game is not limited to 60 fps")
+	root.get_node("CampaignHost").call("ClockPause")
+	limit.enabled = false
+	Engine.max_fps = 0
 	print("map_layers_test: %d vertices, %d failure(s)" % [with_rail, _failures])
 	quit(0 if _failures == 0 else 1)
 
