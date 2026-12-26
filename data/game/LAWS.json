@@ -1,0 +1,78 @@
+[
+ {
+  "id": "relief", "n": "Poor relief", "tab": "social", "steps": 3, "y": 1836, "interest": {"land": -1, "owners": -1, "church": 1, "army": 0, "town": -1, "workers": 2, "farmers": 1},
+  "gain": "Workers and farmers 0.3 calmer; hunger kills a third fewer",
+  "give": "2.5% of normal income"
+ },
+ {
+  "id": "school", "n": "Schools", "tab": "social", "steps": 4, "y": 1850, "interest": {"land": -1, "owners": 1, "church": -1, "army": 0, "town": 2, "workers": 1, "farmers": -1},
+  "gain": "Literacy target +5 points, so faster research",
+  "give": "2.5% of normal income; farm output -1% for ten years"
+ },
+ {
+  "id": "pension", "n": "Pensions", "tab": "social", "steps": 4, "y": 1880, "interest": {"land": -1, "owners": -1, "church": 0, "army": 1, "town": 1, "workers": 1, "farmers": 1},
+  "gain": "Everyone poor 0.2 calmer; ruling party's groups lean 0.1 more your way",
+  "give": "2% of normal income, growing by 0.3 each decade"
+ },
+ {
+  "id": "health", "n": "Health care", "tab": "social", "steps": 4, "y": 1880, "interest": {"land": -1, "owners": 0, "church": 1, "army": 1, "town": 1, "workers": 1, "farmers": 1},
+  "gain": "People +1% every ten years; 0.1 calmer",
+  "give": "2.5% of normal income"
+ },
+ {
+  "id": "hours", "n": "Working hours", "tab": "work", "steps": 4, "y": 1860, "interest": {"land": 0, "owners": -2, "church": 1, "army": 0, "town": 0, "workers": 2, "farmers": 0},
+  "gain": "Workers 0.35 calmer and a little healthier",
+  "give": "Factory and mine output -3%"
+ },
+ {
+  "id": "wage", "n": "Minimum wage", "tab": "work", "steps": 4, "y": 1860, "interest": {"land": -1, "owners": -2, "church": 1, "army": 0, "town": -1, "workers": 2, "farmers": 0},
+  "gain": "Workers' pay +5%, so they buy more; 0.3 calmer",
+  "give": "Owners' profit falls by the same money; weakest factories close; less private building"
+ },
+ {
+  "id": "safety", "n": "Safety at work", "tab": "work", "steps": 4, "y": 1870, "interest": {"land": 0, "owners": -1, "church": 1, "army": 0, "town": 0, "workers": 2, "farmers": 0},
+  "gain": "Workers 0.25 calmer; 10% fewer leave skilled work",
+  "give": "Factories and mines cost 2% more to run"
+ },
+ {
+  "id": "child", "n": "Child labour", "tab": "work", "steps": 3, "y": 1840, "interest": {"land": 0, "owners": -1, "church": 2, "army": 0, "town": 1, "workers": 0, "farmers": -1},
+  "gain": "Literacy target +3 points; church happier",
+  "give": "Factory output -2%, farm output -1%; poor families earn 1% less"
+ },
+ {
+  "id": "vote", "n": "Franchise", "tab": "power", "steps": 3, "interest": {"land": -2, "owners": 1, "church": -1, "army": -1, "town": 2, "workers": 1, "farmers": 0},
+  "interestLater": {"land": -2, "owners": -1, "church": -1, "army": -1, "town": 1, "workers": 2, "farmers": 1},
+  "gain": "0.4 calmer among the newly included; social laws get easier",
+  "give": "Voters judge you: a lost war, a bankruptcy or tax above 50% hurts mood twice as much"
+ },
+ {
+  "id": "system", "n": "Secret ballot", "tab": "power", "steps": 1, "interest": {"land": -2, "owners": -1, "church": -1, "army": 0, "town": 1, "workers": 2, "farmers": 2},
+  "gain": "Farmers and workers 0.3 calmer; landowners lose their grip",
+  "give": "Your party's pull on its groups falls from +0.5 to +0.25"
+ },
+ {
+  "id": "meet", "n": "Public meetings", "tab": "power", "steps": 1, "interest": {"land": -1, "owners": 0, "church": -1, "army": -1, "town": 1, "workers": 2, "farmers": 1},
+  "gain": "Anger cools half as fast again",
+  "give": "Strikes start 0.3 sooner"
+ },
+ {
+  "id": "press", "n": "Press", "tab": "power", "steps": 2, "interest": {"land": -1, "owners": 1, "church": -2, "army": -1, "town": 2, "workers": 1, "farmers": 0},
+  "gain": "Research +4%",
+  "give": "People grow more aware; lost wars and bankruptcies cause a quarter more anger"
+ },
+ {
+  "id": "unions", "n": "Trade unions", "tab": "power", "steps": 2, "interest": {"land": 0, "owners": -2, "church": 0, "army": -1, "town": 0, "workers": 2, "farmers": 0},
+  "gain": "Workers' pay +4%; a strike ends in half the time",
+  "give": "Owners' profit falls by the same money; strikes start 0.25 sooner"
+ },
+ {
+  "id": "parties", "n": "Political parties", "tab": "power", "steps": 3, "interest": {"land": -1, "owners": 1, "church": -1, "army": -1, "town": 2, "workers": 1, "farmers": 0},
+  "gain": "0.2 calmer; at \"Free\" elections are fair",
+  "give": "At \"Free\" an election can always throw your party out. Today half of them cannot"
+ },
+ {
+  "id": "slavery", "n": "Slavery", "tab": "power", "steps": 2, "interest": {"land": -2, "owners": 0, "church": 1, "army": 0, "town": 1, "workers": 1, "farmers": 0},
+  "gain": "Freed people join farms and mills; other powers warm to you by 15",
+  "give": "Pay planters: 5 years, yearly 1% of normal income per 1% enslaved; landowners only 1 against. Or do not pay: planter provinces +3 anger, plantation output -15% for 5 years; if slave provinces could stand alone, American Civil War secession card. Abolition no longer cancels that war free."
+ }
+]
