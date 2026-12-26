@@ -12,6 +12,7 @@ public partial class CampaignHost
     private const int LastMonth = 1200;
 
     private string _ending = "";  // "", "end" or "fall"
+    private string _failedText = "";
     private bool _failed;  // a month stopped halfway: the state must not be played on or saved
     private bool _breakNextMonth;
 
@@ -32,6 +33,7 @@ public partial class CampaignHost
     private void ResetEnding()
     {
         _failed = false;
+        _failedText = "";
         _breakNextMonth = false;
         _clock.Pause();
         _resumeAfterCard = false;
@@ -41,10 +43,31 @@ public partial class CampaignHost
     private void FailMonth(Exception error)
     {
         _failed = true;
+        _failedText = BuildFailedText(error);
         ClockStop();
         GD.PushError("Month failed: " + error);
         _finished = ClockResult(false, false, "");
         _finished["failed"] = true;
+    }
+
+    /// <summary>The text the error page's Copy button hands over. Nothing is saved or sent.</summary>
+    public string FailedText() => _failedText;
+
+    private string BuildFailedText(Exception error)
+    {
+        var version = ProjectSettings.GetSetting("application/config/version", "").AsString();
+        var lines = new System.Collections.Generic.List<string>
+        {
+            "Version " + version,
+            "Nation " + (_state.Player ?? ""),
+            "Date " + Helpers.DateStr(_state.T),
+        };
+        var seed = _state.G.Get("seed");
+        if (seed is not (null or JsUndefined)) lines.Add("Seed " + Js.Str(seed));
+        var detail = error.ToString();
+        if (detail.Length > 4000) detail = detail.Substring(0, 4000);
+        lines.Add(detail);
+        return string.Join("\n", lines);
     }
 
     private Dictionary Refusal(string key) => new() { ["ok"] = false, ["why"] = Tr(key) };

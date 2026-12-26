@@ -8,6 +8,7 @@ const CARD = preload("res://ui/event_card.gd")
 const WIDTH := 420.0
 
 var kind := ""  # "", "end", "fall" or "failed"
+var copy_to := Callable()
 var _shell: Control
 var _shade: ColorRect
 var _body: VBoxContainer
@@ -128,7 +129,19 @@ func _fill_failed() -> void:
 	else:
 		var load_last := _button("Load", tr("END_LOAD") % int(save["year"]), "Primary")
 		load_last.pressed.connect(_load.bind(str(save["slot"])))
+	var copy := _button("CopyError", tr("END_COPY"), "")
+	copy.pressed.connect(_copy_error.bind(copy))
 	_menu_button()
+
+
+func _copy_error(button: Button) -> void:
+	var host := get_node_or_null("/root/CampaignHost")
+	var text := str(host.call("FailedText")) if host != null else ""
+	if copy_to.is_valid():
+		copy_to.call(text)
+	else:
+		DisplayServer.clipboard_set(text)
+	button.text = tr("END_COPIED")
 
 
 func _load(slot: String) -> void:
