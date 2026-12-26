@@ -20,6 +20,7 @@ func build() -> void:
 	_pause.toggle_mode = true
 	_pause.pressed.connect(_toggle)
 	var group := ButtonGroup.new()
+	group.allow_unpress = true
 	for speed: int in SPEEDS:
 		var button := _key("Speed%d" % speed, tr("CLK_SPEED_%d" % speed))
 		button.toggle_mode = true
@@ -70,10 +71,11 @@ func sync() -> void:
 		host.call("ClockPause")
 		_resume = true
 		state = host.call("ClockState")
-	_pause.button_pressed = bool(state.get("paused", true))
+	var paused := bool(state.get("paused", true))
+	_pause.button_pressed = paused
 	var speed := int(state.get("speed", 1))
 	for key: int in _buttons:
-		(_buttons[key] as Button).button_pressed = key == speed
+		(_buttons[key] as Button).button_pressed = not paused and key == speed
 
 
 func _show_over(state: Dictionary) -> void:
