@@ -1,0 +1,18 @@
+keys,en
+RESEARCH_SAY_ATK,Our soldiers hit %d%% harder in attack.
+RESEARCH_SAY_DEF,Our soldiers hit %d%% harder in defence.
+RESEARCH_SAY_NAV,Our warships fight %d%% better.
+RESEARCH_SAY_MOVE,Armies march %d%% faster.
+RESEARCH_SAY_MOB,Mobilization calls up %d%% more men.
+RESEARCH_SAY_TAX,Tax collection rises by %d points.
+RESEARCH_SAY_ADMIN,Administration rises by %d points.
+RESEARCH_SAY_RESEARCH,Research goes %d%% faster.
+RESEARCH_SAY_FAC,Factories make %d%% more.
+RESEARCH_SAY_RGO,Farms and mines yield %d%% more.
+RESEARCH_SAY_GROWTH,The population grows %s%% faster a month.
+RESEARCH_SAY_LIT,More people learn to read.
+RESEARCH_SAY_MIL,The people are calmer.
+RESEARCH_SAY_UNIT,Unlocks %s.
+RESEARCH_SAY_GOOD,Unlocks %s.
+RESEARCH_SAY_RAIL,Railways can reach level %d.
+RESEARCH_SAY_NONE,No effect in this version yet.

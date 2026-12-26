@@ -10,9 +10,28 @@ const UNIT_KEYS := {
 	"bb": "RESEARCH_UNIT_BB", "air": "RESEARCH_UNIT_AIR",
 }
 
+const ENGLISH = preload("res://ui/research_sheet.en.translation")
+const SAY_PERCENT := {
+	"atk": "RESEARCH_SAY_ATK", "def": "RESEARCH_SAY_DEF", "nav": "RESEARCH_SAY_NAV",
+	"move": "RESEARCH_SAY_MOVE", "tax": "RESEARCH_SAY_TAX", "admin": "RESEARCH_SAY_ADMIN",
+	"research": "RESEARCH_SAY_RESEARCH", "fac": "RESEARCH_SAY_FAC", "rgo": "RESEARCH_SAY_RGO",
+}
+const SAY_PLAIN := {"lit": "RESEARCH_SAY_LIT", "mil": "RESEARCH_SAY_MIL"}
+const SAY_QUIET := ["inv", "pres", "colony"]  # these have no effect in the rules yet (tickets #2263-#2265)
 var _preview: Callable
 var exec_command: Callable
 var _view: Dictionary = {}
+var _translated := false
+
+
+func _ready() -> void:
+	_translate()
+
+
+func _translate() -> void:
+	if not _translated:
+		TranslationServer.add_translation(ENGLISH)
+		_translated = true
 
 
 ## preview(tech_id) returns {"ok": true, "cost": points} from the live campaign, or an
@@ -25,6 +44,7 @@ func configure(preview: Callable, command: Callable) -> void:
 
 
 func set_campaign_view(view: Dictionary) -> void:
+	_translate()
 	_view = view
 	for child in get_children():
 		remove_child(child)
@@ -118,31 +138,39 @@ func _study_status(tech: Dictionary, current: Variant, year: int) -> String:
 	return tr("RESEARCH_LATER") % maxi(year, int(tech.year) - 4)
 
 
-## techFxTxt(t) from src/ui/ui4.js: the effect preview printed on every study row.
+## What a study does, as plain sentences joined with one space.
 func _fx_text(tech: Dictionary) -> String:
 	var parts := PackedStringArray()
 	for key: String in tech.get("fx", {}):
-		var value: Variant = tech.fx[key]
-		if key == "unit":
-			var unit_key := str(UNIT_KEYS.get(str(value), ""))
-			var unit_name := tr(unit_key) if not unit_key.is_empty() else str(value)
-			parts.append(tr("RESEARCH_FX_UNIT") % unit_name)
-		elif key == "good":
-			parts.append(tr("RESEARCH_FX_GOOD") % tr("GD20B_GOOD_" + str(value).to_upper()))
-		elif key == "rail":
-			parts.append(tr("RESEARCH_FX_RAIL") % int(value))
-		else:
-			var amount := float(value)
-			var percent := str(amount * 100.0) if absf(amount) < 0.01 else str(roundi(amount * 100.0))
-			parts.append("%s %s%s%%" % [_fx_label(key), "+" if amount > 0 else "", percent])
-	return ", ".join(parts)
+		var sentence := _fx_sentence(key, tech.fx[key])
+		if not sentence.is_empty():
+			parts.append(sentence)
+	if parts.is_empty():
+		return tr("RESEARCH_SAY_NONE")
+	return " ".join(parts)
 
 
-## The JS screen prints the raw effect key; the string table covers the known ones.
-func _fx_label(key: String) -> String:
-	var id := "RESEARCH_FX_" + key.to_upper()
-	var text := tr(id)
-	return key if text == id else text
+func _fx_sentence(key: String, value: Variant) -> String:
+	if key in SAY_QUIET:
+		return ""
+	if SAY_PERCENT.has(key):
+		return tr(SAY_PERCENT[key]) % roundi(float(value) * 100.0)
+	if key == "mob":
+		return tr("RESEARCH_SAY_MOB") % (2 * roundi(float(value) * 100.0))
+	if key == "growth":
+		return tr("RESEARCH_SAY_GROWTH") % String.num(float(value) * 100.0)
+	if SAY_PLAIN.has(key):
+		return tr(SAY_PLAIN[key])
+	if key == "unit":
+		var unit_key := str(UNIT_KEYS.get(str(value), ""))
+		var unit_name := tr(unit_key) if not unit_key.is_empty() else str(value)
+		return tr("RESEARCH_SAY_UNIT") % unit_name
+	if key == "good":
+		return tr("RESEARCH_SAY_GOOD") % tr("GD20B_GOOD_" + str(value).to_upper())
+	if key == "rail":
+		return tr("RESEARCH_SAY_RAIL") % int(value)
+	push_warning("Research effect '%s' has no sentence." % key)
+	return ""
 
 
 ## The live study cost, or the view's own techCost when the campaign supplies no preview.
@@ -178,7 +206,7 @@ func _add_order(parent: Control, caption: String, order: Dictionary, reason := "
 	var button := Button.new()
 	button.text = caption
 	button.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	button.custom_minimum_size = Vector2(44, 44)
+	button.custom_minimum_size = Vector2(48, 48)
 	button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	var disabled_reason := reason if exec_command.is_valid() else tr("RESEARCH_ORDERS_UNAVAILABLE")
 	button.disabled = not disabled_reason.is_empty()
