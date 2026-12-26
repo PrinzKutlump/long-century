@@ -1,6 +1,10 @@
 extends VBoxContainer
 
 const MIN_TOUCH := Vector2(44, 44)
+const MARKETS = preload("res://ui/markets_list.gd")
+
+## N27 (#2316): the shell listens and opens the page asked for (Build from a short good's card).
+signal page_requested(page: String)
 
 var exec_command: Callable
 var _result: Label
@@ -12,11 +16,17 @@ func set_campaign_view(view: Dictionary) -> void:
 		child.queue_free()
 	_result = null
 
-	_add_line("The economy")
 	var nation: Dictionary = view.get("nation", {})
 	if nation.is_empty():
+		_add_line("The economy")
 		_add_line("The economy is unavailable.")
 		return
+	var markets := MARKETS.new()
+	markets.name = "Markets"
+	markets.build_requested.connect(func(_good: String) -> void: page_requested.emit("build"))
+	add_child(markets)
+	markets.setup(view)
+	_add_line("The economy")
 	var stats: Dictionary = nation.get("stat", {})
 	var workers: Dictionary = stats.get("N", {})
 	_add_line("Summary")

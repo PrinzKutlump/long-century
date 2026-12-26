@@ -64,6 +64,23 @@ public sealed class CampaignViewWorldTests(ITestOutputHelper output)
     }
 
     [Fact]
+    public void WorldBaseCarriesEveryGoodsPriceOf1836()
+    {
+        var state = State.NewGame(7);
+        var before = state.CoreText();
+        var view = Assert.IsType<JsObject>(new CommandBridge(state).View());
+        Assert.Equal(before, state.CoreText());
+
+        var goods = Assert.IsType<JsObject>(Tables.Get("GOODS"));
+        var world = Assert.IsType<JsObject>(view["world"]);
+        var @base = Assert.IsType<JsObject>(world["base"]);
+        Assert.Equal(goods.Keys.Count(), @base.Count);
+        foreach (var good in goods.Keys)
+            Assert.Equal(Js.Num(Assert.IsType<JsObject>(goods[good]).Get("p")), Js.Num(@base[good]), 10);
+        Assert.Equal(2.0, Js.Num(@base["grain"]), 10);
+    }
+
+    [Fact]
     public void EditingTheProjectedProvincesDoesNotChangeTheState()
     {
         var state = State.NewGame(7);
