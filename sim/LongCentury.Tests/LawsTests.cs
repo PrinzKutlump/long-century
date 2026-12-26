@@ -126,7 +126,7 @@ public sealed class LawsTests
         var slavery = Laws.ById("slavery")!;
         Assert.Equal("Freed people join farms and mills; other powers warm to you by 15", Js.Str(slavery["gain"]));
         Assert.Equal("Pay planters: 5 years, yearly 1% of normal income per 1% enslaved; landowners only 1 against. " +
-                     "Or free: planters' provinces +3 anger, plantation output -15% for 5 years; " +
+                     "Or do not pay: planter provinces +3 anger, plantation output -15% for 5 years; " +
                      "if slave provinces could stand alone, American Civil War secession card. Abolition no longer cancels that war free.", Js.Str(slavery["give"]));
     }
 
