@@ -11,7 +11,7 @@ namespace LongCentury.Sim;
 /// </summary>
 public static class MoneyRules
 {
-    public const double MaxDebtRate = .2, DefaultAiWorks = .15, BrokeSpending = .5, DesertionKeeps = .8, StrengthFloor = .3;
+    public const double MaxDebtRate = .2, DefaultWorks = .15, BrokeSpending = .5, DesertionKeeps = .8, StrengthFloor = .3;
     public const int BankruptMonths = 24, VoluntaryMonths = 12, InsolventMonths = 6;
 
     // ---- state gold and factories ----
@@ -174,7 +174,7 @@ public static class MoneyRules
 
     /// <summary>The share of spare cash spent on public works each month.</summary>
     public static double WorksShare(JsObject c) =>
-        c.Get("works") is double share ? share : Js.Truthy(c.Get("ai")) ? DefaultAiWorks : 0;
+        c.Get("works") is double share ? share : DefaultWorks; // every nation, player included, until the player sets the slider
 
     /// <summary>Public works this month: the share of cash above four months' income, halved while broke.</summary>
     public static double Works(State state, JsObject c, double lastIncome)

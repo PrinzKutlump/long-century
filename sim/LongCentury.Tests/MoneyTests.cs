@@ -105,7 +105,10 @@ public sealed class MoneyTests
         Assert.Equal(.3, MoneyRules.TaxAnger(c, "CAP", 2), 10);
         Assert.Equal(0.0, MoneyRules.TaxAnger(c, "SLA", 0), 10);
         Assert.Equal(15.0, MoneyRules.Works(Make(), c, 100), 10);
+        // P3: the player now defaults to the same 15% share (was 0 until the P4 slider existed).
         c["ai"] = false;
+        Assert.Equal(15.0, MoneyRules.Works(Make(), c, 100), 10);
+        c["works"] = 0.0;
         Assert.Equal(0.0, MoneyRules.Works(Make(), c, 100), 10);
         c["works"] = .3;
         Assert.Equal(30.0, MoneyRules.Works(Make(), c, 100), 10);

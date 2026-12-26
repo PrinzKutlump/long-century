@@ -37,6 +37,8 @@ public sealed class EconIncomeTests
         foreach (var id in state.Prov.Keys.Where(id => id != provinceId).ToList()) state.Prov.Remove(id);
         state.RebuildPList();
         var country = (JsObject)state.Nations[tag]!;
+        // Public works now default to 15% for every nation (P3). These fixtures test their own rules, so they switch works off.
+        country["works"] = 0.0;
         var province = state.PList[0];
         var prices = new JsObject { ["grain"] = 2.0 };
         state.G["t"] = 100.0;
