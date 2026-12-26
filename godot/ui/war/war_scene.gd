@@ -30,6 +30,7 @@ var _words: Label
 var _buttons: HBoxContainer
 var _step := "call"  # call, offer, answer
 var _answer := ""
+var _answer_ok := false
 var _sounds: Array = []
 var _players: Array[AudioStreamPlayer] = []
 var _from_point := Vector2.ZERO
@@ -223,7 +224,10 @@ func _fill() -> void:
 	if not visible:
 		return
 	var enemy := _name(facts.enemy)
-	_title.text = tr("WAR_NAME") % enemy if facts.others == 0 else tr("WAR_NAME_MANY") % [enemy, facts.others]
+	if _step == "answer":
+		_title.text = tr("WAR_ACCEPTED" if _answer_ok else "WAR_REFUSED")
+	else:
+		_title.text = tr("WAR_NAME") % enemy if facts.others == 0 else tr("WAR_NAME_MANY") % [enemy, facts.others]
 	var words := ""
 	match _step:
 		"offer":
@@ -234,6 +238,14 @@ func _fill() -> void:
 			words = tr("WAR_NUMBERS_ONE" if facts.enemy_total == 1 else "WAR_NUMBERS") % [enemy, facts.enemy_total]
 			words += " " + (tr("WAR_OURS_FRONT") % facts.our_front if facts.land_border
 				else tr("WAR_OURS_SEA") % facts.our_total)
+	if _step == "answer":
+		_words.add_theme_font_size_override("font_size", T.SIZE_BODY + 2)
+		_words.add_theme_font_override("font", load(T.MEDIUM_FONT))
+		_words.add_theme_color_override("font_color", T.GOOD if _answer_ok else T.BAD)
+	else:
+		_words.remove_theme_font_size_override("font_size")
+		_words.remove_theme_font_override("font")
+		_words.add_theme_color_override("font_color", T.INK)
 	_words.text = words
 	for child: Node in _buttons.get_children():
 		_buttons.remove_child(child)
@@ -271,5 +283,7 @@ func _offer() -> void:
 	_step = "answer"  # set first: a signed peace removes the war from the view
 	var result: Dictionary = _shell._issue_order({"kind": "diplomacy", "action": "peace", "war": facts.war,
 		"offer": "white"})
+	_shell._pages._hide_order_notice()
+	_answer_ok = bool(result.get("ok", false))
 	_answer = str(result.get("txt", result.get("why", "")))
 	_fill.call_deferred()
