@@ -122,9 +122,21 @@ internal static class CampaignViewWorld
     private static JsObject World(State state) => new JsObject
     {
         ["price"] = CampaignViewSheets.Clone(state.G.Get("price")),
+        ["base"] = BasePrices(),
         ["wars"] = CampaignViewSheets.Clone(state.G.Get("wars")) ?? new List<object?>(),
         ["coalitions"] = CampaignViewSheets.Clone(state.G.Get("coal")) ?? new JsObject(),
     };
+
+    /// <summary>N27 (#2316): each good's 1836 price ("p" of GOODS), so the Markets page can stand the live
+    /// price against it. Read-only: the table never changes at run time.</summary>
+    private static JsObject BasePrices()
+    {
+        var @base = new JsObject();
+        if (Tables.Get("GOODS") is not JsObject goods) return @base;
+        foreach (var (good, row) in goods)
+            if (row is JsObject g) @base[good] = Js.Num(g.Get("p"));
+        return @base;
+    }
 
     /// <summary>JS property read as a view value: a missing key becomes null, as JSON drops undefined.</summary>
     private static object? Value(JsObject source, string key) => CampaignViewSheets.Clone(source.Get(key));
