@@ -182,9 +182,11 @@ public static partial class Buildings
                                 " first; our works are abandoned.");
                         continue;
                     }
-                    if (Js.Num(c.Get("tr")) < Js.Num(work.Get("pay"))) continue;
-                    c["tr"] = Js.Num(c.Get("tr")) - Js.Num(work.Get("pay"));
-                    work["left"] = Js.Num(work.Get("left")) - 1;
+                    var share = MoneyRules.SpendShare(state, c); // broke: half the payment buys half a month of work
+                    var pay = Js.Num(work.Get("pay")) * share;
+                    if (Js.Num(c.Get("tr")) < pay) continue;
+                    c["tr"] = Js.Num(c.Get("tr")) - pay;
+                    work["left"] = Js.Num(work.Get("left")) - share;
                     if (Js.Num(work.Get("left")) > 0) continue;
                     c["projectDoneAt"] = state.G.Get("t");
                     works.Remove(id);
@@ -208,7 +210,7 @@ public static partial class Buildings
                     Money.Msg(state, "economy", text);
                     ((List<object?>)state.G["log"]!).Insert(0, new JsObject { ["t"] = state.G.Get("t"), ["txt"] = text });
                 }
-            if (!Js.Truthy(c.Get("ai")) || state.T % 12 != (int)tag[0] % 12 || !Js.Truthy(c.Get("civ"))) continue;
+            if (!Js.Truthy(c.Get("ai")) || state.T % 12 != (int)tag[0] % 12 || !Js.Truthy(c.Get("civ")) || MoneyRules.Broke(state, c)) continue;
             var stat = c.Get("stat") as JsObject;
             var inc = Js.Truthy(stat?.Get("inc")) ? Js.Num(stat!.Get("inc")) : 1;
             if (Js.Num(c.Get("tr")) <= inc * 6 || ((c.Get("gw") as JsObject)?.Count ?? 0) >= 1) continue;

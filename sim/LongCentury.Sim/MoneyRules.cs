@@ -12,7 +12,7 @@ namespace LongCentury.Sim;
 public static class MoneyRules
 {
     public const double MaxDebtRate = .2, DefaultAiWorks = .15, BrokeSpending = .5, DesertionKeeps = .8, StrengthFloor = .3;
-    public const int BankruptMonths = 24, VoluntaryMonths = 12;
+    public const int BankruptMonths = 24, VoluntaryMonths = 12, InsolventMonths = 6;
 
     // ---- state gold and factories ----
 
@@ -85,13 +85,16 @@ public static class MoneyRules
 
     public static bool Broke(State state, JsObject c) => Js.Or0(c.Get("brokeUntil")) > state.T;
 
+    /// <summary>The share of planned state spending that is paid: half while broke.</summary>
+    public static double SpendShare(State state, JsObject c) => Broke(state, c) ? BrokeSpending : 1;
+
     /// <summary>The state spending sliders in force: the chosen ones, or half of each while the state is broke.</summary>
     public static JsObject Spending(State state, JsObject c)
     {
         var chosen = (JsObject)c["sp"]!;
         if (!Broke(state, c)) return chosen;
         var halved = new JsObject();
-        foreach (var (key, value) in chosen) halved[key] = Js.Num(value) * BrokeSpending;
+        foreach (var (key, value) in chosen) halved[key] = Js.Num(value) * SpendShare(state, c);
         return halved;
     }
 
@@ -125,6 +128,20 @@ public static class MoneyRules
         return deserted;
     }
 
+    /// <summary>
+    /// Six months in a row with an empty treasury force a default. It runs before the month's orders, so what the state
+    /// orders and what it pays for are decided by the same broke flag.
+    /// </summary>
+    public static void DefaultInsolvent(State state)
+    {
+        foreach (var (_, value) in state.Nations)
+        {
+            var c = (JsObject)value!;
+            if (Js.Truthy(c.Get("alive")) && Js.Or0(c.Get("insol")) >= InsolventMonths && Js.Num(c.Get("tr")) < 0)
+                Money.DefaultDebt(state, c, false);
+        }
+    }
+
     // ---- tax anger and public works ----
 
     /// <summary>Militancy added by a heavy tax on the pop's class (0 poor, 1 middle, 2 rich). Slaves pay no tax.</summary>
@@ -144,6 +161,6 @@ public static class MoneyRules
     public static double Works(State state, JsObject c, double lastIncome)
     {
         var spare = Js.Num(c.Get("tr")) - lastIncome * 4;
-        return spare > 0 ? spare * WorksShare(c) * (Broke(state, c) ? BrokeSpending : 1) : 0;
+        return spare > 0 ? spare * WorksShare(c) * SpendShare(state, c) : 0;
     }
 }

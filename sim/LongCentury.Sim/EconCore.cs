@@ -50,12 +50,14 @@ public static class EconCore
     public sealed record Result(List<JsObject> Pilot, JsObject PilotDemand, JsObject Gov, JsObject TS, Func<string, List<JsObject>> Provinces);
 
     /// <summary>One econMonth call, in the JS order: production and market, incomes, moneyMonth, then investMonth.</summary>
-    public static void Month(State state, bool warm)
+    public static Result Month(State state, bool warm)
     {
+        if (!warm) MoneyRules.DefaultInsolvent(state);
         var core = Run(state, warm);
         EconIncome.Run(state, warm, core);
         Money.MoneyMonth(state, core.TS, warm);
         if (!warm) Investment.InvestMonth(state);
+        return core;
     }
 
     public static Result Run(State state, bool warm)

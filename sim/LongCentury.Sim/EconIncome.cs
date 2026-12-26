@@ -560,12 +560,8 @@ public static class EconIncome
                     c["debt"] = Num(c.Get("debt")) + b;
                     c["tr"] = Num(c.Get("tr")) + b;
                 }
-                if (Num(c.Get("tr")) < 0)
-                {
-                    c["insol"] = Or0(c.Get("insol")) + 1;
-                    if (Num(c.Get("insol")) >= 6 && !warm) Money.DefaultDebt(state, c, false);
-                }
-                else c["insol"] = 0.0;
+                // MoneyRules.DefaultInsolvent acts on this count at the start of a later month
+                c["insol"] = Num(c.Get("tr")) < 0 ? Or0(c.Get("insol")) + 1 : 0.0;
             }
             else
             {

@@ -222,4 +222,24 @@ public sealed class BuildingsGreatWorksTests
         Buildings.GwMonth(off);
         Assert.False(Js.Truthy(Country(off, "AAA").Get("gw")));
     }
+
+    [Fact]
+    public void GwMonthHalvesPaymentAndStartsNothingWhileBroke()
+    {
+        var s = new State((JsObject)Canon.Parse("""
+            {"t":605,"player":"BBB","msgs":[],"log":[],"gp":[],
+             "c":{"AAA":{"tag":"AAA","n":"Aland","alive":true,"ai":true,"civ":true,"rel":{},"tech":{},"brokeUntil":620,
+                  "cap":"P1","pres":0,"tr":1000000,"stat":{"inc":10},"gw":{"univ":{"left":2,"pay":1000}}}},
+             "prov":{"P1":{"id":"P1","n":"Port","o":"AAA","pop":5000,"build":[]},
+                     "BOG":{"id":"BOG","n":"Bogota","o":"AAA","pop":5000}}}
+            """)!);
+        var c = Country(s, "AAA");
+        Buildings.GwMonth(s);
+        var works = (JsObject)c["gw"]!;
+        Assert.Equal(999500.0, Js.Num(c.Get("tr")));
+        Assert.Equal(1.5, Js.Num(((JsObject)works["univ"]!).Get("left")));
+        works.Remove("univ");
+        Buildings.GwMonth(s);
+        Assert.Empty(works);
+    }
 }

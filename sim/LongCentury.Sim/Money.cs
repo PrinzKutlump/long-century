@@ -291,12 +291,15 @@ public static class Money
         ControlShare = Js.Num(row.Get("controlShare")),
     };
 
+    /// <summary>P3: no debt, bonded or not, is charged more than 20% a year.</summary>
+    private static double CappedRate(double rateYear) => Js.Min(MoneyRules.MaxDebtRate, rateYear);
+
     /// <summary>FIN2b (#1480): each active bond costs Principal x RateYear / 12 a month.</summary>
     public static double BondInterest(JsObject country)
     {
         double interest = 0;
         foreach (var bond in BondsOf(country))
-            if (bond.Status == Bonds.ActiveStatus) interest += bond.Principal * bond.RateYear / 12;
+            if (bond.Status == Bonds.ActiveStatus) interest += bond.Principal * CappedRate(bond.RateYear) / 12;
         return interest;
     }
 
@@ -304,7 +307,7 @@ public static class Money
     public static double DebtInterest(State state, JsObject country)
     {
         var debt = Js.Or0(country["debt"]) - MoneyRules.BondedDebt(country);
-        return debt > 0 ? debt * Js.Min(MoneyRules.MaxDebtRate, InterestRate(state, country)) / 12 : 0;
+        return debt > 0 ? debt * CappedRate(InterestRate(state, country)) / 12 : 0;
     }
 
     /// <summary>FIN2b (#1480): turns each nation's existing debt into one home bond at new-game start.</summary>

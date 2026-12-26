@@ -1,4 +1,5 @@
 #nullable enable
+using System.Linq;
 using LongCentury.Sim;
 using Xunit;
 
@@ -66,11 +67,19 @@ public sealed class MoneyTests
         Assert.Equal(9000 * .2 / 12, Money.DebtInterest(state, pru), 10); // the .345 rate is capped at .2
         Money.SeedHomeBonds(state);
         Assert.Equal(0.0, Money.DebtInterest(state, pru), 10);
-        Assert.Equal(9000 * .345 / 12, MoneyRules.Interest(state, pru), 10);
+        Assert.Equal(9000 * .2 / 12, MoneyRules.Interest(state, pru), 10); // the bond stores .345; charged at the .2 cap
         pru["debt"] = 3000.0; // repaid debt retires the bond with it
-        Assert.Equal(3000 * .345 / 12, MoneyRules.Interest(state, pru), 10);
+        Assert.Equal(3000 * .2 / 12, MoneyRules.Interest(state, pru), 10); // same cap on the reduced bond
         Money.DefaultDebt(state, pru, false);
         Assert.Equal(0.0, MoneyRules.Interest(state, pru), 10);
+    }
+
+    [Fact]
+    public void BondInterestIsCappedAtTwentyPercent()
+    {
+        var c = (JsObject)Canon.Parse("{\"bonds\":[{\"status\":\"active\",\"principal\":1200,\"rateYear\":0.5}," +
+            "{\"status\":\"active\",\"principal\":1200,\"rateYear\":0.06}]}")!;
+        Assert.Equal(20.0 + 6.0, Money.BondInterest(c), 10);
     }
 
     [Fact]
@@ -111,5 +120,46 @@ public sealed class MoneyTests
         Assert.False(Js.Truthy(0.0));
         Assert.False(Js.StrictEquals(double.NaN, double.NaN));
         Assert.Equal("1e-7", Js.Str(1e-7));
+    }
+
+    /// <summary>What the state ordered for a rail project and what was paid off it, in one month with insol set.</summary>
+    private static (double Ordered, double Paid, bool Broke) RailMonth(double insol)
+    {
+        State Game(bool rail, out JsObject country, out JsObject? project)
+        {
+            var game = State.NewGame(7);
+            country = (JsObject)game.Nations["FRA"]!;
+            var province = Helpers.ProvsOf(game, "FRA")[0];
+            province["build"] = new System.Collections.Generic.List<object?>();
+            project = null;
+            if (rail)
+            {
+                Projects.StartRail(game, province);
+                project = (JsObject)((System.Collections.Generic.List<object?>)province["build"]!)[0]!;
+            }
+            country["insol"] = insol;
+            country["tr"] = insol > 0 ? -1.0 : 1e7;
+            return game;
+        }
+        static double Left(JsObject b) => Js.Num(((JsObject)b["left"]!).Get("timber")) +
+            Js.Num(((JsObject)b["left"]!).Get("cement")) + Js.Num(((JsObject)b["left"]!).Get("steel"));
+        static double Gov(EconCore.Result r) => new[] { "timber", "cement", "steel" }
+            .Sum(g => Js.Or0(((JsObject)r.Gov["FRA"]!).Get(g)));
+        var with = Game(true, out var c, out var rail);
+        var before = Left(rail!);
+        var ordered = Gov(EconCore.Month(with, false)) - Gov(EconCore.Month(Game(false, out _, out _), false));
+        return (ordered, before - Left(rail!), MoneyRules.Broke(with, c));
+    }
+
+    [Fact]
+    public void DefaultMonthOrdersOnlyWhatItPaysFor()
+    {
+        var normal = RailMonth(0);
+        Assert.False(normal.Broke);
+        Assert.True(normal.Ordered > 0 && normal.Paid > 0);
+        var defaulted = RailMonth(MoneyRules.InsolventMonths);
+        Assert.True(defaulted.Broke);
+        Assert.Equal(0.0, defaulted.Ordered, 6);
+        Assert.Equal(0.0, defaulted.Paid, 6);
     }
 }
