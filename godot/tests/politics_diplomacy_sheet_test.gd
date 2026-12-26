@@ -25,6 +25,8 @@ func _run() -> void:
 	_check_modernisation_orders()
 	_check_subject_stance_orders()
 	_check_stance_orders()
+	await _check_decisions()
+	await _check_voters_decide()
 	for failure in failures:
 		push_error(failure)
 	print("Politics and diplomacy sheets: %d failures" % failures.size())
@@ -62,7 +64,7 @@ func _check_layout(target: Vector2i, text_scale: float, fixture: Dictionary) -> 
 			_expect(control.get_global_rect().end.x <= sheet.get_global_rect().end.x, context + ": " + control.name)
 	_expect(_has_line(politics, "Next election: %d months" % int(nation["elect"])), context + ": election month")
 	_expect(_has_line(politics, "Support in the chamber: %d%%" % chamber), context + ": chamber support")
-	_expect(_has_line(politics, "Conservative: %d%%" % floori(float(nation["lastVote"]["CON"]) * 100.0 + 0.5)),
+	_expect(_has_line(politics, "Conservatives: %d%%" % floori(float(nation["lastVote"]["CON"]) * 100.0 + 0.5)),
 		context + ": last election share")
 	_expect(_has_line(politics, "Franchise: %s" % franchise[int(nation["reforms"]["vote"])]), context + ": franchise")
 	_expect(_has_line(diplomacy, "Infamy: %.1f of 25" % float(nation["infamy"])), context + ": infamy")
@@ -165,6 +167,118 @@ func _check_stance_orders() -> void:
 	_expect(war != null and war.disabled, "declare war stays disabled without a claim")
 	_expect(_has_line(diplomacy, tr("DIP_WAR_NO_CAUSE")), "declare war reason is visible text")
 	diplomacy.free()
+
+
+## O6 (#2188): the decisions and the government choice on the Laws page, with real finger taps.
+func _check_decisions() -> void:
+	Input.set_emulate_touch_from_mouse(true)
+	root.size = Vector2i(915, 900)  # taps are in window coordinates, so the whole page must be inside
+	root.content_scale_size = Vector2i(915, 900)
+	var view := _reform_view("abs", "REA", 0)
+	view["politics"]["taken"] = ["Westernize"]
+	var sheet := POLITICS_SHEET.new()
+	root.add_child(sheet)
+	sheet.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	var sent: Array[Dictionary] = []
+	sheet.exec_command = func(command: Dictionary) -> Dictionary:
+		sent.append(command.duplicate())
+		return {"ok": false, "why": "Only absolute monarchies."}
+	sheet.set_campaign_view(view)
+	await process_frame
+	await process_frame
+	_expect(_has_line(sheet, tr("POLITICS_NATIONAL_DECISIONS")), "decisions heading is on the page")
+	_expect(_place(sheet, "Decide_const") < _place(sheet, "Decide_bank"), "the open decision comes first")
+	_expect(_has_text(sheet, "Needs Central banking."), "a shut decision says why in words on the card")
+	var bank := _button(sheet, "Decide_bank")
+	_expect(bank != null and bank.disabled, "a shut decision's button is greyed out")
+	_expect(_has_line(sheet, tr("POLITICS_ALREADY_DECIDED") % "Westernize"), "the taken decisions are listed")
+	_expect(_has_line(sheet, "In power: Reactionaries"), "the party in power is named in the plural")
+	for control: Control in _controls(sheet):
+		if control is Label:
+			_expect(not "Reactionarys" in (control as Label).text, "no line prints Reactionarys")
+	var decide := _button(sheet, "Decide_const")
+	var confirm := _button(sheet, "Confirm_const")
+	var later := _button(sheet, "NotNow_const")
+	if decide == null or confirm == null or later == null:
+		_expect(false, "the decision card is missing its buttons")
+		sheet.free()
+		return
+	await _tap(decide)
+	_expect(sent.is_empty(), "one tap on Decide sends no order")
+	_expect(confirm.visible and later.visible, "the card asks once more before it sends")
+	await _tap(later)
+	_expect(sent.is_empty() and decide.visible and not confirm.visible, "Not now brings Decide back")
+	await _tap(decide)
+	await _tap(confirm)
+	_expect(sent == [{"kind": "decision", "id": "const"}], "only Confirm sends the decision order")
+	_expect(_has_line(sheet, "Only absolute monarchies."), "a refusal shows its why on the card")
+	var party := _button(sheet, "Party_CON")
+	var in_power := _button(sheet, "Party_REA")
+	_expect(party != null and not party.disabled, "a party out of power can be appointed")
+	_expect(in_power != null and in_power.disabled and in_power.theme_type_variation == "Primary",
+		"the party in power is lit and cannot be pressed")
+	if party == null:
+		sheet.free()
+		return
+	await _tap(party)
+	_expect(sent == [{"kind": "decision", "id": "const"}, {"kind": "government", "party": "CON"}],
+		"a party button sends the government order")
+	sheet.free()
+
+
+## A constitution with elections: the voters, not the player, choose who governs.
+func _check_voters_decide() -> void:
+	var sheet := POLITICS_SHEET.new()
+	root.add_child(sheet)
+	sheet.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	sheet.set_campaign_view(_reform_view("dem", "CON", 39))
+	await process_frame
+	await process_frame
+	var locked := true
+	for id: String in ["REA", "CON", "LIB"]:
+		var button := _button(sheet, "Party_" + id)
+		locked = locked and button != null and button.disabled
+	_expect(locked, "with elections, no party button can be pressed")
+	_expect(_has_line(sheet, tr("POLITICS_VOTERS_DECIDE")), "the constitution says the voters decide")
+	var taken := sheet.find_child("Taken", true, false) as Label
+	_expect(taken != null and not taken.visible, "the taken line is hidden when nothing was taken")
+	sheet.free()
+
+
+## A small campaign view for the Laws page: one open and one shut decision, three parties.
+func _reform_view(gov: String, ideo: String, elect: int) -> Dictionary:
+	return {"nation": {"n": "Testland", "gov": gov, "ideo": ideo, "elect": elect, "cit": "res",
+			"civ": true, "reforms": {}, "modRef": []},
+		"politics": {"upperHouse": {}, "movements": [], "govElect": 1 if elect > 0 else 0,
+			"decisions": [
+				{"id": "bank", "name": "Establish a central bank", "text": "Tax collection +8%.",
+					"state": "cond", "why": "Needs Central banking."},
+				{"id": "const", "name": "Grant a constitution", "text": "A parliament follows.",
+					"state": "ok", "why": ""}],
+			"taken": [], "parties": [{"id": "REA", "name": "Reactionary"},
+				{"id": "CON", "name": "Conservative"}, {"id": "LIB", "name": "Liberal"}]}}
+
+
+## A real finger on a button, as event_card_touch_test.gd does it.
+func _tap(button: Button) -> void:
+	var at := button.get_global_rect().get_center()
+	for down: bool in [true, false]:
+		var touch := InputEventScreenTouch.new()
+		touch.pressed = down
+		touch.position = at
+		Input.parse_input_event(touch)
+		await process_frame
+		await process_frame
+	await process_frame
+
+
+func _button(page: Control, node_name: String) -> Button:
+	return page.find_child(node_name, true, false) as Button
+
+
+## Where a named control sits on the page, so one thing can be checked to stand before another.
+func _place(page: Control, node_name: String) -> int:
+	return _controls(page).find_custom(func(control: Control) -> bool: return control.name == node_name)
 
 
 func _has_line(page: Control, value: String) -> bool:

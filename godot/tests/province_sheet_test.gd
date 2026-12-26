@@ -23,6 +23,7 @@ func _run() -> void:
 	await _check(Vector2i(915, 412), 1.25, fixture, false)
 	await _check(Vector2i(640, 360), 1.0, fixture, false)
 	await _check(Vector2i(640, 360), 1.25, fixture, false)
+	await _check_touch(fixture)
 	_expect(JSON.stringify(fixture) == before, "fixture changed by the sheet")
 	for failure in failures:
 		push_error(failure)
@@ -44,11 +45,18 @@ func _check(target: Vector2i, text_scale: float, fixture: Dictionary, full: bool
 	shell.sheet_host.add_child(sheet)
 	_expect(sheet.show_province(fixture, "LON"), "LON is in the view")
 	await process_frame
+	var build_button := sheet.get_node("BuildHere") as Button
+	_expect(not build_button.visible, "Build here hidden on foreign LON")
+	_expect(sheet.show_province(fixture, "ZUR") and build_button.visible, "Build here moved to own ZUR")
+	_expect(sheet.show_province(fixture, "LON") and not build_button.visible, "Build here hidden again on LON")
+	await process_frame
 	var panel: Control = shell.get_node("Sheet") as Control
 	var context := "%s at %d%% text" % [target, roundi(text_scale * 100)]
 	_expect(panel.get_global_rect().end.x <= target.x + 0.5, context + ": sheet panel overflows")
 	for node: Node in sheet.find_children("*", "Button", true, false):
 		var button := node as Button
+		if not button.is_visible_in_tree():
+			continue
 		_expect(button.size.y >= 44.0 and button.size.x >= 44.0, context + ": " + button.name + " under 44 px")
 		_expect(button.get_global_rect().end.x <= panel.get_global_rect().end.x + 0.5, context + ": " + button.name + " overflows")
 	for node: Node in sheet.find_children("*", "Label", true, false):
@@ -67,7 +75,9 @@ func _check(target: Vector2i, text_scale: float, fixture: Dictionary, full: bool
 		_expect((sheet.get_node("Stats/StatPeople") as Button).text == "People: 18M", "people")
 		_expect((sheet.get_node("Stats/StatUnrest") as Button).text == "Unrest: 0", "unrest")
 		_expect(sheet.show_province(fixture, "MLY") and "NED colony" in (sheet.get_node("Meta") as Label).text, "colony")
+		_expect(not build_button.visible, "Build here hidden on foreign MLY")
 		_expect(sheet.show_province(fixture, "GRL") and "Wasteland" in (sheet.get_node("Meta") as Label).text, "wasteland")
+		_expect(not build_button.visible, "Build here hidden on wasteland GRL")
 		sheet.show_province(fixture, "LON")
 		await process_frame
 	(sheet.get_node("Stats/StatPeople") as Button).pressed.emit()
@@ -84,6 +94,59 @@ func _check(target: Vector2i, text_scale: float, fixture: Dictionary, full: bool
 		_expect((rows.get_child(0) as Label).text == "Controller: GBR", "controller row")
 		_expect((rows.get_child(1) as Label).text == "Occupation: 0", "occupation row")
 	viewport.queue_free()
+
+
+func _check_touch(fixture: Dictionary) -> void:
+	root.size = Vector2i(915, 412)
+	root.content_scale_size = Vector2i(915, 412)
+	var shell = SHELL.instantiate()
+	shell.map_scene = null
+	root.add_child(shell)
+	await _wait(3)
+	shell.set_sheet_open(true)
+	var sheet = SHEET.new()
+	shell.sheet_host.add_child(sheet)
+	var tapped: Array[String] = []
+	sheet.build_requested.connect(func(province: String): tapped.append(province))
+	_expect(sheet.show_province(fixture, "ZUR"), "ZUR is in the view")
+	await _wait(2)
+	var button := sheet.get_node("BuildHere") as Button
+	_expect(button.visible, "Build here shown on own ZUR")
+	var scroll := shell.get_node("Sheet/Body/Scroll") as Control
+	scroll.ensure_control_visible(button)
+	await _wait(4)
+	await _tap(button)
+	_expect(tapped == ["ZUR"], "real tap sends build request once for ZUR: %s" % [tapped])
+	shell.queue_free()
+	await _wait(2)
+
+
+## A finger goes down, moves a few points and lifts, as on a phone.
+func _tap(button: Control) -> void:
+	_expect(button != null, "Button to tap exists")
+	if button == null:
+		return
+	var at := button.get_global_rect().get_center()
+	var down := InputEventScreenTouch.new()
+	down.position = at
+	down.pressed = true
+	Input.parse_input_event(down)
+	await _wait(2)
+	var drag := InputEventScreenDrag.new()
+	drag.position = at + Vector2(3, 2)
+	drag.relative = Vector2(3, 2)
+	Input.parse_input_event(drag)
+	await _wait(2)
+	var up := InputEventScreenTouch.new()
+	up.position = at + Vector2(3, 2)
+	up.pressed = false
+	Input.parse_input_event(up)
+	await _wait(4)
+
+
+func _wait(frames: int) -> void:
+	for index in frames:
+		await process_frame
 
 
 func _expect(condition: bool, message: String) -> void:
