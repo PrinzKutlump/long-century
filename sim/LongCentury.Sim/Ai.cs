@@ -18,10 +18,10 @@ public static class Ai
         var st = Obj(c, "stat");
         // A state whose interest eats a third of its income and still runs a deficit gives up on its creditors, now and then.
         if (Js.Num(c.Get("debt")) > 0 && Js.Or0(st.Get("interest")) > (Js.Truthy(st.Get("inc")) ? N(st, "inc") : 1) * .3
-            && Js.Or0(st.Get("net")) + Js.Or0(c.Get("_works")) < 0 && Js.Num(c.Get("insol")) > 0 && Helpers.Rng(state) < .08)
+            && Js.Or0(st.Get("net")) < 0 && Js.Num(c.Get("insol")) > 0 && Helpers.Rng(state) < .08)
             Money.DefaultDebt(state, c, true);
         var inc = Math.Max(1, Js.Or0(st.Get("inc")));
-        var net = Js.Or0(st.Get("net")) + Js.Or0(c.Get("_works")); // works are a choice, not a shortfall to tax for
+        var net = Js.Or0(st.Get("net"));
         var broke = MoneyRules.Broke(state, c);
         var cushion = N(c, "tr") / inc;
         var want = cushion < 3 ? inc * .06 : cushion > 8 ? -inc * .1 : 0;
