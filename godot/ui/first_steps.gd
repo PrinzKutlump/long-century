@@ -70,6 +70,14 @@ func _process(delta: float) -> void:
 		queue_redraw()
 
 
+## How far the shade reaches from the left: the whole screen, or up to an open sheet.
+func shade_width() -> float:
+	var sheet_left := _sheet_left()
+	if sheet_left < 0.0:
+		return size.x
+	return clampf(sheet_left - global_position.x, 0.0, size.x)
+
+
 ## Where an open sheet starts on screen (the shade stops there), or -1 when no sheet is open.
 func _sheet_left() -> float:
 	if not is_instance_valid(_shell):
@@ -371,10 +379,7 @@ func _draw() -> void:
 	var hole := _ring.grow(4.0)
 	if _dim:
 		var shade := T.GUIDE_SHADE
-		var width := size.x
-		var sheet_left := _sheet_left()
-		if sheet_left >= 0.0:
-			width = clampf(sheet_left - global_position.x, 0.0, size.x)
+		var width := shade_width()
 		draw_rect(Rect2(0, 0, width, maxf(0, hole.position.y)), shade)
 		draw_rect(Rect2(0, hole.end.y, width, maxf(0, size.y - hole.end.y)), shade)
 		draw_rect(Rect2(0, hole.position.y, maxf(0, hole.position.x), hole.size.y), shade)
