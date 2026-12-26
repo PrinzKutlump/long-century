@@ -93,10 +93,9 @@ Keep the treasury positive: raise taxes before you cut education.
 The Economy pages are Build, Works, Markets and Trade."
 GN_GUIDE_ECO_ACTION,Open Economy
 GN_GUIDE_WAR,War
-GN_GUIDE_WAR_BODY,"Pick a cause on the World page and weigh the odds before you declare.
+GN_GUIDE_WAR_BODY,"Pick a cause on the World page before you declare.
 Then open the Army page: your brigades form one theatre in each region.
 Give every theatre a stance (Attack, Probe, Hold, Dig in, Fall back or Garrison), an objective, an intensity and a priority; its general does the marching.
-The minister's advice on each card shows the odds.
 Infantry holds the line, cavalry scouts and runs down a beaten enemy, artillery cuts trenches and forts.
 Each battle, siege and cut-off force moves the war score.
 When it reaches your goal, force peace.
