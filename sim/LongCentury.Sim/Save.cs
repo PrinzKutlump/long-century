@@ -38,6 +38,8 @@ public static class Save
     public const int MaxLabelLength = 64;
     public const int MaxCompressedBytes = 4 * 1024 * 1024;
     public const int MaxUncompressedBytes = 16 * 1024 * 1024;
+    // The fields written before "core" are a few hundred bytes; this is many times that.
+    private const int HeaderBytes = 8192;
     public const string AutosaveSlotId = "autosave";
     public const int CampaignIdLength = 8;
 
@@ -138,8 +140,108 @@ public static class Save
         return new LoadedSave(state, meta with { ElapsedMs = sw.Elapsed.TotalMilliseconds });
     }
 
-    /// <summary>The checked header, without rebuilding the campaign. Throws as Deserialize does.</summary>
-    public static SaveMetadata ReadHeader(byte[] payload) => ReadChecked(payload).Meta;
+    /// <summary>The header without the core: only the fields written before "core" are read, and the whole
+    /// file is unzipped, without keeping the bytes, to prove it is not cut or changed. The field checks
+    /// are Deserialize's checks, but the checksum is not computed and no State is built. A file that is
+    /// not gzip has no length trailer, so its wholeness is left to Deserialize.</summary>
+    public static SaveMetadata ReadHeader(byte[] payload)
+    {
+        if (payload.Length == 0 || payload.Length > MaxCompressedBytes)
+            throw new InvalidDataException("Save payload size is out of bounds.");
+        if (IsGzip(payload))
+        {
+            using var input = new MemoryStream(payload);
+            using var gz = new GZipStream(input, CompressionMode.Decompress);
+            var head = new byte[HeaderBytes];
+            var scratch = new byte[HeaderBytes];  // bytes past the header are unzipped here and dropped
+            int total = 0, headLen = 0, read;
+            while (headLen < head.Length && (read = gz.Read(head, headLen, head.Length - headLen)) > 0)
+            {
+                headLen += read;
+                if ((total += read) > MaxUncompressedBytes)
+                    throw new InvalidDataException("Decompressed save exceeds size limit.");
+            }
+            // Past the header the bytes are unzipped only to prove the file is whole, and not kept.
+            while ((read = gz.Read(scratch, 0, scratch.Length)) > 0)
+                if ((total += read) > MaxUncompressedBytes)
+                    throw new InvalidDataException("Decompressed save exceeds size limit.");
+            // A changed byte makes GZipStream throw; a cut file does not, so the trailer must agree.
+            if (payload.Length < 4 || LittleEndInt32(payload, payload.Length - 4) != total)
+                throw new InvalidDataException("Save is cut short: the gzip length trailer does not match.");
+            return ParseHeader(new ReadOnlySpan<byte>(head, 0, headLen), payload.Length);
+        }
+        if (payload.Length > MaxUncompressedBytes)
+            throw new InvalidDataException("Save exceeds size limit.");
+        return ParseHeader(payload, payload.Length);
+    }
+
+    /// <summary>A gzip file starts with 1F 8B; anything else has no length trailer to check.</summary>
+    public static bool IsGzip(byte[] payload) => payload.Length >= 2 && payload[0] == 0x1F && payload[1] == 0x8B;
+
+    private static int LittleEndInt32(byte[] bytes, int at) =>
+        bytes[at] | bytes[at + 1] << 8 | bytes[at + 2] << 16 | bytes[at + 3] << 24;
+
+    /// <summary>Reads the metadata fields before "core" without decoding the core itself.</summary>
+    private static SaveMetadata ParseHeader(ReadOnlySpan<byte> head, int byteSize)
+    {
+        var reader = new Utf8JsonReader(head, isFinalBlock: false, state: default);
+        if (!reader.Read() || reader.TokenType != JsonTokenType.StartObject)
+            throw new InvalidDataException("Save root must be a JSON object.");
+        string? magic = null, slot = null, label = null, player = null, ruleset = null, hash = null,
+            savedAt = null, build = null, campaign = null;
+        int format = 0, year = 0, month = 0;
+        bool hasBuild = false, hasYear = false, hasMonth = false;
+        while (true)
+        {
+            if (!reader.Read())
+                throw new InvalidDataException("Save header does not end before its core.");
+            if (reader.TokenType == JsonTokenType.EndObject) break;
+            if (reader.TokenType != JsonTokenType.PropertyName)
+                throw new InvalidDataException("Save root must be a JSON object.");
+            if (reader.ValueTextEquals("core")) break;  // the core itself is never decoded
+            if (reader.ValueTextEquals("magic")) magic = HeaderText(ref reader);
+            else if (reader.ValueTextEquals("format")) format = HeaderInt(ref reader);
+            else if (reader.ValueTextEquals("slot")) slot = HeaderText(ref reader);
+            else if (reader.ValueTextEquals("label")) label = HeaderText(ref reader);
+            else if (reader.ValueTextEquals("year")) { year = HeaderInt(ref reader); hasYear = true; }
+            else if (reader.ValueTextEquals("month")) { month = HeaderInt(ref reader); hasMonth = true; }
+            else if (reader.ValueTextEquals("player")) player = HeaderText(ref reader);
+            else if (reader.ValueTextEquals("ruleset")) ruleset = HeaderText(ref reader);
+            else if (reader.ValueTextEquals("hash")) hash = HeaderText(ref reader);
+            else if (reader.ValueTextEquals("savedAtUtc")) savedAt = HeaderText(ref reader);
+            else if (reader.ValueTextEquals("build")) { build = HeaderText(ref reader); hasBuild = true; }
+            else if (reader.ValueTextEquals("campaign")) campaign = HeaderText(ref reader);
+            else if (!reader.Read())  // saveSchema and any other field: its value is skipped unread
+                throw new InvalidDataException("Save header does not end before its core.");
+        }
+        if (magic != Magic || format != FormatVersion)
+            throw new InvalidDataException("Unsupported or legacy JS save format (not LCGD1 v1).");
+        var cleanSlot = ValidateSlotId(slot ?? "");
+        var cleanLabel = ValidateText(label, "label");
+        var cleanPlayer = ValidateText(player, "player", 16);
+        if (ValidateText(ruleset, "ruleset", 24) != State.SaveRuleset)
+            throw new InvalidDataException($"Unsupported ruleset '{ruleset}'.");
+        var cleanHash = ValidateText(hash, "hash", 64);
+        var cleanSavedAt = ValidateText(savedAt, "savedAtUtc", 40);
+        if (!hasYear || !hasMonth) throw new InvalidDataException("Missing required header field 'year'.");
+        var cleanBuild = hasBuild ? ValidateText(build, "build") : "";
+        return new SaveMetadata(cleanSlot, cleanLabel, year, month, cleanPlayer, cleanHash, byteSize, 0,
+            cleanSavedAt, IsCampaignId(campaign) ? campaign! : "", cleanBuild);
+    }
+
+    private static string? HeaderText(ref Utf8JsonReader reader)
+    {
+        if (!reader.Read() || reader.TokenType != JsonTokenType.String)
+            throw new InvalidDataException("A save header field is not text.");
+        return reader.GetString();
+    }
+
+    private static int HeaderInt(ref Utf8JsonReader reader)
+    {
+        if (!reader.Read() || reader.TokenType != JsonTokenType.Number || !reader.TryGetInt32(out var value))
+            throw new InvalidDataException("A save header field is not a whole number.");
+        return value;
+    }
 
     /// <summary>True when the file is whole: it unpacks, its header is valid and its checksum matches.
     /// Cheaper than loading, because the campaign is not rebuilt.</summary>
@@ -163,7 +265,7 @@ public static class Save
             throw new InvalidDataException("Save payload size is out of bounds.");
 
         string jsonText;
-        if (payload.Length >= 2 && payload[0] == 0x1F && payload[1] == 0x8B)
+        if (IsGzip(payload))
         {
             using var input = new MemoryStream(payload);
             using var gz = new GZipStream(input, CompressionMode.Decompress);

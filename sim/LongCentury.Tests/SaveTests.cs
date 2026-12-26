@@ -125,6 +125,36 @@ public class SaveTests
         Assert.False(Save.IsIntact(Array.Empty<byte>()));
     }
 
+    [Fact]
+    public void ReadHeader_GivesTheSameMetadataAsDeserialize()
+    {
+        var bytes = Save.Serialize(MakeState("GBR", 1234.0), "slot_1", "Britain 5", "0a1b2c3d");
+        var meta = Save.Deserialize(bytes).Metadata;
+        Assert.Equal(meta with { ElapsedMs = 0 }, Save.ReadHeader(bytes));
+    }
+
+    [Fact]
+    public void ReadHeader_RejectsCutChangedAndWrongMagic()
+    {
+        var bytes = Save.Serialize(MakeState("FRA"), "slot_1", "France");
+        // Cut in half: the header is whole, the gzip length trailer says so.
+        Assert.Throws<InvalidDataException>(() => Save.ReadHeader(bytes[..(bytes.Length / 2)]));
+        var changed = (byte[])bytes.Clone();
+        changed[changed.Length / 2] ^= 0xFF;
+        Assert.Throws<InvalidDataException>(() => Save.ReadHeader(changed));
+        var json = JsonNode.Parse(Unzip(bytes))!.AsObject();
+        json["magic"] = "LCGD9";
+        Assert.Throws<InvalidDataException>(() => Save.ReadHeader(Zip(json.ToJsonString())));
+    }
+
+    private static byte[] Zip(string json)
+    {
+        using var output = new MemoryStream();
+        using (var gz = new GZipStream(output, CompressionLevel.Fastest, leaveOpen: true))
+            gz.Write(Encoding.UTF8.GetBytes(json));
+        return output.ToArray();
+    }
+
     private static string Unzip(byte[] bytes)
     {
         using var reader = new StreamReader(new GZipStream(new MemoryStream(bytes), CompressionMode.Decompress));
