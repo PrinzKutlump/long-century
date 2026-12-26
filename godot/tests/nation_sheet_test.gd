@@ -7,6 +7,9 @@ var _failures := 0
 
 
 func _initialize() -> void:
+	create_timer(60.0).timeout.connect(func() -> void:
+		push_error("nation_sheet_test timed out")
+		quit(1))
 	call_deferred("_run")
 
 
@@ -64,6 +67,14 @@ func _check(view: Dictionary, size: Vector2i, font_size: int) -> void:
 	_expect(_tile_matches(sheet, "TaxRevenue", "£359"), "JS tax revenue")
 	_expect(_tile_matches(sheet, "TariffRevenue", "£1.7k"), "JS tariff revenue")
 	_expect(_row_matches(sheet, "TaxRate0", "2%"), "JS tax rate")
+	await _wait(3)
+	var panel: Rect2 = shell.get_node("Sheet").get_global_rect()
+	for part in ["PublicWorksControls", "Owed"]:
+		var control := sheet.find_child(part, true, false) as Control
+		_expect(control != null and control.get_global_rect().end.x <= panel.end.x,
+			"%s ends inside the panel at %s, text %d" % [part, size, font_size])
+	for part in ["PublicWorksSlider", "PublicWorksMinus", "PublicWorksPlus"]:
+		_expect((sheet.find_child(part, true, false) as Control).size.y >= 48, "%s is at least 48 high" % part)
 
 	var bounds: Rect2 = shell.get_node("Sheet").get_global_rect()
 	for tab in ["Summary", "Taxes", "Spending", "Aims"]:
