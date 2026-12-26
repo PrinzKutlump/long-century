@@ -21,7 +21,55 @@ func _run() -> void:
 			host.call("ClockPause")
 			host.call("ClockSetSpeed", 1)
 			await _check_shell(host, target, text_scale)
+	await _run_touch()
 	_finish()
+
+
+func _run_touch() -> void:
+	var host := root.get_node("CampaignHost") as Node
+	host.call("ClockPause")
+	host.call("ClockSetSpeed", 1)
+	root.size = Vector2i(915, 412)
+	root.content_scale_size = Vector2i(915, 412)
+	var shell := SHELL.instantiate()
+	shell.map_scene = null
+	root.add_child(shell)
+	await process_frame
+	var pause := shell.get_node("SpeedBar/Pause") as Button
+	var speeds := {
+		1: shell.get_node("SpeedBar/Speed1") as Button,
+		2: shell.get_node("SpeedBar/Speed2") as Button,
+		3: shell.get_node("SpeedBar/Speed3") as Button,
+	}
+	await _tap(speeds[2])
+	_expect(int(host.call("ClockState").get("speed", 0)) == 2, "touch: speed 2 tap ignored")
+	_expect(not bool(host.call("ClockState").get("paused", true)), "touch: speed 2 tap did not start time")
+	_check_buttons(host, pause, speeds, "touch: speed 2")
+	await _tap(pause)
+	_expect(bool(host.call("ClockState").get("paused", false)), "touch: pause tap did not pause")
+	_check_buttons(host, pause, speeds, "touch: paused")
+	await _tap(pause)
+	_expect(not bool(host.call("ClockState").get("paused", true)), "touch: second pause tap did not resume")
+	_expect(int(host.call("ClockState").get("speed", 0)) == 2, "touch: resume lost speed 2")
+	_check_buttons(host, pause, speeds, "touch: resumed at speed 2")
+	await _tap(speeds[2])
+	_expect(not bool(host.call("ClockState").get("paused", true)), "touch: tapping lit speed 2 paused time")
+	_expect(int(host.call("ClockState").get("speed", 0)) == 2, "touch: tapping lit speed 2 changed speed")
+	_check_buttons(host, pause, speeds, "touch: lit speed 2")
+	shell.free()
+	host.call("ClockPause")
+
+
+func _tap(control: Control) -> void:
+	var at := root.get_final_transform() * control.get_global_rect().get_center()
+	for down: bool in [true, false]:
+		var touch := InputEventScreenTouch.new()
+		touch.index = 0
+		touch.position = at
+		touch.pressed = down
+		Input.parse_input_event(touch)
+		await process_frame
+		await process_frame
 
 
 func _check_shell(host: Node, target: Vector2i, text_scale: float) -> void:
@@ -122,7 +170,7 @@ func _check_buttons(host: Node, pause: Button, speeds: Dictionary, context: Stri
 	_expect(pause.button_pressed == paused, context + ": pause button does not match paused")
 	for value: int in speeds:
 		var button: Button = speeds[value]
-		_expect(button.button_pressed == (value == speed), context + ": speed button %d does not match" % value)
+		_expect(button.button_pressed == (not paused and value == speed), context + ": speed button %d does not match" % value)
 
 
 func _expect(condition: bool, message: String) -> void:

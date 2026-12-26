@@ -14,6 +14,7 @@ const NEUTRAL_COLOUR := Color("#b5a780")
 
 var _picker: RefCounted
 var _provinces: Array
+var _empty_rings: Array[PackedVector2Array] = []
 var _centres := {}
 var _colours := {}
 var _pieces: Array[Dictionary] = []
@@ -28,9 +29,15 @@ var _font: FontVariation
 var _player := ""
 
 
-func setup(picker: RefCounted, provinces: Array, palette: Array) -> void:
+func setup(picker: RefCounted, provinces: Array, palette: Array, empty_rings: Array = []) -> void:
 	_picker = picker
 	_provinces = provinces
+	_empty_rings.clear()
+	for flat: Array in empty_rings:
+		var ring := PackedVector2Array()
+		for index in range(0, flat.size(), 2):
+			ring.append(Vector2(float(flat[index]), float(flat[index + 1])))
+		_empty_rings.append(ring)
 	for province: Dictionary in provinces:
 		var location: String = province.sim
 		if not _centres.has(location) or province.tag == location:
@@ -120,6 +127,9 @@ func _valid_anchor(point: Vector2i, unit: Dictionary) -> bool:
 		return false
 	for corner in [-SEA_CLEARANCE, SEA_CLEARANCE, Vector2i(-SEA_CLEARANCE.x, SEA_CLEARANCE.y), Vector2i(SEA_CLEARANCE.x, -SEA_CLEARANCE.y)]:
 		if _picker.province_at(point + corner) != 0:
+			return false
+	for ring in _empty_rings:
+		if Geometry2D.is_point_in_polygon(Vector2(point), ring):
 			return false
 	return true
 

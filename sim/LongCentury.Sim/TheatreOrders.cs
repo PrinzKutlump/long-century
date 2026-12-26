@@ -248,7 +248,7 @@ public static partial class Theatre
                         ? objective == id || objective == area || (target.Owned && nearby.Contains(area))
                         : nearby.Contains(area);
                     if (!inScope) continue;
-                    var grouped = World.Map.Adj[id].Contains(location) ? Helpers.Sum(Group(id), a => ArmyStrength(state, a)) : strength;
+                    var grouped = Military.ArmyLandLink(id, location) ? Helpers.Sum(Group(id), a => ArmyStrength(state, a)) : strength;
                     var best = Math.Max(strength, grouped);
                     if (target.Defense > best * threshold)
                     {
@@ -306,7 +306,8 @@ public static partial class Theatre
         double Load(string id) => Js.Or0(context.Load.GetValueOrDefault(id));
         double Capacity(string id) => Math.Floor(Military.SupplyLimit(Helpers.P(state, id)!) * 1.2);
 
-        IEnumerable<JsObject> Group(string target) => World.Map.Adj[target].SelectMany(v => idleAt[v])
+        IEnumerable<JsObject> Group(string target) => World.Map.Adj[target].Where(v => Military.ArmyLandLink(target, v))
+            .SelectMany(v => idleAt[v])
             .Where(a => ArmyUnits(a).Count > 0 && ArmyPath(a).Count == 0);
 
         bool Send(JsObject original, double amount, string target)
@@ -340,7 +341,7 @@ public static partial class Theatre
         bool Rally(string target)
         {
             var group = Group(target).Where(a => Military.MovementPath(state, a, target)?.Count == 1 &&
-                World.Map.Adj[Location(a)].Contains(target)).ToArray();
+                Military.ArmyLandLink(Location(a), target)).ToArray();
             if (group.Length < 2) return false;
             var times = group.Select(a => Military.MovementEdgeTime(state, a, target)).ToArray();
             var longest = times.Max();

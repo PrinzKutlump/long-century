@@ -23,11 +23,12 @@ func _init() -> void:
 
 func count_in(view: Dictionary, mark_read: bool) -> void:
 	total = 0
+	var nation := str(view.get("name", ""))
 	for report: Dictionary in view.get("reports", []):
 		var key := "%s %s" % [report.get("month"), report.get("text")]
 		if mark_read:
 			_read[key] = true
-		elif not _read.has(key):
+		elif not _read.has(key) and nation != "" and str(report.get("text", "")).contains(nation):
 			total += 1
 	text = str(mini(total, 99))
 	visible = total > 0

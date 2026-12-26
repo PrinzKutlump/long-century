@@ -494,6 +494,8 @@ UI_SAVE_NO_MONTH,Play a month before autosaving.
 UI_MONTHS_SHORT,Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec
 WAR_REFUSED,Our offer was refused
 WAR_ACCEPTED,Peace is signed
+END_COPY,Copy the error text
+END_COPIED,Copied. Paste it in a message.
 NEWS_FILTER_ALL,All
 NEWS_FILTER_WAR,War
 NEWS_FILTER_WORLD,World

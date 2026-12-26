@@ -21,6 +21,33 @@ public static partial class Military
     public static List<string>? FindLandPath(State state, JsObject army, string destination)
         => FindMovementPath(state, army, destination, landOnly: true);
 
+    // O19 (#2201): World.Map.Adj also holds steps over open water (the province shapes face each other across a sea).
+    // An army may not walk those, either way round; a pair with a sea lane is crossed with transports instead. This is
+    // a list of its own, not RAIL_GAPS (RailAdj), which also holds real land borders. Key: the two codes in ordinal
+    // order joined by '|'.
+    private static readonly HashSet<string> OpenWaterSteps = new(StringComparer.Ordinal)
+    {
+        "ADD|YEM", // Abyssinia to Yemen: Red Sea
+        "ALG|AND", // Algiers to Andalusia: Mediterranean
+        "AND|MOR", // Andalusia to Morocco: Strait of Gibraltar
+        "ATH|CAI", // Greece to Lower Egypt: Mediterranean
+        "ATH|TRP", // Greece to Tripolitania: Mediterranean
+        "BKH|TIF", // Transoxiana to the Caucasus: Caspian Sea
+        "COP|NOR", // Denmark to Norway: Skagerrak
+        "COP|STO", // Denmark to Sweden: Øresund
+        "ERZ|ODE", // Armenia & Pontus to New Russia: Black Sea
+        "JIN|SEO", // Shandong to Korea: Yellow Sea
+        "KHA|MEC", // The Sudan to the Hejaz: Red Sea
+        "MOG|YEM", // The Horn to Yemen: Bab el-Mandeb
+        "MUS|SHI", // Oman to Southern Persia: Strait of Hormuz
+        "MUS|SND", // Oman to Sindh: Arabian Sea
+    };
+
+    /// <summary>True when armies may step from a to b by land: they are Adj neighbours and not across open water.</summary>
+    internal static bool ArmyLandLink(string a, string b) =>
+        World.Map.Adj[a].Contains(b) &&
+        !OpenWaterSteps.Contains(string.CompareOrdinal(a, b) < 0 ? a + "|" + b : b + "|" + a);
+
     private static List<string>? FindMovementPath(State state, JsObject army, string destination, bool landOnly, bool ignoreCapacity = false)
     {
         var start = Js.Str(army.Get("loc"));
@@ -54,6 +81,7 @@ public static partial class Military
             {
                 foreach (var next in World.Map.Adj[current])
                 {
+                    if (!ArmyLandLink(current, next)) continue;
                     var province = Helpers.P(state, next)!;
                     if (landOnly && (visited.Contains(next) || !CanEnterLand(state, tag, province, rebellionTarget))) continue;
                     var overcrowding = next != destination && units > SupplyLimit(province) * 1.5 ? 1.5 : 0;
@@ -123,7 +151,7 @@ public static partial class Military
                 army["path"] is not List<object?> path || path.Count == 0) continue;
             var location = Js.Str(army.Get("loc"));
             var next = Js.Str(path[0]);
-            if (landOnly && !World.Map.Adj[location].Contains(next)) continue;
+            if (landOnly && !ArmyLandLink(location, next)) continue;
             var hold = Num(army.Get("hold"));
             if (hold > 0)
             {
@@ -161,7 +189,7 @@ public static partial class Military
             }
 
             var following = Js.Str(path[0]);
-            if (landOnly ? World.Map.Adj[next].Contains(following) : PrepareMovementLeg(state, army))
+            if (landOnly ? ArmyLandLink(next, following) : PrepareMovementLeg(state, army))
                 army["eta"] = landOnly ? LandEdgeTime(state, army, following) : MovementEdgeTime(state, army, following);
             if (BattleArray(army, "path").Count > 0 && armies.Any(other => Js.StrictEquals(other.Get("loc"), next) &&
                 Js.Truthy(other.Get("naval")) == naval && ((List<object?>)other["u"]!).Count > 0 &&
@@ -181,6 +209,7 @@ public static partial class Military
         var bestScore = -1e9;
         foreach (var next in World.Map.Adj[from])
         {
+            if (!ArmyLandLink(from, next)) continue; // O19: never retreat over open water, and before any rng draw.
             var province = Helpers.P(state, next)!;
             if (Js.Truthy(province.Get("waste"))) continue;
             var controller = province["ctl"] as string ?? "";
@@ -255,7 +284,8 @@ public static partial class Military
                 coast = current.Hops;
             foreach (var next in World.Map.Adj[current.Province])
             {
-                if (seen.Contains(next) || !CanEnterLand(state, tag, Helpers.P(state, next)!) ||
+                if (seen.Contains(next) || !ArmyLandLink(current.Province, next) ||
+                    !CanEnterLand(state, tag, Helpers.P(state, next)!) ||
                     HostileSupplyPosition(state, tag, snapshot.LandAt, next)) continue;
                 seen.Add(next);
                 queue.Enqueue((next, current.Hops + 1));

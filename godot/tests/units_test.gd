@@ -2,6 +2,7 @@ extends SceneTree
 
 const MAP = preload("res://map/map.tscn")
 const ANSWER_KEY := "res://tests/fixtures/campaign_view_seed7.json"
+const VECTOR := "res://map/generated/vector.json"
 const FRAME_COUNT := 120
 
 
@@ -18,10 +19,14 @@ func _run() -> void:
 		return
 
 	root.size = Vector2i(915, 412)
+	var empty_rings := _empty_rings()
 	var map := MAP.instantiate()
 	map.set_campaign_view(view)
 	root.add_child(map)
-	if not _verify_pieces(map, view.units, int(view.get("month", 0))):
+	if not _verify_pieces(map, view.units, int(view.get("month", 0)), empty_rings):
+		quit(1)
+		return
+	if not _check_added_fleets(map, view, empty_rings):
 		quit(1)
 		return
 	if args.size() > 0:
@@ -38,7 +43,7 @@ func _run() -> void:
 
 
 # Every army and fleet in the view has a piece, and it sits on the right land or sea tile.
-func _verify_pieces(map: Node2D, units: Array, month: int) -> bool:
+func _verify_pieces(map: Node2D, units: Array, month: int, empty_rings: Array[PackedVector2Array]) -> bool:
 	var pieces: Array[Dictionary] = map.units._pieces
 	if pieces.size() != units.size():
 		push_error("Expected %d pieces, found %d" % [units.size(), pieces.size()])
@@ -56,10 +61,59 @@ func _verify_pieces(map: Node2D, units: Array, month: int) -> bool:
 			if not Rect2i(Vector2i.ZERO, map.picker.size).has_point(piece.anchor) or province != 0:
 				push_error("Fleet %s is outside the sea" % unit.id)
 				return false
+			if not _outside_empty(piece.anchor, empty_rings):
+				push_error("Fleet %s anchored inside empty land at %s" % [unit.id, piece.anchor])
+				return false
 		elif province == 0 or map.province_index[province - 1].sim != unit.loc:
 			push_error("Army %s is outside its province" % unit.id)
 			return false
 	print("Verified %d army and %d fleet pieces at month %d." % [pieces.size() - fleets, fleets, month])
+	return true
+
+
+func _empty_rings() -> Array[PackedVector2Array]:
+	var vector = JSON.parse_string(FileAccess.get_file_as_string(VECTOR))
+	var rings: Array[PackedVector2Array] = []
+	if not vector is Dictionary:
+		return rings
+	for flat: Array in vector.get("empty", []):
+		var ring := PackedVector2Array()
+		for index in range(0, flat.size(), 2):
+			ring.append(Vector2(float(flat[index]), float(flat[index + 1])))
+		rings.append(ring)
+	return rings
+
+
+func _outside_empty(anchor: Vector2i, empty_rings: Array[PackedVector2Array]) -> bool:
+	for ring in empty_rings:
+		if Geometry2D.is_point_in_polygon(Vector2(anchor), ring):
+			return false
+	return true
+
+
+# Added fleets whose port centres fall in empty land must find open water, not sit on the desert.
+func _check_added_fleets(map: Node2D, view: Dictionary, empty_rings: Array[PackedVector2Array]) -> bool:
+	var extra: Dictionary = view.duplicate(true)
+	var template: Dictionary = {}
+	for unit: Dictionary in extra.get("units", []):
+		if unit.get("naval", false):
+			template = unit
+			break
+	if template.is_empty():
+		push_error("Fixture has no fleet to copy for added fleet checks")
+		return false
+	for entry in [["test-MOR", "MOR"], ["test-ASW", "ASW"]]:
+		var fleet: Dictionary = template.duplicate(true)
+		fleet["id"] = entry[0]
+		fleet["loc"] = entry[1]
+		fleet["naval"] = true
+		fleet["count"] = 1
+		(extra["units"] as Array).append(fleet)
+	map.set_campaign_view(extra)
+	if not _verify_pieces(map, extra.units, int(extra.get("month", 0)), empty_rings):
+		return false
+	map.set_campaign_view(view)
+	print("Added fleets at MOR and ASW stayed outside empty land.")
 	return true
 
 
