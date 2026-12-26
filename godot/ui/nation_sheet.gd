@@ -16,6 +16,8 @@ const THEME = preload("res://ui/kit/theme.gd")
 const CREDIT_MONTHS := 60
 const START_YEAR := 1836
 const TARIFF_MAX := 60  # percent; the sim also stops at the trade policy's own cap
+const WORKS_MAX := 30  # percent; the sim refuses more
+const WORKS_DEFAULT := 0.15  # the sim's share for every nation until the slider is used
 const TAX_KEYS := ["NATION_TAX_POOR", "NATION_TAX_MIDDLE", "NATION_TAX_RICH"]
 const SPENDING := ["edu", "adm", "soc", "mil"]
 
@@ -271,6 +273,13 @@ func _taxes(nation: Dictionary, stats: Dictionary, fresh: bool) -> void:
 	_rate("tariff", "TariffRate", tr("NATION_TARIFF_RATE"), roundi(float(nation.get("tariff", 0)) * 100.0), "", TARIFF_MAX)
 	if fresh:
 		_body.add_child(PARTS.label(tr("NATION_TARIFF_INTERIM"), "Muted", "TariffInterim", true))
+	_rate("works", "PublicWorks", tr("NATION_PUBLIC_WORKS"),
+		roundi(float(nation.get("works", WORKS_DEFAULT)) * 100.0), "", WORKS_MAX)
+	_tiles("Owed", [
+		["Debt", "NATION_DEBT", PARTS.money(float(nation.get("debt", 0))),
+			tr("NATION_CREDIT_LIMIT") % PARTS.money(_credit_limit(stats))],
+		["Interest", "NATION_INTEREST", PARTS.money(float(stats.get("interest", 0)))],
+	], fresh)
 	_no_orders(fresh)
 
 
@@ -307,7 +316,7 @@ func _money_tiles(stats: Dictionary, fresh: bool) -> void:
 
 
 func _debt(nation: Dictionary, stats: Dictionary, fresh: bool) -> void:
-	var credit := maxf(500.0, float(stats.get("inc", 0)) * CREDIT_MONTHS)
+	var credit := _credit_limit(stats)
 	var debt := float(nation.get("debt", 0))
 	var no_borrow := float(nation.get("noBorrow", 0))
 	var lock := ""
@@ -326,6 +335,10 @@ func _debt(nation: Dictionary, stats: Dictionary, fresh: bool) -> void:
 			_action("RepayLoans", "NATION_REPAY_ALL", {"kind": "repayall"}, "" if routed else "NATION_ORDERS_UNAVAILABLE")
 			_action("DefaultDebt", "NATION_DEFAULT", {}, "NATION_DEFAULT_UNAVAILABLE")
 	(_body.get_node("DebtBar") as Control).set("share", debt / credit)
+
+
+func _credit_limit(stats: Dictionary) -> float:
+	return maxf(500.0, float(stats.get("inc", 0)) * CREDIT_MONTHS)
 
 
 func _no_orders(fresh: bool) -> void:

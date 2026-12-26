@@ -60,7 +60,7 @@ func _budget() -> void:
 	await _tariff_over_limit()
 	await start("OTT")
 	var rates := [["taxes", "TaxRate0", "tax0"], ["taxes", "TaxRate1", "tax1"], ["taxes", "TaxRate2", "tax2"],
-		["taxes", "TariffRate", "tariff"], ["spending", "Spending_edu", "edu"], ["spending", "Spending_adm", "adm"],
+		["taxes", "TariffRate", "tariff"], ["taxes", "PublicWorks", "works"], ["spending", "Spending_edu", "edu"], ["spending", "Spending_adm", "adm"],
 		["spending", "Spending_soc", "soc"], ["spending", "Spending_mil", "mil"]]
 	for rate: Array in rates:
 		var item: String = rate[2]
@@ -96,6 +96,8 @@ func _rate_of(seen: Dictionary, item: String) -> int:
 		return roundi(float(country["tax"][int(item.right(1))]) * 100.0)
 	if item == "tariff":
 		return roundi(float(country["tariff"]) * 100.0)
+	if item == "works":
+		return roundi(float(country.get("works", 0.15)) * 100.0)  # absent until first set
 	return roundi(float(country["sp"][item]) * 100.0)
 
 

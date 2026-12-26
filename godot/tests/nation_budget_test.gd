@@ -3,6 +3,8 @@ extends SceneTree
 ## PLAY4c (#2080): tax and spending sliders on the nation sheet's Budget tab.
 
 const SHEET = preload("res://ui/nation_sheet.gd")
+const T = preload("res://ui/kit/tokens.gd")
+const ENGLISH = preload("res://ui/strings.en.translation")
 const FIXTURE := "res://tests/fixtures/campaign_view_seed7.json"
 var _failures := 0
 var _orders: Array = []
@@ -10,6 +12,10 @@ var _refuse := false
 
 
 func _initialize() -> void:
+	create_timer(60.0).timeout.connect(func() -> void:
+		push_error("nation_budget_test timed out")
+		quit(1))
+	TranslationServer.add_translation(ENGLISH)
 	call_deferred("_run")
 
 
@@ -24,6 +30,8 @@ func _run() -> void:
 	await _check_buttons(view)
 	await _check_tariff(view)
 	await _check_tariff_over_limit(view)
+	await _check_works_by_touch(view)
+	await _check_owed(view)
 	print("Nation budget: %d failures" % _failures)
 	quit(0 if _failures == 0 else 1)
 
@@ -142,6 +150,71 @@ func _check_tariff_over_limit(view: Dictionary) -> void:
 	var sent := _orders.map(func(row: Dictionary) -> int: return int(row.get("value", -1)))
 	_expect(sent == [15, 21], "Over the limit, minus asks for 15 and plus for 21, got %s" % [sent])
 	list.queue_free()
+
+
+## A finger drags Public works to 25: nothing is sent until it lifts, even if a new view arrives.
+func _check_works_by_touch(view: Dictionary) -> void:
+	_orders.clear()
+	_refuse = false
+	root.size = Vector2i(915, 412)
+	var sheet := await _sheet(view)
+	var list := ScrollContainer.new()  # as in the side panel
+	list.size = Vector2(320, 400)
+	root.add_child(list)
+	sheet.reparent(list)
+	sheet.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	await _wait(3)
+	var slider: HSlider = sheet.find_child("PublicWorksSlider", true, false)
+	_expect(slider != null and slider.max_value == 30 and slider.step == 1, "Public works is a 0-30 slider")
+	_expect(slider.value == 15, "Public works shows the sim's 15 percent before it is set")
+	list.ensure_control_visible(slider)
+	await _wait(3)
+	var rect := slider.get_global_rect()
+	var span: float = rect.size.x - T.KNOB
+	var from := Vector2(rect.position.x + T.KNOB / 2.0 + span * 15.0 / 30.0, rect.get_center().y)
+	var to := Vector2(rect.position.x + T.KNOB / 2.0 + span * 25.0 / 30.0, from.y)
+	await _finger(from, true)
+	var drag := InputEventScreenDrag.new()
+	drag.position = root.get_final_transform() * to
+	drag.relative = root.get_final_transform().basis_xform(to - from)
+	Input.parse_input_event(drag)
+	await _wait(2)
+	_expect(_orders.is_empty(), "Dragging Public works sends no order")
+	sheet.set_campaign_view(view.duplicate(true))
+	await _wait(2)
+	_expect(sheet.find_child("PublicWorksSlider", true, false) == slider, "A new view keeps the slider node")
+	_expect(slider.value == 25, "A new view keeps the drag, got %s" % slider.value)
+	_expect(_orders.is_empty(), "A new view sends no order")
+	await _finger(to, false)
+	_expect(_orders == [{"kind": "budget", "item": "works", "value": 25}], "Release sends works = 25, got %s" % [_orders])
+	list.queue_free()
+
+
+func _check_owed(view: Dictionary) -> void:
+	var owed: Dictionary = view.duplicate(true)
+	owed["nation"]["debt"] = 5000.0
+	owed["nation"]["stat"]["interest"] = 42.0
+	owed["nation"]["works"] = 0.25
+	var sheet := await _sheet(owed)
+	for pair: Array in [["Debt", "£5.0k"], ["Interest", "£42"]]:
+		var tile := sheet.find_child("Owed", true, false).get_node(pair[0] as String)
+		var figure := (tile.find_child("Figure", true, false) as Label).text
+		_expect(figure == pair[1], "%s shows %s, got %s" % [pair[0], pair[1], figure])
+	_expect((sheet.find_child("PublicWorks", true, false) as Label).text == "25%", "Stored share shows as 25%")
+	sheet.queue_free()
+
+
+func _finger(at: Vector2, pressed: bool) -> void:
+	var touch := InputEventScreenTouch.new()
+	touch.pressed = pressed
+	touch.position = root.get_final_transform() * at
+	Input.parse_input_event(touch)
+	await _wait(3)
+
+
+func _wait(frames: int) -> void:
+	for index in frames:
+		await process_frame
 
 
 func _expect(condition: bool, description: String) -> void:
