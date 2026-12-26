@@ -113,17 +113,24 @@ func _check(size: Vector2i) -> void:
 	await _tap(_shell.get_node("Rail/Economy"))
 	_expect(not sheet.visible, "the lit rail button closes the panel")
 
-	# A new letter shows its count on the Menu button until the dispatches are opened.
+	# A new letter counts only when it mentions our nation, on the Menu button until the News page is opened.
 	_shell.get("_unread").count_in(_host.call("GetCampaignView"), true)
 	var view: Dictionary = _host.call("GetCampaignView")
-	view["reports"] = (view.get("reports", []) as Array) + [{"month": 9999, "text": "A letter."}]
+	var nation_name := str(view.get("name", ""))
+	view["reports"] = (view.get("reports", []) as Array) + [
+		{"month": 9999, "text": "A letter about %s." % nation_name},
+		{"month": 9999, "text": "A letter."},
+	]
 	_shell.set_campaign_view(view)
 	await _frames(3)
 	var badge := _shell.get_node("TopRight/Menu/Unread") as Label
-	_expect(badge.visible and badge.text == "1", "the Menu button counts a new letter")
+	_expect(badge.visible and badge.text == "1", "the Menu button counts only a new letter about us")
 	await _tap(_shell.get_node("TopRight/Menu"))
-	await _tap(_menu_entry(sheet, "(1)"))
-	_expect(not badge.visible, "opening the dispatches clears the count")
+	_expect(badge.visible and badge.text == "1", "opening the Menu leaves the new letter count")
+	await _tap(_menu_entry(sheet, "News"))
+	var page: Control = _shell.get("_campaign_page")
+	_expect(page != null and page.name == "NewsPage", "the Menu opens the News page")
+	_expect(not badge.visible, "opening the News page clears the count")
 	await _tap(sheet.get_node("Body/Header/Close"))
 
 	_shell.call("_open_sample")
@@ -157,7 +164,7 @@ func _frames(count: int) -> void:
 
 
 func _touch(at: Vector2, pressed: bool) -> void:
-	var event := InputEventScreenTouch.new()
+	var event: InputEventScreenTouch = InputEventScreenTouch.new()
 	event.position = at
 	event.pressed = pressed
 	Input.parse_input_event(event)

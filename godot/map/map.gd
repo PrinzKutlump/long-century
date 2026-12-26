@@ -98,7 +98,7 @@ func _ready() -> void:
 	buildings.setup(province_index, _rail_links(vector.get("edges", [])))
 	map_rect.add_child(buildings)
 	buildings.set_campaign_view(_pending_campaign_view)
-	units.setup(picker, province_index, metadata.palette)
+	units.setup(picker, province_index, metadata.palette, vector.get("empty", []))
 	land.keep_clear = func() -> Array: return units.spots().map(func(spot): return spot.rect)
 	var slots := {}
 	for record: Dictionary in province_index:
