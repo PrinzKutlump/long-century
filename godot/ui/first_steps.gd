@@ -64,10 +64,28 @@ func guiding() -> bool:
 
 
 func _process(delta: float) -> void:
-	var was := [_ring, _dim, bubble.visible]
 	_update(delta)
-	if was != [_ring, _dim, bubble.visible]:
+	# The shade stops at an open sheet, which slides in, so it is drawn again each frame while it shows.
+	if bubble.visible and _dim:
 		queue_redraw()
+
+
+## How far the shade reaches from the left: the whole screen, or up to an open sheet.
+func shade_width() -> float:
+	var sheet_left := _sheet_left()
+	if sheet_left < 0.0:
+		return size.x
+	return clampf(sheet_left - global_position.x, 0.0, size.x)
+
+
+## Where an open sheet starts on screen (the shade stops there), or -1 when no sheet is open.
+func _sheet_left() -> float:
+	if not is_instance_valid(_shell):
+		return -1.0
+	var sheet: Control = _shell.get_node_or_null("Sheet")
+	if sheet == null or not sheet.visible:
+		return -1.0
+	return sheet.get_global_rect().position.x
 
 
 func _update(delta: float) -> void:
@@ -353,17 +371,19 @@ func _on_button() -> void:
 	queue_redraw()
 
 
-## Darkens everything but the thing to tap and rings it in gold. Taps still pass through.
+## Darkens the map but the thing to tap and rings it in gold. Taps still pass through.
+## An open sheet stays at full strength: the shade stops at its left edge.
 func _draw() -> void:
 	if not _ring.has_area() or not bubble.visible:
 		return
 	var hole := _ring.grow(4.0)
 	if _dim:
 		var shade := T.GUIDE_SHADE
-		draw_rect(Rect2(0, 0, size.x, maxf(0, hole.position.y)), shade)
-		draw_rect(Rect2(0, hole.end.y, size.x, maxf(0, size.y - hole.end.y)), shade)
+		var width := shade_width()
+		draw_rect(Rect2(0, 0, width, maxf(0, hole.position.y)), shade)
+		draw_rect(Rect2(0, hole.end.y, width, maxf(0, size.y - hole.end.y)), shade)
 		draw_rect(Rect2(0, hole.position.y, maxf(0, hole.position.x), hole.size.y), shade)
-		draw_rect(Rect2(hole.end.x, hole.position.y, maxf(0, size.x - hole.end.x), hole.size.y), shade)
+		draw_rect(Rect2(hole.end.x, hole.position.y, maxf(0, width - hole.end.x), hole.size.y), shade)
 	var glow := StyleBoxFlat.new()
 	glow.draw_center = false
 	glow.border_color = T.GUIDE_RING
