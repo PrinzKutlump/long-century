@@ -1,9 +1,10 @@
 # Native hash pins (JR1, B447). Core hash = sha256(State.CoreText()).
-# Source: native C# simulation after the B600 start-money re-pin (tools/state_core_hash_cs.txt).
+# Source: native C# simulation after P3 money rules (#2243, draft). Re-pin only with the owner yes.
+# Source (before P3): native C# simulation after the B600 start-money re-pin (tools/state_core_hash_cs.txt).
 # Format: <sha256>  seed <n> player <tag|AI> month <m>
-b11c7adfc0b2e58047f09a71d536b90378f4ce30b13f6d69b4dde7c786696edd  seed 7 player SWI month 120
-a6b06d0657bb478596198021fa2d7670ec99bee64c8c4ee5a5d64258c2fe81a0  seed 7 player SWI month 600
-5902ee56da0bfb85f0a9cecd9aedaeedd4f7e8ed2a2e9b2129e7237336c31f04  seed 7 player SWI month 1200
-379238b9d5c82b24474f3e745e94a67a615f33e70cd40217389d1d9c71ec17a9  seed 11 player AI month 120
-2c0789fc7a8b033eadc98ba6d678f9c40b79703ccb054e33bc80366b2550a246  seed 11 player AI month 600
-02f7dfc0873e428a9f466418b1b409b6738f574cafe306ade5037fb37c9dc4bb  seed 11 player AI month 1200
+163d5f90da7ef9507db80c9f87666b57b638b0276031d62384e4f749bd4535c6  seed 7 player SWI month 120
+fd27b2e17ed74f7823a601d0e90463b4f411e77ca66d2716ecf4f033f5db74f9  seed 7 player SWI month 600
+4542d0c3e78231250f64d01ff29dd45c420f0bd6645f01640b4fc0988a75a3ec  seed 7 player SWI month 1200
+ba4af4a7bdc41d0e9398101943babf54d3ff3adf090e9cb13f403e31b94fc05f  seed 11 player AI month 120
+d0c943b1b02b9f8a2c6679e30a28be7362f065909735ecf1121e20cfa3fa4506  seed 11 player AI month 600
+f5c2680dfcb8e91d1b19c6f6569c242b541e9a66a3ffd814804f83f0a81d27ef  seed 11 player AI month 1200

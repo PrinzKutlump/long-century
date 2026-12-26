@@ -182,7 +182,7 @@ public static partial class Buildings
                                 " first; our works are abandoned.");
                         continue;
                     }
-                    var share = MoneyRules.SpendShare(state, c); // broke: half the payment buys half a month of work
+                    var share = Math.Min(MoneyRules.SpendShare(state, c), Js.Num(work.Get("left"))); // broke: half the payment buys half a month of work, never more than is left
                     var pay = Js.Num(work.Get("pay")) * share;
                     if (Js.Num(c.Get("tr")) < pay) continue;
                     c["tr"] = Js.Num(c.Get("tr")) - pay;
