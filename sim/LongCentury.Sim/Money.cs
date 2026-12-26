@@ -309,6 +309,13 @@ public static class Money
         return interest;
     }
 
+    /// <summary>P3 (Choice 4): unpaid debt pays interest every month at the nation's rate, as bonds do.</summary>
+    public static double DebtInterest(State state, JsObject country)
+    {
+        var debt = Js.Or0(country["debt"]);
+        return debt > 0 ? debt * InterestRate(state, country) / 12 : 0;
+    }
+
     /// <summary>FIN2b (#1480): turns each nation's existing debt into one home bond at new-game start.</summary>
     public static void SeedHomeBonds(State state)
     {
