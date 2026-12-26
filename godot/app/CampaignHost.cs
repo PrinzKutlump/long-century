@@ -31,6 +31,7 @@ public partial class CampaignHost : Node
     public override void _ExitTree()
     {
         Settle();
+        WaitForSaveWrite();  // leaving the tree must not cut a write still on its way to the disk
         GetTree().NodeAdded -= AttachScreen;
     }
 

@@ -6,6 +6,7 @@ using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Text.Json;
+using System.Threading.Tasks;
 
 /// <summary>PLAY6a (#2086): save slots, load fallback, listing, deletion and autosave for CampaignHost.</summary>
 public partial class CampaignHost
@@ -19,6 +20,10 @@ public partial class CampaignHost
     private bool _dirty;  // something changed since this campaign was started, loaded or last autosaved
     private string _loadedSlot = "";  // the save this campaign was loaded from
     private string _keepSlot = "";  // the save being loaded: the leaving game's autosave must not use it
+    // O8b (#2190): the file half of a save runs in the background. Only one write is ever pending,
+    // because a save, load, delete or list waits for the one before it.
+    private readonly object _writeGate = new();
+    private Task? _pendingWrite;
 
     private static string SavesPath => ProjectSettings.GlobalizePath(SavesFolder);
 
@@ -91,7 +96,10 @@ public partial class CampaignHost
         try
         {
             if (!File.Exists(path)) return false;
-            meta = Save.ReadHeader(File.ReadAllBytes(path));
+            var bytes = File.ReadAllBytes(path);
+            // A gzip file is proven whole by its header and length trailer; any other file has no
+            // trailer, so it keeps the full check.
+            meta = Save.IsGzip(bytes) ? Save.ReadHeader(bytes) : Save.Deserialize(bytes).Metadata;
             return true;
         }
         catch (Exception e) when (e is InvalidDataException or JsonException or ArgumentException
@@ -102,8 +110,13 @@ public partial class CampaignHost
         }
     }
 
-    /// <summary>Writes a slot through a temp file, keeping the previous file as .bak.
-    /// "autosave" writes the next of this campaign's own three autosaves.</summary>
+    // Listing reads headers only; a damaged file with a good spare is listed from the spare (C11).
+    private static bool TryListSlot(string slot, out SaveMetadata meta) =>
+        TryReadHeader(SlotPath(slot), out meta) || TryReadHeader(SlotPath(slot) + ".bak", out meta);
+
+    /// <summary>Writes a slot through a temp file, keeping the previous file as .bak. The bytes are built
+    /// on the main thread; the file write runs in the background, one at a time. "autosave" writes the
+    /// next of this campaign's own three autosaves.</summary>
     public Dictionary SaveGame(string slot, string label)
     {
         if (!IsAllowedSlot(slot))
@@ -114,27 +127,11 @@ public partial class CampaignHost
             if (_failed) return SaveFail(Tr("END_BROKEN_SAVE"));  // never overwrite a good save
             if (slot == "autosave" && _state.T == 0) return SaveFail(Tr("UI_SAVE_NO_MONTH"));
             var automatic = slot == "autosave";
+            WaitForSaveWrite();  // a save, load, delete or list never runs beside a running write
             Directory.CreateDirectory(SavesPath);
             if (automatic) slot = NextAutosaveSlot();
             var bytes = Save.Serialize(_state, slot, label, _campaignId);
-            var path = SlotPath(slot);
-            var tmp = path + ".tmp";
-            try
-            {
-                using (var file = File.Create(tmp))
-                {
-                    file.Write(bytes);
-                    file.Flush(flushToDisk: true);
-                }
-                // A damaged or unreadable file must not replace the good spare.
-                if (TryReadHeader(path, out _))
-                    File.Copy(path, path + ".bak", overwrite: true);
-                File.Move(tmp, path, overwrite: true);
-            }
-            finally
-            {
-                if (File.Exists(tmp)) File.Delete(tmp);  // a failed write leaves nothing behind
-            }
+            lock (_writeGate) _pendingWrite = Task.Run(() => WriteSaveFile(bytes, SlotPath(slot), automatic));
             if (automatic) _dirty = false;
             return new Dictionary { ["ok"] = true, ["why"] = "" };
         }
@@ -145,12 +142,51 @@ public partial class CampaignHost
         catch (NotSupportedException ex) { return SaveFail(ex.Message); }
     }
 
+    /// <summary>The file half of a save, off the main thread: only the finished bytes and their path
+    /// cross over. A failed write still gives its warning.</summary>
+    private static void WriteSaveFile(byte[] bytes, string path, bool automatic)
+    {
+        var tmp = path + ".tmp";
+        try
+        {
+            using (var file = File.Create(tmp))
+            {
+                file.Write(bytes);
+                file.Flush(flushToDisk: true);
+            }
+            // A damaged or unreadable file must not replace the good spare.
+            if (TryReadHeader(path, out _)) File.Copy(path, path + ".bak", overwrite: true);
+            File.Move(tmp, path, overwrite: true);
+        }
+        catch (Exception e) when (e is InvalidDataException or ArgumentException or IOException
+            or UnauthorizedAccessException or NotSupportedException)
+        {
+            GD.PushWarning((automatic ? "Autosave failed: " : "Save write failed: ") + e.Message);
+        }
+        finally
+        {
+            if (File.Exists(tmp)) File.Delete(tmp);  // a failed write leaves nothing behind
+        }
+    }
+
+    /// <summary>Waits for the background write, if one is still running, so no reader sees or cuts a
+    /// half-written file. App pause, window close and leaving the tree finish it before returning.</summary>
+    private void WaitForSaveWrite()
+    {
+        Task? pending;
+        lock (_writeGate) pending = _pendingWrite;
+        if (pending is null) return;
+        try { pending.Wait(); }
+        catch (AggregateException error) { GD.PushWarning("Save write crashed: " + error.GetBaseException().Message); }
+    }
+
     /// <summary>Loads a slot, falling back to .bak when the main file cannot be read. The campaign being
     /// left is autosaved first.</summary>
     public Dictionary LoadGame(string slot)
     {
         if (!IsAllowedSlot(slot))
             return LoadFail("That slot name is not allowed.");
+        WaitForSaveWrite();
         if (!TryLoadSlot(slot, out var loaded))
             return LoadFail("This save cannot be read.");
         DropMonth();
@@ -176,6 +212,7 @@ public partial class CampaignHost
     public Godot.Collections.Array ListSaves()
     {
         var result = new Godot.Collections.Array();
+        WaitForSaveWrite();
         if (!Directory.Exists(SavesPath))
             return result;
         var entries = new List<(string SavedAt, Dictionary Row)>();
@@ -185,9 +222,8 @@ public partial class CampaignHost
             if (!IsAllowedSlot(slot))
                 continue;
             var automatic = slot == "autosave" || IsOwnAutosaveName(slot);
-            if (TryLoadSlot(slot, out var loaded))
+            if (TryListSlot(slot, out var meta))
             {
-                var meta = loaded.Metadata;
                 entries.Add((meta.SavedAtUtc, new Dictionary
                 {
                     ["slot"] = slot, ["label"] = meta.Label, ["year"] = meta.Year, ["month"] = meta.Month,
@@ -220,6 +256,7 @@ public partial class CampaignHost
     {
         if (!IsAllowedSlot(slot))
             return false;
+        WaitForSaveWrite();
         var path = SlotPath(slot);
         var removed = false;
         foreach (var target in new[] { path, path + ".bak", path + ".tmp" })
@@ -237,11 +274,14 @@ public partial class CampaignHost
         return removed;
     }
 
-    /// <summary>Autosaves on app pause or window close.</summary>
+    /// <summary>Autosaves on app pause or window close, with the write finished before it returns.</summary>
     public override void _Notification(int what)
     {
         if (what == NotificationApplicationPaused || what == NotificationWMCloseRequest)
+        {
             Autosave();
+            WaitForSaveWrite();
+        }
     }
 
     /// <summary>The automatic autosave: the first month, a new year, a pause, closing, leaving for the main

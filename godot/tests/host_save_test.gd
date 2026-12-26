@@ -71,6 +71,7 @@ func _check_autosaves(host: Node) -> void:
 	host.call("StartNewGame", 7, OTHER_TAG)
 	await _advance(host, 1)
 	host.call("SaveGame", "slot_2", "old")
+	host.call("ListSaves")  # the write runs in the background: let it land before the file is renamed
 	DirAccess.rename_absolute(ProjectSettings.globalize_path("user://saves/slot_2.lcsave"),
 		ProjectSettings.globalize_path("user://saves/autosave.lcsave"))
 	var old_bytes := FileAccess.get_file_as_bytes("user://saves/autosave.lcsave")
@@ -94,6 +95,7 @@ func _check_autosaves(host: Node) -> void:
 	# A damaged save is not copied over its good spare.
 	host.call("SaveGame", "slot_1", "a")
 	host.call("SaveGame", "slot_1", "b")
+	host.call("ListSaves")  # the write runs in the background: let it land before the file is damaged
 	_truncate(ProjectSettings.globalize_path("user://saves/slot_1.lcsave"))
 	var spare := FileAccess.get_file_as_bytes("user://saves/slot_1.lcsave.bak")
 	var listed := _find(host.call("ListSaves"), "slot_1")

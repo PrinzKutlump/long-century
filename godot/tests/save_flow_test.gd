@@ -10,6 +10,7 @@ const SHELL = preload("res://ui/shell.tscn")
 const ENGLISH = preload("res://ui/strings.en.translation")
 const SaveMenuScript = preload("res://ui/save_menu.gd")
 const OTT_TAG := "OTT"
+const SWI_TAG := "SWI"
 var failures: Array[String] = []
 
 
@@ -56,6 +57,7 @@ func _run() -> void:
 	await _check_side_menu(host)
 	await _check_second_nation(host)
 	await _check_damaged_save(host)
+	await _check_row_buttons(host)
 
 	_clean(host)
 	_finish()
@@ -112,6 +114,7 @@ func _check_damaged_save(host: Node) -> void:
 	_play(host, 2)
 	host.call("SaveGame", "slot_1", "older")
 	host.call("SaveGame", "slot_1", "newer")
+	host.call("ListSaves")  # the write runs in the background: let it land before the file is damaged
 	_damage("user://saves/slot_1.lcsave")
 	change_scene_to_packed(TITLE)
 	await scene_changed
@@ -125,6 +128,39 @@ func _check_damaged_save(host: Node) -> void:
 	await _frames(10)
 	_expect(current_scene.scene_file_path == "res://ui/shell.tscn" and int(host.call("GetCampaignView").get("month", -1)) == 2,
 		"Continue did not load the spare")
+
+
+## O8b (#2190): the listing reads only headers, so a row must still load its own save and not the
+## newest, a damaged save with no spare keeps a disabled button, and Continue offers the next good one.
+func _check_row_buttons(host: Node) -> void:
+	_clean(host)
+	host.call("StartNewGame", 7, OTT_TAG)
+	_play(host, 2)
+	host.call("SaveGame", "slot_1", "Ottoman older")
+	host.call("StartNewGame", 7, SWI_TAG)
+	host.call("SaveGame", "slot_2", "Swiss newer")
+	host.call("SaveGame", "slot_3", "Swiss newest")
+	host.call("ListSaves")  # let the background write land before the file is damaged
+	_damage("user://saves/slot_3.lcsave")  # a good header, damaged contents and no spare
+	change_scene_to_packed(TITLE)
+	await scene_changed
+	await _frames(3)
+	var cont := current_scene.find_child("Continue", true, false) as Button
+	_expect(cont != null and cont.visible and cont.text.contains("Switzerland"),
+		"Continue did not skip the damaged save for the next good one")
+	await _tap(current_scene.find_child("Load", true, false))
+	var broken := current_scene.find_child("Load_slot_3", true, false) as Button
+	_expect(broken != null and broken.disabled, "the damaged save's button is not disabled")
+	var button := current_scene.find_child("Load_slot_1", true, false) as Button
+	_expect(button != null, "no Load_slot_1 button")
+	if button == null:
+		return
+	(button.get_parent().get_parent() as ScrollContainer).ensure_control_visible(button)
+	await _tap(button)
+	await _frames(10)
+	var view: Dictionary = host.call("GetCampaignView")
+	_expect(current_scene.scene_file_path == "res://ui/shell.tscn" and str(view.get("country", "")) == OTT_TAG,
+		"Load_slot_1 did not load its own save: %s" % [view.get("country", "")])
 
 
 func _new_game(tag: String) -> void:
