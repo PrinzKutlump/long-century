@@ -152,7 +152,7 @@
   "chk": {
    "$fn": "(c,p)=>p.rail<1?\"Needs a railway here first.\":\"\""
   },
-  "d": "Supply limit +2 and marching speed +6% in this province, for each level (stacks with the railway). Read by supply limits and army movement.",
+  "d": "Supply limit +2 and marching speed +6% in this province, for each level (stacks with the railway).",
   "upk": 25
  },
  "barracks": {
@@ -172,7 +172,7 @@
    "cement": 150,
    "clothes": 80
   },
-  "d": "Mobilization draws 25% more brigades from this province per level. Read by the mobilization plan.",
+  "d": "Mobilization draws 25% more brigades from this province per level.",
   "upk": 20
  },
  "arsenal": {
@@ -194,7 +194,7 @@
    "machinery": 60
   },
   "tech": "percussion",
-  "d": "Brigades and ships raised here cost 10% less per level and are finished 20% faster. Read by recruitment.",
+  "d": "Brigades and ships raised here cost 10% less per level and are finished 20% faster.",
   "upk": 47
  },
  "dock": {
@@ -243,7 +243,7 @@
   "chk": {
    "$fn": "(c,p)=>p.sea?\"\":\"Needs a coast.\""
   },
-  "d": "Steam warships within two sea zones (three at level 2) keep their organization; far from any station they recover at half pace. Read by fleet recovery.",
+  "d": "Steam warships within two sea zones (three at level 2) keep their organization; far from any station they recover at half pace.",
   "upk": 16
  },
  "telegraph": {
@@ -264,7 +264,7 @@
    "paper": 60
   },
   "tech": "telegraph",
-  "d": "Administration +2% and tax collection +1% per level for the whole nation (at most +10% and +5% with courts too). Read by administration and tax collection.",
+  "d": "Administration +2% and tax collection +1% per level for the whole nation (at most +10% and +5% with courts too).",
   "upk": 8
  },
  "customs": {
@@ -287,7 +287,7 @@
   "chk": {
    "$fn": "(c,p)=>p.sea?\"\":\"Needs a coast.\""
   },
-  "d": "Tariff income +8% per level (at most +30% for the nation). Read by tariff revenue.",
+  "d": "Tariff income +8% per level (at most +30% for the nation).",
   "upk": 17
  },
  "bank": {
@@ -310,7 +310,7 @@
   "chk": {
    "$fn": "(c,p)=>(G.decDone&&G.decDone[c.tag]||[]).includes(\"bank\")?\"\":\"Needs the central bank decision.\""
   },
-  "d": "More private capital stays invested instead of flowing back to households: the reserve for new factories grows 18% per level (at most +120% with the exchange). Read by the investment reserve.",
+  "d": "More private capital stays invested instead of flowing back to households: the reserve for new factories grows 18% per level (at most +120% with the exchange).",
   "upk": 30
  },
  "exchange": {
@@ -334,7 +334,7 @@
   "chk": {
    "$fn": "(c,p)=>p.id!==c.cap?\"Only in the capital.\":\"\""
   },
-  "d": "The reserve of private capital for new factories grows 45%. Capital only. Read by the investment reserve.",
+  "d": "The reserve of private capital for new factories grows 45%. Capital only.",
   "upk": 48
  },
  "school": {
@@ -354,7 +354,7 @@
    "cement": 60,
    "paper": 80
   },
-  "d": "People here learn to read faster: the literacy target rises 3 points per level. Cheaper than a university. Read by the literacy growth.",
+  "d": "People here learn to read faster: the literacy target rises 3 points per level. Cheaper than a university.",
   "upk": 9
  },
  "college": {
@@ -378,7 +378,7 @@
   "chk": {
    "$fn": "(c,p)=>popAvg(p,\"lit\")<.35?\"Needs a literacy of 35% here.\":\"\""
   },
-  "d": "Research +3 points a month per level. Needs a literate province. Read by the research rate.",
+  "d": "Research +3 points a month per level. Needs a literate province.",
   "upk": 32
  },
  "silo": {
@@ -397,7 +397,7 @@
    "timber": 300,
    "cement": 200
   },
-  "d": "In a bad year the people here keep their life needs 12 points higher per level, and a famine bites less. Read by population growth, unrest and the famine.",
+  "d": "In a bad year the people here keep their life needs 12 points higher per level, and a famine bites less.",
   "upk": 15
  },
  "water": {
@@ -422,7 +422,7 @@
   "chk": {
    "$fn": "(c,p)=>p.pop<2000?\"Only in cities of two million people or more.\":\"\""
   },
-  "d": "The people here grow faster, 0.02% a month per level, and are calmer. Read by population growth.",
+  "d": "The people here grow faster, 0.02% a month per level, and are calmer.",
   "upk": 45
  },
  "power": {
@@ -446,7 +446,7 @@
   "chk": {
    "$fn": "(c,p)=>p.factories.some(f=>f.lv>0)?\"\":\"Needs a factory here.\""
   },
-  "d": "Every factory in this province produces 8% more per level. Read by factory output.",
+  "d": "Every factory in this province produces 8% more per level.",
   "upk": 48
  },
  "police": {
@@ -466,7 +466,7 @@
    "cement": 100,
    "clothes": 40
   },
-  "d": "Militancy here falls by 0.35 per level; people grow a little more politically aware. Read by militancy and consciousness.",
+  "d": "Militancy here falls by 0.35 per level; people grow a little more politically aware.",
   "upk": 11
  },
  "court": {
@@ -486,7 +486,7 @@
    "cement": 200,
    "furniture": 100
   },
-  "d": "Unrest here falls 2 points a month per level; administration +1% and tax collection +0.5% for the nation. Read by provincial unrest, administration and tax collection.",
+  "d": "Unrest here falls 2 points a month per level; administration +1% and tax collection +0.5% for the nation.",
   "upk": 19
  },
  "worship": {
@@ -506,7 +506,7 @@
    "timber": 250,
    "furniture": 100
   },
-  "d": "A cathedral, great mosque or temple. Militancy here falls by 0.3 per level, by half as much among peoples the state does not accept. Read by militancy.",
+  "d": "A cathedral, great mosque or temple. Militancy here falls by 0.3 per level, by half as much among peoples the state does not accept.",
   "upk": 25
  },
  "theatre": {
@@ -527,7 +527,7 @@
    "paper": 100
   },
   "tech": "realism",
-  "d": "A steady trickle of prestige: +0.003 a month per level, at most +0.012 for the nation. Read by the monthly prestige.",
+  "d": "A steady trickle of prestige: +0.003 a month per level, at most +0.012 for the nation.",
   "upk": 43
  },
  "press": {
@@ -548,7 +548,7 @@
    "timber": 100
   },
   "tech": "telegraph",
-  "d": "People here become politically aware faster, +0.6 per level on their target. Read by consciousness, and so by militancy and the parties.",
+  "d": "People here become politically aware faster, +0.6 per level on their target.",
   "upk": 18
  }
 }

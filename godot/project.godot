@@ -8,6 +8,7 @@ config/features=PackedStringArray("4.5", "C#", "GL Compatibility")
 [autoload]
 CampaignHost="*res://app/CampaignHost.cs"
 TouchScroll="*res://ui/touch_scroll.gd"
+FrameLimit="*res://map/frame_limit.gd"
 
 [display]
 window/size/viewport_width=915

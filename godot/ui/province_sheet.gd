@@ -50,6 +50,8 @@ func show_province(view: Dictionary, province_id: String) -> bool:
 		for entry: Variant in entries:
 			if entry is Dictionary and str(entry.get("id", "")) == province_id:
 				_province = entry
+				var mine := str(view.get("country", ""))
+				_build_button.visible = _province.get("owner") != null and str(_province.get("owner")) == mine
 				_render()
 				return true
 	_province = {}
