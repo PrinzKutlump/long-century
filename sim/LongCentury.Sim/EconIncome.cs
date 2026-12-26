@@ -257,7 +257,7 @@ public static class EconIncome
             stat["N"] = nCount;
             stat["pop"] = pop;
             var lastInc = Math.Max(1, Or0(stat.Get("inc")));
-            var works = Num(c.Get("tr")) > lastInc * 4 ? (Num(c.Get("tr")) - lastInc * 4) * .15 : 0;
+            var works = Js.Truthy(c.Get("ai")) && Num(c.Get("tr")) > lastInc * 4 ? (Num(c.Get("tr")) - lastInc * 4) * .15 : 0;
             var poorN = counts[PtIndex["FAR"]] + counts[PtIndex["LAB"]] + counts[PtIndex["CRA"]];
             c["_works"] = works;
             var ur = Obj(c, "reforms");
