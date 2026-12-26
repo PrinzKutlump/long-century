@@ -343,7 +343,7 @@ public static class Society
         var worship = Z(bx, "worship");
         var press = Z(bx, "press");
         var hospital = Z(p, "hosp");
-        var education = N(Obj(c, "sp"), "edu");
+        var education = N(MoneyRules.Spending(s, c), "edu");
         var litTarget = Helpers.Clamp(N(c, "lit") + (education - .5) * .15 + Z(rf, "school") * .1 + Techs.TechFx(c, "lit") * .45
             + Math.Min(1.3, clergy / .02) * .08 + Z(p, "uni") * .05 + Z(bx, "school") * .03, 0, .97) / .9;
         var frontier = frontierCountry || FrontierProvinces.Contains(S(p, "id"));
@@ -390,7 +390,7 @@ public static class Society
             var mismatch = 1 - Z(current, regime);
             var militancy = Helpers.Clamp((1 - ld) * 7 + (1 - ed) * (stratum == 0 ? .8 : 1.6) + warExhaustion / 25
                 + acc * citizenship + mismatch * 1.2 + conAfter * .15 - satisfaction + military * 3 + unemployment * 2
-                + (type is "SLA" ? 2 : 0) - hospital * .4 - water * .2 - police * .35 - worship * (acc == 1 ? .15 : .3), 0, 10);
+                + (type is "SLA" ? 2 : 0) - hospital * .4 - water * .2 - police * .35 - worship * (acc == 1 ? .15 : .3) + MoneyRules.TaxAnger(c, type, stratum), 0, 10);
             var milBefore = N(q, "mil");
             var milAfter = milBefore + (militancy - milBefore) * .04;
             q["mil"] = milAfter;
@@ -409,7 +409,7 @@ public static class Society
         var n = PopCounts(p);
         var pop = Math.Max(1, N(p, "pop"));
         var civilized = Has(c, "civ");
-        var policy = Obj(c, "sp");
+        var policy = MoneyRules.Spending(s, c);
         double craft = 0, clerks = 0, levels = 0;
         foreach (var item in List(p, "factories"))
         {

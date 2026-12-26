@@ -79,24 +79,13 @@ public static class Money
         ((List<object?>)state.G["log"]!).Insert(0, new JsObject { ["t"] = state.G["t"], ["txt"] = txt });
 
     /// <summary>bankrupt(c): no debt left to wipe, so unpaid soldiers desert (a fifth of every unit).</summary>
-    public static void Bankrupt(State state, JsObject c)
+    public static void Bankrupt(State state, JsObject c, int months = MoneyRules.BankruptMonths)
     {
         var t = Js.Num(state.G["t"]);
         c["tr"] = Js.Max(0, Js.Num(c["tr"]));
         c["pres"] = Js.Max(0, Js.Num(c["pres"]) - 4);
         c["noBorrow"] = Js.Max(Js.Or0(c["noBorrow"]), t + 24);
-        var n = 0;
-        foreach (var item in (List<object?>)state.G["armies"]!)
-        {
-            var a = (JsObject)item!;
-            if (!Js.StrictEquals(a["o"], c["tag"])) continue;
-            foreach (var unit in (List<object?>)a["u"]!)
-            {
-                var u = (JsObject)unit!;
-                u["str"] = Js.Num(u["str"]) * .8;
-                n++;
-            }
-        }
+        var n = MoneyRules.Penalty(state, c, months);
         c["bankN"] = Js.Or0(c["bankN"]) + 1;
         if (n == 0) return;
         var txt = Js.Str(c["n"]) + " cannot pay its soldiers: they desert.";
@@ -113,10 +102,12 @@ public static class Money
         c["insol"] = 0.0;
         if (old <= 0)
         {
-            Bankrupt(state, c);
+            Bankrupt(state, c, voluntary ? MoneyRules.VoluntaryMonths : MoneyRules.BankruptMonths);
             return;
         }
         c["debt"] = 0.0;
+        MoneyRules.DefaultHomeBonds(c);
+        MoneyRules.Penalty(state, c, voluntary ? MoneyRules.VoluntaryMonths : MoneyRules.BankruptMonths);
         c["tr"] = Js.Max(0, Js.Num(c["tr"]));
         c["noBorrow"] = t + 120;
         c["pres"] = Js.Max(0, Js.Num(c["pres"]) - (voluntary ? 10 : 15));
@@ -309,11 +300,11 @@ public static class Money
         return interest;
     }
 
-    /// <summary>P3 (Choice 4): unpaid debt pays interest every month at the nation's rate, as bonds do.</summary>
+    /// <summary>P3 (Choice 4): debt not covered by home bonds pays interest monthly, at the nation's rate, at most 20% a year.</summary>
     public static double DebtInterest(State state, JsObject country)
     {
-        var debt = Js.Or0(country["debt"]);
-        return debt > 0 ? debt * InterestRate(state, country) / 12 : 0;
+        var debt = Js.Or0(country["debt"]) - MoneyRules.BondedDebt(country);
+        return debt > 0 ? debt * Js.Min(MoneyRules.MaxDebtRate, InterestRate(state, country)) / 12 : 0;
     }
 
     /// <summary>FIN2b (#1480): turns each nation's existing debt into one home bond at new-game start.</summary>

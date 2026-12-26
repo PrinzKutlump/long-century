@@ -107,7 +107,7 @@ public static partial class Military
         var men = Num(Tables.Get(NationTags.MenTable));
         var total = 0.0;
         var war = ((List<object?>)c["war"]!).Count > 0;
-        var sp = (JsObject)c["sp"]!;
+        var sp = MoneyRules.Spending(state, c);
         foreach (var ao in (List<object?>)state.G["armies"]!)
         {
             var a = (JsObject)ao!;
@@ -271,7 +271,7 @@ public static partial class Military
         var war = ((List<object?>)country["war"]!).Count > 0;
         var civilized = Js.Truthy(country.Get("civ"));
         var threat = Js.Or0(country.Get("rivalStr"));
-        var spending = Num(((JsObject)country["sp"]!).Get("mil"));
+        var spending = Num(MoneyRules.Spending(state, country).Get("mil"));
         var target = Math.Min(pop * (civilized ? .006 : .003) * (war ? 1.8 : 1),
             Math.Max(pop * .002, threat * 1.1 / 12)) * (.6 + .6 * spending);
         var queue = country["recq"] as List<object?> ?? new();
@@ -395,7 +395,7 @@ public static partial class Military
             .Where(army => Js.StrictEquals(army.Get("o"), tag) &&
                 Js.Truthy(army.Get("gen")) && !Js.Truthy(army.Get("reb"))).ToArray();
         var officers = ((JsObject)country["stat"]!)["N"] as JsObject;
-        var militarySpending = Num(((JsObject)country["sp"]!).Get("mil"));
+        var militarySpending = Num(MoneyRules.Spending(state, country).Get("mil"));
         var threshold = Num(Tables.Get("GEN_AT"));
         var lead = Math.Min(threshold, Js.Or0(country.Get("lead")) +
             Math.Sqrt(Js.Or0(officers?.Get(NationTags.OffPop))) * (.3 + militarySpending) * .25);

@@ -18,17 +18,18 @@ public static class Ai
         var st = Obj(c, "stat");
         // A state whose interest eats a third of its income and still runs a deficit gives up on its creditors, now and then.
         if (Js.Num(c.Get("debt")) > 0 && Js.Or0(st.Get("interest")) > (Js.Truthy(st.Get("inc")) ? N(st, "inc") : 1) * .3
-            && Js.Or0(st.Get("net")) < 0 && Js.Num(c.Get("insol")) > 0 && Helpers.Rng(state) < .08)
+            && Js.Or0(st.Get("net")) + Js.Or0(c.Get("_works")) < 0 && Js.Num(c.Get("insol")) > 0 && Helpers.Rng(state) < .08)
             Money.DefaultDebt(state, c, true);
         var inc = Math.Max(1, Js.Or0(st.Get("inc")));
-        var net = Js.Or0(st.Get("net"));
+        var net = Js.Or0(st.Get("net")) + Js.Or0(c.Get("_works")); // works are a choice, not a shortfall to tax for
+        var broke = MoneyRules.Broke(state, c);
         var cushion = N(c, "tr") / inc;
         var want = cushion < 3 ? inc * .06 : cushion > 8 ? -inc * .1 : 0;
         var gap = net - want;
         var tax = Items(c, "tax");
         var sp = Obj(c, "sp");
         var step = Helpers.Clamp(Math.Abs(gap) / inc * .15, .005, .03);
-        if (cushion > 6) AiBuild(state, c, aiOrder);
+        if (cushion > 6 && !broke) AiBuild(state, c, aiOrder);
         var trade = Js.Str(c.Get("trade"));
         var tmin = trade == "prot" ? (Js.Truthy(c.Get("civ")) ? .25 : .12) : 0;
         var tmax = N(Projects.Row("TRADE", trade), "max");
@@ -49,10 +50,10 @@ public static class Ai
         else if (gap > 0)
         {
             if (At(tax, 0) > 0) tax[0] = Math.Max(0, At(tax, 0) - step);
-            else if (N(sp, "edu") < 1) sp["edu"] = N(sp, "edu") + step;
-            else if (N(sp, "adm") < 1) sp["adm"] = N(sp, "adm") + step;
+            else if (!broke && N(sp, "edu") < 1) sp["edu"] = N(sp, "edu") + step;
+            else if (!broke && N(sp, "adm") < 1) sp["adm"] = N(sp, "adm") + step;
             else if (At(tax, 1) > 0) tax[1] = Math.Max(0, At(tax, 1) - step);
-            else if (N(sp, "mil") < 1) sp["mil"] = N(sp, "mil") + step;
+            else if (!broke && N(sp, "mil") < 1) sp["mil"] = N(sp, "mil") + step;
             else if (At(tax, 2) > 0) tax[2] = Math.Max(0, At(tax, 2) - step);
         }
         foreach (var key in sp.Keys.ToList()) sp[key] = Helpers.R2(N(sp, key));

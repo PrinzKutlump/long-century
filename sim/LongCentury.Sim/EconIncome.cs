@@ -42,7 +42,7 @@ public static class EconIncome
             c0["_inc"] = new JsObject();
             c0["_gdp"] = 0.0;
             c0["_ari"] = 0.0;
-            c0["_cap"] = 0.0;
+            c0["_cap"] = 0.0; MoneyRules.ResetEarnings(c0);
         }
 
         // incomes: what each province produces, paid out to the classes
@@ -81,7 +81,7 @@ public static class EconIncome
                 var raw = Num(pout.Get("mine")) * Num(price.Get(mg));
                 var mint = mg == "gold" ? raw * .5 : 0;
                 var v = (raw - mint) * Num(sold.Get(mg)) + mint;
-                treasury += mint * .4;
+                treasury += mint * .4; MoneyRules.Minted(c, mint * .4);
                 give[PtIndex["LAB"]] += v * .8 - mint * .4;
                 c["_cap"] = Num(c.Get("_cap")) + v * .2;
                 gdp += v;
@@ -119,7 +119,7 @@ public static class EconIncome
                 {
                     var x = Num(f.Get("cash")) - fcap;
                     f["cash"] = fcap;
-                    if (Js.StrictEquals(f.Get("own"), "state")) treasury += x;
+                    if (Js.StrictEquals(f.Get("own"), "state")) { treasury += x; MoneyRules.FactoryMoney(c, x); }
                     else CapTo(state, f, c, x);
                 }
                 f["loss"] = prof < 0 ? Num(f.Get("loss")) + 1 : Math.Max(0, Num(f.Get("loss")) - 1);
@@ -128,10 +128,10 @@ public static class EconIncome
                 var isState = Js.StrictEquals(f.Get("own"), "state");
                 if (prof > 0)
                 {
-                    if (isState) treasury += prof * .7;
+                    if (isState) { treasury += prof * .7; MoneyRules.FactoryMoney(c, prof * .7); }
                     else CapTo(state, f, c, prof * .7);
                 }
-                else if (isState || Js.Truthy(f.Get("sub"))) treasury += prof;
+                else if (isState || Js.Truthy(f.Get("sub"))) { treasury += prof; MoneyRules.FactoryMoney(c, prof); }
                 gdp += va;
                 if (Num(f.Get("loss")) >= 8 && Num(f.Get("cash")) < 0 && !(isState || Js.Truthy(f.Get("sub"))))
                 {
@@ -246,7 +246,7 @@ public static class EconIncome
             for (var i = 0; i < Ptk.Length; i++) { nCount[Ptk[i]] = counts[i]; pop += counts[i]; }
             var tc = (List<object?>)c["tc"]!; var tc0 = (List<object?>)tc[0]!; var tc1 = (List<object?>)tc[1]!;
             var midCost = Num(tc1[0]) + Num(tc1[1]); var poorCost = Num(tc0[0]) + Num(tc0[1]);
-            var sp = Obj(c, "sp"); var payRate = new double[Ptk.Length];
+            var sp = MoneyRules.Spending(state, c); var payRate = new double[Ptk.Length];
             payRate[PtIndex["CLE"]] = Num(sp.Get("edu")) * midCost * 1.1;
             payRate[PtIndex["BUR"]] = Num(sp.Get("adm")) * midCost * 1.2;
             payRate[PtIndex["OFF"]] = Num(sp.Get("mil")) * midCost * 1.5;
@@ -257,7 +257,7 @@ public static class EconIncome
             stat["N"] = nCount;
             stat["pop"] = pop;
             var lastInc = Math.Max(1, Or0(stat.Get("inc")));
-            var works = Js.Truthy(c.Get("ai")) && Num(c.Get("tr")) > lastInc * 4 ? (Num(c.Get("tr")) - lastInc * 4) * .15 : 0;
+            var works = MoneyRules.Works(state, c, lastInc);
             var poorN = counts[PtIndex["FAR"]] + counts[PtIndex["LAB"]] + counts[PtIndex["CRA"]];
             c["_works"] = works;
             var ur = Obj(c, "reforms");
@@ -491,7 +491,7 @@ public static class EconIncome
                 foreach (var bo in (List<object?>)p["build"]!)
                 {
                     var b = (JsObject)bo!;
-                    if (!Js.Truthy(b.Get("left"))) continue;
+                    if (!Js.Truthy(b.Get("left")) || MoneyRules.Paused(state, c, b)) continue;
                     foreach (var (x, _) in (JsObject)b["left"]!)
                     {
                         var q = Math.Min(Num(((JsObject)b["left"]!).Get(x)), Projects.MonthlyOrder(b, x));
@@ -520,13 +520,14 @@ public static class EconIncome
                 if (people > 0)
                     foreach (var q in households) q["cash"] = Num(q.Get("cash")) + relief * Num(q.Get("n")) / people;
             }
-            var interest = Money.BondInterest(c) + Money.DebtInterest(state, c);
+            var interest = MoneyRules.Interest(state, c);
             var stat = Obj(c, "stat");
             var companyBudget = !warm && companyOwners.Contains(tag) ? LandRevenue.CompanyBudget(state, c) : 0;
             var inc = taxes + Num(stat.Get("tariffs")) - companyBudget;
             var bx = c.Get("_bx") as JsObject;
             var exp = relief + Num(c.Get("_govPay")) + govCost + interest + (bx != null ? Num(bx.Get("up")) : 0);
-            c["tr"] = Num(c.Get("tr")) + (inc - exp);
+            var (earned, lost) = MoneyRules.Earnings(c, stat); // already in tr, so counted in inc and exp but not added twice
+            inc += earned; exp += lost; c["tr"] = Num(c.Get("tr")) + (inc - exp) - (earned - lost);
             c["inv"] = Or0(c.Get("inv")) + Num(c.Get("capPool")) * Money.CreditInvestmentFactor(state, c);
             c["_cpAvg"] = (Js.Truthy(c.Get("_cpAvg")) ? Num(c.Get("_cpAvg")) : Num(c.Get("capPool"))) * .9 + Num(c.Get("capPool")) * .1;
             var res = 25000 * (1 + 3 * ((bx != null ? Num(bx.Get("inv")) : 0) + Gwx(c, "inv")));
@@ -586,7 +587,7 @@ public static class EconIncome
             stat["net"] = inc - exp;
             stat["gdp"] = c.Get("_gdp");
             var admRatio = Num(Obj(stat, "N").Get("BUR")) / Math.Max(1, Num(stat.Get("pop"))) / .01;
-            var sp = Obj(c, "sp");
+            var sp = MoneyRules.Spending(state, c);
             var eff = Obj(c, "eff");
             var civ = Js.Truthy(c.Get("civ")) ? .45 : .25;
             eff["tax"] = Helpers.Clamp(civ + Techs.TechFx(c, "tax") + Gwx(c, "tax") + .5 * (bx != null ? Num(bx.Get("admin")) : 0)

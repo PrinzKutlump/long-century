@@ -57,6 +57,18 @@ public sealed class CommandsBudgetTests
     }
 
     [Fact]
+    public void PublicWorksGoesFromZeroToThirtyPercent()
+    {
+        var state = Campaign();
+        var country = Helpers.C(state, "AAA")!;
+
+        Assert.Equal(true, Run(state, "works", 30.0)["ok"]);
+        Assert.Equal(0.3, Js.Num(country.Get("works")));
+        Assert.Equal(false, Run(state, "works", 31.0)["ok"]);
+        Assert.Equal(0.3, Js.Num(country.Get("works")));
+    }
+
+    [Fact]
     public void BadRatesAndItemsAreRefusedWithoutChangingTheState()
     {
         var state = Campaign();

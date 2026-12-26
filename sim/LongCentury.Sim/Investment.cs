@@ -98,7 +98,7 @@ public static class Investment
     private static void PayProject(State state, string tag, JsObject c, JsObject p, JsObject b)
     {
         var k = b["k"] as string;
-        if (k != "fac" && k != "rail" && k != "bld" && k != "upg") return;
+        if (k != "fac" && k != "rail" && k != "bld" && k != "upg" || MoneyRules.Paused(state, c, b)) return;
         var g = state.G;
         var recipe = CostOf(b);
         var left = Obj(b, "left");

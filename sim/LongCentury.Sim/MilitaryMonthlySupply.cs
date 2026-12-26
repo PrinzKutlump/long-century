@@ -102,14 +102,14 @@ public static partial class Military
             var cut = Js.Truthy(army.Get("cut"));
             // Army-level terms are the same for every unit, so they are computed once, in the original operation order.
             var recovering = !fought && !cut;
-            var funding = recovering ? (country is null ? .8 : .5 + .5 * Num(((JsObject)country["sp"]!).Get("mil"))) : 0;
+            var funding = recovering ? (country is null ? .8 : .5 + .5 * Num(MoneyRules.Spending(state, country).Get("mil"))) : 0;
             var orgGain = .12 * (.4 + .6 * supply) * funding;
             var captured = country is not null && !rebel && !cut && !fought && Js.StrictEquals(province.Get("ctl"), owner);
             var dock = captured && naval ? .06 * Projects.Bxl(province, "dock") : 0;
             var factor = 1.0;
             if (captured && !naval && priority is not null)
                 factor = JsObject.IsArrayIndex(Js.Str(priority), out var i) && i < priorities.Count ? Num(priorities[(int)i]) : double.NaN;
-            var strGain = (.05 + dock) * supply * factor;
+            var strGain = country is not null && MoneyRules.Broke(state, country) ? 0 : (.05 + dock) * supply * factor;
             var cutCap = cut ? Math.Max(0, 1 - Num(army.Get("cut")) / 3) : 0;
             foreach (var unit in units.Cast<JsObject>())
             {

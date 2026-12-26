@@ -329,7 +329,7 @@ public static class Calibration
             foreach (var bo in (List<object?>)p["build"]!)
             {
                 var b = (JsObject)bo!;
-                if (!Js.Truthy(b.Get("left"))) continue;
+                if (!Js.Truthy(b.Get("left")) || MoneyRules.Paused(state, c, b)) continue;
                 foreach (var (x, _) in (JsObject)b["left"]!)
                 {
                     var q = System.Math.Min(Js.Num(((JsObject)b["left"]!)[x]), Projects.MonthlyOrder(b, x));

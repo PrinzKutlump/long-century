@@ -161,13 +161,16 @@ public sealed class EconIncomeTests
         var stat = (JsObject)country["stat"]!;
         Assert.Equal(2.8, Js.Num(stat.Get("taxes")), 10);
         Assert.Equal(2.8, Js.Num(stat.Get("inc")), 10);
-        Assert.Equal(0.0, Js.Num(stat.Get("exp")), 10);
+        // P3 (#2243): the opening 500 debt now pays a month's interest. Income 100 (last month) and a top-8 rank give
+        // .03 + .012 * d + .004 * d * d with d = 500 / 1200, so 500 * .035694444 / 12 = 1.4872685185 in exp, off net and tr.
+        const double interest = 500 * (.03 + .012 * (500.0 / 1200) + .004 * (500.0 / 1200) * (500.0 / 1200)) / 12;
+        Assert.Equal(interest, Js.Num(stat.Get("exp")), 10);
         Assert.Equal(0.0, Js.Num(stat.Get("gov")), 10);
         Assert.Equal(0.0, Js.Num(stat.Get("pay")), 10);
-        Assert.Equal(0.0, Js.Num(stat.Get("interest")), 10);
-        Assert.Equal(2.8, Js.Num(stat.Get("net")), 10);
+        Assert.Equal(interest, Js.Num(stat.Get("interest")), 10);
+        Assert.Equal(2.8 - interest, Js.Num(stat.Get("net")), 10);
         Assert.Equal(-500.0, Js.Num(stat.Get("debtChange")), 10);
-        Assert.Equal(502.8, Js.Num(country.Get("tr")), 10);
+        Assert.Equal(502.8 - interest, Js.Num(country.Get("tr")), 10);
         Assert.Equal(0.0, Js.Num(country.Get("debt")), 10);
         Assert.Equal(0.25, Js.Num(((JsObject)country["eff"]!).Get("tax")), 10);
         Assert.Equal(0.4, Js.Num(((JsObject)country["eff"]!).Get("admin")), 10);

@@ -19,7 +19,7 @@ public sealed class State
     public static readonly HashSet<string> SaveSkip = new(StringComparer.Ordinal)
     {
         "grainFreight", "plist", "_n", "_craUn", "_a", "_gross", "_art", "_im", "_inc",
-        "_ari", "_cap", "_gdp", "_govPay", "_works",
+        "_ari", "_cap", "_gdp", "_govPay", "_works", "_mint", "_sfIn", "_sfOut",
         "employerAccount", "_causes", "_bqDoneMonth", "_playerState",
     };
 
